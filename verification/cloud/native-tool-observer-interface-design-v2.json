@@ -1,0 +1,1900 @@
+{
+  "ack_protocol": {
+    "ack_hex": "41434b0a",
+    "eof_wrong_ack_or_timeout": "failure",
+    "lane_b_stdio": "Selected source StdioConfig inherits the explicitly owned stdin/stdout/stderr.",
+    "order": [
+      "compute raw report",
+      "write JSON and LF",
+      "flush",
+      "block for exact ACK LF",
+      "exit0"
+    ],
+    "parent_gate": "Retain raw report and exact process/map checkpoint before ACK. ACK is transport sequencing, not value acceptance."
+  },
+  "actual_bindings": {
+    "actual_observations": null,
+    "both_successful_default_audits": null,
+    "capabilities": null,
+    "constructed_environment": null,
+    "execution_review": null,
+    "four_observer_source_hashes": null,
+    "future_workspace_nonlocal_resolution": null,
+    "native_loader_providers": null,
+    "private_control_roots": null,
+    "resource_plan": null,
+    "runner_receipts": null,
+    "runner_requests": null,
+    "selected_roots": null,
+    "stage_v2_audit": null,
+    "tool_facts": null
+  },
+  "actual_registry": null,
+  "argv_templates": [
+    {
+      "argv": [
+        "P/bin/lean",
+        "--run",
+        "C/ProbeDirect.lean"
+      ],
+      "cwd": "C",
+      "lane": "direct"
+    },
+    {
+      "argv": [
+        "P/bin/lake",
+        "--dir",
+        "C",
+        "--file",
+        "C/absent-observer.toml",
+        "--no-cache",
+        "env",
+        "P/bin/lean",
+        "--run",
+        "C/ProbeLakeChild.lean"
+      ],
+      "cwd": "C",
+      "lane": "lake_child"
+    }
+  ],
+  "assignment_name_coverage_contract": {
+    "assignment_names_exact_order": [
+      "ELAN",
+      "ELAN_HOME",
+      "ELAN_TOOLCHAIN",
+      "LAKE",
+      "LAKE_HOME",
+      "LAKE_CONFIG",
+      "LAKE_PKG_URL_MAP",
+      "LAKE_NO_CACHE",
+      "LAKE_CACHE_KEY",
+      "LAKE_CACHE_ARTIFACT_ENDPOINT",
+      "LAKE_CACHE_REVISION_ENDPOINT",
+      "LAKE_CACHE_SERVICE",
+      "LEAN",
+      "LEAN_SYSROOT",
+      "LEAN_AR",
+      "LEAN_CC",
+      "LAKE_CACHE_DIR",
+      "LAKE_ARTIFACT_CACHE",
+      "LAKE_RESTORE_ARTIFACTS",
+      "LEAN_PATH",
+      "LEAN_SRC_PATH",
+      "LEAN_GITHASH",
+      "PATH",
+      "LD_LIBRARY_PATH"
+    ],
+    "both_lists_unique": true,
+    "common_names_exact_order": [
+      "HOME",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME",
+      "XDG_DATA_HOME",
+      "TMPDIR",
+      "PATH",
+      "LANG",
+      "LC_ALL",
+      "TZ",
+      "CC",
+      "LEAN_NUM_THREADS",
+      "LAKE_COLD",
+      "LAKE_ARTIFACT_CACHE",
+      "LAKE_RESTORE_ARTIFACTS",
+      "CLANG_NO_DEFAULT_CONFIG",
+      "ELAN",
+      "ELAN_HOME",
+      "ELAN_TOOLCHAIN",
+      "LAKE",
+      "LAKE_HOME",
+      "LAKE_CONFIG",
+      "LAKE_PKG_URL_MAP",
+      "LAKE_NO_CACHE",
+      "LAKE_CACHE_KEY",
+      "LAKE_CACHE_ARTIFACT_ENDPOINT",
+      "LAKE_CACHE_REVISION_ENDPOINT",
+      "LAKE_CACHE_SERVICE",
+      "LAKE_CACHE_DIR",
+      "LAKE_OVERRIDE_LEAN",
+      "LEAN",
+      "LEAN_SYSROOT",
+      "LEAN_GITHASH",
+      "LEAN_PATH",
+      "LEAN_SRC_PATH",
+      "LEAN_AR",
+      "LEAN_CC",
+      "LD_PRELOAD",
+      "LD_LIBRARY_PATH",
+      "LD_AUDIT",
+      "LD_DEBUG"
+    ],
+    "missing_names_permitted": false,
+    "require_every_selected_linux_Env_vars_name_in_common_Environment": true,
+    "synthetic_map_checks_are_not_runtime_or_parser_tests": true
+  },
+  "binary_reads_or_probes": false,
+  "compiler_isa_correspondence": false,
+  "correction": {
+    "added_names_in_exact_order": [
+      "LAKE_CACHE_KEY",
+      "LAKE_CACHE_ARTIFACT_ENDPOINT",
+      "LAKE_CACHE_REVISION_ENDPOINT",
+      "LAKE_CACHE_SERVICE"
+    ],
+    "common_environment_name_count": 40,
+    "finding": "OBS-V1-01",
+    "prior_reviewer_now_author": true,
+    "raw_schema_version": "selected_tool_observation_raw_v2",
+    "scope": "Add four fixed common Environment names and their source-derived selected-absence constraints only; no implementation or runtime acceptance.",
+    "selected_linux_assignment_name_count": 24,
+    "separate_independent_review_required": true,
+    "v1_raw_report_accepted": false
+  },
+  "critical_gates": [
+    "Both successful defaults plus actual V2 stage audit before observer output creation.",
+    "A/B outer environment rejects inherited overrides; B only admits exact independently derived Lake-generated child assignments.",
+    "All four LAKE_CACHE_KEY/ARTIFACT_ENDPOINT/REVISION_ENDPOINT/SERVICE names are independently absent from the selected outer map and explicitly null in A Environment, A Env.vars and B Environment; exact closed name coverage/order required.",
+    "A collocated no-Elan branch selects bundled clang/llvm-ar; customCc=false and leanCc?=none; source-defined path/flag relations checked without normalization.",
+    "Lake-generated B LEAN_GITHASH equals A Env.leanGithash, both runtime hashes and selected source commit; stage0/Linux/x86_64/primitive capability/version consistency required.",
+    "B never recomputes Env.compute under the forwarded map.",
+    "No ToolFacts/capability-to-Lake acceptance until separate native-provider boundary closes.",
+    "Nonlocal query names/order fixed; missing deeper OLean after root match fails, no fallback root. Complete prefix artifacts and future workspace Init/Lean/Std shadowing absence authenticated separately.",
+    "Complete same-snapshot source/tool/default/stage/control/raw evidence and alias inventories; callbacks precede final filesystem-only closure, returned anchors retained.",
+    "Worker PGID=worker PID differs from runner PGID; direct children inherit worker group. Exact parent/start identity and no observed leftovers; failures never accepted as expected outcomes."
+  ],
+  "document": {
+    "bytes": 23989,
+    "path": "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V2.md",
+    "sha256": "6435944506133b90efd1798e99c439409116e645e7b852a2ea9203b75cb0be76"
+  },
+  "execution_authorized": false,
+  "fixture_acceptance": false,
+  "full_port_complete": false,
+  "implementation_started": false,
+  "independent_review": null,
+  "loader_boundary": {
+    "child_observes_lake_capability_directly": false,
+    "extern_families": [
+      "lean_get_githash",
+      "lean_version_get_*",
+      "lean_system_platform_*",
+      "lean_internal_has_llvm_backend",
+      "lean_internal_is_stage0",
+      "lean_get_leanc_extra_flags",
+      "lean_get_leanc_internal_flags",
+      "lean_get_linker_flags",
+      "lean_get_internal_linker_flags"
+    ],
+    "formal_loader_proof": false,
+    "matching_maps_or_filenames_suffice": false,
+    "provider_checker_implemented": false,
+    "provider_equivalence_established": false,
+    "required_inputs": [
+      "owned selected Lean/Lake ELF bytes, internal aliases and complete installation",
+      "ELF interpreter/external providers and consulted loader cache/configuration",
+      "PT_INTERP DT_NEEDED RPATH RUNPATH symbol/version/relocation records",
+      "A Lean and B Lake+Lean raw process/mapping checkpoints with exact identities",
+      "independently reconstructed provider explanation for selected extern families"
+    ]
+  },
+  "native_or_proof_commands_run": false,
+  "open_items": [
+    "Exact four future probe source bodies and their imports/elaboration; no .lean observer emitted here.",
+    "Lean CLI --run no-output behavior and search-path initialization binding.",
+    "Source-reviewed loader/provider reconstruction or bounded observation method.",
+    "Concrete private roots and full environment/endpoint inventory.",
+    "Both actual default and stage acceptance, actual measurements and exact resource/launch review.",
+    "Actual complete constructed outer map must independently establish four-cache-name absence; explicit raw null observations remain unobserved."
+  ],
+  "prefix_wide_scan": false,
+  "prerequisite_risk_note": {
+    "basis": "Root coordination message only; actual ConAgua attempt not reread.",
+    "effect": "Both successful actual default audits remain a hard unmet gate; no observation bypass.",
+    "reported": "ConAgua build and freshness exited0; frozen worker refused two existing vendor ConLeche/Challenge.lean sorry declarations at lines123/132.",
+    "separate_explicit_target_investigation": "A separately investigated fresh explicit-target workflow does not waive D or authorize this helper observer workflow."
+  },
+  "project_or_default_output_operations": false,
+  "raw_schema": {
+    "array_order_significant": true,
+    "closed_objects": true,
+    "common_fields": {
+      "app_path": "string",
+      "cwd": "string",
+      "environment": "Environment",
+      "lane": "literal:direct or lake_child fixed by pinned source",
+      "runtime": "Runtime",
+      "schema": "literal:selected_tool_observation_raw_v2",
+      "search": "Search"
+    },
+    "direct_additional_fields": {
+      "env_projection": "EnvProjection",
+      "ffi": "FFI",
+      "installation": "Installation"
+    },
+    "fixed_nonlocal_name_lists": {
+      "4.35.0": [
+        "Init",
+        "Init.Data.Nat.Bitwise.Basic",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Repr",
+        "Init.Util",
+        "Lean",
+        "Lean.Meta.Tactic.Grind.Attr",
+        "Lean.Meta.Tactic.Grind.RegisterCommand",
+        "Std.Data.HashMap",
+        "Std.Data.HashMap.Basic",
+        "Std.Data.HashMap.Lemmas",
+        "Std.Data.HashSet",
+        "Std.Data.HashSet.Basic",
+        "Std.Data.String.ToNat",
+        "Std.Sync.Mutex",
+        "Std.WP"
+      ],
+      "4.37.0-nightly-2026-10-20": [
+        "Init",
+        "Init.Data.Repr",
+        "Init.Util",
+        "Lean",
+        "Lean.Attributes",
+        "Lean.Elab.Deriving.ToExpr",
+        "Lean.Elab.Term",
+        "Lean.Elab.Term.TermElabM",
+        "Lean.Environment",
+        "Lean.Exception",
+        "Lean.Expr",
+        "Lean.Meta.Tactic.Cases",
+        "Lean.Meta.Tactic.Grind.Attr",
+        "Lean.Meta.Tactic.Grind.RegisterCommand",
+        "Lean.ToExpr",
+        "Lean.Util.ReplaceExpr",
+        "Std.Data.DTreeMap.Internal.Balancing",
+        "Std.Data.DTreeMap.Internal.Operations",
+        "Std.Data.ExtHashMap",
+        "Std.Data.HashMap",
+        "Std.Data.HashMap.Basic",
+        "Std.Data.HashMap.Lemmas",
+        "Std.Data.HashSet.Basic",
+        "Std.Do.Triple.SpecLemmas",
+        "Std.Internal.Parsec.String",
+        "Std.Tactic.BVDecide.Normalize.BitVec",
+        "Std.Tactic.BVDecide.Normalize.Bool",
+        "Std.Tactic.BVDecide.Normalize.Prop",
+        "Std.Tactic.Do",
+        "Std.WP",
+        "Std.WP.Monad.Instances",
+        "Std.WP.Tactic",
+        "Std.WP.Triple.Basic",
+        "Std.WP.Triple.SpecLemmas"
+      ]
+    },
+    "lake_child_additional_fields": {},
+    "limits": {
+      "array_elements": 4096,
+      "depth": 16,
+      "integer_max": 2147483647,
+      "stdout_bytes": 1048576,
+      "string_utf8_bytes": 16384
+    },
+    "missing_optional_keys": false,
+    "observed_path_normalization": false,
+    "record_serialization": "Manually serialize every closed field, including Dynlib.plugin/runtimeOnlyDeps; generic ToJson Dynlib loses these fields.",
+    "serialization": "One Json.compress UTF-8 object followed by one LF; flush then read exact ACK LF. No extra stdout/stderr, BOM, duplicate keys, nonfinite numbers, surrogates, omitted keys or trailing data.",
+    "types": {
+      "Companions": {
+        "ir": {
+          "exists": "primitive-boolean",
+          "path": "string"
+        },
+        "ir_sig": {
+          "exists": "primitive-boolean",
+          "path": "string"
+        },
+        "olean": {
+          "exists": "primitive-boolean",
+          "path": "string"
+        },
+        "olean_private": {
+          "exists": "primitive-boolean",
+          "path": "string"
+        },
+        "olean_server": {
+          "exists": "primitive-boolean",
+          "path": "string"
+        }
+      },
+      "Dynlib": {
+        "deps": "array[Dynlib]",
+        "name": "string",
+        "path": "string",
+        "plugin": "primitive-boolean",
+        "runtime_only_deps": "array[Dynlib]"
+      },
+      "EnvProjection": {
+        "assignments": {
+          "exact_selected_linux_name_order": [
+            "ELAN",
+            "ELAN_HOME",
+            "ELAN_TOOLCHAIN",
+            "LAKE",
+            "LAKE_HOME",
+            "LAKE_CONFIG",
+            "LAKE_PKG_URL_MAP",
+            "LAKE_NO_CACHE",
+            "LAKE_CACHE_KEY",
+            "LAKE_CACHE_ARTIFACT_ENDPOINT",
+            "LAKE_CACHE_REVISION_ENDPOINT",
+            "LAKE_CACHE_SERVICE",
+            "LEAN",
+            "LEAN_SYSROOT",
+            "LEAN_AR",
+            "LEAN_CC",
+            "LAKE_CACHE_DIR",
+            "LAKE_ARTIFACT_CACHE",
+            "LAKE_RESTORE_ARTIFACTS",
+            "LEAN_PATH",
+            "LEAN_SRC_PATH",
+            "LEAN_GITHASH",
+            "PATH",
+            "LD_LIBRARY_PATH"
+          ],
+          "shape": "array[[string,null|string]]"
+        },
+        "githash_override": "string(empty-required)",
+        "lean_githash": "string",
+        "lean_path": "array[string]",
+        "lean_search_path": "array[string]",
+        "lean_src_path": "array[string]",
+        "path": "array[string]",
+        "shared_lib_path": "array[string]"
+      },
+      "Environment": {
+        "exact_names_order": [
+          "HOME",
+          "XDG_CACHE_HOME",
+          "XDG_CONFIG_HOME",
+          "XDG_DATA_HOME",
+          "TMPDIR",
+          "PATH",
+          "LANG",
+          "LC_ALL",
+          "TZ",
+          "CC",
+          "LEAN_NUM_THREADS",
+          "LAKE_COLD",
+          "LAKE_ARTIFACT_CACHE",
+          "LAKE_RESTORE_ARTIFACTS",
+          "CLANG_NO_DEFAULT_CONFIG",
+          "ELAN",
+          "ELAN_HOME",
+          "ELAN_TOOLCHAIN",
+          "LAKE",
+          "LAKE_HOME",
+          "LAKE_CONFIG",
+          "LAKE_PKG_URL_MAP",
+          "LAKE_NO_CACHE",
+          "LAKE_CACHE_KEY",
+          "LAKE_CACHE_ARTIFACT_ENDPOINT",
+          "LAKE_CACHE_REVISION_ENDPOINT",
+          "LAKE_CACHE_SERVICE",
+          "LAKE_CACHE_DIR",
+          "LAKE_OVERRIDE_LEAN",
+          "LEAN",
+          "LEAN_SYSROOT",
+          "LEAN_GITHASH",
+          "LEAN_PATH",
+          "LEAN_SRC_PATH",
+          "LEAN_AR",
+          "LEAN_CC",
+          "LD_PRELOAD",
+          "LD_LIBRARY_PATH",
+          "LD_AUDIT",
+          "LD_DEBUG"
+        ],
+        "shape": "array[[string,null|string]]"
+      },
+      "FFI": {
+        "c_flags_with_include": "array[string]",
+        "c_flags_without_include": "array[string]",
+        "internal_c_flags": "array[string]",
+        "internal_linker_flags": "array[string]",
+        "link_shared_with_libdir": "array[string]",
+        "link_shared_without_libdir": "array[string]",
+        "link_static_with_libdir": "array[string]",
+        "link_static_without_libdir": "array[string]"
+      },
+      "Installation": {
+        "elan": "null",
+        "joint_home": "string",
+        "lake": "LakeInstall",
+        "lean": "LeanInstall"
+      },
+      "LakeInstall": {
+        "bin_dir": "string",
+        "home": "string",
+        "lake": "string",
+        "lib_dir": "string",
+        "shared_dynlib": "Dynlib",
+        "shared_lib": "string",
+        "src_dir": "string"
+      },
+      "LeanInstall": {
+        "ar": "string",
+        "bin_dir": "string",
+        "c_flags": "array[string]",
+        "cc": "string",
+        "cc_flags": "array[string]",
+        "cc_link_shared_flags": "array[string]",
+        "cc_link_static_flags": "array[string]",
+        "custom_cc": "primitive-boolean",
+        "githash": "string",
+        "include_dir": "string",
+        "lean": "string",
+        "lean_cc": "null|string",
+        "lean_lib_dir": "string",
+        "leanc": "string",
+        "leanir": "string",
+        "leantar": "string",
+        "link_shared_flags": "array[string]",
+        "link_static_flags": "array[string]",
+        "shared_dynlib": "Dynlib",
+        "shared_dynlibs": "array[Dynlib]",
+        "shared_lib": "string",
+        "shared_lib_path": "array[string]",
+        "src_dir": "string",
+        "sysroot": "string",
+        "system_lib_dir": "string"
+      },
+      "Nonlocal": {
+        "companions": "null|Companions",
+        "find_module_with_ext": "null|string",
+        "find_with_ext": "null|string",
+        "name": "fixed-name-list-string"
+      },
+      "Runtime": {
+        "githash": "string",
+        "has_llvm_backend": "primitive-boolean",
+        "is_emscripten": "primitive-boolean",
+        "is_linux": "primitive-boolean",
+        "is_osx": "primitive-boolean",
+        "is_release": "primitive-boolean",
+        "is_stage0": "primitive-boolean",
+        "is_windows": "primitive-boolean",
+        "special_desc": "string",
+        "target": "string",
+        "version_core": "string",
+        "version_major": "primitive-integer[0,2147483647]",
+        "version_minor": "primitive-integer[0,2147483647]",
+        "version_patch": "primitive-integer[0,2147483647]"
+      },
+      "Search": {
+        "initial_search_path": "array[string]",
+        "nonlocal": "array[Nonlocal]"
+      }
+    }
+  },
+  "repository_pins": {
+    "verification/cloud/NATIVE_HELPER_BUILD_WORKER_DESIGN_V1.md": {
+      "bytes": 21858,
+      "path": "verification/cloud/NATIVE_HELPER_BUILD_WORKER_DESIGN_V1.md",
+      "sha256": "ceff7a7c6ea33db62c837dc2bc78423d385ab58dafc3fcbe2ea64fc2b57c4242"
+    },
+    "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md": {
+      "bytes": 19533,
+      "path": "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md",
+      "sha256": "8110b69c0e93dc74a0f76415f2d35e838f0ae548422ce9e64e5abe1f4af2ecc2"
+    },
+    "verification/cloud/evidence/native-helper-setup-source-projection-v1/result-manifest-v1.json": {
+      "bytes": 1780,
+      "path": "verification/cloud/evidence/native-helper-setup-source-projection-v1/result-manifest-v1.json",
+      "sha256": "8836025e702d58752aff07205e58a01f41ca3424beb29111192fe823fab9a772"
+    },
+    "verification/cloud/evidence/native-helper-setup-source-projection-v1/summary-v1.json": {
+      "bytes": 4526,
+      "path": "verification/cloud/evidence/native-helper-setup-source-projection-v1/summary-v1.json",
+      "sha256": "dd4d5c3ebd02915bd7ab9c775493999633ee71c5fae4127567fee55389137caa"
+    },
+    "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/manifest.json": {
+      "bytes": 1599,
+      "path": "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/manifest.json",
+      "sha256": "775e5b0c6a31e7c26304eab0ee238ba92f372d2832fb2644d24912637a0ae58c"
+    },
+    "verification/cloud/evidence/native-tool-observer-interface-v1/manifest.json": {
+      "bytes": 9859,
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/manifest.json",
+      "sha256": "24d68326794955187d947ebec345ae9e4b91e1dff964bbdb1b3f123ba2288fd6"
+    },
+    "verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json": {
+      "bytes": 1969,
+      "path": "verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json",
+      "sha256": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009"
+    },
+    "verification/cloud/linux_job.py": {
+      "bytes": 17738,
+      "path": "verification/cloud/linux_job.py",
+      "sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+    },
+    "verification/cloud/native-helper-build-worker-design-v1.json": {
+      "bytes": 34737,
+      "path": "verification/cloud/native-helper-build-worker-design-v1.json",
+      "sha256": "561c369d9c4e6aa46448d769c934566678dafb3ed031178febd74bb8aa342d43"
+    },
+    "verification/cloud/native-helper-build-worker-independent-design-review-v1.json": {
+      "bytes": 10730,
+      "path": "verification/cloud/native-helper-build-worker-independent-design-review-v1.json",
+      "sha256": "1d6729fc0e94fd03e81a38103cea1e4188f1dba1ef9239c0bfe3a4b29110e107"
+    },
+    "verification/cloud/native-helper-build-worker-root-design-review-v1.json": {
+      "bytes": 17097,
+      "path": "verification/cloud/native-helper-build-worker-root-design-review-v1.json",
+      "sha256": "290b63c8555b2bae7c10facf6a1565678d1405b8417df677af5a1eaabc28a6c5"
+    },
+    "verification/cloud/native-helper-stage-auditor-root-source-review-v2.json": {
+      "bytes": 6617,
+      "path": "verification/cloud/native-helper-stage-auditor-root-source-review-v2.json",
+      "sha256": "645cf0a5888d85cf34aa0ae7a5e803dfbe3616347d46ad28209afbc7bfa340f9"
+    },
+    "verification/cloud/native-tool-observer-independent-design-review-v1.json": {
+      "bytes": 7311,
+      "path": "verification/cloud/native-tool-observer-independent-design-review-v1.json",
+      "sha256": "c8054091915636c04c40649bb245a969fe48892972e558bf943e2d96734f8e2a"
+    },
+    "verification/cloud/native-tool-observer-interface-design-v1.json": {
+      "bytes": 55829,
+      "path": "verification/cloud/native-tool-observer-interface-design-v1.json",
+      "sha256": "e596b94cfec869687d3f44a6cdce047beff47dff79ce9543c6c28ed46b87f77d"
+    },
+    "verification/cloud/native-tool-observer-root-design-disposition-v1.json": {
+      "bytes": 18789,
+      "path": "verification/cloud/native-tool-observer-root-design-disposition-v1.json",
+      "sha256": "53a041358a286c0071202819e1ece1973a9ba73706fbfe94378b17839a2e3c22"
+    },
+    "verification/cloud/native_followon_coordinator_v1.py": {
+      "bytes": 8675,
+      "path": "verification/cloud/native_followon_coordinator_v1.py",
+      "sha256": "c9a934aa5e12e2421e0f051fe0c5bd33e3a695b0811102a1ea0c50fb6d33be0c"
+    },
+    "verification/cloud/native_followon_protocol_v1.py": {
+      "bytes": 18872,
+      "path": "verification/cloud/native_followon_protocol_v1.py",
+      "sha256": "f6ae07ce209123cdcf7daf26965cd8810f33b6d4694a730616f7d65e9b20f73c"
+    },
+    "verification/cloud/native_followon_runtime_v1.py": {
+      "bytes": 13569,
+      "path": "verification/cloud/native_followon_runtime_v1.py",
+      "sha256": "c9d354c6e4269149c2cb17c3c563088230ca01dc7881e6caf8deb3a25d1852f1"
+    },
+    "verification/cloud/native_helper_artifact_contract_v2.py": {
+      "bytes": 40002,
+      "path": "verification/cloud/native_helper_artifact_contract_v2.py",
+      "sha256": "18bfac8d55c5d6bcacc35a387d743f16f82f7c84addf5a4995002d4fee081133"
+    },
+    "verification/cloud/native_helper_context_resolution_v1.py": {
+      "bytes": 16528,
+      "path": "verification/cloud/native_helper_context_resolution_v1.py",
+      "sha256": "9cff444b94d77333f00a90c98e2c7f4a0358ce8679a6367f3a9150b63f1f485e"
+    },
+    "verification/cloud/native_helper_semantics_core_v2.py": {
+      "bytes": 9658,
+      "path": "verification/cloud/native_helper_semantics_core_v2.py",
+      "sha256": "072ce3a995bcf0052df53a2e155a6cee70242ce0609eb04084cec14a1f1b108b"
+    },
+    "verification/cloud/native_helper_setup_trace_semantics_v3.py": {
+      "bytes": 22889,
+      "path": "verification/cloud/native_helper_setup_trace_semantics_v3.py",
+      "sha256": "323b319f03907060fdc0c64ab4026d25c8ec7bd0265d30b8cacc58c2bb7160d4"
+    },
+    "verification/cloud/review_native_helper_stage_v2.py": {
+      "bytes": 26716,
+      "path": "verification/cloud/review_native_helper_stage_v2.py",
+      "sha256": "f2c1c481fdce107296c853153fd6ee15f5309bca854652bb10499fb73e9fa432"
+    }
+  },
+  "resource_approved": false,
+  "resource_proposal": "Previous2GiB/300s is unapproved and unmeasured; two processes and complete evidence capture require separate fit review.",
+  "root_review": null,
+  "runtime_acceptance": false,
+  "schema": "native_tool_observer_interface_design_v2",
+  "scope": "Design only; no observer source, runtime worker, coordinator or auditor implementation.",
+  "selected_cache_forwarding_constraints": {
+    "actual_constructed_outer_map": null,
+    "actual_observations": null,
+    "cache_service_set_result_assumed": false,
+    "comparison_order": "Authenticate outer map, compare exact A common report, exact A assignment vector, then exact B common report; missing/duplicate/reordered/extra names or non-null strings fail.",
+    "derivation": [
+      "Independently authenticate absent outer inputs; IO.getEnv yields None under that condition.",
+      "Each selected Env.compute expression uses Option.map, preserving None; cache-directory updates do not change the four fields.",
+      "Env.baseVars emits all four explicit ordered name/None assignments; Env.vars keeps them.",
+      "Config-free Lake env forwards Env.vars; SpawnArgs.env specifies None removes a child entry, Some sets it, left to right.",
+      "Future A and B raw records must explicitly observe null at the fixed names; source derivation cannot replace observations or provider/CLI authentication."
+    ],
+    "expected_values": {
+      "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+        "any_observed_string_rejected": true,
+        "expected_A_Env_vars_assignment_value": null,
+        "expected_A_environment_value": null,
+        "expected_B_environment_value": null,
+        "missing_is_not_absent": true,
+        "outer_policy": "absent-required; reject inherited presence before either lane, including empty/whitespace values; do not record rejected value",
+        "pair_key_required_even_when_null": true
+      },
+      "LAKE_CACHE_KEY": {
+        "any_observed_string_rejected": true,
+        "expected_A_Env_vars_assignment_value": null,
+        "expected_A_environment_value": null,
+        "expected_B_environment_value": null,
+        "missing_is_not_absent": true,
+        "outer_policy": "absent-required; reject inherited presence before either lane, including empty/whitespace values; do not record rejected value",
+        "pair_key_required_even_when_null": true
+      },
+      "LAKE_CACHE_REVISION_ENDPOINT": {
+        "any_observed_string_rejected": true,
+        "expected_A_Env_vars_assignment_value": null,
+        "expected_A_environment_value": null,
+        "expected_B_environment_value": null,
+        "missing_is_not_absent": true,
+        "outer_policy": "absent-required; reject inherited presence before either lane, including empty/whitespace values; do not record rejected value",
+        "pair_key_required_even_when_null": true
+      },
+      "LAKE_CACHE_SERVICE": {
+        "any_observed_string_rejected": true,
+        "expected_A_Env_vars_assignment_value": null,
+        "expected_A_environment_value": null,
+        "expected_B_environment_value": null,
+        "missing_is_not_absent": true,
+        "outer_policy": "absent-required; reject inherited presence before either lane, including empty/whitespace values; do not record rejected value",
+        "pair_key_required_even_when_null": true
+      }
+    },
+    "normalizeUrl_source_rule": "If url.back is / then drop exactly one trailing character, otherwise preserve url; no whitespace trimming is specified there.",
+    "scope": "Normative partial outer-policy/value constraints only; complete concrete environment and actual observations remain null.",
+    "set_input_branch": "Not admitted by the selected outer policy, even when empty. Source transformations are documented, not used to coerce a present value to absence.",
+    "source_anchors": {
+      "conagua": {
+        "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+          "baseVars": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),",
+            "line": 298,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "cacheArtifactEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_ARTIFACT_ENDPOINT\").map normalizeUrl",
+            "line": 181,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_KEY": {
+          "baseVars": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "(\"LAKE_CACHE_KEY\", env.cacheKey?),",
+            "line": 297,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "cacheKey? := (\u2190 IO.getEnv \"LAKE_CACHE_KEY\").map (\u00b7.trimAscii.copy)",
+            "line": 180,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_REVISION_ENDPOINT": {
+          "baseVars": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),",
+            "line": 299,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "cacheRevisionEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_REVISION_ENDPOINT\").map normalizeUrl",
+            "line": 182,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_SERVICE": {
+          "baseVars": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),",
+            "line": 300,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+            "definition": "cacheService? := (\u2190 IO.getEnv \"LAKE_CACHE_SERVICE\").map (.ofString \u00b7.trimAscii.copy)",
+            "line": 183,
+            "project": "conagua",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+          }
+        },
+        "child_assignment_none_removes": {
+          "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+          "definition": "the names of environment variables. A `none`, causes the entry to be removed from the environment,",
+          "line": 1445,
+          "project": "conagua",
+          "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+        },
+        "linux_shared_path_variable": {
+          "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+          "definition": "public def sharedLibPathEnvVar : String :=",
+          "line": 35,
+          "project": "conagua",
+          "sha256": "5554ea1e678fbfde19414e6061158a2c6378b07a3482b8e0a582e39710778cee",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Util/NativeLib.lean"
+        },
+        "normalizeUrl": {
+          "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+          "definition": "normalizeUrl url :=",
+          "line": 215,
+          "project": "conagua",
+          "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+        }
+      },
+      "conleche": {
+        "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+          "baseVars": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),",
+            "line": 298,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "cacheArtifactEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_ARTIFACT_ENDPOINT\").map normalizeUrl",
+            "line": 181,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_KEY": {
+          "baseVars": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "(\"LAKE_CACHE_KEY\", env.cacheKey?),",
+            "line": 297,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "cacheKey? := (\u2190 IO.getEnv \"LAKE_CACHE_KEY\").map (\u00b7.trimAscii.copy)",
+            "line": 180,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_REVISION_ENDPOINT": {
+          "baseVars": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),",
+            "line": 299,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "cacheRevisionEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_REVISION_ENDPOINT\").map normalizeUrl",
+            "line": 182,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          }
+        },
+        "LAKE_CACHE_SERVICE": {
+          "baseVars": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),",
+            "line": 300,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          },
+          "compute": {
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "definition": "cacheService? := (\u2190 IO.getEnv \"LAKE_CACHE_SERVICE\").map (.ofString \u00b7.trimAscii.copy)",
+            "line": 183,
+            "project": "conleche",
+            "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+            "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+          }
+        },
+        "child_assignment_none_removes": {
+          "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "definition": "the names of environment variables. A `none`, causes the entry to be removed from the environment,",
+          "line": 1445,
+          "project": "conleche",
+          "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+        },
+        "linux_shared_path_variable": {
+          "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "definition": "public def sharedLibPathEnvVar : String :=",
+          "line": 35,
+          "project": "conleche",
+          "sha256": "5554ea1e678fbfde19414e6061158a2c6378b07a3482b8e0a582e39710778cee",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Util/NativeLib.lean"
+        },
+        "normalizeUrl": {
+          "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "definition": "normalizeUrl url :=",
+          "line": 215,
+          "project": "conleche",
+          "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+          "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+        }
+      }
+    },
+    "source_expressions": {
+      "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+        "baseVars_expression": "env.cacheArtifactEndpoint?",
+        "compute_expression": "(\u2190 IO.getEnv \"LAKE_CACHE_ARTIFACT_ENDPOINT\").map normalizeUrl",
+        "compute_field": "cacheArtifactEndpoint?"
+      },
+      "LAKE_CACHE_KEY": {
+        "baseVars_expression": "env.cacheKey?",
+        "compute_expression": "(\u2190 IO.getEnv \"LAKE_CACHE_KEY\").map (\u00b7.trimAscii.copy)",
+        "compute_field": "cacheKey?"
+      },
+      "LAKE_CACHE_REVISION_ENDPOINT": {
+        "baseVars_expression": "env.cacheRevisionEndpoint?",
+        "compute_expression": "(\u2190 IO.getEnv \"LAKE_CACHE_REVISION_ENDPOINT\").map normalizeUrl",
+        "compute_field": "cacheRevisionEndpoint?"
+      },
+      "LAKE_CACHE_SERVICE": {
+        "baseVars_expression": "env.cacheService?.map (\u00b7.toString)",
+        "compute_expression": "(\u2190 IO.getEnv \"LAKE_CACHE_SERVICE\").map (.ofString \u00b7.trimAscii.copy)",
+        "compute_field": "cacheService?"
+      }
+    },
+    "source_only_no_env_functions_executed": true
+  },
+  "selected_source_commits": {
+    "4.35.0": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "4.37.0-nightly-2026-10-20": "c260aee449e6bda694d253413ba713249803b4cb"
+  },
+  "source_acquisition": {
+    "bytes": 32374,
+    "path": "verification/cloud/evidence/native-tool-observer-interface-v1/source-acquisition.json",
+    "sha256": "0854f3d3cf6ee1fcf0ba316d12b0190c09499e2d128e869c8cd6166bbd600c84"
+  },
+  "source_definition_anchors": [
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def githash",
+      "line": 37,
+      "project": "conleche",
+      "sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def versionStringCore",
+      "line": 48,
+      "project": "conleche",
+      "sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "opaque Internal.isStage0",
+      "line": 86,
+      "project": "conleche",
+      "sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "opaque Internal.hasLLVMBackend",
+      "line": 95,
+      "project": "conleche",
+      "sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "structure StdioConfig",
+      "line": 1420,
+      "project": "conleche",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "structure SpawnArgs",
+      "line": 1434,
+      "project": "conleche",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "opaque getStdout",
+      "line": 748,
+      "project": "conleche",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "opaque getStdin",
+      "line": 742,
+      "project": "conleche",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "opaque getTarget",
+      "line": 60,
+      "project": "conleche",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/Platform.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def target",
+      "line": 65,
+      "project": "conleche",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/Platform.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def isLinux",
+      "line": 49,
+      "project": "conleche",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/Platform.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getCFlags'",
+      "line": 28,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getCFlags (",
+      "line": 32,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getInternalCFlags",
+      "line": 39,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getLinkerFlags'",
+      "line": 49,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getLinkerFlags (",
+      "line": 53,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getInternalLinkerFlags",
+      "line": 60,
+      "project": "conleche",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def mkObj",
+      "line": 225,
+      "project": "conleche",
+      "sha256": "dfe38b8619e59447e2ddfd798f0590c55c8e40471c5ee80deb59ab944445569e",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Data/Json/Basic.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "partial def compress",
+      "line": 167,
+      "project": "conleche",
+      "sha256": "9402526c6c73e54dfcfdb7c00b956fab8e13b5dabd201a1ede5341c7b4c9f2e3",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Data/Json/Printer.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "private def readModuleDataPartsOfMod",
+      "line": 2079,
+      "project": "conleche",
+      "sha256": "6c90105aecc4d28efe94cc9aef1704c284e7a748b28270b5f8513d2562331e43",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Environment.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "private def readIRPartsOfMod",
+      "line": 2094,
+      "project": "conleche",
+      "sha256": "6c90105aecc4d28efe94cc9aef1704c284e7a748b28270b5f8513d2562331e43",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Environment.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def findWithExt",
+      "line": 61,
+      "project": "conleche",
+      "sha256": "52cf9aa41a82db18d0d3c93bf6257d064f773af9e62b8b43be89ce1b0e00055f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def findModuleWithExt",
+      "line": 68,
+      "project": "conleche",
+      "sha256": "52cf9aa41a82db18d0d3c93bf6257d064f773af9e62b8b43be89ce1b0e00055f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def getBuiltinSearchPath",
+      "line": 95,
+      "project": "conleche",
+      "sha256": "52cf9aa41a82db18d0d3c93bf6257d064f773af9e62b8b43be89ce1b0e00055f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def initSearchPath (",
+      "line": 108,
+      "project": "conleche",
+      "sha256": "52cf9aa41a82db18d0d3c93bf6257d064f773af9e62b8b43be89ce1b0e00055f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "partial def findOLean",
+      "line": 117,
+      "project": "conleche",
+      "sha256": "52cf9aa41a82db18d0d3c93bf6257d064f773af9e62b8b43be89ce1b0e00055f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def mkBuildContext",
+      "line": 344,
+      "project": "conleche",
+      "sha256": "5fa858b9ced499937ef703e32db31fad00118ca4982bf8ad0e250c435ce5e08c",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Build/Run.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def CliM.run",
+      "line": 172,
+      "project": "conleche",
+      "sha256": "330d8ebde227bee7234892dabe2191fcd387c8d582559537baca1e207f9196d3",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def LakeOptions.mkLoadConfig",
+      "line": 131,
+      "project": "conleche",
+      "sha256": "330d8ebde227bee7234892dabe2191fcd387c8d582559537baca1e207f9196d3",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "protected def env",
+      "line": 1260,
+      "project": "conleche",
+      "sha256": "330d8ebde227bee7234892dabe2191fcd387c8d582559537baca1e207f9196d3",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def compute",
+      "line": 165,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def leanGithash",
+      "line": 230,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def vars",
+      "line": 308,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def leanSearchPath",
+      "line": 343,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public structure LeanInstall",
+      "line": 124,
+      "project": "conleche",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def LeanInstall.get",
+      "line": 272,
+      "project": "conleche",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def findLakeLeanJointHome?",
+      "line": 334,
+      "project": "conleche",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def findInstall?",
+      "line": 419,
+      "project": "conleche",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def LakeInstall.ofLean",
+      "line": 195,
+      "project": "conleche",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def augmentedLeanPath",
+      "line": 391,
+      "project": "conleche",
+      "sha256": "471bbb132cf3f04d2b0bb1f76ad5da1250781775cf412fd6c556d32ea9402cb9",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Workspace.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def augmentedEnvVars",
+      "line": 417,
+      "project": "conleche",
+      "sha256": "471bbb132cf3f04d2b0bb1f76ad5da1250781775cf412fd6c556d32ea9402cb9",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Workspace.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public structure LoadConfig",
+      "line": 21,
+      "project": "conleche",
+      "sha256": "7292223420baa665c49a71a022191bddf8507243e310161d10b52a83f3238e4b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Load/Config.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def configFileExists",
+      "line": 66,
+      "project": "conleche",
+      "sha256": "a4547c5fbe45bb7c38762dd8036f1897576599930d541b4121f4cb45808f63dd",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Load/Package.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def githash",
+      "line": 37,
+      "project": "conagua",
+      "sha256": "a7ce90ba918dac836302f761e2d3a21677523a6a87739e34200ccb6cafdccb50",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def versionStringCore",
+      "line": 48,
+      "project": "conagua",
+      "sha256": "a7ce90ba918dac836302f761e2d3a21677523a6a87739e34200ccb6cafdccb50",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "opaque Internal.isStage0",
+      "line": 86,
+      "project": "conagua",
+      "sha256": "a7ce90ba918dac836302f761e2d3a21677523a6a87739e34200ccb6cafdccb50",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "opaque Internal.hasLLVMBackend",
+      "line": 95,
+      "project": "conagua",
+      "sha256": "a7ce90ba918dac836302f761e2d3a21677523a6a87739e34200ccb6cafdccb50",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/Meta/Defs.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "structure StdioConfig",
+      "line": 1420,
+      "project": "conagua",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "structure SpawnArgs",
+      "line": 1434,
+      "project": "conagua",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "opaque getStdout",
+      "line": 748,
+      "project": "conagua",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "opaque getStdin",
+      "line": 742,
+      "project": "conagua",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "opaque getTarget",
+      "line": 60,
+      "project": "conagua",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/Platform.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def target",
+      "line": 65,
+      "project": "conagua",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/Platform.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def isLinux",
+      "line": 49,
+      "project": "conagua",
+      "sha256": "2c752365731e4f1e40fa9467fffc5f453f6d6b947441e6f9f908ce2e4d15b3c4",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/Platform.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getCFlags'",
+      "line": 28,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getCFlags (",
+      "line": 32,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getInternalCFlags",
+      "line": 39,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getLinkerFlags'",
+      "line": 49,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getLinkerFlags (",
+      "line": 53,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getInternalLinkerFlags",
+      "line": 60,
+      "project": "conagua",
+      "sha256": "8165b04c65176559e7850063c75ef02dbe86b3e2b28f2b73096d6ee3debd6e8b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Compiler/FFI.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def mkObj",
+      "line": 230,
+      "project": "conagua",
+      "sha256": "9027083aece2a809be88f27a46191aa54e16404985adc836d831c1aae042d025",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Data/Json/Basic.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "partial def compress",
+      "line": 167,
+      "project": "conagua",
+      "sha256": "9402526c6c73e54dfcfdb7c00b956fab8e13b5dabd201a1ede5341c7b4c9f2e3",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Data/Json/Printer.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "private def readModuleDataPartsOfMod",
+      "line": 2443,
+      "project": "conagua",
+      "sha256": "e7b97a029388b84c3f69c58e8df9e30064415e34a863781e1843e8c6c15e0e8f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Environment.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "private def readIRPartsOfMod",
+      "line": 2458,
+      "project": "conagua",
+      "sha256": "e7b97a029388b84c3f69c58e8df9e30064415e34a863781e1843e8c6c15e0e8f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Environment.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def findWithExt",
+      "line": 69,
+      "project": "conagua",
+      "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def findModuleWithExt",
+      "line": 73,
+      "project": "conagua",
+      "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def getBuiltinSearchPath",
+      "line": 100,
+      "project": "conagua",
+      "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def initSearchPath (",
+      "line": 113,
+      "project": "conagua",
+      "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "partial def findOLean",
+      "line": 138,
+      "project": "conagua",
+      "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def mkBuildContext",
+      "line": 344,
+      "project": "conagua",
+      "sha256": "5fa858b9ced499937ef703e32db31fad00118ca4982bf8ad0e250c435ce5e08c",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Build/Run.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def CliM.run",
+      "line": 175,
+      "project": "conagua",
+      "sha256": "318d2dc0d75dc1fdf07f392defc9a4768b97db2fc5588729fa5af39f9937c173",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def LakeOptions.mkLoadConfig",
+      "line": 134,
+      "project": "conagua",
+      "sha256": "318d2dc0d75dc1fdf07f392defc9a4768b97db2fc5588729fa5af39f9937c173",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "protected def env",
+      "line": 1275,
+      "project": "conagua",
+      "sha256": "318d2dc0d75dc1fdf07f392defc9a4768b97db2fc5588729fa5af39f9937c173",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/CLI/Main.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def compute",
+      "line": 165,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def leanGithash",
+      "line": 230,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def vars",
+      "line": 308,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def leanSearchPath",
+      "line": 343,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public structure LeanInstall",
+      "line": 124,
+      "project": "conagua",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def LeanInstall.get",
+      "line": 272,
+      "project": "conagua",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def findLakeLeanJointHome?",
+      "line": 334,
+      "project": "conagua",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def findInstall?",
+      "line": 419,
+      "project": "conagua",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def LakeInstall.ofLean",
+      "line": 195,
+      "project": "conagua",
+      "sha256": "fc5bc3094122fb0384c01cb4d70bf0bd0e84744ec340affadf04b09c88088277",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/InstallPath.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def augmentedLeanPath",
+      "line": 391,
+      "project": "conagua",
+      "sha256": "471bbb132cf3f04d2b0bb1f76ad5da1250781775cf412fd6c556d32ea9402cb9",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Workspace.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def augmentedEnvVars",
+      "line": 417,
+      "project": "conagua",
+      "sha256": "471bbb132cf3f04d2b0bb1f76ad5da1250781775cf412fd6c556d32ea9402cb9",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Workspace.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public structure LoadConfig",
+      "line": 21,
+      "project": "conagua",
+      "sha256": "7292223420baa665c49a71a022191bddf8507243e310161d10b52a83f3238e4b",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Load/Config.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def configFileExists",
+      "line": 66,
+      "project": "conagua",
+      "sha256": "a4547c5fbe45bb7c38762dd8036f1897576599930d541b4121f4cb45808f63dd",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Load/Package.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def OLeanLevel.adjustFileName",
+      "line": 1821,
+      "project": "conleche",
+      "sha256": "6c90105aecc4d28efe94cc9aef1704c284e7a748b28270b5f8513d2562331e43",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Environment.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def ImportArtifacts.oleanParts",
+      "line": 95,
+      "project": "conleche",
+      "sha256": "eff05a30636e084ecf7c52e4019a1f5497d48b5b023b73f0e979abde91d419a5",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Setup.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "def ImportArtifacts.irParts",
+      "line": 108,
+      "project": "conleche",
+      "sha256": "eff05a30636e084ecf7c52e4019a1f5497d48b5b023b73f0e979abde91d419a5",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Lean/Setup.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public structure Dynlib",
+      "line": 16,
+      "project": "conleche",
+      "sha256": "513eee708700cf537f7ca8d35987ef1c165b74163036132721221c546f5b2293",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Dynlib.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public instance : ToJson Dynlib",
+      "line": 42,
+      "project": "conleche",
+      "sha256": "513eee708700cf537f7ca8d35987ef1c165b74163036132721221c546f5b2293",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Dynlib.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def OLeanLevel.adjustFileName",
+      "line": 2167,
+      "project": "conagua",
+      "sha256": "e7b97a029388b84c3f69c58e8df9e30064415e34a863781e1843e8c6c15e0e8f",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Environment.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def ImportArtifacts.oleanParts",
+      "line": 95,
+      "project": "conagua",
+      "sha256": "eff05a30636e084ecf7c52e4019a1f5497d48b5b023b73f0e979abde91d419a5",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Setup.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "def ImportArtifacts.irParts",
+      "line": 108,
+      "project": "conagua",
+      "sha256": "eff05a30636e084ecf7c52e4019a1f5497d48b5b023b73f0e979abde91d419a5",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Setup.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public structure Dynlib",
+      "line": 16,
+      "project": "conagua",
+      "sha256": "513eee708700cf537f7ca8d35987ef1c165b74163036132721221c546f5b2293",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Dynlib.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public instance : ToJson Dynlib",
+      "line": 42,
+      "project": "conagua",
+      "sha256": "513eee708700cf537f7ca8d35987ef1c165b74163036132721221c546f5b2293",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Dynlib.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "cacheKey? := (\u2190 IO.getEnv \"LAKE_CACHE_KEY\").map (\u00b7.trimAscii.copy)",
+      "line": 180,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "(\"LAKE_CACHE_KEY\", env.cacheKey?),",
+      "line": 297,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "cacheArtifactEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_ARTIFACT_ENDPOINT\").map normalizeUrl",
+      "line": 181,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),",
+      "line": 298,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "cacheRevisionEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_REVISION_ENDPOINT\").map normalizeUrl",
+      "line": 182,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),",
+      "line": 299,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "cacheService? := (\u2190 IO.getEnv \"LAKE_CACHE_SERVICE\").map (.ofString \u00b7.trimAscii.copy)",
+      "line": 183,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),",
+      "line": 300,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "normalizeUrl url :=",
+      "line": 215,
+      "project": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "the names of environment variables. A `none`, causes the entry to be removed from the environment,",
+      "line": 1445,
+      "project": "conleche",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/Init/System/IO.lean"
+    },
+    {
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "definition": "public def sharedLibPathEnvVar : String :=",
+      "line": 35,
+      "project": "conleche",
+      "sha256": "5554ea1e678fbfde19414e6061158a2c6378b07a3482b8e0a582e39710778cee",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conleche/lake/Lake/Util/NativeLib.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "cacheKey? := (\u2190 IO.getEnv \"LAKE_CACHE_KEY\").map (\u00b7.trimAscii.copy)",
+      "line": 180,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "(\"LAKE_CACHE_KEY\", env.cacheKey?),",
+      "line": 297,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "cacheArtifactEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_ARTIFACT_ENDPOINT\").map normalizeUrl",
+      "line": 181,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),",
+      "line": 298,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "cacheRevisionEndpoint? := (\u2190 IO.getEnv \"LAKE_CACHE_REVISION_ENDPOINT\").map normalizeUrl",
+      "line": 182,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),",
+      "line": 299,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "cacheService? := (\u2190 IO.getEnv \"LAKE_CACHE_SERVICE\").map (.ofString \u00b7.trimAscii.copy)",
+      "line": 183,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),",
+      "line": 300,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "normalizeUrl url :=",
+      "line": 215,
+      "project": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Config/Env.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "the names of environment variables. A `none`, causes the entry to be removed from the environment,",
+      "line": 1445,
+      "project": "conagua",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean"
+    },
+    {
+      "commit": "c260aee449e6bda694d253413ba713249803b4cb",
+      "definition": "public def sharedLibPathEnvVar : String :=",
+      "line": 35,
+      "project": "conagua",
+      "sha256": "5554ea1e678fbfde19414e6061158a2c6378b07a3482b8e0a582e39710778cee",
+      "snapshot": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/lake/Lake/Util/NativeLib.lean"
+    }
+  ],
+  "source_to_observation_boundary": {
+    "does_not_establish": [
+      "source-to-binary compiler correctness",
+      "complete monitoring of transient loads/processes",
+      "all modules actually imported or their theorem assumptions",
+      "setup/trace/artifact/fixture/compiler/ABI/ISA acceptance"
+    ],
+    "requires_actual_authentication": [
+      "runtime values and primitive backend capability",
+      "selected full installation and external native providers",
+      "actual default/stage/control filesystem frames",
+      "later workspace-augmented paths and shadowing absence"
+    ],
+    "source_establishes": [
+      "public API and primitive result types; opaque values remain unobserved",
+      "collocated installation/override algorithms",
+      "ordered FFI flag construction",
+      "config-free Lake env branch and assignment projection",
+      "ordered import search and companion loading rules"
+    ]
+  },
+  "superseded_v1_inputs": {
+    "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md": {
+      "bytes": 19533,
+      "path": "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md",
+      "sha256": "8110b69c0e93dc74a0f76415f2d35e838f0ae548422ce9e64e5abe1f4af2ecc2"
+    },
+    "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/manifest.json": {
+      "bytes": 1599,
+      "path": "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/manifest.json",
+      "sha256": "775e5b0c6a31e7c26304eab0ee238ba92f372d2832fb2644d24912637a0ae58c"
+    },
+    "verification/cloud/evidence/native-tool-observer-interface-v1/manifest.json": {
+      "bytes": 9859,
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/manifest.json",
+      "sha256": "24d68326794955187d947ebec345ae9e4b91e1dff964bbdb1b3f123ba2288fd6"
+    },
+    "verification/cloud/native-tool-observer-independent-design-review-v1.json": {
+      "bytes": 7311,
+      "path": "verification/cloud/native-tool-observer-independent-design-review-v1.json",
+      "sha256": "c8054091915636c04c40649bb245a969fe48892972e558bf943e2d96734f8e2a"
+    },
+    "verification/cloud/native-tool-observer-interface-design-v1.json": {
+      "bytes": 55829,
+      "path": "verification/cloud/native-tool-observer-interface-design-v1.json",
+      "sha256": "e596b94cfec869687d3f44a6cdce047beff47dff79ce9543c6c28ed46b87f77d"
+    },
+    "verification/cloud/native-tool-observer-root-design-disposition-v1.json": {
+      "bytes": 18789,
+      "path": "verification/cloud/native-tool-observer-root-design-disposition-v1.json",
+      "sha256": "53a041358a286c0071202819e1ece1973a9ba73706fbfe94378b17839a2e3c22"
+    }
+  }
+}
