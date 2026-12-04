@@ -1,0 +1,62 @@
+{
+  "actual_main_or_static32_or_native_evidence_read": false,
+  "actual_static32_clearance": false,
+  "author_manifest_sha256": "13646744a1e4eb55b912f77c1d01aae2ac090883f5c2a8526650d45206f12ebb",
+  "blocker": {
+    "counterexample": "Verify an isolated command once, alter its source, output object or executable without changing any recorded receipt/hash, and invoke verify_step with the shared cache. All three mutations are accepted. The same unchanged receipt with a fresh cache rejects each changed artifact. The full verifier never freshly checks these cached paths before returning.",
+    "counterexamples": [
+      {
+        "cached_late_change_accepted": true,
+        "field": "source",
+        "same_receipt_fresh_check_rejected": true
+      },
+      {
+        "cached_late_change_accepted": true,
+        "field": "output",
+        "same_receipt_fresh_check_rejected": true
+      },
+      {
+        "cached_late_change_accepted": true,
+        "field": "exe",
+        "same_receipt_fresh_check_rejected": true
+      }
+    ],
+    "impact": "Successful return need not establish that the source/object/executable bytes still match the verified chain. Do not use010a for actual static32 acceptance.",
+    "location": "verify_static32_result checked_files cache across all38 verify_step calls; no terminal fresh artifact/control/evidence rehash",
+    "requested_correction": "Separately named auditor preserving010a. Bind and freshly recheck all source/object/tool/helper/control/result/receipt/raw-evidence paths and selected lexical-path identities at termination, with isolated late-mutation regressions. Frozen producer and shared helpers remain unchanged."
+  },
+  "candidate_sha256": "010a500d70242e67695bc348cd8d7f40924651b8e31f0b7d40084c7b3d2cfb0f",
+  "frozen_candidate_or_helper_modified": false,
+  "full_port_complete": false,
+  "independent_extra_resource_checks": [
+    "Parent memory.high establishes stricter headroom and raw arithmetic tampering is rejected.",
+    "A live-sample OOM increment is rejected even if the final snapshot is unchanged."
+  ],
+  "plan_sha256": "1652bf0ad4339cef0a97b359fa3cd08ecd61eaeaee4ea802d71c995fa7c67e3f",
+  "predecessor_auditor_sha256": "1324fe0a439fe7f7ac47b3869ddd65bc65de74ec8f34108d028535ba23d2b4a5",
+  "producer_sha256": "14a6cdb9e1c90d07eb51cb0bcb5389f8152d3ac2b803772d0cf155b8ae290445",
+  "proof_acceptance": false,
+  "real_proof_process_or_lock_used": false,
+  "recorded_utc": "2026-12-04T02:39:58.108527+00:00",
+  "reviewed_strengths": [
+    "Frozen14a6 producer,1324 predecessor auditor and1652 plan are required. Exact predecessor result, ledger, independent review and runtime receipt are bound through producer constants.",
+    "All38 commands are reconstructed from exact32 source selections and fresh ordered namespace scopes; staged sources and growing prior-object/toolchain input maps must match requests and receipts.",
+    "Pinned ML/parser checks all137 exact export names/order/conclusions and empty export hypotheses/free variables, same-process prior ledger, ordered3axioms/34rewrites/prior-definition-tail, registered prior types/constants and measured definition delta. State-definition free variables are recorded rather than falsely required empty.",
+    "Resource checks recompute conservative min(host available, every finite visible memory.max/high remainder), cap+reserve admission, live RSS/reserve/time, ancestry/OOM and exact peak/min summaries. Final hash-time elapsed and memory are correctly excluded from live cap/minimum, and zero live samples remain valid for short commands.",
+    "Scope is only32 mathematical units after prefix210 (prospective242); reconstructed namespaces are not historical argv recovery, registry446 identity, stage2 or full-port completion."
+  ],
+  "reviewer": "/root/runner_review",
+  "schema": "hol_static32_completed_auditor_independent_source_review_v1",
+  "status": "blocked_late_cached_artifact_mutation_not_rechecked",
+  "test_evidence": {
+    "author_tests": 46,
+    "diagnostic_sha256": "3c2b235b279d127e47bcb86b0cd31f71119976365a1039cca1c70ee7afa5c2e8",
+    "errors": 0,
+    "failures": 0,
+    "independent_tests": 3,
+    "test_harness_sha256": "45c79a94a29985344bb3c7723227ec4148f5b5a294a04ed9783b4b545db50d72",
+    "test_log_sha256": "6d584469257f996d1b374ad3e59d3bb92be005b38cd722dfd95238b87eb8b1b0",
+    "total": 49
+  },
+  "tests_sha256": "82e74cbda439c56bb81c7905339cdac9ce3771cd0eded00d4742b24bba68d0eb"
+}
