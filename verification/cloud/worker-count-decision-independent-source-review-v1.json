@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T01:44:21.257108+00:00",
+  "reviewer": "/root/obligation_audit",
+  "status": "source_scope_and_complete_map_review_cleared_actual_elaboration_pending",
+  "review_script_sha256": "f16de2d694de76e70232d88182671b80bda602ab9674a392215b4d16645d70a8",
+  "frozen_inputs": {
+    "rocq/SourceSchedulerQueueActorHeldReadValue.v": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8",
+    "rocq/SourceParallelWorkerCountDecision.v": "d5f6baa2457b9172882bef98ac017ed4fc899f49e563fa924986ba8919ab7544",
+    "verification/cloud/worker-count-decision-linux-dependencies-v1.json": "d0183f0177fa05493a193d3650a05b1631c3efae68cb9980d340fc2c1ea543c0",
+    "verification/cloud/worker-count-decision-linux-source-pins-v1.json": "455c14fe3bd5098358bf73c2bf3cc2e56a7eb7cf268d8693b004abf0319dcea2",
+    "verification/cloud/worker-count-decision-source-preparation-v1.json": "0006809ed147bd4e50a60e6c5b30fd659d21253a30c7315e346074d367bd0e56",
+    "verification/cloud/worker-held-count-continuation-linux-dependencies-v1.json": "7b347f9d77d69fac97f517c0ea3292d72ed625c9c2904e17ac4ebcafae7cef14",
+    "verification/cloud/worker-held-count-continuation-linux-source-pins-v1.json": "e9d4130c1964597bc350387acd43512b8599040acba39c1b346142d657e9221f",
+    "verification/logs/rocq-parallel-worker-claim-machine-closure-checkpoint.json": "e1dc5419c741e412f9c1c0631de22b3559946065bd3634b541bb48f346cdec7d",
+    "verification/cloud/rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c"
+  },
+  "module_count": 1722,
+  "import_edges": 19662,
+  "independent_dependency_regeneration_equal": true,
+  "previous1717_rows_and_pins_unchanged": true,
+  "historical_prerequisites": 1715,
+  "historical_main4440_sources_rehashed_unchanged": true,
+  "all_reviewed_files_unchanged_at_finish": true,
+  "reviewed_file_count": 4455,
+  "reviewed_file_map_sha256": "86a70fa5a5baf7c32e6cb99cdb815b2843f5f6f5762c9255596b0a3cd553bb8b",
+  "statements": {
+    "SourceSchedulerQueueActorHeldReadValue": [
+      "Theorem no_writer hash base gate ds jobs s:L.Invariant V who hash base gate ds jobs s->\n W.Safe nat unit None(L.ref V(L.runtime V s)).",
+      "Theorem read_event hash base gate ds jobs s caller raw event:\n L.Invariant V who hash base gate ds jobs s->\n P.tick caller(L.ref V(L.runtime V s))=Some(raw,event)->\n VRead.ReadEvent nat unit(value(L.runtime V s))event.",
+      "Lemma observed_control s raw event out number:\n VRead.ReadEvent nat unit number event->N.observe_count s raw event=Some out->N.control out=N.control s.",
+      "Theorem value_one hash base gate ds jobs before after:L.Step V who before after->\n L.Invariant V who hash base gate ds jobs before->value(L.runtime V after)=value(L.runtime V before).",
+      "Theorem coherent_one hash base gate ds jobs before after:L.Step V who before after->\n L.Invariant V who hash base gate ds jobs before->Coherent before->Coherent after.",
+      "Theorem coherent_history hash base gate ds jobs n before after:L.Runs V who n before after->\n L.Invariant V who hash base gate ds jobs before->Coherent before->Coherent after.",
+      "Theorem value_history hash base gate ds jobs n before after:L.Runs V who n before after->\n L.Invariant V who hash base gate ds jobs before->value(L.runtime V after)=value(L.runtime V before).",
+      "Theorem returned_current hash base gate ds jobs n q out answer:\n L.Invariant V who hash base gate ds jobs(L.mkState V q L.ReadyRead)->\n L.Runs V who n(L.mkState V q L.ReadyRead)(L.mkState V out(L.DoneRead answer))->\n answer=value out /\\ value out=value q /\\ P.Good answer(L.ref V out).",
+      "Theorem idle_size hash base gate ds jobs s:L.Invariant V who hash base gate ds jobs s->\n value(L.runtime V s)=SourceTreeCore.size(C.tree(K.queue(N.control(E.raw V(L.runtime V s)))))."
+    ],
+    "SourceParallelWorkerCountDecision": [
+      "Lemma zero_operation value:operation value=O.Wait<->value=0.",
+      "Lemma nonzero_operation value:operation value=O.Release<->value<>0.",
+      "Theorem allowed hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n O.Allowed(operation value)(X.raw Packet(W.scheduler s)).",
+      "Theorem action hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n O.run(operation value)who(B.mutex s)=Some(released s value).",
+      "Theorem enabled hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n P.threads(S.reference s)who=P.Returned(inl false)->\n P.threads(L.ref Packet(W.scheduler s))who=P.Returned(inl value)->\n Step(F.state s(F.Reading(L.DoneRead value)))(next s value).",
+      "Theorem after_valid hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n Valid hash base gate ds jobs(W.scheduler(runtime(next s value))).",
+      "Theorem after_fields s value:\n F.Frames s(runtime(next s value)) /\\\n B.count_reference(runtime(next s value))=B.count_reference s /\\\n V.value Packet(W.scheduler(runtime(next s value)))=V.value Packet(W.scheduler s) /\\\n M.owner(B.mutex(runtime(next s value)))=None /\\\n M.threads(B.mutex(runtime(next s value)))who=thread_after value.",
+      "Theorem ambient hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n SourceSchedulerQueueActorAmbientExecution.Step Packet hash base gate ds jobs\n  (W.scheduler s)(W.scheduler(runtime(next s value))).",
+      "Theorem complete_decision s:\n L.Invariant Packet who hash base gate ds jobs(L.mkState Packet(W.scheduler s)L.ReadyRead)->\n P.threads(S.reference s)who=P.Returned(inl false)->exists n queue value,\n n<=9 /\\\n F.Runs who ds hash base gate jobs sharedId noMark n(F.state s(F.Reading L.ReadyRead))\n  (F.state(E.with_queue s queue)(F.Reading(L.DoneRead value))) /\\\n Resources hash base gate ds jobs(E.with_queue s queue)value /\\\n value=V.value Packet queue /\\\n value=SourceTreeCore.size(D.tree(K.queue(N.control(X.raw Packet queue)))) /\\\n P.Good value(L.ref Packet queue) /\\\n P.threads(L.ref Packet queue)who=P.Returned(inl value) /\\\n Step(F.state(E.with_queue s queue)(F.Reading(L.DoneRead value)))(next(E.with_queue s queue)value) /\\\n Valid hash base gate ds jobs(W.scheduler(runtime(next(E.with_queue s queue)value))).",
+      "Theorem caller s value:Resources hash base gate ds jobs s value->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common s)(W.common(runtime(next s value))).",
+      "Theorem initialized_decision stride programs actors s birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s who=Some(W.task birth(W.WaitBoundary timing low high))->\n exists requested,M.begin who(B.mutex s)=Some requested /\\\n forall acquired,M.acquire who requested=Some acquired->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n (answer=false->exists n queue value before,\n  5+length events+n+1<=20 /\\\n  F.Runs who ds hash base gate jobs sharedId noMark(5+length events+n)\n   (F.embed(E.state s E.OldPrefix))(F.state before(F.Reading(L.DoneRead value))) /\\\n  W.scheduler before=queue /\\ value=V.value Packet queue /\\\n  value=SourceTreeCore.size(D.tree(K.queue(N.control(X.raw Packet queue)))) /\\\n  P.Good value(L.ref Packet queue) /\\\n  P.threads(S.reference before)who=P.Returned(inl false) /\\\n  P.threads(L.ref Packet queue)who=P.Returned(inl value) /\\\n  W.workers before who=Some(W.task birth(W.WaitBoundary timing low high)) /\\\n  Step(F.state before(F.Reading(L.DoneRead value)))(next before value) /\\\n  Valid hash base gate ds jobs(W.scheduler(runtime(next before value))))."
+    ]
+  },
+  "held_read_value_findings": [
+    "no_writer projects the count-reference Safe predicate from existing Q/shared validity. Existing transaction=None and Related derive active=None through L.inactive, which reduces count_permit to None. It assumes neither no-writer permission nor an unoccupied/occupied physical cell.",
+    "read_event applies the existing ReadOnlyValue.tick theorem to Good(current staged count) and derived Safe None. Any caller's actual tick can only be Silent or Read of that value: modify and swap releases are excluded.",
+    "observed_control and value_one preserve the entire staged control across allowed count observations; all other held-read steps leave the staged count definitionally unchanged.",
+    "Coherent is history-derived. A successful fresh H.Get invocation installs WaitingGet and eliminates the stale Returned case. During each actual tick, ReplyEvent.tick classifies a retained reply as old, actual Read, or Swap; induction handles old, readonly value handles Read, and SafeNone excludes Swap.",
+    "Actual resume consumes the physical Returned reply; phase finish retains its proven value. coherent_history and value_history induct over genuine L.Runs and use L.one to restore the unchanged invariant at each step.",
+    "returned_current derives answer=current staged count, unchanged staged value from entry, and P.Good(answer) at exit from ReadyRead-to-DoneRead history. It does not assert cell=Some(answer): another reader may hold the cell.",
+    "idle_size derives staged count=tree size from existing raw lock Valid and L.inactive. It does not supply a current-count equality as a premise."
+  ],
+  "decision_findings": [
+    "The modeled branch tests the physically retained nat reply with eqb 0, conditional on the physically retained false stop reply. The Step constructor requires the actual O.run result and imposes no fabricated current-count or resulting-state equality.",
+    "Resources retains the existing DoneRead invariant. action derives owner=Some who and Held from that invariant, then reduces the actual M.wait/M.unlock definitions to M.leave Sleeping/Released. allowed independently derives active=None for both operations.",
+    "after_valid uses actual idle-mutex preservation for Q.Valid and Quiet and the returned caller's ordinary active protocol. after_fields preserves outer Frames, count reference and staged value, sets owner=None, and records exactly Sleeping on zero or Released on nonzero.",
+    "ambient and caller project the chosen real primitive through the existing queue and promise-caller semantics. Concrete with_mutex preserves the routing records, so no endpoint equivalence premise is introduced.",
+    "complete_decision constructs a genuine fresh L.complete history of at most nine steps, invokes returned_current and idle_size on that history, and then constructs exactly one enabled wait-entry/unlock primitive.",
+    "initialized_decision starts from a single initialized old W history at WaitBoundary, derives the request and consumes conditional actual acquisition, then composes the actual ordered stop history and held-count history. With false stop reply it constructs at most twenty modeled steps including one decision primitive, retaining both replies and the original task origin. It does not assume a completed count endpoint."
+  ],
+  "upstream": {
+    "commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+    "path": "/workspace/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+    "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "lines": [
+      562,
+      563,
+      564
+    ],
+    "scope": "false second stop reply; fresh held deferredN read and retained-value comparison; atomic wait entry on zero or immediate unlock on nonzero"
+  },
+  "limitations": [
+    "Source review only: no coqdep, elaboration, compilation, kernel check or assumptions audit has been run for these drafts by this reviewer.",
+    "Conditional successful mutex acquisition and a constructed finite modeled schedule are required. No arbitrary scheduling, acquisition fairness or wakeup fairness is proved.",
+    "SleepEntered is atomic release-and-register-as-sleeping only. No wake, reacquisition, wait return, post-wait unlock or recursive nextReady completion is covered.",
+    "The true-stop branch remains the earlier unlock-entry boundary; the new initialized theorem describes the false-stop branch only.",
+    "Separate new phases preserve the old WaitBoundary as origin. No all-old-worker-invariants theorem, foreign outer-PC mapping, native reference/condition-variable identity, platform refinement or complete upstream correspondence is claimed."
+  ],
+  "proof_tools_launched": false,
+  "proof_lock_acquired": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

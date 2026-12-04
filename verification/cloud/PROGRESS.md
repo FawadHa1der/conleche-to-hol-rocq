@@ -172,12 +172,18 @@ module has compiled. A third independently reviewed draft,
 `SourceSchedulerQueueActorHeldReadPhases.v`, adds a faithful five-phase held
 count-read interval with a constructive bounded completion proof. Its new
 three-target plan contains 1,715 modules; it too remains uncompiled.
-The exact three-target fresh replay is now running in
+The exact three-target fresh replay stopped in
 `/workspace/.proof-native/worker-held-count-phases-linux-fresh-v1`, using the
 frozen `rocq_fresh.py`, 12 GiB/300-second compiler limits, 16 GiB/3,600-second
 kernel limits and a 7 GiB reserve. Admission measured 28,916,826,112 bytes of
-cgroup headroom and 44,952,272,896 bytes of free disk. Inspect the durable result
-before claiming acceptance. Two subsequent source-reviewed drafts,
+cgroup headroom and 44,952,272,896 bytes of free disk. Root collected outer exit
+one. After 269 successful compiles, `SourceSchedulerQueueActorHeldReadPhases.v`
+failed at line 181 because `rewrite At in Active` did not normalize a runtime
+projection. The failing command used 1,532,555,264 bytes sampled group RSS in
+8.14 seconds; this was a proof-tactic failure within its limits. No final kernel
+audit ran. Preserve the original build unchanged; a tactic-only repair and a
+separate certificate for the closed successful subset are being prepared.
+Two subsequent source-reviewed drafts,
 `SourceParallelWorkerWaitEntryPhases.v` and
 `SourceParallelWorkerHeldCountContinuation.v`, add ordered acquisition/second
 stop-read entry and lift physical count steps into the same combined runtime.

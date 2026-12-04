@@ -1,0 +1,72 @@
+{
+  "combined_targets": [
+    "SourceParallelWorkerStopAvailability",
+    "SourceParallelWorkerQueueMutexAvailability",
+    "SourceSchedulerQueueActorHeldReadPhases",
+    "SourceParallelWorkerWaitEntryPhases",
+    "SourceParallelWorkerHeldCountContinuation",
+    "SourceSchedulerQueueActorHeldReadValue",
+    "SourceParallelWorkerCountDecision"
+  ],
+  "compiler_attempted": false,
+  "constructive_bound": "At most20 modeled steps from the initialized old WaitBoundary through ordered entry, fresh count completion and one wait-entry/unlock primitive, conditional on actual successful mutex acquisition.",
+  "coqdep_attempted": false,
+  "decision_scope": "Test the retained source reply. Derive actual M.wait releasing ownership/registering Sleeping on zero, or actual M.unlock/Released on nonzero. Keep Q.Valid/Quiet and foreign active protocol; no whole operation endpoint is a premise.",
+  "dependency_plan_sha256": "d0183f0177fa05493a193d3650a05b1631c3efae68cb9980d340fc2c1ea543c0",
+  "full_port_complete": false,
+  "historical_checkpoint_sha256": "e1dc5419c741e412f9c1c0631de22b3559946065bd3634b541bb48f346cdec7d",
+  "historical_main_sources_rehashed_unchanged": 4440,
+  "historical_prerequisite_source_matches": 1715,
+  "import_edges": 19662,
+  "initial_gap": "Static DoneRead invariant plus retained Returned count does not by itself correlate stale reply with current count; Good constrains the cell or current holder, not all historical Returned replies.",
+  "kernel_attempted": false,
+  "limitations": [
+    "SleepEntered is atomic wait entry only, not a returned condition wait.",
+    "No wake, reacquisition, post-wait unlock, recursive StopBegin or whole nextReady completion.",
+    "No acquisition fairness, wakeup fairness, arbitrary foreign scheduler interleaving or foreign outer-PC mapping.",
+    "Separate new PCs retain old WaitBoundary as origin; preservation of every old worker invariant is not claimed.",
+    "No native condition variable/ref identity, hardware/platform refinement, full source correspondence or final audit.",
+    "Source parser/review is not actual coqdep, elaboration, assumptions audit or recursive kernel acceptance."
+  ],
+  "module_count": 1722,
+  "new_derived_fact": "Actual fresh held-read history: inactive raw transaction derives Safe None, forbids count writers, preserves staged count, and derives retained reply=current staged value and tree size. Physical cell may be None while another reader holds it.",
+  "preparation_script_sha256": "c97c6343e066cbfcd73e805f021d1dd6a8568a91d4d400fe6356ef6415804984",
+  "previous_plan_rows_unchanged": 1717,
+  "previous_plan_sha256": "7b347f9d77d69fac97f517c0ea3292d72ed625c9c2904e17ac4ebcafae7cef14",
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-04T01:41:41.320572+00:00",
+  "schema": 1,
+  "source_dependency_helper_sha256": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+  "source_only_modules": {
+    "SourceParallelWorkerCountDecision": "d5f6baa2457b9172882bef98ac017ed4fc899f49e563fa924986ba8919ab7544",
+    "SourceParallelWorkerHeldCountContinuation": "04a55ea5df393ed66f7dfe41279627c03a91113c0ef601479540db724fb99d95",
+    "SourceParallelWorkerQueueMutexAvailability": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+    "SourceParallelWorkerStopAvailability": "484c1340ebb6fd1d82b784ed52c9390412b71e0ce6b08349e988321beb7db3cb",
+    "SourceParallelWorkerWaitEntryPhases": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+    "SourceSchedulerQueueActorHeldReadPhases": "a29f248cf38160b0f02708430e76fe36fe33ab62e56818168e4d895eced24f64",
+    "SourceSchedulerQueueActorHeldReadValue": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8"
+  },
+  "source_pins_sha256": "455c14fe3bd5098358bf73c2bf3cc2e56a7eb7cf268d8693b004abf0319dcea2",
+  "sources": {
+    "SourceParallelWorkerCountDecision": {
+      "lines": 211,
+      "path": "rocq/SourceParallelWorkerCountDecision.v",
+      "proof_qed_pairs": 11,
+      "sha256": "d5f6baa2457b9172882bef98ac017ed4fc899f49e563fa924986ba8919ab7544"
+    },
+    "SourceSchedulerQueueActorHeldReadValue": {
+      "lines": 136,
+      "path": "rocq/SourceSchedulerQueueActorHeldReadValue.v",
+      "proof_qed_pairs": 9,
+      "sha256": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8"
+    }
+  },
+  "status": "frozen_source_only_pending_independent_review_and_compilation",
+  "upstream_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+  "upstream_lines": [
+    562,
+    563,
+    564
+  ],
+  "upstream_source_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+}
