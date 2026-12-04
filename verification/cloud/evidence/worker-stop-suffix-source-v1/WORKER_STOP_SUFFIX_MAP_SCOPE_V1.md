@@ -1,0 +1,11 @@
+# Stop suffix complete source map V1
+
+This source-only package extends the frozen 1732-module notification-transport map to 1736 modules and 19979 import edges. It appends the four already-reviewed stop-suffix modules, in order, without changing any prior target or order entry.
+
+Exactly one existing row changes: `SourceParallelWorkerQueueMutexAvailability` moves from `fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4` to `a0cd01bf4a4a17b8cb6295ea0b54e0ad6cb5cf764c511c9fc7e44f239466f4da`. Its path and imports are unchanged. Root applied that proof-only normalization after preserving the failed Main generation; the application and unchanged statements/definitions are recorded in `worker-queue-mutex-availability-repair-root-source-review-v1.json`. This package reads that source review and the repaired repository source, not the failed build artifacts.
+
+All other 1731 prior rows and pins remain exact. The separate 628-module promotion map and its source bytes remain unchanged. Earlier plans, source snapshots and the draft source freeze remain preserved. The draft freeze's map pause is historical: root subsequently authorized this separate complete map with the explicit repaired-row exception. No prior receipt or map was revised to conceal that change.
+
+The four additive modules and all 76 statements retain their independently reviewed source hashes. Their bounded scope and remaining mathematical/source-control gaps are unchanged from `WORKER_STOP_SUFFIX_SOURCE_SCOPE_V1.md`. In particular, logical suffix-entry fit is not an actual commit/catch/report execution edge; `Next` does not implement optional cleanup; and the extended held-entry runtime does not establish the missing old `C.Step` or old whole-worker recurrence.
+
+This is provisional source dependency analysis. No coqdep, compiler, kernel, proof lock, actual Main/native artifact access, certificate issuance, origin chaining or launch occurred. There is no accepted failed-prefix certificate. `ready=false`, `proof_acceptance=false`, and `full_port_complete=false` remain explicit. Any future execution requires a separately reviewed concrete origin, launch policy and actual whole-closure dependency/kernel checks.

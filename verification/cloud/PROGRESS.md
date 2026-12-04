@@ -257,8 +257,12 @@ targets compiled; no final kernel ran. The entire failed generation and all
 `evidence/worker-count-decision-main-failure-v1/archive-manifest.json`, archive
 SHA256 `b8d4cc78325b2f375dfc9fd94f491fdf2559fcae33c61cffc76046e690968e1c`.
 No successful-Main audit, reusable-origin certificate or correspondence
-acceptance is derived from this failure. A minimal proof-only repair is under
-source review; final additive source-map freezing is paused.
+acceptance is derived from this failure. The minimal proof-only repair passed
+independent and root source review and was applied only after preservation.
+Its source SHA256 is `a0cd01bf4a4a17b8cb6295ea0b54e0ad6cb5cf764c511c9fc7e44f239466f4da`.
+It explicitly presents the existing caller invariant before rewriting; all
+statements and outside-proof text are unchanged. The later 1,736-module map
+records this sole prior-row exception; no failed-prefix certificate exists.
 The additive `SourceParallelWorkerWaitResumePhases.v` draft passed independent
 and root source review. Its 16 proofs connect explicit wake/notification, actual
 successful reacquisition and derived unlock to the next stop-test boundary.
@@ -304,7 +308,7 @@ files and 34 controls were archived and read back before edits. A minimal
 selector-normalization repair and complete v4 maps preserve all six allocator
 statements. Independent and root source reviews passed, including complete
 589/623 maps and the whole failure archive. The 589-module v4 launch remains
-preserved and unexecuted. The queued fresh 628-module closure includes those
+preserved and unexecuted. The fresh 628-module closure includes those
 repaired copy proofs, string-query transport, exact successful `pi_nstr`
 copy/save/clear/intern/restore decomposition, and physical reflag transport.
 All 626/628 sources passed independent and root source review. Reflagging
@@ -313,8 +317,18 @@ retaining both tables; it does not claim NWF or scratch reset. The independently
 reviewed launch uses only original partial583, with 577 reused objects and 51
 fresh compilations, followed by a whole628 recursive kernel under unchanged
 4 GiB/300-second compilation, 4 GiB/3600-second kernel and 7 GiB reserve.
-See `name-physical-reflag-root-launch-plan-v1.json`. Actual execution and kernel
-acceptance remain required.
+Actual v1 stopped with collected outer exit 1 at module 619:
+`AguaLArenaPoolCopy0Loop.v:23` parsed `[2]` as `list Z`, but `Call` requires
+`list nat`. Its 618 completed markers comprise 577 certified reused objects and
+41 new compiles, including the repaired allocator and both reflag modules.
+No final kernel ran. The whole attempt and all 628 original sources were
+archived and read back (`evidence/name-physical-reflag-failure-v1/`, archive
+SHA256 `87beb5ab44282f24ab2a8bab0a95bf3de62bbd52752cf5340680198ad0c07a2c`).
+After preservation, the root applied `[2%nat]` and six explicit `Datatypes.S`
+qualifications across three files. Two definition texts, one theorem-premise
+text and four proof lines change; textual identity or accepted elaboration of
+the old ill-typed source is not claimed. A separate complete 628-module v2
+map/launch candidate is under independent review and remains unexecuted.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its
@@ -385,11 +399,11 @@ metadata and reduced observed cgroup usage from 9,891,209,216 to 5,503,303,680
 bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
 The same advice was repeated after the independent audit's bulk reads, again
 preserving every original file signature; see the separately named v2 receipt.
-The con-agua default build has not run. Its exact frozen second-phase command
-is queued after the currently running 628-module pool/reflag closure and HOL
-static32. It precedes another long Rocq closure.
-See `native-conagua-root-serial-launch-plan-v1.json`; admission still requires
-23 GiB of actual memory headroom and 20 GiB free disk immediately before launch.
+The con-agua default build started at 2026-12-04T06:27:20Z using the unchanged
+frozen second-phase command. Actual admission measured 26,938,331,136 bytes of
+memory headroom and 41,174,474,752 bytes free disk, exceeding the unchanged
+23 GiB and 20 GiB requirements. Root session 2970 owns the active serial job;
+no result is claimed. See `evidence/native-conagua-default-actual-launch-v1/`.
 
 ## Reviewed follow-on work and remaining control boundary
 
@@ -449,9 +463,18 @@ phases, and their enclosing source entry remain separate gaps. The two additive
 transport modules now passed independent and root source review: 52 proof
 scripts, eight public interfaces and a complete 1,732-module source map with
 19,910 import edges. No notification theorem has compiled or passed a kernel
-check. A separate main stop-suffix design is being prepared; it must use new
-main-specific fits rather than assume the old all-actor invariant through main
-lock or Swap phases.
+check. Four separate stop-suffix modules now passed independent and root source
+review: 76 proposed proofs and a complete 1,736-module map with 19,979 edges.
+They keep actor 0 absent from the worker table, use main-specific queue/Swap
+fits, preserve all sixteen worker rules during the explicit stop suffix, and
+transport actual notifyAll across the whole task table. Old invariants are
+recovered only in compatible phases. Logical entry fit is not an actual
+commit/catch/report entry edge; cleanup after `Next` remains open, and the
+projection targets the extended held-entry runtime. The map preserves every
+old row except the exact reviewed QueueMutexAvailability repair. Separate
+Pool edits are recorded in an additive cross-lane note and affect no Main row.
+See `worker-stop-suffix-root-source-review-v1.json`; no new launch or origin
+certificate is authorized by source review.
 See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
 `WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
 

@@ -1,0 +1,704 @@
+{
+  "actual_Main_or_execution_artifacts_accessed": false,
+  "blocking_findings": [],
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "direct_source_imports": {
+    "SourceParallelRefinedMainQueueInvariant": [
+      "SourceDeferredConcurrentRefs",
+      "SourceParallelRefinedQueueCore",
+      "SourceParallelRefinedQueueCountInvariant",
+      "SourceParallelWorkerClaimMachine",
+      "SourceParallelWorkerRefinedFoundation",
+      "SourceSchedulerDeferredLock",
+      "SourceSchedulerIdleMutexActions",
+      "SourceSchedulerIdleMutexFacts",
+      "SourceSchedulerMutex",
+      "SourceSchedulerMutexCallerFrames",
+      "SourceSchedulerQueueActorCallerProtocol",
+      "SourceSchedulerQueueActorExecution",
+      "SourceSchedulerQueueActorHeldReadInterference",
+      "SourceSchedulerQueueActorHeldReadPhases",
+      "SourceSchedulerQueueActorHeldReadValue",
+      "SourceSchedulerQueueActorIdleMutex",
+      "SourceSchedulerQueueActorIdleRead",
+      "SourceSchedulerQueueActorState",
+      "SourceSchedulerRawDeferredState",
+      "SourceTypedRefHistory",
+      "SourceTypedRefProtocol",
+      "SourceTypedRefThreadFrames"
+    ],
+    "SourceParallelRefinedStopWorkerFrames": [
+      "SourceParallelRefinedStopInvariant",
+      "SourceParallelWorkerClaimMachine",
+      "SourceParallelWorkerRefinedFoundation",
+      "SourceTypedRefAwait",
+      "SourceTypedRefGetCall",
+      "SourceTypedRefHistory",
+      "SourceTypedRefProtocol",
+      "SourceTypedRefThreadFrames"
+    ],
+    "SourceParallelWorkerStopSuffix": [
+      "SourceParallelCallerMachine",
+      "SourceParallelInstallSpawnPrefix",
+      "SourceParallelInstallTaskOrigins",
+      "SourceParallelRefinedMainQueueInvariant",
+      "SourceParallelRefinedNotificationTransport",
+      "SourceParallelRefinedStopInvariant",
+      "SourceParallelRefinedStopWorkerFrames",
+      "SourceParallelTaskRegistration",
+      "SourceParallelWorkerClaimMachine",
+      "SourceParallelWorkerRefinedFoundation",
+      "SourceSchedulerMutex",
+      "SourceTypedRefGetCall",
+      "SourceTypedRefHistory",
+      "SourceTypedRefProtocol"
+    ],
+    "SourceParallelWorkerStopSuffixInvariant": [
+      "SourceDeferredBase",
+      "SourceParallelCallerMachine",
+      "SourceParallelHeldEntryRuntime",
+      "SourceParallelRefinedMainQueueInvariant",
+      "SourceParallelRefinedNotificationTransport",
+      "SourceParallelRefinedQueueCore",
+      "SourceParallelRefinedQueueCountInvariant",
+      "SourceParallelRefinedStopInvariant",
+      "SourceParallelRefinedStopWorkerFrames",
+      "SourceParallelWorkerClaimMachine",
+      "SourceParallelWorkerRefinedFoundation",
+      "SourceParallelWorkerStopSuffix",
+      "SourceParallelWorkerWaitEntryPhases",
+      "SourceSchedulerIdleMutexActions",
+      "SourceSchedulerIdleMutexFacts",
+      "SourceSchedulerMutex",
+      "SourceSchedulerMutexCallerFrames",
+      "SourceSchedulerQueueActorExecution",
+      "SourceSchedulerQueueActorIdleMutex",
+      "SourceSchedulerQueueActorState",
+      "SourceTypedRefGetCall",
+      "SourceTypedRefHistory",
+      "SourceTypedRefProtocol",
+      "SourceTypedRefThreadFrames",
+      "Syntax"
+    ]
+  },
+  "execution_authorization": false,
+  "final_complete_map_freeze_deferred": true,
+  "full_port_complete": false,
+  "independence": "Reviewer authored only MainQueueInvariant21 proofs; parent independently reviewed it in1a804b03. Reviewer independently read in full all55 proofs of the other3 parent-authored modules. This record does not represent self-review as independent.",
+  "independent_helper_review_sha256": "1a804b035f6f7bae37c91e5e9a49436b4d917ec27bc8707c6b2bdc9430fa57fb",
+  "independently_reviewed_parent_statements": 55,
+  "input_files_rehashed_before_and_after": 45,
+  "input_sha256": {
+    "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredBase.v": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredConcurrentRefs.v": "7db66185ec04c8196764062dec793d12d6240a5d12cf14252231c0cb7241361d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCallerMachine.v": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelHeldEntryRuntime.v": "7548a7f8c81a237223d95d8831b4c363718b7b0a3efb03ee588d386743e398f3",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallSpawnPrefix.v": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallTaskOrigins.v": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedMainQueueInvariant.v": "6d6276d4e75b17682c93feb6a74ebda50b91e59b7df2615a6432eaf5ed11ef22",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedNotificationTransport.v": "7d64ad36fa0be3e82eea00e21bf46f859c68d34ba23c7b832f53e3e53b950d46",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCore.v": "1566b041e2c31cd6a2dcdc875e60f3f13989ed7a59314870d0493ee39bb9bf5c",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCountInvariant.v": "59a766fd3b33dee77505956bfc3e0bb73bd940f7efc092e7c9c8e16235468544",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopInvariant.v": "fce43e41f24d35f10cf3efb581514a66fc18736d27ad70be7840f26836c3106e",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopWorkerFrames.v": "c505614ec2efe7c975e80b8130f805a1bb3b77de5457d9b877b56973cf042ee9",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelTaskRegistration.v": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v": "50a02d9d10d55b6d65f960bfa5bdf2ba3916ca12b615fb59d568cb77fc443669",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerRefinedFoundation.v": "d757ca16717ccbc3231bbf42156f20ed39eee84f15049c4187141201e8993828",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffix.v": "704418882aaf4373c9573e195776bc39ef378dfd156d7ad918c9ba9868252233",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffixInvariant.v": "34fe9b7f42221ff55f401c7b353eb4fadd80b07a2fdd0aeb24c3b3c387313648",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredLock.v": "081d5d255d2cecc2126acfb1026608b013a96c5f013e644c8ed0c562a6059296",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexActions.v": "26e582af14bb42f8fe31f92bab5c16f09b9af86277dcb9b02d73be2c659ba457",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexFacts.v": "188706719b0a15da20a76e9b8fa8fd9e4ed5b6aea012436e4914c29da58774df",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutex.v": "32025c299565250d74988ee3f6052cf40d71330e642d6ebe35e6835ad6ab6e31",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexCallerFrames.v": "d94fa8d697be02ba9c6d616186fe8cd1ba3524ee5fa1ed62a703aedcb5e8a68b",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallerProtocol.v": "67e50ccc97fc601500a868ea6cd1667129049ce41caa74144bb334fa9d12d3b4",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorExecution.v": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadInterference.v": "a068a4c21202d8e3c57505fe536434457185900f1e7f28a98d7b4a9ed5976948",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadPhases.v": "9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadValue.v": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleMutex.v": "6b759ff6762222cc51c8f346344904ea1b9d4bbf532f7d59b08d9ed8e3f5430d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleRead.v": "cef9e49e796b23593e894e6e2a6fd9418d4232fc9ad7a59ea1df43c3badbf667",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorState.v": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerRawDeferredState.v": "341de9ec43b4edc4731c02c2f1196f6246904420678f0df95cb9c703f41e1c25",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefAwait.v": "3413da65b8389d8a85961abfe3e59c66bbd30878f577d0009f03918836838b7e",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefGetCall.v": "d8f2870dca73b439303b539e72d92a1a50ba95ecd170de4d87f0d63263ad003f",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefHistory.v": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefProtocol.v": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefThreadFrames.v": "0515adadda937433f9fef437aa35e94db11ac8a5295f8d1302114cacc0b27594",
+    "/workspace/conleche-to-hol-rocq/rocq/Syntax.v": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+    "/workspace/conleche-to-hol-rocq/verification/check_rocq_tokens.py": "eb92c10bb2233c5dd36796d3477439803778d0d7ff87203725630e83e33294e0",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/WORKER_REFINED_STOP_SUFFIX_DESIGN_V1.md": "29ac1c3bc3daff93141ea8581a2d691949b64ad343513021b91d650110bfe844",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-worker-refined-stop-suffix-source-v1.py": "438d7fa3b0e75eb0d86bee29bc74dda1cd2a876d22e1e7cf077a3ae9a1058e8d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-notification-transport-independent-source-review-v1.json": "44fd4f9d2d6b38b785d3f1b083506bd720d64d0e837411b200c7424fdf62a3a7",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-independent-source-design-review-v1.json": "194be75ef02d44b006d5d05a5e89522846ac860f30f20fa8aafad3cded9defa5",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-root-source-design-review-v1.json": "11ccf8dd62a00c237b42c83c2f0703a2a1c1e5ad0455c5e8f6a73cfe3c2555b1",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-stop-suffix-main-queue-parent-source-review-v1.json": "1a804b035f6f7bae37c91e5e9a49436b4d917ec27bc8707c6b2bdc9430fa57fb"
+  },
+  "kernel_executed": false,
+  "lexical_and_delimiter_checks_passed": true,
+  "limits": [
+    "Next precedes actual optional promise cleanup/return; Site and resolveAll remain data, with real call-site consistency and main readiness obligations deferred to future entry proof.",
+    "No liveness, eventual acquisition, no-lost-wake, future absence of sleepers, full worker recurrence, native synchronization identity or full-port correspondence accepted.",
+    "All4 modules are uncompiled source proposals. Lexical/delimiter/source-signature checks do not establish ordinary elaboration or kernel validity.",
+    "Complete source-map freeze/reconstruction explicitly deferred under root direction pending the separately preserved Main failure/repair. This review does not claim current whole1732/628 closure identity after that repair."
+  ],
+  "new_source_map_generated": false,
+  "old_source_or_evidence_modified": false,
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proof_source_findings": [
+    "StopWorkerFrames preserves the exact nonzero pending-Get/Available classifier over all16 frozen rules, never treating main WaitingSwap true as Get. Worker main-thread frames use actual nonzero invoke/tick identity.",
+    "Get tick event classification allows only Silent/Read and uses actual P.refinement for unchanged logical value. Swap bool/unit state types are explicit; blocked Silent derives missing cell and identical state; successful actual Swapped event derives true cell, real old reply and Good true.",
+    "Suffix state contains one common runtime and authoritative table. lift copies actual R.Step output only in the worker constructor; immutable prefix/origins/drain and main absence are proved from concrete resource/other-actor lemmas.",
+    "Exactly7 main primitive constructors plus one nonzero frozen-worker lift exist. Set/lock/acquire/unlock/notify control is literal; no completed call, arbitrary foreign callback, fake worker0, entry transition or cleanup constructor is added.",
+    "Main queue fit always has Returned; actor0 Free/Acquiring/Held mode is preserved separately. Main request/acquire/unlock derive exact primitive conditions; release Allowed follows from acquired Protected, and acquire derives inactive/noTxn from physical validity.",
+    "All8 preservation cases retain generalized MQ/SW fits and phase-sensitive StopValue. Main actual swap frames workers historical false replies without changing them to true. Worker Gets preserve logical Goodtrue while physical cell may be empty.",
+    "Old G is recovered only with Free mode and old S only outside SetPending. NotifyAll uses both projections at the correct PC, invokes exact all-worker transport, retains main absence, and proves immediate pointwise wake effects/owner frame.",
+    "entry_fit is pure fit construction from old invariants/Good/absence. initialized_entry_fit derives those from actual W prefix and R histories with original source-origin/Future machinery retained; neither theorem proves that real commit/catch/report reached stopWorkers.",
+    "Reference history records actual H.Step observations. Extended runtime history requires Valid for the actual idle release guard and uses HE.Step for held entry; no whole old C.Step/W.Step recurrence is asserted.",
+    "Two pre-freeze lift_valid tactic lines were normalized to retain the view_lift rewrite site. Exact prior-draft hash1969cbc0 reconstructed; all26 invariant-module statements and all nonproof bytes unchanged."
+  ],
+  "ready": false,
+  "recorded_utc": "2026-12-04T06:14:54.445059+00:00",
+  "resolved_input_paths": {
+    "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredBase.v": "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredBase.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredConcurrentRefs.v": "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredConcurrentRefs.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCallerMachine.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCallerMachine.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelHeldEntryRuntime.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelHeldEntryRuntime.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallSpawnPrefix.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallSpawnPrefix.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallTaskOrigins.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallTaskOrigins.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedMainQueueInvariant.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedMainQueueInvariant.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedNotificationTransport.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedNotificationTransport.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCore.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCore.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCountInvariant.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCountInvariant.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopInvariant.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopInvariant.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopWorkerFrames.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopWorkerFrames.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelTaskRegistration.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelTaskRegistration.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerRefinedFoundation.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerRefinedFoundation.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffix.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffix.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffixInvariant.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopSuffixInvariant.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredLock.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredLock.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexActions.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexActions.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexFacts.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexFacts.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutex.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutex.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexCallerFrames.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexCallerFrames.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallerProtocol.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallerProtocol.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorExecution.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorExecution.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadInterference.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadInterference.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadPhases.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadPhases.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadValue.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadValue.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleMutex.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleMutex.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleRead.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleRead.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorState.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorState.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerRawDeferredState.v": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerRawDeferredState.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefAwait.v": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefAwait.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefGetCall.v": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefGetCall.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefHistory.v": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefHistory.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefProtocol.v": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefProtocol.v",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefThreadFrames.v": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefThreadFrames.v",
+    "/workspace/conleche-to-hol-rocq/rocq/Syntax.v": "/workspace/conleche-to-hol-rocq/rocq/Syntax.v",
+    "/workspace/conleche-to-hol-rocq/verification/check_rocq_tokens.py": "/workspace/conleche-to-hol-rocq/verification/check_rocq_tokens.py",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/WORKER_REFINED_STOP_SUFFIX_DESIGN_V1.md": "/workspace/conleche-to-hol-rocq/verification/cloud/WORKER_REFINED_STOP_SUFFIX_DESIGN_V1.md",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-worker-refined-stop-suffix-source-v1.py": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-worker-refined-stop-suffix-source-v1.py",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-notification-transport-independent-source-review-v1.json": "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-notification-transport-independent-source-review-v1.json",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-independent-source-design-review-v1.json": "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-independent-source-design-review-v1.json",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-root-source-design-review-v1.json": "/workspace/conleche-to-hol-rocq/verification/cloud/worker-refined-stop-suffix-root-source-design-review-v1.json",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-stop-suffix-main-queue-parent-source-review-v1.json": "/workspace/conleche-to-hol-rocq/verification/cloud/worker-stop-suffix-main-queue-parent-source-review-v1.json"
+  },
+  "reviewer": "/root/obligation_audit/queue_count_peer",
+  "schema": "worker_refined_stop_suffix_independent_source_review_v1",
+  "source_scope_review_pass": true,
+  "source_statement_anchors": {
+    "SourceParallelRefinedMainQueueInvariant": [
+      {
+        "line": 53,
+        "name": "absent",
+        "sha256": "fcc60b806ac12137b4ee9cb29ae2aba6fe236a0c286401534faad232529d798e",
+        "statement": "Lemma absent mode hash base gate ds jobs s:Valid mode hash base gate ds jobs s->R.tasks s 0=None."
+      },
+      {
+        "line": 55,
+        "name": "core",
+        "sha256": "2ee856a9012c089b9ef72a44c9f2f0b99eef37d8d27ea259e6139ae105842c29",
+        "statement": "Lemma core mode hash base gate ds jobs s:Valid mode hash base gate ds jobs s->G.Core hash base gate ds jobs s."
+      },
+      {
+        "line": 57,
+        "name": "workers",
+        "sha256": "529f29bfc08f7d461e69b77b9fcaafab23f1addb291c7d2a6a87256be3e6b749",
+        "statement": "Lemma workers mode hash base gate ds jobs s:Valid mode hash base gate ds jobs s->\n forall actor,actor<>0->G.TaskFit s actor."
+      },
+      {
+        "line": 60,
+        "name": "returned",
+        "sha256": "2ea74d8b07ad9485656383044248b59f9fbf427405501e4f1ae96abbd44df1d0",
+        "statement": "Lemma returned mode hash base gate ds jobs s:Valid mode hash base gate ds jobs s->G.Returned s 0."
+      },
+      {
+        "line": 62,
+        "name": "phase",
+        "sha256": "f76218bc5959addd46600b571f7aafc493c974915b580ab50f8fe2bd8e0e136f",
+        "statement": "Lemma phase mode hash base gate ds jobs s:Valid mode hash base gate ds jobs s->PhaseFit mode s."
+      },
+      {
+        "line": 65,
+        "name": "mutex_valid",
+        "sha256": "748e2d9837ed0266d5e47c8ed2e96569e86e59d6bde39ca944bd5f6e2047f9bc",
+        "statement": "Theorem mutex_valid mode hash base gate ds jobs s:\n Valid mode hash base gate ds jobs s->M.Valid(R.mutex s)."
+      },
+      {
+        "line": 68,
+        "name": "held_owner",
+        "sha256": "fa5d83a882f4e4301b7f102d39f253b9c562f34363948b9d8a1f6520c49fca49",
+        "statement": "Theorem held_owner mode hash base gate ds jobs s actor:\n Valid mode hash base gate ds jobs s->G.Protected s actor->M.owner(R.mutex s)=Some actor."
+      },
+      {
+        "line": 71,
+        "name": "held_unique",
+        "sha256": "c5de642db997b7715a853b52c59b945941d33ed01a3606efa5d202a366189390",
+        "statement": "Theorem held_unique mode hash base gate ds jobs s first second:\n Valid mode hash base gate ds jobs s->G.Protected s first->G.Protected s second->first=second."
+      },
+      {
+        "line": 81,
+        "name": "local_cases",
+        "sha256": "2aecffa498848a2d01215e6a0b7d9da38875254860ff37f803ad108a671a1339",
+        "statement": "Lemma local_cases mode hash base gate ds jobs s observer:\n Valid mode hash base gate ds jobs s->G.Returned s observer \\/\n CP.Valid Packet observer(R.queue s) \\/ exists pc,G.HeldRead s observer pc."
+      },
+      {
+        "line": 89,
+        "name": "held_invariant",
+        "sha256": "ee96fb677e12a70aecdcc1b4ee29fb01caa57c2d94da5a9892380838b178ff88",
+        "statement": "Lemma held_invariant mode hash base gate ds jobs s actor pc:\n Valid mode hash base gate ds jobs s->G.HeldRead s actor pc->\n L.Invariant Packet actor hash base gate ds jobs(L.mkState Packet(R.queue s)pc)."
+      },
+      {
+        "line": 106,
+        "name": "selected_read",
+        "sha256": "7aabc4cc0017539dae846ed3e843b4fc0945c27114aef9edf6738aa37e28e5f5",
+        "statement": "Theorem selected_read mode hash base gate ds jobs s actor birth timing low high pc:\n Valid mode hash base gate ds jobs s->actor<>0->\n R.tasks s actor=Some(R.task birth(R.Idle timing low high(R.HeldCount pc)))->\n L.Invariant Packet actor hash base gate ds jobs(L.mkState Packet(R.queue s)pc) /\\\n V.Coherent Packet actor(L.mkState Packet(R.queue s)pc) /\\\n I.Retained Packet actor(L.mkState Packet(R.queue s)pc) /\\ G.FalseStop s actor."
+      },
+      {
+        "line": 119,
+        "name": "actor_basic",
+        "sha256": "05f9e99a0197aab592a42fe456a0f92ab4c60c49425e7702d04d8fd178604b32",
+        "statement": "Lemma actor_basic before after observer:G.ActorFrame before after observer->G.BasicFrame before after observer."
+      },
+      {
+        "line": 121,
+        "name": "phase_frame",
+        "sha256": "a699f792101e3ea335bdbab359b26d5e7fca7fbc04b98aac59035f0db76ffa1e",
+        "statement": "Lemma phase_frame mode before after:G.BasicFrame before after 0->PhaseFit mode before->PhaseFit mode after."
+      },
+      {
+        "line": 132,
+        "name": "main_frame",
+        "sha256": "c1fa0d0b91f2f9038a80b0c2e4f221667de452fbf4de325f1f3e05de6d6dba97",
+        "statement": "Theorem main_frame before actor after:R.Step before actor after->actor<>0->G.BasicFrame before after 0."
+      },
+      {
+        "line": 169,
+        "name": "count_held_after",
+        "sha256": "320534eb321588d665b84e5c2dc481d184c27b7dac7f89d7d75e2f4c6413cfdb",
+        "statement": "Lemma count_held_after mode hash base gate ds jobs s reader pc ticker raw event next:\n Valid mode hash base gate ds jobs s->G.HeldRead s reader pc->\n T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->\n N.observe_count(X.raw Packet(R.queue s))raw event=Some next->\n G.HeldRead(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))reader pc."
+      },
+      {
+        "line": 182,
+        "name": "count_workers",
+        "sha256": "46c0abda933228672b29abf1679bdabf24775b0e6de64675bf0e88da8cef50f0",
+        "statement": "Lemma count_workers mode hash base gate ds jobs s ticker raw event next:\n Valid mode hash base gate ds jobs s->T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->\n N.observe_count(X.raw Packet(R.queue s))raw event=Some next->\n forall observer,observer<>0->\n G.TaskFit(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))observer."
+      },
+      {
+        "line": 192,
+        "name": "updated_workers",
+        "sha256": "01079a14396433d5befba3f4d43c9364c928c6d9cc7b55424e6f4833bb74defa",
+        "statement": "Lemma updated_workers mode hash base gate ds jobs s actor task runtime:\n Valid mode hash base gate ds jobs s->\n G.PCFit(R.updated s actor task runtime)actor(R.taskPC task)->\n (forall observer,observer<>actor->G.ActorFrame s(R.updated s actor task runtime)observer)->\n forall observer,observer<>0->G.TaskFit(R.updated s actor task runtime)observer."
+      },
+      {
+        "line": 203,
+        "name": "worker_fits",
+        "sha256": "4cbc056b2ec8ace9aec25f2df2a60cc148b44c3e467871176e38e4038aa21eed",
+        "statement": "Theorem worker_fits mode hash base gate ds jobs before actor after:\n R.Step before actor after->actor<>0->Valid mode hash base gate ds jobs before->\n forall observer,observer<>0->G.TaskFit after observer."
+      },
+      {
+        "line": 292,
+        "name": "worker_one",
+        "sha256": "c5f0b7209674177576675e20e1879209b03ca57a6e7fdce23c880eec5e8a1ae4",
+        "statement": "Theorem worker_one mode hash base gate ds jobs before actor after:\n R.Step before actor after->actor<>0->Valid mode hash base gate ds jobs before->\n Valid mode hash base gate ds jobs after."
+      },
+      {
+        "line": 306,
+        "name": "free_projection",
+        "sha256": "54c6b42630c047138bb832e342314f49610422b0857a9599e4d7d437480e9770",
+        "statement": "Theorem free_projection hash base gate ds jobs s:\n Valid FreeMain hash base gate ds jobs s->G.Invariant hash base gate ds jobs s."
+      },
+      {
+        "line": 315,
+        "name": "embedded_free",
+        "sha256": "19600c626150d6cebad72433fafabb0d513cb491d95b45bbaac66132051d2c4c",
+        "statement": "Theorem embedded_free hash base gate ds jobs s:\n G.Invariant hash base gate ds jobs s->R.tasks s 0=None->Valid FreeMain hash base gate ds jobs s."
+      }
+    ],
+    "SourceParallelRefinedStopWorkerFrames": [
+      {
+        "line": 22,
+        "name": "common_frame",
+        "sha256": "50a11f1fe3645ee78bd21b5a92626123ecdb249bb85c9d14c6fc4e5f06c55eba",
+        "statement": "Lemma common_frame s runtime:R.ref(R.common_changed s runtime)=R.ref s->\n Workers s->Workers(R.common_changed s runtime)."
+      },
+      {
+        "line": 25,
+        "name": "updated",
+        "sha256": "7b30efa1c69d1fa95d37a6362b4012b18ac5e06c0b9c5c55ffcad05ef08c4e20",
+        "statement": "Lemma updated s actor t runtime:Workers s->\n S.Required(S.pending(R.taskPC t))(R.ref(R.updated s actor t runtime))actor->\n (forall observer,observer<>actor->P.threads(R.ref(R.updated s actor t runtime))observer=P.threads(R.ref s)observer)->\n Workers(R.updated s actor t runtime)."
+      },
+      {
+        "line": 36,
+        "name": "unchanged_kind",
+        "sha256": "303c9534e527064aced75e6fe65013954d5a13a354f0ceed1f32190792c0bd26",
+        "statement": "Lemma unchanged_kind s actor old next runtime:actor<>0->R.tasks s actor=Some old->Workers s->\n S.pending(R.taskPC old)=S.pending(R.taskPC next)->R.ref(R.updated s actor next runtime)=R.ref s->\n Workers(R.updated s actor next runtime)."
+      },
+      {
+        "line": 43,
+        "name": "invoked",
+        "sha256": "db648411186071768064ce3fda693b23b54e78a940ee1bd9dbe040aaea4792d4",
+        "statement": "Lemma invoked s actor t runtime raw:Workers s->S.pending(R.taskPC t)=true->\n H.invoke bool unit actor H.Get(R.ref s)=Some raw->R.ref(R.updated s actor t runtime)=raw->\n Workers(R.updated s actor t runtime)."
+      },
+      {
+        "line": 51,
+        "name": "returned",
+        "sha256": "0f9dd37c1d024785c7d941174964abc721825412b06369fbfdcf3df84c0e457c",
+        "statement": "Lemma returned s actor t runtime answer:Workers s->S.pending(R.taskPC t)=false->\n P.threads(R.ref(R.updated s actor t runtime))actor=P.Returned(inl answer)->\n (forall observer,observer<>actor->P.threads(R.ref(R.updated s actor t runtime))observer=P.threads(R.ref s)observer)->\n Workers(R.updated s actor t runtime)."
+      },
+      {
+        "line": 59,
+        "name": "tick",
+        "sha256": "73c3467a2802b3f4b9a48b17e0b55a2a898f4bd5964e3cdc4f9fbf3494d893bd",
+        "statement": "Lemma tick s actor t raw event:actor<>0->R.tasks s actor=Some t->R.StopPending(R.taskPC t)->\n P.tick actor(R.ref s)=Some(raw,event)->Workers s->Workers(R.common_changed s(W.stopped(R.common s)raw))."
+      },
+      {
+        "line": 71,
+        "name": "worker_classified",
+        "sha256": "b61d5746a8f6c3851454b52f7cf7c51bf6f310faf7ea003979df54ed514182ab",
+        "statement": "Theorem worker_classified before actor after:R.Step before actor after->actor<>0->Workers before->Workers after."
+      },
+      {
+        "line": 108,
+        "name": "worker_main_thread",
+        "sha256": "45d249a99ba8a860925fcccc0f7f21e0433ff8b26020b1b5fb211c51c0e5f0f8",
+        "statement": "Theorem worker_main_thread before actor after:R.Step before actor after->actor<>0->\n P.threads(R.ref after)0=P.threads(R.ref before)0."
+      },
+      {
+        "line": 117,
+        "name": "get_tick_event",
+        "sha256": "38862664d873420d0c4fe942101261fa84e71d1f46a8de701e6efeba4911efa3",
+        "statement": "Lemma get_tick_event raw actor out event:A.Fits bool unit(A.Get bool unit)(P.threads raw actor)->\n P.tick actor raw=Some(out,event)->event=P.Silent \\/ exists value,event=P.Read actor value."
+      },
+      {
+        "line": 125,
+        "name": "get_tick_good",
+        "sha256": "25d7d010d9ea3ecb124d92da0d991b283c630ff5b8fbf156c8fc8a5e1606a001",
+        "statement": "Lemma get_tick_good value raw actor out event:A.Fits bool unit(A.Get bool unit)(P.threads raw actor)->\n P.Good value raw->P.tick actor raw=Some(out,event)->P.Good value out."
+      },
+      {
+        "line": 133,
+        "name": "worker_good",
+        "sha256": "3213c34871b8da3941ebdd1697d8be7bb693759a488f971ab02959c4ab21bd21",
+        "statement": "Theorem worker_good value before actor after:R.Step before actor after->P.Good value(R.ref before)->P.Good value(R.ref after)."
+      },
+      {
+        "line": 141,
+        "name": "main_invoke",
+        "sha256": "912b6000ba935de50735c3d7e62a7481b652cfa1ebd47af6407af72c4991a477",
+        "statement": "Theorem main_invoke s raw:H.invoke bool unit 0(H.Swap true)(R.ref s)=Some raw->Workers s->\n Workers(R.common_changed s(W.stopped(R.common s)raw))."
+      },
+      {
+        "line": 148,
+        "name": "main_tick",
+        "sha256": "fe0da04fb6f81fbe49c5636d0fd83659618b041b15158eedc52c51c5a1ce7877",
+        "statement": "Theorem main_tick s raw event:P.tick 0(R.ref s)=Some(raw,event)->Workers s->\n Workers(R.common_changed s(W.stopped(R.common s)raw))."
+      },
+      {
+        "line": 155,
+        "name": "swap_blocked",
+        "sha256": "0ec3ef0a8575a06213ed7196e33ebd3f173e341ea1032c86cce00d28ccd57f8c",
+        "statement": "Theorem swap_blocked(raw out:P.State bool unit):P.threads raw 0=P.WaitingSwap true->\n P.tick 0 raw=Some(out,P.Silent)->P.cell raw=None /\\ out=raw."
+      },
+      {
+        "line": 161,
+        "name": "swap_written",
+        "sha256": "283cafc8c8e73447730faa3c8f95be82f763686224fc712dc11638b21ab944be",
+        "statement": "Theorem swap_written(raw out:P.State bool unit)old:P.threads raw 0=P.WaitingSwap true->\n P.tick 0 raw=Some(out,P.Swapped 0 old true)->\n P.cell out=Some true /\\ P.threads out 0=P.Returned(inl old)."
+      },
+      {
+        "line": 168,
+        "name": "swap_good",
+        "sha256": "b0ed59ef3dc1e75808fc77c623be6620b279091bf409d6f13e5957914e13fc4f",
+        "statement": "Theorem swap_good value(raw out:P.State bool unit)old:P.Good value raw->\n P.tick 0 raw=Some(out,P.Swapped 0 old true)->P.Good true out."
+      }
+    ],
+    "SourceParallelWorkerStopSuffix": [
+      {
+        "line": 56,
+        "name": "view_lift",
+        "sha256": "5756f3b8d598fa33e4eeaf07a4ec70b641b1179935e29e1638a4bff8d843a8e7",
+        "statement": "Lemma view_lift s out next:view(lift s out next)=out."
+      },
+      {
+        "line": 58,
+        "name": "initial_view",
+        "sha256": "3050a1f5925b01a8124e9ef65a7a881cfa18c31711c238c2e63c2adc76c9ff41",
+        "statement": "Lemma initial_view old cleanup caller:view(at_set_begin old cleanup caller)=old."
+      },
+      {
+        "line": 60,
+        "name": "stopped_view",
+        "sha256": "59386a4b0de7b67323c389eb0c8d27d640ae838f3d1502703733c6eb0c84c8de",
+        "statement": "Lemma stopped_view s raw next:view(stopped s raw next)=R.common_changed(view s)(W.stopped(common s)raw)."
+      },
+      {
+        "line": 62,
+        "name": "mutexed_view",
+        "sha256": "302db84b9148d392f47cf72d45b893c52e2f5d9e28418cbaeb2d4c2d6541b5fb",
+        "statement": "Lemma mutexed_view s raw next:view(mutexed s raw next)=R.common_changed(view s)(R.mutex_common(view s)raw)."
+      },
+      {
+        "line": 64,
+        "name": "notified_view",
+        "sha256": "1ed9b9107427d987e86db80293119aa30781b1aa67ee08ced36c34ffea0ad1bf",
+        "statement": "Lemma notified_view s:view(notified s)=NT.wake_all_state(view s)."
+      },
+      {
+        "line": 66,
+        "name": "stopped_ref",
+        "sha256": "9a6be391a867cd3d1b86c2bc3f152b6406388a6fe843166773c2503ab9e17eb9",
+        "statement": "Lemma stopped_ref s raw next:ref(stopped s raw next)=raw."
+      },
+      {
+        "line": 68,
+        "name": "mutexed_ref",
+        "sha256": "852c6296444db4eb38c5bbf3007559b99ff22be29b8136042e84934dbdef9317",
+        "statement": "Lemma mutexed_ref s raw next:ref(mutexed s raw next)=ref s."
+      },
+      {
+        "line": 70,
+        "name": "notified_ref",
+        "sha256": "7633453cc1bd97cb9f756e7aa682e046e93a173dccf5e0c8084a8e900f4e8720",
+        "statement": "Lemma notified_ref s:ref(notified s)=ref s."
+      },
+      {
+        "line": 92,
+        "name": "step_resources",
+        "sha256": "585ac5b2241a5305c06291a96abb9417d1943b999c685c24da27a25434cab987",
+        "statement": "Theorem step_resources before actor after:Step before actor after->\n resolveAll after=resolveAll before /\\ site after=site before /\\\n origins after=origins before /\\ drainRef after=drainRef before /\\ prefixMain after=prefixMain before."
+      },
+      {
+        "line": 101,
+        "name": "worker_main_absent",
+        "sha256": "92a0d41237204619e81fe4202f87c2434ab630f6985b9bed0ad007fad1fa0335",
+        "statement": "Theorem worker_main_absent s actor out:tasks s 0=None->actor<>0->R.Step(view s)actor out->\n tasks(lift s out(pc s))0=None."
+      },
+      {
+        "line": 107,
+        "name": "reference_projection",
+        "sha256": "565b1c2c5088c0f611d8b5976fceef66291ebaeebe3dcf69e640c44bb9565331",
+        "statement": "Theorem reference_projection before actor after:Step before actor after->\n ref after=ref before \\/ exists event,H.Step bool unit(ref before)event(ref after)."
+      },
+      {
+        "line": 122,
+        "name": "reference_history",
+        "sha256": "5e88380d8cb451062fcbd4bf86d76ff808877782b281338d07824c23003a30e1",
+        "statement": "Theorem reference_history before actors after:Runs before actors after->\n exists events,H.Runs bool unit(ref before)events(ref after)."
+      },
+      {
+        "line": 131,
+        "name": "reference_observations",
+        "sha256": "c57a771b170de9601757fb383f5ec9339639246782f538000d6a5fb26aee6f4b",
+        "statement": "Theorem reference_observations before actors after value:Runs before actors after->P.Good value(ref before)->\n exists events last,H.Runs bool unit(ref before)events(ref after) /\\\n H.Observations bool unit value events last /\\ P.Good last(ref after)."
+      }
+    ],
+    "SourceParallelWorkerStopSuffixInvariant": [
+      {
+        "line": 45,
+        "name": "stopped_queue",
+        "sha256": "3917ccf2526845e3e1985da1725f2ba4b5c47219df89a059f592aef6071774fe",
+        "statement": "Lemma stopped_queue mode hash base gate ds jobs before raw:\n MQ.Valid mode hash base gate ds jobs before->\n (forall observer,observer<>0->P.threads raw observer=P.threads(R.ref before)observer)->\n MQ.Valid mode hash base gate ds jobs(R.common_changed before(W.stopped(R.common before)raw))."
+      },
+      {
+        "line": 61,
+        "name": "main_mutex",
+        "sha256": "de80c85eb21b65377ed82b2fe1bbbf6173d11f558ae1fffbfd4a2f45bd2043b4",
+        "statement": "Lemma main_mutex beforemode aftermode hash base gate ds jobs before operation mutex:\n MQ.Valid beforemode hash base gate ds jobs before->\n IA.Allowed operation(X.raw Packet(R.queue before))->IA.run operation 0(R.mutex before)=Some mutex->\n (forall observer,observer<>0->M.threads mutex observer=M.threads(R.mutex before)observer)->\n MQ.PhaseFit aftermode(R.common_changed before(R.mutex_common before mutex))->\n MQ.Valid aftermode hash base gate ds jobs(R.common_changed before(R.mutex_common before mutex))."
+      },
+      {
+        "line": 78,
+        "name": "stop_available",
+        "sha256": "6617bfdc908e234c6540be0943f20efeea96c7a04e1e3f9ff19172b7a4a357af",
+        "statement": "Lemma stop_available s:SS.MainStop s->SS.pc s<>SS.SetPending->Get.Available bool unit 0(SS.ref s)."
+      },
+      {
+        "line": 80,
+        "name": "stop_written",
+        "sha256": "d40b4756fad235d2c728512f39005e4f6358156231f6a2731563045ff14e193a",
+        "statement": "Lemma stop_written s:SS.StopValue s->SS.pc s<>SS.SetBegin->SS.pc s<>SS.SetPending->P.Good true(SS.ref s)."
+      },
+      {
+        "line": 82,
+        "name": "lift_valid",
+        "sha256": "446cb5f42b68e92905416a2054dfc47038fb34824ddd19c5cd3bc4f7a84def00",
+        "statement": "Lemma lift_valid hash base gate ds jobs s out next:\n MQ.Valid(SS.mode next)hash base gate ds jobs out->SW.Workers out->\n (match next with SS.SetPending=>P.threads(R.ref out)0=P.WaitingSwap true|_=>Get.Available bool unit 0(R.ref out)end)->\n (exists value,P.Good value(R.ref out))->\n (next<>SS.SetBegin->next<>SS.SetPending->P.Good true(R.ref out))->\n SS.Valid hash base gate ds jobs(SS.lift s out next)."
+      },
+      {
+        "line": 95,
+        "name": "old_queue_projection",
+        "sha256": "388de215771af5c13b98ec9e5c3fece571efd9b607fdf704bbb5d74ba4254c4b",
+        "statement": "Theorem old_queue_projection hash base gate ds jobs s:\n SS.Valid hash base gate ds jobs s->SS.mode(SS.pc s)=MQ.FreeMain->G.Invariant hash base gate ds jobs(SS.view s)."
+      },
+      {
+        "line": 98,
+        "name": "old_stop_projection",
+        "sha256": "c4a1844b06ec5a23f5753bfd1db98462b1a71987c6a3e231a933ff0c1e867c4c",
+        "statement": "Theorem old_stop_projection hash base gate ds jobs s:\n SS.Valid hash base gate ds jobs s->SS.pc s<>SS.SetPending->S.Invariant(SS.view s)."
+      },
+      {
+        "line": 107,
+        "name": "worker_preserved",
+        "sha256": "0752f6917b6812526dcaeb9ddffa4c6d4c0c144d3a15f01c87303a9ac943db87",
+        "statement": "Theorem worker_preserved hash base gate ds jobs s actor out:\n R.Step(SS.view s)actor out->actor<>0->SS.Valid hash base gate ds jobs s->\n SS.Valid hash base gate ds jobs(SS.lift s out(SS.pc s))."
+      },
+      {
+        "line": 122,
+        "name": "invoke_preserved",
+        "sha256": "620e9e9eb2621b7cbe9f06dd15a725ff74b51a58f834de104694e6e12fa41ba9",
+        "statement": "Theorem invoke_preserved hash base gate ds jobs s raw:\n SS.pc s=SS.SetBegin->H.invoke bool unit 0(H.Swap true)(SS.ref s)=Some raw->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.stopped s raw SS.SetPending)."
+      },
+      {
+        "line": 136,
+        "name": "blocked_preserved",
+        "sha256": "3d8f9525750afc9c4a072d8fa6de9391e25145613b271f434fb0b048da86f84f",
+        "statement": "Theorem blocked_preserved hash base gate ds jobs s raw:\n SS.pc s=SS.SetPending->P.tick 0(SS.ref s)=Some(raw,P.Silent)->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.stopped s raw SS.SetPending)."
+      },
+      {
+        "line": 150,
+        "name": "exchange_preserved",
+        "sha256": "17d3c99721e0022cb7268084717195a79c9049b88e9bba798d2c5080b08659e4",
+        "statement": "Theorem exchange_preserved hash base gate ds jobs s raw old:\n SS.pc s=SS.SetPending->P.tick 0(SS.ref s)=Some(raw,P.Swapped 0 old true)->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.stopped s raw SS.LockBegin)."
+      },
+      {
+        "line": 167,
+        "name": "request_preserved",
+        "sha256": "045f40170260e7a469868b7cb9133c24add9710a1c6b1f5b311329a82c2feeda",
+        "statement": "Theorem request_preserved hash base gate ds jobs s mutex:\n SS.pc s=SS.LockBegin->M.begin 0(SS.mutex s)=Some mutex->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.mutexed s mutex SS.LockPending)."
+      },
+      {
+        "line": 186,
+        "name": "acquire_preserved",
+        "sha256": "9c55bb84b8bb9249bc4c473bfb94c4e118045077bce798eb1cac2df7514df1c2",
+        "statement": "Theorem acquire_preserved hash base gate ds jobs s mutex:\n SS.pc s=SS.LockPending->M.acquire 0(SS.mutex s)=Some mutex->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.mutexed s mutex SS.Unlock)."
+      },
+      {
+        "line": 205,
+        "name": "unlock_preserved",
+        "sha256": "f726642bcfa25a3ce2e87d46d45d0ef9c20a9a13bf05150fac9b465bd898b40e",
+        "statement": "Theorem unlock_preserved hash base gate ds jobs s mutex:\n SS.pc s=SS.Unlock->M.unlock 0(SS.mutex s)=Some mutex->\n SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.mutexed s mutex SS.NotifyAll)."
+      },
+      {
+        "line": 226,
+        "name": "notify_preserved",
+        "sha256": "02ef704146d1ba9454659b68f9a9b43e4bfa07b67a14bc27790abdce4adbbb9b",
+        "statement": "Theorem notify_preserved hash base gate ds jobs s:\n SS.pc s=SS.NotifyAll->SS.Valid hash base gate ds jobs s->SS.Valid hash base gate ds jobs(SS.notified s)."
+      },
+      {
+        "line": 246,
+        "name": "notify_pointwise",
+        "sha256": "36629e6e971045defcd1dfda536ff579b84e0b1186e844abccc91422f50b18a9",
+        "statement": "Theorem notify_pointwise hash base gate ds jobs s:\n SS.pc s=SS.NotifyAll->SS.Valid hash base gate ds jobs s->\n SS.Step s 0(SS.notified s) /\\\n (forall actor birth timing low high,\n  SS.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))->\n  SS.tasks(SS.notified s)actor=Some(R.task birth(R.Idle timing low high R.Reacquiring))) /\\\n (forall actor,M.threads(SS.mutex s)actor<>M.Sleeping->SS.tasks(SS.notified s)actor=SS.tasks s actor) /\\\n (forall actor,M.threads(SS.mutex(SS.notified s))actor<>M.Sleeping) /\\\n M.owner(SS.mutex(SS.notified s))=M.owner(SS.mutex s)."
+      },
+      {
+        "line": 261,
+        "name": "preserved_step",
+        "sha256": "d8913242c77cc77afd013c518b556ba9502425cc4de60bc72f519a1252b4a4e1",
+        "statement": "Theorem preserved_step hash base gate ds jobs before actor after:\n SS.Step before actor after->SS.Valid hash base gate ds jobs before->SS.Valid hash base gate ds jobs after."
+      },
+      {
+        "line": 274,
+        "name": "preserved",
+        "sha256": "ff56f564ff085c2fadc46c35e22541d70c5105a4ab952e7f4289d9d44b420eb9",
+        "statement": "Theorem preserved hash base gate ds jobs before actors after:\n SS.Runs before actors after->SS.Valid hash base gate ds jobs before->SS.Valid hash base gate ds jobs after."
+      },
+      {
+        "line": 279,
+        "name": "entry_fit",
+        "sha256": "f71f090792d239a791fcd2b1d5034fe5e36f07e8d7bca23b82a2183a0cd9b1ac",
+        "statement": "Theorem entry_fit hash base gate ds jobs old cleanup caller:\n G.Invariant hash base gate ds jobs old->S.Invariant old->R.tasks old 0=None->\n (exists value,P.Good value(R.ref old))->SS.Valid hash base gate ds jobs(SS.at_set_begin old cleanup caller)."
+      },
+      {
+        "line": 291,
+        "name": "worker_selected",
+        "sha256": "9dbd306936d6c9e2e833b66889fdcba02996ab13fa0f4da1908581473db2b5ea",
+        "statement": "Lemma worker_selected before actor after:R.Step before actor after->exists task,R.tasks before actor=Some task."
+      },
+      {
+        "line": 293,
+        "name": "worker_keeps_zero",
+        "sha256": "ee82fa0e15ee2936b81312a1b55f25f3069a952b3b9eed632c1a1862a7c34cda",
+        "statement": "Lemma worker_keeps_zero before actor after:R.Step before actor after->R.tasks before 0=None->R.tasks after 0=None."
+      },
+      {
+        "line": 299,
+        "name": "history_keeps_zero",
+        "sha256": "cee6e4fd11f7193389361e44d8c4f9c541c25f0f0cb7e639bd27bbe48a19e0e2",
+        "statement": "Lemma history_keeps_zero before actors after:R.Runs before actors after->R.tasks before 0=None->R.tasks after 0=None."
+      },
+      {
+        "line": 304,
+        "name": "initialized_entry_fit",
+        "sha256": "220fb728f872507658599ed9ab060b34dc463e205497c84fa882eebbb8867b17",
+        "statement": "Theorem initialized_entry_fit\n (mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs sharedId:nat)(noMark:bool)stride programs prior old later after cleanup caller:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)prior old->\n R.Runs(R.embed old)later after->SS.Valid hash base gate ds jobs(SS.at_set_begin after cleanup caller)."
+      },
+      {
+        "line": 323,
+        "name": "idle_caller",
+        "sha256": "ca57f078f472dd18aaee9eacf905efd78091d421ee510de8e37fa2c7133057d6",
+        "statement": "Lemma idle_caller s operation mutex:SS.Valid hash base gate ds jobs s->\n IA.Allowed operation(X.raw Packet(SS.queue s))->IA.run operation 0(SS.mutex s)=Some mutex->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(SS.common s)(R.mutex_common(SS.view s)mutex)."
+      },
+      {
+        "line": 330,
+        "name": "extended_or_local",
+        "sha256": "ef1517cb7e5cd1fb52b04b69afcd8e281e364a901e4b6ee9bffe6d21f7721b43",
+        "statement": "Theorem extended_or_local before actor after:SS.Step before actor after->SS.Valid hash base gate ds jobs before->\n SS.common after=SS.common before \\/\n HE.Step mode fuel pins ds hash parts base gate jobs(SS.common before)(SS.common after)."
+      },
+      {
+        "line": 348,
+        "name": "extended_history",
+        "sha256": "25a64f572e8f9d02adc306d592fb3da374022902a216a25a84cac1edeb57bddc",
+        "statement": "Theorem extended_history before actors after:SS.Runs before actors after->SS.Valid hash base gate ds jobs before->\n exists visits,HE.Trace mode fuel pins ds hash parts base gate jobs(SS.common before)visits(SS.common after)."
+      }
+    ]
+  },
+  "sources": {
+    "SourceParallelRefinedMainQueueInvariant": {
+      "lines": 327,
+      "proof_qed_pairs": 21,
+      "sha256": "6d6276d4e75b17682c93feb6a74ebda50b91e59b7df2615a6432eaf5ed11ef22"
+    },
+    "SourceParallelRefinedStopWorkerFrames": {
+      "lines": 177,
+      "proof_qed_pairs": 16,
+      "sha256": "c505614ec2efe7c975e80b8130f805a1bb3b77de5457d9b877b56973cf042ee9"
+    },
+    "SourceParallelWorkerStopSuffix": {
+      "lines": 141,
+      "proof_qed_pairs": 13,
+      "sha256": "704418882aaf4373c9573e195776bc39ef378dfd156d7ad918c9ba9868252233"
+    },
+    "SourceParallelWorkerStopSuffixInvariant": {
+      "lines": 366,
+      "proof_qed_pairs": 26,
+      "sha256": "34fe9b7f42221ff55f401c7b353eb4fadd80b07a2fdd0aeb24c3b3c387313648"
+    }
+  },
+  "total_new_statements": 76
+}
