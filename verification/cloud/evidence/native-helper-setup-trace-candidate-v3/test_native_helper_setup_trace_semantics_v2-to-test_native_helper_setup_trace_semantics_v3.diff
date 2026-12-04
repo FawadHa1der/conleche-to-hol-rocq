@@ -1,0 +1,42 @@
+--- test_native_helper_setup_trace_semantics_v2.py
++++ test_native_helper_setup_trace_semantics_v3.py
+@@ -28,8 +28,8 @@
+ 
+ C = load("native_helper_artifact_contract_v2", "18bfac8d55c5d6bcacc35a387d743f16f82f7c84addf5a4995002d4fee081133")
+ R = load("native_helper_context_resolution_v1", "9cff444b94d77333f00a90c98e2c7f4a0358ce8679a6367f3a9150b63f1f485e")
+-H = load("native_helper_semantics_core_v1", "4b35fa5d405c6f8f1998c78c654c8b08c1cffc23128a7c05ea63b079fe6af9c3")
+-S = load("native_helper_setup_trace_semantics_v2")
++H = load("native_helper_semantics_core_v2", "072ce3a995bcf0052df53a2e155a6cee70242ce0609eb04084cec14a1f1b108b")
++S = load("native_helper_setup_trace_semantics_v3")
+ vraw = (BASE / "test_native_helper_artifact_contract_independent_v2.py").read_bytes()
+ if hashlib.sha256(vraw).hexdigest() != "49101e4668f2c823294020bb5b0d0d8c81a6eb04abf42cb0b4782bb12b212747":
+     raise RuntimeError("independent source vectors changed")
+@@ -177,6 +177,28 @@
+         self.assertTrue(h.is_module); self.assertFalse(h.imports)
+         for raw in [b"module\t\n", b"moduleX\n", b"import A.\n", "import «A»\n".encode(), b"meta import A\n"]:
+             self.rejects(lambda raw=raw: H.parse_header(raw))
++
++    def test_header_vt_ff_are_rejected_not_scanned_as_whitespace(self):
++        for bad in ("\v","\f"):
++            for text in (bad+"module\nprelude\nimport A.Leaf\n",
++                         "module"+bad+"prelude\nimport A.Leaf\n",
++                         "module\nprelude\nimport"+bad+"A.Leaf\n",
++                         "module\nprelude\nimport A.Leaf"+bad+"import A.Other\n"):
++                self.rejects(lambda text=text:H.parse_header(text.encode()))
++                sources={"A/Root.lean":text,"A/Leaf.lean":"module\nprelude\n", "A/Other.lean":"module\nprelude\n"}
++                self.rejects(lambda sources=sources:make(sources))
++            # Comments consume arbitrary body characters before whitespace resumes.
++            for text in ("/- x"+bad+"y -/\nmodule\nprelude\n", "-- x"+bad+"y\nmodule\nprelude\n"):
++                self.assertTrue(H.parse_header(text.encode()).is_module)
++
++    def test_immediate_slash_comment_body_is_rejected(self):
++        # Exact fast whitespace skips the body-initial slash, so its first
++        # close ends the comment and leaves '-/' before the module keyword.
++        # Generic nesting (old core/catalog) instead consumed both closes.
++        text="/-/-x-/ -/\nmodule\nprelude\nimport A.Leaf\n"
++        self.rejects(lambda:H.parse_header(text.encode()))
++        self.rejects(lambda:make({"A/Root.lean":text,"A/Leaf.lean":"module\nprelude\n"}))
++        self.assertTrue(H.parse_header(b"/- x /- nested -/ y -/\nmodule\nprelude\n").is_module)
+ 
+     def test_empty_groups_grouping_and_clear_are_significant(self):
+         a, b, c = H.nil("a"), H.nil("b"), H.nil("c")

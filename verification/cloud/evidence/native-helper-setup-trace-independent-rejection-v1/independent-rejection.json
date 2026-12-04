@@ -1,0 +1,108 @@
+{
+  "actual_artifacts_or_tool_outputs_read": false,
+  "actual_jobs_audits_locks": false,
+  "binding_verification": {
+    "candidate_snapshot_pairs": 4,
+    "candidate_source_and_control_pins": 30
+  },
+  "candidate_manifest": {
+    "bytes": 2059,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-candidate-v1/manifest.json",
+    "sha256": "8c3868a2f0574f31f10520b7ca596d55e704892a81f5be7e1809f42e6d9da944"
+  },
+  "disposition": "Frozen V1 rejected for source-semantic mismatches; all frozen sources unchanged.",
+  "executed_guarded_counterexamples": {
+    "cases": 5,
+    "exact_retained_source_buffer_executed": true,
+    "exit_code": 0,
+    "result": {
+      "bytes": 2428,
+      "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v1/counterexamples.json",
+      "sha256": "7d852efb22a5e510bd519698863a7ffc8ecde833f75eb4c4f6bd2c0d01c4a7e5"
+    },
+    "source": {
+      "bytes": 8386,
+      "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v1/counterexamples.py",
+      "sha256": "f309fe47f30cc347774beff86eb185aaa9ecc62530fa894252b76f46e9f682ef"
+    }
+  },
+  "findings": [
+    {
+      "candidate": "derive_setup.enqueue uses each child header.is_module",
+      "id": "root_nonmodule_capture",
+      "reproduction": "Legacy root through a module gives two olean parts instead of three; module root through legacy gives three instead of two.",
+      "severity": "blocker",
+      "source": "fetchTransImportArts.enqueue captures the original nonModule argument; nightly Module.lean:313, stable equivalent"
+    },
+    {
+      "candidate": "Module/object/executable addPureTrace leaves use bare labels",
+      "id": "rendered_pure_captions",
+      "reproduction": "Candidate-derived bare captions are accepted; source-correct module captions with unchanged depHash are rejected. Object/executable leaves show the same omission.",
+      "severity": "blocker",
+      "source": "Common.lean:48-51 appends colon-space and ToString(value); Basic/Extra define the selected renderings"
+    },
+    {
+      "candidate": "One selected runtime accepts different per-package LLVM booleans",
+      "id": "single_workspace_capability",
+      "reproduction": "root=True/dependency=False map accepted.",
+      "severity": "consistency_gap",
+      "source": "Module.computeArtifacts uses the same zero-argument Lean.Internal.hasLLVMBackend() throughout the workspace"
+    }
+  ],
+  "frozen_source_edits": false,
+  "full_port_complete": false,
+  "prior_author_suite_independently_run": {
+    "does_not_clear_reported_counterexamples": true,
+    "elapsed_seconds": 0.318,
+    "exit_code": 0,
+    "tests": 21
+  },
+  "proof_acceptance": false,
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "runtime_acceptance": false,
+  "schema": "native_helper_setup_trace_independent_rejection_v1",
+  "source_anchors": {
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Init/Data/ToString/Basic.lean": {
+      "bytes": 4076,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Init/Data/ToString/Basic.lean",
+      "sha256": "d8c0b0da1a266c6a178972cf023f8501d95feec972b86d13eb0924670ac9aabf"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Init/Data/ToString/Extra.lean": {
+      "bytes": 1249,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Init/Data/ToString/Extra.lean",
+      "sha256": "70f458aca2de950fa066c5ed2a2e9569ffb94236577d3b9617f0c2a53bb9c364"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "bytes": 44904,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Common.lean",
+      "sha256": "ac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "bytes": 67492,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean",
+      "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Init/Data/ToString/Basic.lean": {
+      "bytes": 4025,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Init/Data/ToString/Basic.lean",
+      "sha256": "0c5ca0fa786c222643fdc5e7b698e9c1ed622b0265ec74f160c2c84af6151c72"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Init/Data/ToString/Extra.lean": {
+      "bytes": 1249,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Init/Data/ToString/Extra.lean",
+      "sha256": "70f458aca2de950fa066c5ed2a2e9569ffb94236577d3b9617f0c2a53bb9c364"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "bytes": 45285,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Common.lean",
+      "sha256": "653f29fa0b07ef75ee9f097f76d7183d2f508dfca1343c40cb648df7b11896e6"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "bytes": 75712,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Module.lean",
+      "sha256": "5bdf258922fb5b630e7342f0b67add3093219a8ab7b42f1b52d971a0ecfa25fc"
+    }
+  },
+  "source_corpus_projection_run": false,
+  "v1_source_clearance": false
+}

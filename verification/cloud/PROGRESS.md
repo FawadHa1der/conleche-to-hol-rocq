@@ -570,9 +570,18 @@ independent tests. V1's missing-sidecar false rejection and review limitation
 remain preserved. V2's synthetic missing-sidecar allowance cannot excuse any
 change from an accepted predecessor inventory. Exact-commit Lean runtime hash
 sources and source-derived test vectors are preserved; no native hash behavior
-or LLVM capability is inferred from them. Setup semantics, ordered dependency
-hash reconstruction, inventory authentication and actual runtime evidence
-remain unfinished. Runtime dispatch, resource caps, actual staging and build
+or LLVM capability is inferred from them. Source-only context resolution now
+derives one context for each of the selected 560/442 helper modules, corroborated
+by an independent breadth-first reconstruction. The separate pure setup/trace
+model v3 passed root and independent source review and 27 guarded synthetic
+tests, retaining 23 source-derived hash vectors. Rejected v1/v2 models and their
+counterexamples remain preserved: captured-root import traversal, typed trace
+captions, and two header-parser cases required correction. The restricted model
+uses copied buffers and hypothetical paths/facts; it does not authenticate
+actual outputs. A source-corpus projection is the next bounded check. Actual
+setup/trace validation, inventory authentication and runtime evidence remain
+unfinished; see `native-helper-setup-trace-root-source-review-v3.json`.
+Runtime dispatch, resource caps, actual staging and build
 acceptance remain unapproved.
 See `NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md`.
 

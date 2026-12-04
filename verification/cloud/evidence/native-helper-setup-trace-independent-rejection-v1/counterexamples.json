@@ -1,0 +1,72 @@
+{
+  "actual_artifacts_or_tool_outputs_read": false,
+  "actual_capabilities": null,
+  "actual_jobs_audits_locks": false,
+  "counterexamples": [
+    {
+      "candidate_transitive_olean_part_count": 2,
+      "case": "legacy_root_through_module",
+      "mismatch_reproduced": true,
+      "source_required_count": 3
+    },
+    {
+      "candidate_transitive_olean_part_count": 3,
+      "case": "module_root_through_legacy",
+      "mismatch_reproduced": true,
+      "source_required_count": 2
+    },
+    {
+      "baseline_is_actual_lake_evidence": false,
+      "candidate_captions": [
+        "isModule",
+        "Module.name",
+        "Package.id?",
+        "Module.leanArgs"
+      ],
+      "candidate_derived_baseline_accepted": true,
+      "case": "module_addPureTrace_captions",
+      "corrected_captions_rejected_with_same_depHash": "ordered trace input tree mismatch",
+      "source_required_captions": [
+        "isModule: true",
+        "Module.name: A.Root",
+        "Package.id?: (some Pkg)",
+        "Module.leanArgs: #[]"
+      ]
+    },
+    {
+      "candidate_captions": [
+        "traceArgs",
+        "Module.moreLinkArgs",
+        "LeanExe.exeOnlyLinkArgs"
+      ],
+      "case": "native_addPureTrace_captions",
+      "mismatch_reproduced": true,
+      "source_required_captions": [
+        "traceArgs: #[-O3, -DNDEBUG, -DLEAN_EXPORTING]",
+        "Module.moreLinkArgs: #[]",
+        "LeanExe.exeOnlyLinkArgs: #[]"
+      ]
+    },
+    {
+      "case": "mixed_workspace_capability",
+      "inconsistent_map_accepted": {
+        "p": true,
+        "q": false
+      },
+      "source_requirement": "one zero-argument runtime hasLLVMBackend() for the selected workspace"
+    }
+  ],
+  "full_port_complete": false,
+  "guarded_synthetic_only": true,
+  "pinned_python_sources": {
+    "native_helper_artifact_contract_v2": "18bfac8d55c5d6bcacc35a387d743f16f82f7c84addf5a4995002d4fee081133",
+    "native_helper_context_resolution_v1": "9cff444b94d77333f00a90c98e2c7f4a0358ce8679a6367f3a9150b63f1f485e",
+    "native_helper_semantics_core_v1": "4b35fa5d405c6f8f1998c78c654c8b08c1cffc23128a7c05ea63b079fe6af9c3",
+    "native_helper_setup_trace_semantics_v1": "63441cf1c2b154669b2b026a15735d3c8061c6a33dac3eb329f318ec1a25448d"
+  },
+  "proof_acceptance": false,
+  "runtime_acceptance": false,
+  "schema": "native_helper_setup_trace_independent_v1_counterexamples",
+  "source_corpus_projection_run": false,
+  "v1_source_clearance": false
+}

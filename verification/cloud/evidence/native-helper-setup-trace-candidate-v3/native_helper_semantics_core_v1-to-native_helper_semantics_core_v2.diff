@@ -1,0 +1,26 @@
+--- native_helper_semantics_core_v1.py
++++ native_helper_semantics_core_v2.py
+@@ -1,4 +1,4 @@
+-"""Pure selected Lean/Lake header, Name/hash and ordered-trace semantics.
++"""Pure selected Lean/Lake header, Name/hash and ordered-trace semantics V2.
+ 
+ No filesystem, process, capability, artifact-registry or provenance operation.
+ The admitted source identifier grammar is the pinned projects' ASCII subset.
+@@ -156,12 +156,16 @@
+     def whitespace(pos):
+         while pos < len(s):
+             require(s[pos] != "\t", "Lean header whitespace rejects tabs")
+-            if s[pos] in " \r\n\v\f":
++            if s[pos] in " \r\n":
+                 pos += 1
+             elif s.startswith("--", pos):
+                 end = s.find("\n", pos)
+                 pos = len(s) if end < 0 else end + 1
+             elif s.startswith("/-", pos) and not s.startswith(("/-!", "/--"), pos):
++                # Fast whitespace skips the first ordinary comment body char
++                # before finishCommentBlock. If that char is '/', generic
++                # nesting differs; this unselected opener fails closed.
++                require(not s.startswith("/-/", pos), "unselected ordinary comment opener")
+                 depth, pos = 1, pos + 2
+                 while depth:
+                     require(pos < len(s), "unterminated header comment")

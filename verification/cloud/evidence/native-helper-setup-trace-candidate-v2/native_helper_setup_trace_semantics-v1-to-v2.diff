@@ -1,0 +1,98 @@
+--- native_helper_setup_trace_semantics_v1.py
++++ native_helper_setup_trace_semantics_v2.py
+@@ -1,4 +1,6 @@
+-"""Pure selected helper setup and trace semantics over explicit owned buffers.
++"""Pure selected helper setup and trace semantics, corrected V2.
++
++V1 is preserved as a rejected source/pure candidate.
+ 
+ Dependency modules must be loaded from their separately pinned source buffers.
+ This module does not authenticate those buffers or any actual prerequisite.
+@@ -21,6 +23,38 @@
+     "4.35.0": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+     "4.37.0-nightly-2026-10-20": "c260aee449e6bda694d253413ba713249803b4cb",
+ }
++
++
++def pure_value_trace(kind, value, caption):
++    """Source-defined addPureTrace for the four selected ToString dictionaries.
++
++    Captions include rendered values; the hash does not include the caption.
++    This is not a generic callback or a supplied expected trace leaf.
++    """
++    require(type(caption) is str, "primitive fixed caption required")
++    if kind == "Bool":
++        hashed = pure_bool(value)
++        rendered = "true" if value else "false"
++    elif kind == "Name":
++        hashed = pure_name(value)
++        rendered = render_name(value)
++    elif kind == "Option String":
++        hashed = pure_option_string(value)
++        if value is None:
++            rendered = "none"
++        else:
++            # Init.Data.ToString.Basic.addParenHeuristic uses exactly these
++            # prefixes and Char.isWhitespace's four ASCII characters.
++            inner = value
++            if not value.startswith(("(", "[", "{", "#[")) and any(c in " \t\r\n" for c in value):
++                inner = "(" + value + ")"
++            rendered = "(some " + inner + ")"
++    elif kind == "Array String":
++        hashed = pure_string_array(value)
++        rendered = "#[" + ", ".join(value) + "]"
++    else:
++        raise SemanticError("unselected pure value dictionary")
++    return Trace(caption + ": " + rendered, hashed)
+ 
+ 
+ def absolute_path(value):
+@@ -141,6 +175,7 @@
+         if capabilities is not None:
+             require(type(capabilities) is dict and set(capabilities) == set(inputs), "complete explicit capability values")
+             require(all(type(v) is bool for v in capabilities.values()), "primitive capability bool required")
++            require(len(set(capabilities.values())) == 1, "one selected runtime has one workspace capability")
+             capabilities = MappingProxyType(dict(capabilities))
+         self._capabilities = capabilities
+         self._import_info_cache, self._export_cache, self._trans_cache = {}, {}, {}
+@@ -218,7 +253,7 @@
+                 child = self._local(imp.name)
+                 if child is None: continue
+                 reachable = all_ or imp.exported
+-                nextall = not header.is_module or (all_ and imp.all)
++                nextall = not mod.header.is_module or (all_ and imp.all)
+                 nextmeta = meta or (reachable and imp.meta)
+                 if reachable or nextmeta:
+                     queue.append((child, nextall, nextmeta))
+@@ -320,15 +355,15 @@
+             return (nil(render_name(key[1])).mix(deps).mix(libs.rename("libs"))
+                     .mix(self._lean()).mix(Trace(self.source_path(key), file_hash(mod.raw, True)))
+                     .mix(options_trace(dict(mod.options)))
+-                    .mix(Trace("isModule", pure_bool(mod.header.is_module)))
+-                    .mix(Trace("Module.name", pure_name(key[1])))
+-                    .mix(Trace("Package.id?", pure_option_string(mod.package_id)))
+-                    .mix(Trace("Module.leanArgs", pure_string_array(()))))
++                    .mix(pure_value_trace("Bool", mod.header.is_module, "isModule"))
++                    .mix(pure_value_trace("Name", key[1], "Module.name"))
++                    .mix(pure_value_trace("Option String", mod.package_id, "Package.id?"))
++                    .mix(pure_value_trace("Array String", (), "Module.leanArgs")))
+         if kind == "object":
+             self.key(key)
+             c = nil(render_name(key[1]) + ":c").mix(self._file_trace(key, "c")).mix(self._lean())
+             return (nil().mix(c).mix(self._lean())
+-                    .mix(Trace("traceArgs", pure_string_array(("-O3", "-DNDEBUG", "-DLEAN_EXPORTING"))))
++                    .mix(pure_value_trace("Array String", ("-O3", "-DNDEBUG", "-DLEAN_EXPORTING"), "traceArgs"))
+                     .mix(self._platform()))
+         if kind == "executable":
+             require(type(key) is tuple and len(key) == 2 and
+@@ -340,8 +375,8 @@
+             require(self.modules[root].context == ("executable", key[0], key[1]), "fixed executable context required")
+             objects = [self._file_trace(k, "c.o.export") for k in (root,) + self._transitive(root)]
+             link = (nil().mix(group("Module.moreLinkObjs", objects)).mix(nil("Module.moreLinkLibs"))
+-                    .mix(Trace("Module.moreLinkArgs", pure_string_array(()))).rename(render_name(root[1]) + ":linkInfo"))
+-            return (nil().mix(link).mix(Trace("LeanExe.exeOnlyLinkArgs", pure_string_array(())))
++                    .mix(pure_value_trace("Array String", (), "Module.moreLinkArgs")).rename(render_name(root[1]) + ":linkInfo"))
++            return (nil().mix(link).mix(pure_value_trace("Array String", (), "LeanExe.exeOnlyLinkArgs"))
+                     .mix(self._lean()).mix(self._platform()))
+         raise SemanticError("unselected saved-trace facet family")
+ 

@@ -1,0 +1,98 @@
+{
+  "actual_artifacts_or_tool_outputs_read": false,
+  "actual_jobs_audits_locks": false,
+  "actual_lean_parser_executed": false,
+  "binding_checks": {
+    "additional_source_pins": 12,
+    "core_v1_unchanged": true,
+    "exact_v1_to_v2_diffs": 2,
+    "inherited_source_and_rejected_v1_index_anchors": 2,
+    "v2_snapshot_pairs": 4
+  },
+  "candidate_manifest": {
+    "bytes": 2632,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-candidate-v2/manifest.json",
+    "sha256": "e5564a101baad4eaf7a25c9582fabf782bf1338651ca12d4db05fa84fff5a15a"
+  },
+  "counterexample_result": {
+    "bytes": 5466,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v2/counterexamples.json",
+    "sha256": "ead696a4a322f947e8c94d33a931d658f159823caeceb7ed31ca7ffbad833880"
+  },
+  "counterexample_source": {
+    "bytes": 8600,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v2/counterexamples.py",
+    "sha256": "e7054e630089393aca80ae68e3c3931e58247cacd87ff3d6031503e988beff4d"
+  },
+  "disposition": "V2 closes the recorded V1 setup/caption/capability findings but remains rejected because its unchanged core accepts header interpretations differing from pinned Lean fast parsing.",
+  "frozen_sources_modified": false,
+  "full_port_complete": false,
+  "guarded_results": {
+    "author_tests_passed": 25,
+    "fixed_v1_checks_passed": 6,
+    "remaining_header_counterexamples_reproduced": 7,
+    "same_retained_source_buffers_executed": true,
+    "source_hash_vectors_in_author_suite": 23
+  },
+  "independent_author_suite_log": {
+    "bytes": 3784,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v2/independent-author-suite.log",
+    "sha256": "60bb6dab16f25bed7e8a1ed82aa15e7654d5d52ba43049a9225710db41652b16"
+  },
+  "prior_rejection_manifest": {
+    "bytes": 1145,
+    "path": "verification/cloud/evidence/native-helper-setup-trace-independent-rejection-v1/manifest.json",
+    "sha256": "190eace38b2ae44c6db469ac39c83ce98436ba5a0f563f4122b391120fd9e4a4"
+  },
+  "proof_acceptance": false,
+  "remaining_findings": [
+    {
+      "candidate": "Core V1 explicitly skips vertical tab/form feed in header whitespace.",
+      "cases": "Leading, after module keyword and between imports, each for VT and FF: candidate header differs from source-predicted header and Semantics constructor accepts it.",
+      "id": "header_vt_ff_whitespace",
+      "pinned_source": "Char.isWhitespace accepts only space, tab, CR, LF; fast parser rejects tab separately.",
+      "required_bounded_change": "Reject VT/FF when encountered in skipped header whitespace; controls inside comment bodies remain permitted.",
+      "severity": "blocker"
+    },
+    {
+      "candidate": "Core begins nested-comment scanning at the first body character.",
+      "case": "/-/-x-/ -/ followed by module/prelude/import is parsed as that module by core; pinned fast parser closes on the first -/ and stops before the remaining -/.",
+      "id": "initial_comment_body_opener",
+      "pinned_source": "Fast whitespace advances past the first body character before finishCommentBlock; top-level /-/- starts differ.",
+      "required_bounded_change": "Fail closed on immediate top-level ordinary-comment opener /-/ rather than claiming the wider comment syntax subset.",
+      "severity": "blocker"
+    }
+  ],
+  "resolved_v1_findings": [
+    "Captured root nonModule for setup traversal",
+    "Rendered addPureTrace values for module/object/executable",
+    "Single selected-runtime capability consistency"
+  ],
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "runtime_acceptance": false,
+  "schema": "native_helper_setup_trace_independent_rejection_v2",
+  "source_anchors": [
+    {
+      "bytes": 9121,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Lean/Elab/ParseImportsFast.lean",
+      "sha256": "35e047a302d12b6a24ebde47d40ad3e6ef660e8f926c85717c113c2926c0b62c"
+    },
+    {
+      "bytes": 6249,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/Init/Data/Char/Basic.lean",
+      "sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe"
+    },
+    {
+      "bytes": 9121,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Lean/Elab/ParseImportsFast.lean",
+      "sha256": "35e047a302d12b6a24ebde47d40ad3e6ef660e8f926c85717c113c2926c0b62c"
+    },
+    {
+      "bytes": 6249,
+      "path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/Init/Data/Char/Basic.lean",
+      "sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe"
+    }
+  ],
+  "source_corpus_projection_run": false,
+  "v2_source_clearance": false
+}
