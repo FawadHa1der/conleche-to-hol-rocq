@@ -336,6 +336,18 @@ map and launch passed independent and root source review. It remains queued
 after the running native con-agua default build, using original partial583
 only and the same resource policies; see
 `name-physical-reflag-root-launch-plan-v2.json`.
+Four additive persistent-string promotion modules now passed independent and
+root source review: 31 proof scripts, with a complete 694-module map containing
+6,675 import edges. The map preserves all 628 repaired rows and adds 62 existing
+prerequisites plus the four new modules. The proposed theorem derives the actual
+successful persistent-only string-intern call, all eleven typed name invariants,
+full physical name stores, pool/slice/query preservation and exact saved-flag
+restoration. Recursive parent promotion, failure restoration, scratch reset and
+a stronger raw scratch-byte frame remain open. None of these sources has run.
+See `persistent-string-promotion-root-source-review-v1.json`. A concrete launch
+candidate proposes replacing the unexecuted 628v2 retry with this larger closure,
+using the same original partial583 certificate: 577 reused and 117 fresh modules,
+then a whole-closure kernel. Independent launch review remains pending.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its
