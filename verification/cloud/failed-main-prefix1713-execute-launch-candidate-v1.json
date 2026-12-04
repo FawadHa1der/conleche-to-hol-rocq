@@ -1,0 +1,135 @@
+{
+  "actual_execution": false,
+  "actual_path_absence_or_alias_checks_performed": false,
+  "actual_prefix_or_failed_build_read": false,
+  "actual_preparation": false,
+  "actual_runtime_environment_manifest_sha256": null,
+  "build": "/workspace/.proof-native/worker-count-decision-prefix1713-v1",
+  "certificate_exists": false,
+  "command_argv": null,
+  "command_argv_template": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import sys, os, hashlib, runpy\nfrom pathlib import Path\nif not sys.flags.isolated or not sys.flags.ignore_environment or not sys.flags.no_user_site or sys.flags.optimize != 0 or not sys.dont_write_bytecode:\n    raise RuntimeError(\"isolated unoptimized Python with bytecode disabled required\")\nexpected_python = '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'\nexpected_python_sha = 'fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'\nactual_python = Path(sys.executable).resolve(strict=True)\nif str(actual_python) != expected_python or hashlib.sha256(actual_python.read_bytes()).hexdigest() != expected_python_sha:\n    raise RuntimeError(\"reviewed Python interpreter changed\")\nfor name, value in os.environ.items():\n    if value and (name in (\"COQPATH\", \"ROCQPATH\", \"OCAMLPARAM\", \"OCAMLRUNPARAM\", \"GLIBC_TUNABLES\", \"PYTHONOPTIMIZE\") or name.startswith((\"LD_\", \"DYLD_\"))):\n        raise RuntimeError(\"unsupported active launch override: \" + name)\nallowed = {'/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py': 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6', '/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v2.py': '33a25d05f7aad2d49dede3a1c4a4bd0e90beb88289be3d6a1a312d8a802f06be'}\nif len(sys.argv) < 3 or sys.argv[1] not in allowed or sys.argv[2] != allowed[sys.argv[1]]:\n    raise RuntimeError(\"exact reviewed script and digest required\")\nscript = Path(sys.argv[1])\nif script.resolve(strict=True) != script or hashlib.sha256(script.read_bytes()).hexdigest() != sys.argv[2]:\n    raise RuntimeError(\"reviewed script path or bytes changed\")\nsys.argv = [str(script), *sys.argv[3:]]\nsys.path.insert(0, str(script.parent))\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v2.py",
+    "33a25d05f7aad2d49dede3a1c4a4bd0e90beb88289be3d6a1a312d8a802f06be",
+    "execute",
+    "--build",
+    "/workspace/.proof-native/worker-count-decision-prefix1713-v1",
+    "--request-sha256",
+    {
+      "requires": "actual_verified_request_sha256"
+    },
+    "--preflight-sha256",
+    {
+      "requires": "actual_verified_preflight_sha256"
+    }
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "dependency_policy": {
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 1073741824,
+    "timeout_seconds": 120
+  },
+  "exact_roles": [
+    "coqdep_sort",
+    "coqdep_adjacency",
+    "recursive_kernel"
+  ],
+  "expected_runtime_environment": {
+    "CAML_LD_LIBRARY_PATH": "/workspace/.proof-native/opam/conleche-linux/lib/stublibs",
+    "COQLIB": "/workspace/.proof-native/opam/conleche-linux/lib/coq",
+    "HOME": "/workspace/.proof-native/worker-count-decision-prefix1713-v1/runtime-home",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "OCAMLLIB": "/workspace/.proof-native/opam/conleche-linux/lib/ocaml",
+    "OCAMLPATH": "/workspace/.proof-native/opam/conleche-linux/lib",
+    "PATH": "/workspace/.proof-native/opam/conleche-linux/bin",
+    "ROCQLIB": "/workspace/.proof-native/opam/conleche-linux/lib/coq",
+    "ROCQRUNTIMELIB": "/workspace/.proof-native/opam/conleche-linux/lib/rocq-runtime",
+    "TMPDIR": "/workspace/.proof-native/worker-count-decision-prefix1713-v1/runtime-tmp",
+    "TZ": "UTC"
+  },
+  "full_port_complete": false,
+  "future_steps": [
+    "Successful bounded preparation and separately retained actual outer exit/receipt required.",
+    "Read-only verify_prepared against actual request/preflight hashes; root review pins concrete execute argv in a NEW record.",
+    "Root assigns serial slot and validates fresh execution/log state, full exact environment, Python flags/hash and all original inputs.",
+    "Direct isolated producer execute; two fresh dependency checks and complete frontier recursive kernel mandatory.",
+    "Independent completed auditor and actual outer exit plus post-exit group observation remain separate.",
+    "No future consumer is authorized or implemented by this candidate."
+  ],
+  "guard_program": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/failed-main-prefix1713-launch-source-v1/guard-program-v1.py",
+    "sha256": "d65296c04dc0567fb62b896baaabb756351afeafe1535399e7a61e40612a015e"
+  },
+  "inner_evidence": "/workspace/.proof-native/worker-count-decision-prefix1713-v1/evidence",
+  "kernel_policy": {
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 17179869184,
+    "timeout_seconds": 3600
+  },
+  "launchable": false,
+  "lock_reason": "Dedicated producer invokes three unchanged shared-runner children in sequence; an outer shared lock would deadlock/refuse those inner acquisitions.",
+  "maximum_measured_admission_requirement_bytes": 24696061952,
+  "new_preflight_sha256": null,
+  "new_request_sha256": null,
+  "no_automatic_retry_or_resume": true,
+  "not_a_literal_command_until_both_anchors_are_actual": true,
+  "origin_spec": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-origin-spec-v1.json",
+    "sha256": "8cc9b30e4bf298de5221141418685f2e2c809fadddbce5035c1f609606b78abf"
+  },
+  "outer_lock": null,
+  "outer_log": "/workspace/.proof-native/cloud-bootstrap/main-prefix1713-execute-v1.log",
+  "outer_shared_runner": null,
+  "prefix": "/workspace/.proof-native/opam/conleche-linux",
+  "preparation_candidate": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-preparation-launch-candidate-v1.json",
+    "sha256": "29458bba2de7a8f7ece7feae536cdb9012aa65cc7982ca7f4f26afacda370558"
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "python": {
+    "current_executable_read": false,
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "origin": "pinned historical Main root launch; current recheck deferred",
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "required_optimization_level": 0,
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "resource_sufficiency_claimed": false,
+  "root_source_clearance": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq-failed-main-prefix-root-source-review-v2.json",
+    "sha256": "0b1f42d8595623be69692eba56048d94a03b0b3e24af777937f9291e3ad5db40"
+  },
+  "schema": "failed_main_prefix1713_execute_launch_candidate_v1",
+  "source_pins": {
+    "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "review_rocq_extension_v3.py": "35c6196546c0394ee37eb7136a9f73b9d28b31b411d77eb90c2d5aa242778281",
+    "review_rocq_failed_main_prefix_v2.py": "ef85ceb24c241cb0dbbbec7709c1093b703fc35d0c2b361c2765dd63cf72a546",
+    "review_rocq_main_extension.py": "573652ed38905ccb81738244aac410e0e2ecffe7197f6281414ffb1d31becd44",
+    "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+    "rocq_extend.py": "d68c6f2a844f83e35fccb12ae2877a0035f6c9ec4de7c3344fe8f9a3676b5aaa",
+    "rocq_extend_main_certified_v3.py": "d7396223ad510c021be1fc245c0976fd93bb1d92b8bbf63de7ef500467a63953",
+    "rocq_extend_main_partial.py": "1b44c32cb467adc288cc06d108c9eb6cc33251a1c5f862f091884d71f2a88ad2",
+    "rocq_extend_partial_v3.py": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+    "rocq_failed_main_prefix_common_v2.py": "ae042635698aee9868c7198e6b5c81ce59540519c7d9a7c7ce03192da4236125",
+    "rocq_failed_main_prefix_v2.py": "33a25d05f7aad2d49dede3a1c4a4bd0e90beb88289be3d6a1a312d8a802f06be",
+    "rocq_fresh.py": "b640fdbc3a6027ef85de1561dd918f8cf225321e6c39f4fd38bc48d046ce826f",
+    "rocq_main_origin_certificate_v5.py": "f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304",
+    "rocq_partial.py": "5172bd4bfc24d8d70fcff0f4a0382ac4424b2a06a602edb71ac5de16b36ab271"
+  },
+  "status": "source_candidate_not_authorized_or_launched",
+  "terminal_elapsed_must_not_exceed_unchanged_role_cap": true,
+  "usable_as_origin": false,
+  "whole_recursive_kernel_modules": 1713,
+  "whole_recursive_kernel_targets": [
+    "SourceParallelWorkerStopAvailability"
+  ]
+}
