@@ -96,8 +96,7 @@ identity, log, and command evidence are preserved in
 Do not resume it with an edited source or overwrite its original plan.
 A tactic-only repair is prepared at source SHA256
 `474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a`, with the
-new complete plan/pins in `push-writer-repair-linux-*-v2.json`. It has not yet
-completed compilation. The 583 completed modules formed a closed dependency set and have
+new complete plan/pins in `push-writer-repair-linux-*-v2.json`. The 583 completed modules formed a closed dependency set and have
 now passed a separate recursive kernel audit and independent actual review.
 That certificate is `/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json`,
 SHA256 `66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3`.
@@ -133,13 +132,19 @@ The fresh v4 build is now at
 `/workspace/.proof-native/linux-push-writer-repair-v4`, with outer log
 `/workspace/.proof-native/cloud-bootstrap/push-writer-repair-v4.log`. All 879
 modules have compiled (583 verified copies and 296 new compiles); its recursive
-kernel audit is running. Query passed at 546.76 MiB/13.95 seconds, and Loaded at
-599.06 MiB/22.07 seconds. Inspect the durable final result before advancing.
-No pending target has yet gained Cloud kernel acceptance. Full
+kernel audit passed in 180.83 seconds, with sampled group RSS 1,644,150,784 bytes
+and all four unsafe categories empty. Query passed at 546.76 MiB/13.95 seconds,
+and Loaded at 599.06 MiB/22.07 seconds. The terminal result is SHA256
+`43b544cd301bbc6629d37b94683619ab585bf22e6d28d777166d86ca357d1ae7`.
+The full 14,454-file archive and readback manifest are preserved in
+`evidence/push-writer-repair-v4-kernel-pass-v1/`. Independent actual-chain and
+correspondence acceptance remains pending; the historical counts are unchanged. Full
 intern, callers, promotion, and their composition remain open.
 
-The next HOL cohort is table21, with 122 exact exports. Its Linux recipe is
-being prepared; no actual replay has run.
+The next HOL cohort is table21, with 122 exact exports. Its Linux recipe passed
+root and independent source review; the actual serial replay is now running in
+`/workspace/.proof-native/hol-linux-table21-v1`. Inspect its final result before
+advancing the accepted prefix.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
