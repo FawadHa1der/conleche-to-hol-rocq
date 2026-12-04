@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T00:24:09.439278+00:00",
+  "reviewer": "obligation_audit",
+  "status": "source_and_synthetic_review_cleared_for_root_scheduled_fresh_retry",
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "real_compiler_or_kernel_jobs": 0,
+  "real_shared_lock_operations": 0,
+  "files_sha256": {
+    "verification/cloud/rocq_extend_partial_v3.py": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+    "verification/cloud/test_rocq_extend_partial_v3.py": "24d12a50be2f9d83c6a38e5bca1c72c3511528c16dca4455eb169493ac1a58ce",
+    "verification/cloud/rocq_extend_partial_v2.py": "95339854a97714c1f73dcca505cc7e9b82292974430698afa93e1e597dd11023",
+    "verification/cloud/rocq_extend_partial.py": "e6541f8400fbc802174bf218d5688f5d716f15af77382bb4d17d1d0c0372559d",
+    "verification/cloud/rocq_extend.py": "d68c6f2a844f83e35fccb12ae2877a0035f6c9ec4de7c3344fe8f9a3676b5aaa",
+    "verification/cloud/rocq_partial.py": "5172bd4bfc24d8d70fcff0f4a0382ac4424b2a06a602edb71ac5de16b36ab271",
+    "verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "verification/cloud/push-writer-repair-linux-dependencies-v2.json": "22497f59626df97c1a188c9ace7a28ec4640a6f14b3275fe7c019378867a7742",
+    "verification/cloud/push-writer-repair-linux-source-pins-v2.json": "735b459ba83e0fdbac933115285d9473ecfd45dfb772e0a3930bc5ac63c2196c",
+    "verification/cloud/evidence/rocq-extend-partial-source-v3/source-preparation.json": "cce9b08466daf6e484c5b849ea6bea969ef732097f506c2282137e23d823882a",
+    "verification/cloud/evidence/push-writer-repair-v3-resource-stop-v1/archive-review.json": "eeecab5014292230dae23172be292752a2fd13be3544d72d5d07d778073d68ef",
+    "verification/cloud/evidence/push-writer-repair-v3-resource-stop-v1/actual-stopped-build.tar.gz": "36c3a3c184f5e428b13a4eae44a23eb854a0105c61f68d651393dd53f9f9c552",
+    "verification/cloud/evidence/rocq-extend-partial-independent-v3/synthetic-tests.log": "99d2b8b8bb3a03202169cdff323a37ab1b714d6225e3a4aa8c4cdd31705b7ed7",
+    "verification/cloud/evidence/rocq-extend-partial-independent-v3/synthetic-tests-result.json": "cba88bee708e57c0de418580f07cb0dc82138a8cee600f753e0c2c3484f83efd",
+    "verification/cloud/ROCQ_PARTIAL_EXTENSION_V3.md": "da946c555f82a90df719b2cb99796511545b7437276151134aa8579def36569f"
+  },
+  "resource_rationale": {
+    "failed_receipt": "/workspace/.proof-native/linux-push-writer-repair-v3/evidence/20261204T001751-213e92548e5e4db4a7960ef8e1039f32/receipt.json",
+    "failed_receipt_sha256": "c7807b7c07d18e335cdaddf87316c473a34ab3f171e2235b6c8bb63b11f91bd0",
+    "status": "resource_stopped",
+    "failure": "RuntimeError: process-group RSS cap",
+    "elapsed_seconds": 0.7200315490008506,
+    "compiler_log_bytes": 0,
+    "sampled_peak_bytes": 413786112,
+    "sampled_peak_mib": 394.6171875,
+    "old_cap_bytes": 402653184,
+    "proposed_exact_six_source_cap_bytes": 1073741824,
+    "minimum_observed_headroom_bytes": 27658420224,
+    "reserve_bytes_unchanged": 7516192768,
+    "largest_passed_baseline_compile": {
+      "module": "ScanSurrogateLookahead",
+      "source_sha256": "ffa791a1f7ff407758fa56dcb7b49cac78cf0a07bd8da976ac47c21dc36ef32b",
+      "sampled_peak_bytes": 1009500160,
+      "elapsed_seconds": 24.459548184000596,
+      "receipt": "/workspace/.proof-native/linux-push-writer-repair-v3/evidence/20261204T001248-20753546bba146baa26bad9f23de1889/receipt.json",
+      "receipt_sha256": "f774b50e5d30cdce2b4024dadf7be903735dd0763a65a5467697192c9a19c7c2"
+    },
+    "CoreGrowth_passed_compile": {
+      "module": "AguaLFrontStringCoreGrowth",
+      "source_sha256": "474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a",
+      "sampled_peak_bytes": 457060352,
+      "elapsed_seconds": 3.2101296830005595,
+      "receipt": "/workspace/.proof-native/linux-push-writer-repair-v3/evidence/20261204T001128-60c255a812ea4bec87b1beeed4739da4/receipt.json",
+      "receipt_sha256": "dfb7b4c244007f6f3f331922b99013818df8a64e49c70153decd7f02ba376abb"
+    },
+    "conclusion": "The actual Linux profile supports a bounded serial1GiB trial for six exact source hashes. The early cap-stop sample and another module peak do not prove1GiB/45s sufficient or confer proof acceptance.",
+    "historical_platform_scope": "Historical Mac384MiB thresholds are not evidence of Linux completion memory; this explicitly authorized version records the Linux allowance while preserving old drivers and every frozen failed attempt."
+  },
+  "stopped_attempt_markers": {
+    "compiled": 153,
+    "reused_partial_certificate": 583
+  },
+  "stopped_attempt_kernel_commands": 0,
+  "exact_seven_target_policies": {
+    "AguaLTypedNameStringInternModel": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLTypedNameStringInternPush": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLTypedNameStringInternSlices": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLTypedNameStringInternPushWF": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLFrontStringCoreGrowth": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 536870912,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLFrontTypedStringQuery": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "AguaLFrontTypedStringLoaded": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    }
+  },
+  "resource_contract": {
+    "schema": "rocq_partial_extension_linux_profile_v3",
+    "fixed_arguments": {
+      "compile_seconds": 300,
+      "compile_rss_gib": 4,
+      "audit_seconds": 3600,
+      "audit_rss_gib": 4,
+      "reserve_gib": 7
+    },
+    "exact_source_exception": {
+      "module": "AguaLFrontStringCoreGrowth",
+      "source_sha256": "474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a",
+      "original_rss_cap_bytes": 402653184,
+      "rss_cap_bytes": 536870912,
+      "timeout_seconds": 45,
+      "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+    },
+    "linux_pending_source_exceptions": [
+      {
+        "module": "AguaLFrontTypedStringLoaded",
+        "source_sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLFrontTypedStringQuery",
+        "source_sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternModel",
+        "source_sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternPush",
+        "source_sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternPushWF",
+        "source_sha256": "5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternSlices",
+        "source_sha256": "398885260c41ab6a5ae6ad4df664387d9852be40a23ffd807fce6944ca47b780",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      }
+    ],
+    "dependency_policy": {
+      "timeout_seconds": 120,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "baseline_compile_policy": {
+      "timeout_seconds": 300,
+      "rss_cap_bytes": 4294967296,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "historical_compile_policy": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 402653184,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "recursive_kernel_policy": {
+      "timeout_seconds": 3600,
+      "rss_cap_bytes": 4294967296,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    }
+  },
+  "synthetic_tests": {
+    "count": 38,
+    "exit_code": 0,
+    "elapsed_seconds": 29.701196866000828,
+    "input_sha256": {
+      "verification/cloud/rocq_extend_partial_v3.py": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+      "verification/cloud/test_rocq_extend_partial_v3.py": "24d12a50be2f9d83c6a38e5bca1c72c3511528c16dca4455eb169493ac1a58ce"
+    },
+    "log_sha256": "99d2b8b8bb3a03202169cdff323a37ab1b714d6225e3a4aa8c4cdd31705b7ed7",
+    "fake_only_tests": true,
+    "real_compiler_or_kernel_jobs": 0,
+    "real_shared_lock_operations": 0
+  },
+  "review_findings": [
+    "Six exact pending module/source tuples match the already reviewed879 complete map; the CoreGrowth exact pair remains512MiB/45s.",
+    "Crossed names and wrong/changed hashes cannot obtain a new allowance; historical pending fallbacks remain384MiB/45s.",
+    "Ordinary compile4GiB/300s, dependency1GiB/120s, recursive kernel4GiB/3600s, reserve7GiB and0.1s sampling are unchanged from the actual stopped invocation.",
+    "The full profile remains in request/identity/result and every new command input chain; compile markers/raw receipts plus dependency/kernel replay independently enforce exact expected policy.",
+    "All source/object/tool/dependency closure/lineage/reuse invalidation and whole-target kernel conditions are unchanged from reviewed953 source. The diff only extends resource-table cases and versioned profile/identity/result schemas.",
+    "No theorem source changed; empty Query compiler output gives no proof-repair basis.",
+    "The previous failed attempt is archived and not an origin. Retry starts fresh from the same actual partial583 certificate, recompiles296, and audits all879;153 prior compiler successes cannot be silently resumed or accepted without their missing final kernel."
+  ],
+  "remaining": [
+    "Root must inspect live headroom and schedule the exclusive proof slot; this is a supervised budget rather than a hard reservation.",
+    "Actual fresh compiler/kernel completion and independent receipt/source correspondence audit remain mandatory.",
+    "Full port completeness remains false."
+  ]
+}

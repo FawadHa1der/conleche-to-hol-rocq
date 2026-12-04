@@ -1,0 +1,115 @@
+{
+  "recorded_utc": "2026-12-04T00:23:47.458999+00:00",
+  "status": "root_source_clearance_for_versioned_exact_source_Linux_profile",
+  "driver_sha256": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+  "root_review": "complete frozenv2 driver previouslyread; exactv2-to-v3diff reviewed; six sourcehashes checked against complete879plan and currentbytes; resource dispatch and final receipt verification retained",
+  "independent_review": "obligation_audit sourceclearance and38 fake-only tests passed for same0e7ad07f hash",
+  "resource_contract": {
+    "schema": "rocq_partial_extension_linux_profile_v3",
+    "fixed_arguments": {
+      "compile_seconds": 300,
+      "compile_rss_gib": 4,
+      "audit_seconds": 3600,
+      "audit_rss_gib": 4,
+      "reserve_gib": 7
+    },
+    "exact_source_exception": {
+      "module": "AguaLFrontStringCoreGrowth",
+      "source_sha256": "474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a",
+      "original_rss_cap_bytes": 402653184,
+      "rss_cap_bytes": 536870912,
+      "timeout_seconds": 45,
+      "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+    },
+    "linux_pending_source_exceptions": [
+      {
+        "module": "AguaLFrontTypedStringLoaded",
+        "source_sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLFrontTypedStringQuery",
+        "source_sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternModel",
+        "source_sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternPush",
+        "source_sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternPushWF",
+        "source_sha256": "5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      },
+      {
+        "module": "AguaLTypedNameStringInternSlices",
+        "source_sha256": "398885260c41ab6a5ae6ad4df664387d9852be40a23ffd807fce6944ca47b780",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "timeout_seconds": 45,
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds"
+      }
+    ],
+    "dependency_policy": {
+      "timeout_seconds": 120,
+      "rss_cap_bytes": 1073741824,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "baseline_compile_policy": {
+      "timeout_seconds": 300,
+      "rss_cap_bytes": 4294967296,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "historical_compile_policy": {
+      "timeout_seconds": 45,
+      "rss_cap_bytes": 402653184,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "recursive_kernel_policy": {
+      "timeout_seconds": 3600,
+      "rss_cap_bytes": 4294967296,
+      "reserve_bytes": 7516192768,
+      "sampling_seconds": 0.1,
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    }
+  },
+  "rationale": "Two inherited384MiB Linuxresource stops; query killedat394.62MiB with emptylog and25.76GiB headroom; known relatedbaseline compilation sample962.73MiB. Source-specific1GiB is bounded, under unchanged4GiBordinarycap and7GiBreserve; not a prediction or proof-run success. No theorem source change.",
+  "retry": "fresh879buildv4 with same partial583certificate; recompile296; noresume orreuse of153uncertifiednewv3objects; full879kernel required",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

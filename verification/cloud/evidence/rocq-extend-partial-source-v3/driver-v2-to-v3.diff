@@ -1,0 +1,76 @@
+--- frozen953-rocq_extend_partial_v2.py
++++ rocq_extend_partial_v3.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Versioned partial extension with one exact-source Linux RSS exception.
++"""Versioned partial extension with exact-source supervised Linux RSS caps.
+ 
+ Separate format and entrypoint: frozen full-origin extension and partial
+ certification helpers are imported by exact hash, never edited or monkeypatched.
+@@ -37,8 +37,9 @@
+     partial.code_guard()
+ code_guard()
+ 
+-# This profile preserves the actual stopped Linux attempt except for the single
+-# exact (module, source) pair below. It grants no statement/correspondence status.
++# Exact-source Linux resource profile, separately reviewed after two measured
++# RSS stops. These bounds grant no statement/correspondence status and do not
++# establish that a future compile will fit; admission and own-job monitoring stay.
+ EXCEPTION = {
+     'module': 'AguaLFrontStringCoreGrowth',
+     'source_sha256': '474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a',
+@@ -47,6 +48,14 @@
+     'timeout_seconds': 45,
+     'nonmatching_source_policy': 'retain original historical 384 MiB / 45 seconds',
+ }
++LINUX_PENDING_SOURCE_PINS = {
++    'AguaLTypedNameStringInternModel': '8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24',
++    'AguaLTypedNameStringInternPush': '1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030',
++    'AguaLTypedNameStringInternSlices': '398885260c41ab6a5ae6ad4df664387d9852be40a23ffd807fce6944ca47b780',
++    'AguaLTypedNameStringInternPushWF': '5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9',
++    'AguaLFrontTypedStringQuery': '565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362',
++    'AguaLFrontTypedStringLoaded': '6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec',
++}
+ PROFILE = {'compile_seconds': 300, 'compile_rss_gib': 4,
+            'audit_seconds': 3600, 'audit_rss_gib': 4, 'reserve_gib': 7}
+ 
+@@ -61,13 +70,20 @@
+     partial.anchor(source_sha)
+     if name == EXCEPTION['module'] and source_sha == EXCEPTION['source_sha256']:
+         return runner_policy(45, 512 * 1024 ** 2)
++    if LINUX_PENDING_SOURCE_PINS.get(name) == source_sha:
++        return runner_policy(45, linux_job.GIB)
+     if name in ext.fresh.PUSH + ext.fresh.WRITER:
+         return runner_policy(45, 384 * 1024 ** 2)
+     return runner_policy(300, 4 * linux_job.GIB)
+ 
+ def resource_contract():
+-    return {'schema': 'rocq_partial_extension_linux_profile_v2',
++    return {'schema': 'rocq_partial_extension_linux_profile_v3',
+             'fixed_arguments': dict(PROFILE), 'exact_source_exception': dict(EXCEPTION),
++            'linux_pending_source_exceptions': [
++                {'module': name, 'source_sha256': digest, 'original_rss_cap_bytes': 384 * 1024 ** 2,
++                 'rss_cap_bytes': linux_job.GIB, 'timeout_seconds': 45,
++                 'nonmatching_source_policy': 'retain original historical 384 MiB / 45 seconds'}
++                for name, digest in sorted(LINUX_PENDING_SOURCE_PINS.items())],
+             'dependency_policy': runner_policy(120, linux_job.GIB),
+             'baseline_compile_policy': runner_policy(300, 4 * linux_job.GIB),
+             'historical_compile_policy': runner_policy(45, 384 * 1024 ** 2),
+@@ -208,7 +224,7 @@
+     contract = resource_contract()
+     prefix, build = args.prefix.resolve(strict=True), args.build.resolve()
+     build.mkdir(parents=True, exist_ok=False)
+-    result = {'schema': 'rocq_partial_extension_result_v2', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
++    result = {'schema': 'rocq_partial_extension_result_v3', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
+               'partial_certificate_sha256': args.partial_result_sha256, 'commands': [],
+               'resource_contract': contract,
+               'proof_acceptance': False, 'full_port_complete': False,
+@@ -254,7 +270,7 @@
+             'partial_preflight_sha256': origin['preflight_sha256'], 'partial_kernel_receipt': origin['partial_kernel_receipt'],
+             'original_build': origin['original_build'], 'original_identity_sha256': origin['original_identity_sha256'],
+             'metadata': snapshots, 'origin_artifacts': origin['artifacts'], 'all_origin_generations_must_remain_unchanged': True})
+-        identity = {'schema': 'rocq_partial_extension_identity_v2', 'driver_sha256': SELF_SHA,
++        identity = {'schema': 'rocq_partial_extension_identity_v3', 'driver_sha256': SELF_SHA,
+             'resource_contract': contract, 'request_sha256': sha(build / 'request.json'),
+             'pinned_helpers': {**PINNED, **ext.FROZEN}, 'plan_sha256': plan_sha, 'source_pins_sha256': pins_sha,
+             'partial_certificate_sha256': origin['certificate_sha256'], 'partial_preflight_sha256': origin['preflight_sha256'],
