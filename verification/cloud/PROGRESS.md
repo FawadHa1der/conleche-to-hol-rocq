@@ -267,6 +267,16 @@ Its source SHA256 is `a0cd01bf4a4a17b8cb6295ea0b54e0ad6cb5cf764c511c9fc7e44f2394
 It explicitly presents the existing caller invariant before rewriting; all
 statements and outside-proof text are unchanged. The later 1,736-module map
 records this sole prior-row exception; no failed-prefix certificate exists.
+The separate failed-Main closed-prefix design and clarifying addendum passed
+independent and root design review. They propose verifying all original
+compilation/copy lineages, copying the exact dependency-closed 1,713-module
+prefix to a fresh generation, running two mandatory dependency commands, then
+a new whole-prefix recursive kernel. The design binds an explicit child
+environment and keeps historical staged/archive bytes distinct from the
+repaired working tree. Implementation and guarded synthetic tests are now
+authorized; actual preparation, execution, acceptance and later reuse remain
+separate gates. No successful-Main verifier or origin rule is relaxed. See
+`rocq-failed-main-closed-prefix-root-design-review-v1.json`.
 The additive `SourceParallelWorkerWaitResumePhases.v` draft passed independent
 and root source review. Its 16 proofs connect explicit wake/notification, actual
 successful reacquisition and derived unlock to the next stop-test boundary.
