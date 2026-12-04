@@ -1,0 +1,214 @@
+{
+  "all_bound_source_and_control_hashes_unchanged": true,
+  "dependency_frontier": [
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNamePersistentWF",
+        "AguaLArenaTypedNameRank"
+      ],
+      "id": "F1",
+      "missing_work": "Concrete persistent operations preserve old views/ranks/canonical denotation, numbers-fit and strings-valid; all three constructors.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [],
+      "title": "Promotion denotation and representation overlays"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLTypedNameNumberInternExecution",
+        "AguaLArenaTypedNameNumberKeys",
+        "AguaLArenaTypedNameNumberProjection",
+        "AguaLArenaNameReflag"
+      ],
+      "id": "F2",
+      "missing_work": "Original eleven-clause cons derives entry fit; WF-free actual numeric outcome yields off-image checked result/capacity; exact saved flag restoration and pool/slice frame.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F1"
+      ],
+      "title": "Persistent numeric projection and actual bracket"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaNullaryInternInvoke",
+        "AguaLArenaNullaryInternModel",
+        "AguaLArenaAnonCallStores",
+        "AguaLArenaNameStores"
+      ],
+      "id": "F3",
+      "missing_work": "Actual nullary branches/full NameStores, persistent miss implies anonymous count zero, checked persistent result, flag/pool/slice frame.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F1"
+      ],
+      "title": "Anonymous exact-store bracket"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaMemoRelation",
+        "AguaLArenaMemoFindFunction",
+        "AguaLArenaMemoLogicalHit",
+        "AguaLArenaMemoLogicalMiss",
+        "AguaLArenaMemoPutHit",
+        "AguaLFrontMemoPutInvoke",
+        "AguaLArenaMemoFrameRelation"
+      ],
+      "id": "F4",
+      "missing_work": "Schema146/control140; separate physical representation and semantic soundness; actual second probe and both put branches; other stores/pool/memos framed.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F1"
+      ],
+      "title": "Promotion memo codec, actual hit/update/growth and frames"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaNamePhysicalView",
+        "AguaLArenaNameMemoryReadback",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedNameProjection"
+      ],
+      "id": "F5",
+      "missing_work": "All actual width/tier/tag/count guards; valid string query and numeric exact roundtrip from explicit overlays; child liveness and saved-query transport.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F1"
+      ],
+      "title": "Eleven-clause exact name-arm record reader"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNamePersistentWF"
+      ],
+      "id": "F6",
+      "missing_work": "Exact source fuel/persistent/memo/view/three-arm/update order; empty-memo initialization and soundness preservation; option-success projection only.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F1"
+      ],
+      "title": "Typed name-only recursive checked computation"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaL",
+        "AguaLStage",
+        "AguaCheckerSourcePart040",
+        "AguaCheckerSourcePart042"
+      ],
+      "id": "F7",
+      "missing_work": "Fn1347/Fn1307 exact bodies; separate interpreter and source word fuels; actual nested calls and second probe; no semantic callback.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [],
+      "title": "Literal promote_n and pn_arm execution decomposition"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaPersistentStringPromotion"
+      ],
+      "id": "F8",
+      "missing_work": "Derived live persistent parent and canonical denotation equality; complete successful name-only endpoint shown in design.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "title": "Simultaneous actual recursive name success theorem"
+    },
+    {
+      "existing_source_interfaces": [
+        "AguaLArenaMemoClearInvoke"
+      ],
+      "id": "F9",
+      "missing_work": "Actual promote_clear initializes memo; PromoteL parameter branch consumes names; full four-store flags and level/list/expression invariants still need separate proofs.",
+      "new_group_status": "not_implemented_or_proved",
+      "requires_new_groups": [
+        "F4",
+        "F8"
+      ],
+      "title": "Actual empty-memo entry and later level/AState lift"
+    }
+  ],
+  "design": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/RECURSIVE_NAME_PROMOTION_DESIGN_V1.md",
+    "sha256": "9eb101e16da213f084db6a976143feb31a406ac39db6111314fe4221af371eed"
+  },
+  "execution_authorization": false,
+  "existing_sources_edited": false,
+  "explicit_initial_premises": [
+    "NPromotionWFAt hashes st rank",
+    "NLive st h",
+    "NameStores(nStoreGraph st)m",
+    "NStoreNumbersFit st",
+    "NStoreStringsValid st",
+    "NameStringSlices m",
+    "PoolOK m",
+    "NamePromotionMemoPhysical m memo (proposed transparent initial representation)",
+    "NamePromotionMemoSound st memo (proposed initial structural invariant; empty-map specialization required)",
+    "Exact source declarations/constructor bases",
+    "Successful actual outer invoke with finite interpreter fuel"
+  ],
+  "frozen694_pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v1.json",
+    "sha256": "b9e253015bb7cc778edb6a4f19435ff458835f933da23ce9b14c5a23e1fdd73e"
+  },
+  "frozen694_plan": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v1.json",
+    "sha256": "14148af783dbc1a0e3ba20bba62814054593725bce09fa2fd44030deb24d2fcb"
+  },
+  "frozen694_sources_unchanged": true,
+  "fuel_boundary": "Simultaneous interpreter-fuel induction gives successful-run partial correctness. Source word fuel is decremented once before pn_arm; no totality/sufficient native execution-fuel theorem is claimed.",
+  "full_port_complete": false,
+  "generated_source_declarations_anchored": 8,
+  "input_inventory_after": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/recursive-name-promotion-design-v1/inputs-after.json",
+    "sha256": "1cd670df087e6344e41a80c51d5159cf4f3acb428c4d07a52c8923861a57f87e"
+  },
+  "input_inventory_before": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/recursive-name-promotion-design-v1/inputs-before.json",
+    "sha256": "1cd670df087e6344e41a80c51d5159cf4f3acb428c4d07a52c8923861a57f87e"
+  },
+  "live_build_prefix_or_object_reads": false,
+  "memo_warning": "Upstream PMemoR/VP alone does not establish liveness or equal denotation. Initial soundness is explicit and must be constructed from empty and preserved by actual calls; recursive endpoint assumptions are forbidden.",
+  "name_level_boundary": "PromoteL level-param calls promote_n then pi_param. Name-only proof does not preserve complete nested L/Ls/E/AState by itself.",
+  "new_v_files_created": false,
+  "numeric_warning": "Existing number_actual_typed needs full NWFAt and cannot be applied on the flag-cleared image. Use a new original-eleven-WF persistent projection around WF-free number_invoke_actual.",
+  "open_obligations": [
+    "All new implementation and real kernel checks",
+    "Full source AM/error identity and synchronized four-store relation",
+    "Sufficient fuel and allocating successful-run construction",
+    "Physical scratch drop/reset and saved-top restoration",
+    "Scratch slot generations and epoch wrap",
+    "Actual native compiler/ABI/ISA execution refinement",
+    "Final integrated audits and full-port gate"
+  ],
+  "preparation_script": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/prepare-recursive-name-promotion-design-v1.py",
+    "sha256": "f7a2ebd7b6c3d970acd5c215cdb64abc5e2119c78b7481a9ae6f273725e72af2"
+  },
+  "proof_acceptance": false,
+  "proof_coqdep_compiler_kernel_native_tools_executed": false,
+  "proof_lock_acquired": false,
+  "proposed_endpoint": "Successful finite actual promote_n constructs a live persistent typed name and preserves canonical denotation, eleven-clause WF, sound memo, exact scratch tables/mode/flag, full physical names, pool and query context.",
+  "ready": false,
+  "recommended_first_increment": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "recorded_utc": "2026-12-04T07:18:56.677222+00:00",
+  "rocq_declaration_anchors": 84,
+  "schema": "recursive_name_promotion_source_design_v1",
+  "source_audit": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/recursive-name-promotion-design-v1/source-anchors.json",
+    "sha256": "4190ec0b0b218fede9d1717ef44f5f47875aff06c6e71760d69728093ce9bdc1"
+  },
+  "source_git_blob_reads_only": true,
+  "status": "proposed_bounded_interfaces_and_source_audit_no_implementation",
+  "upstream_files_checked_against_pinned_source": 11
+}
