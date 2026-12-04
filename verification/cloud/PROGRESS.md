@@ -583,7 +583,12 @@ tests, retaining 23 source-derived hash vectors. Rejected v1/v2 models and their
 counterexamples remain preserved: captured-root import traversal, typed trace
 captions, and two header-parser cases required correction. The restricted model
 uses copied buffers and hypothetical paths/facts; it does not authenticate
-actual outputs. A source-corpus projection is the next bounded check. Actual
+actual outputs. The source-corpus projection now covers all 1,002 selected
+modules with hypothetical setup paths and no runtime operations. Independent
+review reconciled all source/context rows; root additionally rehashed and
+size-checked all 3,311 retained source/control buffers and recomputed all setup
+hashes. The complete compressed report passed readback verification. See
+`native-helper-setup-source-projection-root-review-v1.json`. Actual
 setup/trace validation, inventory authentication and runtime evidence remain
 unfinished; see `native-helper-setup-trace-root-source-review-v3.json`.
 Runtime dispatch, resource caps, actual staging and build
