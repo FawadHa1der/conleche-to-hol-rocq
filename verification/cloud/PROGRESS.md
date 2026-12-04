@@ -362,7 +362,11 @@ metadata and reduced observed cgroup usage from 9,891,209,216 to 5,503,303,680
 bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
 The same advice was repeated after the independent audit's bulk reads, again
 preserving every original file signature; see the separately named v2 receipt.
-The con-agua default build has not run.
+The con-agua default build has not run. Its exact frozen second-phase command
+is queued after the active Main run, the small x64 retry, the 628-module
+pool/reflag closure and HOL static32. It precedes another long Rocq closure.
+See `native-conagua-root-serial-launch-plan-v1.json`; admission still requires
+23 GiB of actual memory headroom and 20 GiB free disk immediately before launch.
 
 ## Reviewed follow-on work and remaining control boundary
 
@@ -402,11 +406,16 @@ stop slice at source-review level; actual proof checking and the queue/count
 and notification invariants remain pending.
 The queue/count design v2 now explicitly requires a returned queue local,
 distinct actors and the actual mutex request for its foreign-request frame.
-Root and independent review authorize six local source-development items:
-pending caller/request identification, acquisition exclusion, absent writers,
-phase-independent count refresh, and exact reply/request frames. These are
-not yet implemented or checked; full sixteen-rule preservation stays separate.
-See `WORKER_REFINED_QUEUE_COUNT_DESIGN_V2.md`.
+The local interference source now passed independent and root source review:
+21 proof drafts identify pending requests, exclude active writers while held,
+preserve count-read phases under actual ticks and frame foreign requests with
+their exact returned-local and distinct-actor guards. Its conservative
+1,728-module map preserves every preceding row. It does not authorize refined
+steps or supply the outer stop-reply frame. The concrete eleven-definition
+queue/count invariant and nine interfaces have separately passed statement
+review; implementation of preservation over all sixteen rules is in progress.
+See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
+`WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
 
 A separate Main-origin certificate issuer v2 passed independent source review
 and 39 synthetic checks. The first candidate's late-hash and hardlink failures
@@ -423,8 +432,17 @@ The second consumer also failed independent tests: its separate final kernel
 observer omitted raw kernel evidence from the retained closure, and a directory
 symlink added before startup could expose a toolchain file omitted by the old
 inventory. Both counterexamples are preserved. They also qualify the inherited
-issuer v3 inventory claim. A separate issuer v4 and consumer v3 are under source
-development; no actual certificate or consumer authorization exists.
+issuer v3 inventory claim. Issuer v4 then failed six independent terminal
+mutations: late nested directory aliases and unlisted regular files could
+escape after its early inventory checks. Those failures remain preserved.
+Separate issuer v5 retains all early guards and ends each public path with a
+type and exact anchored file-membership scan after provenance callbacks.
+Its 49 author and 18 independent synthetic tests passed, including all six old
+attacks; root source review cleared a separate consumer v3 implementation.
+The consumer must retain dependency/compiler/kernel raw evidence in one final
+audit and bind this exact issuer. A completed-result auditor remains a separate
+requirement. No actual certificate, consumer authorization or reuse exists.
+These finite filesystem observations do not claim an atomic snapshot.
 
 The native follow-on fixture catalogue and pure outcome contracts are reviewed.
 They distinguish 681 logical fixtures, expected-code checks, broader comparison
@@ -443,14 +461,28 @@ the complete source/tool/default-evidence closure through a final filesystem
 pass and passed independent and root source review, with eight guarded tests
 covering 72 late mutations. Staging resource approval,
 concrete helper-build dispatch and actual fixture execution remain pending.
+The four-phase helper build/freshness transition design passed independent and
+root review. It distinguishes historical fresh-stage evidence from the current
+post-build inventory, keeps defaults immutable and permits only explicit
+artifact/cache and metadata deltas. Pure implementation of the exact versioned
+artifact/facet registry and transition contract is now authorized. Runtime
+dispatch, resource caps, actual staging and build acceptance remain unapproved.
+See `NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md`.
 
-The additive HOL fitted-tag representative design has also passed root review.
+The additive HOL fitted-tag representative now passed independent and root
+source review, with fourteen pure contract checks and a conservative
+2,160-source map. It remains uncompiled and the map is not an executable recipe.
 It derives a fitting index-list representative and concrete graph-value
 application from fitted-union membership, retaining exact generated/stored
 metadata premises. It assumes no tuple injectivity, completed recursion kit,
-semantic endpoint or fuel bound. Implementation and independent source review
-are in progress; fresh compilation and whole GraphRecKit/fold correspondence
-remain open. See `HOL_GRAPHREC_TAG_RETURN_PROPOSAL_V1.md`.
+semantic endpoint or fuel bound. The arbitrary-fuel premise audit found existing
+broad kit/declaration/history source drafts and identified a narrower missing
+composition: derive the representative and assignment value from the same
+accepted recursor row, discharging its grading and former metadata internally.
+The exact statement passed independent and root design review; additive source
+implementation is authorized. Fresh replay, consistent selection of the literal
+history repair, and whole GraphRecKit/fold correspondence remain open. See
+`HOL_ANYFUEL_PREMISE_AUDIT_AND_ROW_TAG_PROPOSAL_V1.md`.
 
 ## Resume discipline
 
