@@ -1,0 +1,33 @@
+test_ancestor_alias_retarget_to_same_leaf_rejects (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_ancestor_alias_retarget_to_same_leaf_rejects) ... ok
+test_changed_pinned_helper_identity_fails_without_touching_frozen_file (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_changed_pinned_helper_identity_fails_without_touching_frozen_file) ... FAIL
+test_destination_alias_and_overlap_are_refused (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_destination_alias_and_overlap_are_refused) ... ok
+test_duplicate_targets_order_and_disconnected_modules_refused (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_duplicate_targets_order_and_disconnected_modules_refused) ... ok
+test_missing_complete_origin_lineage_rejects_before_creation (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_missing_complete_origin_lineage_rejects_before_creation) ... ok
+test_mutation_immediately_after_last_complete_issuer_verification_rejects (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_mutation_immediately_after_last_complete_issuer_verification_rejects) ... ok
+test_nested_prefix_alias_and_unlisted_descendant_rejects (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_nested_prefix_alias_and_unlisted_descendant_rejects) ... ok
+test_self_consistent_wrong_receipt_policy_refused (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_self_consistent_wrong_receipt_policy_refused) ... ok
+test_all_reused_final_inventory_still_rejects_extra_object (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_all_reused_final_inventory_still_rejects_extra_object) ... ok
+test_new_version_output_schemas_and_strict_origin_pair (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_new_version_output_schemas_and_strict_origin_pair) ... ok
+test_old_issuer_v2_certificate_is_not_an_adapter_input (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_old_issuer_v2_certificate_is_not_an_adapter_input) ... ok
+test_post_closure_compiler_log_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_compiler_log_rejected) ... ok
+test_post_closure_compiler_samples_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_compiler_samples_rejected) ... ok
+test_post_closure_dependency_log_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_dependency_log_rejected) ... ok
+test_post_closure_extra_copy_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_extra_copy_rejected) ... ok
+test_post_closure_extra_marker_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_extra_marker_rejected) ... ok
+test_post_closure_extra_object_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_extra_object_rejected) ... ok
+test_post_closure_extra_source_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_extra_source_rejected) ... ok
+test_post_closure_unexpected_attempt_rejected (verification.cloud.test_rocq_extend_main_certified_v2_late.LateTests.test_post_closure_unexpected_attempt_rejected) ... ok
+
+======================================================================
+FAIL: test_changed_pinned_helper_identity_fails_without_touching_frozen_file (verification.cloud.test_rocq_extend_main_certified_v2_extra.ExtraTests.test_changed_pinned_helper_identity_fails_without_touching_frozen_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_extend_main_certified_v2_extra.py", line 89, in test_changed_pinned_helper_identity_fails_without_touching_frozen_file
+    with patch.object(candidate, 'sha', side_effect=fake_hash), self.assertRaisesRegex(RuntimeError, 'helper changed'):
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 19 tests in 432.398s
+
+FAILED (failures=1)

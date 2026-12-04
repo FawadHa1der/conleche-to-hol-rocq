@@ -1,0 +1,167 @@
+{
+  "schema": "rocq_main_certified_consumer_independent_source_review_v2",
+  "status": "rejected_final_kernel_raw_evidence_gap_and_initial_prefix_inventory_gap",
+  "recorded_utc": "2026-12-04T04:21:33.493022+00:00",
+  "candidate": {
+    "path": "verification/cloud/rocq_extend_main_certified_v2.py",
+    "sha256": "03b350e7ca8cbdfe8a456a44847222f57db2cb43ecfbc548b67a3914161963ce"
+  },
+  "contract": {
+    "path": "verification/cloud/ROCQ_MAIN_CERTIFIED_EXTENSION_V2.md",
+    "sha256": "e412e10046ad078539a5f3dc67c2218c92541148013244c5cb6987802dc96eb6"
+  },
+  "completed_auditor_design_only": {
+    "path": "verification/cloud/ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V2.md",
+    "sha256": "e04ddae18451c36bb0ab119994c2c95d6b065891ef68465d23fca4307aec8cc1"
+  },
+  "source_freeze": {
+    "path": "verification/cloud/evidence/main-certified-consumer-source-v2/source-freeze.json",
+    "sha256": "ad6399dee70f45038864ddb8c47c6031512cf4b6ad6ced49be966a12d97a6b41"
+  },
+  "previous_rejection": {
+    "path": "verification/cloud/rocq-main-certified-consumer-independent-source-review-v1.json",
+    "sha256": "0f25aadee5d0e790068f26b6b47ee9ce2ab3274e8d2745de207f2500e9246815"
+  },
+  "issuer_source_review": {
+    "path": "verification/cloud/rocq-main-origin-certificate-independent-source-review-v3.json",
+    "sha256": "d67b14974f9baa0f5fb8f01c93213f7091201a61f5baf37789d4112fd57ac9df"
+  },
+  "independent_diagnostic": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/diagnostic.json",
+    "sha256": "e04ea2bb1bacf8fce63d9dfc5d807d9abb34d587fd1eff39dbc2a682403eaa8a"
+  },
+  "independent_diagnostic_script": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/final-kernel-evidence-diagnostic.py",
+    "sha256": "398de3c7d4b81ebeb2ee5738b508724012a1d759d0162a43f5ffff7504156dbb"
+  },
+  "independent_diagnostic_log": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/diagnostic-tests.log",
+    "sha256": "4b7afba9cb53703eb9344869ef890d6e048b6c85af1edc0166007cf1be3faa31"
+  },
+  "initial_prefix_diagnostic": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/initial-prefix-alias-diagnostic.json",
+    "sha256": "b57c3912fa72fd71c2c8a3f0aa0962f2fc29defda627202a0897bca57ae9c8df"
+  },
+  "initial_prefix_script": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/initial-prefix-alias-diagnostic.py",
+    "sha256": "e3c903fd8cc33156a58bc7321fb92e99496eb0e63ff5dabc7e148e68bddd7ab9"
+  },
+  "initial_prefix_log": {
+    "path": "verification/cloud/evidence/main-certified-consumer-independent-v2/initial-prefix-alias-tests.log",
+    "sha256": "0527e3788182172e611c5c4fd711c884ed774278bf82640c68b40ae90765552e"
+  },
+  "independent_tests": {
+    "total": 5,
+    "old_counterexamples_now_rejected": 2,
+    "new_counterexamples_reproduced": 3,
+    "test_failures": 0,
+    "test_errors": 0,
+    "seconds": [
+      132.01213623299918,
+      35.19653711399951
+    ],
+    "meaning": "The three new tests deliberately demonstrate forbidden persistent evidence/inventory changes being accepted; successful reproduction rejects the candidate."
+  },
+  "author_suite_disposition_at_review": "The author50 suite is ongoing per latest report. Author separately disclosed one stale extra-test literal that targets issuer_v2 rather than the actual pinned issuer_v3, so that case fails without exercising its intended guard. This review claims no clean full author invocation; preserve its eventual logs and correction separately.",
+  "old_fix_confirmed": [
+    "The exact late compiler log mutation from rejected7171 now rejects with not_passed.",
+    "The exact unlisted attempt-directory addition from rejected7171 now rejects with not_passed."
+  ],
+  "blocking_findings": [
+    {
+      "id": "final_kernel_raw_observer_not_in_retained_closure",
+      "cause": "The retained completed_closure Audit reconstructs dependency/compiler raw evidence, fixed file sets and attempt inventory. It only binds the new kernel receipt path and attempt directory through those inventories. The kernel receipt/raw-file Audit is separate, rechecked before immutable_guard, and not retained through the final completed_closure.recheck.",
+      "injection_point": "After the original final kernel-only Audit.recheck returns, before immutable_guard and completed_closure.recheck.",
+      "counterexamples": [
+        {
+          "case": "kernel_extra_file",
+          "point": "after final kernel-only Audit.recheck returns, before immutable_guard and completed_closure.recheck",
+          "passed_result_published": true,
+          "persistent_mismatch": {
+            "extra_raw_file_exists": true
+          },
+          "proof_acceptance": false,
+          "full_port_complete": false
+        },
+        {
+          "case": "kernel_log",
+          "point": "after final kernel-only Audit.recheck returns, before immutable_guard and completed_closure.recheck",
+          "passed_result_published": true,
+          "persistent_mismatch": {
+            "before": "1e0d2dc812f3f4dd6a1f01202b5f911e18b179d66406d2e4730136f6a60bfebf",
+            "receipt_hash": "1e0d2dc812f3f4dd6a1f01202b5f911e18b179d66406d2e4730136f6a60bfebf",
+            "after": "8ddf3bbcf23daadb41719c85880cd7b2dc4908546ef216de9c7681eb6b54236b"
+          },
+          "proof_acceptance": false,
+          "full_port_complete": false
+        }
+      ],
+      "impact": "A passed terminal result is published with a kernel command.log that no longer matches its receipt, or an unlisted raw file inside the kernel attempt. The contract claim that the retained observer includes every kernel raw file is not satisfied.",
+      "required_correction": "Perform the final kernel check_receipt into the retained completed_closure Audit itself, or an equivalent unified final observer containing every receipt/raw byte/path/file set, then recheck after immutable guards before publication."
+    },
+    {
+      "id": "initial_nested_prefix_alias_not_bound_to_certified_inventory",
+      "cause": "Frozen fresh.libraries enumerates bin/lib with rglob and is_file, omitting descendants of nested directory symlinks. The saved/live frozen Main audit and issuer certificate revalidation do not reject a new such alias before consumer origin_watch. origin_watch then records the new topology as its initial baseline rather than comparing it with certified inventory.",
+      "counterexamples": [
+        {
+          "case": "new_nested_prefix_directory_alias_before_consumer",
+          "added_after_synthetic_certificate_issuance": true,
+          "certificate_bytes_unchanged": true,
+          "old_library_inventory_unchanged": true,
+          "new_unlisted_file_reachable_under_prefix": "lib/unlisted-directory-alias/Unlisted.cmi",
+          "new_unlisted_file_sha256": "15a7af7c038c2dae59511a6f3c37d7b8e1fa8a401d48fbc846ffd3088f0e57ad",
+          "accepted_status": "certified_main_extension_recursive_kernel_check_passed",
+          "passed_result_published": true,
+          "proof_acceptance": false,
+          "full_port_complete": false
+        }
+      ],
+      "impact": "A new .cmi file becomes reachable under the selected prefix while certificate bytes and the stored library_sha256 map remain unchanged; the synthetic consumer still publishes passed. This is an inherited initial inventory boundary, not merely a late-consumer mutation.",
+      "affected_review_scope": "This new evidence qualifies the inherited full-toolchain-inventory claim in prior narrow issuer_v3 review d67. That review correctly established identical guard logic to ad1, but unchanged logic does not establish support for this previously omitted topology. Preserve prior reviews; link this new blocked disposition before actual issuance.",
+      "required_correction": "A separately reviewed version must reject unsupported nested directory aliases at entry before establishing an origin baseline and at terminal guards, without rewriting old inventories or frozen helpers. Preserve intended selected-prefix/root/ancestor aliases and ordinary inventoried file symlinks. Consider dangling/nonregular nodes before hashing to avoid silent inventory omissions or blocking reads."
+    }
+  ],
+  "other_review_observations": [
+    "Full cumulative source review: transitive reuse, complete two-kind lineage, prerequisite byte linkage, current source aliases, fixed Main/exact-source policy selection and unconditional whole-target kernel remain as previously inspected. No additional mathematical acceptance or origin chaining is introduced.",
+    "The production v1-to-v2 change is narrow: reviewed issuer_v3/path and schema/filename versioning plus returning and retaining the post-kernel closure Audit. The remaining findings concern incomplete final union coverage and an initial inherited prefix boundary.",
+    "Future completed-result auditor remains design only. It must implement its own strict explicit result/identity/request/certificate/launch/source-review anchors, exact literal argv contract and complete union guards; producer output alone is not acceptance."
+  ],
+  "preserved_source_and_evidence_sha256": {
+    "ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V2.md": "e04ddae18451c36bb0ab119994c2c95d6b065891ef68465d23fca4307aec8cc1",
+    "ROCQ_MAIN_CERTIFIED_EXTENSION_V2.md": "e412e10046ad078539a5f3dc67c2218c92541148013244c5cb6987802dc96eb6",
+    "rocq_extend_main_certified_v2.py": "03b350e7ca8cbdfe8a456a44847222f57db2cb43ecfbc548b67a3914161963ce",
+    "test_rocq_extend_main_certified_v2.py": "fb8633e7ff0df0791a4f1079716c3cf21f0d107d69a33135d80c95c02700846a",
+    "test_rocq_extend_main_certified_v2_extra.py": "9fa6b4931cc80955f32560f7e8d0e08b389a61a8b3801b32ce1967bf9134897e",
+    "test_rocq_extend_main_certified_v2_late.py": "defece82a35f4e43199606ea505891d4876abb531dd7dcb5efb5f3587b558ea6",
+    "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "review_rocq_extension_v3.py": "35c6196546c0394ee37eb7136a9f73b9d28b31b411d77eb90c2d5aa242778281",
+    "review_rocq_main_extension.py": "573652ed38905ccb81738244aac410e0e2ecffe7197f6281414ffb1d31becd44",
+    "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+    "rocq_extend.py": "d68c6f2a844f83e35fccb12ae2877a0035f6c9ec4de7c3344fe8f9a3676b5aaa",
+    "rocq_extend_main_partial.py": "1b44c32cb467adc288cc06d108c9eb6cc33251a1c5f862f091884d71f2a88ad2",
+    "rocq_extend_partial_v3.py": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+    "rocq_fresh.py": "b640fdbc3a6027ef85de1561dd918f8cf225321e6c39f4fd38bc48d046ce826f",
+    "rocq_main_origin_certificate_v3.py": "355f70ba548bf4b2caa4a6403654af736742a2f3aef21526c4412d36bb307bb0",
+    "rocq_partial.py": "5172bd4bfc24d8d70fcff0f4a0382ac4424b2a06a602edb71ac5de16b36ab271",
+    "ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V1.md": "73402256f232b1ba69232afc0dcf303c2a250e97801de3109785ed4463c3b055",
+    "ROCQ_MAIN_CERTIFIED_EXTENSION_V1.md": "c520b74b0bd3c2ab21a1851b9a5798d082eeb685e2aa7dfa14e9068d0cdf879b",
+    "rocq_extend_main_certified_v1.py": "7171a8be0c6d8cf91900eda9e0f98af9e915b10d548d5fe25daae126366d989e",
+    "test_rocq_extend_main_certified_v1.py": "6fe9a168dfe37b28f67402fb1c1b9e7ad84ddbf0f187301c7cb5097155d51566",
+    "test_rocq_extend_main_certified_v1_extra.py": "3c4c058bcecf75cd6b77f47e269c79ca68c792a2dcf7bf4d89bd6bf8d927fe5a",
+    "ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V1.md": "11d38e16cd7f06b37696933a5f004f5a405f14011fe5fdc8143b96e0141dcebb",
+    "ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V2.md": "4329f3554e714801d8c0145300bfe0cdf72709519002dd8750d132cc2cabaa42",
+    "rocq_main_origin_certificate.py": "29d177e1f7e1f788b94eb4c5a43699e928dcd309b1461a32b4216470c288ba7f",
+    "test_rocq_main_origin_certificate.py": "3b2e0abdb2bd3153891e848aa22dd8a24e5f2af8f5fe5579678b038f8a5c1261",
+    "test_rocq_main_origin_certificate_v2.py": "99207d5b62da47a05333e642bc0f95a6f02817cca52e145ef7e10dc7fbec688a"
+  },
+  "candidate_or_frozen_helpers_modified": false,
+  "actual_prefix_inspected_or_modified": false,
+  "active_main_evidence_read": false,
+  "actual_certificate_issued": false,
+  "actual_consumer_authorization_created": false,
+  "actual_future_build_prepared": false,
+  "compiler_or_kernel_executed": false,
+  "proof_lock_acquired": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
