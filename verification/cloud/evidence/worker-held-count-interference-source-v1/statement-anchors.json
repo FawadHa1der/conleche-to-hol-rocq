@@ -1,0 +1,107 @@
+{
+  "acquired_resources": {
+    "line": 96,
+    "statement": "Theorem acquired_resources hash base gate ds jobs q actor acquired:\n Q.Valid Payload hash base gate ds jobs q->\n M.acquire actor(L.mutex Payload q)=Some acquired->\n M.owner(L.mutex Payload q)=None /\\ M.owner acquired=Some actor /\\\n M.threads acquired actor=M.Held /\\\n K.active(N.control(X.raw Payload q))=None /\\\n Raw.transaction Payload(Q.shared Payload q)=None /\\\n K.active(N.control(X.raw Payload(IM.apply_mutex Payload q acquired)))=None /\\\n Raw.transaction Payload(Q.shared Payload(IM.apply_mutex Payload q acquired))=None.",
+    "statement_sha256": "c5d2c08d170ba020b637b52f356d53fddd4371a43d30f5fa747c915fae620562"
+  },
+  "foreign_request_invariant": {
+    "line": 295,
+    "statement": "Theorem foreign_request_invariant hash base gate ds jobs reader q phase requester previous requested:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n requester<>reader->Q.actors Payload q requester=Q.Ready(DP.Return previous)->\n M.begin requester(L.mutex Payload q)=Some requested->\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload(IM.apply_mutex Payload q requested)phase).",
+    "statement_sha256": "28f85bbb105f00c4a24672bf8335266c8ae5e29b8ccdd5864a87baa61ac74221"
+  },
+  "held_foreign_request": {
+    "line": 326,
+    "statement": "Theorem held_foreign_request hash base gate ds jobs reader q phase requester previous requested:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n V.Coherent Payload reader(L.mkState Payload q phase)->Retained reader(L.mkState Payload q phase)->\n requester<>reader->Q.actors Payload q requester=Q.Ready(DP.Return previous)->\n M.begin requester(L.mutex Payload q)=Some requested->\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload(IM.apply_mutex Payload q requested)phase) /\\\n V.Coherent Payload reader(L.mkState Payload(IM.apply_mutex Payload q requested)phase) /\\\n Retained reader(L.mkState Payload(IM.apply_mutex Payload q requested)phase) /\\\n (forall observer,Q.actors Payload(IM.apply_mutex Payload q requested)observer=Q.actors Payload q observer) /\\\n L.ref Payload(IM.apply_mutex Payload q requested)=L.ref Payload q /\\\n V.value Payload(IM.apply_mutex Payload q requested)=V.value Payload q /\\\n Raw.transaction Payload(Q.shared Payload(IM.apply_mutex Payload q requested))=Raw.transaction Payload(Q.shared Payload q).",
+    "statement_sha256": "d2b71e98be36da1595f9bdb2c36ede5c930abf5a529891a166fa1758c982b946"
+  },
+  "held_read_one": {
+    "line": 265,
+    "statement": "Theorem held_read_one hash base gate ds jobs reader before after:\n L.Step Payload reader before after->L.Invariant Payload reader hash base gate ds jobs before->\n V.Coherent Payload reader before->Retained reader before->\n L.Invariant Payload reader hash base gate ds jobs after /\\\n V.Coherent Payload reader after /\\ Retained reader after.",
+    "statement_sha256": "f58fb6b01a4787e71ccc57af46ff021ee5bbc3e933ef67865428982dc4d2245f"
+  },
+  "held_refresh": {
+    "line": 276,
+    "statement": "Theorem held_refresh hash base gate ds jobs reader q phase ticker raw event next:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n V.Coherent Payload reader(L.mkState Payload q phase)->Retained reader(L.mkState Payload q phase)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->N.observe_count(X.raw Payload q)raw event=Some next->\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload(X.refresh Payload q next)phase) /\\\n V.Coherent Payload reader(L.mkState Payload(X.refresh Payload q next)phase) /\\\n Retained reader(L.mkState Payload(X.refresh Payload q next)phase) /\\\n V.value Payload(X.refresh Payload q next)=V.value Payload q /\\\n N.control next=N.control(X.raw Payload q).",
+    "statement_sha256": "a71b12e0671ca75ad449849f3cd0df45141dc98130c9d63cd3d8dc6acd61781e"
+  },
+  "invocation_clears": {
+    "line": 228,
+    "statement": "Theorem invocation_clears q reader raw:\n H.invoke nat unit reader H.Get(L.ref Payload q)=Some raw->\n forall answer,T.threads raw reader<>T.Returned(inl answer).",
+    "statement_sha256": "9e29bbffe142640f3dbe96acf1025048c7db7a678d4af016f91186beb047ba2b"
+  },
+  "mutex_coherent": {
+    "line": 316,
+    "statement": "Lemma mutex_coherent reader q phase mutex:\n V.Coherent Payload reader(L.mkState Payload q phase)->\n V.Coherent Payload reader(L.mkState Payload(IM.apply_mutex Payload q mutex)phase).",
+    "statement_sha256": "5f3af0f80c7dbde6b14c2886e9a38fa80246e1f2ec6f29a6367ff97bdf852d70"
+  },
+  "mutex_retained": {
+    "line": 321,
+    "statement": "Lemma mutex_retained reader q phase mutex:\n Retained reader(L.mkState Payload q phase)->\n Retained reader(L.mkState Payload(IM.apply_mutex Payload q mutex)phase).",
+    "statement_sha256": "e733078104f16b11f3f1de09f4e0e586c124db468d57f409e4939789bc574eb6"
+  },
+  "no_modify_tick": {
+    "line": 124,
+    "statement": "Lemma no_modify_tick q ticker callback raw event:\n SW.Safe nat unit None(L.ref Payload q)->\n AW.Fits nat unit(AW.Modify nat unit callback)(T.threads(L.ref Payload q)ticker)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->False.",
+    "statement_sha256": "5fb85c8680d3346f778d2463c7c2d3e3a48cc2af4acef5e677339cf144e5e536"
+  },
+  "protected_count": {
+    "line": 113,
+    "statement": "Theorem protected_count hash base gate ds jobs q:\n Q.Valid Payload hash base gate ds jobs q->K.active(N.control(X.raw Payload q))=None->\n SW.Safe nat unit None(L.ref Payload q) /\\ T.Good(V.value Payload q)(L.ref Payload q).",
+    "statement_sha256": "f54830e9d299f18d124c1a9a8190f7c10d4361fdf2a860c2663baecbb394c82c"
+  },
+  "protected_tick_get": {
+    "line": 134,
+    "statement": "Theorem protected_tick_get hash base gate ds jobs q ticker raw event:\n Q.Valid Payload hash base gate ds jobs q->Q.Quiet Payload q->\n K.active(N.control(X.raw Payload q))=None->T.tick ticker(L.ref Payload q)=Some(raw,event)->\n exists next,Q.actors Payload q ticker=Q.Reading(CR.Pending next) /\\\n AW.Fits nat unit(AW.Get nat unit)(T.threads(L.ref Payload q)ticker).",
+    "statement_sha256": "d1282ca4959f4921aee06636b31c54e934b19a53a0f6755c735c3c527a74f700"
+  },
+  "refresh_coherent": {
+    "line": 200,
+    "statement": "Theorem refresh_coherent hash base gate ds jobs reader q phase ticker raw event next:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n V.Coherent Payload reader(L.mkState Payload q phase)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n V.Coherent Payload reader(L.mkState Payload(X.refresh Payload q next)phase).",
+    "statement_sha256": "675abbcd28d6dcbb03dcccbe91413b5f156743d47423dd1b423bbfbde0d68635"
+  },
+  "refresh_control": {
+    "line": 162,
+    "statement": "Theorem refresh_control hash base gate ds jobs reader q phase ticker raw event next:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n N.control next=N.control(X.raw Payload q).",
+    "statement_sha256": "f08fedd3ebe3fbe5333ff9a412e28dcae97075be9265e37b21a8c820acda701b"
+  },
+  "refresh_frames": {
+    "line": 149,
+    "statement": "Theorem refresh_frames q raw event next:\n N.observe_count(X.raw Payload q)raw event=Some next->\n CT.Locals Payload q(X.refresh Payload q next) /\\\n SourceSchedulerReadFramedProgress.Stable Payload\n  (Q.shared Payload q)(Q.shared Payload(X.refresh Payload q next)) /\\\n L.ref Payload(X.refresh Payload q next)=raw.",
+    "statement_sha256": "8521d8434d4b290785837a767a995518d47785d73db4988fec27ad7dc4f26a98"
+  },
+  "refresh_invariant": {
+    "line": 185,
+    "statement": "Theorem refresh_invariant hash base gate ds jobs reader q phase ticker raw event next:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload(X.refresh Payload q next)phase).",
+    "statement_sha256": "ebdca09c88da71745f95d0eb18c6eb34668b5d2b55d00e9a0229161d6a214162"
+  },
+  "refresh_reply": {
+    "line": 244,
+    "statement": "Lemma refresh_reply q ticker raw event next reader answer:\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n T.threads(L.ref Payload q)reader=T.Returned(inl answer)->\n T.threads(L.ref Payload(X.refresh Payload q next))reader=T.Returned(inl answer).",
+    "statement_sha256": "1b3ad4ea1fde36bbdc53c384cf1af26bd5ee974b004a6531fcebdbff60e3cbbb"
+  },
+  "refresh_retained": {
+    "line": 256,
+    "statement": "Theorem refresh_retained reader q phase ticker raw event next:\n Retained reader(L.mkState Payload q phase)->T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n Retained reader(L.mkState Payload(X.refresh Payload q next)phase).",
+    "statement_sha256": "81c02ef196f39ccdac6d2ab7a9081f1ea946d7f43c46f9e6264bcf001263b9a2"
+  },
+  "refresh_value": {
+    "line": 173,
+    "statement": "Theorem refresh_value hash base gate ds jobs reader q phase ticker raw event next:\n L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload q phase)->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n N.observe_count(X.raw Payload q)raw event=Some next->\n V.value Payload(X.refresh Payload q next)=V.value Payload q.",
+    "statement_sha256": "64937255499e20a91bfbe0b949e79e29424393d39927eb3d3ac646428834c4b2"
+  },
+  "retained_one": {
+    "line": 235,
+    "statement": "Theorem retained_one reader before after:\n L.Step Payload reader before after->Retained reader before->Retained reader after.",
+    "statement_sha256": "2f0130a72fb449cbfaed1da88ffdfaab0cf3420cc5f337432435089b3a36640f"
+  },
+  "tick_pending": {
+    "line": 57,
+    "statement": "Theorem tick_pending q ticker raw event:\n Q.Quiet Payload q->T.tick ticker(L.ref Payload q)=Some(raw,event)->\n (exists next,Q.actors Payload q ticker=Q.Reading(CR.Pending next)) \\/\n (exists op next,Q.actors Payload q ticker=Q.Counting(CM.Pending op next)).",
+    "statement_sha256": "140d5e402e0f80685da1991d91bcbdb54fe37a280c0411ddb8a4046ccfe7e81f"
+  },
+  "tick_request_fit": {
+    "line": 79,
+    "statement": "Theorem tick_request_fit hash base gate ds jobs q ticker raw event:\n Q.Valid Payload hash base gate ds jobs q->Q.Quiet Payload q->\n T.tick ticker(L.ref Payload q)=Some(raw,event)->\n (exists next,Q.actors Payload q ticker=Q.Reading(CR.Pending next) /\\\n  AW.Fits nat unit(AW.Get nat unit)(T.threads(L.ref Payload q)ticker)) \\/\n (exists op next,Q.actors Payload q ticker=Q.Counting(CM.Pending op next) /\\\n  AW.Fits nat unit(AW.Modify nat unit(CM.callback op))(T.threads(L.ref Payload q)ticker)).",
+    "statement_sha256": "d9fdef0fe502ba91ac80865c6d81d95fe195e791a80ad1c5df209fde45486776"
+  }
+}
