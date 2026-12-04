@@ -1,0 +1,62 @@
+{
+  "schema": "rocq_extension_independent_readonly_source_review_v1",
+  "status": "source_clearance_blocked",
+  "candidate_sha256": "1ef787fc9d791b2055734005a3c43b27dda1b1575e010983654724cd6314d07e",
+  "candidate_tests_sha256": "a8f13eed46e2c8a083200080aca37486d9aa5f39f75cced6363c793fafdd0077",
+  "design_sha256": "33b525898cb927aacc753d73db4a332d46546db4b7845b130d6c637379d6917e",
+  "independent_test_sha256": "6d9c291546aaf2068f888161e28397e51676285d34b5aa1935d1373026bcf770",
+  "latest_test_log_sha256": "5256def5bc8a7051542dd6f0ccff7803b7ba230e669ad0e3a8f592b56108c84a",
+  "reviewer": "/root/runner_review/extension_verifier_review",
+  "scope": "Independent source review and synthetic adversarial checks only; no actual build was audited",
+  "blockers": [
+    {
+      "id": "launch-option-spelling",
+      "severity": "medium",
+      "source_lines": [193, 194],
+      "finding": "The launch argv parser replaces hyphens with underscores but does not require the exact producer flag spelling. An externally anchored launch with --source_pins is accepted, although the frozen producer declares only --source-pins.",
+      "test": "test_rejects_launch_flag_unknown_to_frozen_argparse",
+      "observed": "Verifier returned execution_evidence_verified; expected rejection was absent.",
+      "required_fix": "Accept only an explicit mapping of the exact frozen producer option tokens to request keys; add a negative regression for underscore spellings."
+    },
+    {
+      "id": "final-path-alias-recheck",
+      "severity": "high",
+      "source_lines": [81, 92, 119, 134, 352, 410, 482, 484],
+      "finding": "Observed byte manifests retain only resolved paths. Original source/control aliases and evidence directory roots can be retargeted after their last semantic check. Hashing the old resolved targets and comparing lexical glob names then succeeds while the selected path exposes different bytes.",
+      "tests": [
+        "test_rechecks_original_current_source_alias_after_origin_pass",
+        "test_rechecks_external_plan_alias_after_origin_pass",
+        "test_rechecks_marker_directory_alias_after_origin_pass"
+      ],
+      "observed": "All three tests retarget a synthetic symlink after the second origin check and the verifier returns execution_evidence_verified. Source/plan replacements have changed bytes; the marker-directory replacement preserves filenames but alters FixtureC source_sha256.",
+      "required_fix": "Retain and recheck the original lexical path to canonical target bindings alongside byte hashes, including current-source/request selections and all exact-inventory directory roots. Do not discard aliases before recording them."
+    }
+  ],
+  "synthetic_results": {
+    "tests_run": 4,
+    "failures_to_reject": 4,
+    "test_process_exit_code": 1,
+    "latest_log": "adversarial-tests-v2.log",
+    "real_proof_tool_calls": 0,
+    "real_process_creation_from_fixture_or_verifier": 0,
+    "real_shared_lock_calls": 0,
+    "candidate_test_and_helper_files_modified": false,
+    "actual_builds_or_prefixes_touched": false,
+    "candidate_verification_used_existing_readonly_guard": true,
+    "external_mutations": "Only isolated synthetic aliases are retargeted by saved OS functions to model an external actor; verifier writes remain forbidden."
+  },
+  "reviewed_positive_structure": [
+    "Explicit API result, identity, request anchors and mandatory full-origin launch anchor",
+    "Pinned helper source guards and read-only verifier call graph",
+    "Whole reconstructed current identity/result/index comparisons",
+    "Exact current command sequence and source/object/module/copy/raw-attempt inventories",
+    "Current resource policy reconstruction independent of receipt policy claims",
+    "Mandatory whole-target recursive kernel and four empty categories, including all-reuse generations",
+    "Explicit inherited resource-policy authorization limitation",
+    "Primitive false acceptance/full-port flags and strict duplicate/non-finite JSON rejection"
+  ],
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "usable_as_origin": false,
+  "actual_invocation_authorized_by_this_review": false
+}

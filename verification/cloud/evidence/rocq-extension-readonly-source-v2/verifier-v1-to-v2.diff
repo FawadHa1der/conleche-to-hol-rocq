@@ -1,0 +1,303 @@
+--- frozen-v1
++++ separate-v2
+@@ -12,6 +12,7 @@
+ import math
+ from pathlib import Path
+ import re
++import stat
+ 
+ CLOUD = Path(__file__).resolve().parent
+ PINNED = {
+@@ -74,11 +75,12 @@
+         if (required or key in row) and row.get(key) is not False:
+             fail('primitive false flag required: ' + key)
+ 
+-def path_arg(value):
++def path_arg(value, audit=None):
+     if type(value) is not str or not value:
+         fail('nonempty path string required')
+     path = Path(value)
+-    return (path if path.is_absolute() else ROOT / path).resolve(strict=True)
++    path = path if path.is_absolute() else ROOT / path
++    return audit.bind(path) if audit is not None else path.resolve(strict=True)
+ 
+ class Audit:
+     """Every observed byte/file-set is rechecked after the full second pass."""
+@@ -87,9 +89,77 @@
+         self.artifacts = {}
+         self.file_sets = []
+         self.trees = []
++        self.bindings = {}
++        self.topologies = []
++
++    @staticmethod
++    def binding(path):
++        row = path.lstat()
++        result = {'resolved': str(path.resolve(strict=True)), 'device': row.st_dev,
++                'inode': row.st_ino, 'type': stat.S_IFMT(row.st_mode),
++                'link': str(path.readlink()) if stat.S_ISLNK(row.st_mode) else None}
++        # Hash reads can update atime; do not bind that. Directory timestamps
++        # can change because unrelated siblings change, so bind only topology.
++        if not stat.S_ISDIR(row.st_mode):
++            result.update(size=row.st_size, mtime_ns=row.st_mtime_ns, ctime_ns=row.st_ctime_ns)
++        return result
++
++    def bind(self, path):
++        # Keep the spelling supplied by the caller, including symlink ancestors
++        # and '..'. Resolving first would discard exactly the aliases we audit.
++        path = Path(path).absolute()
++        pending = [path]
++        visited = set()
++        while pending:
++            current = pending.pop()
++            for node in (current, *current.parents):
++                key = str(node)
++                if key in visited:
++                    continue
++                visited.add(key)
++                # Previously observed ancestors are checked in the final pass;
++                # always recheck the requested leaf and newly observed nodes.
++                if key in self.bindings and node != current:
++                    continue
++                row = self.binding(node)
++                if key in self.bindings and self.bindings[key] != row:
++                    fail('path binding changed while reviewing: ' + key)
++                self.bindings[key] = row
++                if row['link'] is not None:
++                    target = Path(row['link'])
++                    pending.append(target if target.is_absolute() else node.parent / target)
++        return Path(self.bindings[str(path)]['resolved'])
++
++    def check_bindings(self):
++        for path, expected in self.bindings.items():
++            if self.binding(Path(path)) != expected:
++                fail('evidence changed; path binding changed before review completed: ' + path)
++
++    @staticmethod
++    def topology_paths(directory):
++        # pathlib.rglob does not descend through directory symlinks. Walk the
++        # lexical paths explicitly and reject cycles, retaining every alias.
++        found = set()
++        def visit(path, ancestors):
++            found.add(path)
++            if path.is_dir():
++                target = path.resolve(strict=True)
++                if target in ancestors:
++                    fail('cyclic evidence directory alias')
++                for child in path.iterdir():
++                    visit(child, ancestors | {target})
++        visit(Path(directory), set())
++        return found
++
++    def topology(self, directory):
++        directory = Path(directory).absolute()
++        paths = self.topology_paths(directory)
++        for path in paths:
++            self.bind(path)
++        self.topologies.append((directory, paths))
+ 
+     def remember(self, path, expected=None, metadata=False):
+-        path = Path(path).resolve(strict=True)
++        path = self.bind(path)
+         value = sha(path)
+         if expected is not None and value != anchor(expected):
+             fail('anchored evidence changed: ' + str(path))
+@@ -118,20 +188,27 @@
+ 
+     def files(self, directory, pattern, expected, directories=False):
+         directory = Path(directory)
++        self.bind(directory)
+         expected = {str(Path(p)) for p in expected}
+         actual = {str(p) for p in directory.glob(pattern)}
+         if actual != expected or any(not (Path(p).is_dir() if directories else Path(p).is_file()) or Path(p).is_symlink() for p in actual):
+             fail('exact evidence/source/object file set differs: ' + str(directory) + '/' + pattern)
+         self.file_sets.append((directory, pattern, expected, directories))
++        for path in actual:
++            self.bind(path)
+ 
+     def tree(self, directory, expected):
+         directory = Path(directory)
++        self.bind(directory)
+         paths = list(directory.rglob('*'))
+         if {str(p) for p in paths if p.is_file()} != expected or any(p.is_symlink() for p in paths):
+             fail('exact snapshot tree differs or contains symlink')
+         self.trees.append((directory, expected))
++        for path in paths:
++            self.bind(path)
+ 
+     def recheck(self):
++        self.check_bindings()
+         for path, expected in {**self.metadata, **self.artifacts}.items():
+             if sha(path) != expected:
+                 fail('evidence changed before review completed: ' + path)
+@@ -143,6 +220,10 @@
+             paths = list(directory.rglob('*'))
+             if {str(p) for p in paths if p.is_file()} != expected or any(p.is_symlink() for p in paths):
+                 fail('snapshot tree changed before review completed')
++        for directory, expected in self.topologies:
++            if self.topology_paths(directory) != expected:
++                fail('origin path topology changed before review completed')
++        self.check_bindings()
+ 
+ NUMERIC = {'compile_seconds', 'compile_rss_gib', 'audit_seconds', 'audit_rss_gib', 'reserve_gib'}
+ PATHS = {'plan', 'source_pins', 'prefix', 'build', 'origin_kernel_result', 'partial_result'}
+@@ -150,7 +231,7 @@
+ FULL_KEYS = BASE_KEYS | {'origin_kernel_result', 'origin_kernel_result_sha256', 'origin_identity_sha256'}
+ PARTIAL_KEYS = BASE_KEYS | {'partial_result', 'partial_result_sha256', 'resource_contract'}
+ 
+-def validate_request(request, is_partial, build, prefix):
++def validate_request(request, is_partial, build, prefix, audit=None):
+     if type(request) is not dict or set(request) != (PARTIAL_KEYS if is_partial else FULL_KEYS):
+         fail('unexpected request fields or unsupported resume/options')
+     for key in NUMERIC:
+@@ -162,9 +243,9 @@
+     if type(request['source_root']) is not list:
+         fail('source roots must be an explicit list')
+     for value in request['source_root']:
+-        path_arg(value)
++        path_arg(value, audit)
+     for key in PATHS & set(request):
+-        path_arg(request[key])
++        path_arg(request[key], audit)
+     for key in request:
+         if key.endswith('_sha256'):
+             anchor(request[key])
+@@ -176,13 +257,16 @@
+         if request['resource_contract'] != partial.resource_contract():
+             fail('partial resource contract differs')
+ 
+-def parse_launch_argv(argv, is_partial):
++def parse_launch_argv(argv, is_partial, audit=None):
+     if type(argv) is not list or not all(type(v) is str for v in argv) or len(argv) < 2:
+         fail('launch plan requires an argv string list')
+     driver = 'rocq_extend_partial_v3.py' if is_partial else 'rocq_extend.py'
+-    if Path(argv[0]).name not in ('python3', 'python') or path_arg(argv[1]) != CLOUD / driver:
++    # These two recorded producer formats identify no historical Python binary.
++    # Support their literal launch tokens only; do not invent path equivalence.
++    if argv[0] not in ('python3', 'python') or path_arg(argv[1], audit) != CLOUD / driver:
+         fail('launch plan executable/driver differs')
+     keys = (PARTIAL_KEYS if is_partial else FULL_KEYS) - {'resource_contract'}
++    flags = {'--' + key.replace('_', '-'): key for key in keys}
+     result = {'source_root': [], 'compile_seconds': 300, 'compile_rss_gib': 4,
+               'audit_seconds': 3600, 'audit_rss_gib': 4 if is_partial else 16, 'reserve_gib': 7}
+     seen = set()
+@@ -190,8 +274,8 @@
+         fail('launch argv contains an option without value')
+     for index in range(2, len(argv), 2):
+         flag, value = argv[index:index + 2]
+-        key = flag[2:].replace('-', '_') if flag.startswith('--') else ''
+-        if key not in keys or (key in seen and key != 'source_root'):
++        key = flags.get(flag)
++        if key is None or (key in seen and key != 'source_root'):
+             fail('unknown or duplicate scalar launch option')
+         seen.add(key)
+         if key == 'source_root':
+@@ -218,8 +302,8 @@
+         fail('launch plan and explicit SHA anchor must be supplied together')
+     plan = audit.json(path, anchor(expected))
+     false_flags(plan)
+-    parsed = parse_launch_argv(plan.get('command_argv'), is_partial)
+-    validate_request(parsed, is_partial, path_arg(request['build']), path_arg(request['prefix']))
++    parsed = parse_launch_argv(plan.get('command_argv'), is_partial, audit)
++    validate_request(parsed, is_partial, path_arg(request['build']), path_arg(request['prefix']), audit)
+     if canonical_request(parsed) != canonical_request(request):
+         fail('reviewed launch argv differs from anchored actual request')
+     fields = {'driver_sha256': identity['driver_sha256'], 'plan_sha256': identity['plan_sha256'],
+@@ -251,6 +335,8 @@
+         fail('unexpected frozen Linux runner policy fields or sampling')
+ 
+ def check_receipt(audit, ref, command, build, inputs, outputs, tool_hash, expected_policy):
++    for path in [ref['receipt'], command[0], build, *inputs, *outputs]:
++        audit.bind(path)
+     evidence = full.Evidence()
+     receipt, attempt = full.verify_receipt(ref, command, build, inputs, outputs, tool_hash, evidence)
+     evidence.recheck()
+@@ -308,9 +394,12 @@
+     for value in (expected_result_sha256, expected_identity_sha256, expected_request_sha256):
+         anchor(value)
+     code_guard()
+-    result_path, prefix = Path(result_path).resolve(strict=True), Path(prefix).resolve(strict=True)
++    audit = Audit()
++    result_path, prefix = audit.bind(result_path), audit.bind(prefix)
+     build = result_path.parent
+-    audit = Audit()
++    audit.bind(__file__)
++    for name in PINNED:
++        audit.bind(CLOUD / name)
+     result = audit.json(result_path, expected_result_sha256)
+     identity = audit.json(build / 'identity.json', expected_identity_sha256)
+     request = audit.json(build / 'request.json', expected_request_sha256)
+@@ -333,9 +422,9 @@
+         fail('complete passed whole-kernel result required')
+     if identity.get('driver_sha256') != driver or result.get('identity_sha256') != expected_identity_sha256:
+         fail('result/identity anchor linkage differs')
+-    validate_request(request, is_partial, build, prefix)
++    validate_request(request, is_partial, build, prefix, audit)
+     launch = check_launch(audit, launch_plan, expected_launch_plan_sha256, is_partial, request, identity)
+-    plan_path, pins_path = path_arg(request['plan']), path_arg(request['source_pins'])
++    plan_path, pins_path = path_arg(request['plan'], audit), path_arg(request['source_pins'], audit)
+     plan = audit.json(build / 'source-plan.json', identity['plan_sha256'])
+     pins = audit.json(build / 'source-pins.json', identity['source_pins_sha256'])
+     if audit.json(plan_path, identity['plan_sha256']) != plan or audit.json(pins_path, identity['source_pins_sha256']) != pins:
+@@ -347,9 +436,9 @@
+         fail('source plan schema/count differs')
+     if pins != {name: row['sha256'] for name, row in entries.items()}:
+         fail('complete exact source pins required')
+-    roots = [ROOT, *[path_arg(path) for path in request['source_root']]]
++    roots = [audit.bind(ROOT), *[path_arg(path, audit) for path in request['source_root']]]
+     for name in order:
+-        source = (ROOT / entries[name]['path']).resolve(strict=True)
++        source = audit.bind(ROOT / entries[name]['path'])
+         if not any(source.is_relative_to(root) for root in roots):
+             fail('current source outside anchored allowed roots')
+         audit.remember(source, entries[name]['sha256'])
+@@ -361,7 +450,11 @@
+         return full.verify_origin(path_arg(request['origin_kernel_result']), request['origin_kernel_result_sha256'],
+                                   prefix, request['origin_identity_sha256'])
+ 
++    origin_result = path_arg(request['partial_result' if is_partial else 'origin_kernel_result'], audit)
++    audit.topology(origin_result.parent)
+     origin = verify_origin()
++    if is_partial:
++        audit.topology(origin['original_build'])
+     audit.absorb(origin)
+     inherited = inherited_policies(audit, origin)
+     reused = full.select_reuse(origin['modules'], plan)
+@@ -376,6 +469,10 @@
+     expected_snapshots = {row['snapshot'] for row in snapshots.values()}
+     audit.tree(build / 'origin-evidence', expected_snapshots)
+     inventory = origin if is_partial else origin['identity']
++    for relative, digest in inventory['library_sha256'].items():
++        audit.remember(prefix / relative, digest)
++    for path in full.runtime_paths(prefix).values():
++        audit.bind(path)
+     index = {'metadata': snapshots, 'origin_artifacts': origin['artifacts']}
+     expected_identity = {'driver_sha256': driver, 'plan_sha256': sha(plan_path), 'source_pins_sha256': sha(pins_path),
+                          'runtime': full.runtime_paths(prefix), 'library_sha256': inventory['library_sha256'],
+@@ -407,7 +504,7 @@
+     expected_identity['origin_index_sha256'] = sha(build / 'origin-index.json')
+     if identity != expected_identity:
+         fail('complete identity reconstruction differs')
+-    controls = list(dict.fromkeys(path.resolve(strict=True) for path in controls))
++    controls = list(dict.fromkeys(audit.bind(path) for path in controls))
+     for path in controls:
+         audit.remember(path, metadata=True)
+     tools = {name: prefix / 'bin' / name for name in ('coqc', 'coqchk', 'coqdep', 'ocamlc')}
+@@ -485,7 +582,8 @@
+     if full.fresh.libraries(prefix) != inventory['library_sha256']:
+         fail('complete toolchain inventory changed before review completed')
+     code_guard()
+-    return {'schema': 'rocq_completed_extension_readonly_review_v1', 'status': 'execution_evidence_verified',
++    audit.check_bindings()
++    return {'schema': 'rocq_completed_extension_readonly_review_v2', 'status': 'execution_evidence_verified',
+             'verifier_sha256': SELF_SHA, 'helpers': PINNED, 'driver_sha256': driver, 'build': str(build), 'prefix': str(prefix),
+             'anchors': {'result_sha256': expected_result_sha256, 'identity_sha256': expected_identity_sha256,
+                         'request_sha256': expected_request_sha256, 'launch_plan': launch},
+@@ -495,6 +593,7 @@
+             'inherited_resource_policies': inherited,
+             'inherited_policy_scope': 'Raw inherited policy fields and receipt linkage verified; original configurable CLI resource authorization is not present in b640 identity and is not invented or retrofitted.',
+             'metadata_sha256': audit.metadata, 'artifact_sha256': audit.artifacts,
++            'path_bindings': audit.bindings,
+             'outer_process_exit_status': None, 'compiler_or_kernel_executed': False,
+             'proof_acceptance': False, 'full_port_complete': False, 'usable_as_origin': False,
+             'scope': 'read-only command/provenance/kernel evidence review; independent mathematical correspondence acceptance remains required'}

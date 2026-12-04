@@ -1,0 +1,43 @@
+--- frozen-v2
++++ separate-v3
+@@ -452,9 +452,29 @@
+ 
+     origin_result = path_arg(request['partial_result' if is_partial else 'origin_kernel_result'], audit)
+     audit.topology(origin_result.parent)
++    if is_partial:
++        # The explicit certificate anchor binds its preflight, which selects
++        # the ultimate original identity. Capture external provenance aliases
++        # before frozen helpers canonicalize their Evidence dictionary keys.
++        certificate = audit.json(origin_result, request['partial_result_sha256'])
++        preflight = audit.json(origin_result.parent / 'preflight.json', certificate['preflight_sha256'])
++        original_build = path_arg(preflight['origin_build'], audit)
++        original_identity_sha = anchor(certificate['origin_identity_sha256'])
++        if preflight['origin_identity_sha256'] != original_identity_sha:
++            fail('partial certificate/preflight original identity differs')
++        audit.topology(original_build)
++    else:
++        original_build = origin_result.parent
++        original_identity_sha = request['origin_identity_sha256']
++    original_identity = audit.json(original_build / 'identity.json', original_identity_sha)
++    provenance_records = original_identity['source_provenance']['records']
++    if type(provenance_records) is not dict:
++        fail('original source provenance records must be an object')
++    for path, digest in provenance_records.items():
++        if type(path) is not str or not Path(path).is_absolute():
++            fail('original producer provenance path must be absolute')
++        audit.remember(path, digest, True)
+     origin = verify_origin()
+-    if is_partial:
+-        audit.topology(origin['original_build'])
+     audit.absorb(origin)
+     inherited = inherited_policies(audit, origin)
+     reused = full.select_reuse(origin['modules'], plan)
+@@ -583,7 +603,7 @@
+         fail('complete toolchain inventory changed before review completed')
+     code_guard()
+     audit.check_bindings()
+-    return {'schema': 'rocq_completed_extension_readonly_review_v2', 'status': 'execution_evidence_verified',
++    return {'schema': 'rocq_completed_extension_readonly_review_v3', 'status': 'execution_evidence_verified',
+             'verifier_sha256': SELF_SHA, 'helpers': PINNED, 'driver_sha256': driver, 'build': str(build), 'prefix': str(prefix),
+             'anchors': {'result_sha256': expected_result_sha256, 'identity_sha256': expected_identity_sha256,
+                         'request_sha256': expected_request_sha256, 'launch_plan': launch},

@@ -1,0 +1,35 @@
+{
+  "schema": "rocq_extension_independent_source_clearance_withdrawal_v1",
+  "status": "source_clearance_blocked",
+  "reviewer": "/root/runner_review/extension_verifier_review",
+  "supersedes_clearance_report": "independent-source-review-v2.json",
+  "supersedes_clearance_report_sha256": "5e9e1ed55a4e46929fb0a122fd1b98bb8e1ef14db356f419b5a6a0fa8bb87a8e",
+  "candidate_sha256": "27abb0b0ca147bc364e2c8e1cbc97148253c03b36927ffc8ad34778fa6b0002c",
+  "candidate_tests_sha256": "15cc0b6857bf9f1ead710ab104a5a581975bb7b38b62bf94e89e1b0f97bc352f",
+  "instruction": "The preserved preliminary clearance report is withdrawn. Do not use it as source clearance for v2 or as authorization for actual-build invocation.",
+  "finding": {
+    "id": "external-inherited-provenance-alias",
+    "severity": "high",
+    "description": "Ultimate original identity.source_provenance.records preserves lexical paths for fixed checkpoint/archive records and extra source-pin files. Frozen helper Evidence maps those paths to canonical metadata keys. V2 inherited topology covers build trees, and Audit.absorb sees only canonical keys, leaving original external provenance aliases unbound.",
+    "reproduction": "Before synthetic extension generation, move the original extra-pin file outside the origin tree and expose it through the identity-recorded symlink. After the second top-level origin verification, retarget the symlink to a changed JSON file. Both full-origin and partial-origin v2 audits return execution_evidence_verified while the independently recorded provenance path has changed.",
+    "repair_scope": "Bind and hash each ultimate original identity.source_provenance.records lexical path from the explicitly anchored original identity before the first origin check when possible, preserving existing origin validators and historical staged-source semantics. Do not require old source-plan current repository bytes to match later repaired versions."
+  },
+  "independent_fake_validation": {
+    "tests": "test_inherited_external_provenance_alias_v2.py",
+    "tests_sha256": "e283e3c54ddecc567d487b21c36610d2c29293f1def7d8b8e10702721846f75c",
+    "log": "external-provenance-tests-v1.log",
+    "log_sha256": "6ff7dabb462cad98882a07793bc4dd78868339ef62a2d4fb4a0a8aa2736dac2e",
+    "tests_run": 2,
+    "failures_to_reject": 2,
+    "elapsed_seconds": 2.933,
+    "process_exit_code": 1,
+    "formats": ["d68 full-origin", "0e7 partial-origin"],
+    "actual_build_invocations": 0,
+    "real_proof_process_or_shared_lock_calls": 0,
+    "candidate_helper_or_real_build_files_modified": false
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "usable_as_origin": false,
+  "compiler_or_kernel_executed": false
+}
