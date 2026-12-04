@@ -100,8 +100,13 @@ progress is not claimed restored by that mapping.
   Its first completed-result auditor was rejected before use: shared hash
   memoization could miss a late source/object/executable mutation. All three
   counterexamples and the unchanged candidate are preserved in
-  `evidence/static32-validator-independent-v1/`. A separate revised auditor
-  must pass source and tampering review before actual acceptance.
+  `evidence/static32-validator-independent-v1/`. The second candidate closed
+  that defect but missed additions beneath nested directory symlinks; its
+  counterexample is also preserved. Separate v3 passed root and independent
+  source review, 65 supplied and five independent tests. It rehashes all bound
+  evidence at the end and rejects nested directory symlinks. The actual replay
+  gate binds this verifier explicitly in `static32-root-execution-gate-v1.json`;
+  no static32 proof result has been accepted.
 
 ## Reconstruction and remaining work
 
@@ -280,8 +285,18 @@ before `AguaLArenaPoolAlloc0.v:81` stopped at a proof tactic. All 11,256 build
 files and 34 controls were archived and read back before edits. A minimal
 selector-normalization repair and complete v4 maps preserve all six allocator
 statements. Independent and root source reviews passed, including complete
-589/623 maps and the whole failure archive. The v4 retry is queued behind Main;
-actual execution and kernel acceptance remain required.
+589/623 maps and the whole failure archive. The 589-module v4 launch remains
+preserved and unexecuted. The queued fresh 628-module closure includes those
+repaired copy proofs, string-query transport, exact successful `pi_nstr`
+copy/save/clear/intern/restore decomposition, and physical reflag transport.
+All 626/628 sources passed independent and root source review. Reflagging
+reconstructs the unchanged full `NameStores` at an explicitly updated mode,
+retaining both tables; it does not claim NWF or scratch reset. The independently
+reviewed launch uses only original partial583, with 577 reused objects and 51
+fresh compilations, followed by a whole628 recursive kernel under unchanged
+4 GiB/300-second compilation, 4 GiB/3600-second kernel and 7 GiB reserve.
+See `name-physical-reflag-root-launch-plan-v1.json`. Actual execution and kernel
+acceptance remain required.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its

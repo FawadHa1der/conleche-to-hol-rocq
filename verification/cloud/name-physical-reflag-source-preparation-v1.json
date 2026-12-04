@@ -1,0 +1,337 @@
+{
+  "coqdep_executed": false,
+  "exact_public_scope": {
+    "name_store_premise": "Original unchanged full NameStores graph m only; actual CTL[1] bound is derived from its room clause.",
+    "not_assumed": [
+      "Final NameStores",
+      "Final invariant or endpoint equivalence",
+      "CTL[1] bound at the NameStores entry point",
+      "Arbitrary-tier count separation"
+    ],
+    "not_claimed": [
+      "NWF or NPromotionWF for off plus retained scratch rows",
+      "CoreModeOK under flag clear with high top",
+      "Full ArenaD or four nested-store flag synchrony",
+      "Actual typed interner composition/persistent preservation",
+      "Recursive promotion or epoch-aware scratch reset/dropScratch",
+      "Native correspondence or proof acceptance"
+    ],
+    "pool_facts": "PoolOK, full PoolSlKeep, both pool arrays, pool words/bytes, top/saved top/capacity are preserved; raw memory bytes/globals follow exact set64.",
+    "query_and_slice_premises": "Original NameStringSlices / StringQuery are explicit and preserved through flag-independent cells and arrays.",
+    "result": "Full NameStores on the same two tables at the explicitly new flag mode, for exact set64 CTL[1] w.",
+    "typed_facts": "nReflag retains nPers/nScr, its graph is exactly nameGraphReflag, restoring the original mode returns the original store, and persistent derived reads are unchanged."
+  },
+  "execution_authorization": false,
+  "footprint": {
+    "arbitrary_count_tier_word_frame_claimed": false,
+    "existing_narrow_helper": "StoreReadFrame already observes only size/generation/counts/arrays but requires unchanged CTL[1]. It is not edited or applied across a changed flag.",
+    "full_store_control_observations": [
+      "CTL array length",
+      "CTL[62] generation base",
+      "CTL[1] Boolean mode",
+      "schema countAddress and countAddress+1"
+    ],
+    "name_count_cells": {
+      "anonymous": [
+        34,
+        35
+      ],
+      "number": [
+        38,
+        39
+      ],
+      "string": [
+        36,
+        37
+      ]
+    },
+    "name_record_slot_arrays": {
+      "anonymous": [
+        33,
+        34
+      ],
+      "number": [
+        37,
+        38
+      ],
+      "string": [
+        35,
+        36
+      ]
+    },
+    "new_generic_relation": "StoreReflagObservation preserves CTL length/62, precisely two count cells, and all separate record/slot arrays. The final mode equation is separate.",
+    "other_observations": [
+      "Both tiers of record and slot arrays",
+      "Both pool arrays for string data",
+      "CTL[0] top and PT0[0] saved top for slice liveness"
+    ],
+    "whole_control_array_helpers": [
+      "StoreObservation",
+      "NameArrayFrame"
+    ]
+  },
+  "full_port_complete": false,
+  "mapping": {
+    "exact_reflag_store": "ConsLibRel.lean:431 ConsR.setFlag; full two-tier relation with concrete R/hash/key frames discharged by callers",
+    "nReflag": "PromoteTwin.lean:32 setOn / :37 onA, NStore component only, retaining both tables",
+    "n_reflag_persistent_derived": "Persistent-parent case needed by PromoteTwin.lean:51 nder_off; full view/internPersistent equation remains open",
+    "name_stores_reflag": "PromoteFlag.lean:36 ArenaR.flag restricted to the three complete name stores, not full ArenaR/ArenaD"
+  },
+  "plan": {
+    "local_import_edges": 5776,
+    "modules": 628,
+    "only_added_modules": [
+      "AguaLArenaStoreReflag",
+      "AguaLArenaNameReflag"
+    ],
+    "path": "verification/cloud/name-physical-reflag-linux-dependencies-v1.json",
+    "pin_count": 628,
+    "pins_path": "verification/cloud/name-physical-reflag-linux-source-pins-v1.json",
+    "pins_sha256": "33f4cd56ae3b5cccc179ef02eb81475cff35b022c729ec593716c8e669d35668",
+    "previous626_rows_identical": true,
+    "sha256": "5478c9e4ee053625b71e2ca53aaf8c35e3abe597cc05b07625f671c9a485ce78"
+  },
+  "preserved_freezes": {
+    "evidence/name-string-promotion-bracket-source-v1/manifest.json": "9549bc56c5c82ab2612608dabb67b1981e53b4b64cd62bbd4bb3d73e4f17d57b",
+    "evidence/pool-alloc0-selector-repair-v4/manifest.json": "4e2b5d723b054a76fa5e5d87726648413a939c584fa51a52e87c93983c80f661"
+  },
+  "prior626_pins_sha256": "f3a97cbba76197a0e8722f0b6fc77f3495130ebe857dc8e46c5d75765b8f0b82",
+  "prior626_plan_sha256": "c8655618e176b72e06a72e8c28e4ab13716dff1894d63a31cd07e0d1ff4e3a9e",
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proof_tools_executed": false,
+  "ready": false,
+  "schema": "name_physical_reflag_source_preparation_v1",
+  "sources": {
+    "AguaLArenaNameReflag": {
+      "path": "rocq/AguaLArenaNameReflag.v",
+      "proof_qed_pairs": 26,
+      "sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781",
+      "snapshot": "verification/cloud/evidence/name-physical-reflag-source-v1/AguaLArenaNameReflag.v",
+      "statements": {
+        "n_reflag_graph": {
+          "sha256": "874e10ea90dde4798074f41f818c53a1b39b707496e2beaddf71c7f8bf496e8a",
+          "text": "Theorem n_reflag_graph st on : nStoreGraph(nReflag st on)=nameGraphReflag(nStoreGraph st)on."
+        },
+        "n_reflag_persistent_derived": {
+          "sha256": "4f1534ce8b2426f1a9ba046a9c64d5dd010f73add6765df9de5aa01fcfd7a69c",
+          "text": "Theorem n_reflag_persistent_derived st on h : persistent h=true ->\n nStoreDerived(nReflag st on)h=nStoreDerived st h."
+        },
+        "n_reflag_restore": {
+          "sha256": "eb7e7de2dd7591d9545023f794a49aa89d3829672c1039c2671a3fadbfb598b8",
+          "text": "Theorem n_reflag_restore st on : nReflag(nReflag st on)(nScratchOn st)=st."
+        },
+        "n_reflag_tables": {
+          "sha256": "80faa6e0e9e7f41237fccc10d5df9648e402832e0d65a3ccc793e450f6bf2976",
+          "text": "Theorem n_reflag_tables st on : nPers(nReflag st on)=nPers st /\\\n nScr(nReflag st on)=nScr st /\\ nScratchOn(nReflag st on)=on."
+        },
+        "name_context_reflag": {
+          "sha256": "1761f219328789154cf9fa3bea3d6b7dda5cf7047bf3904da94c6bf7919d89c1",
+          "text": "Theorem name_context_reflag graph m w offset length payload :\n NameStores graph m -> NameStringSlices m -> StringQuery m offset length payload ->\n NameStores(nameGraphReflag graph(negb(eqb w(W 0))))(reflagMemory m w) /\\\n NameStringSlices(reflagMemory m w) /\\ StringQuery(reflagMemory m w)offset length payload /\\\n scratchFlag(reflagMemory m w)=w /\\ PoolSlKeep m(reflagMemory m w)."
+        },
+        "name_stores_flag_bound": {
+          "sha256": "9a4f75acf7aa3baf2255abf599a50e6a1eaee9392cd2c1cd7500d3dcb465721f",
+          "text": "Theorem name_stores_flag_bound graph m : NameStores graph m ->\n bound(W 1)(words m(tier0 1))=true."
+        },
+        "name_stores_reflag": {
+          "sha256": "4dad62d374246cc9b1eb015b2151ac723565d19666c75938dd0137703e23779b",
+          "text": "Theorem name_stores_reflag graph m w : NameStores graph m ->\n NameStores(nameGraphReflag graph(negb(eqb w(W 0))))(reflagMemory m w)."
+        },
+        "name_string_slices_reflag": {
+          "sha256": "b7fd0c92f5f7384523bb51b9783ee9d66c1091ed2c2dacc8ae6ba639dc5f35f7",
+          "text": "Theorem name_string_slices_reflag m w : NameStringSlices m -> NameStringSlices(reflagMemory m w)."
+        },
+        "reflag_name_number_hash": {
+          "sha256": "75b41073156c9635d2f2c995bf0735b6526cf386db378cfdb212b575ca5502e6",
+          "text": "Theorem reflag_name_number_hash m w t i :\n nameNumberHash(reflagMemory m w)t i=nameNumberHash m t i."
+        },
+        "reflag_name_number_record": {
+          "sha256": "a8e94f328985232560a37d9dc6cba9f0a105ac60aa63dce62ff58f5ba9f39898",
+          "text": "Theorem reflag_name_number_record m w t i key :\n NameNumberRecord m t i key -> NameNumberRecord(reflagMemory m w)t i key."
+        },
+        "reflag_name_pool_bytes": {
+          "sha256": "95286bab374e441ad287da67dc91dfdbdef25584d053e498c42fb5f786917759",
+          "text": "Theorem reflag_name_pool_bytes m w offset length :\n namePoolBytes(reflagMemory m w)offset length=namePoolBytes m offset length."
+        },
+        "reflag_name_string_hash": {
+          "sha256": "751ea04eb6ac766b7501f58cb9ddf6dbddb1d2f1a57cff6196da83f952fb1933",
+          "text": "Theorem reflag_name_string_hash m w t i :\n nameStringStoredHash(reflagMemory m w)t i=nameStringStoredHash m t i."
+        },
+        "reflag_name_string_record": {
+          "sha256": "8b5c629633e9bd8c56307f81dd7a45ebdaf4d1e6c88889e7cea87c92326b0077",
+          "text": "Theorem reflag_name_string_record m w t i key :\n NameStringConsRecord m t i key -> NameStringConsRecord(reflagMemory m w)t i key."
+        },
+        "reflag_pool_capacity": {
+          "sha256": "242195faab783ca923ed2c073573595305e7781daeb6f6271a25466e709fab11",
+          "text": "Theorem reflag_pool_capacity m w : poolCapacity(reflagMemory m w)=poolCapacity m."
+        },
+        "reflag_pool_high": {
+          "sha256": "1e5aa18ae8e0e3e19463269205b1fff07a5834f8d91c482c8d835a928d199ff0",
+          "text": "Theorem reflag_pool_high m w : words(reflagMemory m w)(Tiered 0 true)=words m(Tiered 0 true)."
+        },
+        "reflag_pool_keep": {
+          "sha256": "f8eae70079cc20467e81c1cbd1046c65e7c2768436f27e3fbc23c0141a2d6312",
+          "text": "Theorem reflag_pool_keep m w : PoolSlKeep m(reflagMemory m w)."
+        },
+        "reflag_pool_low": {
+          "sha256": "1ca99b1b210652f7530c87b69b10a71687f4f32121d29d7add473f18f2d9606e",
+          "text": "Theorem reflag_pool_low m w : words(reflagMemory m w)(tier0 0)=words m(tier0 0)."
+        },
+        "reflag_pool_ok": {
+          "sha256": "107609fab5cb73ae24b249d952c427fbb2013eb4f759e20382025701e7ebb193",
+          "text": "Theorem reflag_pool_ok m w : PoolOK m -> PoolOK(reflagMemory m w)."
+        },
+        "reflag_pool_read": {
+          "sha256": "822a833e175d63a85b8b957056cd01cc6277f1aec9125fdfa0bbae6f4a0382b5",
+          "text": "Theorem reflag_pool_read m w address : poolRead(reflagMemory m w)address=poolRead m address."
+        },
+        "reflag_pool_saved_top": {
+          "sha256": "6fc7f68c0acfc5bf583a7a76cf3fa1a04f55cd8e2d2260ef725befaf499eeb99",
+          "text": "Theorem reflag_pool_saved_top m w : poolSavedTop(reflagMemory m w)=poolSavedTop m."
+        },
+        "reflag_pool_slice": {
+          "sha256": "0206b161cbcc47247c0937c8f1f7df98a6a3d815b1aa607d90bc64e520e14bb2",
+          "text": "Theorem reflag_pool_slice m w offset length :\n PoolSliceLive(reflagMemory m w)offset length <-> PoolSliceLive m offset length."
+        },
+        "reflag_pool_top": {
+          "sha256": "5be6939f38a073f54d0420168f29f324590d277bb7d24ba97d8192b29468194d",
+          "text": "Theorem reflag_pool_top m w : poolTop(reflagMemory m w)=poolTop m."
+        },
+        "reflag_pool_words": {
+          "sha256": "76a0853a507deeca6b394247390f04543282ce276a0f8cdb755ecac87c12fafe",
+          "text": "Theorem reflag_pool_words m w offset length :\n poolWords(reflagMemory m w)offset length=poolWords m offset length."
+        },
+        "reflag_pool_words_from": {
+          "sha256": "76d50ce1ee2b9dc861bd8ac6fc775d57158239c36ad8c8e31f31c163176827ef",
+          "text": "Theorem reflag_pool_words_from n m w offset index :\n poolWordsFrom n(reflagMemory m w)offset index=poolWordsFrom n m offset index."
+        },
+        "string_query_reflag": {
+          "sha256": "18fcd877b17bde3228b0f12630b37d42fc19af35c602350e1b7ade69161cd3ed",
+          "text": "Theorem string_query_reflag m w offset length payload :\n StringQuery m offset length payload -> StringQuery(reflagMemory m w)offset length payload."
+        },
+        "typed_name_stores_reflag": {
+          "sha256": "2a34a9c37f4d50074ff0251aaed51794efefad360f65c47c104427589cac2521",
+          "text": "Theorem typed_name_stores_reflag st m w : NameStores(nStoreGraph st)m ->\n NameStores(nStoreGraph(nReflag st(negb(eqb w(W 0)))))(reflagMemory m w)."
+        }
+      }
+    },
+    "AguaLArenaStoreReflag": {
+      "path": "rocq/AguaLArenaStoreReflag.v",
+      "proof_qed_pairs": 21,
+      "sha256": "8dea6af5c2b4a9ed205fb86b695b0df6e9fffc7c78a1c3fece64118d88798561",
+      "snapshot": "verification/cloud/evidence/name-physical-reflag-source-v1/AguaLArenaStoreReflag.v",
+      "statements": {
+        "exact_reflag_observation": {
+          "sha256": "8b8eac0d8bdc324c3cc719eda6851606925d149938bfeacb1274772e6bfcc0e6",
+          "text": "Theorem exact_reflag_observation schema m w : SchemaWF schema ->\n StoreReflagObservation schema m(reflagMemory m w)."
+        },
+        "exact_reflag_store": {
+          "sha256": "d0824cf73b504ff513b0d2fc4293d8b7fdc36f59c02cde6b86008456501f3be1",
+          "text": "Theorem exact_reflag_store A D kind schema eq R hash KP m on persistent scratch w :\n SchemaWF schema ->\n (forall t i a,R m t i a -> R(reflagMemory m w)t i a) ->\n (forall t i,hash(reflagMemory m w)t i=hash m t i) ->\n (forall t i key,KP m t i key -> KP(reflagMemory m w)t i key) ->\n StoreRelation A D kind schema eq R hash KP m on persistent scratch ->\n StoreRelation A D kind schema eq R hash KP(reflagMemory m w)\n   (negb(eqb w(W 0)))persistent scratch."
+        },
+        "reflag_bytes": {
+          "sha256": "15bbf256a573e8db8045eeab74127b6632bbc5feefb6c9284b748d6eb3eab788",
+          "text": "Theorem reflag_bytes m w : bytes(reflagMemory m w)=bytes m."
+        },
+        "reflag_control_other": {
+          "sha256": "c635bbf68305c8a324347753c52a78c0e40cbf0c5731d0b4d0b89e81f5dbfeb0",
+          "text": "Theorem reflag_control_other m w i : i<>W 1 ->\n readWord(reflagMemory m w)(tier0 1)i=readWord m(tier0 1)i."
+        },
+        "reflag_count": {
+          "sha256": "df0585317a9f3641b5550ccb4338b01dfd532269832d09e3ff844db7a09e742d",
+          "text": "Theorem reflag_count schema m w t : SchemaWF schema -> (t=W 0 \\/ t=W 1) ->\n count schema(reflagMemory m w)t=count schema m t."
+        },
+        "reflag_field": {
+          "sha256": "481822ce231d0d1a77d99c3ff69e95811c1b2b870e39460aa5749ad2c8e8416a",
+          "text": "Theorem reflag_field schema m w t i f : SchemaWF schema ->\n field schema(reflagMemory m w)t i f=field schema m t i f."
+        },
+        "reflag_flag_read": {
+          "sha256": "1e14f84718a270cff1b9c0b3405147d9770c68c966c81781c4c194abf9360ae0",
+          "text": "Theorem reflag_flag_read m w : bound(W 1)(words m(tier0 1))=true ->\n readWord(reflagMemory m w)(tier0 1)(W 1)=w."
+        },
+        "reflag_generation_not_one": {
+          "sha256": "151ffb8842d3dbcf7800dec425fd805d89447de42a24074efc2c152afd772c99",
+          "text": "Lemma reflag_generation_not_one : W 62<>W 1."
+        },
+        "reflag_globals": {
+          "sha256": "4a4b30b537efcbb4288a8387edb1f0e1013a8c1f0f0f276cd275506ba4a15476",
+          "text": "Theorem reflag_globals m w : globals(reflagMemory m w)=globals m."
+        },
+        "reflag_observed_count": {
+          "sha256": "ffe0db0fbea3d5f00926c7d621a70a4ee05568a7c6078dc67ff33a7707079607",
+          "text": "Theorem reflag_observed_count schema m mf t : StoreReflagObservation schema m mf ->\n (t=W 0 \\/ t=W 1) -> count schema mf t=count schema m t."
+        },
+        "reflag_observed_field": {
+          "sha256": "e21ae49d3dc1d182b05600e0b4b300791cf8763ccc6dcc196c4651db705ae53b",
+          "text": "Theorem reflag_observed_field schema m mf t i f : StoreReflagObservation schema m mf ->\n field schema mf t i f=field schema m t i f."
+        },
+        "reflag_observed_layout": {
+          "sha256": "56c23fd5c01012a9b5bae6e13f5dedb3888bc0cf13613e4a63c4d5eaa0ecca71",
+          "text": "Theorem reflag_observed_layout schema m mf t : StoreReflagObservation schema m mf ->\n TierLayout schema m t -> TierLayout schema mf t."
+        },
+        "reflag_observed_slot": {
+          "sha256": "3a11b86917438a78a5743d726b214a9d149d6a9c64d86ea9f1488b8f81e981f8",
+          "text": "Theorem reflag_observed_slot schema m mf t j : StoreReflagObservation schema m mf ->\n slotValue schema mf t j=slotValue schema m t j /\\\n slotKey schema mf t j=slotKey schema m t j."
+        },
+        "reflag_observed_slot_count": {
+          "sha256": "a75209063a0343895c3dd2c20a6ef0872a7cc00dfed6d86e2d2fcd618f4e6bd6",
+          "text": "Theorem reflag_observed_slot_count schema m mf t : StoreReflagObservation schema m mf ->\n slotCount(slotArray schema)mf t=slotCount(slotArray schema)m t."
+        },
+        "reflag_observed_tier": {
+          "sha256": "ded3fc29fcb2b9e66baa4c380606453b58524f5af9ac957caf5b3f397f9f004f",
+          "text": "Theorem reflag_observed_tier A D kind schema eq R hash KP m mf t tb :\n StoreReflagObservation schema m mf -> (t=W 0 \\/ t=W 1) ->\n (forall i a,R m t i a -> R mf t i a) ->\n (forall i,hash mf t i=hash m t i) ->\n (forall i key,KP m t i key -> KP mf t i key) ->\n TierRelation A D kind schema eq R hash KP m t tb ->\n TierRelation A D kind schema eq R hash KP mf t tb."
+        },
+        "reflag_record_array": {
+          "sha256": "dd1097fdc96723900a54f02b926ad8ba43ef7bb6e8fb4b5a04efeffe94c77382",
+          "text": "Theorem reflag_record_array schema m w t : SchemaWF schema ->\n words(reflagMemory m w)(tierA(recordArray schema)t)=words m(tierA(recordArray schema)t)."
+        },
+        "reflag_size": {
+          "sha256": "895344a68dee38ea434ec0a829a22365eabce5c21225144c925f86803cee054e",
+          "text": "Theorem reflag_size m w a :\n List.length(words(reflagMemory m w)a)=List.length(words m a)."
+        },
+        "reflag_slot_array": {
+          "sha256": "4dad6fb6293e3a0a43639b052b31d5b9715bd50a08ee4819ce32887d7dccfbd6",
+          "text": "Theorem reflag_slot_array schema m w t : SchemaWF schema ->\n words(reflagMemory m w)(tierA(slotArray schema)t)=words m(tierA(slotArray schema)t)."
+        },
+        "reflag_store_bound": {
+          "sha256": "e4e3adafb3004d1bd00eb8b67133c0d8815a92c096a24f2db3f7e111676060ac",
+          "text": "Theorem reflag_store_bound A D kind schema eq R hash KP m on persistent scratch :\n SchemaWF schema -> StoreRelation A D kind schema eq R hash KP m on persistent scratch ->\n bound(W 1)(words m(tier0 1))=true."
+        },
+        "reflag_store_observed": {
+          "sha256": "36881ed7d949925beea7f4d986d41297e2551430d03add2314a7df79f3c6d828",
+          "text": "Theorem reflag_store_observed A D kind schema eq R hash KP m mf on newOn persistent scratch :\n StoreReflagObservation schema m mf ->\n negb(eqb(readWord mf(tier0 1)(W 1))(W 0))=newOn ->\n (forall t i a,R m t i a -> R mf t i a) ->\n (forall t i,hash mf t i=hash m t i) ->\n (forall t i key,KP m t i key -> KP mf t i key) ->\n StoreRelation A D kind schema eq R hash KP m on persistent scratch ->\n StoreRelation A D kind schema eq R hash KP mf newOn persistent scratch."
+        },
+        "reflag_words_other": {
+          "sha256": "8582a818fba91e75559d404864cef9c21501fe1da996a0aaacae997f5b49f835",
+          "text": "Theorem reflag_words_other m w a : a<>tier0 1 ->\n words(reflagMemory m w)a=words m a."
+        }
+      }
+    }
+  },
+  "status": "additive_source_frozen_for_independent_review_no_proof_execution",
+  "unchanged_observed_definition_pins": {
+    "rocq/AguaLArenaNameNumberRelation.v": "d639aa4a2b185c4d5c128bf093d5c309633b5d50796188aa91431059144ebaef",
+    "rocq/AguaLArenaNamePhysical.v": "89a45053df5f09192ff5ae55a31dc5fc26e1b8dd0e7e9ed7ae28b84c5d3798f1",
+    "rocq/AguaLArenaNameStores.v": "3dc76decc731c8ad3ee3fb9d97a6d256143cf8c219f8caee74661172ebc6e960",
+    "rocq/AguaLArenaNameStringRelation.v": "fc6ab44b9ebee44752bbdbd0f68718456aee85dde2e4be4f27ef1b8462e9611e",
+    "rocq/AguaLArenaNameStringSlices.v": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+    "rocq/AguaLArenaPool.v": "4af1a199b89d76984fdc1a953655e5fe4a7a27538151d674d777cdc759640b3d",
+    "rocq/AguaLArenaPoolPrefix.v": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+    "rocq/AguaLArenaRelation.v": "076208e98337e76b924cbe3291da390f64fd89221567bc52d2e68373044b88f3",
+    "rocq/AguaLArenaSchema.v": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909",
+    "rocq/AguaLArenaSchemas.v": "24d81fbe9759424d446fcf6879aa8290ef9a3e875a90009efe79708e93c5b47d",
+    "rocq/AguaLArenaSlots.v": "56f005a1814774fd9b248180ca0c3ecd5968db005b69eb1f51164c2e698906e5",
+    "rocq/AguaLArenaStoreObservation.v": "1d3fce6902bf7609e6b53afcc04f2b09b975c328b1b520f23e1405c5a44c0685",
+    "rocq/AguaLArenaStoreReadFrame.v": "64c35744e75fd10ee6bd13799a8babf004fb2170368004399bd3f9b547b58a0f",
+    "rocq/AguaLArenaTypedNameLevelStore.v": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+    "rocq/AguaLArenaTypedNameProjection.v": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+    "rocq/AguaLArenaTypedNamePromotionWF.v": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+    "rocq/AguaLArenaTypedNameWF.v": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+    "rocq/AguaLTypedNameStringQuery.v": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f"
+  },
+  "upstream_pins": {
+    "/workspace/upstream-con-agua/ConAgua/Arena/ConsLibRel.lean": "3e4098b1d330d3e8b46a575c7978394679ced2d10a970c51970f641c844b5f84",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteFlag.lean": "dccc8cb6c95a96de021d9ea193d9791a38dc2884b0f2764c3849716d94f03708",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20"
+  }
+}
