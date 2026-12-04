@@ -1,0 +1,9 @@
+{
+  "schema": "hol100_outer_independent_fixture_correction_v2",
+  "initial_script_sha256": "b4533da010894ed8e9875c3254dd0974ab5f6a568f3d78776186e454b7c05240",
+  "finding": "The author receipt fixture shares its nested policy dictionary between returned request and receipt. The purported request-only mutation modified both records; the intended request/receipt mismatch was never created. This is a reviewer test-fixture error, not a launcher defect.",
+  "correction": "Deep-copy the request before changing its policy numeric type; rerun separately without modifying initial script/results or frozen candidate.",
+  "corrected_script_sha256": "595a5c8d527d644cbdcc78e291da3cb4729222db7f2cfc63ce16eb5f4d2fd0bf",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
