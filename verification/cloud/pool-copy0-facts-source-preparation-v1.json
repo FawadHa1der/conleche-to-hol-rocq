@@ -1,0 +1,124 @@
+{
+  "all_old587_source_rows_unchanged": true,
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "dependency_parser_sha256": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+  "derived_conditions": [
+    "strict source end <2^41 from initial live slice and pool top",
+    "destination capacity/nonwrap from actual allocator guards",
+    "optional reads below ORIGINAL saved frontier unchanged",
+    "original-input source values via high-array separation",
+    "PoolGrow0/PoolSlKeep/PoolOK/new persistent slice",
+    "exact pointwise/poolWords/namePoolBytes payload equality",
+    "separate byte/global frames and unchanged top/flag"
+  ],
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "mapping": {
+    "memory_induction": "PromoteCopy.lean:288 cp0W_facts; bounded old-prefix + copied-read specialization, not full arbitrary-index optional interval equation",
+    "old_live_observations": "PromoteCopy.lean:172 Grow0.slice and :465 Grow0.slKeep",
+    "scratch_model": "PromoteCopy.lean:358 copy0_facts",
+    "source_read_separation": "PromoteCopy.lean:281 prd_set64_pool",
+    "successful_invoke": "PromoteCopy.lean:128 poolCopy0_spec' composed with the above copy facts"
+  },
+  "not_assumed": [
+    "final heap",
+    "Grow0",
+    "SlKeep",
+    "output payload equality",
+    "nonoverlap oracle",
+    "successful callee contract"
+  ],
+  "old587_plan_sha256": "b7d6580a7778bbab0519a990539c27fbdc8109b6dca6298c60ae51b21338c62b",
+  "old_composition_manifest_sha256": "9f074783acfbf3f381961b88460815b19dc302f8def515332b2e5cae03e96150",
+  "open": [
+    "ordinary Rocq elaboration",
+    "actual coqdep and recursive kernel audit",
+    "complete arbitrary-index cp0W optional equation",
+    "complete ArenaD.grow0 table relations / distinct tpool interface",
+    "termination/fuel sufficiency",
+    "UTF8/query validity integration from original payload validity",
+    "persistent interning",
+    "whole promotion/reset",
+    "native correspondence",
+    "full port audit"
+  ],
+  "pins": {
+    "count": 589,
+    "path": "verification/cloud/pool-copy0-facts-linux-source-pins-v1.json",
+    "sha256": "159489450bc0c6ef7e54a1ef2cedf1eaec2fbd1ce91efd99c30a0554dd7a4729"
+  },
+  "plan": {
+    "current_source_hashes_and_imports_match": true,
+    "historical_source_matches": 583,
+    "import_edges": 5375,
+    "modules": 589,
+    "path": "verification/cloud/pool-copy0-facts-linux-dependencies-v1.json",
+    "pending": [
+      "AguaLArenaPoolAlloc0",
+      "AguaLArenaPoolCopy0",
+      "AguaLArenaPoolCopy0Facts",
+      "AguaLArenaPoolCopy0Loop",
+      "AguaLArenaPoolCopy0Memory",
+      "AguaLArenaPoolGrow0"
+    ],
+    "sha256": "4da4b33af509ff2837ee84db2be22ce08ea1b8c2886b88be35b8a838a7996906"
+  },
+  "preparation_script_sha256": "21319dd38e211823cb7d4e712f50b016d15c6233578feca2839d0e7952cc6140",
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proposed_proofs": 21,
+  "public_actual_call_premises": [
+    "exact Fn1314 and Fn1312 program lookups",
+    "actual successful whole invoke",
+    "initial PoolOK",
+    "initial scratch top >=2^40",
+    "initial live source slice",
+    "source offset >=2^40 (explicit upstream hypothesis)"
+  ],
+  "ready": false,
+  "schema": "pool_copy0_scratch_facts_source_preparation_v1",
+  "scope_pitfall_avoided": "No Grow0 claim from alloc0Mem to final; its advanced saved frontier includes copied cells. Growth is constructed directly from original memory.",
+  "source_review_repairs_before_freeze": [
+    "explicit U_range k retained outside Source arithmetic subproof",
+    "explicit AguaLArenaHandleBitOps import for word_constant_value"
+  ],
+  "sources": {
+    "rocq/AguaLArenaPoolCopy0Facts.v": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+    "rocq/AguaLArenaPoolCopy0Memory.v": "771d07b5953e08cbc418587c6bf231a5e678fcb572d78d825186f44e7151db12"
+  },
+  "statement_sha256": {
+    "AguaLArenaPoolCopy0Facts": {
+      "pool_copy0_literal_old_live": "31563ca9470700a19911298e24643224b8e568ff458b20f64bd278099b7c5d84",
+      "pool_copy0_literal_scratch": "1017a65c5ea01486e2686486ad770b017a03b4948000eaccc65ef18be1fcfd77",
+      "scratch_copy0_model": "0cce17452a185f2066e41768ace557a6df7a424484187e8243db07274947266b"
+    },
+    "AguaLArenaPoolCopy0Memory": {
+      "copy0_cell_high_read": "a6bd4921e0482fe2bd266c4e74d444e1f06bb53b7d47bd6d46c01d24a09e2b85",
+      "copy0_cell_nth_other": "29476c1d1a1768823b76bc7ffc30b46edabf690c026e649e842db70313d8bc52",
+      "copy0_step_room": "f12edbfe5c45d30dee6cd58d5c10674db41916726b53a43281768de7a41e56e2",
+      "copy0_words_below": "3f77b4844a3cb875a4fe04ae4c486eb3744df05edf11a9f0f75f8eaa42663d19",
+      "copy0_words_below_read": "4b65b0daf7c7716a0bf7d7856bc147a19c08ef6a1a4eed84ff030ffbdf8ff32b",
+      "copy0_words_bytes": "c57d0748c6fe663c9c105a61cf376d9eb3ef0f6f31924d2ed2769f8d9ddc7286",
+      "copy0_words_globals": "e211a35b290c2cf36a8f5ee772f5601729cfed1e9a28ea9647f939d8434eb73f",
+      "copy0_words_other": "be497ad460a5be9e39d0452e3a00f85619f878fe82cfa9e4d613ab40140cd2ef",
+      "copy0_words_payload": "ded0be6ad15f415f1ba8ce27e4a676b09fed1bb1c3e804801343a9dfe156a975",
+      "copy0_words_size": "8d8a9dfd5c401161a7d996a32f51fc61cdec44fae90980ee1aec827263c165ba",
+      "cp0W_bytes": "20bca689556140f195ad5bcefdbb4177f43905f78d9e3a9ed478e76c06779b38",
+      "cp0W_globals": "09b64ad704aadff8f94105bf5f98cbaa9084d6301e3e6049a795edac4fdf352b",
+      "cp0W_initial_room": "909e28580cea984d0d293067177b3f78a75a982c9eef003206d0f75a7687de5f",
+      "cp0W_old_prefix": "69eca0e6eb0f1a6922bf0408db925eb729f91ef7931bcc781375894711c9872b",
+      "cp0W_original_payload": "150eb1cce277e46829a922399935406537d76799d85f3e473f0dcc1f859a1231",
+      "cp0W_other": "b8b57e4d8b26fc56d81af534a36054e6289b49b034f9728ae5a3a457273b99b6",
+      "cp0W_size": "43aabe58e833afaf0d256538859079157a918be8418e29bbc3185b08dae99fd3",
+      "pool_read_low": "6c754a4ed6b1d43bb2637357c8afe4938ccb9c079b3676b70d0e669c9ac49bab"
+    }
+  },
+  "status": "frozen_source_candidate_pending_hash_bound_independent_review_and_ordinary_elaboration",
+  "upstream": {
+    "commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+    "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean",
+    "sha256": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac"
+  }
+}

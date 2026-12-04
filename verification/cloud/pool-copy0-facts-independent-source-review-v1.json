@@ -1,0 +1,122 @@
+{
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "created_at_utc": "2026-12-04T01:48:30.956429+00:00",
+  "endpoint_assumption_review": {
+    "public_final_heap_premise": false,
+    "public_growth_or_keep_premise": false,
+    "public_nonoverlap_oracle_premise": false,
+    "public_payload_equality_premise": false,
+    "public_successful_callee_contract_premise": false,
+    "pure_model_allocator_facts_discharged_by_public_whole_call": true,
+    "pure_model_allocator_facts_premise": true
+  },
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "full_source_dependency_audit": {
+    "all_current_source_hashes_match_plan_and_pins": true,
+    "all_local_source_imports_independently_parsed_and_match": true,
+    "authoritative_coqdep_reconciliation_performed": false,
+    "complete_unique_topological_order": true,
+    "exact_target_reachability": true,
+    "first_filtered_order_difference": {
+      "index": 181,
+      "new": "AguaLArenaHandleBitOps",
+      "old": "AguaLArenaMemory"
+    },
+    "module_count": 589,
+    "new_frozen_manifest_files_checked": 9,
+    "new_frozen_manifest_files_match": true,
+    "new_modules": [
+      "AguaLArenaPoolCopy0Facts",
+      "AguaLArenaPoolCopy0Memory"
+    ],
+    "old587_path_hash_import_rows_unchanged": true,
+    "old587_plan_file_hash_unchanged": true,
+    "old_frozen_manifest_files_checked": 7,
+    "old_frozen_manifest_files_unchanged": true,
+    "old_module_rows_compared": 587,
+    "old_order_is_subsequence_of_new_order": false,
+    "order_difference_note": "Changing the target and direct import traversal changes the DFS order of existing modules. The old plan bytes and all 587 records remain unchanged; the new order independently satisfies every dependency edge.",
+    "parser_method": "Separate read-only lexical pass stripping nested comments and quoted strings, splitting vernacular commands, and collecting supported From ConLeche Require Import/Export directives. Standard-library imports are excluded from the local graph. Unsupported Require/Load directives were rejected.",
+    "pin_count": 589,
+    "source_import_edges": 5375
+  },
+  "hash_bindings_sha256": {
+    "rocq/AguaLArenaPoolCopy0Facts.v": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+    "rocq/AguaLArenaPoolCopy0Memory.v": "771d07b5953e08cbc418587c6bf231a5e678fcb572d78d825186f44e7151db12",
+    "verification/cloud/evidence/pool-copy0-facts-source-v1/manifest.json": "3370643e5424b31d9a80064d5119316796d38d9abe7f333a66c607a4eed4f5ac",
+    "verification/cloud/evidence/pool-copy0-source-v1/manifest.json": "9f074783acfbf3f381961b88460815b19dc302f8def515332b2e5cae03e96150",
+    "verification/cloud/pool-copy0-facts-linux-dependencies-v1.json": "4da4b33af509ff2837ee84db2be22ce08ea1b8c2886b88be35b8a838a7996906",
+    "verification/cloud/pool-copy0-facts-linux-source-pins-v1.json": "159489450bc0c6ef7e54a1ef2cedf1eaec2fbd1ce91efd99c30a0554dd7a4729",
+    "verification/cloud/pool-copy0-facts-source-preparation-v1.json": "07c4f4116d39a94865adb40011682e614f72d3e9ccdadc3f96c8ccd55ec46564",
+    "verification/cloud/pool-copy0-linux-dependencies-v1.json": "b7d6580a7778bbab0519a990539c27fbdc8109b6dca6298c60ae51b21338c62b"
+  },
+  "kernel_executed": false,
+  "mathematical_source_findings": [
+    "Copy0Room supplies destination capacity and nonwrapping destination/counter increments; source-high plus source-end bounds separate high-array reads from low-array stores.",
+    "copy0_words_payload generalizes the evolving memory and cursor in its count induction. Its equal-index branch preserves the just-written cell below the next cursor, while its later-index branch transfers the source read back across the first low-array store.",
+    "Optional nth_error observations below the original destination frontier are preserved without conflating None and Some zero.",
+    "PoolGrow0 is constructed directly from original memory m. The proof does not assert growth from alloc0Mem, whose advanced saved frontier includes the copied interval.",
+    "The pointwise copied payload is transferred from alloc0Mem back to original m using equality of both physical pool arrays; it is then lifted to poolWords and namePoolBytes.",
+    "Byte arrays and globals are framed separately; top and flag preservation follow from the derived control frame.",
+    "The public successful-invoke theorem takes exact function lookups, actual invocation success, and initial pool/scratch/live/source-high hypotheses. Its allocator facts and final heap equation are derived conclusions of the existing invocation theorem.",
+    "The old-live corollary adds only an initial live-slice hypothesis and derives preservation from the resulting growth."
+  ],
+  "native_executed": false,
+  "new_source_lexical_audit": {
+    "admit_admitted_axiom_parameter_tokens_outside_comments_and_strings": false,
+    "facts_proof_qed_pairs": 3,
+    "lexical_checks_are_not_kernel_validation": true,
+    "memory_proof_qed_pairs": 18,
+    "statement_hashes_recomputed_and_matched_preparation_report": 21
+  },
+  "open_limits": [
+    "Ordinary Rocq elaboration and recursive kernel audit have not been run by this reviewer.",
+    "The dependency graph is a provisional source-level graph and still requires actual coqdep reconciliation.",
+    "The mathematical review covers the two new source candidates and their inspected helper interfaces; it is not a mathematical re-audit of all 589 modules.",
+    "The memory result is a cursor-zero specialization sufficient for prefix preservation and copied payload, not the complete arbitrary-index optional interval equation of upstream cp0W_facts.",
+    "No new complete ArenaD.grow0 table preservation or distinct tpool interface is established.",
+    "Termination, fuel sufficiency, copied UTF-8/query validity integration, persistent interning, whole promotion/reset, native correspondence, and full-port completion remain outside this review."
+  ],
+  "proof_acceptance": false,
+  "proof_jobs_started": 0,
+  "proof_lock_acquired": false,
+  "ready": false,
+  "remaining_source_blockers": [],
+  "repairs_reconfirmed": [
+    {
+      "file": "rocq/AguaLArenaPoolCopy0Memory.v",
+      "finding": "U_range k is retained outside the Source assertion before proving the high-tier source lower bound.",
+      "fixed": true,
+      "line": 124
+    },
+    {
+      "file": "rocq/AguaLArenaPoolCopy0Facts.v",
+      "finding": "AguaLArenaHandleBitOps is explicitly required and imported for word_constant_value.",
+      "fixed": true,
+      "lines": [
+        9,
+        14
+      ]
+    }
+  ],
+  "review_artifact_only": true,
+  "review_kind": "independent mathematical source inspection and read-only source/hash/dependency audit",
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "schema": "pool_copy0_scratch_facts_independent_source_review_v1",
+  "source_files_modified": false,
+  "source_review_pass": true,
+  "status": "no_remaining_source_review_blocker_identified; ordinary elaboration and kernel acceptance remain open",
+  "upstream": {
+    "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean",
+    "reviewed_theorems": [
+      "prd_set64_pool",
+      "cp0W_facts",
+      "copy0_facts",
+      "Grow0.slice",
+      "Grow0.slKeep"
+    ],
+    "sha256": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac"
+  }
+}
