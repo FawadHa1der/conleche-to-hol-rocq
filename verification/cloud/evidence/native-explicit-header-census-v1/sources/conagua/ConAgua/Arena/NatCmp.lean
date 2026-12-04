@@ -1,0 +1,137 @@
+module
+
+meta import ConAgua.L.Semantics
+meta import ConAgua.Arena.NatAdd
+public import ConAgua.Arena.NatAdd
+public import ConAgua.Arena.NatCmpFacts
+import ConAgua.Census.Attr
+import ConAgua.Arena.GrindAttr
+import ConAgua.Arena.NatGrindAttr
+import ConAgua.L.GrindAttr
+import Std.Tactic.BVDecide.Normalize.Prop
+import Std.WP.Tactic
+import Std.WP.Triple.SpecLemmas
+import ConAgua.Front.Preserve
+
+@[expose] public section
+
+/-!
+# Comparison on the limb pool: `nat_cmp`
+
+`nat_cmp(oa, la, ob, lb)` (con-ron's `cmp`/`cmp_from`, `ron/nat.rs:174-200`): normalised operands,
+so a length difference decides; otherwise the limbs from the top down. It returns a code word,
+`0` (`Lt`), `1` (`Eq`) or `2` (`Gt`); `beq`/`ble`/`blt` are tests of the code.
+
+**The model is not recursive.** The spec is `r = cmpW A B` with `cmpW` a plain function of two
+`Nat`s (`if a < b then 0 else if a = b then 1 else 2`), and the loop invariant says that the
+limbs above `k` agree, as one linear equation over the prefix values:
+`pv a la + pv b k = pv b la + pv a k`. A recursive model of `cmp_from` with a `grind` pattern
+diverged (DESIGN.md, lane `nat`): its conclusion makes a fresh `cmpFrom … (k - 1)` term, which
+fires the pattern again. Here every lemma's conclusion only relates terms that are already
+there, so instantiation stops.
+-/
+
+set_option experimental.vcgen true
+
+open Std.WP
+open scoped Lean.Order
+
+namespace L.Arena
+
+/-! ## `nat_cmp(oa, la, ob, lb)` -/
+
+def cmpLoop : Stmt := lblk (oa, la, ob, lb, k, x, y) {
+  while 0 < k {
+    x := POOL⦃oa + k - 1⦄;
+    y := POOL⦃ob + k - 1⦄;
+    if x < y { return 0 };
+    if y < x { return 2 };
+    k -= 1
+  }
+}
+
+/-- con-ron: ConRon/Arena/Core.lean:999-1040 ConRon.Arena.natOpResult -/
+@[no_expose, l_impl ConRon.Arena.natOpResult]
+def natCmp : FunDecl := lfn (oa, la, ob, lb) locals (k, x, y) {
+  if la < lb { return 0 };
+  if lb < la { return 2 };
+  k := la;
+  ⟪cmpLoop⟫;
+  return 1
+}
+
+/-- The comparison functions, as one program. -/
+def natCmpProg : Prog := natProg ++ [("nat_cmp", natCmp)]
+
+/- `[1, 2]` vs `[3, 1]`: the top limb decides (`Gt`); `[5]` vs `[5]` is `Eq`; `[]` vs `[1]`
+is `Lt` by length. -/
+#guard (run natCmpProg 100 "nat_cmp" [0, 2, 2, 2] (Mem.ofWords [(POOL, #[1, 2, 3, 1]), (CTL, #[4])])).toOption.map
+  (·.1) == some [2]
+#guard (run natCmpProg 100 "nat_cmp" [0, 1, 1, 1] (Mem.ofWords [(POOL, #[5, 5]), (CTL, #[2])])).toOption.map
+  (·.1) == some [1]
+#guard (run natCmpProg 100 "nat_cmp" [0, 0, 0, 1] (Mem.ofWords [(POOL, #[1]), (CTL, #[1])])).toOption.map
+  (·.1) == some [0]
+
+/-- The invariant of the comparison loop over the pool `P` (unchanged): both slices have `la`
+limbs and are in bounds, and their limbs at `k` and above agree. -/
+def CmpInv (P : Array Word) (C : Nat) (s : St) : Prop :=
+  C < 2 ^ 64 ∧ P.size = 2 ^ 41 ∧
+  (s.loc 0).toNat + (s.loc 1).toNat ≤ C ∧ (s.loc 2).toNat + (s.loc 1).toNat ≤ C ∧
+  (s.loc 4).toNat ≤ (s.loc 1).toNat ∧
+  pv P (s.loc 0).toNat (s.loc 1).toNat + pv P (s.loc 2).toNat (s.loc 4).toNat =
+    pv P (s.loc 2).toNat (s.loc 1).toNat + pv P (s.loc 0).toNat (s.loc 4).toNat
+
+section cmp
+variable (p : Prog)
+
+set_option maxHeartbeats 1000000 in
+theorem cmpLoop_spec (n : Nat) (s₀ : St) (h : CmpInv (vpool s₀.mem) (pcap s₀.mem) s₀) :
+    ⦃fun s => s = s₀⦄
+    exec p n cmpLoop
+    ⦃fun r s' => s'.mem = s₀.mem ∧ r ≠ .brk ∧
+      (r.retOr [1]).headD 0 = cmpW (pv (vpool s₀.mem) (s₀.loc 0).toNat (s₀.loc 1).toNat)
+        (pv (vpool s₀.mem) (s₀.loc 2).toNat (s₀.loc 1).toNat); ⊤⦄ := by
+  induction n generalizing s₀ with
+  | zero => vcgen [exec] <;> grind
+  | succ n ih =>
+    simp only [CmpInv] at h
+    rw [exec, step_while (w := cmpLoop) rfl]
+    sym only [lang_grind, arena_grind, natcmp_grind] =>
+      vcgen [step, evalE, evalC, evalArgs, setLoc, setLocs, ld64, ih] <;>
+      -- the `pv_succ`/`pv_succ_lt` instances' index side conditions are case splits
+      finish (splits := 20) [CmpInv]
+
+theorem cmpLoop_step_spec (n : Nat) (s₀ : St) (h : CmpInv (vpool s₀.mem) (pcap s₀.mem) s₀) :
+    ⦃fun s => s = s₀⦄
+    step p (exec p n) cmpLoop
+    ⦃fun r s' => s'.mem = s₀.mem ∧ r ≠ .brk ∧
+      (r.retOr [1]).headD 0 = cmpW (pv (vpool s₀.mem) (s₀.loc 0).toNat (s₀.loc 1).toNat)
+        (pv (vpool s₀.mem) (s₀.loc 2).toNat (s₀.loc 1).toNat); ⊤⦄ :=
+  Triple.step_exec (cmpLoop_spec p (n + 1) s₀ h)
+
+variable (hpc : p.lookup "nat_cmp" = some natCmp)
+
+include hpc in
+/-- `nat_cmp` returns the comparison code of the two normalised slices; it changes nothing. -/
+theorem natCmp_spec (n : Nat) (s₀ : St) (oa la ob lb : Word)
+    (hs : pcap s₀.mem < 2 ^ 64)
+    (ha : oa.toNat + la.toNat ≤ pcap s₀.mem)
+    (hb : ob.toNat + lb.toNat ≤ pcap s₀.mem)
+    (hna : Norm (vpool s₀.mem) oa.toNat la.toNat)
+    (hnb : Norm (vpool s₀.mem) ob.toNat lb.toNat) :
+    ⦃fun s => s = s₀⦄
+    invoke p (exec p n) "nat_cmp" [oa, la, ob, lb]
+    ⦃fun r s' => s' = s₀ ∧ r.headD 0 = cmpW (pv (vpool s₀.mem) oa.toNat la.toNat)
+      (pv (vpool s₀.mem) ob.toNat lb.toNat); ⊤⦄ := by
+  rw [invoke_eq _ hpc]
+  simp only [callFn, natCmp]
+  cases n with
+  | zero => vcgen [exec] <;> grind
+  | succ n =>
+    sym only [lang_grind, arena_grind, natcmp_grind] =>
+      vcgen [exec, step, evalE, evalC, evalArgs, setLoc, cmpLoop_step_spec p n] <;>
+      finish [CmpInv, pv_len_lt]
+
+end cmp
+
+end L.Arena

@@ -1,0 +1,425 @@
+module
+
+import ConAgua.Arena.InferBodySpine
+import Std.Tactic.BVDecide.Normalize.BitVec
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Std.WP.Tactic
+public import ConAgua.Arena.WhnfCoreApp
+import ConAgua.Arena.WhnfCoreRefine
+public import ConAgua.Arena.InferBodySpineFModels
+import ConAgua.Arena.RefWalk
+public import ConAgua.Arena.InferLeaves
+
+@[expose] public section
+
+/-!
+# The full-grade application spine (lane `defeq`)
+
+`infer_spine_arg` (one argument: its type, compared with the opened domain by `defeq_arg`),
+`infer_spine` (the loop, as `infer_spine_io`'s in `InferBodySpine.lean` with the argument check),
+`infer_app`, each with one unified model and one refinement for both outcomes. The twin fragment of
+the argument check is `inferSpineArgT`; `spineArg_bind` splits it off the step of `inferSpine`.
+-/
+
+open ConRon.Arena
+open Std.WP
+open scoped Lean.Order
+
+set_option experimental.vcgen true
+
+namespace L.Arena
+
+/-- What the full-grade spine specs need of a program. -/
+structure SpineFProg (p : Prog) : Prop where
+  arg : p.lookup "infer_spine_arg" = some inferSpineArgL
+  spine : p.lookup "infer_spine" = some inferSpineL
+  app : p.lookup "infer_app" = some inferAppL
+
+/-! ## `infer_spine_arg` -/
+
+/-- **The argument check of `inferSpine`**, copied: the argument's type, compared with the opened
+domain. -/
+def inferSpineArgT (r : CoreFnsA) (depth : Nat) (a dom : EIdx) : AM Unit := do
+  let ta ← r.infer depth a
+  if !(← defeqArg r depth a ta dom) then
+    fail (.invalid "application type mismatch")
+  else pure ()
+
+/-- `defeq_arg` at every L fuel up to `n + 1`. -/
+theorem defeqArg_any (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (he : IsEagerReduceH p) :
+    ∀ n, KnotUpTo p n → ∀ (F : Nat) (s₀ : St) (a₀ : AState) (dn : NIdx → Option ConLeche.Name)
+    (vis : Word) (fe : IFEnv) (M : ModeMaps) (eb mode d a ta ty : Word), n ≤ F → n ≤ 2 ^ 62 →
+    SlotPre s₀ a₀ dn vis fe M eb mode → HW a → HW ta → HW ty →
+    CoreSpec p n "defeq_arg" [mode, vis, d, a, ta, ty]
+      (defeqArg (coreKnot (decMode mode) fe id F) d.toNat (decE a) (decE ta) (decE ty)) decBool
+      s₀ a₀ dn vis fe M eb
+  | 0, _, _, s₀, a₀, dn, vis, fe, M, eb, _, _, _, _, _, _, _, _, _, _, _ =>
+      CoreSpec.zeroLet p _ _ _ _ s₀ a₀ dn vis fe M eb _
+  | k + 1, hk, F, s₀, a₀, dn, vis, fe, M, eb, mode, d, a, ta, ty, hF, hn, hs, ha, hta, hty =>
+      defeqArg_refines p hp hkp k he (hk.mono (by omega)) F s₀ a₀ dn vis fe M eb mode d a ta ty
+        (by omega) (by omega) hs ha hta hty
+
+/-- **`infer_spine_arg` refines the argument check** (`inferSpineArgT`) at the knot, both
+outcomes: the argument's type (the `infer` slot), `defeq_arg`'s, a mismatch rejects. -/
+theorem isa_ref (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (he : IsEagerReduceH p)
+    (n : Nat) (hk : KnotUpTo p n) (F : Nat) (hF : n ≤ F) (hn : n ≤ 2 ^ 62) (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d a dom : Word) (hs : SlotPre s₀ a₀ dn vis fe M eb mode) (ha : HW a) (hdom : HW dom) :
+    RefE (InferG p n) (isaE p (n + 1) s₀.mem mode vis d a dom)
+      (inferSpineArgT (coreKnot (decMode mode) fe id F) d.toNat (decE a) (decE dom)) a₀
+      (CorePost (fun _ => ()) dn s₀.mem vis fe M eb ResH) := by
+  simp only [isaE, inferSpineArgT]
+  -- the slot `infer`, then `defeq_arg`
+  refine RefE.bind_callE (fun _ => rfl) ((hk n (Nat.le_refl _)).infer F s₀ a₀ dn vis fe M eb mode d a hF hn hs ha)
+    (fun (hG : InferG p n) => (hG.knot n (Nat.le_refl _)).infer F s₀ a₀ dn vis fe M eb mode d a hF hn hs ha)
+    fun r₁ m₁ _ ⟨_, ⟨M₁, hS₁, hK₁, hSt₁⟩, _, hrw1⟩ => ?_
+  simp only [isaE.k_infer]
+  have hs₁ : SlotPre ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode := ⟨hS₁, hs.mode4, hs.eb_mode⟩
+  refine RefE.bind_callE (fun _ => rfl) (defeqArg_any p hp hkp he n hk F ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb
+    mode d a (r₁.headD 0) dom hF hn hs₁ ha hrw1 hdom) (fun hG => defeqArg_anyE p hp hkp he n hk hG F _ _ dn vis fe
+    M₁ eb mode d a (r₁.headD 0) dom hF hn hs₁ ha hrw1 hdom) fun r₂ m₂ _ ⟨_, ⟨M₂, hS₂, hK₂, hSt₂⟩, _, _⟩ => ?_
+  simp only [isaE.k_defeq_arg]
+  refine RefE.guardThen (by rfl) (fun h0 => by rw [decBool, h0]; rfl) (fun hb => by simpa [decBool] using hb)
+    fun _ _ => RefE.ret rfl ⟨⟨M₂, hS₂, hK₁.trans hK₂, hSt₁.trans hSt₂⟩, rfl, by unfold ResH HW; dsimp only; decide⟩
+
+/-- **`infer_spine_arg` refines the argument check** (`inferSpineArgT`) at the knot (`isa_ref`'s ok
+half). -/
+@[refines_part ConRon.Arena.inferSpine "argument check"]
+theorem inferSpineArg_refines (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p)
+    (hq : SpineFProg p) (he : IsEagerReduceH p) (n : Nat) (hk : KnotUpTo p n) (F : Nat)
+    (hF : n ≤ F) (hn : n ≤ 2 ^ 62) (s₀ : St) (a₀ : AState) (dn : NIdx → Option ConLeche.Name)
+    (vis : Word) (fe : IFEnv) (M : ModeMaps) (eb mode d a dom : Word)
+    (hs : SlotPre s₀ a₀ dn vis fe M eb mode) (ha : HW a) (hdom : HW dom) :
+    CoreSpec p (n + 1) "infer_spine_arg" [mode, vis, d, a, dom]
+      (inferSpineArgT (coreKnot (decMode mode) fe id F) d.toNat (decE a) (decE dom)) (fun _ => ())
+      s₀ a₀ dn vis fe M eb :=
+  RefE.coreSpec (isaE_spec p hq.arg (n + 1) s₀ mode vis d a dom)
+    (isa_ref p hp hkp he n hk F hF hn s₀ a₀ dn vis fe M eb mode d a dom hs ha hdom)
+
+/-! ## `infer_spine` -/
+
+/-- `infer_spine_arg` at every L fuel up to `n + 1`. -/
+theorem inferSpineArg_any (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) :
+    ∀ n, KnotUpTo p n → ∀ (F : Nat), n ≤ F → n ≤ 2 ^ 62 → ∀ (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d a dom : Word), SlotPre s₀ a₀ dn vis fe M eb mode → HW a → HW dom →
+    CoreSpec p n "infer_spine_arg" [mode, vis, d, a, dom]
+      (inferSpineArgT (coreKnot (decMode mode) fe id F) d.toNat (decE a) (decE dom)) (fun _ => ())
+      s₀ a₀ dn vis fe M eb
+  | 0, _, _, _, _, s₀, a₀, dn, vis, fe, M, eb, _, _, _, _, _, _, _ =>
+      CoreSpec.zeroLet p _ _ _ _ s₀ a₀ dn vis fe M eb _
+  | n + 1, hk, F, hF, hn, s₀, a₀, dn, vis, fe, M, eb, mode, d, a, dom, hs, ha, hdom =>
+      inferSpineArg_refines p hp hkp hq he n (hk.mono (by omega)) F (by omega) (by omega) s₀ a₀ dn vis
+        fe M eb mode d a dom hs ha hdom
+
+/-- `infer_spine_arg`'s error claim at every L fuel up to `n + 1` (`isa_ref`'s error half). -/
+theorem inferSpineArg_anyE (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) :
+    ∀ n, KnotUpTo p n → InferG p n → ∀ (F : Nat), n ≤ F → n ≤ 2 ^ 62 → ∀ (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d a dom : Word), SlotPre s₀ a₀ dn vis fe M eb mode → HW a → HW dom →
+    CoreSpecE p n "infer_spine_arg" [mode, vis, d, a, dom]
+      (inferSpineArgT (coreKnot (decMode mode) fe id F) d.toNat (decE a) (decE dom)) s₀ a₀
+  | 0, _, _, _, _, _, s₀, a₀, _, _, _, _, _, _, _, _, _, _, _, _ => CoreSpecE.zero p _ _ _ s₀ a₀
+  | n + 1, hk, hG, F, hF, hn, s₀, a₀, dn, vis, fe, M, eb, mode, d, a, dom, hs, ha, hdom =>
+      RefE.coreSpecE (isaE_spec p hq.arg (n + 1) s₀ mode vis d a dom) trivial (hG.mono (by omega))
+        (isa_ref p hp hkp he n (hk.mono (by omega)) F (by omega) (by omega) s₀ a₀ dn vis fe M eb mode d
+          a dom hs ha hdom)
+
+/-- The argument check inside a step of `inferSpine` is `inferSpineArgT`, then the rest. -/
+theorem spineArg_bind {β : Type} (r : CoreFnsA) (depth : Nat) (a dom : EIdx) (K : AM β) :
+    (do
+      let ta ← r.infer depth a
+      if !(← defeqArg r depth a ta dom) then fail (.invalid "application type mismatch")
+      else K) = (inferSpineArgT r depth a dom >>= fun _ => K) := by
+  simp only [inferSpineArgT, bind_assoc]
+  congr; funext ta; congr; funext b
+  cases b <;> simp [fail_bindAM]
+
+/-- **The full spine's loop refines `inferSpine`, both outcomes**, by induction on the loop fuel:
+a step's argument check (`infer_spine_arg`'s errors), its `whnf` (the slot's) or its non-`∀` type
+(a reject); the exit is `spTail_ref`. -/
+theorem spLoop_ref (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) (hil : InstListOK p) (N : Nat) (hk : KnotUpTo p N) (F : Nat)
+    (hF : N ≤ F) (hN : N ≤ 2 ^ 62) (dn : NIdx → Option ConLeche.Name) (vis : Word)
+    (fe : IFEnv) (mode d ao an : Word) (args : Array EIdx) (eb co : Word) (hmode : mode < 4)
+    (heb : eb = (mode >>> 1) &&& 1) (m₀ : Mem) (har₀ : SpineR m₀ ao an args)
+    (hco : co = spTop m₀) (hlo : ao.toNat + an.toNat ≤ co.toNat) :
+    ∀ k, k ≤ N + 1 → ∀ (m : Mem) (a : AState) (M : ModeMaps) (ty i cn : Word) (acc : Array EIdx),
+      CoreS dn m a vis fe M eb → HW ty → SpineR m co cn acc → spTop m = co + cn →
+      (∀ j, j < co → spW m j = spW m₀ j) → (m.arr64 SPN).size = (m₀.arr64 SPN).size →
+      BKept m₀ m → PoolGrew m₀ m →
+      RefE (InferG p N) (ispE.k_loop1 p N co (ispE.loop1 p k m mode vis d ty ao an co cn i))
+        (inferSpine (coreKnot (decMode mode) fe id F) fe d.toNat (decE ty) acc args i.toNat) a
+        (CorePost decH dn m₀ vis fe M eb ResH) := by
+  intro k
+  induction k with
+  | zero =>
+    intro _ m a M ty i cn acc _ _ _ _ _ _ _ _
+    rw [ispE.loop1.eq_1]; exact RefE.of_cls0 rfl
+  | succ k ih =>
+    intro hkN m a M ty i cn acc hS ht hacc htop hb hsz hbk hpg
+    rw [ispE.loop1.eq_2]
+    have hspn := hS.spn
+    have hco_le : co.toNat + cn.toNat ≤ (m.arr64 SPN).size := hacc.bound
+    have hcn64 : co.toNat + cn.toNat < 2 ^ 64 := by omega
+    have hadd : (co + cn).toNat = co.toNat + cn.toNat := addW _ _ hcn64
+    have hspT : (spTop m).toNat = co.toNat + cn.toNat := by rw [htop, hadd]
+    have har : SpineR m ao an args := har₀.keepT co hsz hb hlo (hsz ▸ hspn)
+    have hkeep : ∀ {m₂ : Mem}, StackKept m m₂ → (∀ j, j < co → spW m₂ j = spW m₀ j) := by
+      intro m₂ hSt j hj
+      have hj' : j < spTop m := by
+        rw [htop, UInt64.lt_iff_toNat_lt, hadd]
+        have := UInt64.lt_iff_toNat_lt.mp hj; omega
+      exact (hSt.below j hj').trans (hb j hj)
+    by_cases hlt : i < an
+    · rw [ite_eq_left hlt]
+      have hlt' : i.toNat < args.size := by rw [har₀.size]; exact UInt64.lt_iff_toNat_lt.mp hlt
+      have hit : (i.toNat).toUInt64 = i := by simp
+      have hxi : args[i.toNat] = decE (spW m (ao + i)) := by
+        have h := har.get i.toNat hlt'; rwa [hit] at h
+      have hvv : HW (spW m (ao + i)) := by
+        have h := har.lt i.toNat (by rw [← har.size]; exact hlt'); rwa [hit] at h
+      have hi1 := succ_toNat_of_lt hlt
+      by_cases ht6 : tagW ty = 6
+      · -- the ∀ step: the domain opened, the argument checked and pushed
+        rw [ite_eq_left ht6]
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun c1 => ?_)
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun c2 => ?_)
+        have hv : viewOK m ty FORALL := ⟨c1, UInt64.not_le.mp c2⟩
+        obtain ⟨-, hdom, hbody⟩ := view_forall m a hS.arena.base ty ht hv ht6
+        have hvb := viewBind_forall m a hS.arena.base ty ht hv ht6
+        rw [inferSpine]
+        simp only [hlt', dite_true, decE_tag_forallE_beq ty ht, ht6, decide_true, ite_true, hxi,
+          spineArg_bind]
+        refine RefE.bind_right (by rw [viewBind_run', hvb]) ?_
+        dsimp only
+        -- `inst_list` at the domain, `infer_spine_arg`
+        refine RefE.under (fun _ => rfl) (fun _ => ispE.k_inst_list_2.none ..) fun hx => RefE.bind_callW hx
+          (hil k ⟨m, Locals.init []⟩ a dn vis fe M eb _ co cn 0 acc hS hdom hacc (by rw [hspT]; exact Nat.le_refl _))
+          fun r₁ m₁ _ ⟨_, ⟨M₁, hS₁, hK₁, hSt₁⟩, _, hrw1⟩ => ?_
+        rw [Function.comp_apply, ispE.k_inst_list_2.arm1]
+        have hs₁ : SlotPre ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode := ⟨hS₁, hmode, heb⟩
+        refine RefE.under (fun _ => rfl) (fun _ => ispE.k_infer_spine_arg.none ..) fun hx => RefE.bind_callE hx
+          (inferSpineArg_any p hp hkp hq he k (hk.mono (by omega)) F (by omega) (by omega) ⟨m₁, Locals.init []⟩ _
+            dn vis fe M₁ eb mode d _ (r₁.headD 0) hs₁ hvv hrw1)
+          (fun (hG : InferG p N) => inferSpineArg_anyE p hp hkp hq he k (hk.mono (by omega)) (hG.mono (by omega)) F
+            (by omega) (by omega) ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode d _ (r₁.headD 0) hs₁ hvv hrw1)
+          fun r₂ m₂ _ ⟨_, ⟨M₂, hS₂, hK₂, hSt₂⟩, _, _⟩ => ?_
+        rw [Function.comp_apply, ispE.k_infer_spine_arg.eq_2]
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun g4 => ?_)
+        rw [ispE.j1.eq_def]
+        have g5 := lt_of_not_len64_le hS₂.spn g4
+        have hSt12 := hSt₁.trans hSt₂
+        have hacc₂ : SpineR m₂ co cn acc :=
+          hacc.keep hSt12.size hSt12.below (by rw [hspT]; exact Nat.le_refl _) hspn
+        obtain ⟨hacc', htop', hb', hsz', -, hbk', hpg'⟩ := spPush_step hS₂.spn hacc₂ (hkeep hSt12)
+          (hSt12.size.trans hsz) (hbk.trans hSt12.bstk) (hpg.trans hSt12.pool) hS₂.ctl136 g5 hvv
+        have hS' := hS₂.frame_stk (spnCtl_frame m₂ (co + cn) (spW m (ao + i)) (co + (cn + 1)))
+          (by simp) (by simp)
+        have hih := ih (by omega) _ _ M₂ _ (i + 1) (cn + 1) _ hS' hbody hacc' htop' hb' hsz' hbk' hpg'
+        rw [hi1] at hih
+        exact hih.mono fun _ _ _ h =>
+          ⟨let ⟨M', hS', hK', hSt'⟩ := h.after; ⟨M', hS', hK₁.trans (hK₂.trans hK'), hSt'⟩,
+            h.res, h.valid⟩
+      · -- the `whnf` re-entry: the accumulator restarts at `#[a]`
+        rw [ite_eq_right ht6]
+        have hnfa : ((decE ty).tag == ETag.forallE) = false := by
+          rw [decE_tag_forallE_beq ty ht]; simp [ht6]
+        rw [inferSpine]
+        simp only [hlt', dite_true, hnfa, Bool.false_eq_true, ite_false, hxi]
+        -- `inst_list`, the slot `whnf`, `infer_spine_arg`
+        refine RefE.under (fun _ => rfl) (fun _ => ispE.k_inst_list_3.none ..) fun hx => RefE.bind_callW hx
+          (hil k ⟨m, Locals.init []⟩ a dn vis fe M eb ty co cn 0 acc hS ht hacc (by rw [hspT]; exact Nat.le_refl _))
+          fun r₁ m₁ _ ⟨_, ⟨M₁, hS₁, hK₁, hSt₁⟩, _, hrw1⟩ => ?_
+        rw [Function.comp_apply, ispE.k_inst_list_3.arm1]
+        have hs₁ : SlotPre ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode := ⟨hS₁, hmode, heb⟩
+        refine RefE.under (fun _ => rfl) (fun _ => ispE.k_whnf.none ..) fun hx => RefE.bind_callE hx
+          ((hk k (by omega)).whnf F ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode d (r₁.headD 0) (by omega) (by omega)
+            hs₁ hrw1)
+          (fun (hG : InferG p N) => (hG.knot k (by omega)).whnf F ⟨m₁, Locals.init []⟩ _ dn vis fe M₁ eb mode d
+            (r₁.headD 0) (by omega) (by omega) hs₁ hrw1) fun r₂ m₂ _ ⟨_, ⟨M₂, hS₂, hK₂, hSt₂⟩, _, hrw2⟩ => ?_
+        rw [Function.comp_apply, ispE.k_whnf.eq_2]
+        refine RefE.underIf (fun _ => rfl) (RefE.guardIf (by rfl)
+          (fun g => (decE_tag_forallE_beq _ hrw2).trans (decide_eq_false g))
+          (fun hb => of_decide_eq_false ((decE_tag_forallE_beq _ hrw2).symm.trans hb)) fun g1 _ => ?_)
+        have g1' : tagW (r₂.headD 0) = 6 := by simpa using g1
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun g2 => ?_)
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun g3 => ?_)
+        have hv : viewOK m₂ (r₂.headD 0) FORALL := ⟨g2, UInt64.not_le.mp g3⟩
+        obtain ⟨-, hdom, hbody⟩ := view_forall m₂ _ hS₂.arena.base (r₂.headD 0) hrw2 hv g1'
+        have hvb := viewBind_forall m₂ _ hS₂.arena.base (r₂.headD 0) hrw2 hv g1'
+        refine RefE.bind_right (by rw [viewBind_run', show decH r₂ = decE (r₂.headD 0) from rfl, hvb]) ?_
+        dsimp only
+        rw [spineArg_bind]
+        have hs₂ : SlotPre ⟨m₂, Locals.init []⟩ _ dn vis fe M₂ eb mode := ⟨hS₂, hmode, heb⟩
+        refine RefE.under (fun _ => rfl) (fun _ => ispE.k_infer_spine_arg_2.none ..) fun hx => RefE.bind_callE hx
+          (inferSpineArg_any p hp hkp hq he k (hk.mono (by omega)) F (by omega) (by omega) ⟨m₂, Locals.init []⟩ _
+            dn vis fe M₂ eb mode d _ _ hs₂ hvv hdom)
+          (fun (hG : InferG p N) => inferSpineArg_anyE p hp hkp hq he k (hk.mono (by omega)) (hG.mono (by omega)) F
+            (by omega) (by omega) ⟨m₂, Locals.init []⟩ _ dn vis fe M₂ eb mode d _ _ hs₂ hvv hdom)
+          fun r₃ m₃ _ ⟨_, ⟨M₃, hS₃, hK₃, hSt₃⟩, _, _⟩ => ?_
+        rw [Function.comp_apply, ispE.k_infer_spine_arg_2.eq_2]
+        refine RefE.underIf (fun _ => rfl) (RefE.abort0 (by rfl) fun g4 => ?_)
+        rw [ispE.j1.eq_def]
+        have g5 := lt_of_not_len64_le hS₃.spn g4
+        have hSt13 := hSt₁.trans (hSt₂.trans hSt₃)
+        have hacc0 := SpineR.empty m₃ co (by omega)
+        obtain ⟨hacc', htop', hb', hsz', -, hbk', hpg'⟩ := spPush_step (cn := 0) hS₃.spn hacc0
+          (hkeep hSt13) (hSt13.size.trans hsz) (hbk.trans hSt13.bstk) (hpg.trans hSt13.pool)
+          hS₃.ctl136 (by simpa using g5) hvv
+        have hS' := hS₃.frame_stk (spnCtl_frame m₃ (co + 0) (spW m (ao + i)) (co + (0 + 1)))
+          (by simp) (by simp)
+        have hih := ih (by omega) (spPush m₃ co 0 (spW m (ao + i))) _ M₃ _ (i + 1) 1 _ hS' hbody hacc'
+          htop' hb' hsz' hbk' hpg'
+        rw [hi1, show spPush m₃ co 0 (spW m (ao + i)) =
+          (m₃.set64 SPN co (rdW (m.arr64 SPN) (ao + i))).set64 CTL 136 (co + 1) by
+            simp [spPush, spW]] at hih
+        exact hih.mono fun _ _ _ h =>
+          ⟨let ⟨M', hS', hK', hSt'⟩ := h.after; ⟨M', hS', hK₁.trans (hK₂.trans (hK₃.trans hK')), hSt'⟩,
+            h.res, h.valid⟩
+    · rw [ite_eq_right hlt]
+      have hnlt : ¬ i.toNat < args.size := by
+        rw [har₀.size]; exact fun h => hlt (UInt64.lt_iff_toNat_lt.mpr h)
+      refine RefE.of_run_eq (T' := instantiateListFast coreWalkFuel (decE ty) acc 0)
+        (by rw [inferSpine, dite_eq_right hnlt]) ?_
+      simp only [ispE.k_loop1]
+      exact spTail_ref p hil N dn vis fe eb co m₀ hco (k := ispE.k_inst_list p co) (fun _ => rfl)
+        (fun _ _ => rfl) m a M ty cn acc hS ht hacc htop hb hsz hbk hpg
+
+/-- **`infer_spine` refines `inferSpine`, both outcomes**, at the knot, the head's type `ty` and the
+arguments the slice `(ao, an)` below the top. -/
+theorem isp_ref (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) (hil : InstListOK p) (n : Nat)
+    (hk : KnotUpTo p n) (F : Nat) (hF : n ≤ F) (hn : n ≤ 2 ^ 62) (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d ty ao an : Word) (args : Array EIdx) (hs : SlotPre s₀ a₀ dn vis fe M eb mode)
+    (ht : HW ty) (har : SpineR s₀.mem ao an args)
+    (hlo : ao.toNat + an.toNat ≤ (spTop s₀.mem).toNat) :
+    RefE (InferG p n) (ispE p (n + 1) s₀.mem mode vis d ty ao an)
+      (inferSpine (coreKnot (decMode mode) fe id F) fe d.toNat (decE ty) #[] args 0) a₀
+      (CorePost decH dn s₀.mem vis fe M eb ResH) := by
+  have hS := hs.rel
+  simp only [ispE]
+  refine RefE.abort0 (by rfl) fun hc => ?_
+  have hcle := len64_not_lt hS.spn hc
+  exact spLoop_ref p hp hkp hq he hil n hk F hF hn dn vis fe mode d ao an args eb _ hs.mode4
+    hs.eb_mode s₀.mem har rfl hlo (n + 1) (Nat.le_refl _) s₀.mem a₀ M ty 0 0 #[] hS ht
+    (SpineR.empty _ _ hcle) (by simp [spTop]) (fun _ _ => rfl) rfl (BKept.refl _) (PoolGrew.refl _)
+
+/-- **`infer_spine` refines `inferSpine`** (`isp_ref`'s ok half). -/
+@[refines ConRon.Arena.inferSpine]
+theorem inferSpine_refines (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) (hil : InstListOK p) (n : Nat)
+    (hk : KnotUpTo p n) (F : Nat) (hF : n ≤ F) (hn : n ≤ 2 ^ 62) (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d ty ao an : Word) (args : Array EIdx) (hs : SlotPre s₀ a₀ dn vis fe M eb mode)
+    (ht : HW ty) (har : SpineR s₀.mem ao an args)
+    (hlo : ao.toNat + an.toNat ≤ (spTop s₀.mem).toNat) :
+    CoreSpec p (n + 1) "infer_spine" [mode, vis, d, ty, ao, an]
+      (inferSpine (coreKnot (decMode mode) fe id F) fe d.toNat (decE ty) #[] args 0) decH s₀ a₀ dn vis
+        fe M eb :=
+  RefE.coreSpec (ispE_spec p hq.spine (n + 1) s₀ mode vis d ty ao an)
+    (isp_ref p hp hkp hq he hil n hk F hF hn s₀ a₀ dn vis fe M eb mode d ty ao an args hs ht har hlo)
+
+/-- `infer_spine` at every L fuel up to `n + 1`. -/
+theorem inferSpine_any (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) (hil : InstListOK p) :
+    ∀ n, KnotUpTo p n → ∀ (F : Nat), n ≤ F → n ≤ 2 ^ 62 → ∀ (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d ty ao an : Word) (args : Array EIdx), SlotPre s₀ a₀ dn vis fe M eb mode →
+    HW ty → SpineR s₀.mem ao an args → ao.toNat + an.toNat ≤ (spTop s₀.mem).toNat →
+    CoreSpec p n "infer_spine" [mode, vis, d, ty, ao, an]
+      (inferSpine (coreKnot (decMode mode) fe id F) fe d.toNat (decE ty) #[] args 0) decH s₀ a₀ dn
+        vis fe M eb
+  | 0, _, _, _, _, s₀, a₀, dn, vis, fe, M, eb, _, _, _, _, _, _, _, _, _, _ =>
+      CoreSpec.zeroLet p _ _ _ _ s₀ a₀ dn vis fe M eb _
+  | n + 1, hk, F, hF, hn, s₀, a₀, dn, vis, fe, M, eb, mode, d, ty, ao, an, args, hs, ht, har, hlo =>
+      inferSpine_refines p hp hkp hq he hil n (hk.mono (by omega)) F (by omega) (by omega) s₀ a₀ dn vis
+        fe M eb mode d ty ao an args hs ht har hlo
+
+/-- `infer_spine`'s error claim at every L fuel up to `n + 1` (`isp_ref`'s error half). -/
+theorem inferSpine_anyE (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (he : IsEagerReduceH p) (hil : InstListOK p) :
+    ∀ n, KnotUpTo p n → InferG p n → ∀ (F : Nat), n ≤ F → n ≤ 2 ^ 62 → ∀ (s₀ : St) (a₀ : AState)
+    (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv) (M : ModeMaps)
+    (eb mode d ty ao an : Word) (args : Array EIdx), SlotPre s₀ a₀ dn vis fe M eb mode →
+    HW ty → SpineR s₀.mem ao an args → ao.toNat + an.toNat ≤ (spTop s₀.mem).toNat →
+    CoreSpecE p n "infer_spine" [mode, vis, d, ty, ao, an]
+      (inferSpine (coreKnot (decMode mode) fe id F) fe d.toNat (decE ty) #[] args 0) s₀ a₀
+  | 0, _, _, _, _, _, s₀, a₀, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ => CoreSpecE.zero p _ _ _ s₀ a₀
+  | n + 1, hk, hG, F, hF, hn, s₀, a₀, dn, vis, fe, M, eb, mode, d, ty, ao, an, args, hs, ht, har, hlo =>
+      RefE.coreSpecE (ispE_spec p hq.spine (n + 1) s₀ mode vis d ty ao an) hG.nv (hG.mono (by omega))
+        (isp_ref p hp hkp hq he hil n (hk.mono (by omega)) F (by omega) (by omega) s₀ a₀ dn vis fe M eb
+          mode d ty ao an args hs ht har hlo)
+
+/-! ## `infer_app` -/
+
+/-- `inferBody`'s `.app` arm is `inferApp`. -/
+@[refines_part ConRon.Arena.inferBody "app"]
+theorem inferBody_app (r : CoreFnsA) (fe : IFEnv) (d : Nat) (e : EIdx) (a : AState)
+    (f x : EIdx) (hv : a.store.view e = some (.app f x)) :
+    (inferBody r fe d e).run a = (inferApp r fe d e).run a := by
+  simp only [inferBody, StateT.run_bind, view_run _ _ _ hv, except_ok_bind]
+
+/-- **`infer_app` refines `inferApp`, both outcomes**, at the knot, at an `app` handle: the head's
+type (the `infer` slot), the spine's (`infer_spine`); `head_and_args` claims nothing. -/
+theorem a_ref (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (hsp : SpineProg p) (he : IsEagerReduceH p) (hil : InstListOK p) (n : Nat) (hk : KnotUpTo p n)
+    (F : Nat) (hF : n ≤ F) (hn : n ≤ 2 ^ 62)
+    (s₀ : St) (a₀ : AState) (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv)
+    (M : ModeMaps) (eb mode d e : Word) (hs : SlotPre s₀ a₀ dn vis fe M eb mode) (hHe : HW e)
+    (h4 : tagW e = 4) :
+    RefE (InferG p n) (aE p (n + 1) s₀.mem mode vis d e)
+      (inferApp (coreKnot (decMode mode) fe id F) fe d.toNat (decE e)) a₀
+      (CorePost decH dn s₀.mem vis fe M eb ResH) := by
+  have hS := hs.rel
+  have hK := hk n (Nat.le_refl _)
+  simp only [aE, inferApp]
+  refine RefE.bindLift (fun _ => rfl) fun r₁ m₁ hc1 => ?_
+  obtain ⟨t₁, ht₁, -, hf₁, hg₁, hhw, ho1, htop1, xs, hha, hxs⟩ := triple_of_callW
+    (headAndArgs_app p hsp n s₀ a₀ hS.arena.base e hHe h4 hS.spn) hc1
+  rw [ht₁] at hf₁ hg₁ htop1 hxs
+  refine ⟨_, _, hha, ?_⟩
+  have hS₁ := hS.frame_stk hf₁ (by simp) (by simp)
+  have hb1 := hxs.bound
+  have hspn₁ := hS₁.spn
+  have hadd : (r₁.tail.headD 0 + r₁.tail.tail.headD 0).toNat =
+      (r₁.tail.headD 0).toNat + (r₁.tail.tail.headD 0).toNat := addW _ _ (by omega)
+  have htopN : (spTop m₁).toNat = (r₁.tail.headD 0).toNat + (r₁.tail.tail.headD 0).toNat := by
+    rw [htop1, ← ho1, hadd]
+  have hs₁ : SlotPre ⟨m₁, Locals.init []⟩ a₀ dn vis fe M eb mode := ⟨hS₁, hs.mode4, hs.eb_mode⟩
+  simp only [aE.k_head_and_args]
+  -- the slot `infer`, then `infer_spine`
+  refine RefE.bind_callE (fun _ => rfl) (hK.infer F ⟨m₁, Locals.init []⟩ a₀ dn vis fe M eb mode d (r₁.headD 0)
+    hF hn hs₁ hhw) (fun (hG : InferG p n) => (hG.knot n (Nat.le_refl _)).infer F ⟨m₁, Locals.init []⟩ a₀ dn vis
+    fe M eb mode d (r₁.headD 0) hF hn hs₁ hhw) fun r₂ m₂ _ ⟨_, ⟨M₂, hS₂, hK₂, hSt₂⟩, _, hrw2⟩ => ?_
+  have hxs₂ : SpineR m₂ (r₁.tail.headD 0) (r₁.tail.tail.headD 0) xs :=
+    hxs.keep hSt₂.size hSt₂.below (by rw [htopN]; exact Nat.le_refl _) hspn₁
+  have hs₂ : SlotPre ⟨m₂, Locals.init []⟩ _ dn vis fe M₂ eb mode := ⟨hS₂, hs.mode4, hs.eb_mode⟩
+  have hlo₂ : (r₁.tail.headD 0).toNat + (r₁.tail.tail.headD 0).toNat ≤ (spTop m₂).toNat := by
+    rw [hSt₂.1, htopN]; exact Nat.le_refl _
+  simp only [aE.k_infer]
+  rw [← bind_pure (inferSpine _ _ _ _ _ _ _)]
+  refine RefE.bind_callE (fun _ => rfl) (inferSpine_any p hp hkp hq he hil n hk F hF hn ⟨m₂, Locals.init []⟩ _ dn
+    vis fe M₂ eb mode d (r₂.headD 0) _ _ xs hs₂ hrw2 hxs₂ hlo₂) (fun hG => inferSpine_anyE p hp hkp hq he hil n hk
+    hG F hF hn _ _ dn vis fe M₂ eb mode d (r₂.headD 0) _ _ xs hs₂ hrw2 hxs₂ hlo₂)
+    fun r₃ m₃ _ ⟨_, ⟨M₃, hS₃, hK₃, hSt₃⟩, _, hrw3⟩ => ?_
+  exact RefE.ret rfl ⟨⟨M₃, hS₃.frame_stk (MemFrame.setCtl m₃ 136 _) (by simp)
+    (by simp), hK₂.trans hK₃, StackKept.restoreG' (hg₁.trans (hSt₂.trans hSt₃).toGrew)⟩, rfl, hrw3⟩
+
+/-- **`infer_app` refines `inferApp`** at the knot, at an `app` handle (`a_ref`'s ok half). -/
+@[refines ConRon.Arena.inferApp]
+theorem inferApp_refines (p : Prog) (hp : InferLeafProg p) (hkp : KnotProg p) (hq : SpineFProg p)
+    (hsp : SpineProg p) (he : IsEagerReduceH p) (hil : InstListOK p) (n : Nat) (hk : KnotUpTo p n)
+    (F : Nat) (hF : n ≤ F) (hn : n ≤ 2 ^ 62)
+    (s₀ : St) (a₀ : AState) (dn : NIdx → Option ConLeche.Name) (vis : Word) (fe : IFEnv)
+    (M : ModeMaps) (eb mode d e : Word) (hs : SlotPre s₀ a₀ dn vis fe M eb mode) (hHe : HW e)
+    (h4 : tagW e = 4) :
+    CoreSpec p (n + 1) "infer_app" [mode, vis, d, e]
+      (inferApp (coreKnot (decMode mode) fe id F) fe d.toNat (decE e)) decH s₀ a₀ dn vis fe M eb :=
+  RefE.coreSpec (aE_spec p hq.app (n + 1) s₀ mode vis d e)
+    (a_ref p hp hkp hq hsp he hil n hk F hF hn s₀ a₀ dn vis fe M eb mode d e hs hHe h4)
+
+end L.Arena

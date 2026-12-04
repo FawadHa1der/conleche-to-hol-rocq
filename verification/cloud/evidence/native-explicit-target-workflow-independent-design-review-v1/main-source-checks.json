@@ -1,0 +1,52 @@
+{
+  "additional_vendored_sources": [
+    "ConLeche.Util.PtrEq"
+  ],
+  "changed_sources": [
+    {
+      "module": "ConLeche.Kernel.Expr",
+      "standalone_sha256": "54bdf1c15bc3d5a033619dead54ef109739595550b23da63db84776f25a550c2",
+      "vendored_sha256": "42e9c0ba90812f8f360b45a5b6f0702c937a978669252367f5f50e7a3425f486"
+    },
+    {
+      "module": "ConLeche.Kernel.Name",
+      "standalone_sha256": "a686507d5d5dfeff2f5c0fc16c1a4827ce52c7524617974f7031b2657e8e1f75",
+      "vendored_sha256": "7492bff18b6be8e218b1bb3b3149c2976bf88af0c48384aa68f47b3a8f3f87b5"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.DiscC3",
+      "standalone_sha256": "6e340640a3884b5880b955d5bdae01e832feb8e11e20dd7436ca141a47dfbbcb",
+      "vendored_sha256": "75946d6d513a88cef01bbe039d034c893617928c48964ba678587cce522b17a0"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.KnotC",
+      "standalone_sha256": "a6e6b43121d870dc848cb2c6913d5f450fefc62cc16325ea80e1816744355d57",
+      "vendored_sha256": "0123d183a31a69fc46536a7ec4454a3b33b2fd771d053fda3656938b364ffb17"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.ParInstall",
+      "standalone_sha256": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+      "vendored_sha256": "4c26f711ef1f57415bfcfad17b10a0a8adf711ce0bc10b8e489f02c597e8ef00"
+    }
+  ],
+  "compiled_trust_audit": false,
+  "equal_MainTheorem_source_sha256": "92929b2954450df89c868ece10a7d66b14c8b50582cf69108dc0e1d7b56e689b",
+  "exact_source_statements": [
+    {
+      "sha256": "9cc3ffeb3919f3f886eecda96b9045ccd3a073187301dd2cb6d6a44d0469480a",
+      "start_line": 96,
+      "text": "theorem model_exists (V : Type w) [SetTheory V]\n    (pins : List NatOpPinSet) (ds : Array Declaration) (env : Env)\n    (accepted : checkDecls .verified pins ds = .ok env) :\n    Nonempty (Model V env) := by"
+    },
+    {
+      "sha256": "8e50cfdca664cc4ce7c657f29cd4c5637471a21db4cb6f0ee0f1a536f0b8b4c9",
+      "start_line": 110,
+      "text": "theorem no_False_declaration (V : Type w) [SetTheory V]\n    (pins : List NatOpPinSet) (chunks : List ByteArray)\n    (h : jsonWithTheoremFalse chunks) :\n    \u2203 e, (do\n      let pre \u2190 builtinPreludeE\n      let r \u2190 parseChunks chunks\n      let ds := preparePrelude pre r.decls\n      checkDecls .verified pins ds) = .error e := by"
+    }
+  ],
+  "full_port_complete": false,
+  "nightly_axiom_or_type_observation": false,
+  "proof_acceptance": false,
+  "schema": "native_explicit_main_source_comparison_v1",
+  "shared_main_sources": 535,
+  "standalone_axiom_guard_source_matches_expected_list": true
+}
