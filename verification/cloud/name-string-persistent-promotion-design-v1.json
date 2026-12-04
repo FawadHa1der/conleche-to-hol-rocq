@@ -1,0 +1,55 @@
+{
+  "actual_completed_audit_performed": false,
+  "actual_native_or_main_evidence_accessed": false,
+  "cleared_memory_invariant": "Full physical NameStores at nReflag st false; no NWFAt or NPromotionWFAt asserted.",
+  "coqdep_executed": false,
+  "critical_guards": [
+    "Persistent-only lookup; no scratch-miss requirement.",
+    "Persistent children and original child liveness are explicit.",
+    "Capacity required only on persistent miss and derived from actual successful interner execution.",
+    "Old live scratch ranks retained; fresh persistent rank is the old persistent count.",
+    "Restored flag word arbitrary and exact; W0/W1 restriction applies to count tier, not stored flag.",
+    "Original-memory Grow0 retained only through the copy intermediate, not through constructor counter writes.",
+    "Physical FNV and source NameHashPrimitives are distinct; no equality or injectivity oracle.",
+    "Typed scratch tables are exact; raw physical scratch slot-array identity needs a separate actual selected-tier frame."
+  ],
+  "design": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/NAME_STRING_PERSISTENT_PROMOTION_DESIGN_V1.md",
+    "sha256": "0184b4929850c01c1cdba78840308bfe19711aad0472cee73391add7fd193cef"
+  },
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "initial_memory_invariant": "NPromotionWFAt on original typed store plus full NameStores, NameStringSlices, PoolOK and StringQuery; live persistent parent.",
+  "open_work": [
+    "Concrete proposed typed operations and preservation proofs",
+    "Actual saved-flag/interner composition",
+    "Optional stronger raw scratch record/slot tier frame",
+    "Canonical heap-denotation overlays and source hash realization",
+    "Nested AState flag synchrony and recursive promoteN",
+    "Physical scratch_reset, epoch wrap and full bracket NWF restoration"
+  ],
+  "preparation_script": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/prepare-name-string-persistent-promotion-design-v1.py",
+    "sha256": "827978da4220bc965816e44c5598fe9c0455111e792f6edcdbc0cf78d115bcc4"
+  },
+  "preserved_paths": 1179,
+  "preserved_prior_inputs": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-string-persistent-promotion-design-v1/preserved-prior-inputs.json",
+    "sha256": "7ceb10939ec9a4217437134e3348db485361c3edde047c031e1f536852267959"
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proof_tools_executed": false,
+  "ready": false,
+  "recorded_utc": "2026-12-04T05:55:23.988707+00:00",
+  "restored_memory_goal": "Exact saved raw word, concrete checked persistent interning and unchanged eleven-clause NPromotionWFAt at an original-store persistent rank update.",
+  "rocq_declaration_anchors": 80,
+  "rocq_implementation_added": false,
+  "schema": "name_string_persistent_promotion_source_design_v1",
+  "source_anchors": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-string-persistent-promotion-design-v1/source-anchors.json",
+    "sha256": "06fc6ed98a3a9baf0fe4f46a4ba0aafb2d75bc1acb0f58b2ca36245bead964d5"
+  },
+  "status": "proposed_interfaces_no_rocq_implementation",
+  "upstream_files": 8
+}
