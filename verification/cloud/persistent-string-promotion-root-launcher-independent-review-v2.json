@@ -1,0 +1,55 @@
+{
+  "actual_environment_observed_or_changed": false,
+  "actual_job_started": false,
+  "actual_launcher_executed": false,
+  "anchors": {
+    "verification/cloud/persistent-string-promotion-launch-independent-review-v1.json": "124d8ca80733692ebfb0c58328f66d6ca7172a0ddb18b337fb699154dceb2e34",
+    "verification/cloud/persistent-string-promotion-root-launch-plan-v1.json": "0c8f25805c19558ac873ee9de709cdd7a3d2b8e66b01dd29483f1a6f9f79efdd",
+    "verification/cloud/persistent-string-promotion-root-launch-review-v1.json": "6e56b4be040a9b53b38194d2edd9c51c12903d82b168ad6d3652031290c6d525"
+  },
+  "blocking_findings": [],
+  "change_scope": "Only docstring, import sys, and ordinary startup if/raise guard; executable AST after removing those additions equals preservedv1 exactly.",
+  "compiler_kernel_coqdep_or_native_executed": false,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "gates_preserved": {
+    "current_python_binary_left_for_actual_preflight": true,
+    "exact50743930_request_and_candidateargv": true,
+    "fresh_paths_and_prior628unrun": true,
+    "headroom11GiB_disk4GiB": true,
+    "literal_python_PATH_resolution_and_hash": true,
+    "original_certificate_exact_sha": true,
+    "outer_exit_and_false_acceptance_flags": true,
+    "prior_native_collected_outer0_receipt0_and_group_absence": true,
+    "root_review806inputs_loop": true,
+    "source_repository_metadata805inputs_rehashed_by_this_review": true,
+    "unchanged0e_shared_lock_and_resource_policy": true,
+    "unsupported_runtime_override_rejection": true
+  },
+  "guard_before_all_constants_checks_and_operations": true,
+  "guard_source": "if sys.flags.optimize != 0 or os.environ.get('PYTHONOPTIMIZE'):\n    raise RuntimeError('Python optimization is forbidden for launcher and inherited proof driver')",
+  "isolated_guard_tests": {
+    "all_passed": true,
+    "case_count": 8,
+    "path": "verification/cloud/evidence/persistent-string-promotion-launcher-source-review-v2/isolated-startup-guard-cases.json",
+    "sha256": "6f6d6b509dd38a4ac9b517e06914519f6bcdff864f878cf26714a946c2ef64b4"
+  },
+  "launcher": {
+    "path": "verification/cloud/evidence/launch-persistent-string-promotion-actual-v2.py",
+    "sha256": "0e17ded34162255056f17626e54cb6e9681f7cc46c9f3861bfb20cd6508b8bcc",
+    "snapshot": "verification/cloud/evidence/persistent-string-promotion-launcher-source-review-v2/launch-persistent-string-promotion-actual-v2.py"
+  },
+  "live_origin_build_prefix_native_or_proof_artifacts_read": false,
+  "preserved_rejected_v1": {
+    "review_sha256": "83bd612165d8da89c3972af6e72c20eab200719ccdcfe39aa60d4401aef32e12",
+    "source_sha256": "7cada4bfd63219f1e9ac3f49042fa4914ec4fc64a6ec90bd7c82d781147884b2"
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "recorded_utc": "2026-12-04T07:05:34.210711+00:00",
+  "reviewer": "linux_runner",
+  "root_additive_v2_selection_still_required": true,
+  "schema": "persistent_string_promotion_root_launcher_independent_source_review_v2",
+  "source_modified": false,
+  "status": "source_review_and_isolated_startup_guard_checks_passed"
+}

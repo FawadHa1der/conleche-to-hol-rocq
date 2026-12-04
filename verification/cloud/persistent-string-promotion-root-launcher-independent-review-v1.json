@@ -1,0 +1,49 @@
+{
+  "anchors": {
+    "independent_candidate_review_sha256": "124d8ca80733692ebfb0c58328f66d6ca7172a0ddb18b337fb699154dceb2e34",
+    "root_launch_plan_sha256": "0c8f25805c19558ac873ee9de709cdd7a3d2b8e66b01dd29483f1a6f9f79efdd",
+    "root_launch_review_sha256": "6e56b4be040a9b53b38194d2edd9c51c12903d82b168ad6d3652031290c6d525"
+  },
+  "blocking_findings": [
+    {
+      "detail": "The hash checker and every native-terminal/group, admission, freshness and override gate use assert. The launcher has no ordinary startup guard for sys.flags.optimize/PYTHONOPTIMIZE; optimized Python removes these checks, including the806input hash checks. Inherited PYTHONOPTIMIZE can also optimize the frozen child producer.",
+      "id": "optimized_python_removes_launch_gates",
+      "required_repair": "Create a separately versioned launcher with an ordinary if/raise startup guard rejecting sys.flags.optimize!=0 or nonempty PYTHONOPTIMIZE before any checked work; preserve this unexecuted v1. Alternatively replace all mandatory asserts with explicit checks and reject optimized child execution."
+    }
+  ],
+  "compiler_kernel_coqdep_or_native_executed": false,
+  "current_python_binary_read": false,
+  "full_port_complete": false,
+  "implementation_execution_authorized": false,
+  "launcher": {
+    "path": "verification/cloud/evidence/launch-persistent-string-promotion-actual-v1.py",
+    "sha256": "7cada4bfd63219f1e9ac3f49042fa4914ec4fc64a6ec90bd7c82d781147884b2",
+    "snapshot": "verification/cloud/evidence/persistent-string-promotion-launcher-source-review-v1/launch-persistent-string-promotion-actual-v1.py"
+  },
+  "launcher_executed": false,
+  "live_origin_build_prefix_native_or_proof_artifacts_read": false,
+  "otherwise_checked": {
+    "exact_root_and_candidate_argv_request_policies_equal": true,
+    "fresh_build_log_evidence_and_prior628unrun_checks_present": true,
+    "headroom11GiB_and_disk4GiB_checks_present": true,
+    "literal_python_path_resolved_hash_checks_present": true,
+    "no_native_acceptance_inferred": true,
+    "old628v2_launch_bytes_unchanged": true,
+    "original_certificate_hash_check_present": true,
+    "outer_outcome_preserves_child_exit_and_false_completion_flags": true,
+    "prior_native_collected_outer0_receipt0_and_process_group_absence_checks_present": true,
+    "remaining_input_is_current_python_binary_not_reopened": true,
+    "root_review_declares_exact806inputs": true,
+    "source_and_repository_metadata_input_hashes_checked": 805,
+    "unchanged0e_producer_uses_guarded_runner_shared_default_lock": true,
+    "unsupported_four_runtime_override_checks_present": true
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "ready": false,
+  "recorded_utc": "2026-12-04T07:04:40.575606+00:00",
+  "reviewer": "linux_runner",
+  "schema": "persistent_string_promotion_root_launcher_independent_source_review_v1",
+  "source_modified": false,
+  "status": "blocked_assert_gates_can_be_disabled_by_optimized_python"
+}

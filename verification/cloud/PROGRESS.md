@@ -363,6 +363,11 @@ then a whole-closure kernel. The 117 fresh compilations comprise 114 baseline
 the kernel remains 4 GiB/3600 seconds with the unchanged 7 GiB reserve. Current
 origin verification and resource admission remain mandatory at startup. See
 `persistent-string-promotion-root-launch-plan-v1.json`.
+Its first unexecuted outer launcher was rejected because Python optimization
+could remove assertion gates. The separately named v2 adds an ordinary startup
+guard before those gates; independent source review and eight isolated guard
+checks passed. The selected launcher and preserved rejection are bound in
+`persistent-string-promotion-root-launcher-selection-v2.json`.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its

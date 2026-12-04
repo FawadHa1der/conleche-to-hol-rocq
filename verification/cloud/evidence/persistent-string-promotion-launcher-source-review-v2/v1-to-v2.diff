@@ -1,0 +1,22 @@
+--- verification/cloud/evidence/launch-persistent-string-promotion-actual-v1.py
++++ verification/cloud/evidence/launch-persistent-string-promotion-actual-v2.py
+@@ -1,4 +1,7 @@
+-"""Root serial launch of the reviewed 694-module promotion closure."""
++"""Root serial launch of the reviewed 694-module promotion closure, V2.
++
++Preserves unexecuted V1; explicitly rejects optimization before assert gates.
++"""
+ from pathlib import Path
+ import datetime
+ import hashlib
+@@ -6,6 +9,10 @@
+ import os
+ import shutil
+ import subprocess
++import sys
++
++if sys.flags.optimize != 0 or os.environ.get('PYTHONOPTIMIZE'):
++    raise RuntimeError('Python optimization is forbidden for launcher and inherited proof driver')
+ 
+ ROOT = Path('/workspace/conleche-to-hol-rocq')
+ BASE = ROOT / 'verification/cloud'
