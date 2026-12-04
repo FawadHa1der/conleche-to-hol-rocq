@@ -1,0 +1,134 @@
+{
+  "actual_archive_created": false,
+  "actual_preservation_authorized": false,
+  "checked_files": 23,
+  "checked_inputs": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/NATIVE_CONAGUA_PRESERVATION_V1.md": "b70a62682241f29f7f46b3f183c745472ed3caca4ef684ebbb309dfabaee3993",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-native-conagua-default-actual-v1.py": "7e5aa09ac5b0602f413d945fe1883b7099c0c7ce611a4c229a63cafc15565c36",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preservation-source-v1/NATIVE_CONAGUA_PRESERVATION_V1.md": "b70a62682241f29f7f46b3f183c745472ed3caca4ef684ebbb309dfabaee3993",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preservation-source-v1/preserve_native_conagua_v1.py": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preservation-source-v1/source-preparation.json": "1b8111d47ca0b37569047857a2af58fb2be0e79db81b500033e84a20aad45d8a",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preservation-source-v1/test_preserve_native_conagua_v1.py": "5ed7b4adbbb0b2492d987cdea7fa078b00df1bfcfd94e0e4c6386028d20f23f3",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preservation-source-v1/tests.log": "134cf5c454f7bb83f6f0315e02f3a01ff6ecbc4aacf051a09a0cc718e59c58af",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/author-suite-rerun.log": "44964ce81fc81b40f08637b348a22aad8c914c551b3cc6fd7d71c9c756cc52ed",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples-attempt1.json": "82294a2573630bf96894c5d58dfe055e16220ad9137335a33cf83c279d862d9f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples-attempt1.log": "44d5aec98b06d2afaf7891c02343460f1e506090eb353caad9a6937eb657374f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples-attempt1.py": "b2879c15694370d2c72afcf7acc2a968ee03ef458aaf84fe568a3f653f86f18f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples.json": "ed792dc65bd8bf39f6f3506c0a095b0dec89ca7435479a1e3404955b1aa880de",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples.log": "30be8f8ff211aa4226c7e8ad223327175a698c7c4c2ff9a6f5322bd655dd6faa",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/counterexamples.py": "2fe067493e2b5c5525b3ae576c4b1a01a8f1ba36f2dd1cc62f848e513d051d1a",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/manifest.json": "4fb8c95c4f986b1a5788c9ce2683eb1f881c1d2d6fd33594dea9a4a345a01c18",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/hol_evidence.py": "d64aff2e146cdeee8f11af1d85c46eb8d8847d69efbf90264862847a4f12efaa",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-conagua-preserver-independent-source-rejection-v1.json": "c89cca28fb3b0d61ba27eeb6935f895f21c417be092c454b1b1b7a53d35bfe8d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-conagua-root-serial-launch-plan-v1.json": "5492e6f44d18e0959b1e969515677b8c9526f3818d791945b12d966fee660de1",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/preserve_native_conagua_v1.py": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conagua.py": "d6822f2384f38d50c82b0cfd4e1c4ac2da865e3a7f455fbb20d65b0cd226798c",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conleche_v2.py": "df7e701cee75170e43471118bd8307778a8b910861f3453c219cb3e6225e62dc",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/test_preserve_native_conagua_v1.py": "5ed7b4adbbb0b2492d987cdea7fa078b00df1bfcfd94e0e4c6386028d20f23f3"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "issue": "Lexical Git exclusion and missing hardlink ownership checks permit excluded or external bytes to enter the payload.",
+      "lines": "125-144; 243-250",
+      "reproductions": [
+        "non_git_hardlink_to_git_config_copied",
+        "external_hardlink_owner_omitted",
+        "non_git_alias_to_excluded_git_target_accepted"
+      ],
+      "required_repair": "Reject payload/excluded-Git inode sharing; require every allowed hardlink group to have complete distinct local ownership after deduplicating repeated control paths. Reject non-Git payload symlinks whose resolved targets fall under excluded Git metadata. Preserve internal non-Git hardlinks only under an explicit ownership rule.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P2",
+      "issue": "Input ancestor directory aliases are accepted, and lexical destination checks can create preservation files inside an original selected tree before failure.",
+      "lines": "125-148; 318-329",
+      "reproductions": [
+        "input_root_ancestor_alias_accepted",
+        "output_ancestor_alias_modified_original_before_rejection"
+      ],
+      "required_repair": "Validate real, explicitly bound ancestry and resolved input/output disjointness before any destination creation; reject unapproved directory aliases and recheck ancestor identities at later write/publication boundaries.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P3",
+      "issue": "Tar hardlink readback checks only size and digest, allowing a false hardlink between originally distinct equal-byte inodes.",
+      "lines": "267-275",
+      "reproductions": [
+        "equal_bytes_false_hardlink_relation_passes_readback"
+      ],
+      "required_repair": "Require an archive hardlink target to be an earlier eligible regular payload member with the same original device/inode relationship, not merely equal bytes.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P4",
+      "issue": "The final published archive and inventory sidecar can differ from the outputs that were successfully read back.",
+      "lines": "333-358",
+      "reproductions": [
+        "archive_bytes_changed_after_readback_published",
+        "published_inventory_anchor_stale"
+      ],
+      "required_repair": "Retain archive identity/digest across write/readback and publication and bind every generated metadata/split output to retained exact bytes/identity. After all mutation-capable steps, perform one final check of those anchors and output membership; do not dynamically substitute unchecked hashes into the success manifest.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P5",
+      "issue": "Anchoring and JSON parsing use separate file reads. A transient different buffer can pass a terminal gate while the pinned and archived bytes contradict it.",
+      "lines": "78-83; 168; 197-201; 318-320",
+      "reproductions": [
+        "hash_bound_bad_scan_parsed_as_other_transient_bytes"
+      ],
+      "required_repair": "Read once, hash and parse the same retained bytes for the request and every JSON control/reference. Retain primitive anchors and file identity checks; later rechecks supplement rather than replace same-buffer binding.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P6",
+      "issue": "Terminal and scan schema/primitive checks do not enforce the documented known producer records.",
+      "lines": "170-204",
+      "reproductions": [
+        "group_scan_missing_pid_start_ticks_and_string_pgrp_accepted",
+        "raw_stat_owned_group_disagrees_with_checked_pgrp",
+        "outer_schema_scope_and_nonprimitive_exit_unchecked"
+      ],
+      "required_repair": "Check exact known outer/preflight schemas, false scope flags and primitive integer exit status. Validate full leader and observation identities, primitive positive pid/pgrp/start_ticks, allowed state, duplicate/disappeared identities, and raw_stat parsing agreement before testing group absence. Keep successful strict audit and raw tool collection bindings explicit.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P7",
+      "issue": "JSON exponent overflow bypasses the nonfinite constant rejection.",
+      "lines": "57-65",
+      "reproductions": [
+        "strict_json_exponent_overflow_accepted"
+      ],
+      "required_repair": "Use a parse_float hook that requires a finite result, alongside duplicate-key and nonfinite-constant rejection.",
+      "severity": "blocker"
+    }
+  ],
+  "full_port_complete": false,
+  "known_planned_collection_schemas": [
+    "native_conagua_default_actual_outer_session_collection_v1",
+    "native_conagua_default_strict_audit_outer_session_collection_v1"
+  ],
+  "known_python_alias": {
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "source_metadata_only_no_new_executable_read": true,
+    "supplied_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "next_authorized": "Separately named V2 addressing all seven grouped findings, preserving V1 bytes/reproductions; same-buffer strict JSON, exact planned terminal/scan identity, canonical disjoint ancestry before writes, complete payload inode ownership and excluded-Git target refusal, exact archive hardlink relationships, retained final archive/metadata/split output anchors and membership. Narrow support for known pinned Python leaf alias/target only; no unknown alias fallback. Independent/root source review before any actual terminal-preservation packet.",
+  "originals_modified_by_review": false,
+  "planned_collections_observed": false,
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-04T08:19:50.994735+00:00",
+  "root_read": "Entire370-line preserver and scope checklist, frozen native auditor import/CLI shapes and full independent rejection. Root relies on peer13 guarded reproductions; source/doc/test pairs rehashed.",
+  "schema": "native_conagua_preserver_root_source_disposition_v1",
+  "source_clearance": false,
+  "source_tests": {
+    "actual_archive_evidence": false,
+    "author18_passed": true,
+    "first_peer_assertion_adjustment_preserved": true,
+    "independent_counterexamples": 13
+  },
+  "status": "v1_rejected_unexecuted_separate_v2_correction_authorized"
+}

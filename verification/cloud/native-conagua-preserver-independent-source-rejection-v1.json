@@ -1,0 +1,194 @@
+{
+  "actual_archive_created": false,
+  "actual_execution_authorized": false,
+  "actual_native_output_tool_proc_reads": false,
+  "actual_specification_created": false,
+  "bounded_source_schema_anchors": [
+    {
+      "bytes": 23568,
+      "path": "verification/cloud/review_native_conagua.py",
+      "sha256": "d6822f2384f38d50c82b0cfd4e1c4ac2da865e3a7f455fbb20d65b0cd226798c"
+    },
+    {
+      "bytes": 22899,
+      "path": "verification/cloud/review_native_conleche_v2.py",
+      "sha256": "df7e701cee75170e43471118bd8307778a8b910861f3453c219cb3e6225e62dc"
+    },
+    {
+      "bytes": 5040,
+      "path": "verification/cloud/hol_evidence.py",
+      "sha256": "d64aff2e146cdeee8f11af1d85c46eb8d8847d69efbf90264862847a4f12efaa"
+    },
+    {
+      "bytes": 4359,
+      "path": "verification/cloud/evidence/launch-native-conagua-default-actual-v1.py",
+      "sha256": "7e5aa09ac5b0602f413d945fe1883b7099c0c7ce611a4c229a63cafc15565c36"
+    },
+    {
+      "bytes": 6411,
+      "path": "verification/cloud/native-conagua-root-serial-launch-plan-v1.json",
+      "sha256": "5492e6f44d18e0959b1e969515677b8c9526f3818d791945b12d966fee660de1"
+    },
+    {
+      "bytes": 17738,
+      "path": "verification/cloud/linux_job.py",
+      "sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+    }
+  ],
+  "evidence_manifest": {
+    "bytes": 2637,
+    "path": "verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/manifest.json",
+    "sha256": "4fb8c95c4f986b1a5788c9ce2683eb1f881c1d2d6fd33594dea9a4a345a01c18"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "issue": "Lexical Git exclusion and missing hardlink ownership checks permit excluded or external bytes to enter the payload.",
+      "lines": "125-144; 243-250",
+      "reproductions": [
+        "non_git_hardlink_to_git_config_copied",
+        "external_hardlink_owner_omitted",
+        "non_git_alias_to_excluded_git_target_accepted"
+      ],
+      "required_repair": "Reject payload/excluded-Git inode sharing; require every allowed hardlink group to have complete distinct local ownership after deduplicating repeated control paths. Reject non-Git payload symlinks whose resolved targets fall under excluded Git metadata. Preserve internal non-Git hardlinks only under an explicit ownership rule.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P2",
+      "issue": "Input ancestor directory aliases are accepted, and lexical destination checks can create preservation files inside an original selected tree before failure.",
+      "lines": "125-148; 318-329",
+      "reproductions": [
+        "input_root_ancestor_alias_accepted",
+        "output_ancestor_alias_modified_original_before_rejection"
+      ],
+      "required_repair": "Validate real, explicitly bound ancestry and resolved input/output disjointness before any destination creation; reject unapproved directory aliases and recheck ancestor identities at later write/publication boundaries.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P3",
+      "issue": "Tar hardlink readback checks only size and digest, allowing a false hardlink between originally distinct equal-byte inodes.",
+      "lines": "267-275",
+      "reproductions": [
+        "equal_bytes_false_hardlink_relation_passes_readback"
+      ],
+      "required_repair": "Require an archive hardlink target to be an earlier eligible regular payload member with the same original device/inode relationship, not merely equal bytes.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P4",
+      "issue": "The final published archive and inventory sidecar can differ from the outputs that were successfully read back.",
+      "lines": "333-358",
+      "reproductions": [
+        "archive_bytes_changed_after_readback_published",
+        "published_inventory_anchor_stale"
+      ],
+      "required_repair": "Retain archive identity/digest across write/readback and publication and bind every generated metadata/split output to retained exact bytes/identity. After all mutation-capable steps, perform one final check of those anchors and output membership; do not dynamically substitute unchecked hashes into the success manifest.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P5",
+      "issue": "Anchoring and JSON parsing use separate file reads. A transient different buffer can pass a terminal gate while the pinned and archived bytes contradict it.",
+      "lines": "78-83; 168; 197-201; 318-320",
+      "reproductions": [
+        "hash_bound_bad_scan_parsed_as_other_transient_bytes"
+      ],
+      "required_repair": "Read once, hash and parse the same retained bytes for the request and every JSON control/reference. Retain primitive anchors and file identity checks; later rechecks supplement rather than replace same-buffer binding.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P6",
+      "issue": "Terminal and scan schema/primitive checks do not enforce the documented known producer records.",
+      "lines": "170-204",
+      "reproductions": [
+        "group_scan_missing_pid_start_ticks_and_string_pgrp_accepted",
+        "raw_stat_owned_group_disagrees_with_checked_pgrp",
+        "outer_schema_scope_and_nonprimitive_exit_unchecked"
+      ],
+      "required_repair": "Check exact known outer/preflight schemas, false scope flags and primitive integer exit status. Validate full leader and observation identities, primitive positive pid/pgrp/start_ticks, allowed state, duplicate/disappeared identities, and raw_stat parsing agreement before testing group absence. Keep successful strict audit and raw tool collection bindings explicit.",
+      "severity": "blocker"
+    },
+    {
+      "id": "P7",
+      "issue": "JSON exponent overflow bypasses the nonfinite constant rejection.",
+      "lines": "57-65",
+      "reproductions": [
+        "strict_json_exponent_overflow_accepted"
+      ],
+      "required_repair": "Use a parse_float hook that requires a finite result, alongside duplicate-key and nonfinite-constant rejection.",
+      "severity": "blocker"
+    }
+  ],
+  "full_port_complete": false,
+  "original_native_sources_modified": false,
+  "positive_source_observations": [
+    "The candidate is import-safe and does not itself launch a producer/auditor/compiler or acquire a lock.",
+    "The three original roots, terminal attempt and output directory are fixed, and explicit externally hashed coordinator authorization is required.",
+    "Complete local selected-tree membership, empty directories, regular bytes and metadata are inventoried; normal symlink directories are not recursively traversed.",
+    "The default split size is exactly 64 MiB and whole-stream concatenation is checked. The identified terminal/output/alias gaps prevent clearance despite those checks.",
+    "Warning-review-pending status is preserved as pending and no proof/full-port acceptance is assigned."
+  ],
+  "producer_auditor_compiler_proof_job_invoked": false,
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "required_scope": "Separate corrected candidate; retain all frozen V1 source, snapshots, source-preparation and rejected evidence. No actual preservation until root separately authorizes a collected-terminal and strict-audit packet.",
+  "reviewed_frozen_sources_modified": false,
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "schema": "native_conagua_preserver_independent_source_rejection_v1",
+  "source_clearance": false,
+  "source_preparation": {
+    "bytes": 3101,
+    "path": "verification/cloud/evidence/native-conagua-preservation-source-v1/source-preparation.json",
+    "sha256": "1b8111d47ca0b37569047857a2af58fb2be0e79db81b500033e84a20aad45d8a"
+  },
+  "source_snapshot_pairs": [
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 8160,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v1/NATIVE_CONAGUA_PRESERVATION_V1.md",
+        "sha256": "b70a62682241f29f7f46b3f183c745472ed3caca4ef684ebbb309dfabaee3993"
+      },
+      "source": {
+        "bytes": 8160,
+        "path": "verification/cloud/NATIVE_CONAGUA_PRESERVATION_V1.md",
+        "sha256": "b70a62682241f29f7f46b3f183c745472ed3caca4ef684ebbb309dfabaee3993"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 21379,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v1/preserve_native_conagua_v1.py",
+        "sha256": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f"
+      },
+      "source": {
+        "bytes": 21379,
+        "path": "verification/cloud/preserve_native_conagua_v1.py",
+        "sha256": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 12395,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v1/test_preserve_native_conagua_v1.py",
+        "sha256": "5ed7b4adbbb0b2492d987cdea7fa078b00df1bfcfd94e0e4c6386028d20f23f3"
+      },
+      "source": {
+        "bytes": 12395,
+        "path": "verification/cloud/test_preserve_native_conagua_v1.py",
+        "sha256": "5ed7b4adbbb0b2492d987cdea7fa078b00df1bfcfd94e0e4c6386028d20f23f3"
+      }
+    }
+  ],
+  "status": "rejected_frozen_v1_preserved_pending_separate_correction",
+  "validation": {
+    "all_reproduced": true,
+    "author_exit_code": 0,
+    "author_tests_independently_rerun": 18,
+    "counterexample_exit_code": 0,
+    "first_probe_assertion_adjustment_preserved": true,
+    "guards": "Byte reads limited to the preserver source and temporary synthetic fixtures; real process/network/lock calls blocked. No actual native trees, tool prefixes, proc tables, runtime outputs or Git configs inspected.",
+    "independent_counterexamples": 13
+  }
+}

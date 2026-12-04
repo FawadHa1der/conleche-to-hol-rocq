@@ -705,3 +705,41 @@ terminal zero collections and complete group absence, with actual8GiB memory
 and4GiB disk admission. No actual remaining100 preflight/run has occurred.
 Scheduling completion is separate from predecessor or new proof acceptance;
 `full_port_complete=false`.
+
+### 2026-12-04 persistent-number F2 source review
+
+Four F2 modules449lines/15scripts passed independent78d7ecb5 and root
+`persistent-number-f2-root-source-review-v1.json`. The exact Fn1281 successful
+call derives its WF-free nested numeric execution, actual miss capacity,
+checked successor, original eleven clauses and full physical NameStores after
+restoring the identical arbitrary flag. Pool/slice/query and F1 consequences
+are derived; live persistent parent and successful finite execution remain
+explicit restrictions.739/7282 adds39 existing prerequisites and4 new modules,
+retaining all696/694 source rows/order/targets. No actual proof check or queue
+change. F3 anonymous source-only increment is authorized next; F4-F9 and full
+correspondence/final audit remain open, `full_port_complete=false`.
+
+### 2026-12-04 failed-Main prefix V2 source clearance
+
+V2 commonae042635/producer33a25d05/auditoref85ceb2 passed independented269ad3
+and root `rocq-failed-main-prefix-root-source-review-v2.json`. All three V1
+blockers and four later numeric/duration diagnostics are closed.101 author
+tests and35 independent cases passed; the80-case wrapper exit1 after tests
+is preserved as a directory-fsync bookkeeping failure with separate recovery,
+not reported as a clean outer exit. Historical success-only validators remain
+unchanged. Concrete source-only origin/preparation/execute planning is next;
+no actual1713 preparation/kernel/certificate or futureconsumer exists.
+`usable_as_origin=false`, `proof_acceptance=false`, `full_port_complete=false`.
+
+### 2026-12-04 ConAgua preserver V1 rejected before use
+
+Independentc89cca28 and root
+`native-conagua-preserver-root-source-disposition-v1.json` preserve13 synthetic
+counterexamples across7 blocker groups: excluded Git payload aliases/inode
+ownership, unsafe ancestor/output aliases, false tar hardlinks, unretained
+final output anchors, separate hash/parse buffers, terminal/scan primitive and
+raw-stat mismatches, and exponent-overflow JSON. No actual archive or source
+mutation occurred. V1 remains frozen; separate V2 correction and review are
+authorized, including the known pinned Python leaf alias. Native session2970
+remains independently running; actual terminal and strict audit are required
+before preservation. Full completionfalse.
