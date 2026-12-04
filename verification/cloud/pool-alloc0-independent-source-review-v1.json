@@ -1,0 +1,76 @@
+{
+  "authorization": "Source review only; coordinator assigns actual execution slot and profile separately.",
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "dependency_parser_sha256": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+  "freeze_sha256": "f13c9ad2e6d60962565bb01f5612552d6ca799bc2d3236327432983835e4c713",
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "mapping": {
+    "alloc0Mem": "PromoteCopy.lean:42",
+    "alloc0Q": "PromoteCopy.lean:39",
+    "literal": "Promote.lean:95 poolAlloc0 / generated Fn1312; exact constructor tree, parameter count 1 and locals 3",
+    "success": "PromoteCopy.lean:99 poolAlloc0_spec; successful-call direction"
+  },
+  "mapping_correction_sha256": "21fe9e3d9e8af0d35de53f0356a3cba280ceb70fc078b4184385340d4f89a839",
+  "mathematical_review": [
+    "Both real execution branches derive checked control/header loads, both guards, actual store bound, exact returned point/final heap and caller-local restoration.",
+    "PoolSmall plus the two derived guards makes len64/sub/add nonwrapping and places both endpoints below 2^40.",
+    "Initial PoolOK and top >= 2^40 select the saved-top branch; only PT0[0] changes, with bytes/globals and all other array sizes preserved.",
+    "The derived write establishes every PoolGrow0 field; existing Grow0 lemmas preserve old-live slices and PoolOK. The new RecordSliceLive claim does not assert payload contents."
+  ],
+  "not_assumed": [
+    "final heap",
+    "final capacity",
+    "header store bound",
+    "PoolGrow0 or PoolSlKeep endpoint"
+  ],
+  "open": [
+    "ordinary Rocq elaboration",
+    "actual coqdep reconciliation",
+    "fresh recursive kernel audit and assumptions",
+    "termination/fuel sufficiency",
+    "whole program lookup discharge",
+    "pool_copy0 embedded loop/payload copying",
+    "copied UTF8/StringQuery validity",
+    "persistent interning",
+    "whole promotion/reset",
+    "native x64 correspondence"
+  ],
+  "pins_sha256": "03777d39647e8d9938203df2bdfc08045dcc4bf3e6bc1b4555d0fe75b0f3a6ff",
+  "plan": {
+    "closed_and_topological": true,
+    "current_sources_and_imports_match": true,
+    "edges": 5332,
+    "historical_source_matches": 583,
+    "modules": 585,
+    "not_historically_accepted": [
+      "AguaLArenaPoolAlloc0",
+      "AguaLArenaPoolGrow0"
+    ],
+    "sha256": "5f6015e6e26a119aa5c2d33fab765f98fc48cd5301666929fd813200feeb6b88"
+  },
+  "preparation_sha256": "d9497a1127bed0d02673bad1ef5ea120dd3f3d5fbc61746d8f992c6e84e68f55",
+  "proof_acceptance": false,
+  "ready": false,
+  "review_script_sha256": "9795175e0ca27f0f5536a2abf9e2c7fdccb865405c823c045bd6cd9874bd7dcb",
+  "reviewer": "/root/toolchain",
+  "schema": "pool_alloc0_independent_source_review_v1",
+  "source": {
+    "path": "rocq/AguaLArenaPoolAlloc0.v",
+    "sha256": "2fc0a09e4ad5d3a51780182a24ecc58aee97fbc7f412a82372f234738d305cf6"
+  },
+  "source_review_passed": true,
+  "statement_sha256": {
+    "alloc0_scratch_branch": "ea7a54266ed2d20429e87eca6bd3bfe1abdf15c36b8c65b443a6cf191bd63315",
+    "pool_alloc0_geometry": "b85c55aee5847c36a2705cd4cffb39f9eeb5b92b99167f695e33d2a1d62dc506",
+    "pool_alloc0_literal": "d597bbce06eb7daa15f218e1de6b6b9bb71634731f5e45550e261af75fab44d9",
+    "pool_alloc0_literal_scratch": "d6df61d3b616f1dfa1a9e47214606704ca6e65da066b0a8299ab525ba536bdea",
+    "pool_alloc0_scratch_growth": "5741dbd43af818c17d6bc85a38764cf8f79666d43825283dc095c6e22863bbe2",
+    "pool_alloc0_success": "ee6f8b6c5327cb2d4437057d1de6566de0fd4686570f0b250bc32681d77069eb"
+  },
+  "upstream": {
+    "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac"
+  }
+}

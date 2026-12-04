@@ -142,9 +142,13 @@ correspondence acceptance remains pending; the historical counts are unchanged. 
 intern, callers, promotion, and their composition remain open.
 
 The next HOL cohort is table21, with 122 exact exports. Its Linux recipe passed
-root and independent source review; the actual serial replay is now running in
-`/workspace/.proof-native/hol-linux-table21-v1`. Inspect its final result before
-advancing the accepted prefix.
+root and independent source review; all 27 actual commands then passed in
+`/workspace/.proof-native/hol-linux-table21-v1`. The runtime audit took 209.83
+seconds with sampled group RSS 206,917,632 bytes. The result hash is
+`793bf1c9da007b8fcc544fd570b7783819912d982bd601e30b648c0b14d23016`;
+independent actual review is pending before accepting the 150-unit prefix.
+The whole 239-file build/evidence archive and full readback manifest are
+`evidence/hol-table21-v1-actual*`.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
@@ -164,6 +168,13 @@ The separately named `AguaLArenaTypedNamePromotionWF.v` draft ports the exact
 upstream eleven-clause transient invariant and proves typed reset/drop
 restoration in source. Its 492-module plan is source-reviewed, not compiled;
 physical promotion, allocation/copy and saved-flag execution remain open.
+The new `AguaLArenaPoolAlloc0.v` draft passed root and independent source
+review. Its exact successful-call theorem derives the checked loads, capacity
+guards and single header write; scratch allocation yields `PoolGrow0` and
+preserves old live slices. Its 585-module plan can reuse 577 modules from the
+certified partial583 origin and compile eight, then requires a whole recursive
+audit. No allocator compilation or payload-copy result is claimed yet. See
+`pool-alloc0-root-reviewed-launch-plan-v1.json`.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. It remains gated on the seven-target audit.
@@ -184,8 +195,12 @@ path; hardware, unified code/data memory, ELF loading and whole-checker
 correspondence remain open.
 
 The two full native Lean default-build workers passed root and independent
-source review (`NATIVE_CORE_BUILDS.md`); neither has run. Root must schedule
-them under the shared lock after measuring current memory and disk capacity.
+source review (`NATIVE_CORE_BUILDS.md`). The con-leche worker is now running
+serially under the shared lock, at 12 GiB RSS / 7 GiB reserve. Its admission
+observed 29,487,169,536 bytes of cgroup headroom and 46,568,075,264 bytes of free
+disk. Inspect `/workspace/.proof-native/native-core-attempts/conleche-default-v1`
+and `/workspace/.proof-native/native-core-jobs-v1/conleche` for the final result.
+The con-agua default build has not run.
 
 ## Resume discipline
 
