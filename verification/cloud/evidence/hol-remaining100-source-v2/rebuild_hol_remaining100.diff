@@ -1,0 +1,31 @@
+--- rebuild_hol_remaining100_v1.py
++++ rebuild_hol_remaining100_v2.py
+@@ -8,15 +8,15 @@
+ 
+ import linux_job
+ import hol_evidence
+-from hol_remaining100_snapshot_v1 import Snapshot
++from hol_remaining100_snapshot_v2 import Snapshot
+ import hol_remaining100_contract_v1 as contract
+-import hol_remaining100_evidence_v1 as evidence
++import hol_remaining100_evidence_v2 as evidence
+ 
+-PLAN_SHA = '5d520631ab6c41711c3e9ca9df0d6ee47f8acfa3f85bcaf7b5547db7428dbe93'
++PLAN_SHA = 'd0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1'
+ 
+ 
+ def prepare(snapshot,build):
+-    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v1.json',PLAN_SHA)
++    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v2.json',PLAN_SHA)
+     for path,digest in plan['source_and_helper_pins'].items():snapshot.file(path,digest)
+     data=contract.load_contract(snapshot)
+     sources,expected=contract.source_contract(snapshot,data)
+@@ -46,7 +46,7 @@
+     inputs=dict(previous['inputs'])
+     inputs.update({str(Path(p).resolve()):h for p,h in data['pin_paths'].items()})
+     inputs.update({str(Path(p).resolve()):h for p,h in plan['source_and_helper_pins'].items()})
+-    for p in [Path(__file__),contract.CLOUD/'remaining100-linux-plan-v1.json']:
++    for p in [Path(__file__),contract.CLOUD/'remaining100-linux-plan-v2.json']:
+         inputs[str(p.resolve())]=linux_job.sha(p)
+     for name,path in stage.items():
+         # No post-validation unguarded copy: compare bytes again with the

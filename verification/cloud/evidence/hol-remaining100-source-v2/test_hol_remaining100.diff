@@ -1,0 +1,169 @@
+--- test_hol_remaining100_v1.py
++++ test_hol_remaining100_v2.py
+@@ -12,10 +12,10 @@
+ from unittest.mock import patch
+ 
+ import hol_remaining100_contract_v1 as c
+-import hol_remaining100_evidence_v1 as e
+-from hol_remaining100_snapshot_v1 import Snapshot
+-import hol_remaining100_snapshot_v1 as snapshot_module
+-import review_hol_remaining100_v1 as audit
++import hol_remaining100_evidence_v2 as e
++from hol_remaining100_snapshot_v2 import Snapshot
++import hol_remaining100_snapshot_v2 as snapshot_module
++import review_hol_remaining100_v2 as audit
+ 
+ 
+ def hx(s):return s.encode().hex()
+@@ -235,7 +235,7 @@
+         link=rows[-3]['command'];self.assertEqual(link[link.index('zarith.cma')+1:link.index('zarith.cma')+1+len(prior)],prior)
+         self.assertEqual(rows[-1]['seconds'],1200)
+     def test_no_producer_import_in_auditor_pure_closure(self):
+-        for name in ['review_hol_remaining100_v1.py','hol_remaining100_snapshot_v1.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v1.py','hol_export_ownership_v1.py']:
++        for name in ['review_hol_remaining100_v2.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py']:
+             tree=ast.parse((c.CLOUD/name).read_text())
+             imports=[n.module for n in ast.walk(tree)if isinstance(n,ast.ImportFrom)]+[a.name for n in ast.walk(tree)if isinstance(n,ast.Import)for a in n.names]
+             self.assertFalse(any('rebuild_'in str(x)or x in ('subprocess','linux_job')for x in imports))
+@@ -256,7 +256,7 @@
+         (build/'runtime-home').mkdir();(build/'runtime-tmp').mkdir()
+         prefix=self.root/'prefix';(prefix/'bin').mkdir(parents=True)
+         for name in ('ocamlc','ocamlobjinfo','ocamlrun','camlp5r'):(prefix/'bin'/name).write_text(name)
+-        for name in ['rebuild_hol_remaining100_v1.py','hol_remaining100_snapshot_v1.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v1.py','hol_export_ownership_v1.py',*c.CONTROL_NAMES]:
++        for name in ['rebuild_hol_remaining100_v2.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py',*c.CONTROL_NAMES]:
+             (cloud/name).write_text(name)
+         source=cloud/'source.ml';source.write_text('fixture source')
+         sources=[{'unit':'Fixture','opens':[],'compiled_filename':'fixture.ml','source':str(source)}]
+@@ -265,14 +265,14 @@
+         previous={'inputs':{str(p):sha(p)for p in (prefix/'bin').iterdir()},'replay_attempt':str(old)}
+         (old/'static32-result.json').write_text('old result');(old/'static32-ledger.json').write_text('old ledger')
+         data={'sources':sources,'prefix':str(prefix),'ancestor_builds':[],'static32_build':str(old),'pin_paths':{str(old/'static32-result.json'):sha(old/'static32-result.json'),str(old/'static32-ledger.json'):sha(old/'static32-ledger.json')}}
+-        pins={str(p):sha(p)for p in cloud.iterdir()if p.name!='rebuild_hol_remaining100_v1.py'}
++        pins={str(p):sha(p)for p in cloud.iterdir()if p.name!='rebuild_hol_remaining100_v2.py'}
+         commands=[]
+         for i in range(106):
+             outputs=[str(build/f'unit{i}.cmo')]if i<104 else []
+             commands.append({'label':str(i),'command':[str(prefix/'bin/ocamlc'),str(i)],'underlying_executable':str(prefix/'bin/ocamlc'),'child_environment':{},'outputs':outputs,'seconds':1200 if i==105 else 30 if i==104 else 90})
+         plan={'source_and_helper_pins':pins,'build_dir':str(build),'evidence_dir':str(dest),'recipe':commands}
+-        js(cloud/'remaining100-linux-plan-v1.json',plan);plansha=sha(cloud/'remaining100-linux-plan-v1.json');driversha=sha(cloud/'rebuild_hol_remaining100_v1.py')
+-        base={**previous['inputs'],**data['pin_paths'],**pins,str(cloud/'rebuild_hol_remaining100_v1.py'):driversha,str(cloud/'remaining100-linux-plan-v1.json'):plansha}
++        js(cloud/'remaining100-linux-plan-v2.json',plan);plansha=sha(cloud/'remaining100-linux-plan-v2.json');driversha=sha(cloud/'rebuild_hol_remaining100_v2.py')
++        base={**previous['inputs'],**data['pin_paths'],**pins,str(cloud/'rebuild_hol_remaining100_v2.py'):driversha,str(cloud/'remaining100-linux-plan-v2.json'):plansha}
+         for name in ['fixture.ml',*c.CONTROL_NAMES]:base[str(build/name)]=sha(build/name)
+         environment={'fixture':'cleared'}
+         with patch.object(audit,'PLAN_SHA',plansha),patch.object(c,'child_environment',return_value=environment):
+@@ -330,7 +330,7 @@
+         def mutation(cloud,build,dest):(build/'new.cmi').write_text('late interface')
+         with self.assertRaises(ValueError):self.run_fixture(mutation)
+     def test_late_helper_after_last_parser_callback(self):
+-        def mutation(cloud,build,dest):(cloud/'hol_remaining100_snapshot_v1.py').write_text('late helper')
++        def mutation(cloud,build,dest):(cloud/'hol_remaining100_snapshot_v2.py').write_text('late helper')
+         with self.assertRaises(ValueError):self.run_fixture(mutation)
+     def test_late_result_after_last_parser_callback(self):
+         def mutation(cloud,build,dest):(build/'remaining100-result.json').write_text('{}')
+@@ -353,4 +353,106 @@
+         with self.assertRaises(ValueError):self.run_fixture(mutation)
+ 
+ 
++
++
++class StrictJSONTests(Isolated):
++    def test_valid_json_types_preserved(self):
++        value=snapshot_module.strict_json_loads('{"integer":1,"float":1.0,"flag":false,"word":"NaN"}')
++        self.assertIs(type(value['integer']),int);self.assertIs(type(value['float']),float);self.assertIs(value['flag'],False)
++    def test_duplicate_keys_at_any_depth_and_escaped_alias(self):
++        for raw in ['{"schema":999,"schema":1}', '{"a":{"schema":1,"schema":1}}',
++                    '[{"x":0,"x":1}]', '{"schema":1,"\\u0073chema":1}']:
++            with self.subTest(raw=raw):
++                with self.assertRaises(ValueError):snapshot_module.strict_json_loads(raw)
++    def test_nonfinite_literals_and_overflow_at_any_depth(self):
++        for raw in ['NaN','Infinity','-Infinity','1e999','-1e999','{"nested":[NaN]}','{"nested":{"x":1e999}}']:
++            with self.subTest(raw=raw):
++                with self.assertRaises(ValueError):snapshot_module.strict_json_loads(raw)
++    def test_snapshot_metadata_uses_strict_decoder(self):
++        p=self.root/'metadata.json'
++        for raw in ['{"x":0,"x":1}','{"unused":NaN}','{"unused":1e999}']:
++            p.write_text(raw)
++            with self.assertRaises(ValueError):Snapshot().json(p)
++    def test_structural_equality_does_not_coerce_primitives(self):
++        for a,b in [(False,0),(0,0.0),(True,1),({'x':[0]},{'x':[0.0]})]:
++            self.assertFalse(snapshot_module.same_json(a,b))
++        self.assertTrue(snapshot_module.same_json({'x':[0,False,0.1]}, {'x':[0,False,0.1]}))
++
++
++class StrictReceiptTests(ReceiptTests):
++    def persist(self,attempt,entry,receipt,request):
++        js(attempt/'request.json',request);receipt['evidence_files']['request.json']=sha(attempt/'request.json')
++        js(attempt/'receipt.json',receipt);entry['receipt_sha256']=sha(attempt/'receipt.json')
++    def reject_fields(self,field,value,request_also=False):
++        a,en,r=self.fixture();q=json.loads((a/'request.json').read_text());r[field]=value
++        if request_also:q[field]=value
++        self.persist(a,en,r,q)
++        with self.assertRaises(ValueError):e.verify_command(Snapshot(),en)
++    def test_boolean_exit_zero_rejected(self):self.reject_fields('exit_code',False)
++    def test_float_exit_zero_rejected(self):self.reject_fields('exit_code',0.0)
++    def test_boolean_schema_rejected(self):self.reject_fields('schema',True,True)
++    def test_float_schema_rejected(self):self.reject_fields('schema',1.0,True)
++    def test_request_only_boolean_schema_rejected(self):
++        a,en,r=self.fixture();q=json.loads((a/'request.json').read_text());q['schema']=True;self.persist(a,en,r,q)
++        with self.assertRaises(ValueError):e.verify_command(Snapshot(),en)
++    def test_request_only_numeric_false_scope_rejected(self):
++        a,en,r=self.fixture();q=json.loads((a/'request.json').read_text());q['proof_acceptance']=0;self.persist(a,en,r,q)
++        with self.assertRaises(ValueError):e.verify_command(Snapshot(),en)
++    def test_float_policy_integer_rejected(self):
++        a,en,r=self.fixture();q=json.loads((a/'request.json').read_text());q['policy']['timeout_seconds']=90.0;r['policy']['timeout_seconds']=90.0;self.persist(a,en,r,q)
++        with self.assertRaises(ValueError):e.verify_command(Snapshot(),en)
++    def test_request_only_float_resource_cap_rejected(self):
++        a,en,r=self.fixture();q=json.loads((a/'request.json').read_text());q['policy']['rss_cap_bytes']=float(2**30);self.persist(a,en,r,q)
++        with self.assertRaises(ValueError):e.verify_command(Snapshot(),en)
++    def duplicate(self,filename,key,value):
++        a,en,r=self.fixture();p=a/filename;p.write_text('{'+json.dumps(key)+':'+json.dumps(value)+','+p.read_text()[1:])
++        if filename!='receipt.json':r['evidence_files'][filename]=sha(p);js(a/'receipt.json',r)
++        en['receipt_sha256']=sha(a/'receipt.json')
++        with self.assertRaisesRegex(ValueError,'duplicate JSON object key'):e.verify_command(Snapshot(),en)
++    def test_duplicate_request_schema_rejected(self):self.duplicate('request.json','schema',999)
++    def test_duplicate_receipt_exit_rejected(self):self.duplicate('receipt.json','exit_code',37)
++    def test_duplicate_sample_elapsed_rejected(self):self.duplicate('samples.jsonl','elapsed_seconds',9000)
++    def test_duplicate_admission_memory_rejected(self):self.duplicate('admission.json','host_available_bytes',0)
++    def test_duplicate_final_memory_rejected(self):self.duplicate('final-memory.json','host_available_bytes',0)
++    def test_nonfinite_unused_sample_value_rejected(self):
++        a,en,r=self.fixture();p=a/'samples.jsonl';p.write_text('{"unused":NaN,'+p.read_text()[1:]);r['evidence_files'][p.name]=sha(p);js(a/'receipt.json',r);en['receipt_sha256']=sha(a/'receipt.json')
++        with self.assertRaisesRegex(ValueError,'nonfinite JSON'):e.verify_command(Snapshot(),en)
++    def test_overflowing_unused_sample_value_rejected(self):
++        a,en,r=self.fixture();p=a/'samples.jsonl';p.write_text('{"unused":1e999,'+p.read_text()[1:]);r['evidence_files'][p.name]=sha(p);js(a/'receipt.json',r);en['receipt_sha256']=sha(a/'receipt.json')
++        with self.assertRaisesRegex(ValueError,'nonfinite JSON'):e.verify_command(Snapshot(),en)
++
++
++class StrictCompletedPipelineTests(CompletedPipelineTests):
++    def changed_pipeline(self,attack):
++        cloud,build,dest,patches=self.fixture();rp=dest/'attempt0/receipt.json';r=json.loads(rp.read_text())
++        result_path=build/'remaining100-result.json';result=json.loads(result_path.read_text())
++        if attack=='boolean_exit':r['exit_code']=False
++        elif attack=='duplicate_request':
++            p=dest/'attempt0/request.json';p.write_text('{"schema":999,'+p.read_text()[1:]);r['evidence_files'][p.name]=sha(p)
++        elif attack=='initial_numeric_false':
++            p=build/'inputs.json';v=json.loads(p.read_text());v['full_port_complete']=0;js(p,v)
++        elif attack=='ledger_float_count':
++            p=build/'remaining100-ledger.json';v=json.loads(p.read_text());v['terms']['AXIOM'][0]['free_variables']=0.0;js(p,v);result['ledger_sha256']=sha(p)
++        else:raise AssertionError(attack)
++        js(rp,r);result['commands'][0]['receipt_sha256']=sha(rp);js(result_path,result)
++        for p in patches:p.start()
++        try:
++            with self.assertRaises(ValueError):audit.verify(build,dest)
++        finally:
++            for p in reversed(patches):p.stop()
++    def test_completed_boolean_exit_rejected(self):self.changed_pipeline('boolean_exit')
++    def test_completed_duplicate_request_rejected(self):self.changed_pipeline('duplicate_request')
++    def test_completed_initial_numeric_false_rejected(self):self.changed_pipeline('initial_numeric_false')
++    def test_completed_ledger_float_count_rejected(self):self.changed_pipeline('ledger_float_count')
++
++
++
++
++def load_tests(loader, tests, pattern):
++    # Shared fixtures use inheritance; run each concrete test body once.
++    classes=(SnapshotTests,ParserTests,ReceiptTests,SourceTests,CompletedPipelineTests,
++             StrictJSONTests,StrictReceiptTests,StrictCompletedPipelineTests)
++    return unittest.TestSuite(cls(name)for cls in classes for name in sorted(cls.__dict__)if name.startswith('test_'))
++
++
+ if __name__=='__main__':unittest.main()

@@ -1,0 +1,54 @@
+--- hol_remaining100_snapshot_v1.py
++++ hol_remaining100_snapshot_v2.py
+@@ -8,9 +8,42 @@
+ """
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import stat
++
++
++
++def strict_json_loads(data):
++    """Reject ambiguous objects and every nonfinite number at every depth."""
++    def unique_object(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError('duplicate JSON object key: ' + key)
++            result[key] = value
++        return result
++    def no_constant(token):
++        raise ValueError('nonfinite JSON constant: ' + token)
++    def finite_float(token):
++        value = float(token)
++        if not math.isfinite(value):
++            raise ValueError('nonfinite JSON numeric value: ' + token)
++        return value
++    return json.loads(data, object_pairs_hook=unique_object,
++                      parse_constant=no_constant, parse_float=finite_float)
++
++
++def same_json(left, right):
++    """JSON structural equality without bool/int/float coercion."""
++    if type(left) is not type(right):
++        return False
++    if isinstance(left, dict):
++        return left.keys() == right.keys() and all(same_json(left[k], right[k]) for k in left)
++    if isinstance(left, list):
++        return len(left) == len(right) and all(same_json(a, b) for a, b in zip(left, right))
++    return left == right
+ 
+ 
+ def absolute(path):
+@@ -95,7 +128,7 @@
+         return self.read(path, expected, retain=False)
+ 
+     def json(self, path, expected=None):
+-        return json.loads(self.read(path, expected))
++        return strict_json_loads(self.read(path, expected))
+ 
+     def lines(self, path):
+         """Guarded streaming read; digest/identity committed on normal exhaustion."""

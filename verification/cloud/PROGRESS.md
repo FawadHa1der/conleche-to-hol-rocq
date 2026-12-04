@@ -641,3 +641,19 @@ Continue all parser/checker/model/recursor/quotient/runtime/fairness and actual
 x64 correspondence obligations in the original handoff and detailed status
 records. Historical cumulative counts are unchanged and are not percentages.
 The configured proof replay is not the full completion gate.
+
+### 2026-12-04 HOL remaining100 V2 source disposition
+
+Root source review `hol-remaining100-root-source-review-v2.json`
+(`5e7da58cf72debb4b3f3a8df56eba8356271c8c0da09e413b09fd3315e88ba07`)
+rehashed 1,700 inputs after independent V2 review `b37a1b64…`: 161 fictional
+tests passed (70 author and 91 additional). Exact primitive runner fields,
+duplicate-key/nonfinite JSON refusal, and type-preserving comparisons correct
+the preserved V1 parser failures without changing the 100 mathematical sources,
+516 exports, 106 commands, observer guards, or accepted prefix242.
+The proposed 1 GiB RSS/7 GiB reserve and 90/30/1200-second command limits are
+root approved; actual admission and separate outer launch review remain pending.
+No remaining100 proof has run. The serial queue remains current ConAgua default,
+then the frozen694 promotion, then remaining100 if launch controls pass.
+Historical446, stage2, all cross-system correspondence and `full_port_complete`
+remain unaccepted/false.

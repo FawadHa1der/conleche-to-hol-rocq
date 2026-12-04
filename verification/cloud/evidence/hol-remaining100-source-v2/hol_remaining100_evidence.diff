@@ -1,0 +1,76 @@
+--- hol_remaining100_evidence_v1.py
++++ hol_remaining100_evidence_v2.py
+@@ -2,11 +2,11 @@
+ Resource arithmetic derives from reviewed static32 auditor8633; file access is
+ routed through one prebyte-guarded Snapshot, including streaming raw samples.
+ """
+-import json
+ import datetime
+ import math
+ from pathlib import Path
+ from hol_remaining100_contract_v1 import require, mapping_sha, RUNNER_SHA
++from hol_remaining100_snapshot_v2 import strict_json_loads, same_json
+ 
+ def natural(value, name, positive=False):
+     if type(value) is not int or value < (1 if positive else 0):
+@@ -86,7 +86,7 @@
+     elapsed = finite_seconds(receipt['elapsed_seconds'])
+     peak, previous_time, count = 0, 0, 0
+     for line in snapshot.lines(attempt / 'samples.jsonl'):
+-        sample = json.loads(line)
++        sample = strict_json_loads(line)
+         time = finite_seconds(sample['elapsed_seconds'])
+         if time < previous_time or time > receipt['policy']['timeout_seconds'] or time > elapsed:
+             raise ValueError('sampled elapsed time out of order or outside command cap')
+@@ -120,7 +120,11 @@
+               'admission':'headroom >= RSS cap + reserve',
+               'live':'headroom >= reserve; summed process-group RSS <= cap',
+               'warning':'sampling is not an allocation reservation or hard cgroup limit'}
+-    require(receipt['policy']==expected,'exact resource policy differs')
++    for key in ('timeout_seconds','rss_cap_bytes','reserve_bytes'):
++        natural(receipt['policy'][key], 'policy '+key, positive=True)
++    require(type(receipt['policy']['sampling_seconds']) is float and math.isfinite(receipt['policy']['sampling_seconds']),
++            'sampling interval must be a finite JSON float')
++    require(same_json(receipt['policy'],expected),'exact resource policy differs')
+     require(finite_seconds(expected['timeout_seconds'])>0,'nonpositive command cap')
+ 
+ 
+@@ -128,10 +132,11 @@
+     attempt=Path(entry['attempt'])
+     snapshot.tree(attempt)
+     receipt=snapshot.json(attempt/'receipt.json',entry['receipt_sha256'])
++    require(type(receipt['exit_code']) is int and receipt['exit_code']==0,'successful exit code must be integer zero')
+     require(receipt['command'] and receipt['status']=='command_passed_not_proof_accepted' and
+-            receipt['exit_code']==0 and receipt['failure'] is None,'command did not pass')
++            receipt['failure'] is None,'command did not pass')
+     for key in ('status','command','cwd','executable','runner_sha256','outputs'):
+-        require(entry[key]==receipt[key],'manifest/receipt differs: '+key)
++        require(same_json(entry[key],receipt[key]),'manifest/receipt differs: '+key)
+     require(receipt['runner_sha256']==RUNNER_SHA,'changed command runner')
+     require(mapping_sha(receipt['inputs'])==entry['inputs_sha256'],'receipt input-map hash differs')
+     require(len(set(receipt['expected_outputs']))==len(receipt['expected_outputs']) and
+@@ -152,9 +157,13 @@
+     started=datetime.datetime.fromisoformat(receipt['started_utc']);finished=datetime.datetime.fromisoformat(receipt['finished_utc'])
+     require(started.utcoffset()==finished.utcoffset()==datetime.timedelta(0) and finished>=started,'invalid command UTC chronology')
+     require(set(request)==keys and request['status']=='not_started' and request['exit_code'] is None and request['failure']is None,'wrong immutable request shape')
++    for record in (request,receipt):
++        require(type(record['schema']) is int and record['schema']==1,'runner schema must be integer one')
++        for flag in ('full_port_complete','proof_acceptance'):
++            require(record[flag] is False,'runner proof flags must be JSON false')
++        check_policy(record)
+     for key in keys-{'status','exit_code','failure'}:
+-        require(request[key]==receipt[key],'request/receipt mismatch: '+key)
+-    require(receipt['schema']==1,'wrong runner schema')
++        require(same_json(request[key],receipt[key]),'request/receipt mismatch: '+key)
+     snapshot.bind(receipt['cwd']);snapshot.bind(receipt['command'][0])
+     require(str(Path(receipt['command'][0]).resolve(strict=True))==receipt['executable']['path'],'wrapper executable identity mismatch')
+     for field in ('inputs','outputs'):
+@@ -225,7 +234,7 @@
+         initial=snapshot.json(build/'inputs.json')
+         require(initial['commands']==[] and initial['status']in ('prepared','not_passed') and initial['inputs']==receipts[0]['inputs'],'changed inherited initial boundary')
+         for key,value in initial.items():
+-            if key not in ('commands','status','inputs'):require(result[key]==value,'inherited initial/final metadata differs')
++            if key not in ('commands','status','inputs'):require(same_json(result[key],value),'inherited initial/final metadata differs')
+         accepted.append((result,receipts))
+     # Reject pre-existing unrecorded files in every compiler include root,
+     # not only additions occurring during this observation interval.

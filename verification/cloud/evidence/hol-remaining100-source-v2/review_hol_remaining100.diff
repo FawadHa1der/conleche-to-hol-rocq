@@ -1,0 +1,62 @@
+--- review_hol_remaining100_v1.py
++++ review_hol_remaining100_v2.py
+@@ -12,12 +12,12 @@
+ import stat
+ import sys
+ 
+-from hol_remaining100_snapshot_v1 import Snapshot, absolute
++from hol_remaining100_snapshot_v2 import Snapshot, absolute, same_json
+ import hol_remaining100_contract_v1 as contract
+-import hol_remaining100_evidence_v1 as evidence
++import hol_remaining100_evidence_v2 as evidence
+ 
+-PLAN_SHA = '5d520631ab6c41711c3e9ca9df0d6ee47f8acfa3f85bcaf7b5547db7428dbe93'
+-PRODUCER_SHA = '64c8a713dfb0596d827b9f34d3360179c79417db5889bd66db322da31a548b74'
++PLAN_SHA = 'd0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1'
++PRODUCER_SHA = '572038866784027b717091ae66103c4bde36f55113b48d0e8606e5df9665b93d'
+ 
+ 
+ def expected_members(files, directories=()):
+@@ -53,13 +53,13 @@
+     snapshot.bind(build);snapshot.bind(evidence_dir)
+     build=Path(build).resolve(strict=True);evidence_dir=Path(evidence_dir).resolve(strict=True)
+     snapshot.file(__file__)
+-    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v1.json',PLAN_SHA)
+-    snapshot.file(contract.CLOUD/'rebuild_hol_remaining100_v1.py',PRODUCER_SHA)
++    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v2.json',PLAN_SHA)
++    snapshot.file(contract.CLOUD/'rebuild_hol_remaining100_v2.py',PRODUCER_SHA)
+     for path,digest in plan['source_and_helper_pins'].items():snapshot.file(path,digest)
+     # Verify every imported local pure helper; no dynamic producer import or
+     # producer-owned parser, recipe builder, callback, or acceptance function.
+-    for name in ('hol_remaining100_snapshot_v1.py','hol_remaining100_contract_v1.py',
+-                 'hol_remaining100_evidence_v1.py','hol_export_ownership_v1.py'):
++    for name in ('hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py',
++                 'hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py'):
+         path=contract.CLOUD/name
+         contract.require(str(path)in plan['source_and_helper_pins'],'unbound imported pure helper')
+         snapshot.file(path,plan['source_and_helper_pins'][str(path)])
+@@ -79,12 +79,12 @@
+     base=dict(previous['inputs'])
+     base.update({str(Path(p).resolve()):h for p,h in data['pin_paths'].items()})
+     base.update({str(Path(p).resolve()):h for p,h in plan['source_and_helper_pins'].items()})
+-    base[str((contract.CLOUD/'rebuild_hol_remaining100_v1.py').resolve())]=PRODUCER_SHA
+-    base[str((contract.CLOUD/'remaining100-linux-plan-v1.json').resolve())]=PLAN_SHA
++    base[str((contract.CLOUD/'rebuild_hol_remaining100_v2.py').resolve())]=PRODUCER_SHA
++    base[str((contract.CLOUD/'remaining100-linux-plan-v2.json').resolve())]=PLAN_SHA
+     for name,path in stage.items():
+         digest=snapshot.file(path);snapshot.file(build/name,digest);base[str(build/name)]=digest
+     initial=snapshot.json(build/'inputs.json')
+-    contract.require(initial=={**requiredboundary,'status':'not_passed','inputs':base,'commands':[]},'wrong initial immutable inventory/boundary')
++    contract.require(same_json(initial,{**requiredboundary,'status':'not_passed','inputs':base,'commands':[]}), 'wrong initial immutable inventory/boundary')
+     commands=contract.recipe(data,build,core)
+     contract.require(commands==plan['recipe'] and len(result['commands'])==106,'wrong exact106 recipe')
+     generated=[p for row in commands for p in row['outputs']]
+@@ -110,7 +110,7 @@
+     prior=contract.read_prior(snapshot,Path(previous['replay_attempt'])/'command.log')
+     ledger=contract.audit_log(snapshot,attempts[-1]/'command.log',expected,prior,requiredboundary['static32_ledger_sha256'])
+     recorded=snapshot.json(build/'remaining100-ledger.json',result['ledger_sha256'])
+-    contract.require(recorded==ledger,'recorded theorem ledger differs from raw runtime')
++    contract.require(same_json(recorded,ledger),'recorded theorem ledger differs from raw runtime')
+     # No reads, callbacks, imports or lazy iterators after this final shared
+     # observation. Report values below derive only from already retained data.
+     bindings=snapshot.finish()
