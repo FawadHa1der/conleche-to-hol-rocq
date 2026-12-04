@@ -1,0 +1,158 @@
+{
+  "derived_scope": [
+    "Optional actual copy executes before CTL[1] is saved or cleared.",
+    "Every nested call uses exec fuel from one outer successor; arbitrary return lists use the real headD-0 behavior.",
+    "Actual saved load, both store bounds, actual cleared-state interner invocation, caller locals and exact restore heap are conclusions.",
+    "Copy preparation retains the original payload, same complete name graph and slices, and a derived low query before clearing.",
+    "No-copy uses identity and SlKeep; scratch-copy uses full ScratchCopy0Result/Grow0/SlKeep from the ORIGINAL memory.",
+    "The exact saved raw word equals the original flag via the copy frame; a successful final store restores that word."
+  ],
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "generated_entry": {
+    "constructor_application_list_tree_matches": true,
+    "entry": "pi_nstr",
+    "function": "AguaCheckerSourceFn1282",
+    "locals": 5,
+    "normalization": "Expand the two named statement definitions; remove only exact namespaces, nat/Z scope suffixes and redundant grouping. Every constructor, literal, name, argument and list entry is retained.",
+    "parameters": 3,
+    "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v",
+    "sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d"
+  },
+  "mapping": {
+    "piNStrBody": "Promote.lean:141 piNStr; exact generated Fn1282",
+    "pi_nstr_copy_name_context": "PromotePi.lean:290 pc_cases; scoped complete name stores/query and original-memory copy facts, not full ArenaD",
+    "pi_nstr_literal_prepared": "Successful Fn1282 preparation and raw saved-word restoration; typed interner and physical reset remain separate",
+    "pi_nstr_literal_success": "PromotePi.lean:133 piNStr_spec successful direction; directly retains actual calls instead of assuming the pcW endpoint",
+    "pi_nstr_tail_success": "PromotePi.lean:63 piK and :69 piW; exact actual save/clear/call/restore sequence"
+  },
+  "open_obligations": [
+    "Physical CTL[1] reflag transport must retain both name tables; existing whole-control-array StoreObservation is insufficient.",
+    "Apply actual string_actual_typed to the physically related flag-only image, without assuming NWF or NPromotionWF there.",
+    "Construct the independent typed internPersistent operation equation and preservation of every one of the eleven NPromotionWFAt clauses after restoring the flag.",
+    "Actual recursive promote_n and epoch-aware scratch_reset/dropScratch, including wraparound slot invalidation, are not proved.",
+    "Only after actual physical reset and transient preservation can existing n_promotion_drop_full restore full twelve-clause NWF.",
+    "Whole ArenaD, termination/fuel sufficiency, abort restoration, native correspondence and full-port completion remain open."
+  ],
+  "plan": {
+    "existing623_rows_byte_identical": true,
+    "local_import_edges": 5735,
+    "modules": 626,
+    "only_added_modules": [
+      "AguaCheckerSourcePart040",
+      "AguaLArenaNameStringPromotionBracket",
+      "AguaLArenaNameStringPromotionPreparation"
+    ],
+    "path": "verification/cloud/name-string-promotion-bracket-linux-dependencies-v1.json",
+    "pin_count": 626,
+    "pins_path": "verification/cloud/name-string-promotion-bracket-linux-source-pins-v1.json",
+    "pins_sha256": "f3a97cbba76197a0e8722f0b6fc77f3495130ebe857dc8e46c5d75765b8f0b82",
+    "sha256": "c8655618e176b72e06a72e8c28e4ab13716dff1894d63a31cd07e0d1ff4e3a9e"
+  },
+  "premises": {
+    "not_premises": [
+      "Callee success/postcondition contract",
+      "Copied payload or output query",
+      "Header store bounds",
+      "Final heap/readback/endpoint equivalence",
+      "Final Grow0 or SlKeep",
+      "Full or transient WF on the flag-cleared image"
+    ],
+    "prepared_literal_additions": [
+      "Exact pool_copy0 and pool_alloc0 lookups",
+      "Original PoolOK",
+      "Original valid StringQuery",
+      "Original NameStringSlices",
+      "Original complete two-tier NameStores"
+    ],
+    "raw_literal": [
+      "Exact pi_nstr lookup",
+      "Actual successful invoke at arbitrary fuel"
+    ]
+  },
+  "preserved_pool_v4_freeze_sha256": "4e2b5d723b054a76fa5e5d87726648413a939c584fa51a52e87c93983c80f661",
+  "prior623_pins_sha256": "b649d3447e0f425eb438f294cd30fa4631f6aded1d7b55bda4898adfa21a0575",
+  "prior623_plan_sha256": "b2001a663326fe1641f41361068f33db1003a4a136f5d42564a264a31243b6a3",
+  "proof_acceptance": false,
+  "ready": false,
+  "schema": "name_string_promotion_bracket_source_preparation_v1",
+  "sources": {
+    "AguaLArenaNameStringPromotionBracket": {
+      "path": "rocq/AguaLArenaNameStringPromotionBracket.v",
+      "proof_qed_pairs": 7,
+      "sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304",
+      "snapshot": "verification/cloud/evidence/name-string-promotion-bracket-source-v1/AguaLArenaNameStringPromotionBracket.v",
+      "statements": {
+        "pi_nstr_body_success": {
+          "sha256": "305dea8cde45ddae1034ac52f591284eea4275be985cfb8fdc3d9a425c545a04",
+          "text": "Theorem pi_nstr_body_success p k s signal final :\n step p k piNStrBody s=Ok(signal,final) ->\n exists ready saved values after,PiNStrCopyReady p k s ready /\\\n PiNStrBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNStrRestored after values saved."
+        },
+        "pi_nstr_bracket_words": {
+          "sha256": "0799a702e2e93a2f902024dc24e93394bd2a42739efc3bd304f48c32c6e6e078",
+          "text": "Theorem pi_nstr_bracket_words p k ready saved values after :\n PiNStrBracket p k ready saved values after ->\n scratchFlag(heap ready)=saved /\\\n scratchFlag(heap(piNStrCleared ready saved))=W 0 /\\\n scratchFlag(heap(piNStrRestored after values saved))=saved."
+        },
+        "pi_nstr_copy_caller_fields": {
+          "sha256": "495ee9f6c093e2e973cfd6d9e22b043993d8579541d0d11ee7ab6891cfb340a0",
+          "text": "Theorem pi_nstr_copy_caller_fields p k s ready : PiNStrCopyReady p k s ready ->\n locals ready 0=locals s 0 /\\ locals ready 2=locals s 2."
+        },
+        "pi_nstr_copy_head_success": {
+          "sha256": "bd616a3be3af9414125f2d541889283786e28b5d8d1eb651aa2ee3f2753a7a1a",
+          "text": "Theorem pi_nstr_copy_head_success p k s signal ready :\n step p k piNStrCopyHead s=Ok(signal,ready) ->\n signal=Normal /\\ PiNStrCopyReady p k s ready."
+        },
+        "pi_nstr_literal": {
+          "sha256": "912df7ea394e97e1aca88b93ae1e84acb5c55b581ccbecd0d4a2d39c7b2e6f00",
+          "text": "Theorem pi_nstr_literal : exactPiNStr=AguaCheckerSourceFn1282."
+        },
+        "pi_nstr_literal_success": {
+          "sha256": "792e70f6580316acb2d8b57b7be41505f6d02afad0ab64ee002800d67e4cae9b",
+          "text": "Theorem pi_nstr_literal_success p totalFuel state parent offset length returned final :\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282 ->\n invoke p(exec p totalFuel)\"pi_nstr\"[parent;offset;length]state=Ok(returned,final) ->\n locals final=locals state /\\\n exists fuel ready saved values after,totalFuel=Datatypes.S fuel /\\\n PiNStrCopyReady p(exec p fuel)(State(heap state)(localsInit[parent;offset;length]))ready /\\\n PiNStrBracket p(exec p fuel)ready saved values after /\\\n locals ready 0=parent /\\ locals ready 2=length /\\\n returned=[hd(W 0)values] /\\\n heap final=set64(heap after)(tier0 1)(W 1)saved."
+        },
+        "pi_nstr_tail_success": {
+          "sha256": "bc48c95b76a70b3074f69298393d5a0b5bb0ff0a9402a2e2e5fa389accc0a795",
+          "text": "Theorem pi_nstr_tail_success p k ready signal final :\n step p k piNStrTail ready=Ok(signal,final) ->\n exists saved values after,PiNStrBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNStrRestored after values saved."
+        }
+      }
+    },
+    "AguaLArenaNameStringPromotionPreparation": {
+      "path": "rocq/AguaLArenaNameStringPromotionPreparation.v",
+      "proof_qed_pairs": 4,
+      "sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e",
+      "snapshot": "verification/cloud/evidence/name-string-promotion-bracket-source-v1/AguaLArenaNameStringPromotionPreparation.v",
+      "statements": {
+        "pi_nstr_copy_name_context": {
+          "sha256": "ede4abb8f5778f8b261542d9f8608ad1eae48a6f6fdecea0ef60251afd2fa5ac",
+          "text": "Theorem pi_nstr_copy_name_context graph p fuel state ready payload :\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n PoolOK(heap state) -> StringQuery(heap state)(locals state 1)(locals state 2)payload ->\n NameStringSlices(heap state) -> NameStores graph(heap state) ->\n PiNStrCopyReady p(exec p fuel)state ready ->\n PiNStrPreparation graph(heap state)(locals state 1)(locals state 2)payload ready."
+        },
+        "pi_nstr_literal_prepared": {
+          "sha256": "1bf7f42416a519216129989aea3c2957380acf993e26bde34aae01a894189bf5",
+          "text": "Theorem pi_nstr_literal_prepared graph p totalFuel state parent offset length payload returned final :\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282 ->\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n PoolOK(heap state) -> StringQuery(heap state)offset length payload ->\n NameStringSlices(heap state) -> NameStores graph(heap state) ->\n invoke p(exec p totalFuel)\"pi_nstr\"[parent;offset;length]state=Ok(returned,final) ->\n locals final=locals state /\\\n exists fuel ready saved values after,totalFuel=Datatypes.S fuel /\\\n PiNStrCopyReady p(exec p fuel)(State(heap state)(localsInit[parent;offset;length]))ready /\\\n PiNStrBracket p(exec p fuel)ready saved values after /\\\n PiNStrPreparation graph(heap state)offset length payload ready /\\\n locals ready 0=parent /\\ locals ready 2=length /\\\n returned=[hd(W 0)values] /\\\n heap final=set64(heap after)(tier0 1)(W 1)saved /\\\n saved=scratchFlag(heap state) /\\ scratchFlag(heap final)=scratchFlag(heap state)."
+        },
+        "pi_nstr_low_false": {
+          "sha256": "ee35fb170e4855fdff00b9b783fd47178e6725db6ab9c177d224dde17255175d",
+          "text": "Lemma pi_nstr_low_false offset : piNStrLow offset=false -> 1099511627776<=U offset."
+        },
+        "pi_nstr_low_true": {
+          "sha256": "e1a945767d1eb309d0badcfb5d92f600b62b339b38dae6bd5d6ac605d48acf78",
+          "text": "Lemma pi_nstr_low_true offset : piNStrLow offset=true -> U offset<1099511627776."
+        }
+      }
+    }
+  },
+  "status": "additive_source_frozen_for_independent_review_not_executed",
+  "upstream_pins": {
+    "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteFlag.lean": "dccc8cb6c95a96de021d9ea193d9791a38dc2884b0f2764c3849716d94f03708",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromotePi.lean": "3a452753dc1e7fc23e20c95852aca8ecef126395db292ebfa4274f436c0e59eb",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20",
+    "/workspace/upstream-con-agua/ConAgua/Arena/ScratchRefine.lean": "0b8943da02ab82f6935f1ff8e7cf4fad9cc8903c97aa58ca91f6477f6bb960d7"
+  },
+  "validation": {
+    "compiler": false,
+    "coqdep": false,
+    "exact_constructor_tree": true,
+    "kernel": false,
+    "lexical_preflight": true,
+    "proof_lock_acquired": false,
+    "source_hashes_and_imports": true
+  }
+}

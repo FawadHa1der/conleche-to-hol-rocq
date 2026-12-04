@@ -1,0 +1,85 @@
+{
+  "control_flow_review": [
+    "Exact Fn1282 has the optional high-offset actual pool_copy0 call before CTL[1] load and clear; the model retains that invocation as a conclusion.",
+    "The tail success proof derives the actual saved load, both successful store bounds and the actual intern_nstr invocation on the physically cleared state.",
+    "invoke restores caller locals, so the saved local survives the actual interner call; arbitrary callee return lists are preserved and the real setLocs/Return behavior selects headD zero.",
+    "The whole invocation derives a successor outer fuel, and both nested calls use exec at that predecessor fuel; no invocation success or endpoint is assumed in addition to the original actual successful call.",
+    "Low copy-head branch is identity and SlKeep; high branch uses original-memory PoolOK, StringQuery, NameStores and NameStringSlices plus the derived actual pool_copy0 invocation to obtain ScratchCopy0Result.",
+    "The source-high query derives scratch applicability through the existing copy facts, and the original flag is preserved by the copy frame before being saved; successful final checked store restores the exact raw word."
+  ],
+  "exact_entry": {
+    "function": "AguaCheckerSourceFn1282",
+    "generated_source_sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+    "independent_fixed_arity_constructor_parse_equal": true,
+    "parsed_tree_sha256": "32576a16376a7b4ecc93be940c6497d343324adb46eda50dd8e336ccbff1689d"
+  },
+  "execution_authorization": false,
+  "freeze_sha256": "9549bc56c5c82ab2612608dabb67b1981e53b4b64cd62bbd4bb3d73e4f17d57b",
+  "full_port_complete": false,
+  "premise_review": "No Grow0, SlKeep, copied payload, output query, decoded endpoint, callee contract, saved-word equation or checked-store bound is supplied as a new endpoint premise. The original PoolOK, valid StringQuery, full two-tier NameStores and NameStringSlices and the three exact source lookups remain explicit.",
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proof_qed_pairs": [
+    7,
+    4
+  ],
+  "proof_sources_modified": false,
+  "proof_tools_executed": false,
+  "ready": false,
+  "review_script_sha256": "c9c51da80bb4ee3f2246e1611134e50b1b58ae51a38fbb362fbceb4d62d0ee66",
+  "reviewed_utc": "2026-12-04T02:46:13.509989+00:00",
+  "reviewer": "/root/toolchain",
+  "schema": "name_string_promotion_bracket_independent_source_review_v1",
+  "scope_limits": [
+    "Successful-execution decomposition and pre-clear copy preparation only; not the full upstream ArenaD or typed internPersistentN correspondence.",
+    "No NameStores, NWF or NPromotionWF is asserted for the cleared image or final interner result.",
+    "Physical reflag transport, actual typed interner application, all eleven transient preservation clauses and epoch-aware scratch reset remain open.",
+    "No failure restoration, termination, compiler/ISA correspondence or hardware execution claim.",
+    "No Rocq elaboration or kernel check was run. Ordinary elaboration remains a separate gate, including opaque reductions and explicit-argument/tactic inference."
+  ],
+  "source_plan": {
+    "additional_modules": [
+      "AguaCheckerSourcePart040",
+      "AguaLArenaNameStringPromotionBracket",
+      "AguaLArenaNameStringPromotionPreparation"
+    ],
+    "all_current_sources_imports_topology_rechecked": true,
+    "all_prior623_rows_byte_equal": true,
+    "edge_count": 5735,
+    "module_count": 626,
+    "pins_sha256": "f3a97cbba76197a0e8722f0b6fc77f3495130ebe857dc8e46c5d75765b8f0b82",
+    "regenerated_complete_plan_equal": true,
+    "sha256": "c8655618e176b72e06a72e8c28e4ab13716dff1894d63a31cd07e0d1ff4e3a9e"
+  },
+  "source_reference_correction_sha256": "2c927931e4e37949aab04ccbeafac337e950be9175ab5b24cf3306452c526fca",
+  "source_review_pass": true,
+  "source_sha256": {
+    "AguaLArenaNameStringPromotionBracket": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304",
+    "AguaLArenaNameStringPromotionPreparation": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e"
+  },
+  "statement_headers_sha256": {
+    "AguaLArenaNameStringPromotionBracket": {
+      "pi_nstr_body_success": "305dea8cde45ddae1034ac52f591284eea4275be985cfb8fdc3d9a425c545a04",
+      "pi_nstr_bracket_words": "0799a702e2e93a2f902024dc24e93394bd2a42739efc3bd304f48c32c6e6e078",
+      "pi_nstr_copy_caller_fields": "495ee9f6c093e2e973cfd6d9e22b043993d8579541d0d11ee7ab6891cfb340a0",
+      "pi_nstr_copy_head_success": "bd616a3be3af9414125f2d541889283786e28b5d8d1eb651aa2ee3f2753a7a1a",
+      "pi_nstr_literal": "912df7ea394e97e1aca88b93ae1e84acb5c55b581ccbecd0d4a2d39c7b2e6f00",
+      "pi_nstr_literal_success": "792e70f6580316acb2d8b57b7be41505f6d02afad0ab64ee002800d67e4cae9b",
+      "pi_nstr_tail_success": "bc48c95b76a70b3074f69298393d5a0b5bb0ff0a9402a2e2e5fa389accc0a795"
+    },
+    "AguaLArenaNameStringPromotionPreparation": {
+      "pi_nstr_copy_name_context": "ede4abb8f5778f8b261542d9f8608ad1eae48a6f6fdecea0ef60251afd2fa5ac",
+      "pi_nstr_literal_prepared": "1bf7f42416a519216129989aea3c2957380acf993e26bde34aae01a894189bf5",
+      "pi_nstr_low_false": "ee35fb170e4855fdff00b9b783fd47178e6725db6ab9c177d224dde17255175d",
+      "pi_nstr_low_true": "e1a945767d1eb309d0badcfb5d92f600b62b339b38dae6bd5d6ac605d48acf78"
+    }
+  },
+  "status": "source_and_metadata_review_passed_pending_ordinary_elaboration_and_actual_kernel",
+  "upstream_pins": {
+    "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteFlag.lean": "dccc8cb6c95a96de021d9ea193d9791a38dc2884b0f2764c3849716d94f03708",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromotePi.lean": "3a452753dc1e7fc23e20c95852aca8ecef126395db292ebfa4274f436c0e59eb",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20",
+    "/workspace/upstream-con-agua/ConAgua/Arena/ScratchRefine.lean": "0b8943da02ab82f6935f1ff8e7cf4fad9cc8903c97aa58ca91f6477f6bb960d7"
+  }
+}
