@@ -1,0 +1,44 @@
+test_admission_one_byte_below_cap_plus_reserve_is_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_admission_one_byte_below_cap_plus_reserve_is_rejected) ... ok
+test_cgroup_paths_and_memory_primitive_types_are_strict (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_cgroup_paths_and_memory_primitive_types_are_strict) ... ok
+test_changed_final_cgroup_ancestry_is_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_changed_final_cgroup_ancestry_is_rejected) ... ok
+test_exact_admission_and_live_bounds_are_allowed (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_exact_admission_and_live_bounds_are_allowed) ... ok
+test_final_memory_is_validated_without_inventing_a_live_sample (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_final_memory_is_validated_without_inventing_a_live_sample) ... ok
+test_final_oom_and_oom_kill_increments_are_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_final_oom_and_oom_kill_increments_are_rejected) ... ok
+test_foreign_group_or_duplicate_member_is_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_foreign_group_or_duplicate_member_is_rejected) ... ok
+test_forged_effective_headroom_is_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_forged_effective_headroom_is_rejected) ... ok
+test_group_rss_is_sum_of_members_not_largest_member (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_group_rss_is_sum_of_members_not_largest_member) ... ok
+test_host_and_all_visible_max_high_limits_determine_headroom (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_host_and_all_visible_max_high_limits_determine_headroom) ... ok
+test_leader_pgrp_must_be_primitive_integer (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_leader_pgrp_must_be_primitive_integer) ... FAIL
+test_member_pgrp_must_be_primitive_integer (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_member_pgrp_must_be_primitive_integer) ... FAIL
+test_recomputed_peak_and_minimum_must_match_receipt (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_recomputed_peak_and_minimum_must_match_receipt) ... ok
+test_sample_time_order_limit_and_duration_are_checked (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_sample_time_order_limit_and_duration_are_checked) ... ok
+test_sampled_live_reserve_one_byte_under_is_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_sampled_live_reserve_one_byte_under_is_rejected) ... ok
+test_semantic_plan_containers_cannot_be_coerced (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_semantic_plan_containers_cannot_be_coerced) ... ok
+test_unchanged_nonzero_oom_counters_are_not_new_events (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_unchanged_nonzero_oom_counters_are_not_new_events) ... ok
+test_usage_exceeding_finite_limit_saturates_to_zero (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_usage_exceeding_finite_limit_saturates_to_zero) ... ok
+test_valid_recorded_admission_group_sum_and_counters (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_valid_recorded_admission_group_sum_and_counters) ... ok
+test_wrong_leader_group_and_reused_leader_identity_are_rejected (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_wrong_leader_group_and_reused_leader_identity_are_rejected) ... ok
+test_zero_sample_fast_exit_uses_initial_minimum_and_zero_peak (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_zero_sample_fast_exit_uses_initial_minimum_and_zero_peak) ... ok
+
+======================================================================
+FAIL: test_leader_pgrp_must_be_primitive_integer (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_leader_pgrp_must_be_primitive_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_resources.py", line 171, in test_leader_pgrp_must_be_primitive_integer
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_member_pgrp_must_be_primitive_integer (test_rocq_failed_main_prefix_resources.RecordedResourceTests.test_member_pgrp_must_be_primitive_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_resources.py", line 177, in test_member_pgrp_must_be_primitive_integer
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.131s
+
+FAILED (failures=2)

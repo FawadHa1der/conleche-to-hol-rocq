@@ -669,3 +669,15 @@ pending. No runtime plan, staging, helper build, capability, artifact registry
 or fixture acceptance exists; `full_port_complete=false`. The rejected V1
 staging auditor remains historical metadata only; actual completed staging
 must use the separately bound V2 auditor.
+
+### 2026-12-04 failed-Main prefix implementation V1 rejected
+
+Independent review a291c756 preserves22 fictional cases and three blockers:
+original launch-path aliases were not retained;13 malformed new runner
+request/receipt/raw-evidence shapes were accepted; an external runtime-HOME
+directory alias was accepted. Author65 fictional checks had passed but did
+not cover these gaps. Root disposition
+`rocq-failed-main-prefix-root-source-disposition-v1.json` rejects actual
+preparation and authorizes only a separate V2 correction and fresh review.
+V1 sources, prior diagnostics and all reproduced failures remain preserved.
+No certificate or origin eligibility exists; `full_port_complete=false`.

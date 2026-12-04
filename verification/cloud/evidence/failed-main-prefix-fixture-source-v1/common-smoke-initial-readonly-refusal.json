@@ -1,0 +1,11 @@
+{
+  "actual_proof_process_started": false,
+  "full_port_complete": false,
+  "interpretation": "The inherited readonly test guard rejected all os.open calls. No validator success/failure conclusion drawn. Correct only test guard to allow read-only flags; retain write/process/lock/native-path blockers.",
+  "location": "rocq_failed_main_prefix_common.verify_archive -> tarfile.open(r|gz) -> _LowLevelFile -> os.open(O_RDONLY)",
+  "observed_exception": "AssertionError: verifier mutation/process/lock forbidden: os.open",
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "schema": "failed_main_fake_fixture_diagnostic_v1",
+  "status": "test_guard_refused_read_only_archive_open_before_validator_verdict"
+}

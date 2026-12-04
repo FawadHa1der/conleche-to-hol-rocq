@@ -1,0 +1,64 @@
+{
+  "actual_prefix_or_build_read": false,
+  "actual_preparation": false,
+  "candidate_bytes_unchanged": true,
+  "certificate_issued": false,
+  "confirmed_remaining_blocker": {
+    "diagnostic": {
+      "path": "verification/cloud/evidence/failed-main-prefix-candidate-v1/launch-alias-diagnostic-v1.json",
+      "sha256": "a60ec947e6701a1b29d36a1f627a066b85246ef8ee840ff3bb6bb81582c14da7"
+    },
+    "finding": "Original launch --plan alias can retarget after second recursive origin verification; parsed launch paths were canonicalized without lexical Audit bindings.",
+    "proposed_correction": "Bind all parsed launch options via frozen main.validate_request(parsed,build,prefix,audit) before canonical comparison.",
+    "reproducer": {
+      "path": "verification/cloud/evidence/failed-main-prefix-candidate-v1/reproduce-launch-alias-v1.py",
+      "sha256": "704385a34070e574f90313d668fbe6d1e57b41a7082811d3d10732300f9cc000"
+    }
+  },
+  "consumer_implemented": false,
+  "final_tests": {
+    "common_and_resources": {
+      "elapsed_seconds": 85.016,
+      "passed": 44,
+      "report": {
+        "path": "verification/cloud/evidence/failed-main-prefix-common-final-v1/test-results-final-v1.json",
+        "sha256": "bc12a6c1f3308d49c6d47c7d5af0186f750ebc70b6d620cd29124e12c6026331"
+      },
+      "tests": 44
+    },
+    "producer_and_completed_auditor": {
+      "elapsed_seconds": 246.33,
+      "log": {
+        "path": "verification/cloud/evidence/failed-main-prefix-candidate-v1/producer-auditor-final-v1.log",
+        "sha256": "373c666506a17319dec3a28a5973784daddad237b722612f80b31dda4d581e35"
+      },
+      "outer_test_interpreter_exit_code": 0,
+      "passed": 21,
+      "tests": 21
+    }
+  },
+  "full_port_complete": false,
+  "implementation_cleared": false,
+  "peer_review": "linux_runner batch in progress; additional findings must be combined before separate V2 freeze.",
+  "preserved_corrected_development_cases": [
+    {
+      "path": "verification/cloud/evidence/failed-main-prefix-producer-source-v1/terminal-preparation-diagnostic-v1.json",
+      "sha256": "4ddb3f798d9ff27529fe92a0fbda92cf604bd4a2ddbffbbd8310b5906de76ace"
+    },
+    {
+      "path": "verification/cloud/evidence/failed-main-prefix-resources-source-v1/initial-results.json",
+      "sha256": "0258993bbe5417e2b9467653ab1f44b87b93909a1801e3eac9382a8260eab094"
+    }
+  ],
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "real_proof_tools_executed": false,
+  "recorded_utc": "2026-12-04T07:36:39.415548+00:00",
+  "schema": "failed_main_prefix_author_source_results_v1",
+  "source_freeze": {
+    "path": "verification/cloud/evidence/failed-main-prefix-candidate-v1/source-freeze.json",
+    "sha256": "b01a2cdbf13974c49c5124be26f7b4ce66a112e36b2791dc5849f8bff81a7c4e"
+  },
+  "status": "blocked_original_launch_lexical_alias_counterexample",
+  "usable_as_origin": false
+}
