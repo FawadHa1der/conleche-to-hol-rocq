@@ -1715,3 +1715,5 @@ Root independent metadata helper9254 collected exit0; observation7c2c34f3 rehash
 
 
 Root cleared finite V8 boundary materializer sourceV2 c0a124fe after reading the full V1 implementation and complete V2 delta. It preserves all full V6/V8/auditor predicates, uses the actual decoderV2 source/template/collection paths, and retains precommand804e7a as exact control evidence rather than a fabricated job.217 author and88 successor independent cases passed, with76 V1 cases conserved. All failed source/API/composition attempts and the unordered-test-row clarification are retained. Actual finite boundary preparation and compiler admission remain pending; full_port_complete=false.
+
+Materializer root source reviewfe7e1ecd and source commit ae3a44d completed successfully. The root helper's final informational print attempted to hash a directory after Git committed and raised IsADirectoryError; read-only follow-up42fbe3 confirmed the exact commit and unchanged236-pin review. No preparation, proof or archive job was involved. The four separate author freeze/inventory collection records are retained additively.
