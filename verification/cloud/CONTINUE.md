@@ -8,6 +8,35 @@ Keep `full_port_complete=false` until every fidelity obligation and final kernel
 audit is closed. A cloud setup, source review, compilation, module count, or
 successful configured replay is not end-to-end completion.
 
+## Current Cloud checkpoint (2026-12-10)
+
+The exact Linux toolchain is installed and the tested reusable environment
+configuration is saved as draft5. Preserve the existing workspace and local
+progress commits when resuming; do not restart from the historical starting
+commit or erase retained failed generations.
+
+Commit `507b2381` records acceptance of the fresh **342-source mathematical HOL
+prefix** after the completed auditor, full retained-byte validation, independent
+actual review and final234-group/16-control absence. The precise scope and
+anchors are in `hol-linux-math-prefix342-root-acceptance-v1.json`; root disposition
+is `hol-remaining100-completed-audit-root-terminal-disposition-v1.json`.
+Original42729's tool terminal and parent exit remain unrecovered. Historical446,
+later HOL stages, compiler admission and full-port completion remain false.
+
+Commit `74be3085` retains the independently/root-reviewed physical NameStores
+reset correspondence source; all23 new proof scripts remain uncompiled.
+Earlier reset execution, slot and pool source reviews are separate. The next
+two typed/denotation and promotion-reset compositions are source work only.
+
+Immediate work is whole successful HOL producer/auditor portable preservation
+and the independent/root review of the frozen694 recovery gate V7. No actual
+proof/archive job has run after the new auditor98727 at this checkpoint. Any
+new archive/verification job must be collected, preserved and included in V7's
+post-disposition history before compiler admission. Source review and fictional
+checks do not replace a complete actual boundary review, fresh resource and
+process checks, or the shared serial proof lock. Read the latest entries in
+`PROGRESS.md` before acting; keep `full_port_complete=false`.
+
 ## Checkout and first actions
 
 Repository: https://github.com/FawadHa1der/conleche-to-hol-rocq
