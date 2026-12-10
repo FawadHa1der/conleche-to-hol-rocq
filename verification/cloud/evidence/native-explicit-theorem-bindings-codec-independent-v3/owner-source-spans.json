@@ -1,0 +1,164 @@
+[
+  {
+    "end_line": 3012,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+    "purpose": "Char scalar invariant",
+    "source_sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+    "span_sha256": "6fe125a0d8ba2f78ab3717aaabbc7971d96584e616d1eb99228a6e6c8939af8d",
+    "start_line": 2990,
+    "text": "A `Nat` denotes a valid Unicode code point if it is less than `0x110000` and it is also not a\nsurrogate code point (the range `0xd800` to `0xdfff` inclusive).\n-/\nabbrev Nat.isValidChar (n : Nat) : Prop :=\n  Or (LT.lt n 0xd800) (And (LT.lt 0xdfff n) (LT.lt n 0x110000))\n\n/--\nA `UInt32` denotes a valid Unicode code point if it is less than `0x110000` and it is also not a\nsurrogate code point (the range `0xd800` to `0xdfff` inclusive).\n-/\nabbrev UInt32.isValidChar (n : UInt32) : Prop :=\n  n.toNat.isValidChar\n\n/--\nCharacters are Unicode [scalar values](http://www.unicode.org/glossary/#unicode_scalar_value).\n-/\nstructure Char where\n  /-- The underlying Unicode scalar value as a `UInt32`. -/\n  val   : UInt32\n  /-- The value must be a legal scalar value. -/\n  valid : val.isValidChar\n\ngrind_pattern Char.valid => self.val\n"
+  },
+  {
+    "end_line": 3713,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+    "purpose": "String valid UTF8 and runtime overrides",
+    "source_sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+    "span_sha256": "513d86838c73f1805a453c9ecf2079629cf12dc950f9db19e9032502c70aad41",
+    "start_line": 3696,
+    "text": "A string is a sequence of Unicode scalar values.\n\nAt runtime, strings are represented by [dynamic arrays](https://en.wikipedia.org/wiki/Dynamic_array)\nof bytes using the UTF-8 encoding. Both the size in bytes (`String.utf8ByteSize`) and in characters\n(`String.length`) are cached and take constant time. Many operations on strings perform in-place\nmodifications when the reference to the string is unique.\n-/\nstructure String where ofByteArray ::\n  /-- The bytes of the UTF-8 encoding of the string. Since strings have a special representation in\n  the runtime, this function actually takes linear time and space at runtime. For efficient access\n  to the string's bytes, use `String.utf8ByteSize` and `String.getUTF8Byte`. -/\n  toByteArray : ByteArray\n  /-- The bytes of the string form valid UTF-8. -/\n  isValidUTF8 : ByteArray.IsValidUTF8 toByteArray\n\nattribute [extern \"lean_string_to_utf8\"] String.toByteArray\nattribute [extern \"lean_string_from_utf8_unchecked\"] String.ofByteArray\n\n"
+  },
+  {
+    "end_line": 3788,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+    "purpose": "Raw substring byte offsets",
+    "source_sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+    "span_sha256": "8cda0d86ac5715b0b29411ed34d34c0c23bf7c40d9bb29c4442063eceb496472",
+    "start_line": 3770,
+    "text": "A substring contains a string together with the start and end byte positions of a region of\ninterest. Actually extracting a substring requires copying and memory allocation, while many\nsubstrings of the same underlying string may exist with very little overhead, and they are more\nconvenient than tracking the bounds by hand.\n\nUsing its constructor explicitly, it is possible to construct a `Substring` in which one or both of\nthe positions is invalid for the string. Many operations will return unexpected or confusing results\nif the start and stop positions are not valid. For this reason, `Substring` will be deprecated in\nfavor of `String.Slice`, which always represents a valid substring.\n-/\nstructure Substring.Raw where\n  /-- The underlying string. -/\n  str      : String\n  /-- The byte position of the start of the string slice. -/\n  startPos : String.Pos.Raw\n  /-- The byte position of the end of the string slice. -/\n  stopPos  : String.Pos.Raw\n\ninstance : Inhabited Substring.Raw where\n"
+  },
+  {
+    "end_line": 5061,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+    "purpose": "SourceInfo exact fields",
+    "source_sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+    "span_sha256": "f727e74fb6ed1ec1420e662dc978a33890cfb59801070b9804a19c1d86c32df8",
+    "start_line": 5025,
+    "text": "inductive SourceInfo where\n  /--\n  A token produced by the parser from original input that includes both leading and trailing\n  whitespace as well as position information.\n\n  The `leading` whitespace is inferred after parsing by `Syntax.updateLeading`. This is because the\n  \u201cpreceding token\u201d is not well-defined during parsing, especially in the presence of backtracking.\n  -/\n  | original (leading : Substring.Raw) (pos : String.Pos.Raw) (trailing : Substring.Raw) (endPos : String.Pos.Raw)\n  /--\n  Synthetic syntax is syntax that was produced by a metaprogram or by Lean itself (e.g. by a\n  quotation). Synthetic syntax is annotated with a source span from the original syntax, which\n  relates it to the source file.\n\n  The delaborator uses this constructor to store an encoded indicator of which core language\n  expression gave rise to the syntax.\n\n  The `canonical` flag on synthetic syntax is enabled for syntax that is not literally part of the\n  original input syntax but should be treated \u201cas if\u201d the user really wrote it for the purpose of\n  hovers and error messages. This is usually used on identifiers in order to connect the binding\n  site to the user's original syntax even if the name of the identifier changes during expansion, as\n  well as on tokens that should receive targeted messages.\n\n  Generally speaking, a macro expansion should only use a given piece of input syntax in a single\n  canonical token. An exception to this rule is when the same identifier is used to declare two\n  binders, as in the macro expansion for dependent if:\n  ```\n  `(if $h : $cond then $t else $e) ~>\n  `(dite $cond (fun $h => $t) (fun $h => $e))\n  ```\n  In these cases, if the user hovers over `h` they will see information about both binding sites.\n  -/\n  | synthetic (pos : String.Pos.Raw) (endPos : String.Pos.Raw) (canonical := false)\n  /-- A synthesized token without position information. -/\n  | protected none\n\ninstance : Inhabited SourceInfo := \u27e8SourceInfo.none\u27e9\n"
+  },
+  {
+    "end_line": 5191,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+    "purpose": "Syntax and Preresolved constructors",
+    "source_sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+    "span_sha256": "fde8e39dec3d16519b9e8e3960a2f5859f2d9813609ed5c04724b808392e8894",
+    "start_line": 5128,
+    "text": "inductive Syntax.Preresolved where\n  /-- A potential namespace reference -/\n  | namespace (ns : Name)\n  /-- A potential global constant or section variable reference, with additional field accesses -/\n  | decl (n : Name) (fields : List String)\n\n/--\nLean syntax trees.\n\nSyntax trees are used pervasively throughout Lean: they are produced by the parser, transformed by\nthe macro expander, and elaborated. They are also produced by the delaborator and presented to\nusers.\n-/\ninductive Syntax where\n  /--\n  A portion of the syntax tree that is missing because of a parse error.\n\n  The indexing operator on `Syntax` also returns `Syntax.missing` when the index is out of bounds.\n  -/\n  | missing : Syntax\n  /--\n  A node in the syntax tree that may have further syntax as child nodes. The node's `kind`\n  determines its interpretation.\n\n  For nodes produced by the parser, the `info` field is typically `Lean.SourceInfo.none`, and source\n  information is stored in the corresponding fields of identifiers and atoms. This field is used in\n  two ways:\n   1. The delaborator uses it to associate nodes with metadata that are used to implement\n      interactive features.\n   2. Nodes created by quotations use the field to mark the syntax as synthetic (storing the result\n      of `Lean.SourceInfo.fromRef`) even when its leading or trailing tokens are not.\n  -/\n  -- Remark: the `node` constructor did not have an `info` field in previous versions. This caused a\n  -- bug in the interactive widgets, where the popup for `a + b` was the same as for `a`. The\n  -- delaborator used to associate subexpressions with pretty-printed syntax by setting the (string)\n  -- position of the first atom/identifier to the (expression) position of the subexpression. For\n  -- example, both `a` and `a + b` have the same first identifier, and so their infos got mixed up.\n  | node   (info : SourceInfo) (kind : SyntaxNodeKind) (args : Array Syntax) : Syntax\n  /--\n  A non-identifier atomic component of syntax.\n\n  All of the following are atoms:\n   * keywords, such as `def`, `fun`, and `inductive`\n   * literals, such as numeric or string literals\n   * punctuation and delimiters, such as `(`, `)`, and `=>`.\n\n  Identifiers are represented by the `Lean.Syntax.ident` constructor. Atoms also correspond to\n  quoted strings inside `syntax` declarations.\n  -/\n  | atom   (info : SourceInfo) (val : String) : Syntax\n  /--\n  An identifier.\n\n  In addition to source information, identifiers have the following fields:\n  * `rawVal` is the literal substring from the input file\n  * `val` is the parsed Lean name, potentially including macro scopes.\n  * `preresolved` is the list of possible declarations this could refer to, populated by\n    [quotations](lean-manual://section/quasiquotation).\n  -/\n  | ident  (info : SourceInfo) (rawVal : Substring.Raw) (val : Name) (preresolved : List Syntax.Preresolved) : Syntax\n\n/-- Create syntax node with 1 child -/\ndef Syntax.node1 (info : SourceInfo) (kind : SyntaxNodeKind) (a\u2081 : Syntax) : Syntax :=\n  Syntax.node info kind (Array.mkArray1 a\u2081)\n"
+  },
+  {
+    "end_line": 50,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Declaration.lean",
+    "purpose": "ReducibilityHints",
+    "source_sha256": "3c0a5641cdd36fede77a3a2fd07a151968b78a8cf235fd0e9fe70e82603fff3d",
+    "span_sha256": "982a265748f3f4a9b4943ad62943edb611f62615e2c99260f4a4f488dea07357",
+    "start_line": 46,
+    "text": "inductive ReducibilityHints where\n  | opaque  : ReducibilityHints\n  | abbrev  : ReducibilityHints\n  | regular : UInt32 \u2192 ReducibilityHints\n  deriving Inhabited, BEq\n"
+  },
+  {
+    "end_line": 145,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Declaration.lean",
+    "purpose": "Constant common and value records",
+    "source_sha256": "3c0a5641cdd36fede77a3a2fd07a151968b78a8cf235fd0e9fe70e82603fff3d",
+    "span_sha256": "176e0558bdcb4dd5eff40e8f6c1da209a13c8d326c671c54cafb61068a7aad93",
+    "start_line": 91,
+    "text": "structure ConstantVal where\n  name : Name\n  levelParams : List Name\n  type : Expr\n  deriving Inhabited, BEq\n\nstructure AxiomVal extends ConstantVal where\n  isUnsafe : Bool\n  deriving Inhabited, BEq\n\n@[export lean_axiom_val_is_unsafe] def AxiomVal.isUnsafeEx (v : AxiomVal) : Bool :=\n  v.isUnsafe\n\ninductive DefinitionSafety where\n  | \u00abunsafe\u00bb | safe | \u00abpartial\u00bb\n  deriving Inhabited, BEq, Repr\n\nstructure DefinitionVal extends ConstantVal where\n  value  : Expr\n  hints  : ReducibilityHints\n  safety : DefinitionSafety\n  /--\n    List of all (including this one) declarations in the same mutual block.\n    Note that this information is not used by the kernel, and is only used\n    to save the information provided by the user when using mutual blocks.\n    Recall that the Lean kernel does not support recursive definitions and they\n    are compiled using recursors and `WellFounded.fix`.\n  -/\n  all : List Name := [name]\n  deriving Inhabited, BEq\n\n@[export lean_mk_definition_val]\ndef mkDefinitionValEx (name : Name) (levelParams : List Name) (type : Expr) (value : Expr) (hints : ReducibilityHints) (safety : DefinitionSafety) (all : List Name) : DefinitionVal := {\n  name, levelParams, type, hints, safety, value, all\n}\n\n@[export lean_definition_val_get_safety] def DefinitionVal.getSafetyEx (v : DefinitionVal) : DefinitionSafety :=\n  v.safety\n\nstructure TheoremVal extends ConstantVal where\n  value : Expr\n  /--\n    List of all (including this one) declarations in the same mutual block.\n    See comment at `DefinitionVal.all`. -/\n  all : List Name := [name]\n  deriving Inhabited, BEq\n\n/-- Value for an opaque constant declaration `opaque x : t := e` -/\nstructure OpaqueVal extends ConstantVal where\n  value : Expr\n  isUnsafe : Bool\n  /--\n    List of all (including this one) declarations in the same mutual block.\n    See comment at `DefinitionVal.all`. -/\n  all : List Name := [name]\n"
+  },
+  {
+    "end_line": 278,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Declaration.lean",
+    "purpose": "Inductive metadata",
+    "source_sha256": "3c0a5641cdd36fede77a3a2fd07a151968b78a8cf235fd0e9fe70e82603fff3d",
+    "span_sha256": "41919e3be6f24e84360ca0a2a907b9ec2a85d8402b79b0b1b19153ec5b0fae3e",
+    "start_line": 239,
+    "text": "structure InductiveVal extends ConstantVal where\n  /-- Number of parameters. A parameter is an argument to the defined type that is fixed over constructors.\n  An example of this is the `\u03b1 : Type` argument in the vector constructors\n  `nil : Vector \u03b1 0` and `cons : \u03b1 \u2192 Vector \u03b1 n \u2192 Vector \u03b1 (n+1)`.\n\n  The intuition is that the inductive type must exhibit _parametric polymorphism_ over the inductive\n  parameter, as opposed to _ad-hoc polymorphism_.\n  -/\n  numParams : Nat\n  /-- Number of indices. An index is an argument that varies over constructors.\n\n  An example of this is the `n : Nat` argument in the vector constructor `cons : \u03b1 \u2192 Vector \u03b1 n \u2192 Vector \u03b1 (n+1)`.\n  -/\n  numIndices : Nat\n  /-- List of all (including this one) inductive datatypes in the mutual declaration containing this one -/\n  all : List Name\n  /-- List of the names of the constructors for this inductive datatype. -/\n  ctors : List Name\n  /-- Number of auxiliary data types produced from nested occurrences.\n  An inductive definition `T` is nested when there is a constructor with an argument `x : F T`,\n   where `F : Type \u2192 Type` is some suitably behaved (ie strictly positive) function (Eg `Array T`, `List T`, `T \u00d7 T`, ...).  -/\n  numNested : Nat\n  /-- `true` when recursive (that is, the inductive type appears as an argument in a constructor). -/\n  isRec : Bool\n  /-- Whether the definition is flagged as unsafe. -/\n  isUnsafe : Bool\n  /-- An inductive type is called reflexive if it has at least one constructor that takes as an argument a function returning the\n  same type we are defining.\n  Consider the type:\n  ```\n  inductive WideTree where\n  | branch: (Nat -> WideTree) -> WideTree\n  | leaf: WideTree\n  ```\n  this is reflexive due to the presence of the `branch : (Nat -> WideTree) -> WideTree` constructor.\n\n  See also: 'Inductive Definitions in the system Coq Rules and Properties' by Christine Paulin-Mohring\n  Section 2.2, Definition 3\n  -/\n  isReflexive : Bool\n"
+  },
+  {
+    "end_line": 359,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Declaration.lean",
+    "purpose": "Constructor and recursor metadata",
+    "source_sha256": "3c0a5641cdd36fede77a3a2fd07a151968b78a8cf235fd0e9fe70e82603fff3d",
+    "span_sha256": "6216d7dc09a820b5dfb77052cd540a2d082560fa0969d15d4996c8777e44e325",
+    "start_line": 306,
+    "text": "structure ConstructorVal extends ConstantVal where\n  /-- Inductive type this constructor is a member of -/\n  induct  : Name\n  /-- Constructor index (i.e., Position in the inductive declaration) -/\n  cidx    : Nat\n  /-- Number of parameters in inductive datatype. -/\n  numParams : Nat\n  /-- Number of fields (i.e., arity - nparams) -/\n  numFields : Nat\n  isUnsafe : Bool\n  deriving Inhabited, BEq\n\n@[export lean_mk_constructor_val]\ndef mkConstructorValEx (name : Name) (levelParams : List Name) (type : Expr) (induct : Name) (cidx numParams numFields : Nat) (isUnsafe : Bool) : ConstructorVal := {\n  name, levelParams, type, induct, cidx, numParams, numFields, isUnsafe\n}\n\n@[export lean_constructor_val_is_unsafe] def ConstructorVal.isUnsafeEx (v : ConstructorVal) : Bool := v.isUnsafe\n\n/-- Information for reducing a recursor -/\nstructure RecursorRule where\n  /-- Reduction rule for this Constructor -/\n  ctor : Name\n  /-- Number of fields (i.e., without counting inductive datatype parameters) -/\n  nfields : Nat\n  /-- Right hand side of the reduction rule -/\n  rhs : Expr\n  deriving Inhabited, BEq\n\nstructure RecursorVal extends ConstantVal where\n  /-- List of all inductive datatypes in the mutual declaration that generated this recursor -/\n  all : List Name\n  /-- Number of parameters -/\n  numParams : Nat\n  /-- Number of indices -/\n  numIndices : Nat\n  /-- Number of motives -/\n  numMotives : Nat\n  /-- Number of minor premises -/\n  numMinors : Nat\n  /-- A reduction for each Constructor -/\n  rules : List RecursorRule\n  /-- It supports K-like reduction.\n  A recursor is said to support K-like reduction if one can assume it behaves\n  like `Eq` under axiom `K` --- that is, it is an inductive predicate (i.e., it lives in `Prop`),\n  it has exactly one constructor, and that constructor has 0 fields.\n\n  Examples of inductives with K-like reduction are `Eq`, `HEq`, and `True`.\n  Non-examples include those with multiple constructors (like `Or`)\n  and those whose constructor has one or more fields (like `And`, `Exists`,\n  and `Nonempty').\n  -/\n  k : Bool\n  isUnsafe : Bool\n"
+  },
+  {
+    "end_line": 416,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Declaration.lean",
+    "purpose": "Quotient and ConstantInfo variants",
+    "source_sha256": "3c0a5641cdd36fede77a3a2fd07a151968b78a8cf235fd0e9fe70e82603fff3d",
+    "span_sha256": "18b40de792a65c47861d3000426010b7580f668f69791a1bcb2737d8be892678",
+    "start_line": 389,
+    "text": "inductive QuotKind where\n  | type  -- `Quot`\n  | ctor  -- `Quot.mk`\n  | lift  -- `Quot.lift`\n  | ind   -- `Quot.ind`\n  deriving Inhabited, BEq\n\nstructure QuotVal extends ConstantVal where\n  kind : QuotKind\n  deriving Inhabited, BEq\n\n@[export lean_mk_quot_val]\ndef mkQuotValEx (name : Name) (levelParams : List Name) (type : Expr) (kind : QuotKind) : QuotVal := {\n  name := name, levelParams := levelParams, type := type, kind := kind\n}\n\n/-- Information associated with constant declarations. -/\ninductive ConstantInfo where\n  | axiomInfo    (val : AxiomVal)\n  | defnInfo     (val : DefinitionVal)\n  | thmInfo      (val : TheoremVal)\n  | opaqueInfo   (val : OpaqueVal)\n  | quotInfo     (val : QuotVal)\n  | inductInfo   (val : InductiveVal)\n  | ctorInfo     (val : ConstructorVal)\n  | recInfo      (val : RecursorVal)\n  deriving Inhabited, BEq\n\n"
+  },
+  {
+    "end_line": 25,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Data/KVMap.lean",
+    "purpose": "DataValue constructors",
+    "source_sha256": "106da1d5e77d5f423e0bebf79643d3744c54a8285c2e79c38c75ae9e977c5967",
+    "span_sha256": "b5137064a46ee978a40a4e86a150605ead47d4840e77ac0b42124fd0e7621b99",
+    "start_line": 18,
+    "text": "inductive DataValue where\n  | ofString (v : String)\n  | ofBool   (v : Bool)\n  | ofName   (v : Name)\n  | ofNat    (v : Nat)\n  | ofInt    (v : Int)\n  | ofSyntax (v : Syntax)\n  deriving Inhabited, BEq, Repr\n"
+  },
+  {
+    "end_line": 73,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Data/KVMap.lean",
+    "purpose": "Ordered KVMap entries",
+    "source_sha256": "106da1d5e77d5f423e0bebf79643d3744c54a8285c2e79c38c75ae9e977c5967",
+    "span_sha256": "d8691013a679e2e579a94e07b7683893f323934fa99c678d46ee2dadd8d36d84",
+    "start_line": 64,
+    "text": "A key-value map. We use it to represent user-selected options and `Expr.mdata`.\n\nRemark: we do not use a Lean `Std.TreeMap` here because we need to manipulate `KVMap` objects in\nC++ and `Std.TreeMap` is implemented in Lean. So, we use just a `List` until we can\ngenerate C++ code from Lean code.\n-/\nstructure KVMap where\n  entries : List (Name \u00d7 DataValue) := []\n  deriving Inhabited, Repr\n\n"
+  },
+  {
+    "end_line": 26,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Compiler/ExternAttr.lean",
+    "purpose": "ExternEntry",
+    "source_sha256": "b7fc317ef4457ee6383d2c85a264361b1960d0ce1109c8d2fe5901144d323345",
+    "span_sha256": "623b189ccb00007bdb46f4c8bdb830e01faf8fef573e5c1ac33caf055b560b13",
+    "start_line": 19,
+    "text": "inductive ExternEntry where\n  | adhoc    (backend : Name)\n  | inline   (backend : Name) (pattern : String)\n  | standard (backend : Name) (fn : String)\n  /-- Call to a Lean function without exported IR. -/\n  | opaque\n  deriving BEq, Hashable\n\n"
+  },
+  {
+    "end_line": 24,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Compiler/CSimpAttr.lean",
+    "purpose": "CSimpEntry",
+    "source_sha256": "13da54e9d33ca9abf7ec91ac3e7fcf9bc424d3e6944f0c879a7bba9521fcedbc",
+    "span_sha256": "594f1c8e1db371911c29f05022c12d8bc675f4a254cb818c2eaeeca00489eb42",
+    "start_line": 18,
+    "text": "structure Entry where\n  fromDeclName : Name\n  toDeclName   : Name\n  thmName      : Name\n  deriving Inhabited\n\nstructure State where\n"
+  },
+  {
+    "end_line": 193,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Data/Json/Basic.lean",
+    "purpose": "Json constructors",
+    "source_sha256": "9027083aece2a809be88f27a46191aa54e16404985adc836d831c1aae042d025",
+    "span_sha256": "f8fb11270684e98dad1a5145df92aa753038fcc3caa70e977733f4a73cbeaec4",
+    "start_line": 185,
+    "text": "inductive Json where\n  | null\n  | bool (b : Bool)\n  | num (n : JsonNumber)\n  | str (s : String)\n  | arr (elems : Array Json)\n  | obj (kvPairs : Std.TreeMap.Raw String Json)\n  deriving Inhabited\n\n"
+  },
+  {
+    "end_line": 510,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Init/Data/UInt/Basic.lean",
+    "purpose": "UInt32 bit operations and reduced shift amount",
+    "source_sha256": "9cc6ca91031e18e716748ce8db5b891462cd370c80c97f964bc1f03306304fdf",
+    "span_sha256": "e25a93445e580a351c9fa74c2b3094e5bb1b00ee64acbf847a2e7c6a50924e63",
+    "start_line": 470,
+    "text": "Each bit of the resulting integer is set if the corresponding bits of both input integers are set.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_land\"]\nprotected def UInt32.land (a b : UInt32) : UInt32 := \u27e8a.toBitVec &&& b.toBitVec\u27e9\n/--\nBitwise or for 32-bit unsigned integers. Usually accessed via the `|||` operator.\n\nEach bit of the resulting integer is set if at least one of the corresponding bits of both input\nintegers are set.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_lor\"]\nprotected def UInt32.lor (a b : UInt32) : UInt32 := \u27e8a.toBitVec ||| b.toBitVec\u27e9\n/--\nBitwise exclusive or for 32-bit unsigned integers. Usually accessed via the `^^^` operator.\n\nEach bit of the resulting integer is set if exactly one of the corresponding bits of both input\nintegers are set.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_xor\"]\nprotected def UInt32.xor (a b : UInt32) : UInt32 := \u27e8a.toBitVec ^^^ b.toBitVec\u27e9\n/--\nBitwise left shift for 32-bit unsigned integers. Usually accessed via the `<<<` operator.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_shift_left\"]\nprotected def UInt32.shiftLeft (a b : UInt32) : UInt32 := \u27e8a.toBitVec <<< (UInt32.mod b 32).toBitVec\u27e9\n/--\nBitwise right shift for 32-bit unsigned integers. Usually accessed via the `>>>` operator.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_shift_right\"]\nprotected def UInt32.shiftRight (a b : UInt32) : UInt32 := \u27e8a.toBitVec >>> (UInt32.mod b 32).toBitVec\u27e9\n/--\n"
+  },
+  {
+    "end_line": 235,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Init/Data/UInt/BasicAux.lean",
+    "purpose": "UInt32 modular addition and subtraction",
+    "source_sha256": "2fa5f3c522d395ca4cff79b17ab9de193e24262b381279f5cf49797fc92e2afe",
+    "span_sha256": "3bb18da4dd85297b65ca47213421137838382d22e9b2ce133ecebcf35058cc0d",
+    "start_line": 216,
+    "text": "/--\nAdds two 32-bit unsigned integers, wrapping around on overflow. Usually accessed via the `+`\noperator.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_add\", implicit_reducible]\nprotected def UInt32.add (a b : UInt32) : UInt32 := \u27e8a.toBitVec + b.toBitVec\u27e9\n\n/--\nSubtracts one 32-bit unsigned integer from another, wrapping around on underflow. Usually accessed\nvia the `-` operator.\n\nThis function is overridden at runtime with an efficient implementation.\n-/\n@[extern \"lean_uint32_sub\", implicit_reducible]\nprotected def UInt32.sub (a b : UInt32) : UInt32 := \u27e8a.toBitVec - b.toBitVec\u27e9\n\ninstance : Add UInt32       := \u27e8UInt32.add\u27e9\ninstance : Sub UInt32       := \u27e8UInt32.sub\u27e9\n"
+  },
+  {
+    "end_line": 82,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Init/Data/String/Defs.lean",
+    "purpose": "String UTF8 conversion",
+    "source_sha256": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8",
+    "span_sha256": "2dcce6dbbd016dca71c80b16bbcdfcbce0a02877046c1f19b146239da62c027b",
+    "start_line": 75,
+    "text": "/--\nEncodes a string in UTF-8 as an array of bytes.\n-/\n@[inline, expose]\ndef String.toUTF8 (a : String) : ByteArray :=\n  a.toByteArray\n\n@[simp] theorem String.toUTF8_eq_toByteArray {s : String} : s.toUTF8 = s.toByteArray := (rfl)\n"
+  }
+]
