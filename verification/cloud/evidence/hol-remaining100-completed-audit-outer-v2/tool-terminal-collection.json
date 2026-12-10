@@ -1,0 +1,57 @@
+{
+  "schema": "hol_remaining100_completed_audit_actual_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-10T14:55:49.899Z",
+  "session_id": 82422,
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 82422,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 16000
+  },
+  "tool_result": {
+    "chunk_id": "3081d1",
+    "wall_time_seconds": 0.000041331,
+    "exit_code": 1,
+    "original_token_count": 423,
+    "output": "{\"activation\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-activation-v2/one-shot-activation.json\",\"sha256\":\"abd5efe9ee3324c5a578e251849f88dd8c8deac1be3adcc34853a5b402ab208a\"},\"concrete\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-activation-v2/concrete.json\",\"sha256\":\"463b1e5dd741d85d47e00966fedf941ad9ce8efb1f405d6740e254158b65b2f0\"},\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T14:55:13.831404+00:00\",\"full_port_complete\":false,\"launcher_pid\":12574,\"outer_exit_code\":1,\"outer_source_review\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-outer-root-source-review-v1.json\",\"sha256\":\"1150e69828cf2cc4eb2ad9d0f3e87d4bd10733a8e32f4bff0e9be35263798025\"},\"proof_acceptance\":false,\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":207,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLWNvbXBsZXRlZC1hdWRpdC1qb2JzLXYyLzIwMjYxMjEwVDE0NTUxMi1lY2Q2ZTAyYzU0OTQ0MzY0YTZkY2E0ZWJhNGY5MGZkNCIsICJzdGF0dXMiOiAiY29tbWFuZF9mYWlsZWQiLCAiZmFpbHVyZSI6ICJSdW50aW1lRXJyb3I6IG5vbnplcm8gY29tbWFuZCBleGl0In0K\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-outer-v2/runner-combined-output.bin\",\"sha256\":\"2e3ec3d19cd11bdf3ef73423f15e3962bb65b2e7aa44ac154b295b3d552257db\"},\"runner_exit_code\":1,\"runner_pid\":12577,\"schema\":\"hol_remaining100_completed_audit_outer_outcome_v1\",\"started_utc\":\"2026-12-10T14:55:12.264037+00:00\",\"status\":\"outer_or_runner_failure_pending_root_review\"}\n"
+  },
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef require(value,message):\n    if not value:raise ValueError(message)\n\ndef regular_bytes(path,expected):\n    \"\"\"Canonical ancestors plus one no-follow regular descriptor; no import yet.\"\"\"\n    path=Path(path)\n    require(path.is_absolute() and str(path)==str(Path(str(path))) and '\"'\"'..'\"'\"'not in path.parts,'\"'\"'canonical absolute input'\"'\"')\n    def ident(st):return (st.st_dev,st.st_ino,st.st_mode,st.st_nlink,st.st_size,st.st_mtime_ns,st.st_ctime_ns)\n    parents={}\n    for p in reversed(path.parents):\n        st=p.lstat();require(stat.S_ISDIR(st.st_mode) and p.resolve(strict=True)==p,'\"'\"'real canonical source ancestor'\"'\"')\n        parents[p]=(st.st_dev,st.st_ino,st.st_mode,st.st_nlink)\n    before=path.lstat();require(stat.S_ISREG(before.st_mode)and before.st_nlink==1,'\"'\"'exclusive regular source input'\"'\"')\n    fd=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW)\n    try:\n        require(ident(before)==ident(os.fstat(fd)),'\"'\"'source changed before read'\"'\"')\n        chunks=[]\n        while True:\n            block=os.read(fd,1024*1024)\n            if not block:break\n            chunks.append(block)\n        require(ident(before)==ident(os.fstat(fd)),'\"'\"'source changed during read'\"'\"')\n    finally:os.close(fd)\n    require(ident(before)==ident(path.lstat()),'\"'\"'source changed after read'\"'\"')\n    for p,old in parents.items():\n        st=p.lstat();require(old==(st.st_dev,st.st_ino,st.st_mode,st.st_nlink)and p.resolve(strict=True)==p,'\"'\"'source ancestor changed'\"'\"')\n    content=b'\"'\"''\"'\"'.join(chunks)\n    require(hashlib.sha256(content).hexdigest()==expected,'\"'\"'wrong source bytes '\"'\"'+str(path))\n    return content\nPYTHON=Path('\"'\"'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'\"'\"')\nPYTHON_SHA='\"'\"'fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'\"'\"'\nTARGET=Path('\"'\"'/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-outer-source-v1/launcher.py'\"'\"')\nTARGET_SHA='\"'\"'54c6e06bf1ac51224a69badbe949145853badee6f82ec36fe6beb80b8f8f8470'\"'\"'\nrequire(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,'\"'\"'isolated unoptimized Python -I -B required'\"'\"')\nfor name,value in os.environ.items():\n    require(not value or not(name in ('\"'\"'PYTHONPATH'\"'\"','\"'\"'PYTHONHOME'\"'\"','\"'\"'PYTHONSTARTUP'\"'\"','\"'\"'PYTHONOPTIMIZE'\"'\"','\"'\"'COQPATH'\"'\"','\"'\"'ROCQPATH'\"'\"','\"'\"'OCAMLPARAM'\"'\"','\"'\"'OCAMLRUNPARAM'\"'\"','\"'\"'GLIBC_TUNABLES'\"'\"')or name.startswith(('\"'\"'LD_'\"'\"','\"'\"'DYLD_'\"'\"'))),'\"'\"'active runtime override '\"'\"'+name)\nrequire(Path(sys.executable).resolve(strict=True)==PYTHON,'\"'\"'selected interpreter differs'\"'\"')\nregular_bytes(PYTHON,PYTHON_SHA)\ncontent=regular_bytes(TARGET,TARGET_SHA)\nexec(compile(content,str(TARGET),'\"'\"'exec'\"'\"',dont_inherit=True,optimize=0),{'\"'\"'__name__'\"'\"':'\"'\"'__main__'\"'\"','\"'\"'__file__'\"'\"':str(TARGET),\n    '\"'\"'_OUTER_CHECKED_REF'\"'\"':{'\"'\"'path'\"'\"':str(TARGET),'\"'\"'sha256'\"'\"':TARGET_SHA},'\"'\"'_READ_CHECKED'\"'\"':regular_bytes})\n' --concrete /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-activation-v2/concrete.json --concrete-sha256 463b1e5dd741d85d47e00966fedf941ad9ce8efb1f405d6740e254158b65b2f0 --outer-source-review /workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-outer-root-source-review-v1.json --outer-source-review-sha256 1150e69828cf2cc4eb2ad9d0f3e87d4bd10733a8e32f4bff0e9be35263798025",
+      "max_output_tokens": 16000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "5d5242",
+      "wall_time_seconds": 1.001158694,
+      "session_id": 82422,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 82422,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 16000
+      },
+      "tool_result": {
+        "chunk_id": "3081d1",
+        "wall_time_seconds": 0.000041331,
+        "exit_code": 1,
+        "original_token_count": 423,
+        "output": "{\"activation\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-activation-v2/one-shot-activation.json\",\"sha256\":\"abd5efe9ee3324c5a578e251849f88dd8c8deac1be3adcc34853a5b402ab208a\"},\"concrete\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-activation-v2/concrete.json\",\"sha256\":\"463b1e5dd741d85d47e00966fedf941ad9ce8efb1f405d6740e254158b65b2f0\"},\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T14:55:13.831404+00:00\",\"full_port_complete\":false,\"launcher_pid\":12574,\"outer_exit_code\":1,\"outer_source_review\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-outer-root-source-review-v1.json\",\"sha256\":\"1150e69828cf2cc4eb2ad9d0f3e87d4bd10733a8e32f4bff0e9be35263798025\"},\"proof_acceptance\":false,\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":207,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLWNvbXBsZXRlZC1hdWRpdC1qb2JzLXYyLzIwMjYxMjEwVDE0NTUxMi1lY2Q2ZTAyYzU0OTQ0MzY0YTZkY2E0ZWJhNGY5MGZkNCIsICJzdGF0dXMiOiAiY29tbWFuZF9mYWlsZWQiLCAiZmFpbHVyZSI6ICJSdW50aW1lRXJyb3I6IG5vbnplcm8gY29tbWFuZCBleGl0In0K\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-outer-v2/runner-combined-output.bin\",\"sha256\":\"2e3ec3d19cd11bdf3ef73423f15e3962bb65b2e7aa44ac154b295b3d552257db\"},\"runner_exit_code\":1,\"runner_pid\":12577,\"schema\":\"hol_remaining100_completed_audit_outer_outcome_v1\",\"started_utc\":\"2026-12-10T14:55:12.264037+00:00\",\"status\":\"outer_or_runner_failure_pending_root_review\"}\n"
+      },
+      "recorded_utc": "2026-12-10T14:55:30.411Z"
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
