@@ -1,0 +1,250 @@
+{
+  "actual_stream_or_option_observation": false,
+  "anchors": [
+    {
+      "end_line": 251,
+      "excerpt": "  let (output, exOrRes) ← IO.FS.withIsolatedStreams (isolateStderr := Core.stderrAsMessages.get (← getOptions)) do\n    try\n      -- Generate an action without executing it. We use `withoutModifyingEnv` to ensure\n      -- we don't pollute the environment with auxiliary declarations.\n      let act : EvalAction ← withoutModifyingEnv <| runTermElabM fun _ => do Term.withDeclName (mkPrivateName (← getEnv) declName) do\n        withSaveInfoContext do -- save the environment post-elaboration (for matchers, let rec, etc.)\n          let e ← elabTermForEval term expectedType?\n          -- If there is an elaboration error, don't evaluate!\n          if e.hasSyntheticSorry then throwAbortTerm\n          if e.hasFVar then\n            let fvarIds := (Lean.collectFVars {} e).fvarIds\n            let fvarMsg := MessageData.andList (fvarIds.map fun fvarId => m!\"`{Expr.fvar fvarId}`\").toList\n            throwError m!\"Cannot evaluate, contains free variable{fvarIds.size.plural} {fvarMsg}\"\n          -- We want `#eval` to work even in the core library, so if `ofFormat` isn't available,\n          -- we fall back on a `Format`-based approach.\n          if (← getEnv).contains ``Lean.MessageData.ofFormat then\n            mkAct id (mkMessageData ·) e\n          else\n            mkAct Lean.MessageData.ofFormat (mkFormat ·) e\n      let res ← act.eval\n      return Sum.inr (res, act.printVal)\n    catch ex =>\n      return Sum.inl ex\n  if !output.isEmpty then logInfoAt tk output\n",
+      "excerpt_sha256": "a0f9bef8ed191df5fc72f796d746dda5a721d7fabf5700d9132c4b63a671a97d",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/BuiltinEvalCommand.lean",
+      "source_claim_only": "run_cmd evaluation captures stdout; stderr isolation depends on effective option",
+      "source_sha256": "834ce00ed431d4285ae475733e982f074c0cf2138706cd087076d87a70de27ee",
+      "start_line": 228
+    },
+    {
+      "end_line": 279,
+      "excerpt": "@[builtin_command_elab runCmd]\ndef elabRunCmd : CommandElab\n  | `(run_cmd%$tk $elems:doSeq) => do\n    unless (← getEnv).contains ``CommandElabM do\n      throwError \"to use this command, include `import Lean.Elab.Command`\"\n    elabEvalCore false tk (← `(discard do $elems)) (mkApp (mkConst ``CommandElabM) (mkConst ``Unit))\n",
+      "excerpt_sha256": "7e7e36bbfdcfaa5a7b4ec3d472bc1770b3020150b05352bb48d84aef9416ea0e",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/BuiltinEvalCommand.lean",
+      "source_claim_only": "run_cmd uses the shown evaluation path",
+      "source_sha256": "834ce00ed431d4285ae475733e982f074c0cf2138706cd087076d87a70de27ee",
+      "start_line": 274
+    },
+    {
+      "end_line": 786,
+      "excerpt": "  doElab (stx : Syntax) (revCmds : List Syntax) (cmdState : Command.State) (beginPos : String.Pos.Raw)\n      (snap : SnapshotBundle DynamicSnapshot) (cancelTk : IO.CancelToken) :\n      LeanProcessingM Command.State := do\n    let ctx ← read\n    let scope := cmdState.scopes.head!\n    -- reset per-command state\n    let cmdStateRef ← IO.mkRef { cmdState with\n      messages := .empty, traceState := {}, snapshotTasks := #[], codeQualityEntryTasks := #[] }\n    let cmdCtx : Elab.Command.Context := { ctx with\n      cmdPos       := beginPos\n      snap?        := if internal.cmdlineSnapshots.get scope.opts then none else snap\n      cancelTk?    := some cancelTk\n    }\n    let act : Elab.Command.CommandElabM Unit := do\n      let _ ← getResetInfoTrees\n      Elab.Command.elabCommandTopLevel stx\n      if Parser.isTerminalCommand stx then\n        Elab.Command.runModuleLintersAsync revCmds.reverse.toArray\n    let (output, _) ←\n      IO.FS.withIsolatedStreams (isolateStderr := Core.stderrAsMessages.get scope.opts) do\n        EIO.toBaseIO do\n          withLoggingExceptions act cmdCtx cmdStateRef\n    let cmdState ← cmdStateRef.get\n    let mut messages := cmdState.messages\n    if !output.isEmpty then\n      messages := messages.add {\n        fileName := ctx.fileName\n        severity := MessageSeverity.information\n        pos      := ctx.fileMap.toPosition beginPos\n        data     := output\n      }\n    let cmdState : Command.State := { cmdState with messages }\n",
+      "excerpt_sha256": "30312e83a82958cf7bb9a60146167c9c1565e3a2165fcee5ece1466c90778b9f",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v1/sources/nightly/Lean/Language/Lean.lean",
+      "source_claim_only": "top-level commands independently use the conditional isolation wrapper",
+      "source_sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "start_line": 755
+    },
+    {
+      "end_line": 1809,
+      "excerpt": "def withIsolatedStreams [Monad m] [MonadFinally m] [MonadLiftT BaseIO m] (x : m α)\n    (isolateStderr := true) : m (String × α) := do\n  let bIn ← mkRef { : Stream.Buffer }\n  let bOut ← mkRef { : Stream.Buffer }\n  let r ← withStdin (Stream.ofBuffer bIn) <|\n    withStdout (Stream.ofBuffer bOut) <|\n      (if isolateStderr then withStderr (Stream.ofBuffer bOut) else id) <|\n        x\n  let bOut ← liftM (m := BaseIO) bOut.get\n  let out := String.fromUTF8! bOut.data\n  pure (out, r)\n",
+      "excerpt_sha256": "da88535769ca2d1ab21f3042e960b14b1001965ac9fb36619837758dabfc309a",
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean",
+      "source_claim_only": "false isolateStderr selects id; stdin/stdout are still replaced",
+      "source_sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "start_line": 1799
+    },
+    {
+      "end_line": 733,
+      "excerpt": "structure FS.Stream where\n  /--\n  Flushes the stream's output buffers.\n  -/\n  flush   : IO Unit\n  /--\n  Reads up to the given number of bytes from the stream.\n\n  If the returned array is empty, an end-of-file marker (EOF) has been reached. An EOF does not\n  actually close a stream, so further reads may block and return more data.\n  -/\n  read    : USize → IO ByteArray\n  /--\n  Writes the provided bytes to the stream.\n\n  If the stream represents a physical output device such as a file on disk, then the results may be\n  buffered. Call `FS.Stream.flush` to synchronize their contents.\n  -/\n  write   : ByteArray → IO Unit\n  /--\n  Reads text up to and including the next newline from the stream.\n\n  If the returned string does not end with a newline, an end-of-file marker (EOF) has been reached.\n  An EOF does not actually close a stream, so further reads may block and return more data.\n  -/\n  getLine : IO String\n  /--\n  Writes the provided string to the stream.\n  -/\n  putStr  : String → IO Unit\n  /-- Returns `true` if a stream refers to a Windows console or Unix terminal. -/\n  isTty   : BaseIO Bool\n  deriving Inhabited\n",
+      "excerpt_sha256": "944b08ef40a036f696d322a42f0161aac7c9d4216df3f01407d55e6027174617",
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean",
+      "source_claim_only": "Stream.write accepts raw bytes; flush is an explicit IO operation",
+      "source_sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "start_line": 701
+    },
+    {
+      "end_line": 773,
+      "excerpt": "@[extern \"lean_get_stdout\"] opaque getStdout : BaseIO FS.Stream\n/--\nReturns the current thread's standard error stream.\n\nUse `IO.setStderr` to replace the current thread's standard error stream.\n-/\n@[extern \"lean_get_stderr\"] opaque getStderr : BaseIO FS.Stream\n\n/--\nReplaces the standard input stream of the current thread and returns its previous value.\n\nUse `IO.getStdin` to get the current standard input stream.\n-/\n@[extern \"lean_get_set_stdin\"] opaque setStdin  : FS.Stream → BaseIO FS.Stream\n/--\nReplaces the standard output stream of the current thread and returns its previous value.\n\nUse `IO.getStdout` to get the current standard output stream.\n-/\n@[extern \"lean_get_set_stdout\"] opaque setStdout : FS.Stream → BaseIO FS.Stream\n/--\nReplaces the standard error stream of the current thread and returns its previous value.\n\nUse `IO.getStderr` to get the current standard error stream.\n-/\n@[extern \"lean_get_set_stderr\"] opaque setStderr : FS.Stream → BaseIO FS.Stream\n",
+      "excerpt_sha256": "8baa56384dce9fdf8af01b172952f85bd3e07b1813aa819baedd7c406fc96324",
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Init/System/IO.lean",
+      "source_claim_only": "getStderr is the current thread stream and a primitive; OS correspondence is not established",
+      "source_sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "start_line": 748
+    },
+    {
+      "end_line": 751,
+      "excerpt": "register_builtin_option stderrAsMessages : Bool := {\n  defValue := true\n  descr    := \"(server) capture output to the Lean stderr channel (such as from `dbg_trace`) during elaboration of a command as a diagnostic message\"\n}\n",
+      "excerpt_sha256": "6fa164346206ff9c236d92f539958c48fa809a1a5bae989a1e6d53912e21774a",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/CoreM.lean",
+      "source_claim_only": "stderrAsMessages defaults true",
+      "source_sha256": "d73fb229b840ac4311a740f971dfb68de90e27a200aa04d9bd8c3b39daf3d480",
+      "start_line": 748
+    },
+    {
+      "end_line": 232,
+      "excerpt": "protected def register [KVMap.Value α] (name : Name) (decl : Lean.Option.Decl α) (ref : Name := by exact decl_name%) : IO (Lean.Option α) := do\n  registerOption name {\n    name\n    declName := ref\n    defValue := KVMap.Value.toDataValue decl.defValue\n    descr := decl.descr\n    deprecation? := decl.deprecation?\n  }\n  return { name := name, defValue := decl.defValue }\n\nmacro (name := registerBuiltinOption) doc?:(docComment)? vis?:(visibility)? \"register_builtin_option\" name:ident \" : \" type:term \" := \" decl:term : command =>\n  `($[$doc?]? $[$vis?:visibility]? builtin_initialize $name : Lean.Option $type ← Lean.Option.register $(quote name.getId) $decl)\n",
+      "excerpt_sha256": "281d4fb98ef89b406fd1bb781d63e3a46a3cab2577fce1e1ecc18f7a2803021a",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/Data/Options.lean",
+      "source_claim_only": "registration uses the quoted bare option identifier, separate from accessor namespace",
+      "source_sha256": "e4eec5d35b9ffbab93c0de73af3bee1278b5824b8e976e2f8601c401181de274",
+      "start_line": 221
+    },
+    {
+      "end_line": 276,
+      "excerpt": "def setConfigOption (opts : Options) (arg : String) : IO Options := do\n  let pos := arg.find '='\n  if h : pos.IsAtEnd then\n    throw <| .userError \"invalid -D parameter, argument must contain '='\"\n  else\n    let name := arg.sliceTo pos |>.toName\n    let val := arg.sliceFrom (pos.next h) |>.copy\n    if let some decl := (← getOptionDecls).find? name then\n      Language.Lean.setOption opts decl name val\n    else\n      -- More options may be registered by imports, so we leave validating them to the elaborator.\n      -- This (minor) duplication may be resolved later.\n      return opts.set name val\n",
+      "excerpt_sha256": "61824d01f4b26962a1d5f58fcef574b95df4ba61644b9c03d42041dde2fd522a",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "CLI parsing defers unknown option validation until imports",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 264
+    },
+    {
+      "end_line": 391,
+      "excerpt": "  | 'D' => -- `-D name=value`\n    let arg ← checkOptArg \"D\" optArg?\n    let leanOpts ← setConfigOption opts.leanOpts arg\n    let forwardedArgs := opts.forwardedArgs.push s!\"-D{arg}\"\n    return {opts with forwardedArgs, leanOpts}\n",
+      "excerpt_sha256": "b658c42e54b495456facfb2fd76d800364d74231de3919b1ba1a206df888ef09",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "D updates leanOpts",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 387
+    },
+    {
+      "end_line": 195,
+      "excerpt": "/-- Returns any option overrides Lean was built with (i.e., those set in `stdlib_flags.h`). -/\n@[extern \"lean_internal_get_option_overrides\"]\nopaque Internal.getOptionOverrides (_ : Unit) : Options\n",
+      "excerpt_sha256": "89f36f1b40563e248ecff02bdba730ede5f489fe67c773bcad33aa9fec856dd3",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "build-time override getter is an opaque primitive",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 193
+    },
+    {
+      "end_line": 461,
+      "excerpt": "def shellMain (args : List String) (opts : ShellOptions) : IO UInt32 := do\n  let opts := { opts with leanOpts := opts.leanOpts.mergeBy (fun _ _ v => v) (Internal.getOptionOverrides ()) }\n  if opts.printPrefix then\n",
+      "excerpt_sha256": "34104a9671d6d66ecd86bd3927765ae3c60684131269ba4d78b96bdc9b34bc83",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "build-time option overrides are merged after CLI parsing",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 459
+    },
+    {
+      "end_line": 548,
+      "excerpt": "  let env? ← Elab.runFrontend contents opts.leanOpts fileName mainModuleName\n    opts.trustLevel opts.oleanFileName? opts.ileanFileName? opts.jsonOutput opts.errorOnKinds\n    #[] opts.printStats setup?\n    (incrSaveFileName? := opts.incrSaveFileName?)\n    (incrLoadFileName? := opts.incrLoadFileName?)\n    (incrHeaderSaveFileName? := opts.incrHeaderSaveFileName?)\n",
+      "excerpt_sha256": "2c40657cfac27cb841d5d676f8457e4f0f87da30d3c6d7e7f2c772056a29f1b2",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "shell supplies options and JSON-output choice to frontend",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 543
+    },
+    {
+      "end_line": 314,
+      "excerpt": "  -- default to async elaboration; see also `Elab.async` docs\n  let opts := Elab.async.setIfNotSet opts true\n  let ctx := { inputCtx with }\n  let setup stx := do\n    if let some setup := setup? then\n      liftM <| setup.dynlibs.forM Lean.loadDynlib\n      return .ok {\n        trustLevel\n        package? := setup.package?\n        mainModuleName := setup.name\n        isModule := strictOr setup.isModule stx.isModule\n        imports := setup.imports?.getD stx.imports\n        plugins := plugins ++ setup.plugins\n        importArts := setup.importArts\n        -- override cmdline options with setup options\n        opts := opts.mergeBy (fun _ _ hOpt => hOpt) setup.options.toOptions\n      }\n    else\n      return .ok {\n        imports := stx.imports\n        isModule := stx.isModule\n        mainModuleName, opts, trustLevel, plugins\n      }\n  let old? ← incrLoadFileName?.mapM fun incrFile => do\n",
+      "excerpt_sha256": "41cd96fbf01a2172482b6acef68996219dd916649be23a8517bd9f26bcb62044",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Frontend.lean",
+      "source_claim_only": "frontend defaults async only if unset; setup options can override CLI and are excluded",
+      "source_sha256": "623d22758bdda950ad706bda028c482356b909af9b462a398bcc195707399a56",
+      "start_line": 291
+    },
+    {
+      "end_line": 333,
+      "excerpt": "def setOption (opts : Options) (decl : OptionDecl) (name : Name) (val : String)  : IO Options := do\n  match decl.defValue with\n  | .ofBool _ =>\n    match val with\n    | \"true\"  => return opts.set name true\n    | \"false\" => return opts.set name false\n    | _ =>\n      throw <| .userError s!\"invalid -D parameter, invalid configuration option '{val}' value, \\\n        it must be true/false\"\n  | .ofNat _ =>\n    let some val := val.toNat?\n      | throw <| .userError s!\"invalid -D parameter, invalid configuration option '{val}' value, \\\n          it must be a natural number\"\n    return opts.set name val\n  | .ofString _ => return opts.set name val\n  | _ => throw <| .userError s!\"invalid -D parameter, configuration option '{name}' \\\n            cannot be set in the command line, use set_option command\"\n\n/--\nParses values of options registered during import and left by the C++ frontend as strings.\nRemoves `weak` prefixes from both parsed and unparsed options and fails if any option names remain\nunknown.\n-/\ndef reparseOptions (opts : Options) : IO Options := do\n",
+      "excerpt_sha256": "d72ca7beb326622974c88f9ae1d15e47c98240c54864dee55439d9bf5cf90de9",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v1/sources/nightly/Lean/Language/Lean.lean",
+      "source_claim_only": "registered Boolean accepts true/false and no alternative spelling",
+      "source_sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "start_line": 310
+    },
+    {
+      "end_line": 352,
+      "excerpt": "def reparseOptions (opts : Options) : IO Options := do\n  let mut opts' := {}\n  let decls ← getOptionDecls\n  for (name, val) in opts do\n    -- Options can be prefixed with `weak` in order to turn off the error when the option is not\n    -- defined\n    let weak := name.getRoot == `weak\n    let name := name.replacePrefix `weak Name.anonymous\n    let some decl := decls.find? name\n      | unless weak do\n          throw <| .userError s!\"invalid -D parameter, unknown configuration option '{name}'\n\nIf the option is defined in a library, use '-D{`weak ++ name}' to set it conditionally\"\n\n    let .ofString val := val\n      | opts' := opts'.set name val  -- Already parsed\n\n    opts' ← setOption opts' decl name val\n\n  return opts'\n",
+      "excerpt_sha256": "385f663299a5771d075d635f133ef057d7e531fe33429d81b25bad51b2e249ac",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v1/sources/nightly/Lean/Language/Lean.lean",
+      "source_claim_only": "post-import validation rejects unknown strong option names",
+      "source_sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "start_line": 333
+    },
+    {
+      "end_line": 523,
+      "excerpt": "      -- now that imports have been loaded, check options again\n      opts ← reparseOptions opts\n      let cmdState := Elab.Command.mkState headerEnv msgLog opts\n",
+      "excerpt_sha256": "eada9ab5388db2333bb1245e1408245707aefd52103d284f51c2f7c5b236df44",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v1/sources/nightly/Lean/Language/Lean.lean",
+      "source_claim_only": "validated options initialize command state",
+      "source_sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "start_line": 521
+    },
+    {
+      "end_line": 506,
+      "excerpt": "def wrapAsyncAsSnapshot {α : Type} (act : α → CommandElabM Unit) (cancelTk? : Option IO.CancelToken)\n    (desc : String := by exact decl_name%.toString) :\n    CommandElabM (α → BaseIO SnapshotTree) := do\n  let f ← wrapAsync (cancelTk? := cancelTk?) fun a => do\n    IO.FS.withIsolatedStreams (isolateStderr := Core.stderrAsMessages.get (← getOptions)) do\n      let tid ← IO.getTID\n",
+      "excerpt_sha256": "07cb8f5543e235bc9e0a83ad9eebb5b8efc239d7d1982086cf19ac4f826b59b1",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+      "source_claim_only": "additional command async wrapper uses the same option; async trust remains separate",
+      "source_sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+      "start_line": 501
+    },
+    {
+      "end_line": 786,
+      "excerpt": "def wrapAsyncAsSnapshot {α : Type} (act : α → CoreM Unit) (cancelTk? : Option IO.CancelToken)\n    (desc : String := by exact decl_name%.toString) : CoreM (α → BaseIO SnapshotTree) := do\n  let f ← wrapAsync (cancelTk? := cancelTk?) fun a => do\n    IO.FS.withIsolatedStreams (isolateStderr := stderrAsMessages.get (← getOptions)) do\n      let tid ← IO.getTID\n",
+      "excerpt_sha256": "efe006135e5f8ecfbaf151bbf9f96abbfad20b8276cde44dd9b2bfd76ff5f97e",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/CoreM.lean",
+      "source_claim_only": "additional Core async wrapper uses the same option",
+      "source_sha256": "d73fb229b840ac4311a740f971dfb68de90e27a200aa04d9bd8c3b39daf3d480",
+      "start_line": 782
+    },
+    {
+      "end_line": 345,
+      "excerpt": "    lean_enable_initializer_execution();\n\n    // Default the configured thread stack size from the environment as in `lean_run_main`;\n    // `--tstack` below overrides it.\n    set_thread_stack_size_from_env();\n\n    int rc;\n    object_ref shell_opts;\n    try {\n        shell_opts = mk_shell_options();\n        for (;;) {\n            int c = getopt_long(argc, argv, g_opt_str, g_long_options, NULL);\n            if (c == -1)\n                break; // end of command line\n            if (process_shell_option(shell_opts, c, optarg, rc))\n                return rc; // option processing triggered an early exit\n            if (get_shell_run(shell_opts))\n                break; // stop consuming arguments after `--run`\n        }\n    } catch (lean::throwable & ex) {\n        std::cerr << \"error: \" << ex.what() << std::endl;\n        return 1;\n    }\n\n    lean::io_mark_end_initialization();\n",
+      "excerpt_sha256": "ad77360563e859a83d2aa607622ec92c5b90ed52c8243066d841301597fba512",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-git/src/util/shell.cpp",
+      "source_claim_only": "C++ enables initializers before CLI option processing",
+      "source_sha256": "f368a2c51d2e8e3c2cd33d4208d9953816a1fd194626fafccb98e1e4c1dd4a1a",
+      "start_line": 321
+    },
+    {
+      "end_line": 380,
+      "excerpt": "  | 'J' => -- `--json`\n    return {opts with jsonOutput := true}\n",
+      "excerpt_sha256": "66a657f818056d7c13f8490c7ac2b5ec3476c9cbbc892048d2b2e8e1e9bcee4c",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+      "source_claim_only": "JSON diagnostic alternative selects jsonOutput",
+      "source_sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "start_line": 379
+    },
+    {
+      "end_line": 440,
+      "excerpt": "private def reportMessages (msgLog : MessageLog) (opts : Options)\n    (json : Bool) (severityOverrides : NameMap MessageSeverity) (numErrors : Nat) : IO Nat := do\n  let includeEndPos := printMessageEndPos.get opts\n  msgLog.unreported.foldlM (init := numErrors) fun numErrors msg => do\n    let msg : Message :=\n      if let some severity := severityOverrides.find? msg.kind then\n        {msg with severity}\n      else\n        msg\n    let numErrors := numErrors + (if msg.severity matches .error then 1 else 0)\n    let maxErrorsReached := maxErrors.get opts != 0 && numErrors > maxErrors.get opts\n    let msg : Message :=\n      if maxErrorsReached then { msg with\n        data := s!\"maximum number of errors ({maxErrors.get opts}; from option `maxErrors`) reached, exiting\"\n        severity := .error\n      } else\n        msg\n    unless msg.isSilent do\n      if json then\n        let j ← msg.toJson\n        IO.println j.compress\n      else\n        let s ← msg.toString includeEndPos\n        IO.print s\n    if maxErrorsReached then\n      IO.Process.exit 1\n    return numErrors\n",
+      "excerpt_sha256": "3ab1c1863d2d005639f61356efe45fbc526d71dce9fd1ed28108316b41b41409",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v4/sources/nightly/Lean/Language/Basic.lean",
+      "source_claim_only": "JSON reports nonsilent diagnostics through toJson/compress; error limits and overrides apply",
+      "source_sha256": "a6aca4bca50ae1477eeab77696a199c029ae41a8d178fc86dc5d83767dea3236",
+      "start_line": 414
+    },
+    {
+      "end_line": 451,
+      "excerpt": "def SnapshotTree.runAndReport (s : SnapshotTree) (opts : Options)\n    (json := false) (severityOverrides : NameMap MessageSeverity := {}) : IO Bool := do\n  let numErrors ← s.foldM (init := 0) fun e snap => do\n    reportMessages snap.diagnostics.msgLog opts json severityOverrides e\n  return numErrors > 0\n",
+      "excerpt_sha256": "92b59fad53f6907f4c4b0e37a77d9ac8464e6b3f357c4396232036d1e6fba321",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v4/sources/nightly/Lean/Language/Basic.lean",
+      "source_claim_only": "snapshot reporting is an additional traversal stage",
+      "source_sha256": "a6aca4bca50ae1477eeab77696a199c029ae41a8d178fc86dc5d83767dea3236",
+      "start_line": 447
+    },
+    {
+      "end_line": 420,
+      "excerpt": "protected def toString (msgData : MessageData) : BaseIO String := do\n  return toString (← msgData.format)\n\ninstance : Append MessageData := ⟨compose⟩\n\ninstance : Coe String MessageData := ⟨ofFormat ∘ format⟩\n",
+      "excerpt_sha256": "3ae2136d7f33fd2db07fda4fe78c091b879fb2f52410529c0dd55729fb02c47a",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/Message.lean",
+      "source_claim_only": "captured String becomes Format-backed MessageData and is formatted again",
+      "source_sha256": "bd43bfb1556b9a771c6672736b87606b4d0816b3a1cb0191de78e8a68d3d5ca4",
+      "start_line": 415
+    },
+    {
+      "end_line": 645,
+      "excerpt": "@[inline] def serialize (msg : Message) : BaseIO SerialMessage := do\n  return {msg with kind := msg.kind, data := ← msg.data.toString}\n\nprotected def toString (msg : Message) (includeEndPos := false) : BaseIO String := do\n  -- Remark: The inline here avoids a new message allocation when `msg` is shared\n  return inline <| (← msg.serialize).toString includeEndPos\n\nprotected def toJson (msg : Message) : BaseIO Json := do\n  -- Remark: The inline here avoids a new message allocation when `msg` is shared\n  return inline <| toJson (← msg.serialize)\n",
+      "excerpt_sha256": "2ee1717c86d5496348bfa0ece5849aa7309265457ee27b41f4d859722fe4b8e1",
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/Message.lean",
+      "source_claim_only": "diagnostic JSON contains serialized formatted message data",
+      "source_sha256": "bd43bfb1556b9a771c6672736b87606b4d0816b3a1cb0191de78e8a68d3d5ca4",
+      "start_line": 636
+    },
+    {
+      "end_line": 232,
+      "excerpt": "@[always_inline]\ninstance : MonadOptions CommandElabM where\n  getOptions := do pure (← get).scopes.head!.opts\n",
+      "excerpt_sha256": "6b9b567001962755f902fa5af5dd840da23782af62881242d1316cad01ecde32",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+      "source_claim_only": "CommandElabM getOptions reads current scope options",
+      "source_sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+      "start_line": 230
+    },
+    {
+      "end_line": 327,
+      "excerpt": "@[inline] def liftIO {α} (x : IO α) : CommandElabM α := do\n  let ctx ← read\n  IO.toEIO (fun (ex : IO.Error) => Exception.error ctx.ref ex.toString) x\n\ninstance : MonadLiftT IO CommandElabM where\n  monadLift := liftIO\n",
+      "excerpt_sha256": "e5ceaf51269137092939ad0439e9a194669b9706e27a32db3660050cc914d68f",
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+      "source_claim_only": "CommandElabM IO lift converts errors to elaborator exceptions",
+      "source_sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+      "start_line": 322
+    }
+  ],
+  "schema": "native_stderr_plumbing_source_anchors_v1",
+  "source_only": true
+}
