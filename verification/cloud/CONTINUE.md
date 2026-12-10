@@ -17,7 +17,12 @@ Rocq's "Not convertible" error. No recursive kernel audit ran and no new proof
 boundary is accepted. Root failure metadata2bdb3f82 and additive correction
 fd6562a9 preserve the exact failure; the correction fixes the original metadata's
 reuse-token count without changing that frozen record. Whole-generation
-preservation is pending, with required349 historical groups and25 controls.
+preservation is pending. Its first supervised attempt (3c7b87, synchronous exit1)
+failed before archive creation because the worker omitted the canonical source
+pin. All five attempt files and the exact terminal are retained; root failure
+1d8a6f85 records the next required350 historical groups and29 controls.
+The additive worker/launcher repair is under review. Original349/25 history
+remains immutable for its historical scope.
 Source-only repair9b8dff6f is independently/root reviewed (rootfb56bd43); it
 changes only copy0_body_success's proof and remains uncompiled. Do not modify
 the failed build or reuse its consumed gate. Preserve the whole failed

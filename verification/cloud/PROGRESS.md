@@ -1872,3 +1872,25 @@ No production artifact observation or ordinary proof job ran. Actual catalog,
 activation, native origin, metadata/clock producers, runtime capture and terminal
 remain separate; all proof/full-port flags remain false. Original rejected V1
 source, negative review and frozen73/152/265 packets remain unchanged.
+
+### 2026-12-10: Retain archive review corrections and first supervised failure
+
+Rootd4b7c201 authenticated1014 source/metadata files after independent74 worker
+checks and42 launcher checks. The first launcher source lacked linux_job's
+SIGTERM handler; additiveV2 c613d749 restores it and preserves the rejected V1.
+Independent fixture17581 accidentally read the real build through copied helper
+globals and wrote/read a temporary archive before failing. It was not supervised
+or accepted; the temporary archive is unavailable. Exact faulty source, failed
+returns and root incident04b36929 remain retained. Corrected guarded disposable
+fixtures passed separately; no original source/build write occurred. These
+source records are committed and pushed in d6638015.
+
+The first supervised archive attempt3c7b87 returned synchronously with exit1.
+Fresh349-group/25-control admission passed, but worker29b8c64d raised KeyError
+for the missing canonical AguaLArenaPoolCopy0Loop SOURCE pin before creating
+the archive destination. Receipt7913e021 and all five attempt files are retained,
+alongside exact full11 terminal and root failure1d8a6f85. Observed worker87178
+and transient controls87171/87173/87174/87175 extend the next required admission
+to350groups/29controls. No identity is fabricated for fixture17581. An additive
+pin-map/launcher repair is pending; source and failed build remain unchanged.
+No mathematical counters or completion flags advanced.
