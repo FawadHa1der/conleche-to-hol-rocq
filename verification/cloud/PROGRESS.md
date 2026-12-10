@@ -1235,3 +1235,67 @@ separate recovered scheduling successor is being designed, retaining the
 lost collection and requiring a newly collected audited serial boundary.
 No compiler authority comes from the read-only recovery certificate alone.
 The accepted x64 bounded result remains unchanged. full_port_complete=false.
+
+
+### 2026-12-10 — collected failed audit 82422 and narrow V3 correction
+
+The completed-auditor V2 source/outer packets passed independent and root review.
+Root finite preflight verified 790 input pins; the concrete runner bound 794
+inputs. Fresh root admission covered all 230 prior groups, with about 28.0 GiB
+effective headroom and 26.1 GiB free disk. Root launched actual session 82422,
+then explicitly collected its failed exit 1. The original 42729 transport gap
+remains unchanged; the new collection does not recover the old terminal.
+
+Exactly one guarded command ran. Its leader was PID/PGID 12585, start ticks
+391800; outer/runner PIDs were 12574/12577. Receipt bb57155e ended at
+2026-12-10T14:55:13.817215Z. It failed before auditor admission/dispatch because
+the guard tried ISO parsing of the immutable missing-session record's clock
+spelling, "2026-12-10 13:53:49 UTC". No admission or auditor report exists.
+The full source, concrete launch, actual start/terminal, raw combined transcript,
+guard failure and finite metadata observation are committed in c26d5bc7.
+This is a one-command failure, never a zero-command account.
+
+Root observation 4add016b verified the full 819-member inventory (814 files,
+five directories, 584,261,704 file bytes): all four failed output/control roots
+and 794 declared inputs plus the observer source. Input bytes and membership
+were reread unchanged. Fresh absence f72df05a covers 231 groups and all ten
+known control PIDs with no members, errors or disappeared entries. This is
+metadata verification; the complete failed-generation archive is still pending.
+No actual proof/archive job has run after collected session 82422 at this entry.
+
+Additive V3 guard 78662532 and recipe 62933284 correct only the missing record's
+specific timestamp field; generic ISO parsing and the completed auditor remain
+unchanged. The parser requires canonical ASCII clock text and exact UTC numeric
+roundtrip. The first formatting-import fixture refusal is preserved. Combined
+independent review 10ff9ebc passed 437 checks plus 12 assembly checks. Root
+clearance bc8d9478 and separate outer clearance 7e6c37e4 bind fresh V3 paths.
+No retry has run. The old V2 preparation/outputs must not be reused. Retry needs
+whole failed-generation preservation, a separately reviewed reconnect-v2
+certificate including 82422 and every preservation job, then new complete
+absence/resources and a fresh one-shot activation. Accepted HOL stays 242.
+
+E7 V7–V15 history is committed as 1d509402: 832 exact files, preserving the
+original source whitespace and the failed portable-freeze attempt. Exact finite
+captures V16–V18 then closed the retained literal header graph: 2,961 nodes
+(536 project, 2,424 distribution, one external root), 14,263 ordered edges,
+4,939 checked inputs, no missing sources and no parser blockers. The V18 closure
+packet is frozen and under independent source review. Original acquisition has
+stopped; no V19 request exists. Actual Lean parser/resolver, semantic, compiled,
+provider, companion and runtime correspondence remain unproved.
+
+Native M2 stderr consumer passed independent review b0bdc642 and root a6f35d2a:
+725 pure cases, preserved M1 semantic blocks and twenty helpers. It binds exact
+named-channel bytes and reported collection consistency, not original-terminal
+or supplier authentication. The uninvoked stderr plumbing source is frozen for
+independent review. Actual semantic record suppliers, kernel/graph/compiled-view
+producer, process collector, noncircular run-contract authentication, all ten
+compiled gates and original D remain open.
+
+F9 scratch-reset reconnaissance passed independent review d1e8dade and root
+66bd7bb6. Bounded source implementation may first derive the exact successful
+literal reset and frame for all nineteen blocks and both epoch branches, then
+the name-component nDropScratch/full-NWF result. Initial NameStores supplies
+only three name-table layouts. Additional needed facts must be exposed and
+reviewed; old PoolSlKeep, scratch-key memo soundness and PNContext are not valid
+general reset postconditions. No F9 proof has compiled or passed a kernel audit.
+All wider correspondence and final audits remain open. full_port_complete=false.
