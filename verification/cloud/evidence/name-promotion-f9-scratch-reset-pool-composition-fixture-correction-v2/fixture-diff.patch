@@ -1,0 +1,50 @@
+--- verification/cloud/evidence/name-promotion-f9-scratch-reset-pool-composition-source-v1/pure_fixtures.py
++++ verification/cloud/evidence/name-promotion-f9-scratch-reset-pool-composition-fixture-correction-v2/pure_fixtures.py
+@@ -32,8 +32,8 @@
+         try:
+             if load((1, False), 62) >= LIMIT:
+                 for sa in SLOTS:
++                    cursor = (load((sa, True), 1) + 2) % MOD
+                     count = (load((sa, True), 0) + 8) % MOD
+-                    cursor = (load((sa, True), 1) + 2) % MOD
+                     assert count // 4 <= 8, "finite fixture bound only"
+                     for _ in range(count // 4):
+                         for offset in range(8):
+@@ -104,6 +104,12 @@
+             check(label + ":pure-memory-correspondence", after == model["reset"](before))
+             check(label + ":initial-access", len(before[(1, False)]) > 62 and len(before[(62, False)]) > 0)
+             check(label + ":pt0-path", ("read", (62, False), 0) in events and (("write", (62, False), 0) in events) == (top < POOL))
++            if epoch >= LIMIT:
++                for sa in SLOTS:
++                    table_events = [event for event in events if event[1] == (sa, True)]
++                    check(label + f":cursor-before-count:{sa}", table_events[:2] == [("read", (sa, True), 1), ("read", (sa, True), 0)])
++            else:
++                check(label + ":ordinary-no-vacate-header", not any(event[1] in {(sa, True) for sa in SLOTS} for event in events))
+             absent = dict(before)
+             absent[(62, False)] = ()
+             _, _, failed = checked_reset(absent)
+@@ -113,10 +119,22 @@
+     for epoch in (0, LIMIT):
+         before = make(epoch, 5, 2)
+         before[(3, True)] = ()
+-        after, _, error = checked_reset(before)
++        after, events, error = checked_reset(before)
+         check(f"non-name-table:{epoch}", (after is not None) == (epoch < LIMIT))
+         if epoch >= LIMIT:
+-            check("wrap-missing-non-name-header", error == ("read", (3, True), 0))
++            check("wrap-missing-non-name-header", error == ("read", (3, True), 1))
++            check("wrap-empty-header-event-order", events == [("read", (1, False), 62), ("read", (3, True), 1)])
++    before = make(LIMIT, 5, 2)
++    before[(3, True)] = (0,)
++    after, events, error = checked_reset(before)
++    check("wrap-one-element-header-fails-at-cursor", after is None and error == ("read", (3, True), 1))
++    check("wrap-one-element-header-no-count-read", events == [("read", (1, False), 62), ("read", (3, True), 1)])
++    before = make(LIMIT, 5, 2)
++    before[(3, True)] = (MOD - 8, 0)
++    after, events, error = checked_reset(before)
++    check("wrap-two-element-zero-count-success", after is not None and error is None)
++    check("wrap-two-element-zero-count-order", events[1:3] == [("read", (3, True), 1), ("read", (3, True), 0)])
++    check("wrap-two-element-zero-count-no-stores", not any(event[0] == "write" and event[1] == (3, True) for event in events))
+     for size in (0, 1, 37, 62):
+         before = make(0, 5, 2)
+         before[(1, False)] = before[(1, False)][:size]

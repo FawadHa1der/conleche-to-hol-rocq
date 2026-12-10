@@ -1,0 +1,170 @@
+{
+  "Rocq_source_statement_defect_found": false,
+  "actual_compiler_kernel_or_interpreter_run": false,
+  "candidate_source_review_passed": false,
+  "execution_authorization": false,
+  "finding": "Checked-list fixture reads header0 before header1; literal scratchVacB reads header1 before header0.",
+  "full_port_complete": false,
+  "guarded_operation_attempts": [],
+  "inputs": [
+    {
+      "bytes": 97371,
+      "path": "verification/cloud/evidence/name-promotion-f9-scratch-reset-pool-composition-source-v1/input-pins.json",
+      "sha256": "d47d031975002f497276573faa8de47a8f139dc4c77604e070f54d93ce7d52a7"
+    },
+    {
+      "bytes": 2607,
+      "path": "rocq/AguaLArenaScratchResetCode.v",
+      "sha256": "075e3d21cdd5399c743e99445b189c28fd3d5378001131204e12942454d784f2"
+    },
+    {
+      "bytes": 6776,
+      "path": "verification/cloud/evidence/name-promotion-f9-scratch-reset-pool-composition-source-v1/pure_fixtures.py",
+      "sha256": "81be4877b570ec9bc3e6ce3ff69e11f3ce6814b3ca6ff9e498bd83d5e30f5b89"
+    },
+    {
+      "bytes": 11620,
+      "path": "verification/cloud/evidence/name-promotion-f9-scratch-reset-physical-laws-independent-v1/test_pure_models.py",
+      "sha256": "e7abe5cf57e12bf8158a598af1562ff5a4537037894aba0a5e7ed88e0cea4a2d"
+    }
+  ],
+  "proof_acceptance": false,
+  "required_narrow_correction": "Swap cursor/count checked loads and correct the empty-header failure to index1; retain all V1 bytes and add ordering regressions.",
+  "schema": "f9_pool_composition_independent_header_order_witness_v1",
+  "source_only": true,
+  "witnesses": [
+    {
+      "V1_fixture_failure": [
+        "read",
+        [
+          3,
+          true
+        ],
+        0
+      ],
+      "V1_fixture_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          0
+        ]
+      ],
+      "first_failure_mismatch": true,
+      "header_length": 0,
+      "literal_first_header_failure": [
+        "read",
+        [
+          3,
+          true
+        ],
+        1
+      ],
+      "literal_header_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          1
+        ]
+      ],
+      "order_mismatch": true
+    },
+    {
+      "V1_fixture_failure": [
+        "read",
+        [
+          3,
+          true
+        ],
+        1
+      ],
+      "V1_fixture_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          0
+        ],
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          1
+        ]
+      ],
+      "first_failure_mismatch": false,
+      "header_length": 1,
+      "literal_first_header_failure": [
+        "read",
+        [
+          3,
+          true
+        ],
+        1
+      ],
+      "literal_header_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          1
+        ]
+      ],
+      "order_mismatch": true
+    },
+    {
+      "V1_fixture_failure": null,
+      "V1_fixture_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          0
+        ],
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          1
+        ]
+      ],
+      "first_failure_mismatch": false,
+      "header_length": 18,
+      "literal_first_header_failure": null,
+      "literal_header_read_events": [
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          1
+        ],
+        [
+          "read",
+          [
+            3,
+            true
+          ],
+          0
+        ]
+      ],
+      "order_mismatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "anchors": [
+    {
+      "file_sha256": "075e3d21cdd5399c743e99445b189c28fd3d5378001131204e12942454d784f2",
+      "first_line": 20,
+      "last_line": 25,
+      "path": "rocq/AguaLArenaScratchResetCode.v",
+      "span_sha256": "47b11424835abe3cfa7992bde38106e72f761ebe54cf5c254c55e5d6286a54f6",
+      "text": "Definition scratchVacB sa :=\n  Seq (Assign 0 (Const (W 1)))\n  (Seq (Assign 7 (Binary BAdd (Ld64T sa (Var 0) (Const (W 1))) (Const (W 2))))\n  (Seq (Assign 8 (Binary BShr\n    (Binary BAdd (Ld64T sa (Var 0) (Const (W 0))) (Const (W 8))) (Const (W 2))))\n    (growZeroLoop sa))).\n"
+    },
+    {
+      "file_sha256": "8773de10af663cd33a9d0810c947d4c69a25f891e220f5823f048547cd05cb89",
+      "first_line": 103,
+      "last_line": 107,
+      "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/ConAgua/Arena/Scratch.lean",
+      "span_sha256": "9227d610f9eb18b97ee0887fc1325de989c68f29dcd74c274a7a9397e625a1bb",
+      "text": "def vacB (sa : ArrId) : Stmt := lblk (t, n2, n, H, Q, ob, nb, x, e, v, q, h, j, d, bt) {\n  t := 1;\n  x := sa\u27e8t\u27e9[1] + 2;\n  e := (sa\u27e8t\u27e9[0] + \u27eaSN0\u27eb) >> 2;\n  \u27eakzeroLs sa\u27eb\n"
+    }
+  ],
+  "compiler_kernel_or_actual_interpreter_run": false,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "literal_checked_header_order": [
+    1,
+    0
+  ],
+  "original_artifact_or_generated_extractor_access": false,
+  "proof_acceptance": false,
+  "source_only": true
+}

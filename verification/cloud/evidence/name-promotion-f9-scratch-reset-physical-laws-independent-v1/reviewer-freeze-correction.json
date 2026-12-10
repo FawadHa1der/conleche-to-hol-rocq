@@ -1,0 +1,15 @@
+{
+  "schema": "f9_physical_laws_reviewer_freeze_correction_v1",
+  "failure_source": "freeze_review.py",
+  "failure_source_sha256": "21d25f28a9ec9e63a1623c07e21f30dd277f5f588f2769767efd0d3fa0b8855e",
+  "failure_collection": "exact-freeze-failure-v1.json",
+  "failure_kind": "reviewer_metadata_identity_included_read_updated_atime",
+  "observed_failure": "The first read of retained-input-pins.json changed access time; comparing the complete stat tuple refused before any report/manifest/freeze output was written.",
+  "correction": "Compare device, inode, mode, link count, size, mtime_ns and ctime_ns; omit access time. Retain all source-byte hashes and exclusively fresh output rules. Add the failure/correction sources and narrative to the frozen selection.",
+  "author_candidate_changed": false,
+  "prior_source_and_attempt_preserved": true,
+  "source_only": true,
+  "compiler_kernel_or_original_access": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
