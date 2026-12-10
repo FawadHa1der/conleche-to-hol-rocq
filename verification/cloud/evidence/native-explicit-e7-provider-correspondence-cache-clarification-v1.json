@@ -1,0 +1,45 @@
+{
+  "schema": "native_explicit_e7_provider_correspondence_cache_clarification_v1",
+  "prior_proposal": {
+    "path": "verification/cloud/evidence/native-explicit-e7-provider-correspondence-proposal-v1/proposal.json",
+    "sha256": "07c82b8be5b1bbc7973f3e8d1dffd5a7211d023c9cac2eabbe892198e1cee572"
+  },
+  "retained_source": {
+    "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Util/Path.lean",
+    "sha256": "d882f4f9daaa9ee50c7627d9edcf12b2ce802836d2087ad5b94a4f47b2ad0d95",
+    "first_line": 121,
+    "last_line": 153
+  },
+  "clarification": "The first-current-prefix rule applies to a cache miss. On a cache hit with cachedSp equal to the current search path, findOLean returns the cached package root without rechecking the current prefix filesystem. V1 remains unchanged; its cache-consistency requirement is specialized below.",
+  "selected_initial_route": {
+    "cache_at_resolution_interval_start": "externally authenticated empty",
+    "ordered_search_path_during_interval": "externally authenticated unchanged",
+    "package_prefix_directory_and_root_olean_observations_during_interval": "externally authenticated stable",
+    "cache_mutation_during_interval": "only the retained findOLean cache updates derived from those authenticated inputs",
+    "module_leaf_and_companion_observations": "must be bound to the same interval and selected stem; missing selected leaf has no later-provider fallback",
+    "unknown_initial_cache_or_unproved_stability": "refuse",
+    "explicit_external_cache_hit_provenance_route": "not implemented or selected in this initial version"
+  },
+  "mandatory_pure_counterexample": {
+    "search_path": ["synthetic/early", "synthetic/late"],
+    "module": "Pkg.Child",
+    "cached_search_path_equals_current": true,
+    "cached_package_root": "synthetic/late",
+    "current_first_matching_package_root": "synthetic/early",
+    "retained_findOLean_hit_result": "synthetic/late/Pkg/Child.olean",
+    "initial_route_verdict": "refuse because authenticated initially empty cache and interval stability are not established; never claim current-first-prefix output for this cache hit",
+    "fixture_is_synthetic": true
+  },
+  "actual_cache_or_filesystem_observations": null,
+  "actual_supplier_or_observation_mechanism": null,
+  "fresh_process_alone_proves_empty_cache": false,
+  "prior_frozen_bytes_modified": false,
+  "source_design_only": true,
+  "execution_authorization": false,
+  "actual_artifact_access": false,
+  "actual_provider_authenticated": false,
+  "compiled_correspondence_complete": false,
+  "proof_acceptance": false,
+  "runtime_acceptance": false,
+  "full_port_complete": false
+}
