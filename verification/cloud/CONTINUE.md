@@ -43,9 +43,16 @@ with the explicit old failed-auditor three-part dependency, whose bytes were
 rehash-verified. Standalone full prior evidence closure remains false. The new historical union is236 leaders/20 controls. The earlier
 precommand activation refusal804e7a is preserved separately and spawned no job.
 Both consumed decoder/archive activations must remain immutable.
-V8 finite byte selection is in progress; a fixed Python executable alias exposed
-a pure snapshot-adapter mismatch. Preserve the source counterexample and repair
-that adapter without changing the V6/V8 predicates or canonical input-map rules. Any
+The fixed Python alias adapter is source-cleared in materializer V3 (root
+a6435cd8); canonical input-map rules and V6/V8 predicates remain unchanged.
+Actual finite capture4053 authenticated all2808 selected leaves, then full
+preparation refused an omitted historical native log before the second pass.
+Its complete exit1 terminal and first-pass evidence are preserved in commit
+55be0378 and root failure dispositionbfedf2af; no preparation result or gate
+was issued. Corrected selectionV3 (bindingda391aa7, root draft reviewd2b30986,
+commit9f44ea4e) adds that historically pinned194-byte log and24 failed-capture
+controls:2833 leaves/1330047874 bytes. It remains a draft pending full actual
+preparation, a fresh process scan and independent boundary review. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and

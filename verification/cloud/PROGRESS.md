@@ -1735,3 +1735,15 @@ Finite V8 selection draft4b3d9b59 retains2808 canonical inputs, archive72360 and
 Root cleared materializer V3 after164 reproduced author and22 independent alias tests. Only RetainedSnapshot changes: it authenticates the one fixed lexical Python label through canonical pinned bytes and retains lexical observations without adding an alias to Memory/Inputs. Root separately rehashed the real native plan/receipt metadata and confirmed the exact seven-entry canonicalization and unchanged policy; no physical alias or binary was opened. V2's known source incompatibility is recorded as an additive rejection superseding its earlier source clearance.
 
 Root also cleared final-absence V2 after45 reproduced author and25 independent cases. Only three paths and the unsupported global-sort conjunct change; full supplied leader order, exact V6/V8 predicates and raw failure evidence are preserved. No actual preparation or scan has run. Immutable unified-diff blank context lines are retained as evidence. full_port_complete=false.
+
+### 2026-12-10: Preserve refused physical V8 preparation
+
+Capture4053 collected actual exit1 after authenticating all2808 selected leaves
+(1321351301 bytes). Unchanged full V3 preparation exposed a missing historical
+native default log; no second pass, fixed preparation output or compiler gate
+was produced. Rootbfedf2af checks complete tool stdout and all first-pass journal
+rows against the selected map. Evidence is committed55be0378. Corrected binding
+da391aa7 adds the historically pinned194-byte log and24 failed-capture controls,
+for2833 inputs/1330047874 bytes; draft reviewd2b30986 and selection commit9f44ea4e
+do not claim actual complete preparation. All proof requirements remain unchanged
+and `full_port_complete=false`.
