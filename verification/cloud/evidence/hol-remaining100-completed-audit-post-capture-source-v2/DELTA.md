@@ -1,0 +1,7 @@
+# Capture V2 narrow path-domain correction
+
+Frozen V1 is preserved and has not been used. Root's finite declared-input map diagnosis reports exactly one path outside V1's CLOUD/.proof-native domain: the selected Python3.12 executable. The eventual concrete input map retains that descriptor, so the pure post-validator requires its bytes in the capture. This author did not read the runtime diagnosis map or the executable.
+
+V2 permits only /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12, and descriptor()/pin_map() additionally require its exact fixed SHA256 fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7. Wrong digests, neighboring paths, parent aliases, other runtime files and broader /opt paths refuse, even if a fictional root review agrees with the wrong digest. All existing canonical ancestor/no-follow/single-link/identity/bounded stream read and before/after closure checks are unchanged.
+
+Only capture.py path() and descriptor() function ASTs differ from V1; all other helper definitions, including main and FiniteCapture, are byte-AST identical. Module constants add the exact interpreter descriptor and move helper/loader source paths to source-v2. Loader reader/function ASTs and actual-peer API bytes are unchanged; target/helper/loader pins are regenerated. Unused capture binding/output destinations and schema interfaces remain V1 to avoid unrelated operational changes. Source candidate/manifest/freeze are additive V2 records; no actual anchors are filled.
