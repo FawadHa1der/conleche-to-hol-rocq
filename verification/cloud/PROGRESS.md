@@ -1747,3 +1747,16 @@ da391aa7 adds the historically pinned194-byte log and24 failed-capture controls,
 for2833 inputs/1330047874 bytes; draft reviewd2b30986 and selection commit9f44ea4e
 do not claim actual complete preparation. All proof requirements remain unchanged
 and `full_port_complete=false`.
+
+### 2026-12-10: Complete actual finite V8 preparation
+
+Successor77953 collected actual exit0 (91f86e start,7bdbde terminal). Unchanged
+full V3 preparation returned after authenticating all2833 selected inputs, then
+a separate full streaming reread and final identity checks covered every leaf.
+Each pass covers1330047874 bytes. Rootdc76e7ea validates the exact reviewed
+dispatch, complete11-field actual tool collection, both complete journals and
+canonical result/history/map; it does not claim another independent physical
+reread or current process absence. Commit48b1fe16 preserves all actual evidence.
+Final absence, independent boundary review and source-reviewed exclusive gate
+materialization remain pending. No compiler gate, new mathematical acceptance
+or full-port completion is claimed.

@@ -24,8 +24,11 @@ Cloud V8 compiler scheduling remains pending. Actual capture4053 authenticated
 2808 selected files, but complete preparation refused an omitted historical
 native log; its exit1 terminal and evidence are retained. Corrected selectionV3
 has2833 files/1330047874 bytes, including that194-byte log and the failed-capture
-controls. No compiler gate or new proof acceptance follows from this selection.
-Root record: `cloud/persistent-string-promotion-boundary-preparation-failure-root-disposition-v1.json`.
+controls. Successor capture77953 collected exit0 after unchanged full preparation,
+both complete physical passes and final identity checks. Root acceptance is
+`cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v1.json`.
+Fresh absence, independent boundary review and compiler admission remain pending;
+no compiler gate or new mathematical proof acceptance is claimed.
 
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.
 

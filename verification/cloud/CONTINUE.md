@@ -51,8 +51,12 @@ Its complete exit1 terminal and first-pass evidence are preserved in commit
 55be0378 and root failure dispositionbfedf2af; no preparation result or gate
 was issued. Corrected selectionV3 (bindingda391aa7, root draft reviewd2b30986,
 commit9f44ea4e) adds that historically pinned194-byte log and24 failed-capture
-controls:2833 leaves/1330047874 bytes. It remains a draft pending full actual
-preparation, a fresh process scan and independent boundary review. Any
+controls:2833 leaves/1330047874 bytes. Actual capture77953 then collected exit0:
+unchanged full V3 preparation, both complete physical passes and final identities
+passed. Root actual acceptance dc76e7ea and commit48b1fe16 retain the exact
+2834-entry prepared map (including generated history),236 leaders and20 controls.
+Fresh process absence, independent actual boundary review and one-shot compiler
+admission remain pending; no gate is issued. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and
