@@ -1,0 +1,29 @@
+"""Freeze generation-only collector source and retained predecessor source evidence."""
+import hashlib,json
+from pathlib import Path
+C=Path('/workspace/conleche-to-hol-rocq/verification/cloud');E=C/'evidence';H=E/'persistent-string-promotion-final-absence-source-v3';OLD=E/'persistent-string-promotion-final-absence-source-v2';pins={}
+def read(p,d=None):
+ assert p.is_file()and not p.is_symlink()and p.stat().st_size<64*2**20;b=p.read_bytes();h=hashlib.sha256(b).hexdigest()
+ if d is not None:assert h==d,(p,h,d)
+ pins[str(p)]=h;return b
+
+def ref(p):return {'path':str(p),'sha256':pins[str(p)]}
+def save(p,value):
+ b=(json.dumps(value,sort_keys=True,indent=2)+'\n').encode();p.open('xb').write(b);return {'path':str(p),'sha256':hashlib.sha256(b).hexdigest()}
+root_review=C/'persistent-string-promotion-final-absence-root-source-review-v2.json';root=json.loads(read(root_review,'ada460681415e7cdc89859c59371114a9ce60cdd4d7b8c25b6d92305d520647a'))
+assert root['source_review_passed']is True and root['blocking_findings']==[]and root['proof_acceptance']is False and root['full_port_complete']is False
+# This exact root-source map retains V1 ordering refusal and all V2 source-only evidence. No nested runtime labels are followed.
+for p,d in root['checked_files'].items():read(Path(p),d)
+for p,d in [(OLD/'collector.py','423b0228894163350559e8e8160626582ed82ccd6caeae52696c9f31e00559ac'),(OLD/'manifest.json','f7226f722cf0c3add9070cd84ebe25bb1e5849d8fd730148ab5e9512ffd470ce'),(OLD/'freeze.json','879202b10830c36cbf8e4f757c75a7c4f9edff620434fd585130c5f4275f90b1'),(C/'persistent-string-promotion-final-absence-independent-source-review-v2.json','60659b87baa8b7931923081b14e4f6e7e6b8ece018421aec17028713c2dff57f'),(E/'persistent-string-promotion-final-absence-root-launch-v1/UNISSUED-HOLD.json','06e868b522da0f0196e67a60cc60fb7b16ca135f29dac263d50893477c278435'),(E/'hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py','35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3')]:read(p,d)
+source=read(H/'collector.py','79a99e9ce7cc32608148042bb069d8728119a59d1dae9741115fdbab8b954f8a');ns={'__name__':'_source_freeze_only'};exec(compile(source,str(H/'collector.py'),'exec'),ns)
+for p,d in ns['SOURCE_PINS'].items():read(Path(p),d)
+for p in sorted(H.iterdir()):read(p)
+original=json.loads((H/'fictional-results.json').read_text());extra=json.loads((H/'successor-path-results.json').read_text());assert (original['total'],original['positive'],original['refusal'])==(45,9,36)and extra['count']==13 and extra['inherited_fictional_cases_reproduced']==45
+assert original['actual_process_scan']is False and extra['actual_scan']is False
+terminal=json.loads((H/'terminal-collection-contract.json').read_text());assert len(terminal['collection_fields'])==len(set(terminal['collection_fields']))==11 and terminal['collection_schema']=='persistent_string_promotion_final_absence_actual_tool_terminal_collection_v1'
+assert terminal['collection_path']==str(E/'persistent-string-promotion-final-absence-root-launch-v2/tool-terminal-collection.json')
+manifest=save(H/'manifest.json',{'schema':'persistent_string_promotion_final_absence_source_manifest_v3','checked_files':dict(sorted(pins.items())),'file_count':len(pins),'inherited_fictional_check_count':45,'successor_path_check_count':13,'unchanged_function_count':10,'changed_assignment_count':7,'all_predicates_and_actual_schemas_unchanged':True,'actual_process_scan':False,'actual_prepared_or_activation_reads':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+freeze=save(H/'freeze.json',{'schema':'persistent_string_promotion_final_absence_source_freeze_v3','manifest':manifest,'source':ref(H/'collector.py'),'baseline_source':ref(OLD/'collector.py'),'baseline_root_source_review':ref(root_review),'inherited_fictional_check_count':45,'successor_path_check_count':13,'actual_process_scan':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+candidate=save(C/'persistent-string-promotion-final-absence-source-candidate-v3.json',{'schema':'persistent_string_promotion_final_absence_source_candidate_v3','scope':'path-only successor for bindings-v9 and exclusive final-absence-v2 preserving all existing actual schemas and validators','source':ref(H/'collector.py'),'contract':ref(H/'CONTRACT.md'),'manifest':manifest,'freeze':freeze,'baseline_source':ref(OLD/'collector.py'),'baseline_root_source_review':ref(root_review),'command_template':ref(H/'command-template.json'),'root_disposition_template':ref(H/'root-disposition-template.json'),'terminal_collection_contract':ref(H/'terminal-collection-contract.json'),'prepared_result_field_count':14,'root_disposition_field_count':10,'raw_scan_field_count':7,'absence_projection_field_count':13,'actual_tool_collection_field_count':11,'inherited_fictional_check_count':45,'successor_path_check_count':13,'expected_leaders':236,'expected_controls':20,'root_actual_full_preparation_acceptance_required':True,'independent_source_review':None,'root_source_review':None,'actual_prepared_result':None,'actual_root_activation':None,'actual_command_request':None,'actual_scan':None,'actual_terminal_collection':None,'ready':False,'execution_authorization':False,'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False})
+for p,d in pins.items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==d
+print(json.dumps({'candidate':candidate,'manifest':manifest,'freeze':freeze,'source':ref(H/'collector.py'),'contract':ref(H/'CONTRACT.md'),'command_template':ref(H/'command-template.json'),'root_disposition_template':ref(H/'root-disposition-template.json'),'terminal_collection_contract':ref(H/'terminal-collection-contract.json'),'checked_file_count':len(pins),'inherited_fictional_checks':45,'successor_path_checks':13,'actual_scan':False,'proof_acceptance':False,'full_port_complete':False},sort_keys=True))
