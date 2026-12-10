@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'persistent-string-promotion-boundary-builder-source-v5';P=E/'persistent-string-promotion-boundary-builder-independent-source-v5'\nb=(H/'manifest.json').read_bytes();assert hashlib.sha256(b).hexdigest()=='0df756738b3feaf5a240d2934e5b10e776e601d5a8792a34d17c15aaa557abec';manifest=json.loads(b)\np=H/'test-final-source.py';raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==manifest['checked_files'][str(p)]\ntext=raw.decode();old=\"(H/'final-source-test-results.json').open('x')\";new=\"__import__('pathlib').Path(\"+repr(str(P/'reproduced-selector-results.json'))+\").open('x')\";assert text.count(old)==1\nexec(compile(text.replace(old,new),str(p),'exec'),{'__name__':'_independent_final_selector_reproduction'})\na=(H/'final-source-test-results.json').read_bytes();b=(P/'reproduced-selector-results.json').read_bytes();assert a==b\nprint(json.dumps({'byte_identical':True,'result_sha256':hashlib.sha256(b).hexdigest(),'proof_acceptance':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2000
+  },
+  "result": {
+    "chunk_id": "7dc3da",
+    "wall_time_seconds": 0.097843232,
+    "exit_code": 0,
+    "original_token_count": 83,
+    "output": "{\"actual_prepare_or_materialize_called\": false, \"checked_source_files\": 10, \"full_port_complete\": false, \"proof_acceptance\": false, \"source_selector_passed\": true}\n{\"byte_identical\": true, \"full_port_complete\": false, \"proof_acceptance\": false, \"result_sha256\": \"6c2796297e2202b01cb20927dc1d497bbaa1073e87bb44304e3264722caa6ae4\"}\n"
+  }
+}
+

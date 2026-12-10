@@ -1941,3 +1941,11 @@ exact collection descriptor. V5 final materializer fills only the two issued
 source review descriptors; actual capture, fresh absence, independent boundary,
 new one-shot dispatch and the full694 recursive audit remain pending. No
 mathematical endpoint or completion flag advanced.
+
+V5 final materializer43efb916 is separately peer/root cleared
+(edbfbac5/da66045b). Only the two source-review hashes differ from its reviewed
+draft; all31 functions/classes and every byte outside SOURCES are identical.
+Root checked41 source/control files. Null-session failed archive preservation
+is independently reviewed in63bbf884 (23 metadata checks) and root disposition
+7000d5d7; null remains null and success46479 is linked by exact collection.
+Fresh finite input selection and actual physical capture remain pending.
