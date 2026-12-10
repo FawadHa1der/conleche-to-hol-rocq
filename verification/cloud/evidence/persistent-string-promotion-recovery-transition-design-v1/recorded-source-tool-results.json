@@ -1,0 +1,50 @@
+{
+  "actual_proof_job_started": false,
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "record_kind": "tool_results_transcribed_from_this_thread",
+  "records": [
+    {
+      "chunk_id": "12877f",
+      "command_description": "inline source-only harness; copy import was not preloaded",
+      "command_is_verbatim": false,
+      "exit_code": 1,
+      "failure": "RuntimeError: prohibited source-design file access: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/__pycache__/copy.cpython-312.pyc",
+      "failure_read_was_blocked": true,
+      "label": "initial_isolated_synthetic_harness",
+      "tests_started": false,
+      "tool": "exec_command",
+      "wall_time_seconds": 3.6618e-05
+    },
+    {
+      "chunk_id": "abd20f",
+      "command": "python -I -B verification/cloud/evidence/persistent-string-promotion-recovery-transition-design-v1/run_synthetic_tests.py",
+      "exit_code": 0,
+      "label": "corrected_synthetic_harness",
+      "output": "{\"status\": \"synthetic_design_checks_passed\", \"positives\": 3, \"negatives\": 76, \"model_sha256\": \"231afd32ee89d95d084d4b59b33fe57bd276df8393534fc0df4d35246a05dcaa\", \"results_sha256\": \"1d75f17647d703dca4a98f6aa37758de33fdf726431f2266d980b4dd336543cd\", \"source_read_count\": 2, \"prohibited_access_count\": 0, \"compilation_authorized\": false}\n",
+      "tool": "exec_command",
+      "wall_time_seconds": 0.236256799
+    },
+    {
+      "actual_packet_files_created": false,
+      "chunk_id": "5ee656",
+      "command": "python -I -B verification/cloud/evidence/persistent-string-promotion-recovery-transition-design-v1/prepare_source_packet.py",
+      "exit_code": 1,
+      "failure": "AssertionError: assumed receipt status ok; actual retained status command_passed_not_proof_accepted",
+      "label": "initial_finite_source_check",
+      "source_snapshot": "prepare_source_packet.before-status-correction.py",
+      "tool": "exec_command",
+      "wall_time_seconds": 3.566e-05
+    },
+    {
+      "chunk_id": "55c40f",
+      "command": "python -I -B verification/cloud/evidence/persistent-string-promotion-recovery-transition-design-v1/prepare_source_packet.py",
+      "exit_code": 0,
+      "label": "corrected_finite_source_check",
+      "output": "{\"status\": \"inert_design_packet_created\", \"checked_repository_inputs\": 24, \"future_actual_anchors_null\": 18, \"actual_gate_created\": false, \"compilation_authorized\": false, \"full_port_complete\": false}\n",
+      "tool": "exec_command",
+      "wall_time_seconds": 0.043328488
+    }
+  ],
+  "schema": "source_design_recorded_tool_results_v1"
+}
