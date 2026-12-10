@@ -1,0 +1,68 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v8.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v9.py
+@@ -772,9 +772,43 @@
+ 
+ 
+ 
++"""Shared pure accounting predicate; Snapshot retains all physical observations."""
++V9_PYTHON_ALIAS='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3'
++V9_PYTHON_CANONICAL='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'
++V9_PYTHON_SHA='fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'
++
++def v9_validate_observed_input_closure(snapshot, canonical_gate, input_refs):
++    """Account for the one historical alias without rewriting observed or input maps.
++
++    Actual callers supply the real Snapshot: bind/paths and later finish retain
++    lexical, target, ancestor and file identity checks. A retained pure caller
++    models those labels only and makes no physical identity observation claim.
++    """
++    require(type(snapshot.files) is dict and type(input_refs) is dict,'complete observed and input maps')
++    observed=dict(snapshot.files)
++    for path,digest in observed.items():
++        require(type(path) is str and Path(path).is_absolute() and str(Path(path))==path
++                and '..' not in Path(path).parts,'canonical observed input spelling')
++        if path==str(canonical_gate):
++            continue  # Existing gate-file exception; the gate must not hash itself.
++        lexical,resolved=snapshot.bind(path)
++        require(str(lexical)==path,'observed lexical binding changed')
++        accounted=path
++        if path==V9_PYTHON_ALIAS:
++            require(str(resolved)==V9_PYTHON_CANONICAL and digest==V9_PYTHON_SHA
++                    and observed.get(V9_PYTHON_CANONICAL)==V9_PYTHON_SHA
++                    and input_refs.get(V9_PYTHON_CANONICAL)==V9_PYTHON_SHA
++                    and V9_PYTHON_ALIAS not in input_refs,'fixed Python alias target/hash/canonical pin')
++            accounted=V9_PYTHON_CANONICAL
++        else:
++            require(str(resolved)==path,'unrecognized observed input alias')
++        require(input_refs.get(accounted)==digest,
++                'V9 finite map omits preimport, source, recipe or replayed historical input: '+path)
++
++
+ # Additive fragment after every unchanged V6 definition and before the V7 footer.
+-V7_PLAN = CLOUD / 'persistent-string-promotion-launcher-candidate-v8.json'
+-V7_PLAN_SHA = '9bb68ebb603d93eaadebe1cb4c3ae7f4e996cbb89add10adff0863ee64e0645e'
++V7_PLAN = CLOUD / 'persistent-string-promotion-launcher-candidate-v9.json'
++V7_PLAN_SHA = '831a1f7c4a006b1d4154106467646d20b210e4f4c0cf235d60b64c6640296a4a'
+ 
+ 
+ def v7_checked_frame(gate_path, gate_sha):
+@@ -789,7 +823,7 @@
+ def preflight_v7(snapshot,linux_job,gate_path,gate_sha):
+     frame=v7_checked_frame(gate_path,gate_sha)
+     v7plan=snapshot.json(V7_PLAN,V7_PLAN_SHA)
+-    require(v7plan['schema']=='persistent_string_promotion_recovery_source_plan_v8' and
++    require(v7plan['schema']=='persistent_string_promotion_recovery_source_plan_v9' and
+             same_json(v7plan['base_plan'],{'path':str(PLAN),'sha256':PLAN_SHA}),'V7 source plan/base binding')
+     for key in ('execution_authorization','compiler_launch_authorized','proof_acceptance','full_port_complete'):
+         require(v7plan[key] is False,'source plan cannot grant actual authority')
+@@ -816,9 +850,7 @@
+     for key,value in expected.items():require(same_json(gate[key],value),'V7 selected code differs: '+key)
+     require(gate['launcher']['path']==str(Path(__file__).absolute()),'V7 running outer path differs')
+     require(type(gate['input_refs']) is dict,'complete explicit V7 input map')
+-    for path,digest in snapshot.files.items():
+-        require(path==str(canonical) or gate['input_refs'].get(path)==digest,
+-                'V7 finite map omits preimport, source, recipe or replayed historical input: '+path)
++    v9_validate_observed_input_closure(snapshot, canonical, gate['input_refs'])
+     result=frame['modules']['recovery']['validate'](snapshot,frame['bound'],gate,{'path':str(canonical),'sha256':gate_sha},
+                                                    v7plan,plan,previous,globals(),frame['modules'])
+     memory=linux_job.memory_sample();require(type(memory['effective_headroom_bytes']) is int and memory['effective_headroom_bytes']>=11*1024**3,'actual headroom below11GiB')
