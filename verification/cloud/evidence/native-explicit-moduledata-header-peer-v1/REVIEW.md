@@ -1,0 +1,9 @@
+# ModuleData header negative source review
+
+The reviewed original draft is preserved at `reviewed-ModuleDataHeader.lean`, SHA256 `31ce8e5187ee8753fc498ae5e3f0e05fae623a06e18b7cf00ff75286054f8e0d`.
+
+Blocking issue: three bare `Name` annotations occur under `ConLeche.NativeExplicitAuditV1.ModuleDataHeader`. The imported checker already defines `ConLeche.Name`. Retained `Lean.ResolveName` first searches enclosing namespaces and returns a hit before considering `open Lean`. Therefore the field of ImportView is checker Name, while `Lean.Import.module` is Lean.Name, and the projection has a type mismatch. Qualify the field and both moduleParts annotations as `_root_.Lean.Name`. This is a concrete source mismatch derived from the resolver; no compiler reproduction was authorized.
+
+After that correction, no second concrete defect was found in the bounded review. Import roundtrip and injectivity proofs reduce the exact four-field structure; list projection preserves order, duplicates, append, and count; ModuleData header projection preserves exactly status and ordered imports. Manual JSON review matches provider_plan v2: nonempty structural string components, at most 128, each 1–255 UTF-8 bytes, no NUL/dot/slash/backslash, no numeric or empty anonymous Name; at most 16,384 ordered import occurrences and exact keys/flags. The typed projection is not a file decoder or authentication mechanism.
+
+All Lean proof/tactic validity remains unelaborated. JSON injectivity and formal agreement with the Python validator are not proved here. Actual decoder bytes, runtime/providers, compiled primitives, and resource/serialization admission remain open. No source candidate, proof, native correspondence, or full completion is cleared. Failed guessed-path reads are recorded in review.json; conclusions use successful retained-source reads.

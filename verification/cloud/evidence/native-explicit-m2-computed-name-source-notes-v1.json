@@ -1,0 +1,62 @@
+{
+  "actual_native_correspondence": false,
+  "computed_field_source_instantiation": [
+    "Name has no parameters or indices and constructors anonymous, str(pre : Name)(s : String), num(pre : Name)(n : Nat). Its one computed field is hashData : Name \u2192 UInt64.",
+    "Retained ComputedFields.isScalarField tests original constructor.numFields == 0. Thus source instantiation omits the computed value from anonymous and prefixes one hashData value before the two logical fields for str and num.",
+    "mkImplType constructs ConLeche.Name._impl with constructor names ConLeche.Name.anonymous._impl, ConLeche.Name.str._impl, ConLeche.Name.num._impl. Its field binder types come from the original telescope; recursive field values continue to cross the unsafe representation cast. This is algorithm instantiation, not an observed generated declaration.",
+    "overrideConstructors constructs original ctor._override by computing each cache from the original constructor term, then calling ctor._impl with computed fields before original fields and unsafe-casting back; setImplementedBy installs this replacement.",
+    "overrideComputedFields returns the computed logical value for the scalar constructor and the stored cache binder for non-scalar constructors; overrideCasesOn discards cache binders before invoking original minor premises and uses unsafe casts.",
+    "The source binder ordering does not establish generated IR/C pointer versus scalar field ordering or any byte offset. No physical layout or live object representation is authenticated."
+  ],
+  "elaboration_tested": false,
+  "finding": "The next Name representation theorem must follow ConLeche.Name computed-field constructor/accessor/cases overrides; official Lean.Name C code is not itself a binding for this callsite.",
+  "full_port_complete": false,
+  "generated_layout_observed": false,
+  "next_mathematical_obligations": [
+    "A functional decoding relation for selected generated ConLeche.Name implementation values to actual source ConLeche.Name, including unsafe recursive casts, String and Nat payload representations.",
+    "Constructor preservation of the representation and stored hashData invariant; accessor and casesOn simulation for those represented values.",
+    "Actual pointer equality preserves that decoding in a fixed live heap, hence runtime pointer equality implies source Name equality at the specific shortcut callsite.",
+    "Compiled hash comparison and structural fallback correspond to the source guard, then connect csimp/implemented_by callsite selection and generated/native execution."
+  ],
+  "official_runtime_distinction": "Retained official object.cpp lean_name_eq compares pointer identity, scalar status, hash, constructor tags and String/Nat limbs for upstream runtime Name. No inspected source installs this function as the ConLeche.Name comparison; upstream shape comments are not callsite evidence.",
+  "pins": {
+    "verification/cloud/evidence/lean-runtime-hash-sources-v1/conagua/src/runtime/object.cpp": {
+      "bytes": 103403,
+      "sha256": "0f94af9a28242f8f83fac12b02367e3b6e39bf0ecb97b0b4738c1ef15660ee62"
+    },
+    "verification/cloud/evidence/lean-runtime-hash-sources-v1/conleche/src/runtime/object.cpp": {
+      "bytes": 103506,
+      "sha256": "1dba3476a698ab05f8f0a56c323487755790675046e90219218cb9727658ead4"
+    },
+    "verification/cloud/evidence/lean-runtime-hash-sources-v1/distribution-commit-anchors.json": {
+      "bytes": 1176,
+      "sha256": "cd1082b54162d694c137fc02bee16de01bd28264d6c729a6040da1e2e18635a8"
+    },
+    "verification/cloud/evidence/lean-runtime-hash-sources-v1/root-source-review.json": {
+      "bytes": 17950,
+      "sha256": "ef91eb2a4bd9ed10ac9c2359b7fd91d1c72cbd0a3a879416ad29559fbf68c0fb"
+    },
+    "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Kernel/Name.lean": {
+      "bytes": 10045,
+      "sha256": "7492bff18b6be8e218b1bb3b3149c2976bf88af0c48384aa68f47b3a8f3f87b5"
+    },
+    "verification/cloud/evidence/native-explicit-m2-semantic-gap-peer-v1/review.json": {
+      "bytes": 6387,
+      "sha256": "01eacd4dab98b205f4d3d867b2ce348ab869f705075665c78eecec8850c6ebf3"
+    },
+    "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Util.lean": {
+      "bytes": 6986,
+      "sha256": "27f1423d33ffa76dfbc9f758b359f8ddd70f2fdb77c3a326c7c527c3e7df0016"
+    },
+    "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/ComputedFields.lean": {
+      "bytes": 10685,
+      "sha256": "a4a9b6b03c1950d3f2a805cb8af786c2cf70faec3e3a46e26203244f32f6846a"
+    }
+  },
+  "pointer_endpoint": "Name.beqPtr applies generic ConLeche.withPtrEq to actual ConLeche.Name values. The logical proof reduces to k(); selected Init.Util.withPtrEqUnsafe uses if ptrEq a b then true else k() and explicitly requires type-specific pointer-equality safety.",
+  "proof_complete": false,
+  "schema": "native_explicit_m2_computed_name_source_notes_v1",
+  "scope": "Finite retained source inspection only; no actual generated declaration, compiler, runtime, process, archive or installed toolchain read",
+  "source_candidate_ready": false,
+  "why_no_abstract_proof_added": "A decoder-functionality premise or assumed pointer-safety premise would restate the missing actual representation obligation. The separate E7 typed ModuleData projection advances a concrete source boundary without asserting this native relation."
+}

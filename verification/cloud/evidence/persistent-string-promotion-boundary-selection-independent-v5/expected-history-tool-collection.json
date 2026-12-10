@@ -1,0 +1,19 @@
+{
+  "derivation": {
+    "request": {
+      "cmd": "python3 - <<'PY'\nimport datetime,hashlib,json\nfrom pathlib import Path\nR=Path('/workspace/conleche-to-hol-rocq'); C=R/'verification/cloud'; E=C/'evidence'; H=E/'persistent-string-promotion-boundary-selection-independent-v5'\nchecked={}\ndef read(p,h):\n b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==h;checked[str(p)]=h;return json.loads(b)\ncensus=read(E/'persistent-string-promotion-generation4-preservation-source-v1/metadata-census.json','81eaf472861597f04e1d1d409d8c3bf207665f84086fbee699251659ab7e8f80')\nold=read(E/'persistent-string-promotion-boundary-selection-v4/boundary-bindings.draft.json','f77f22a5a8704e08cb94147db6ff266827e0956edeef939d654d55c0e98dd284')\nfailure=read(C/'persistent-string-promotion-generation4-preservation-attempt01-root-failure-v1.json','1d8a6f85ac59f4156016309cbe2c7aec9c4cc6f5459d4a9bfafc1b544fb6b0c5')\nclarification=read(C/'persistent-string-promotion-v4-failure-root-metadata-clarification-v1.json','fd6562a9e19394f5da1eafb2ca149e58bf8899bd3a64d484db1a556aeb7f1362')\ndetails=read(E/'persistent-string-promotion-generation4-preservation-independent-actual-v1/review-details.json','771c2d36cd0d5ce19ce159e7c637db47031cfb25302a5589cf21c63fbb7060fe')\nleaders=census['prior_leaders']+[x['leader']for x in census['commands']]+[failure['worker_leader'],details['new_worker_leader']]\nassert len(leaders)==351 and len({(x['pid'],x['start_ticks'])for x in leaders})==351\ncontrols=sorted(set(old['all_known_control_pids']+[81687,81689,81690,81691,81694]+[x['pid']for x in failure['additional_control_rows']]+[x['pid']for x in details['new_control_rows']]))\nassert len(controls)==33 and 599 not in controls\nrefs=[{'path':x['path'],'sha256':x['sha256']}for x in census['commands']]+[{'path':'/workspace/.proof-native/persistent-string-promotion-generation4-preservation-jobs-v1/20261210T224930-4733c095511241528c9d66ccad12284b/receipt.json','sha256':'7913e021c483272f29a7fd9a73386cf668c54eb3c5105319853a95a861ddebd9'},details['receipt']]\nassert len(refs)==115 and len({x['path']for x in refs})==115\nH.mkdir(exist_ok=True)\no={'schema':'persistent_string_promotion_v5_selection_independent_expected_history_v1','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Metadata-derived expected joins only; no selection acceptance, preparation, current absence, resource measurement, payload read or proof job.','expected_leaders':leaders,'expected_leader_count':351,'expected_all_known_control_pids':controls,'expected_control_count':33,'expected_new_receipts':refs,'expected_new_receipt_count':115,'source_metadata_checked_files':checked,'proof_acceptance':False,'full_port_complete':False}\np=H/'expected-history.json';b=(json.dumps(o,sort_keys=True,indent=2)+'\\n').encode()\nwith p.open('xb')as f:f.write(b)\nprint(json.dumps({'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'leaders':351,'controls':33,'new_receipts':115}))\nPY",
+      "max_output_tokens": 1500,
+      "workdir": "/workspace/conleche-to-hol-rocq"
+    },
+    "result": {
+      "chunk_id": "bd18eb",
+      "exit_code": 0,
+      "original_token_count": 72,
+      "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-independent-v5/expected-history.json\", \"sha256\": \"92eda529805794a362eec5cff34d6aa9d0919cb636030b04733a4d6377291d5a\", \"leaders\": 351, \"controls\": 33, \"new_receipts\": 115}\n",
+      "wall_time_seconds": 3.834e-05
+    }
+  },
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "schema": "persistent_string_promotion_v5_independent_expected_history_tool_collection_v1"
+}

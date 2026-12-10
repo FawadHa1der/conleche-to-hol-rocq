@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\nbase=Path('verification/cloud/evidence'); old=base/'native-explicit-moduledata-header-source-v1'; new=base/'native-explicit-moduledata-header-source-v2'; new.mkdir(exist_ok=False)\ns=(old/'ModuleDataHeader.lean').read_text()\ns=s.replace('It projects the typed ModuleData returned by the retained Lean decoder;\\n   authentication of that decoder and its original bytes remains external.', 'It is designed to project a typed Lean.ModuleData value. The value can be\\n   caller-constructed; tying it to a retained decoder result and original\\n   file bytes remains an external, unsatisfied authentication obligation.')\ns=s.replace('open Lean\\n','')\nfor name in ('Name','Import','ModuleData','Json'):\n    # Qualified runtime-interface types also prevent enclosing namespace shadowing.\n    s=re.sub(r'(?<![\\w.])'+name+r'\\b', '_root_.Lean.'+name, s)\nwith(new/'ModuleDataHeader.lean').open('x')as out:out.write(s)\nt=(old/'check_model.py').read_text()\nt=t.replace(\"r'\\\\b(sorry|admit|axiom|unsafe|partial|native_decide)\\\\b|\\\\bIO\\\\.|#eval|\\\\bimport\\\\s',without_comments\", \"r'\\\\b(sorry|admit|axiom|unsafe|partial|native_decide)\\\\b|\\\\bIO\\\\.|#eval|^\\\\s*import\\\\b',without_comments,re.M\")\nt=t.replace('value : ModuleData\\\\) : Except String Json', 'value : _root_\\\\.Lean\\\\.ModuleData\\\\) : Except String _root_\\\\.Lean\\\\.Json')\nt=t.replace(\"'module : Name'in text\", \"'module : _root_.Lean.Name'in text\")\nt=t.replace(\"'all declared proofs present',len(theorems)==20\", \"'all declared proofs present',len(theorems)==20\")\nt=t.replace('native_explicit_moduledata_header_source_model_checks_v1','native_explicit_moduledata_header_source_model_checks_v2')\nwith(new/'check_model.py').open('x')as out:out.write(t)\nprint('Created additive V2 source and model checker; V1 source/checker unchanged.')\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "result": {
+    "chunk_id": "28e349",
+    "wall_time_seconds": 0.000050987,
+    "exit_code": 0,
+    "original_token_count": 19,
+    "output": "Created additive V2 source and model checker; V1 source/checker unchanged.\n"
+  }
+}

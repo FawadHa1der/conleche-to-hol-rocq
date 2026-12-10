@@ -1,0 +1,106 @@
+{
+  "blocking_findings": [
+    {
+      "classification": "concrete source elaboration mismatch; compiler reproduction intentionally not performed",
+      "evidence": "Retained Lean/ResolveName.lean resolveUsingNamespace lines 145-151 and resolveGlobalName lines 194-219 return enclosing namespace hits before resolveOpenDecls. Imported ConLeche/Kernel/Name.lean defines ConLeche.Name. Lean.Setup defines Import.module : Lean.Name.",
+      "finding": "Bare Name inside namespace ConLeche.NativeExplicitAuditV1.ModuleDataHeader resolves to enclosing ConLeche.Name before open Lean. Thus ImportView.module has checker Name type while Lean.Import.module has Lean.Name type; projectImport cannot satisfy this field endpoint. modulePartsAux/moduleParts use the same wrong annotation.",
+      "id": "namespace-Name-shadowing",
+      "recommended_change": "Qualify all three Name annotations as _root_.Lean.Name (and preferably qualify Lean.Import/ModuleData/Json for endpoint clarity). Preserve this negative snapshot and independently review additive successor.",
+      "source_lines": [
+        10,
+        118,
+        129
+      ]
+    }
+  ],
+  "elaboration_tested": false,
+  "failed_read_attempts": [
+    {
+      "detail": "Two initial guessed selected-nightly Lean/Setup.lean and Lean/Environment.lean paths did not exist; corrected to retained native-tool-observer-interface sources.",
+      "tool_chunk": "665783"
+    },
+    {
+      "detail": "Guessed selected-nightly Init/Data/String/Basic.lean and Defs.lean paths did not exist; corrected to retained E7 source-capture-v3.",
+      "tool_chunk": "0150c4"
+    },
+    {
+      "detail": "Guessed theorem-codec-source-v1/Codec.lean did not exist; no conclusion based on it.",
+      "tool_chunk": "74c909"
+    },
+    {
+      "detail": "One guessed native-tool-observer-interface Lean/ResolveName.lean path did not exist; successful E7 v3 resolver source was read independently. Output also truncated unrelated String hits; bounded later excerpts used.",
+      "tool_chunk": "aa89e6"
+    }
+  ],
+  "full_port_complete": false,
+  "native_correspondence_complete": false,
+  "nonblocking_findings": [
+    "Import has exactly module, importAll, isExported, isMeta; project/restore cover all four fields.",
+    "The two roundtrip proofs by cases/rfl and injectivity via congrArg are sound by source reasoning after endpoint qualification.",
+    "Recursive list projections preserve list order and duplicates; length/append proofs use direct constructor reduction, not hidden equality assumptions.",
+    "ModuleData projection intentionally retains exactly isModule and imports.toList, with no claim to recover constants or extension entries.",
+    "modulePartsAux prepends components while descending prefixes, giving original root-to-leaf order; 128 components succeed at anonymous with zero fuel, a 129th str fails. Numeric and anonymous-only names fail.",
+    "validComponent requires positive UTF-8 byte size at most 255, rejects scalar 0/46/47/92. Retained String.foldl signature supports the dot call. This matches provider-plan v2 module_name restrictions; no ASCII-only restriction is introduced.",
+    "headerJson permits exactly 16384 import occurrences and preserves exact four import keys plus two header keys. Empty imports remain valid.",
+    "No new read/IO/compiler/print operation appears in the inspected fragment. Typed ModuleData projection itself authenticates no original bytes or decoder."
+  ],
+  "pins": [
+    {
+      "bytes": 7279,
+      "path": "verification/cloud/evidence/native-explicit-moduledata-header-peer-v1/reviewed-ModuleDataHeader.lean",
+      "sha256": "31ce8e5187ee8753fc498ae5e3f0e05fae623a06e18b7cf00ff75286054f8e0d"
+    },
+    {
+      "bytes": 7655,
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Setup.lean",
+      "sha256": "eff05a30636e084ecf7c52e4019a1f5497d48b5b023b73f0e979abde91d419a5"
+    },
+    {
+      "bytes": 157148,
+      "path": "verification/cloud/evidence/native-tool-observer-interface-v1/sources/conagua/Lean/Environment.lean",
+      "sha256": "e7b97a029388b84c3f69c58e8df9e30064415e34a863781e1843e8c6c15e0e8f"
+    },
+    {
+      "bytes": 30418,
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Lean/ResolveName.lean",
+      "sha256": "084b3d6ba6390ee578418811999c11e1ac3329a8df7b33bef48526752fe68e8a"
+    },
+    {
+      "bytes": 17208,
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Init/Data/String/Iterate.lean",
+      "sha256": "a31a38318e1bda9493819d72bc48294414ad37c6269a676120b66524088130ba"
+    },
+    {
+      "bytes": 24449,
+      "path": "verification/cloud/evidence/native-explicit-e7-source-capture-v3/sources/nightly/Init/Data/String/Defs.lean",
+      "sha256": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8"
+    },
+    {
+      "bytes": 242111,
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Prelude.lean",
+      "sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97"
+    },
+    {
+      "bytes": 10045,
+      "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Kernel/Name.lean",
+      "sha256": "7492bff18b6be8e218b1bb3b3149c2976bf88af0c48384aa68f47b3a8f3f87b5"
+    },
+    {
+      "bytes": 1509,
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/NativeExplicitAuditV1.lean",
+      "sha256": "4401163bf7ed70bbb8c67779b12904f225a625d70c482171eb3336227efb1570"
+    },
+    {
+      "bytes": 21854,
+      "path": "verification/cloud/evidence/native-explicit-e7-provider-plan-source-v2/provider_plan.py",
+      "sha256": "d83988cf29e75f08e0b701e4b43ce39832148e4e0d49996c729903f39a552ed2"
+    }
+  ],
+  "proof_complete": false,
+  "proof_scope": "No kernel/elaboration evidence. No theorem currently proves JSON injectivity or correspondence to Python provider_plan; matching conditions were reviewed manually. Actual selected decoder, provider, layout, source-to-compiled behavior, output serialization and bounded execution remain external.",
+  "result": "negative_source_review",
+  "reviewed_source_sha256": "31ce8e5187ee8753fc498ae5e3f0e05fae623a06e18b7cf00ff75286054f8e0d",
+  "schema": "native_explicit_moduledata_header_peer_v1",
+  "scope": "Finite retained source inspection only; no compiler, Lean/Rocq/HOL, runtime, archive, process, Git, or actual provider observation. Original author draft copied unchanged before its repair.",
+  "source_candidate_ready": false
+}

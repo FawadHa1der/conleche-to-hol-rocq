@@ -30,8 +30,11 @@ archive keep original5bad bytes. Next fresh admission must cover351 historical
 groups and33 controls. V10 dispatch source is independently/root cleared
 (peerdf2e67d1, root6b2d6676;886 current source/evidence pins checked). The source
 retains exact old-source provenance and genuine null-session terminal support.
-V5 materializer is also root-cleared (da66045b). New physical capture and
-fresh admission are next.
+V5 materializer is root-cleared (da66045b). The4,282-file/1,432,216,344-byte
+selection is independently/root reviewed (dd94a034/bdd16897). Capture source9e3
+and corrected command template0702 are root-cleared (fbfd750c). The rejected
+argv template8ebf and incorrect positive peer review remain preserved. Actual
+physical capture and fresh admission are next.
 Independent actual archive metadatadcc2ff56 and root disposition44bb7ca4 bind
 the preserved failed35992 generation; neither grants proof/origin acceptance.
 Do not reuse the consumed V9 gate or accepted-origin claims for failed artifacts.

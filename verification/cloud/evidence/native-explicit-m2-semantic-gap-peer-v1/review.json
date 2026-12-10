@@ -1,0 +1,143 @@
+{
+  "elaboration_tested": false,
+  "endpoints": [
+    {
+      "definitions": [
+        "Name.beqPtr",
+        "Name.beqPtr_eq",
+        "Name.beq_eq_beqPtr"
+      ],
+      "file": "Kernel/Name.lean",
+      "gap": "Logical proof unfolds withPtrEq to k(); does not show runtime pointer equality implies source Name equality.",
+      "lines": "57-83"
+    },
+    {
+      "definitions": [
+        "ConLeche.withPtrEq"
+      ],
+      "file": "ConLeche/Util/PtrEq.lean",
+      "gap": "Generic implemented_by points to unsafe primitive. The equality-to-true continuation premise alone does not prove representation injectivity."
+    },
+    {
+      "definitions": [
+        "withPtrEqUnsafe"
+      ],
+      "file": "selected-nightly/Init/Util.lean",
+      "gap": "Runtime branch returns true for pointer equality; selected source explicitly documents erased-data counterexample and per-type requirement.",
+      "lines": "126-158"
+    }
+  ],
+  "finding": "Concrete pointer shortcut representation adapter remains missing after M2 transport.",
+  "full_port_complete": false,
+  "limitations": [
+    "Source inspected but not elaborated",
+    "Inspected-source absence is not a global proof of absence",
+    "M2 record consistency is not theorem provenance or compiled correspondence"
+  ],
+  "native_correspondence_complete": false,
+  "pins": [
+    {
+      "bytes": 8260,
+      "path": "verification/cloud/NATIVE_EXPLICIT_THEOREM_TRANSPORT_M2_SOURCE_V1.md",
+      "sha256": "d1db6f9ac711b8899bab94a17fbe9a2adbd2bf17255c8a39a3df171e4e0c9173"
+    },
+    {
+      "bytes": 8161,
+      "path": "verification/cloud/NATIVE_EXPLICIT_THEOREM_TRANSPORT_M2_INDEPENDENT_REVIEW_V1.md",
+      "sha256": "15d90784f4e2397a99644b5af6efe251eb193411d5758053e2cff8a294eb856a"
+    },
+    {
+      "bytes": 775541,
+      "path": "verification/cloud/native-explicit-theorem-transport-m2-root-source-review-v1.json",
+      "sha256": "a6f35d2a2e454a00f7423d53959cfa262d9ca2bf43d91c996363008ba371f6c1"
+    },
+    {
+      "bytes": 26943,
+      "path": "verification/cloud/NATIVE_EXPLICIT_THEOREM_AUDIT_SOURCE_SPEC_V1.md",
+      "sha256": "051542cf0d846dc0ec7b00d41f20fb58da4bc5e6a13c277d22d6e37d60b72433"
+    },
+    {
+      "bytes": 1509,
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/NativeExplicitAuditV1.lean",
+      "sha256": "4401163bf7ed70bbb8c67779b12904f225a625d70c482171eb3336227efb1570"
+    },
+    {
+      "bytes": 24577,
+      "path": "verification/cloud/evidence/native-explicit-theorem-transport-m2-source-v1/stderr_consumer.py",
+      "sha256": "3095719740803d1fe6353bdeab32d80fea343301d7dccffad92c54c9d76846e4"
+    },
+    {
+      "bytes": 6279,
+      "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/MainTheorem.lean",
+      "sha256": "92929b2954450df89c868ece10a7d66b14c8b50582cf69108dc0e1d7b56e689b"
+    },
+    {
+      "bytes": 2658,
+      "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Util/PtrEq.lean",
+      "sha256": "8300dd0e5c1d2583c56a3002f66faa59c519dc4f25f6dcc58e132fe384005272"
+    },
+    {
+      "bytes": 10045,
+      "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Kernel/Name.lean",
+      "sha256": "7492bff18b6be8e218b1bb3b3149c2976bf88af0c48384aa68f47b3a8f3f87b5"
+    },
+    {
+      "bytes": 6986,
+      "path": "verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Init/Util.lean",
+      "sha256": "27f1423d33ffa76dfbc9f758b359f8ddd70f2fdb77c3a326c7c527c3e7df0016"
+    },
+    {
+      "bytes": 28394,
+      "path": "rocq/Syntax.v",
+      "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+    },
+    {
+      "bytes": 4161,
+      "path": "rocq/SourceCompleteCached.v",
+      "sha256": "367b91d8fe2db632d88255785df19bcf0e619e0df0396967b84958bd739dbf10"
+    },
+    {
+      "bytes": 3052,
+      "path": "rocq/SourceDiagnosticFoundation.v",
+      "sha256": "b6045b27eca7b61a74b7be460c5503cdc974538803d47fa91b13cb18eb1db9ef"
+    },
+    {
+      "bytes": 5408,
+      "path": "rocq/SourceCompleteFast.v",
+      "sha256": "5cdfd71a07a6cd7b3f5684da94df59fdb9c4447a1378a98d05468caccea11f0d"
+    },
+    {
+      "bytes": 4499,
+      "path": "rocq/SourceCompleteFrontend.v",
+      "sha256": "ca503487d6e83d30ab34f4b17fe443a2f8fe665ee767f0f672817125ce2d3a75"
+    },
+    {
+      "bytes": 1766,
+      "path": "rocq/AguaLHeapRepresentation.v",
+      "sha256": "efa2bae91d51d8a3b4e1eac40f2923cd07b07569553b03fc56a819b744d282f9"
+    }
+  ],
+  "proof_complete": false,
+  "proposal_status": "No implementation authorized by this review; sent parent for coordination. No semantic draft created.",
+  "proposed_minimal_adapter": "A Name-only object-graph decoding relation and functionality theorem, yielding same-reference source equality and shortcut correctness against decide equality with explicit stored-hash consistency and fallback premises. Use actual ConLeche.Name endpoints; do not replace with unrelated AguaL arena or Rocq Name byte representation without an additional correspondence.",
+  "remaining": [
+    "Actual source-to-generated computed-field mapping and stored hash invariant",
+    "Actual runtime pointer comparison and heap identity/lifetime binding",
+    "Concrete String/Nat representation decoding",
+    "Compiler/csimp/implemented_by phase and callsite mapping",
+    "All other reachable specializations including Expr and polymorphic OwnerParse.sameB",
+    "Provider, kernel and native/x64 authentication"
+  ],
+  "required_before_actual_adapter": "Find or construct the actual selected Lean runtime layout/tag/String/Nat decoding and heap representation invariant. An abstract decoder functionality lemma alone must not be reported as native correspondence.",
+  "schema": "native_explicit_m2_semantic_gap_peer_v1",
+  "scope": "Finite source review only; no compiler, runtime, kernel, process, archive, or Git observation. No canonical source modifications.",
+  "source_candidate_ready": false,
+  "theorems_already_present": [
+    "ConLeche.model_exists",
+    "ConLeche.no_False_declaration",
+    "ConLeche.NativeExplicitAuditV1.model_exists_checked",
+    "ConLeche.NativeExplicitAuditV1.no_False_declaration_checked",
+    "Rocq SourceCompleteCached.declarations",
+    "Rocq SourceDiagnosticFoundation.model_exists"
+  ]
+}

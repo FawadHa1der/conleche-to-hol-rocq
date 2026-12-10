@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nfrom pathlib import Path\nimport ast,hashlib,json\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'persistent-string-promotion-boundary-preparation-source-v4';P=E/'persistent-string-promotion-boundary-preparation-independent-source-v4';P.mkdir(exist_ok=False)\nbuilder=(H/'build-v4.py').read_bytes();baseline=(E/'persistent-string-promotion-boundary-preparation-source-v3/prepare.py').read_bytes();assert hashlib.sha256(baseline).hexdigest()=='b12244a4741754dbd3a8951d2af63b61f8b56832c55fb5428c16041f1ebc5046'\n(P/'builder-before.py').write_bytes(builder)\nnode=next(n for n in ast.parse(builder).body if isinstance(n,ast.FunctionDef)and n.name=='set_constants');scope={'ast':ast};exec(compile(ast.Module(body=[node],type_ignores=[]),'<source-only extracted constant rewrite>','exec'),scope)\nvalue=scope['set_constants'](baseline.decode(),{'EXPECTED_FILES':'123','EXPECTED_BYTES':'456'});tree=ast.parse(value);assignments={t.id:ast.literal_eval(n.value)for n in tree.body if isinstance(n,ast.Assign)for t in n.targets if isinstance(t,ast.Name)and t.id in {'EXPECTED_FILES','EXPECTED_BYTES'}}\nassert assignments=={'EXPECTED_FILES':123},assignments\nresult={'schema':'capture_v4_source_builder_same_line_counterexample_v1','builder_sha256':hashlib.sha256(builder).hexdigest(),'baseline_sha256':hashlib.sha256(baseline).hexdigest(),'source_fixture_expected_constants':{'EXPECTED_FILES':123,'EXPECTED_BYTES':456},'source_fixture_observed_constants':assignments,'missing_expected_bytes_reproduced':True,'fixture_values_are_not_an_actual_census':True,'builder_main_executed':False,'actual_input_or_capture_opened':False,'proof_acceptance':False,'full_port_complete':False}\n(P/'builder-same-line-counterexample.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\\n');print(json.dumps(result,sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2200
+  },
+  "result": {
+    "chunk_id": "6d6c92",
+    "wall_time_seconds": 0.000048237,
+    "exit_code": 0,
+    "original_token_count": 153,
+    "output": "{\"actual_input_or_capture_opened\": false, \"baseline_sha256\": \"b12244a4741754dbd3a8951d2af63b61f8b56832c55fb5428c16041f1ebc5046\", \"builder_main_executed\": false, \"builder_sha256\": \"850a35d8c133425812150df2135d38f82588ff993181497b38c5cf7293a01921\", \"fixture_values_are_not_an_actual_census\": true, \"full_port_complete\": false, \"missing_expected_bytes_reproduced\": true, \"proof_acceptance\": false, \"schema\": \"capture_v4_source_builder_same_line_counterexample_v1\", \"source_fixture_expected_constants\": {\"EXPECTED_BYTES\": 456, \"EXPECTED_FILES\": 123}, \"source_fixture_observed_constants\": {\"EXPECTED_FILES\": 123}}\n"
+  }
+}
+

@@ -1949,3 +1949,22 @@ Root checked41 source/control files. Null-session failed archive preservation
 is independently reviewed in63bbf884 (23 metadata checks) and root disposition
 7000d5d7; null remains null and success46479 is linked by exact collection.
 Fresh finite input selection and actual physical capture remain pending.
+
+### 2026-12-10: Clear complete V5 selection and corrected capture dispatch
+
+The immutable binding6d61028a selects4282 files/1432216344 stat bytes, preserves
+all old noncanonical pins and separately retains the old Loop source. Five
+command jobs include the genuine null-session failure; all115 new receipts and
+351leaders/33controls are selected. Supporting leader order was corrected
+additively (historya5dcbf8f) without changing binding/count/census. Independent
+metadata reviewdd94a034 passed27 checks; rootbdd16897 checked158 metadata files.
+No current payload or full preparation acceptance was claimed.
+
+Capture source9e3ba4df conserves all25 definitions and changes13 constants.
+Peer caught a same-line source-builder assignment loss before generation. Root
+then caught the frozen command template passing a request path as source hash;
+incorrect positive review1b2ff91a and template8ebf remain rejected/preserved.
+Corrected template0702 changes only argv7 to duplicate the source hash. Twelve
+independent argument-flow checks and root actual-source AST handoff checks
+passed; rootfbfd750c clears only source9e3 plus corrected template0702. No
+actual capture or compiler run has yet occurred. All completion flags stayfalse.
