@@ -1,0 +1,13 @@
+{
+  "actual_execution": false,
+  "earlier_source_packets_unchanged": true,
+  "edges": [
+    "embedded request digest -> compiled control bytes",
+    "compiled control bytes -> exact request object hashes",
+    "exact request bytes -> request digest"
+  ],
+  "exact_request_must_not_include_its_derived_digest_file_hash": true,
+  "finding": "Cyclic and unconstructible in the declared sequential generation order; no claim that mathematical SHA256 fixed points are impossible.",
+  "schema": "hol_stage2_declared_generation_cycle_witness_v1",
+  "successor": "Embed nonce/runroot/fixedpaths; compile; bind complete exact request; publish immutable nonce+request-digest file; outer/root activation binds both hashes."
+}

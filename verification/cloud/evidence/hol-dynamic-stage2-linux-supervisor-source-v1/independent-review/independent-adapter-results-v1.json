@@ -1,0 +1,32 @@
+{
+  "scope": "AST-selected adapter snippets with fictional OS/IO callbacks only; operational adapter not imported/run",
+  "tests_run": 5,
+  "successful": false,
+  "failures": [
+    {
+      "test": "test_cleanup_recovers_already_reaped_pending_nested_status (__main__.AdapterSourceFictions.test_cleanup_recovers_already_reaped_pending_nested_status)",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py\", line 114, in checked\n    try:return method(self,*args,**kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py\", line 365, in finish\n    require(expected<=set(collected)and any(pid==self.baseline_pid for pid,start in collected),'incomplete failure terminal status coverage')\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py\", line 19, in require\n    raise ValueError(message)\nValueError: incomplete failure terminal status coverage\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py\", line 147, in test_cleanup_recovers_already_reaped_pending_nested_status\n    result = function('fictional failure after terminal parent reap before main consumption')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v1-hol_stage2_linux_runtime_v1.py\", line 262, in cleanup\n    result=engine.finish(_table(),job.memory_sample(),disk(),elapsed(),list(waits.values()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py\", line 115, in checked\n    except (ValueError,KeyError,TypeError)as exc:self.reject(str(exc))\n                                                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py\", line 156, in reject\n    raise ValueError(message)\nValueError: incomplete failure terminal status coverage\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py\", line 149, in test_cleanup_recovers_already_reaped_pending_nested_status\n    self.fail('held zero-status zombie plus exact pending parent report must be collected: ' + str(exc))\nAssertionError: held zero-status zombie plus exact pending parent report must be collected: incomplete failure terminal status coverage\n"
+    },
+    {
+      "test": "test_new_adopted_wait_identity_is_bound_before_reap (__main__.AdapterSourceFictions.test_new_adopted_wait_identity_is_bound_before_reap)",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py\", line 110, in test_new_adopted_wait_identity_is_bound_before_reap\n    self.assertEqual(ownership_at_wait, [True], 'actual newly adopted zombie must be owned before its identity disappears')\nAssertionError: Lists differ: [False] != [True]\n\nFirst differing element 0:\nFalse\nTrue\n\n- [False]\n+ [True] : actual newly adopted zombie must be owned before its identity disappears\n"
+    },
+    {
+      "test": "test_reject_publish_after_observed_monitor_fault (__main__.AdapterSourceFictions.test_reject_publish_after_observed_monitor_fault)",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py\", line 71, in test_reject_publish_after_observed_monitor_fault\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n"
+    },
+    {
+      "test": "test_reject_receipt_write_into_preexisting_unowned_directory (__main__.AdapterSourceFictions.test_reject_receipt_write_into_preexisting_unowned_directory)",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py\", line 86, in test_reject_receipt_write_into_preexisting_unowned_directory\n    self.assertEqual(writes, [], 'refused stale directory must remain untouched')\nAssertionError: Lists differ: ['/fictional/evidence/receipt.json'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'/fictional/evidence/receipt.json'\n\n- ['/fictional/evidence/receipt.json']\n+ [] : refused stale directory must remain untouched\n"
+    }
+  ],
+  "errors": [],
+  "source_pin": {
+    "scope": "operational source text only; not imported or executed",
+    "source": "verification/cloud/hol_stage2_linux_runtime_v1.py",
+    "review_copy": "reviewed-adapter-v1-hol_stage2_linux_runtime_v1.py",
+    "bytes": 23990,
+    "sha256": "c6a31e9d02e102fc447af4e03526d689a354fd60253e9544a12e2169533072dc"
+  },
+  "proof_acceptance": false
+}

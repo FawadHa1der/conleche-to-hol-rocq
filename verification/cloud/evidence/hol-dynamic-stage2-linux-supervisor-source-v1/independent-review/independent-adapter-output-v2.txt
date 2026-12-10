@@ -1,0 +1,95 @@
+test_cleanup_does_not_kill_parent_before_pending_report_publication (__main__.AdapterSourceFictions.test_cleanup_does_not_kill_parent_before_pending_report_publication) ... FAIL
+test_cleanup_record_io_failure_is_captured (__main__.AdapterSourceFictions.test_cleanup_record_io_failure_is_captured) ... ok
+test_cleanup_recovers_already_reaped_pending_nested_status (__main__.AdapterSourceFictions.test_cleanup_recovers_already_reaped_pending_nested_status) ... ERROR
+test_launch_window_defers_signal_until_child_handle_available (__main__.AdapterSourceFictions.test_launch_window_defers_signal_until_child_handle_available) ... ok
+test_monitor_fault_latches_under_mutex (__main__.AdapterSourceFictions.test_monitor_fault_latches_under_mutex) ... ok
+test_new_adopted_wait_identity_is_bound_before_reap (__main__.AdapterSourceFictions.test_new_adopted_wait_identity_is_bound_before_reap) ... ok
+test_public_activation_refuses_without_any_dependency (__main__.AdapterSourceFictions.test_public_activation_refuses_without_any_dependency) ... ok
+test_reject_publish_after_observed_monitor_fault (__main__.AdapterSourceFictions.test_reject_publish_after_observed_monitor_fault) ... ok
+test_reject_receipt_write_into_preexisting_unowned_directory (__main__.AdapterSourceFictions.test_reject_receipt_write_into_preexisting_unowned_directory) ... ok
+test_repeated_signal_cannot_unwind_cleanup_retry_before_verified (__main__.AdapterSourceFictions.test_repeated_signal_cannot_unwind_cleanup_retry_before_verified) ... FAIL
+
+======================================================================
+ERROR: test_cleanup_recovers_already_reaped_pending_nested_status (__main__.AdapterSourceFictions.test_cleanup_recovers_already_reaped_pending_nested_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 146, in test_cleanup_recovers_already_reaped_pending_nested_status
+    result = function('fictional failure after terminal parent reap before main consumption')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v2-hol_stage2_linux_runtime_v1.py", line 268, in cleanup
+    require(actual_parent is not None and actual_parent['start_ticks']==parent['start_ticks'],'lost pending-reap parent identity')
+    ^^^^^^^
+NameError: name 'require' is not defined
+
+======================================================================
+FAIL: test_cleanup_does_not_kill_parent_before_pending_report_publication (__main__.AdapterSourceFictions.test_cleanup_does_not_kill_parent_before_pending_report_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v4-hol_stage2_linux_supervisor_v1.py", line 114, in checked
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v4-hol_stage2_linux_supervisor_v1.py", line 367, in finish
+    require(expected<=set(collected)and any(pid==self.baseline_pid for pid,start in collected),'incomplete failure terminal status coverage')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v4-hol_stage2_linux_supervisor_v1.py", line 19, in require
+    raise ValueError(message)
+ValueError: incomplete failure terminal status coverage
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 272, in test_cleanup_does_not_kill_parent_before_pending_report_publication
+    result = function('fictional failure between parent waitpid and report publication')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v2-hol_stage2_linux_runtime_v1.py", line 298, in cleanup
+    result=engine.finish(_table(),job.memory_sample(),disk(),elapsed(),list(waits.values()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v4-hol_stage2_linux_supervisor_v1.py", line 115, in checked
+    except (ValueError,KeyError,TypeError)as exc:self.reject(str(exc))
+                                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v4-hol_stage2_linux_supervisor_v1.py", line 156, in reject
+    raise ValueError(message)
+ValueError: incomplete failure terminal status coverage
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 274, in test_cleanup_does_not_kill_parent_before_pending_report_publication
+    self.fail('cleanup lost the observed nested child status before its parent report could publish: ' + str(exc))
+AssertionError: cleanup lost the observed nested child status before its parent report could publish: incomplete failure terminal status coverage
+
+======================================================================
+FAIL: test_repeated_signal_cannot_unwind_cleanup_retry_before_verified (__main__.AdapterSourceFictions.test_repeated_signal_cannot_unwind_cleanup_retry_before_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v2-hol_stage2_linux_runtime_v1.py", line 432, in <module>
+    final=cleanup(reason)if engine is not None else emergency_cleanup(reason)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 206, in emergency
+    raise OSError('fictional first cleanup failure')
+OSError: fictional first cleanup failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 221, in test_repeated_signal_cannot_unwind_cleanup_retry_before_verified
+    exec(compile(ast.Module(body=prefix, type_ignores=[]), str(SOURCE), 'exec'), environment)
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v2-hol_stage2_linux_runtime_v1.py", line 435, in <module>
+    time.sleep(0.1)
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 211, in signal_during_retry
+    environment['fault'](15, None)
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v2-hol_stage2_linux_runtime_v1.py", line 207, in fault
+    if not launching:raise InterruptedError(faults[-1])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+InterruptedError: received signal 15
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v2.py", line 223, in test_repeated_signal_cannot_unwind_cleanup_retry_before_verified
+    self.fail('a repeated signal unwound incomplete lock-retaining cleanup: ' + str(exc))
+AssertionError: a repeated signal unwound incomplete lock-retaining cleanup: received signal 15
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.023s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,691 @@
+{
+  "actual_outer_terminal_collection": null,
+  "actual_runtime_receipt_consumer": null,
+  "actual_semantic_origin_provider_binding": null,
+  "anchors": {
+    "accepted342_complete_terminal_review": null,
+    "accepted342_ledger": null,
+    "accepted342_origin": null,
+    "accepted342_result": null,
+    "actual_runtime_receipt": null,
+    "actual_state_delta": null,
+    "actual_terminal_lineage": null,
+    "baseline_registry_R0": null,
+    "complete_provider_metadata": null,
+    "current_toolchain_frame": null,
+    "fresh_interfaces": null,
+    "fresh_objects": null,
+    "independent_result_review": null,
+    "supervisor_source_review": null
+  },
+  "audit_contract_sha256": "2d59cd998eb5f2449b3a5aded8e559fdf41d4bd478cfadccad82928102cae084",
+  "baseline_replays": 1,
+  "bootstrap": {
+    "template_sha256": "31ee1a729de1f6117f8fbebc0a8a874f5ab848c3da0ec5a16bd22919c7c0a725",
+    "unit": "Native_dynamic_restore_stage2_linux_baseline"
+  },
+  "control_successor_protocol": [
+    "POSTAUDIT before terminal fork",
+    "nonce-bound terminal-fork ACK",
+    "held nested zombie status before nonce-bound reap ACK"
+  ],
+  "design_review_sha256": "b3aea321e3d7dad5c708eb66d55561c9c271509bae83522f1dc97799d9188d58",
+  "design_sha256": "00bf1ccf826d14bf2ebe12d3f76e78a9521a27a06db44bf37ff35b5b115fb7db",
+  "dynamic_loads": 35,
+  "execution_authorized": false,
+  "full_port_complete": false,
+  "helpers": {
+    "hol_remaining100_contract_v1.py": "1dd1ec0a0e8a04d1028ba4d528bee03c079ac7d457d80f814fedaeb39e3e2d23",
+    "hol_remaining100_evidence_v3.py": "b114c248e6b30c1b3f8c266684eee692cc1cc1e3e5493b8762dc1308329bd18a",
+    "hol_remaining100_snapshot_v2.py": "33f8e49a9fa0b7e3e96d9e05004236a213bf418c6bcf3a8879bc64ec384a35aa",
+    "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "rebuild_hol_remaining100_v3.py": "1852e383b43603108164c4af5525afd8f4b6d0d233d0e562cec87645f4a9f011",
+    "review_hol_remaining100_v3.py": "20689f1ac7506fbc8303c5910b103dd73315da8946b51ef9cfd882e8378d5c69"
+  },
+  "links": 1,
+  "load_rows": [
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "verification/logs/hol-native-dynamic-restore-stage2-proof-admission-v1.ml",
+      "historical_source_sha256": "6e16cdf65357dc6b24a13d0cf60e680870998b6036adcee68dcb0438297cbae0",
+      "opens": [],
+      "order": 1,
+      "preprocess": false,
+      "preserved_source": null,
+      "preserved_source_sha256": null,
+      "template_sha256": "8aae6ad21c8c749381a3b3851f15cab0a089d2c217ecaa3b05472b56cf1419b4",
+      "unit": "Native_dynamic_restore_stage2_admission"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "verification/logs/hol-native-dynamic-restore-stage2-prestate-v1.ml",
+      "historical_source_sha256": "d4172c6b7f482f722e7fd6e62bd3d78a14c8930ec26fe28e5b0a471ffe96fddd",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 2,
+      "preprocess": false,
+      "preserved_source": "verification/logs/hol-native-dynamic-restore-stage2-prestate-v1.ml",
+      "preserved_source_sha256": "d4172c6b7f482f722e7fd6e62bd3d78a14c8930ec26fe28e5b0a471ffe96fddd",
+      "template_sha256": null,
+      "unit": "Native_dynamic_restore_stage2_prestate"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_refinement_inference.ml",
+      "historical_source_sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 3,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_refinement_inference.ml",
+      "preserved_source_sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb",
+      "template_sha256": null,
+      "unit": "Source_refinement_inference"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_cached_control.ml",
+      "historical_source_sha256": "6e91df0be3284bb0a1094cc6d84339d916c0b5e6c156531884ad7a33eb7ded17",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 4,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_cached_control.ml",
+      "preserved_source_sha256": "6e91df0be3284bb0a1094cc6d84339d916c0b5e6c156531884ad7a33eb7ded17",
+      "template_sha256": null,
+      "unit": "Source_cached_control"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_cached_invariant.ml",
+      "historical_source_sha256": "d9bbe4d75df05589d29bfdbff2a7d072e99860b7d3720556afa4fdc590fa6268",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 5,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_cached_invariant.ml",
+      "preserved_source_sha256": "d9bbe4d75df05589d29bfdbff2a7d072e99860b7d3720556afa4fdc590fa6268",
+      "template_sha256": null,
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_cached_level_operation.ml",
+      "historical_source_sha256": "89eb22e06b43d9769a74a67bf4610d3f304fe43d188b11d733f289063f1be113",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 6,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_cached_level_operation.ml",
+      "preserved_source_sha256": "89eb22e06b43d9769a74a67bf4610d3f304fe43d188b11d733f289063f1be113",
+      "template_sha256": null,
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_inference_frame_atoms.ml",
+      "historical_source_sha256": "beb8516d2873a185fe7ba8849bd331062c2f54d167eec28df0da8fba700816f0",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_projection_run",
+        "Source_syntax"
+      ],
+      "order": 7,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_inference_frame_atoms.ml",
+      "preserved_source_sha256": "beb8516d2873a185fe7ba8849bd331062c2f54d167eec28df0da8fba700816f0",
+      "template_sha256": null,
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_inference_frame_compound.ml",
+      "historical_source_sha256": "eab84f1540a1a31336de4a1201d90f93dd2f15b26ac8e3d0e79fc0694b977748",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_constants",
+        "Source_io",
+        "Source_projection",
+        "Source_shift_calls",
+        "Source_syntax"
+      ],
+      "order": 8,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_inference_frame_compound.ml",
+      "preserved_source_sha256": "eab84f1540a1a31336de4a1201d90f93dd2f15b26ac8e3d0e79fc0694b977748",
+      "template_sha256": null,
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_inference_frames.ml",
+      "historical_source_sha256": "d0c1f7c1f265bf0457744a53f376d1fa6ee1246e6fc30abd78378c583bed99d9",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 9,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_inference_frames.ml",
+      "preserved_source_sha256": "d0c1f7c1f265bf0457744a53f376d1fa6ee1246e6fc30abd78378c583bed99d9",
+      "template_sha256": null,
+      "unit": "Source_inference_frames"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_normal_frames.ml",
+      "historical_source_sha256": "640993997b33fd050eea4104e76c31e059224564d3ea3c708ae928f20cd40788",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_constants",
+        "Source_nat_reduction",
+        "Source_native_sound",
+        "Source_syntax"
+      ],
+      "order": 10,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_normal_frames.ml",
+      "preserved_source_sha256": "640993997b33fd050eea4104e76c31e059224564d3ea3c708ae928f20cd40788",
+      "template_sha256": null,
+      "unit": "Source_normal_frames"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_normal_loop_frames.ml",
+      "historical_source_sha256": "81a19f73109661b6a6035af1cdb76fc910c9564e0d2af84b25546773c4777308",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 11,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_normal_loop_frames.ml",
+      "preserved_source_sha256": "81a19f73109661b6a6035af1cdb76fc910c9564e0d2af84b25546773c4777308",
+      "template_sha256": null,
+      "unit": "Source_normal_loop_frames"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_bulk.ml",
+      "historical_source_sha256": "d2322cb52270ba44659afdbff2748ca9559ad02da9a36470e7b513e48a122f1f",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 12,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_bulk.ml",
+      "preserved_source_sha256": "d2322cb52270ba44659afdbff2748ca9559ad02da9a36470e7b513e48a122f1f",
+      "template_sha256": null,
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_eager.ml",
+      "historical_source_sha256": "450655105448b974bb5d3f88329ccc8ec15c62f50a143f2a80eda2002f7c4cd0",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_shift"
+      ],
+      "order": 13,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_eager.ml",
+      "preserved_source_sha256": "450655105448b974bb5d3f88329ccc8ec15c62f50a143f2a80eda2002f7c4cd0",
+      "template_sha256": null,
+      "unit": "Source_shift_eager"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_leaves.ml",
+      "historical_source_sha256": "49cf3786d6636bf1d614e133749db842c2a13f1ec9982279f4506a79a5d9c51a",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 14,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_leaves.ml",
+      "preserved_source_sha256": "49cf3786d6636bf1d614e133749db842c2a13f1ec9982279f4506a79a5d9c51a",
+      "template_sha256": null,
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_infer_guards.ml",
+      "historical_source_sha256": "24b00df3befef642b453a47d0677e1128685a73767b76563853b1f86e1116b70",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_gap",
+        "Source_depth_shift"
+      ],
+      "order": 15,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_infer_guards.ml",
+      "preserved_source_sha256": "24b00df3befef642b453a47d0677e1128685a73767b76563853b1f86e1116b70",
+      "template_sha256": null,
+      "unit": "Source_shift_infer_guards"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_infer_checks.ml",
+      "historical_source_sha256": "4827b3b838e34503cbb2cedf829522769f92fbeb49fe499ce70cbeb6a483da69",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 16,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_infer_checks.ml",
+      "preserved_source_sha256": "4827b3b838e34503cbb2cedf829522769f92fbeb49fe499ce70cbeb6a483da69",
+      "template_sha256": null,
+      "unit": "Source_shift_infer_checks"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_application.ml",
+      "historical_source_sha256": "f3241472f3eed760384729b909f3f02f2f64ea7b63d0d75de40909f0f9518002",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_io"
+      ],
+      "order": 17,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_application.ml",
+      "preserved_source_sha256": "f3241472f3eed760384729b909f3f02f2f64ea7b63d0d75de40909f0f9518002",
+      "template_sha256": null,
+      "unit": "Source_shift_application"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_reduction.ml",
+      "historical_source_sha256": "98333d8f851c27567543f7d955b2d008e38f2c82d90b55cd4631a5a99a4a5393",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_block_shape",
+        "Source_constants",
+        "Source_depth_shift",
+        "Source_major"
+      ],
+      "order": 18,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_reduction.ml",
+      "preserved_source_sha256": "98333d8f851c27567543f7d955b2d008e38f2c82d90b55cd4631a5a99a4a5393",
+      "template_sha256": null,
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_hoist_walk.ml",
+      "historical_source_sha256": "95ee044bc0ac4f901560736df2cd6d4bae126b55c0c1336d755bee3eaecc7232",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 19,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_hoist_walk.ml",
+      "preserved_source_sha256": "95ee044bc0ac4f901560736df2cd6d4bae126b55c0c1336d755bee3eaecc7232",
+      "template_sha256": null,
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_hoist_measure.ml",
+      "historical_source_sha256": "6ed8eb40361b92d490537baa9bd0009eef356bcfbe69b0ac2509c836aa0778ec",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 20,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_hoist_measure.ml",
+      "preserved_source_sha256": "6ed8eb40361b92d490537baa9bd0009eef356bcfbe69b0ac2509c836aa0778ec",
+      "template_sha256": null,
+      "unit": "Source_hoist_measure"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_hoist_adequacy.ml",
+      "historical_source_sha256": "555adaae9f5ca3cefb186719ef67bd246be2e14e93b32800a746c11a8c65f292",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 21,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_hoist_adequacy.ml",
+      "preserved_source_sha256": "555adaae9f5ca3cefb186719ef67bd246be2e14e93b32800a746c11a8c65f292",
+      "template_sha256": null,
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_spine.ml",
+      "historical_source_sha256": "99c19595973cf84a7b53deff6a4b7753d3b4ece49b5be63bb45251d337f7aef3",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_shift",
+        "Source_nat_reduction"
+      ],
+      "order": 22,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_spine.ml",
+      "preserved_source_sha256": "99c19595973cf84a7b53deff6a4b7753d3b4ece49b5be63bb45251d337f7aef3",
+      "template_sha256": null,
+      "unit": "Source_shift_spine"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_iota_lists.ml",
+      "historical_source_sha256": "64fb8e014e82521fa15e8bed2431942a0f600c5fd3f25a036e683fec316c0bbf",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Plain_rule",
+        "Source_block_shape",
+        "Source_depth_shift",
+        "Source_io_app",
+        "Source_nat_reduction",
+        "Source_shift_leaves",
+        "Source_syntax"
+      ],
+      "order": 23,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_iota_lists.ml",
+      "preserved_source_sha256": "64fb8e014e82521fa15e8bed2431942a0f600c5fd3f25a036e683fec316c0bbf",
+      "template_sha256": null,
+      "unit": "Source_shift_iota_lists"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_fire_check.ml",
+      "historical_source_sha256": "37856a10600162a8244b7420a04e068aeabcb8f967fa61e3ab383c68895363de",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Plain_rule",
+        "Source_constants",
+        "Source_depth_shift",
+        "Source_projection_run",
+        "Source_shift_spine",
+        "Source_value_scope"
+      ],
+      "order": 24,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_fire_check.ml",
+      "preserved_source_sha256": "37856a10600162a8244b7420a04e068aeabcb8f967fa61e3ab383c68895363de",
+      "template_sha256": null,
+      "unit": "Source_shift_fire_check"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_iota_prepared.ml",
+      "historical_source_sha256": "a4352acd404248b7176da4b35853d1f1a841594f6dd54c7743f6717f0e6e90ec",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Plain_rule",
+        "Source_block_shape",
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_nat_reduction",
+        "Source_projection_run",
+        "Source_shift_application"
+      ],
+      "order": 25,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_iota_prepared.ml",
+      "preserved_source_sha256": "a4352acd404248b7176da4b35853d1f1a841594f6dd54c7743f6717f0e6e90ec",
+      "template_sha256": null,
+      "unit": "Source_shift_iota_prepared"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_major_branches.ml",
+      "historical_source_sha256": "1226c1419595bd40b3f6c2b0f6fa3750de3762c2863fc6001aefb4337f047a5d",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 26,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_major_branches.ml",
+      "preserved_source_sha256": "1226c1419595bd40b3f6c2b0f6fa3750de3762c2863fc6001aefb4337f047a5d",
+      "template_sha256": null,
+      "unit": "Source_major_branches"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_guards.ml",
+      "historical_source_sha256": "e8d36a1695c34e02449b0bf8bd7475ce835135431ccf3354b2138d77e5c6813c",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 27,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_guards.ml",
+      "preserved_source_sha256": "e8d36a1695c34e02449b0bf8bd7475ce835135431ccf3354b2138d77e5c6813c",
+      "template_sha256": null,
+      "unit": "Source_shift_guards"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_reader_wrappers.ml",
+      "historical_source_sha256": "a6c7054d0d2a0a8ce486888998ebe4d37ef0eca9179393755fdb7d9e3e0ea978",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_block_shape"
+      ],
+      "order": 28,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_reader_wrappers.ml",
+      "preserved_source_sha256": "a6c7054d0d2a0a8ce486888998ebe4d37ef0eca9179393755fdb7d9e3e0ea978",
+      "template_sha256": null,
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_prop_reader.ml",
+      "historical_source_sha256": "8e52ddfe350f63ac94a78c4475aef6aaab94ed68971f450523e7a90674a013cf",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_block_shape",
+        "Source_depth_shift"
+      ],
+      "order": 29,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_prop_reader.ml",
+      "preserved_source_sha256": "8e52ddfe350f63ac94a78c4475aef6aaab94ed68971f450523e7a90674a013cf",
+      "template_sha256": null,
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_proof_irrel.ml",
+      "historical_source_sha256": "47440c37ef9b405432bb348d21e54ab66a85245726f75208a5594f56fb770e9f",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_shift"
+      ],
+      "order": 30,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_proof_irrel.ml",
+      "preserved_source_sha256": "47440c37ef9b405432bb348d21e54ab66a85245726f75208a5594f56fb770e9f",
+      "template_sha256": null,
+      "unit": "Source_shift_proof_irrel"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_fabrication.ml",
+      "historical_source_sha256": "d8be6551cc784458eabd5fdfbe4dbd3a20337733bd62d36bb48737af49550408",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Source_depth_gap",
+        "Source_lambda",
+        "Source_shift_application",
+        "Source_shift_calls",
+        "Source_syntax"
+      ],
+      "order": 31,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_fabrication.ml",
+      "preserved_source_sha256": "d8be6551cc784458eabd5fdfbe4dbd3a20337733bd62d36bb48737af49550408",
+      "template_sha256": null,
+      "unit": "Source_shift_fabrication"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_structure.ml",
+      "historical_source_sha256": "fdb55414446419e61b5a5305ab682069cab613d54f6839bbff6c69ebf9be968b",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Plain_rule",
+        "Source_depth_shift",
+        "Source_nat_reduction",
+        "Source_projection",
+        "Source_prop_wrappers",
+        "Source_syntax"
+      ],
+      "order": 32,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_structure.ml",
+      "preserved_source_sha256": "fdb55414446419e61b5a5305ab682069cab613d54f6839bbff6c69ebf9be968b",
+      "template_sha256": null,
+      "unit": "Source_shift_structure"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "hol-light/source_shift_major_branches.ml",
+      "historical_source_sha256": "e0309dcba40c9b2eefade6226c6605df7b2df56aebf8d0bea0c92f37179edb0c",
+      "opens": [
+        "Hol_fast",
+        "Con_leche",
+        "Plain_rule",
+        "Source_constants",
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_major",
+        "Source_nat_reduction",
+        "Source_projection",
+        "Source_shift_guards",
+        "Source_syntax"
+      ],
+      "order": 33,
+      "preprocess": true,
+      "preserved_source": "hol-light/source_shift_major_branches.ml",
+      "preserved_source_sha256": "e0309dcba40c9b2eefade6226c6605df7b2df56aebf8d0bea0c92f37179edb0c",
+      "template_sha256": null,
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "historical_source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906",
+      "opens": [
+        "Hol_fast",
+        "Con_leche"
+      ],
+      "order": 34,
+      "preprocess": true,
+      "preserved_source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "preserved_source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906",
+      "template_sha256": null,
+      "unit": "Native_dynamic_restore_stage2_export_audit"
+    },
+    {
+      "actual_cmi": null,
+      "actual_cmo": null,
+      "historical_source": "verification/logs/hol-native-dynamic-restore-stage2-proof-server-v1.ml",
+      "historical_source_sha256": "c35464af3c30a313b196651d3085eb2148cf04a5013d28ff83bc477deb3e3031",
+      "opens": [],
+      "order": 35,
+      "preprocess": false,
+      "preserved_source": null,
+      "preserved_source_sha256": null,
+      "template_sha256": "c49b949b0f90ec7bdb9913cc751a3ba0d0564ee916d1c142ebd6255ab1ea68e5",
+      "unit": "Native_dynamic_restore_stage2_server"
+    }
+  ],
+  "new_compiles": 36,
+  "parent_source_plan_sha256": "a16f00dc4a2f27dc7809aebb18166c4813690e9060c7f8491f88f8fee2539af3",
+  "policy": {
+    "compile_link_seconds": 90,
+    "disk_floor_bytes": 8589934592,
+    "generation_seconds": 7200,
+    "metadata_seconds": 30,
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 1073741824,
+    "runtime_seconds": 1200,
+    "sampling_seconds": "0.1"
+  },
+  "proof_acceptance": false,
+  "registry_rule": "measured R0 plus exact ordered35; no historical numeric count",
+  "schema": "hol_stage2_linux_supervisor_source_plan_v1",
+  "source_candidate_ready": false,
+  "supervisor_public_activation": "unconditionally_refused",
+  "supervisor_source_pins": {
+    "verification/cloud/hol_stage2_linux_runtime_contract_v1.py": "b1dfcb1ed454c135df6362851b354b48ef462a88f58214da18a86608ed526dc3",
+    "verification/cloud/hol_stage2_linux_runtime_v1.py": "9ebb79d1717f053584e1e4f4d38bb62dc7354457d01bb010ed5a6f438e883c07",
+    "verification/cloud/hol_stage2_linux_supervisor_v1.py": "d4a5244ff1196fd1b5b44fc85bd76aea910023c8a5f754aaa17430d1c2c8507a"
+  }
+}

@@ -1,0 +1,85 @@
+test_cleanup_recovers_already_reaped_pending_nested_status (__main__.AdapterSourceFictions.test_cleanup_recovers_already_reaped_pending_nested_status) ... FAIL
+test_new_adopted_wait_identity_is_bound_before_reap (__main__.AdapterSourceFictions.test_new_adopted_wait_identity_is_bound_before_reap) ... FAIL
+test_public_activation_refuses_without_any_dependency (__main__.AdapterSourceFictions.test_public_activation_refuses_without_any_dependency) ... ok
+test_reject_publish_after_observed_monitor_fault (__main__.AdapterSourceFictions.test_reject_publish_after_observed_monitor_fault) ... FAIL
+test_reject_receipt_write_into_preexisting_unowned_directory (__main__.AdapterSourceFictions.test_reject_receipt_write_into_preexisting_unowned_directory) ... FAIL
+
+======================================================================
+FAIL: test_cleanup_recovers_already_reaped_pending_nested_status (__main__.AdapterSourceFictions.test_cleanup_recovers_already_reaped_pending_nested_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py", line 114, in checked
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py", line 365, in finish
+    require(expected<=set(collected)and any(pid==self.baseline_pid for pid,start in collected),'incomplete failure terminal status coverage')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py", line 19, in require
+    raise ValueError(message)
+ValueError: incomplete failure terminal status coverage
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py", line 147, in test_cleanup_recovers_already_reaped_pending_nested_status
+    result = function('fictional failure after terminal parent reap before main consumption')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-adapter-v1-hol_stage2_linux_runtime_v1.py", line 262, in cleanup
+    result=engine.finish(_table(),job.memory_sample(),disk(),elapsed(),list(waits.values()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py", line 115, in checked
+    except (ValueError,KeyError,TypeError)as exc:self.reject(str(exc))
+                                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/reviewed-v3-hol_stage2_linux_supervisor_v1.py", line 156, in reject
+    raise ValueError(message)
+ValueError: incomplete failure terminal status coverage
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py", line 149, in test_cleanup_recovers_already_reaped_pending_nested_status
+    self.fail('held zero-status zombie plus exact pending parent report must be collected: ' + str(exc))
+AssertionError: held zero-status zombie plus exact pending parent report must be collected: incomplete failure terminal status coverage
+
+======================================================================
+FAIL: test_new_adopted_wait_identity_is_bound_before_reap (__main__.AdapterSourceFictions.test_new_adopted_wait_identity_is_bound_before_reap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py", line 110, in test_new_adopted_wait_identity_is_bound_before_reap
+    self.assertEqual(ownership_at_wait, [True], 'actual newly adopted zombie must be owned before its identity disappears')
+AssertionError: Lists differ: [False] != [True]
+
+First differing element 0:
+False
+True
+
+- [False]
++ [True] : actual newly adopted zombie must be owned before its identity disappears
+
+======================================================================
+FAIL: test_reject_publish_after_observed_monitor_fault (__main__.AdapterSourceFictions.test_reject_publish_after_observed_monitor_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py", line 71, in test_reject_publish_after_observed_monitor_fault
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_receipt_write_into_preexisting_unowned_directory (__main__.AdapterSourceFictions.test_reject_receipt_write_into_preexisting_unowned_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-dynamic-stage2-linux-supervisor-source-v1/independent-review/test_adapter_source_review_v1.py", line 86, in test_reject_receipt_write_into_preexisting_unowned_directory
+    self.assertEqual(writes, [], 'refused stale directory must remain untouched')
+AssertionError: Lists differ: ['/fictional/evidence/receipt.json'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'/fictional/evidence/receipt.json'
+
+- ['/fictional/evidence/receipt.json']
++ [] : refused stale directory must remain untouched
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+FAILED (failures=4)
