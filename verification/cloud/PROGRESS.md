@@ -1356,3 +1356,37 @@ collector has been accepted; noncircular contract authentication, outer/OS strea
 correspondence, compiled known answers and all ten compiled-trust gates remain
 open. F9 physical scratch-reset implementation and every wider final audit remain
 pending. full_port_complete=false.
+
+### 2026-12-10: independent whole-archive verification and portable parts
+
+Session 11972 started with chunk 397682 and was explicitly collected with chunk
+0db2de, exit 0. Its single guarded worker independently traversed the complete
+archive, verified all 829 tar members and 584,901,048 file bytes, checked the
+586,444,800-byte single gzip stream and 2,048 terminal zero-padding bytes, and
+then created three portable parts. The original whole archive was unchanged.
+The parts are 50,331,648, 50,331,648 and 32,095,768 bytes; their ordered
+concatenation was reread and matches the original 132,759,064-byte SHA256
+3e62f0f380a44b589d97eaeda668bc93a43680ea64d670eb77d7d5ddd169aa05.
+
+The exact receipt is 5a704b30d19696188f5316b40059933541568ba370fb1323ca7bdc2594b48c59.
+Outer/runner PIDs were 21612/21615; the guarded leader was PID/PGID 21616,
+start ticks 748288. The unchanged 2 GiB/180-second/7 GiB-reserve policy and shared
+lock applied. Elapsed time was 5.48 seconds and sampled peak group RSS was
+25,317,376 bytes. Parts manifest 6ff66598601400587b53ed94e36ae3365fed1da3d11bb1a02664d7b8453273b9
+binds independent verification report 839c1f7741470dbc76531d64918347632ca84a30ea3ec80c2748ec56cd59ab24.
+
+Root checked the complete collected terminal/envelope, raw transcript, exact
+recipe/receipt inputs and outputs, all part hashes and complete verification
+report. Observation ac4eeae93fce0edb4a8ea73ad5b674cf4989d588ac4a8060e9a32c3706503ef9
+records this boundary. Fresh absence 32b47431e444e2d1539515ad062107e37d64ce1fba0b9ed2e0f55a589975c844
+covers all 233 groups and 14 known control PIDs with no members/errors/disappearances.
+Commit a99da34e retains the three parts, source and pure reviews, original tool
+collections, actual reports, exact current-job metadata copies, and preserved
+source-review failure metadata. The frozen raw outer-source diff is retained
+verbatim; only that exact evidence path was excluded from whitespace checking.
+
+An independent review of the actual preservation/verification metadata is in
+progress. The new recovery certificate must retain the ordered actual jobs
+82422, 52489 and 11972 plus every later actual job. No completed HOL audit retry,
+new compiler/kernel acceptance, or recovered original 42729 terminal is claimed.
+Accepted HOL replay remains 242 and full_port_complete=false.
