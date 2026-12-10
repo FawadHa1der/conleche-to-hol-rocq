@@ -1,0 +1,32 @@
+{
+  "start": {
+    "args": {
+      "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nh=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7');a=h/'attempt04';a.mkdir()\nrows={}\nfor name in ('test_operational_v7.py','test_integration_v7.py','recovery_operational_v7.py','outer_v7_additions.py','guard_v7_additions.py'):\n b=(h/name).read_bytes();(a/name).write_bytes(b);rows[name]=hashlib.sha256(b).hexdigest()\n(a/'input-pins.json').write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n')\nPY\npython3 -B verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7/test_integration_v7.py > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7/attempt04/stdout.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7/attempt04/stderr.txt",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 1000,
+      "yield_time_ms": 1000
+    },
+    "result": {
+      "chunk_id": "2430fb",
+      "wall_time_seconds": 1.001590544,
+      "session_id": 16894,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collection": {
+    "args": {
+      "session_id": 16894,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 1000
+    },
+    "result": {
+      "chunk_id": "df5dc7",
+      "wall_time_seconds": 0.000025363,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+}

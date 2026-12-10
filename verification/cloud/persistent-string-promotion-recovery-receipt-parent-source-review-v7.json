@@ -1,0 +1,142 @@
+{
+  "actual_guard_or_runner_execution": false,
+  "actual_metadata_or_process_access": false,
+  "analysis_conclusion": "The receipt parent is recorded evidence of the dedicated linux_job runner control, not an unknown or out-of-scope process. Existing collected_pair and leader predicates do not reject its omission. The absence machinery would still reject that PID if independently listed; the defect is deriving an incomplete required-control set.",
+  "blocking_findings": [
+    {
+      "condition": "A later ordinary job omits runner_pid from both start/outcome and declares only launcher, while its validly shaped receipt leader contains another positive ppid.",
+      "id": "later_receipt_runner_parent_omitted_from_control_union",
+      "observed_result": "Frozen later_history accepts and excludes that recorded receipt parent from its returned required_absent_pids.",
+      "repair_boundary": "Keep prior source and evidence frozen. Add a reviewed successor that derives/checks receipt parent controls after strict leader validation, rejects absent or ill-typed parents, preserves complete root history/control equality and final absence, and covers multi-receipt jobs without weakening current controls.",
+      "required_invariant": "Every positive parent PID exposed by every later linux_job receipt leader must be represented in the later control union and final absence obligations, independently of optional start/outcome scalar fields.",
+      "severity": "blocking"
+    }
+  ],
+  "checked_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v6.py": "15c8c5b4d9881ca6c3dbc00edd88b71ef993608a48a97ad8e7101fb19a6afc42",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7/recovery_operational_v7.py": "bafae6c6456f6100b9d35bac880a16b54c6de62c1bb0e2f19c5c068d2e65f5ea",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-recovery-independent-source-review-v7.json": "a6934fd253fdc45f24dadbab0954f1900bdc57a65f21e5e26491ffcbc064aa4c",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-recovery-source-candidate-v7.json": "eab08eac7731d8c585b1c04aa5a7e1d6b34e350f1ab4fbf9603bf6ae7a83e688"
+  },
+  "collected_pure_tool": {
+    "chunk_id": "22388b",
+    "exit_code": 0,
+    "output": "",
+    "wall_time_seconds": 3.0568e-05
+  },
+  "compiler_launch_authorized": false,
+  "counterexample": [
+    {
+      "accepted": true,
+      "all_referenced_documents_have_actual_SHA256": true,
+      "declared_parent": false,
+      "explicit_runner": false,
+      "later_child_group": 32003,
+      "parent_in_returned_controls": false,
+      "receipt_parent_pid": 32002,
+      "returned_required_absent_pids": [
+        1010,
+        32001
+      ],
+      "returned_sessions": [
+        60000
+      ]
+    },
+    {
+      "accepted": false,
+      "declared_parent": false,
+      "explicit_runner": true,
+      "reason": "known control PID omitted: runner_pid"
+    },
+    {
+      "accepted": true,
+      "all_referenced_documents_have_actual_SHA256": true,
+      "declared_parent": true,
+      "explicit_runner": false,
+      "later_child_group": 32003,
+      "parent_in_returned_controls": true,
+      "receipt_parent_pid": 32002,
+      "returned_required_absent_pids": [
+        1010,
+        32001,
+        32002
+      ],
+      "returned_sessions": [
+        60000
+      ]
+    }
+  ],
+  "counterexample_result": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-v7-receipt-parent-review-v1/counterexample-stdout.json",
+    "sha256": "214ff8685942545e46e54402cf22d7dcecb435187d8f7af90fb7e8a37df2444e"
+  },
+  "counterexample_script": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-v7-receipt-parent-review-v1/test_parent.py",
+    "sha256": "f7b353bba4e677db0c0ca560da8c8d18567997809f2a3e02212c1801a4f53ce6"
+  },
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "issuer": "independent_source_peer_f8_pair_review_recovery",
+  "limits": [
+    "Only the frozen later_history and selected preserved V6 pure functions ran over fictional in-memory JSON with real matching SHA256 descriptors. This was not a complete actual gate execution.",
+    "No original metadata, artifact, archive, interpreter, process/resource state, lock or actual tool terminal was read. No runner, guard main, outer main, compiler, kernel or auditor ran.",
+    "The prior311 test suite was not rerun; only this requested three-case counterexample and source trace were performed.",
+    "Fictional receipt parent32002 is a test value, not an assertion about any current or historical live PID.",
+    "Root has not issued V7 source clearance. No gate activation or proof acceptance follows from the previous review or this supplement."
+  ],
+  "prior_no_remaining_blocker_conclusion_superseded_for_receipt_parent_scope": true,
+  "prior_review": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-recovery-independent-source-review-v7.json",
+    "sha256": "a6934fd253fdc45f24dadbab0954f1900bdc57a65f21e5e26491ffcbc064aa4c"
+  },
+  "prior_review_bytes_unchanged": true,
+  "prior_review_sufficient_for_source_clearance": false,
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-10T18:16:55.015162+00:00",
+  "schema": "persistent_string_promotion_v7_receipt_parent_independent_source_supplement_v1",
+  "source_evidence": [
+    {
+      "fact": "process_info records the live /proc parent PID; run directly Popen-spawns a new-session command and records process_info(proc.pid) as receipt leader, while the runner remains alive to supervise and write the receipt.",
+      "file": "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py",
+      "spans": [
+        [
+          90,
+          98
+        ],
+        [
+          239,
+          244
+        ],
+        [
+          333,
+          335
+        ]
+      ]
+    },
+    {
+      "fact": "validate_leader checks ppid type/domain but does not insert it into controls; collected_pair authenticates terminal/outcome consistency and does not establish a separate runner PID.",
+      "file": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v6.py",
+      "spans": [
+        [
+          53,
+          58
+        ],
+        [
+          448,
+          461
+        ]
+      ]
+    },
+    {
+      "definitions": [
+        "later_control_pids",
+        "later_history"
+      ],
+      "fact": "later controls come from declared/optional start/outcome fields; the receipt loop validates and appends leaders but neither requires nor adds leader.ppid to controls.",
+      "file": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v7/recovery_operational_v7.py"
+    }
+  ],
+  "source_review_passed": false,
+  "status": "confirmed_source_blocker_requires_additive_successor"
+}

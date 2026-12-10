@@ -1524,3 +1524,20 @@ No tactic/kernel result, actual success, Nat/word injectivity, NWF/denotation,
 generated lookup or full-port acceptance follows. Two small typed/denotation
 and actual promotion-reset composition modules are being prepared separately.
 full_port_complete=false.
+### 2026-12-10: V7 recovery gate source blocked by receipt-parent omission
+
+The frozen V7 gate and complete author/independent review history are retained.
+Root reviewdeaface6 is negative: source_review_passed=false and no execution
+authorization. Independent additive supplement847160ed supersedes the earlier
+no-blocker conclusion for one confirmed process-control defect. A fictional
+later job with launcher32001 and receipt parent32002 passed the frozen V7
+predicate while omitting32002 from its declared/final absence controls. The
+positive declared-parent case and named-runner refusal are preserved alongside
+the counterexample. The original V7 files and both reviews remain unchanged.
+
+An additive V8 source generation requires every receipt parent to be a positive
+integer in the declared control union, checks a named runner against the receipt
+parent for a single command, and retains distinct parents for multi-command
+jobs. Its335 source/fictional checks passed; independent/root review is pending.
+No actual gate, compiler or archive job ran. The694 recipe and historical
+proof requirements are unchanged. full_port_complete=false.
