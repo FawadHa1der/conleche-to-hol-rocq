@@ -20,7 +20,16 @@ with its explicit old failed-auditor parts dependency. Definition-level
 correspondences and recursive audits remain open. Historical endpoint counters below retain their original
 scope. `full_port_complete=false`.
 
-Cloud V8 compiler scheduling remains pending. Actual capture4053 authenticated
+Cloud V9 compiler scheduling remains pending. Actual capture49016 collected
+exit0: full reviewed V4 preparation and both complete physical read passes over
+2988 files/1343321300 bytes passed, with all final identities checked. Root
+acceptance `cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json`
+(`d36fbb63`) binds the complete actual tool collection and journals. V9 dispatch
+and V4 materializer source are cleared; fresh absence, independent actual
+boundary review and compiler admission remain pending. No gate or new
+mathematical acceptance is claimed.
+
+Earlier actual capture4053 authenticated
 2808 selected files, but complete preparation refused an omitted historical
 native log; its exit1 terminal and evidence are retained. Corrected selectionV3
 has2833 files/1330047874 bytes, including that194-byte log and the failed-capture
@@ -31,7 +40,8 @@ Fresh absence, independent boundary review and compiler admission remain pending
 no compiler gate or new mathematical proof acceptance is claimed.
 Actual V8 dispatch is now source-blocked by a reproduced Python-alias closure
 mismatch. Root rejection8a135b1c preserves the successful pure preparation while
-an additive dispatch/materializer successor is reviewed; no scan or gate ran.
+the additive V9/V4 successor now has source clearance and actual preparation;
+no scan or gate ran.
 
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.
 

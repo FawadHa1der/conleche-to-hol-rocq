@@ -10,6 +10,19 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+Latest checkpoint: V9 dispatch and V4 materializer source are root-cleared
+(`4b4fbed3` and `d657df55`). The new finite selection and capture source are
+cleared in commit `d3e75e8e`. Actual capture `49016` collected exit0 and completed
+full V4 preparation, both complete 2,988-file/1,343,321,300-byte passes and all
+final identity checks. Root acceptance `d36fbb63` is
+`persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json`.
+Use only the new `boundary-bindings-v9` result/history for the next boundary.
+The earlier failed capture and V8 dispatch rejection remain preserved. Fresh
+absence, independent actual boundary review and compiler admission remain
+pending; no gate or new mathematical acceptance is claimed. The user now
+authorizes periodic commits and pushes to `complete-upstream-port`; GitHub was
+verified at `c82ab8e2` before this newer capture checkpoint. No force-push is needed.
+
 The exact Linux toolchain is installed and the tested reusable environment
 configuration is saved as draft5. Preserve the existing workspace and local
 progress commits when resuming; do not restart from the historical starting

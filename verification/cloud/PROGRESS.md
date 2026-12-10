@@ -1774,3 +1774,30 @@ Successful preparation77953 remains accepted for its exact pure-preparation
 and physical-capture scope. An additive V9/V4 successor will share the closure
 check while retaining canonical pins and real physical observations. No limits,
 proof requirements, mathematical counters or full-port flags are weakened.
+
+### 2026-12-10: Accept actual V9 input preparation and synchronize GitHub
+
+V9 dispatch root4b4fbed3 and V4 materializer rootd657df55 close the reviewed
+fixed-alias source mismatch while retaining canonical input maps and actual
+Snapshot observations. Capture V3 root14bfa5cb and selection root50cacad8
+(commitd3e75e8e) preserve all original2833 pins and add155 source/control inputs.
+Actual49016 start0cee49, polls eb6a46/a1d4c7, terminalexit0 completed full V4
+prepare, both2988-file passes (1343321300 bytes each) and all final identities.
+Rootd36fbb63 validates complete exact dispatch/terminal/journals and accepts
+the preparation scope only. New resultd3e4a738 and history640b2c70 are exclusive
+to bindings-v9;236 leaders,20 controls and the same two ordinary history jobs
+remain unchanged. The root metadata helper does not claim another physical
+reread, independent boundary acceptance or current absence.
+
+Initial root transcript assembly put start tool/arguments at the top level
+instead of final-poll metadata. The unchanged full11 validator refused9c19e4
+before acceptance. Rejected assemblyeed232df is preserved; corrected02006837
+retains the exact original start, both polls, stdout and exit0 result. Metadata
+confirmationebd075 then passed. No actual capture or proof job was repeated.
+
+User authorized periodic pushes. Three fast-forward batches uploaded237
+committed checkpoints, and remote tipc82ab8e2 was independently confirmed after
+the Cloud reconnection. Branch tracking is configured. Source reviews and
+capture progress do not advance mathematical endpoint counters. The final
+absence, independent actual boundary, one-shot gate and694 replay remain ahead;
+`full_port_complete=false`.
