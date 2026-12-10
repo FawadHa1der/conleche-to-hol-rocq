@@ -1,0 +1,39 @@
+{
+  "schema": "hol_completed_audit_failure_preservation_root_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-10T15:41:44Z",
+  "tool": "write_stdin",
+  "session_id": 52489,
+  "arguments": {
+    "session_id": 52489,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 16000
+  },
+  "tool_result": {
+    "chunk_id": "7db19d",
+    "wall_time_seconds": 0.000032696,
+    "exit_code": 0,
+    "original_token_count": 492,
+    "output": "{\"all_command_receipts_listed\":true,\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T15:41:29.744286+00:00\",\"full_port_complete\":false,\"launcher_pid\":19626,\"outer_exit_code\":0,\"proof_acceptance\":false,\"receipt_refs\":[{\"path\":\"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/receipt.json\",\"sha256\":\"de0923d5feefd8215b14a099ac351b46538acba8ef63f82857f2e16ffde5e079\"}],\"recipe\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-source-v1/launch-recipe.json\",\"sha256\":\"788d47c9663fd9296daaa75315375033a2fd76e71cc3a46f41a91e3e10972281\"},\"root_disposition\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-completed-audit-failure-preservation-outer-root-disposition-v1.json\",\"sha256\":\"29a80d9da6da4baae6fbae154d50c7f516e822e405379ff889fe668593d18b9f\"},\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":202,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtY29tcGxldGVkLWF1ZGl0LWZhaWx1cmUtcHJlc2VydmF0aW9uLWpvYnMtdjEvMjAyNjEyMTBUMTU0MTE2LWQ4YzBiOGIxMTVkYTQ2MjliOWY0NmE2NDE5NzM0ZjY1IiwgInN0YXR1cyI6ICJjb21tYW5kX3Bhc3NlZF9ub3RfcHJvb2ZfYWNjZXB0ZWQiLCAiZmFpbHVyZSI6IG51bGx9Cg==\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-outer-v1/runner-combined-output.bin\",\"sha256\":\"18526c67efccf4189f9834437d570f0fd1bafa3d85bb329f0b90fc969f6a2c60\"},\"runner_exit_code\":0,\"runner_pid\":19629,\"schema\":\"hol_completed_audit_failure_preservation_outer_outcome_v1\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-outer-source-v1/launcher.py\",\"sha256\":\"23de548f64a0c72a82923ef34e791357dee60995846510821363dfa67e56e584\"},\"started_utc\":\"2026-12-10T15:41:14.122658+00:00\",\"unrecorded_child_group_identity\":false}\n"
+  },
+  "original_start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-outer-source-v1/launcher.py 23de548f64a0c72a82923ef34e791357dee60995846510821363dfa67e56e584 23de548f64a0c72a82923ef34e791357dee60995846510821363dfa67e56e584 29a80d9da6da4baae6fbae154d50c7f516e822e405379ff889fe668593d18b9f",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 16000
+    },
+    "tool_result": {
+      "chunk_id": "3804b3",
+      "wall_time_seconds": 1.000066765,
+      "session_id": 52489,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "proof_acceptance": false,
+    "full_port_complete": false
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
