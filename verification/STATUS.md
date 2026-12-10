@@ -6,6 +6,19 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
+within the fresh replay scope. The independent completed auditor checked the
+100-source extension, all106 command receipts and516 exact new closed exports.
+The full retained-byte validator, independent actual review and final
+234-group/16-control absence passed. Root acceptance:
+`cloud/hol-linux-math-prefix342-root-acceptance-v1.json`.
+Original session42729's transport remains lost; the new auditor's terminal was
+explicitly collected. This does not accept the historical446 registry, later
+HOL stages, compiler admission, or the full port. Whole-producer portable
+preservation and the remaining definition-level correspondences and recursive
+audits remain open. Historical endpoint counters below retain their original
+scope. `full_port_complete=false`.
+
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.
 
 Previous con-agua source checkpoint: **5,680 cumulative target-checked modules**. Three new modules connect exact valid UTF-8 payloads to lossless word storage, preserve typed string validity, express full saved-frontier RSlice lifetime conditions and prove actual string-record append preservation. All 41 public statements are unchanged from independent source review. The successful kernel retry passed in 7.47 seconds at 277,424 KiB sampled peak RSS with all four unsafe-assumption categories empty; the earlier host-free guard stop is preserved separately. These are structural storage and append bridges; actual string finder/interner composition, callers, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-bridge-checkpoint.json` and `logs/x64-typed-name-string-bridge-root-endpoint-review.json`.

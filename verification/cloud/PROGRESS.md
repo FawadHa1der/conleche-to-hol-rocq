@@ -1477,3 +1477,33 @@ required. Full NameStores, NWF, denotation, generated lookup, native artifact
 and compiler-to-x64 correspondences remain open. The694 recovery gate remains
 source work; no new compiler/kernel/archive job has run since auditor98727.
 full_port_complete=false.
+
+### 2026-12-10: bounded fresh HOL342 replay accepted
+
+Root finalizerV2 a60cd81b passed independent source review6cd34e53
+(48 static/fictional checks) and root source review7d2e934b. UnexecutedV1 and
+its raw-scan failure-preservation gap remain retained. V2 saves the raw scan
+before a known-control-PID rejection and separately binds the exact13-field
+V7 projection to the full source-bound guard absence.
+
+Actual finalizer20547 was explicitly collected exit0 (starta0f1de,
+terminal2165a5). It rehashed1170 finite inputs and rechecked the three exact
+memberships before the strict scan. At17:57:22 UTC the scan covered234 groups,
+all16 known control PIDs and50 raw process observations, with no remaining
+members, errors or disappeared entries. Full absencefba615ff, raw scan64090143,
+V7 projectionf38293f8, finalization observationed849113 and complete tool
+collection7e293926 are retained. Root independently checked the complete actual
+tool output, all29 disposition fields, exact full leader/control unions, source
+and startup identities, chronology and raw/projection correspondence.
+
+Disposition5cd10f63 verifies only completed-auditor collection. Separate root
+acceptanceff36862d accepts the fresh mathematical source prefix342 and the
+100-source extension's516 exact closed exports,106 commands and403 new
+definitions. The original42729 terminal and parent-exit gaps remain false.
+Historical registry446 and later-stage acceptance, compiler authorization,
+whole-producer portable preservation and full-port completion remain false.
+Canonical STATUS/RESULTS/CLOUD_HANDOFF now record this bounded Cloud milestone
+without rewriting historical endpoint counts. No proof/archive job has run
+since auditor98727; subsequent preservation/compiler work needs its separately
+reviewed serial boundary. The694 V7 implementation and new full-NameStores
+source candidate are still under source review. full_port_complete=false.

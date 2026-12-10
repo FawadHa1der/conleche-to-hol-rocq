@@ -1,0 +1,57 @@
+{
+  "schema": "hol_completed_audit_root_finalization_actual_tool_collection_v1",
+  "recorded_utc": "2026-12-10T17:57:53.076Z",
+  "session_id": 20547,
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/finalize-hol-completed-audit-root-v2.py a60cd81b13389496e7f76b0fcc0067334ea74c2e75fdfd781a6e836db6a0cd6e --self-sha256 a60cd81b13389496e7f76b0fcc0067334ea74c2e75fdfd781a6e836db6a0cd6e --peer-sha256 afb925a66df1ca4463834f88823fe047eedb82abbdd030c15c9b30f45b16acb1",
+      "max_output_tokens": 5000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "a0f1de",
+      "wall_time_seconds": 1.001662287,
+      "session_id": 20547,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 20547,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 5000
+      },
+      "tool_result": {
+        "chunk_id": "2165a5",
+        "wall_time_seconds": 3.530596427,
+        "exit_code": 0,
+        "original_token_count": 213,
+        "output": "{\"absence\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-root-finalization-v1/fresh-post-peer-absence.json\", \"sha256\": \"fba615ff66ced4d80b9cae5e64be13078458e25beea8db709cb05ac146e3cb36\"}, \"compiler_launch_authorized\": false, \"disposition\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-root-terminal-disposition-v1.json\", \"sha256\": \"5cd10f63fb40f0706b552f8085a8d90f2c52b90a4cf52bbd5d4353c0a23742f9\"}, \"full_port_complete\": false, \"known_controls\": 16, \"leaders\": 234, \"proof_acceptance\": false, \"v7_projection\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-root-finalization-v1/post-peer-absence-v7.json\", \"sha256\": \"f38293f8bf210a7a316fc5df9fd095ca99958093a8229302ec1ad78c85168a99\"}}\n"
+      },
+      "recorded_utc": "2026-12-10T17:57:22.878Z"
+    }
+  ],
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 20547,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "tool_result": {
+    "chunk_id": "2165a5",
+    "wall_time_seconds": 3.530596427,
+    "exit_code": 0,
+    "original_token_count": 213,
+    "output": "{\"absence\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-root-finalization-v1/fresh-post-peer-absence.json\", \"sha256\": \"fba615ff66ced4d80b9cae5e64be13078458e25beea8db709cb05ac146e3cb36\"}, \"compiler_launch_authorized\": false, \"disposition\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-root-terminal-disposition-v1.json\", \"sha256\": \"5cd10f63fb40f0706b552f8085a8d90f2c52b90a4cf52bbd5d4353c0a23742f9\"}, \"full_port_complete\": false, \"known_controls\": 16, \"leaders\": 234, \"proof_acceptance\": false, \"v7_projection\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-root-finalization-v1/post-peer-absence-v7.json\", \"sha256\": \"f38293f8bf210a7a316fc5df9fd095ca99958093a8229302ec1ad78c85168a99\"}}\n"
+  },
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

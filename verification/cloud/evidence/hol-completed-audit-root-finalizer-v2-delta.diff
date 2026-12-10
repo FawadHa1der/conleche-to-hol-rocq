@@ -1,0 +1,38 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/finalize-hol-completed-audit-root-v1.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/finalize-hol-completed-audit-root-v2.py
+@@ -161,6 +161,7 @@
+         except guard['GroupScanRefusal'] as error:
+             write(OUT / 'failed-post-peer-absence.json', error.report)
+             raise
++        raw_scan_ref = write(OUT / 'raw-post-peer-scan.json', absence)
+         need(not any(row['pid'] in pids for row in absence['observations']), 'known control PID remains')
+         absence.update(schema='hol_remaining100_completed_audit_root_absence_v3', leaders=leaders,
+             all_known_launcher_pids=pids, source={'path': str(GUARD), 'sha256': GUARD_SHA},
+@@ -173,6 +174,13 @@
+         need(absence['leaders'] == leaders and absence['all_known_launcher_pids'] == pids
+              and len(absence['new_control_identities']) == 2, 'explicit full union metadata')
+         absence_ref = write(OUT / 'fresh-post-peer-absence.json', absence)
++        projection = {key: copy.deepcopy(absence[key]) for key in
++                      ('started_utc','finished_utc','leaders','groups','observations','members','errors','disappeared')}
++        projection.update(schema='persistent_string_promotion_auditor_post_peer_absence_v7',
++                          issuer='root', required_absent_pids=list(pids), proof_acceptance=False, full_port_complete=False)
++        need(len(projection) == 13 and projection['leaders'] == absence['leaders']
++             and projection['required_absent_pids'] == absence['all_known_launcher_pids'], 'exact V7 absence projection')
++        projection_ref = write(OUT / 'post-peer-absence-v7.json', projection)
+         disposition = {'schema':'hol_remaining100_completed_audit_root_terminal_disposition_v1','issuer':'root',
+             'recorded_utc':issued,'status':'read_only_completed_auditor_report_verified',
+             'scope':'completed_remaining100_auditor_collection_only_not_compiler_admission',
+@@ -191,10 +199,12 @@
+             'recorded_utc':issued,'source':self_ref,'authorization':{'path':str(AUTH),'sha256':AUTH_SHA},
+             'independent_actual_review':peer_ref,'input_refs':allowed,'input_observations':identities,
+             'membership':authorization['expected_membership'],'fresh_absence':absence_ref,
++            'raw_scan':raw_scan_ref,'post_peer_absence_v7':projection_ref,
+             'all_inputs_reread_unchanged':True,'no_proof_or_archive_job_since_audit':True,
+             'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False})
+         final_ref = write(DISPOSITION, disposition)
+-        print(json.dumps({'disposition':final_ref,'absence':absence_ref,'leaders':len(leaders),'known_controls':len(pids),
++        print(json.dumps({'disposition':final_ref,'absence':absence_ref,'v7_projection':projection_ref,
++                          'leaders':len(leaders),'known_controls':len(pids),
+                           'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False}, sort_keys=True), flush=True)
+     except BaseException as error:
+         write(OUT / 'finalization-failure.json', {'schema':'hol_completed_audit_root_finalization_failure_v1',
