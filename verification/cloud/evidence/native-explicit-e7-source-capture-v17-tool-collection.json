@@ -1,0 +1,23 @@
+{
+  "schema": "native_explicit_e7_source_capture_tool_collection_v17",
+  "collection": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,stat,sys,contextlib,traceback\nC=Path('/workspace/conleche-to-hol-rocq/verification/cloud');h=C/'evidence/capture-native-explicit-e7-source-v17.py';expected='90501d1c74ace2aafde8e0743ef7bf45c907e0ca432e165b18fd9ea517612927';clearance='dbba918ba820700970ff98be80e00044e8fa341a1f171949d3052bceca40d508'\ndef ident(s):return[s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]\na=h.lstat();assert h.resolve()==h and stat.S_ISREG(a.st_mode)and a.st_nlink==1\nfd=os.open(h,os.O_RDONLY|os.O_NOFOLLOW)\nwith os.fdopen(fd,'rb')as f:\n assert ident(os.fstat(f.fileno()))==ident(a);raw=f.read();assert ident(os.fstat(f.fileno()))==ident(a)\nassert ident(h.lstat())==ident(a)and hashlib.sha256(raw).hexdigest()==expected\ncp=C/'native-explicit-e7-source-acquisition-root-clearance-v17.json';assert hashlib.sha256(cp.read_bytes()).hexdigest()==clearance\nout=C/'evidence/native-explicit-e7-source-capture-v17.log';err=C/'evidence/native-explicit-e7-source-capture-v17.stderr'\nwith out.open('x')as stdout,err.open('x')as stderr:\n with contextlib.redirect_stdout(stdout),contextlib.redirect_stderr(stderr):\n  try:\n   sys.argv=[str(h),clearance];exec(compile(raw,str(h),'exec',dont_inherit=True,optimize=0),{'__name__':'__main__','__file__':str(h)})\n   assert ident(h.lstat())==ident(a)and h.read_bytes()==raw\n   print(json.dumps({'dispatch_helper_sha256':expected,'same_buffer_executed':True,'helper_identity_unchanged':True,'full_port_complete':False}),flush=True)\n  except BaseException:\n   traceback.print_exc();raise\n  finally:\n   stdout.flush();stderr.flush();os.fsync(stdout.fileno());os.fsync(stderr.fileno())\nprint(out.read_text(),end='')\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 1600,
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "f34c54",
+      "wall_time_seconds": 0.00005259,
+      "exit_code": 0,
+      "original_token_count": 105,
+      "output": "{\"files\": 3, \"bytes\": 4519, \"result_sha256\": \"dd6370a015e882eba5f279a7b2de03f5d9b598659dbe857943eb9b3206319da9\", \"manifest_sha256\": \"7634657484125d8c5035148b6cf6080e1dc389e581757d69e280187bf53d0065\", \"full_port_complete\": false}\n{\"dispatch_helper_sha256\": \"90501d1c74ace2aafde8e0743ef7bf45c907e0ca432e165b18fd9ea517612927\", \"same_buffer_executed\": true, \"helper_identity_unchanged\": true, \"full_port_complete\": false}\n"
+    }
+  },
+  "scope": "Exact root-cleared finite source capture only, not a proof/archive job.",
+  "proof_acceptance": false,
+  "runtime_acceptance": false,
+  "full_port_complete": false
+}

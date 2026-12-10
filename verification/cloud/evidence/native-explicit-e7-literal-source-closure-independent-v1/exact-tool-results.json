@@ -1,0 +1,71 @@
+{
+  "schema": "native_explicit_e7_independent_exact_tool_results_v1",
+  "source_check_start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/review_closure.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "2d2b15",
+      "wall_time_seconds": 1.001707925,
+      "session_id": 37399,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "source_check_terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 37399,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "9e76a9",
+      "wall_time_seconds": 0.000028477,
+      "exit_code": 0,
+      "original_token_count": 86,
+      "output": "{\"result\": \"f73108a394e82a3c6e8a734ad440d28d966703f7a2e3e7d093426a4e28ac1c14\", \"input_pins\": \"ccf95d492aebe1e0bf0a22b333f1913b91b3753735a2524b30f4bfbf12f61141\", \"files\": 5013, \"author_pins\": 4939, \"nodes\": 2961, \"edges\": 14263, \"headers\": 2961, \"meta_true\": 2447, \"companions\": 2960, \"actual_acceptance\": false, \"full_port_complete\": false}\n"
+    }
+  },
+  "adversarial_v1_failed_start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/adversarial_checks.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2500
+    },
+    "tool_result": {
+      "chunk_id": "384812",
+      "wall_time_seconds": 0.301285484,
+      "exit_code": 1,
+      "original_token_count": 540,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/adversarial_checks.py\", line 71, in <module>\n    review=load('independent_e7_review_definitions',raw_review)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/adversarial_checks.py\", line 40, in load\n    sys.modules[name]=module; exec(compile(raw,module.__file__,'exec'),module.__dict__); return module\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<pure retained-source fixture>\", line 26, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1240, in resolve\n    s = self._flavour.realpath(self, strict=strict)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen posixpath>\", line 424, in realpath\n  File \"<frozen posixpath>\", line 468, in _joinrealpath\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py\", line 1204, in _execute_mock_call\n    result = effect(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/adversarial_checks.py\", line 43, in deny\n    def deny(*args,**kwargs): DENIED.append('side effect'); raise RuntimeError('pure fixtures forbid IO')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: pure fixtures forbid IO\n"
+    }
+  },
+  "adversarial_v2_terminal": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/native-explicit-e7-literal-source-closure-independent-v1/adversarial_checks_v2.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "db31c0",
+      "wall_time_seconds": 0.413467353,
+      "exit_code": 0,
+      "original_token_count": 11,
+      "output": "{\"total\": 185, \"passed\": 185, \"failed\": []}\n"
+    }
+  },
+  "v1_failure_scope": "Pure hook blocked review-module top-level Path.resolve before cases or filesystem access. V1 source is preserved. V2 extracts six exact pure helper FunctionDef ASTs and uses a fresh result name.",
+  "actual_compiler_loader_kernel_or_runtime_execution": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
