@@ -1,0 +1,270 @@
+{
+  "actual_archive_payload_read": false,
+  "cases": [
+    {
+      "case": "exact829 retained inventory metadata only",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal members",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal original_members",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal outer_session",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal proof_acceptance",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal usable_as_origin",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "manifest strict refusal whole_generation_preserved",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "receipt strict refusal exit_code",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "receipt strict refusal status",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "receipt strict refusal outputs",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "receipt strict refusal full_port_complete",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "missing one original member label",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "strict retained metadata size True",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "strict retained metadata size 1.0",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "strict retained metadata size -1",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "member name refusal /absolute",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "member name refusal ../relative",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "member name refusal a//b",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "member name refusal .env",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "full tiny streaming tar incl long PAX path",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal sha256",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal mode",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal uid",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal gid",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal size",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar exact metadata/payload refusal mtime_ns",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar member omitted from expected",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "tar expected member missing from archive",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "full gzip CRC/EOF and exact zero padding",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "gzip refuses truncated",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "gzip refuses trailing",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "gzip refuses concatenated",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "gzip refuses badCRC",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "gzip refuses empty",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "nonzero tar terminal padding",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "missing second tar terminator block",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "actual fixed three sizes below64MiB",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "stream exact synthetic split count",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "split copied exact prefix hash",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "split refuses truncated source",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "split refuses bool count",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "split refuses short output write",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "ordered concatenation verifies original hash",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "case": "reordered parts refused",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "missing part refused",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "wrong concatenation hash refused",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "part strict refusal index",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "part strict refusal bytes",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "part strict refusal name",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "part strict refusal sha256",
+      "expected": "refuse",
+      "passed": true
+    },
+    {
+      "case": "no filesystem tar extraction calls",
+      "expected": "pass",
+      "passed": true
+    }
+  ],
+  "full_port_complete": false,
+  "original_inventory_paths_opened": false,
+  "passed": 51,
+  "positive": 8,
+  "proof_acceptance": false,
+  "refusal": 43,
+  "schema": "hol_completed_audit_portable_pure_worker_results_v1",
+  "total": 51,
+  "worker_main_invoked": false,
+  "worker_sha256": "a48ae1efc6c9c02fe1b018c3b6be504fe341232b3b53fabade418aa40ae09385"
+}
