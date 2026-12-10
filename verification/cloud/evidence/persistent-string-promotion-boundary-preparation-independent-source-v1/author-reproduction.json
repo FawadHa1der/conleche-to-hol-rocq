@@ -1,0 +1,239 @@
+{
+  "author_result_sha256": "87edcdbd493ad51dadc77c9ba4a53b2e061c8f6c20d2dfaec0ed2f5c677b07dc",
+  "author_test_sha256": "556b82b08fe3ee63351ccc365a94f77af9c083ab13d2aa21958ba4fd2df0dd0d",
+  "case_equality": "All45 names, acceptance/refusal and diagnostics equal after temporary-directory identifier normalization",
+  "full_port_complete": false,
+  "only_excluded_code": "exclusive author result output writer and summary print; reproduced result retained independently",
+  "proof_acceptance": false,
+  "reproduced_result": {
+    "actual_binding_read": false,
+    "actual_bound_input_bytes_read": false,
+    "actual_full_preparation_accepted": false,
+    "actual_process_resource_toolchain_calls": false,
+    "cases": [
+      {
+        "accepted": true,
+        "name": "opaque binary full retained and separate streamed reread"
+      },
+      {
+        "accepted": true,
+        "name": "zero-byte leaf hash and stable identity"
+      },
+      {
+        "accepted": false,
+        "error": "full leaf hash differs",
+        "name": "wrong expected hash preserves complete observed digest"
+      },
+      {
+        "accepted": false,
+        "error": "canonical single-link regular leaf",
+        "name": "leaf symlink refused"
+      },
+      {
+        "accepted": false,
+        "error": "canonical single-link regular leaf",
+        "name": "multiply linked regular leaf refused"
+      },
+      {
+        "accepted": false,
+        "error": "canonical real ancestor",
+        "name": "symlinked ancestor refused"
+      },
+      {
+        "accepted": false,
+        "error": "canonical single-link regular leaf",
+        "name": "directory leaf refused"
+      },
+      {
+        "accepted": false,
+        "error": "canonical explicit path",
+        "name": "lexical double slash refused before filesystem access"
+      },
+      {
+        "accepted": false,
+        "error": "canonical explicit path",
+        "name": "lexical dotdot refused before filesystem access"
+      },
+      {
+        "accepted": false,
+        "error": "canonical explicit path",
+        "name": "lexical env leaf refused before filesystem access"
+      },
+      {
+        "accepted": false,
+        "error": "256MiB per-leaf cap before content access",
+        "name": "leaf size rejected before open/read at scaled fictional cap"
+      },
+      {
+        "accepted": false,
+        "error": "pre-open identity differs from captured inventory",
+        "name": "content metadata change between full passes refused"
+      },
+      {
+        "accepted": false,
+        "error": "pre-open identity differs from captured inventory",
+        "name": "same bytes different inode refused"
+      },
+      {
+        "accepted": false,
+        "error": "leaf or ancestor identity changed: /tmp/boundary-source-fixtures-48lu2c6q/mode",
+        "name": "permission identity change refused"
+      },
+      {
+        "accepted": false,
+        "error": "leaf or ancestor identity changed: /tmp/boundary-source-fixtures-48lu2c6q/ancestor",
+        "name": "ancestor link identity change refused"
+      },
+      {
+        "accepted": false,
+        "error": "opened identity changed during full read",
+        "name": "in-flight mutation retains digest but refuses changed open identity"
+      },
+      {
+        "accepted": false,
+        "error": "[Errno 2] No such file or directory: '/tmp/boundary-source-fixtures-48lu2c6q/missing'",
+        "name": "missing leaf preserves failed capture observation"
+      },
+      {
+        "accepted": true,
+        "name": "exclusive writer creates exact canonical bytes"
+      },
+      {
+        "accepted": false,
+        "error": "[Errno 17] File exists: '/tmp/boundary-source-fixtures-48lu2c6q/exclusive.json'",
+        "name": "exclusive writer refuses overwrite"
+      },
+      {
+        "accepted": false,
+        "error": "occupied fixed output generation: /tmp/boundary-source-fixtures-48lu2c6q/exclusive.json",
+        "name": "occupied fixed generation refused"
+      },
+      {
+        "accepted": true,
+        "name": "unoccupied fixed generation allowed"
+      },
+      {
+        "accepted": true,
+        "name": "fictional preflight exact finite byte census"
+      },
+      {
+        "accepted": false,
+        "error": "2GiB total cap before input content access",
+        "name": "total cap refused during metadata preflight before any content read"
+      },
+      {
+        "accepted": false,
+        "error": "exact selected input byte census",
+        "name": "exact selected byte census mismatch refused"
+      },
+      {
+        "accepted": false,
+        "error": "exact finite2808 input map within8192 cap",
+        "name": "exact selected file census mismatch refused"
+      },
+      {
+        "accepted": false,
+        "error": "canonical actual input domain; no Python alias",
+        "name": "lexical Python alias forbidden in actual input map"
+      },
+      {
+        "accepted": true,
+        "name": "canonical selected Python label accepted without reading binary fixture"
+      },
+      {
+        "accepted": false,
+        "error": "canonical actual input domain; no Python alias",
+        "name": "canonical selected Python wrong hash refused"
+      },
+      {
+        "accepted": false,
+        "error": "exact finite2808 input map within8192 cap",
+        "name": "8192 file bound checked before leaf metadata access"
+      },
+      {
+        "accepted": false,
+        "error": "duplicate JSON key",
+        "name": "duplicate JSON keys refused"
+      },
+      {
+        "accepted": false,
+        "error": "nonfinite JSON constant",
+        "name": "nonfinite JSON refused"
+      },
+      {
+        "accepted": true,
+        "name": "source review is pinned and clear"
+      },
+      {
+        "accepted": false,
+        "error": "fictional exact source pins",
+        "name": "source review missing required pin refused"
+      },
+      {
+        "accepted": false,
+        "error": "fictional no proof authority",
+        "name": "source review proof authority refused"
+      },
+      {
+        "accepted": true,
+        "name": "request follows both clearances and binding before actual start"
+      },
+      {
+        "accepted": true,
+        "name": "request has no TTL for immutable read-only capture"
+      },
+      {
+        "accepted": false,
+        "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+        "name": "future request refused"
+      },
+      {
+        "accepted": false,
+        "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+        "name": "request predates binding"
+      },
+      {
+        "accepted": false,
+        "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+        "name": "request predates runner source review"
+      },
+      {
+        "accepted": false,
+        "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+        "name": "request predates materializer source review"
+      },
+      {
+        "accepted": false,
+        "error": "UTC timestamp offset",
+        "name": "non-UTC request refused"
+      },
+      {
+        "accepted": false,
+        "error": "finite root boundary bindings: exact fields",
+        "name": "exact frozen full production prepare rejects empty fictional binding without replacement"
+      },
+      {
+        "accepted": false,
+        "error": "exact reviewed V3 source buffer",
+        "name": "altered materializer buffer refused before compile"
+      },
+      {
+        "accepted": true,
+        "name": "canonical dictionary encoding preserves supplied vector order"
+      },
+      {
+        "accepted": true,
+        "name": "exact production prepare called once with untouched binding and buffers; no materialize/vector sort"
+      }
+    ],
+    "full_port_complete": false,
+    "positive": 11,
+    "proof_acceptance": false,
+    "refusal": 34,
+    "schema": "persistent_string_promotion_boundary_preparation_fictional_checks_v1",
+    "total": 45
+  },
+  "schema": "persistent_string_promotion_boundary_preparation_author_reproduction_v1",
+  "source_sha256": "6812dc9e246a508b648ba0c420ac0aabf7a02f81a72e64cb21863808712d54ac",
+  "test_bodies_executed_unchanged": true
+}

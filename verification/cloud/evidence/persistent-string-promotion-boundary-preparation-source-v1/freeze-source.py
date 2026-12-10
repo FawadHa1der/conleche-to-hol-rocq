@@ -1,0 +1,25 @@
+"""Finite capture-runner source/control freeze; selected binding remains unread."""
+import hashlib,json
+from pathlib import Path
+R=Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';H=E/'persistent-string-promotion-boundary-preparation-source-v1'
+own='prepare.py test-fictional.py fictional-results.json fictional-results-final.json final-test-tool-collection.json CONTRACT.md make-templates.py exact-source-dispatch-guard.py.txt root-request-template.json command-template.json terminal-collection-contract.json template-tool-collection.json freeze-source.py attempt01/prepare.py attempt01/test-fictional.py attempt01/fictional-results.json attempt01/source-pins.json attempt01/tool-collection.json'.split()
+assert sorted(str(p.relative_to(H))for p in H.rglob('*')if p.is_file())==sorted(own)
+external=[E/'persistent-string-promotion-boundary-builder-source-v3/materialize_boundary.py',C/'persistent-string-promotion-boundary-builder-root-source-review-v3.json',E/'hol-remaining100-success-portable-outer-source-v2/exact-source-dispatch-guard.py.txt',E/'hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py']
+expected={str(H/'prepare.py'):'6812dc9e246a508b648ba0c420ac0aabf7a02f81a72e64cb21863808712d54ac',str(external[0]):'723bfaff98e69a26868b438e960b925df6a47ed51a9cb2a2d91befb5a963ab4f',str(external[1]):'a6435cd8cd4d2552de6d0a7116653e23bad7d2c99e54789df87211d86cec6cb5',str(external[2]):'3a849524ca01835662229b06f66dd545f70bba0bdf99bf752fcf912083aad694',str(external[3]):'35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3'}
+pins={}
+for p in sorted([H/n for n in own]+external,key=str):
+    assert p.is_relative_to(R)and p.is_file()and not p.is_symlink()and p.stat().st_size<64*2**20
+    digest=hashlib.sha256(p.read_bytes()).hexdigest();assert str(p)not in expected or digest==expected[str(p)],str(p)
+    pins[str(p)]=digest
+def ref(p):return {'path':str(p),'sha256':pins[str(p)]}
+def save(p,v):
+    raw=(json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+    with p.open('xb')as f:f.write(raw)
+    return {'path':str(p),'sha256':hashlib.sha256(raw).hexdigest()}
+tests=json.loads((H/'fictional-results-final.json').read_bytes());assert(tests['total'],tests['positive'],tests['refusal'])==(45,11,34)and tests['actual_bound_input_bytes_read']is False
+assert pins[str(H/'exact-source-dispatch-guard.py.txt')]==expected[str(external[2])]
+manifest=save(H/'manifest.json',{'schema':'persistent_string_promotion_boundary_preparation_source_manifest_v1','checked_files':pins,'file_count':len(pins),'fictional_check_count':45,'read_scope':'explicit source and materializer root source-clearance record only; no binding or selected input bytes','actual_bound_input_bytes_read':False,'actual_full_preparation_accepted':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+freeze=save(H/'freeze.json',{'schema':'persistent_string_promotion_boundary_preparation_source_freeze_v1','manifest':manifest,'source':ref(H/'prepare.py'),'fictional_check_count':45,'actual_bound_input_bytes_read':False,'actual_full_preparation_accepted':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+candidate=save(C/'persistent-string-promotion-boundary-preparation-source-candidate-v1.json',{'schema':'persistent_string_promotion_boundary_preparation_source_candidate_v1','scope':'fixed canonical full input capture and unmodified production V3 prepare; root actual acceptance separate','source':ref(H/'prepare.py'),'contract':ref(H/'CONTRACT.md'),'manifest':manifest,'freeze':freeze,'materializer':ref(external[0]),'materializer_root_source_review':ref(external[1]),'root_request_template':ref(H/'root-request-template.json'),'command_template':ref(H/'command-template.json'),'terminal_collection_contract':ref(H/'terminal-collection-contract.json'),'fictional_check_count':45,'expected_input_count':2808,'expected_input_bytes':1321351301,'root_request_field_count':10,'binding_field_count':17,'preparation_result_field_count':14,'complete_tool_collection_field_count':11,'successful_outcome_field_count':20,'actual_binding_bytes_read':False,'actual_bound_input_bytes_read':False,'actual_full_preparation_accepted':False,'independent_source_review':None,'root_source_review':None,'actual_root_request':None,'actual_command_request':None,'actual_tool_terminal_collection':None,'actual_fixed_outputs':None,'ready':False,'execution_authorization':False,'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False})
+for path,digest in pins.items():assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest,path
+print(json.dumps({'candidate':candidate,'manifest':manifest,'freeze':freeze,'source':ref(H/'prepare.py'),'contract':ref(H/'CONTRACT.md'),'command_template':ref(H/'command-template.json'),'root_request_template':ref(H/'root-request-template.json'),'terminal_collection_contract':ref(H/'terminal-collection-contract.json'),'file_count':len(pins),'fictional_check_count':45,'actual_bound_input_bytes_read':False,'proof_acceptance':False,'full_port_complete':False}))

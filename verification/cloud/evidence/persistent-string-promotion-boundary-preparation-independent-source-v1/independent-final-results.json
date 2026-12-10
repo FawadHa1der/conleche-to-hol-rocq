@@ -1,0 +1,521 @@
+{
+  "actual_binding_read": false,
+  "actual_prepare_accepted": false,
+  "actual_selected_input_bytes_read": false,
+  "all_passed": true,
+  "cases": [
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "unmodified production limits and exact physical census",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects relative",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects repeat slash",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects dot",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects dotdot",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects trailing slash",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects backslash",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects NUL",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects environment directory",
+      "passed": true
+    },
+    {
+      "error": "canonical explicit path",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects environment suffix directory",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest '111111111111111111111111111111111111111111111111111111111111111'",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest '11111111111111111111111111111111111111111111111111111111111111111'",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest 'gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg'",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest None",
+      "passed": true
+    },
+    {
+      "error": "full SHA256",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor rejects digest True",
+      "passed": true
+    },
+    {
+      "error": "descriptor fields",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor closed shape {'path': '/tmp/a', 'sha256': '1111111111111111111111111111111111111111111111111111111111111111', 'extra': False}",
+      "passed": true
+    },
+    {
+      "error": "descriptor fields",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor closed shape {'path': '/tmp/a'}",
+      "passed": true
+    },
+    {
+      "error": "descriptor fields",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "descriptor closed shape []",
+      "passed": true
+    },
+    {
+      "error": "nonfinite JSON constant",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "strict JSON refusal {\"x\":Infinity}",
+      "passed": true
+    },
+    {
+      "error": "nonfinite JSON constant",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "strict JSON refusal {\"x\":-Infinity}",
+      "passed": true
+    },
+    {
+      "error": "nonfinite JSON float",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "strict JSON refusal {\"x\":1e999}",
+      "passed": true
+    },
+    {
+      "error": "duplicate JSON key",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "strict JSON refusal {\"a\":{\"b\":1,\"b\":2}}",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "real fictional binary spanning three chunks retained and streamed identically",
+      "passed": true
+    },
+    {
+      "error": "256MiB per-leaf cap before content access",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "real sparse 256MiB plus one refused without content open",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "256MiB boundary metadata accepted without content access",
+      "passed": true
+    },
+    {
+      "error": "canonical single-link regular leaf",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "FIFO refused without opening or blocking",
+      "passed": true
+    },
+    {
+      "error": "canonical single-link regular leaf",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "dangling symlink refused",
+      "passed": true
+    },
+    {
+      "error": "pre-open identity differs from captured inventory",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "pre-open identity changed refuses before retained pass",
+      "passed": true
+    },
+    {
+      "error": "short complete leaf read",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "early EOF preserves incomplete byte observation",
+      "passed": true
+    },
+    {
+      "error": "opened identity differs",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "opened fd differing inode refused before byte read",
+      "passed": true
+    },
+    {
+      "error": "fictional interrupted read",
+      "error_type": "CaptureFailure",
+      "expected": "refusal",
+      "name": "mid-leaf exception retains exact prefix digest without acceptance",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "exclusive raw output writes requested bytes",
+      "passed": true
+    },
+    {
+      "error": "[Errno 17] File exists: '/tmp/capture-independent-4gv4eyen/output'",
+      "error_type": "FileExistsError",
+      "expected": "refusal",
+      "name": "exclusive output refuses occupied file without mutation",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "original exclusive output bytes preserved",
+      "passed": true
+    },
+    {
+      "error": "occupied fixed output generation: /tmp/capture-independent-4gv4eyen/broken",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "absence rejects dangling output symlink",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "all2808 labels visited including fictional opaque leaves",
+      "passed": true
+    },
+    {
+      "error": "exact finite2808 input map within8192 cap",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "2807 leaf omission refused before metadata",
+      "passed": true
+    },
+    {
+      "error": "exact finite2808 input map within8192 cap",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "2809 extraneous leaf refused before metadata",
+      "passed": true
+    },
+    {
+      "error": "exact finite2808 input map within8192 cap",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "8193 file bound refused before metadata",
+      "passed": true
+    },
+    {
+      "error": "canonical actual input domain; no Python alias",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "actual domain rejects /tmp/fictional",
+      "passed": true
+    },
+    {
+      "error": "canonical actual input domain; no Python alias",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "actual domain rejects /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "passed": true
+    },
+    {
+      "error": "canonical actual input domain; no Python alias",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "actual domain rejects /workspace/conleche-to-hol-rocq-other/file",
+      "passed": true
+    },
+    {
+      "error": "2GiB total cap before input content access",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "2GiB plus one total refused using bounded fictional leaf metadata",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "exact2GiB total metadata permitted",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "production calls exact full prepare once with original binding and buffers",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "production compiles authenticated source without AST rewriting",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "production has no materialize/gate/process/resource/lock dispatch calls",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "full prepare output vectors neither sorted nor reconstructed",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "physical stages precede output generation in exact source order",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "both byte passes iterate complete original selected map",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "required caps not mutable from root request or binding",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "exclusive output helper uses xb and fsync",
+      "passed": true
+    },
+    {
+      "error": "finite root boundary bindings: exact fields",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "unchanged real V3 prepare rejects empty fictional binding",
+      "passed": true
+    },
+    {
+      "error": "exact reviewed V3 source buffer",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "V3 source byte mutation rejected before compilation",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "request equality with all clearance timestamps allowed",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "request equality with actual runner start allowed",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "age alone has no TTL: valid old authorization accepted",
+      "passed": true
+    },
+    {
+      "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "request after runner start refused",
+      "passed": true
+    },
+    {
+      "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "request before all three records refused",
+      "passed": true
+    },
+    {
+      "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "request preceding binding individually refused",
+      "passed": true
+    },
+    {
+      "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "request preceding runner review individually refused",
+      "passed": true
+    },
+    {
+      "error": "request chronology must follow bound clearances/binding and precede actual runner start",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "request preceding materializer review individually refused",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp offset",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "UTC provenance rejects naive",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp offset",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "UTC provenance rejects offset",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp text",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "UTC provenance rejects not text",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp text",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "UTC provenance rejects boolean",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp offset",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "nonUTC binding timestamp refused",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp offset",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "nonUTC runner review timestamp refused",
+      "passed": true
+    },
+    {
+      "error": "UTC timestamp offset",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "nonUTC materializer review timestamp refused",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "root request chronology is before selected input declaration/preflight",
+      "passed": true
+    },
+    {
+      "error": "fixture root source clearance",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "source clearance rejects bad issuer",
+      "passed": true
+    },
+    {
+      "error": "fixture root source clearance",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "source clearance rejects uncleared",
+      "passed": true
+    },
+    {
+      "error": "fixture root source clearance",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "source clearance rejects blocking finding",
+      "passed": true
+    },
+    {
+      "error": "fixture no proof authority",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "source clearance rejects proof flag",
+      "passed": true
+    },
+    {
+      "error": "fixture no proof authority",
+      "error_type": "ValueError",
+      "expected": "refusal",
+      "name": "source clearance rejects completion flag",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "journal retains newline strings and vector order in one compact record",
+      "passed": true
+    },
+    {
+      "expected": "acceptance_or_static_assertion",
+      "name": "history encoding unchanged indent2 canonical newline",
+      "passed": true
+    }
+  ],
+  "count": 78,
+  "full_port_complete": false,
+  "full_prepare_routing_substituted": false,
+  "proof_acceptance": false,
+  "schema": "persistent_string_promotion_boundary_preparation_independent_fictional_checks_v1",
+  "source": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-independent-source-v1/draft-source-03.py",
+    "sha256": "6812dc9e246a508b648ba0c420ac0aabf7a02f81a72e64cb21863808712d54ac"
+  }
+}
