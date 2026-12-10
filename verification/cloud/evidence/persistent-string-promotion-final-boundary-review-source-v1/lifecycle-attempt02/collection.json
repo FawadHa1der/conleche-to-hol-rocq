@@ -1,0 +1,52 @@
+{
+  "schema": "source_only_fixture_failed_attempt_v1",
+  "failure": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-lifecycle.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 3000,
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "589df0",
+      "wall_time_seconds": 0.000048188,
+      "exit_code": 1,
+      "original_token_count": 141,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-lifecycle.py\", line 57, in <module>\n    code,outcome,trace,saved=run();assert code==0 and outcome['two_complete_independent_reads']is True and outcome['actual_preparation_and_scan_terminals_verified']is True\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  },
+  "diagnosis": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-lifecycle.py');s=p.read_text().split('code,outcome,trace,saved=run();')[0];n={};exec(compile(s,str(p),'exec'),n);code,outcome,trace,saved=n['run']();print(code,outcome,trace)\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 3000
+    },
+    "tool_result": {
+      "chunk_id": "bee6db",
+      "wall_time_seconds": 0.000035954,
+      "exit_code": 0,
+      "original_token_count": 783,
+      "output": "1 {'actual_preparation_and_scan_terminals_verified': False, 'capsule': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-final-boundary-review-root-capsule-v1.json', 'sha256': '1111111111111111111111111111111111111111111111111111111111111111'}, 'command_child_spawned': False, 'compiler_launch_authorized': False, 'error': {'message': 'descriptor outside complete independent map: fictional-scan', 'type': 'ValueError'}, 'files': {'capture_failure': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v1/capture-failure.json', 'sha256': 'd16ef4326c181bd122afa3bb1186c7fc0475b9f12157d2e1276e4bdd938da16f'}, 'resources': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v1/resources.json', 'sha256': '986d3fcb8f1954499d42e375d81791a156bf10f0b234d3a9593ff6204c1920f9'}}, 'finished_utc': '2030-01-01T01:00:10+00:00', 'full_port_complete': False, 'full_production_prepare_replayed': True, 'gate_issued': False, 'headroom_admitted_for_review_only': True, 'proof_acceptance': False, 'reviewer': 'v8_materializer_peer', 'schema': 'persistent_string_promotion_final_boundary_review_outcome_v1', 'source': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py', 'sha256': 'fac18ee73d7711b84372115fd5edb3e1fd3822cddc28488990eaa5ddb680ec8e'}, 'started_utc': '2030-01-01T01:00:10+00:00', 'status': 'failed', 'traceback': 'Traceback (most recent call last):\\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py\", line 278, in main\\n    need(t(preparation_collection[\\'recorded_utc\\'])<=t(retained.doc(capsule[\\'scan_outcome\\'])[\\'started_utc\\']),\\'actual scan must follow collected full preparation\\')\\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py\", line 91, in doc\\n    def doc(self,value):return self.parser(self.raw(value))\\n                                           ^^^^^^^^^^^^^^^\\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py\", line 89, in raw\\n    need(self.pins.get(p)==d,\\'descriptor outside complete independent map: \\'+str(p))\\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py\", line 54, in need\\n    if not value:raise ValueError(message)\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: descriptor outside complete independent map: fictional-scan\\n', 'two_complete_independent_reads': False} ['checked', 'bootstrap', 'checked', 'mkdir', 'resource', 'save-resources.json', 'first-read', 'verify-preparation', 'replay-prepare', 'verify-scan', 'save-capture-failure.json', 'open-outcome', 'write-outcome']\n"
+    }
+  },
+  "fix": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1');p=h/'test-lifecycle.py';raw=p.read_bytes();a=h/'lifecycle-attempt01';a.mkdir(exist_ok=False);(a/'test-lifecycle.py').write_bytes(raw)\nresult={'chunk_id':'b775ff','wall_time_seconds':0.000040025,'exit_code':1,'original_token_count':105,'output':'  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-lifecycle.py\", line 41\\n    def resource():event(\\'resource\\');return {\\'effective_headroom_bytes\\':0 if fault==\\'low-headroom\\'else11*2**30}\\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\\nSyntaxError: expected \\'else\\' after \\'if\\' expression\\n'}\n(a/'failure.json').write_text(json.dumps({'schema':'source_fixture_failed_attempt_v1','source_sha256':hashlib.sha256(raw).hexdigest(),'tool_result':result,'production_source_unchanged':True,'reason':'fixture syntax typo else11; no production code ran','proof_acceptance':False,'full_port_complete':False},indent=2,sort_keys=True)+'\\n')\ns=raw.decode().replace(\"fault=='low-headroom'else11\", \"fault=='low-headroom' else 11\").replace(\"assert next(v for k,v in saved.items()if k.endswith('/outcome.json'))==outcome_bytes if False else True\", \"assert next(v for k,v in saved.items()if k.endswith('/outcome.json'))==(json.dumps(outcome,sort_keys=True,separators=(',',':'),allow_nan=False)+'\\\\n').encode()\")\np.write_text(s);print({'fixture_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'preserved_failure':'b775ff','production_source_sha256':hashlib.sha256((h/'review.py').read_bytes()).hexdigest()})\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "d4768c",
+      "wall_time_seconds": 0.000044173,
+      "exit_code": 0,
+      "original_token_count": 54,
+      "output": "{'fixture_sha256': '4af4a1142a04fd9cf844c96081300c42d1c7167582a65d52f3ae01f14cb5386b', 'preserved_failure': 'b775ff', 'production_source_sha256': 'fac18ee73d7711b84372115fd5edb3e1fd3822cddc28488990eaa5ddb680ec8e'}\n"
+    }
+  },
+  "reason": "Fictional scan descriptor retained an all-3 placeholder instead of the actual fictional buffer hash; strict Retained refused it before any real I/O.",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

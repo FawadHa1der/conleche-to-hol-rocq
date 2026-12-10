@@ -1,0 +1,54 @@
+{
+  "schema": "persistent_string_promotion_final_boundary_review_source_fixture_collection_v1",
+  "source_only": true,
+  "full_production_boundary_claimed": false,
+  "fixture_reproduction": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-author-reproduction.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2500,
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "631862",
+      "wall_time_seconds": 0.185987201,
+      "exit_code": 0,
+      "original_token_count": 24,
+      "output": "{\"full_port_complete\": false, \"passed\": 55, \"positive\": 10, \"refusal\": 45, \"source_only\": true}\n"
+    }
+  },
+  "lifecycle_success": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/test-lifecycle.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 3000,
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "9ac6e2",
+      "wall_time_seconds": 0.034381007,
+      "exit_code": 0,
+      "original_token_count": 24,
+      "output": "{\"full_port_complete\": false, \"passed\": 15, \"positive\": 1, \"refusal\": 14, \"source_only\": true}\n"
+    }
+  },
+  "lifecycle_fixture_fix": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1');p=h/'test-lifecycle.py';raw=p.read_bytes();a=h/'lifecycle-attempt02';print({'attempt_already_exists':a.exists()});a.mkdir(exist_ok=False);(a/'test-lifecycle.py').write_bytes(raw)\ns=raw.decode();s=s.replace(\"capraw=n['encode'](cap);rootraw\", \"rootraw\");s=s.replace(\"pins['fictional-scan']=n['sha'](scanraw)\",\"pins['fictional-scan']=n['sha'](scanraw);cap['scan_outcome']['sha256']=pins['fictional-scan'];capraw=n['encode'](cap)\");p.write_text(s);print({'fixture_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'production_source_unchanged':hashlib.sha256((h/'review.py').read_bytes()).hexdigest()})\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 1500
+    },
+    "tool_result": {
+      "chunk_id": "b39be1",
+      "wall_time_seconds": 0.000052418,
+      "exit_code": 0,
+      "original_token_count": 55,
+      "output": "{'attempt_already_exists': False}\n{'fixture_sha256': 'ccd3b6d938e1c382d500bb2d9d52c61a000c1c60bff08d3c46d8c95704a54cff', 'production_source_unchanged': 'fac18ee73d7711b84372115fd5edb3e1fd3822cddc28488990eaa5ddb680ec8e'}\n"
+    }
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
