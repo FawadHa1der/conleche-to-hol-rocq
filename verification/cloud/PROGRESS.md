@@ -1299,3 +1299,60 @@ only three name-table layouts. Additional needed facts must be exposed and
 reviewed; old PoolSlKeep, scratch-key memo soundness and PNContext are not valid
 general reset postconditions. No F9 proof has compiled or passed a kernel audit.
 All wider correspondence and final audits remain open. full_port_complete=false.
+
+### 2026-12-10: collected failed-audit preservation and reviewed source closure
+
+The failed completed-auditor attempt 82422 is now preserved by an actual bounded
+archive job. Session 52489 was started with chunk 3804b3 and explicitly collected
+with chunk 7db19d, exit 0. Outer PID 19626 and runner PID 19629 were recorded;
+the single guarded worker leader was PID/PGID 19630, start ticks 668177. Receipt
+de0923d5feefd8215b14a099ac351b46538acba8ef63f82857f2e16ffde5e079 binds all
+824 exact inputs, the reviewed worker command and four output hashes. The job
+used the shared proof lock, 2 GiB RSS cap, 180-second timeout and 7 GiB reserve.
+It took 13.17 seconds, with sampled peak group RSS 28,483,584 bytes. Fresh
+admission observed 32,079,978,496 bytes effective memory headroom and
+28,001,935,360 bytes free disk; there is no swap. The container limit remains
+34,359,738,368 bytes (32 GiB).
+
+The archive contains 829 exact members, including the entire original 819-member
+failed generation and its 584,261,704 original file bytes. The worker checked
+complete tar bytes/metadata, the single gzip envelope and terminal padding, then
+rechecked the originals. Before/after inventories are byte-identical with hash
+db44fc936376ed25eb2ebb55be19e5405db0c51fde2bf2b370e547d0a16a130b. The whole
+archive is 132,759,064 bytes, SHA256
+3e62f0f380a44b589d97eaeda668bc93a43680ea64d670eb77d7d5ddd169aa05.
+It remains intact locally. Independent archive decoding and portable parts are
+pending a separately reviewed, guarded verification/split job; the large whole
+archive has not been added to Git.
+
+Root separately checked the exact tool terminal/envelope, complete raw transcript,
+receipt and 843 finite file hashes. Observation 6a9fa9f85d1953e90524498af6b124cf49811c410359de929563ed844b7a3d80
+explicitly distinguishes this metadata/hash check from independent archive decoding.
+Fresh absence 0524883ab59402f0b05ec1f93f54e8099af3f8b14b738f93edc54f3bc9f9dbf2
+covers all 232 groups and 12 known control PIDs, with no surviving members,
+errors or disappeared entries. Exact current job metadata copies and reviewed
+source/launch evidence are committed as 0f40a33b. No audit retry has run.
+The new recovery certificate must include 82422, 52489, the future archive
+verification/split job and every other later actual job. Original 42729 remains
+uncollected; accepted HOL replay remains 242.
+
+The field-specific timestamp correction, unchanged completed auditor and guarded
+retry source are committed as f9afaebe. The dynamic V3 root preparer passed
+35 author static and 47 independent checks; root review 5dfc06e6 cleared only
+its source. Actual preparation still requires completed preservation review and
+the new independently reviewed recovery certificate.
+
+E7 literal source closure passed independent review 385d38e9 and root 2311c7bb,
+with 185 independent pure cases and 5,030 root-checked retained files. Commit
+9f667a7f preserves the V16–V18 captures, 2,961-node/14,263-edge closure, failed
+review attempts and exact portable indexes. Original source acquisition is
+finished for this literal frontier. Actual parser/resolver, compiled-header,
+provider, companion, environment, IR/native and kernel correspondences remain open.
+
+Uninvoked stderr plumbing passed root review 01f6a5c5 after 187 author and
+91 independent source cases and exact five-fragment assembly checks. Commit
+75990d49 preserves source and review history. No semantic producer or actual
+collector has been accepted; noncircular contract authentication, outer/OS stream
+correspondence, compiled known answers and all ten compiled-trust gates remain
+open. F9 physical scratch-reset implementation and every wider final audit remain
+pending. full_port_complete=false.
