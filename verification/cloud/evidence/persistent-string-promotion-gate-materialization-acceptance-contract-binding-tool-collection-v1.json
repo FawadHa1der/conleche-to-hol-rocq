@@ -1,0 +1,18 @@
+{
+  "schema": "persistent_string_promotion_gate_materialization_acceptance_contract_binding_tool_collection_v1",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nr=Path('/workspace/conleche-to-hol-rocq');c=r/'verification/cloud';e=c/'evidence';h=e/'persistent-string-promotion-gate-materialization-source-v1'\np=e/'persistent-string-promotion-boundary-preparation-acceptance-contract-v2.json';raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()=='e03211469f1867136416b8c34121bf646e30f855683bf9e50700a3939da5f37e';contract=json.loads(raw)\nsource=h/'materialize.py';source_raw=source.read_bytes();assert hashlib.sha256(source_raw).hexdigest()=='8bc23aad9e98ace228a766693bf2c76033358b9d951a83db7becfc019e02ceb4';scope={'__name__':'_source_interface_only'};exec(compile(source_raw,str(source),'exec'),scope)\nassert set(scope['PREPARATION_ACCEPTANCE_FIELDS'].split())==set(contract['exact_fields'])and len(contract['exact_fields'])==24\nassert str(scope['PREPARATION_ACCEPTANCE'])==contract['future_record_path']and str(scope['HISTORY'])==contract['history_path']and str(scope['DEST']/'preparation-result.json')==contract['preparation_result_path']\nassert len(scope['REQUEST_FIELDS'].split())==15\nvalue={'schema':'persistent_string_promotion_gate_materialization_acceptance_contract_binding_v1','source':{'path':str(source),'sha256':hashlib.sha256(source_raw).hexdigest()},'acceptance_contract':{'path':str(p),'sha256':hashlib.sha256(raw).hexdigest()},'exact24_fields_and_fixed_preparation_result_history_paths_match':True,'request15_unchanged':True,'frozen_author_packet_unchanged':True,'root_owns_complete_actual_preparation_terminal_and_chronology_acceptance':True,'writer_scope':'Authenticate exact root acceptance; require result/history/full collection links to final capsule, primitive zero exit, null-or-positive session, primitive original counts, four true/eight false flags and type-aware13-field prepared comparison. Root independently verifies actual terminal and its fixed collection before issuing this attestation.','no_actual_acceptance_granted_by_source_contract':True,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False}\nout=e/'persistent-string-promotion-gate-materialization-acceptance-contract-binding-v1.json';payload=(json.dumps(value,sort_keys=True,indent=2)+'\\n').encode()\nwith out.open('xb')as f:f.write(payload)\nprint(json.dumps({'path':str(out),'sha256':hashlib.sha256(payload).hexdigest(),'checks':4,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2000
+  },
+  "tool_result": {
+    "chunk_id": "f55cd4",
+    "wall_time_seconds": 0.003303802,
+    "exit_code": 0,
+    "original_token_count": 85,
+    "output": "{\"checks\": 4, \"execution_authorization\": false, \"full_port_complete\": false, \"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-acceptance-contract-binding-v1.json\", \"proof_acceptance\": false, \"sha256\": \"76d8a113b8b5c98949787b2385b9370915be954cf76d34f1cb688c343b2f3591\"}\n"
+  },
+  "actual_capture_scan_or_gate_invoked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

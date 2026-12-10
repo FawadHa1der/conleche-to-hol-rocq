@@ -1,0 +1,18 @@
+{
+  "schema": "persistent_string_promotion_gate_writer_source_freeze_attempt_v1",
+  "arguments": {
+    "cmd": "python3 verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v1/freeze_source.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2000
+  },
+  "tool_result": {
+    "chunk_id": "01e292",
+    "wall_time_seconds": 0.000040241,
+    "exit_code": 1,
+    "original_token_count": 338,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v1/freeze_source.py\", line 35, in <module>\n    'retained_source_and_metadata_controls':[desc(p)for p in controls],'materializer_pins':pins,'independent_source_review':None,'root_source_review':None,'source_review_pending':True,\n                                             ^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v1/freeze_source.py\", line 7, in desc\n    raw=p.read_bytes();return {'path':str(p.relative_to(R)),'sha256':sha(raw),'bytes':len(raw)}\n        ^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v4/CONTRACT.md'\n"
+  },
+  "actual_capture_scan_or_gate_invoked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
