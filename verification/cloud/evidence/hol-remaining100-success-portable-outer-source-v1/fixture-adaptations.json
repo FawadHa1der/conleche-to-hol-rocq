@@ -1,0 +1,80 @@
+{
+  "adaptations": [
+    {
+      "input": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1/test-history-pure.py",
+      "input_sha256": "16a96df6d7f9a8240169463315b13c1ddaf5d6937f3365de0bfe82646c4085a2",
+      "output": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1/test-history-final-pure.py",
+      "output_sha256": "28867279779e512f5d7726fefdba6dd4c0f34a73d48c90d81463c306d8e69a09",
+      "substitutions": [
+        [
+          "source=H/'launcher-draft.py'",
+          "source=H/'launcher.py'"
+        ],
+        [
+          "H/'history-pure-results-draft.json'",
+          "H/'history-final-pure-results.json'"
+        ]
+      ]
+    },
+    {
+      "input": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/test-inherited-outer-pure.py",
+      "input_sha256": "6856cf317b302dbb9251c199eab2a812f70e1f5477a71098321af0d9eb3ba59d",
+      "output": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1/test-inherited-final-pure.py",
+      "output_sha256": "e5f8d91d6d72a90ecfdae8dfe81545b93c43cc5a07de919f52f55bdb8fbde539",
+      "substitutions": [
+        [
+          "hol-remaining100-success-preservation-outer-source-v2/launcher.py",
+          "hol-remaining100-success-portable-outer-source-v1/launcher.py"
+        ],
+        [
+          "'SELF','RECIPE','WORKER','GUARD','RUNNER','ABSENCE','ROOT_ACCEPTANCE'",
+          "'SELF','RECIPE','WORKER','GUARD','RUNNER','ABSENCE','ROOT_ACCEPTANCE','HISTORY','ARCHIVE_OBSERVATION'"
+        ],
+        [
+          "hol_remaining100_success_preservation_outer_root_disposition_v1",
+          "hol_remaining100_success_portable_outer_root_disposition_v1"
+        ],
+        [
+          "no_intervening_actual_jobs_since_pinned_absence",
+          "no_intervening_actual_jobs_since_pinned_history"
+        ],
+        [
+          "hol_remaining100_success_preservation_outer_pure_results_v1",
+          "hol_remaining100_success_portable_outer_inherited_pure_results_v1"
+        ],
+        [
+          "hol-remaining100-success-preservation-outer-source-v2/inherited-outer-pure-results.json",
+          "hol-remaining100-success-portable-outer-source-v1/inherited-final-pure-results.json"
+        ]
+      ]
+    },
+    {
+      "input": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/test-boundary-pure.py",
+      "input_sha256": "58eb934d5c6868685ed22ca0131a656d7a6e903e8205ff9121c1c273d867b973",
+      "output": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1/test-boundary-final-pure.py",
+      "output_sha256": "6e708e2cb2b6987753b6edeac39237309d1961e0ea14d6e0cdc015bf233520c8",
+      "substitutions": [
+        [
+          "H=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2')",
+          "H=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1')"
+        ],
+        [
+          "if name!='main':check(",
+          "if name not in ('main','validate_disposition','fresh_absence'):check("
+        ],
+        [
+          "hol_remaining100_success_preservation_outer_boundary_pure_v2",
+          "hol_remaining100_success_portable_outer_boundary_pure_v1"
+        ],
+        [
+          "H/'boundary-pure-results.json'",
+          "H/'boundary-final-pure-results.json'"
+        ]
+      ]
+    }
+  ],
+  "full_port_complete": false,
+  "operational_execution": false,
+  "proof_acceptance": false,
+  "schema": "hol_success_portable_outer_fixture_adaptations_v1"
+}

@@ -1,0 +1,222 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v1/launcher.py
+@@ -1,4 +1,4 @@
+-"""Source-only outer collection for exact successful producer/auditor byte preservation."""
++"""Source-only outer collection for independent archive decoding and portable split."""
+ import ast
+ import base64
+ import contextlib
+@@ -17,14 +17,14 @@
+ ROOT = Path('/workspace/conleche-to-hol-rocq')
+ C = ROOT / 'verification/cloud'
+ E = C / 'evidence'
+-HERE = E / 'hol-remaining100-success-preservation-source-v1'
+-SELF = E / 'hol-remaining100-success-preservation-outer-source-v2/launcher.py'
+-OUT = E / 'hol-remaining100-success-preservation-outer-v1'
+-REVIEW = C / 'hol-remaining100-success-preservation-outer-root-disposition-v2.json'
+-RECIPE = HERE / 'launch-recipe.json'
+-RECIPE_SHA = '4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc'
++HERE = E / 'hol-remaining100-success-portable-source-v2'
++SELF = E / 'hol-remaining100-success-portable-outer-source-v1/launcher.py'
++OUT = E / 'hol-remaining100-success-portable-outer-v1'
++REVIEW = C / 'hol-remaining100-success-portable-outer-root-disposition-v1.json'
++RECIPE = E / 'hol-remaining100-success-portable-binding-v1/root-concrete-recipe.json'
++RECIPE_SHA = '4993ae0aa073d6d6bd7898a3b00cbe7ea8099d5e1be04d85714fcf21eb487579'
+ WORKER = HERE / 'worker.py'
+-WORKER_SHA = '6af183d052e5f2f3b8261652e70835b51eaa22b6b7c548a437885e7bfa7dd6a3'
++WORKER_SHA = '7168d6004360732d37a0f91d2bc3fab5d7e97e53816bb30b88aef0118d5ecab2'
+ GUARD = E / 'guard-hol-remaining100-completed-audit-v3.py'
+ GUARD_SHA = '78662532b88691c4624dbd4f79e421cf3078fb819d2d102100dd5e5a4738d902'
+ RUNNER = C / 'linux_job.py'
+@@ -35,6 +35,17 @@
+ PYTHON_SHA = 'fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'
+ ROOT_ACCEPTANCE = C / 'hol-linux-math-prefix342-root-acceptance-v1.json'
+ ROOT_ACCEPTANCE_SHA = 'ff36862d820420ef2c448b325638b73f0e8d1809bb941b702ec783c7163f4f5b'
++
++
++HISTORY = E / 'hol-remaining100-success-portable-binding-v1/historical-history.json'
++HISTORY_SHA = '8fbcb5d23b069dc80a00f091356fb7d25495164e008ed3362f63d521b8196835'
++EXPECTED_INPUT_COUNT = 20
++ARCHIVE_OBSERVATION = E / 'hol-remaining100-success-preservation-root-launch-v1/root-evidence-observation.json'
++ARCHIVE_OBSERVATION_SHA = 'd17be4d59ae88488fadf51bd6865ce332081f605a54c3785e600f81f6865de19'
++ARCHIVE_OUTER = E / 'hol-remaining100-success-preservation-outer-source-v2/launcher.py'
++ARCHIVE_OUTER_SHA = 'd855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949'
++ARCHIVE_RECIPE = E / 'hol-remaining100-success-preservation-source-v1/launch-recipe.json'
++ARCHIVE_RECIPE_SHA = '4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc'
+ 
+ 
+ def require(value, message):
+@@ -110,18 +121,19 @@
+ def validate_disposition(value, source_sha, h, now):
+     fields = ('schema issuer issued_utc source_review_passed blocking_findings checked_files '
+               'independent_source_review one_shot serial_slot_assigned '
+-              'no_intervening_actual_jobs_since_pinned_absence proof_acceptance full_port_complete')
++              'no_intervening_actual_jobs_since_pinned_history proof_acceptance full_port_complete')
+     require(type(value) is dict and set(value) == set(fields.split()), 'closed root disposition')
+-    require(value['schema'] == 'hol_remaining100_success_preservation_outer_root_disposition_v1'
++    require(value['schema'] == 'hol_remaining100_success_portable_outer_root_disposition_v1'
+             and value['issuer'] == 'root' and value['source_review_passed'] is True
+             and value['blocking_findings'] == [], 'root source review')
+-    for key in ('one_shot','serial_slot_assigned','no_intervening_actual_jobs_since_pinned_absence'):
++    for key in ('one_shot','serial_slot_assigned','no_intervening_actual_jobs_since_pinned_history'):
+         require(value[key] is True, 'one-shot serial admission assertion ' + key)
+     require(value['proof_acceptance'] is False and value['full_port_complete'] is False, 'no proof acceptance')
+     issued = h['timestamp'](value['issued_utc'])
+     require(0 <= (now - issued).total_seconds() <= 120, 'fresh activation timestamp')
+     pins = {str(SELF):source_sha,str(RECIPE):RECIPE_SHA,str(WORKER):WORKER_SHA,str(GUARD):GUARD_SHA,
+-            str(RUNNER):RUNNER_SHA,str(ABSENCE):ABSENCE_SHA,str(ROOT_ACCEPTANCE):ROOT_ACCEPTANCE_SHA}
++            str(RUNNER):RUNNER_SHA,str(ABSENCE):ABSENCE_SHA,str(ROOT_ACCEPTANCE):ROOT_ACCEPTANCE_SHA,str(HISTORY):HISTORY_SHA,
++            str(ARCHIVE_OBSERVATION):ARCHIVE_OBSERVATION_SHA}
+     require(type(value['checked_files']) is dict and all(value['checked_files'].get(p) == d for p,d in pins.items()),
+             'source disposition pins differ')
+     peer = value['independent_source_review']
+@@ -151,9 +163,101 @@
+     return leaders, pids
+ 
+ 
++def history_reference(value, h):
++    require(type(value) is dict and set(value)=={'path','sha256'}, 'closed historical descriptor')
++    require(type(value['path']) is str and type(value['sha256']) is str
++            and re.fullmatch('[0-9a-f]{64}',value['sha256']) is not None,'historical descriptor strings')
++    path=h['lexical'](value['path'])
++    return h['strict_json'](h['file_bytes'](path,value['sha256']))
++
++
++def validate_history(value, h):
++    fields=('schema issuer recorded_utc prior_absence archive_root_observation archive_receipt '
++            'archive_outer_outcome archive_tool_collection leaders all_known_control_pids '
++            'all_jobs_since_prior_absence_listed actual_live_absence_claimed proof_acceptance full_port_complete')
++    require(type(value) is dict and set(value)==set(fields.split()),'closed historical history fields')
++    require(value['schema']=='hol_remaining100_success_portable_historical_history_v1'
++            and value['issuer']=='root' and value['all_jobs_since_prior_absence_listed'] is True,
++            'root complete historical history')
++    require(value['actual_live_absence_claimed'] is False and value['proof_acceptance'] is False
++            and value['full_port_complete'] is False,'history is not a new absence scan or proof')
++    require(h['same'](value['prior_absence'],reference(ABSENCE,ABSENCE_SHA)),'unchanged old234/16 absence descriptor')
++    require(h['same'](value['archive_root_observation'],reference(ARCHIVE_OBSERVATION,ARCHIVE_OBSERVATION_SHA)),
++            'exact root archive observation descriptor')
++    prior=history_reference(value['prior_absence'],h)
++    leaders,pids=validate_retained_absence(prior,h)
++    observation=history_reference(value['archive_root_observation'],h)
++    receipt=history_reference(value['archive_receipt'],h)
++    outcome=history_reference(value['archive_outer_outcome'],h)
++    collection=history_reference(value['archive_tool_collection'],h)
++    require(observation['schema']=='hol_remaining100_success_preservation_root_evidence_observation_v1'
++            and observation['issuer']=='root' and observation['complete_start_poll_terminal_checked'] is True
++            and observation['all_inputs_reread_unchanged'] is True,'retained archive root metadata boundary')
++    for key in ('compiler_launch_authorized','proof_acceptance','full_port_complete'):
++        require(observation[key] is False,'archive observation authority '+key)
++    require(type(observation['actual_tool_session']) is int and observation['actual_tool_session']==72360
++            and type(observation['actual_tool_exit_code']) is int and observation['actual_tool_exit_code']==0,
++            'exact collected archive session')
++    require(h['same'](observation['receipt'],value['archive_receipt'])
++            and h['same'](observation['tool_collection'],value['archive_tool_collection']), 'root archive descriptors agree')
++    for key in ('archive_receipt','archive_outer_outcome','archive_tool_collection'):
++        ref=value[key]
++        require(observation['checked_files'].get(ref['path'])==ref['sha256'],'retained root pin '+key)
++    require(collection['tool']=='write_stdin' and type(collection['session_id']) is int
++            and collection['session_id']==72360 and type(collection['tool_result']['exit_code']) is int
++            and collection['tool_result']['exit_code']==0
++            and h['same'](h['strict_json'](collection['tool_result']['output']),outcome),
++            'actual archive terminal matches persisted outcome')
++    require(outcome['schema']=='hol_remaining100_success_preservation_outer_outcome_v1'
++            and type(outcome['outer_exit_code']) is int and outcome['outer_exit_code']==0
++            and outcome['all_command_receipts_listed'] is True
++            and h['same'](outcome['receipt_refs'],[value['archive_receipt']]), 'complete single archive receipt')
++    require(h['same'](outcome['source'],reference(ARCHIVE_OUTER,ARCHIVE_OUTER_SHA))
++            and h['same'](outcome['recipe'],reference(ARCHIVE_RECIPE,ARCHIVE_RECIPE_SHA)),
++            'exact successful archive source and recipe')
++    require(type(receipt['schema']) is int and receipt['schema']==1 and receipt['runner_sha256']==RUNNER_SHA
++            and receipt['scope']=='command execution evidence only' and type(receipt['exit_code']) is int
++            and receipt['exit_code']==0 and receipt['status']=='command_passed_not_proof_accepted',
++            'actual successful archive receipt')
++    for record in (receipt,outcome,collection):
++        require(record['proof_acceptance'] is False and record['full_port_complete'] is False,'retained flags remain false')
++    leader=h['leader'](receipt['leader'])
++    require(h['same'](leader,observation['leader']),'actual receipt leader agrees with root observation')
++    require(type(outcome['launcher_pid']) is int and type(outcome['runner_pid']) is int
++            and outcome['launcher_pid']>0 and outcome['runner_pid']>0
++            and outcome['launcher_pid']!=outcome['runner_pid'],'distinct positive archive controls')
++    controls=sorted([outcome['launcher_pid'],outcome['runner_pid']])
++    require(h['same'](sorted(outcome['control_pids']),controls) and h['same'](sorted(observation['control_pids']),controls),
++            'complete two archive controls')
++    require(leader['ppid']==outcome['runner_pid'] and leader['ppid']>0,'every primitive receipt parent retained')
++    for key,pid in (('launcher_identity',outcome['launcher_pid']),('runner_identity',outcome['runner_pid'])):
++        identity=outcome[key]
++        require(h['same'](identity,observation[key]) and identity['pid']==pid and type(identity['start_ticks']) is int
++                and identity['start_ticks']>0,'recorded control identity differs')
++        parsed=h['parse_fresh_proc_stat'](str(pid),identity['raw_stat'])
++        require(all(h['same'](identity[k],parsed[k]) for k in ('pid','pgrp','start_ticks','state')),'raw control identity differs')
++        raw_fields=identity['raw_stat'].rstrip('\n').rpartition(') ')[2].split(' ')
++        require(type(identity['ppid']) is int and identity['ppid']==int(raw_fields[1]),'raw control parent differs')
++    require(outcome['runner_identity']['ppid']==outcome['launcher_pid'],'archive runner lineage differs')
++    combined=sorted(leaders+[leader],key=h['identity_key'])
++    combined_pids=sorted(set(pids)|set(controls))
++    require(len(combined)==len({h['identity_key'](r) for r in combined})==len({r['pgrp'] for r in combined})==235,
++            'exact unique historical235 leaders')
++    require(len(combined_pids)==18 and leader['ppid'] in combined_pids,'exact historical18 controls including receipt parent')
++    require(h['same'](value['leaders'],combined) and h['same'](value['all_known_control_pids'],combined_pids),
++            'closed history must equal derived complete union')
++    require(h['timestamp'](prior['finished_utc'])<=h['timestamp'](outcome['started_utc'])
++            <=h['timestamp'](receipt['started_utc'])<=h['timestamp'](receipt['finished_utc'])
++            <=h['timestamp'](outcome['finished_utc'])<=h['timestamp'](collection['recorded_utc'])
++            <=h['timestamp'](value['recorded_utc']),'retained history chronology')
++    require(h['timestamp'](observation['finished_utc'])<=h['timestamp'](value['recorded_utc']),
++            'history predates root metadata observation')
++    return combined,combined_pids
++
++
+ def fresh_absence(leaders, pids, h):
+     scan = h['scan_groups'](leaders)
+-    scan.update(schema='hol_remaining100_success_preservation_fresh_absence_v1',
++    scan.update(schema='hol_remaining100_success_portable_fresh_absence_v1',
+                 leaders=leaders, all_known_launcher_pids=pids, proof_acceptance=False, full_port_complete=False)
+     if any(r['pid'] in pids for r in scan['observations']):
+         raise h['GroupScanRefusal'](scan)
+@@ -215,8 +319,8 @@
+     started = utc(); source_ref = reference(SELF, source_sha); review_ref = reference(REVIEW, disposition_sha)
+     validate_disposition(review, source_sha, h, h['timestamp'](started))
+     checked(ROOT_ACCEPTANCE, ROOT_ACCEPTANCE_SHA)
+-    prior = h['strict_json'](checked(ABSENCE, ABSENCE_SHA)); leaders, pids = validate_retained_absence(prior, h)
+-    require(len(recipe['exact_input_sha256']) == 1524, 'exact input census')
++    history = h['strict_json'](checked(HISTORY, HISTORY_SHA)); leaders, pids = validate_history(history, h)
++    require(len(recipe['exact_input_sha256']) == EXPECTED_INPUT_COUNT, 'exact input census')
+     require(recipe['worker']['sha256'] == WORKER_SHA and recipe['runner']['sha256'] == RUNNER_SHA, 'recipe source pins')
+     destinations = (OUT, Path(recipe['job_evidence_root']), Path(recipe['destination']))
+     for path in destinations:
+@@ -228,7 +332,7 @@
+     transcript = OUT / 'runner-combined-output.bin'
+     try:
+         launcher_identity = process_identity(os.getpid(), h)
+-        launch = {'schema':'hol_remaining100_success_preservation_outer_launch_start_v1',
++        launch = {'schema':'hol_remaining100_success_portable_outer_launch_start_v1',
+                   'started_utc':started,'recorded_utc':utc(),'launcher_pid':os.getpid(),'launcher_identity':launcher_identity,
+                   'source':source_ref,'root_disposition':review_ref,'recipe':reference(RECIPE,RECIPE_SHA),
+                   'command_argv':recipe['runner_command_argv'],'cwd':str(ROOT),
+@@ -254,7 +358,7 @@
+             runner = subprocess.Popen(recipe['runner_command_argv'], cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)
+             identity = process_identity(runner.pid, h); runner_identity = identity
+             require(identity['ppid'] == os.getpid(), 'runner parent differs')
+-            save('runner-start.json', {'schema':'hol_remaining100_success_preservation_runner_start_v1',
++            save('runner-start.json', {'schema':'hol_remaining100_success_portable_runner_start_v1',
+                  'dispatch_started_utc':dispatch,'recorded_utc':utc(),'launcher_pid':os.getpid(),'runner_pid':runner.pid,
+                  'runner_identity':identity,'proof_acceptance':False,'full_port_complete':False})
+             runner_code = runner.wait(); output.flush(); os.fsync(output.fileno())
+@@ -265,7 +369,7 @@
+         if hasattr(exc, 'report'): save('refused-absence.json', exc.report)
+         if runner is not None: runner_code = runner.wait()
+     raw = transcript.read_bytes() if transcript.exists() else b''
+-    outcome = {'schema':'hol_remaining100_success_preservation_outer_outcome_v1',
++    outcome = {'schema':'hol_remaining100_success_portable_outer_outcome_v1',
+         'started_utc':started,'finished_utc':utc(),'launcher_pid':os.getpid(),
+         'runner_exit_code':runner_code,
+         'outer_exit_code':0 if error is None and runner_code == 0 and receipt_refs else 1,
+@@ -283,7 +387,7 @@
+         outcome['control_pids'].append(runner.pid)
+         if runner_identity is not None: outcome['runner_identity']=runner_identity
+     outcome['later_history_role']='ordinary_proof_or_audit'
+-    outcome['scope']='byte preservation and full readback; no compiler or mathematical acceptance'
++    outcome['scope']='independent byte-level archive decoding and portable split; no compiler or mathematical acceptance'
+     outcome['compiler_launch_authorized']=False
+     save('outer-outcome.json', outcome)
+     print(canonical(outcome), flush=True)

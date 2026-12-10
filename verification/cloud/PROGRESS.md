@@ -1700,3 +1700,6 @@ full_port_complete=false.
 Formatting checks retain literal whitespace in frozen unified-diff evidence
 and the two frozen decoder workers' final blank line. Other staged source and
 metadata passes git diff --check; no immutable byte was rewritten.
+
+
+Root cleared the successful HOL portable decoder outer source after 92 reproduced author and 79 independent checks. The exact 12-field activation and protected failure path remain intact; the frozen contract's prose-only 13-field typo is corrected by a separate immutable clarification. The complete 235-leader/18-control historical union is pinned, and actual decoder launch, terminal and portable-output review remain pending. Unified-diff context whitespace in immutable evidence is preserved. Mathematical342 is unchanged and full_port_complete=false.
