@@ -32,8 +32,11 @@ Immediate work is whole successful HOL producer/auditor portable preservation
 and concrete694 recovery scheduling through source-cleared V8. Frozen V7 is
 blocked by a preserved receipt-parent omission; root V8 review51d1bbab closes
 that source defect only. Typed reset/promotion-reset source reviewc4a7d08e
-adds two uncompiled composition scripts. No actual
-proof/archive job has run after the new auditor98727 at this checkpoint. Any
+adds two uncompiled composition scripts. Actual
+archive72360 has now collected exit0 after auditor98727, preserving1645 members
+in150222118 bytes (root metadata reviewd17be4d5). Its consumed one-shot
+admission must not be reused. Independent decoding and portable parts are
+pending; the next historical union is235 leaders/18 controls. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and

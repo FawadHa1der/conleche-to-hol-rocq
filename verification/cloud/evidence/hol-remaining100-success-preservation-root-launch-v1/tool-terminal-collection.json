@@ -1,0 +1,57 @@
+{
+  "arguments": {
+    "chars": "",
+    "max_output_tokens": 10000,
+    "session_id": 72360,
+    "yield_time_ms": 1000
+  },
+  "collections": [
+    {
+      "arguments": {
+        "chars": "",
+        "max_output_tokens": 10000,
+        "session_id": 72360,
+        "yield_time_ms": 1000
+      },
+      "recorded_utc": "2026-12-10T18:39:05.196Z",
+      "tool": "write_stdin",
+      "tool_result": {
+        "chunk_id": "4168aa",
+        "exit_code": 0,
+        "original_token_count": 725,
+        "output": "{\"all_command_receipts_listed\":true,\"compiler_launch_authorized\":false,\"control_pids\":[46296,46299],\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T18:38:41.733632+00:00\",\"full_port_complete\":false,\"later_history_role\":\"ordinary_proof_or_audit\",\"launcher_identity\":{\"pgrp\":46295,\"pid\":46296,\"ppid\":46295,\"raw_stat\":\"46296 (python3.12) R 46295 46295 46295 0 -1 4194560 21018 766 0 0 9 23 0 0 20 0 1 0 1730618 43180032 4014 18446744073709551615 4329472 32290168 140729409145872 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 23068672 32290168 157364224 140729409152560 140729409155362 140729409155362 140729409159083 0\\n\",\"session\":46295,\"start_ticks\":1730618,\"state\":\"R\"},\"launcher_pid\":46296,\"outer_exit_code\":0,\"proof_acceptance\":false,\"receipt_refs\":[{\"path\":\"/workspace/.proof-native/hol-remaining100-success-preservation-jobs-v1/20261210T183825-f20deeea39714eb5b272bd0fe4151d71/receipt.json\",\"sha256\":\"319cf5b82c5e44c9f7fad518db0c5891ba6c9cef2d07cad0f6c225e059eb0fd7\"}],\"recipe\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/launch-recipe.json\",\"sha256\":\"4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc\"},\"root_disposition\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-preservation-outer-root-disposition-v2.json\",\"sha256\":\"f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26\"},\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":199,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLXN1Y2Nlc3MtcHJlc2VydmF0aW9uLWpvYnMtdjEvMjAyNjEyMTBUMTgzODI1LWYyMGRlZWVhMzk3MTRlYjViMjcyYmQwZmU0MTUxZDcxIiwgInN0YXR1cyI6ICJjb21tYW5kX3Bhc3NlZF9ub3RfcHJvb2ZfYWNjZXB0ZWQiLCAiZmFpbHVyZSI6IG51bGx9Cg==\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/runner-combined-output.bin\",\"sha256\":\"6a9c74a0d4681827611b57707c3179aa4c434cc00e6891b0b47580ec271535af\"},\"runner_exit_code\":0,\"runner_identity\":{\"pgrp\":46295,\"pid\":46299,\"ppid\":46296,\"raw_stat\":\"46299 (python3.12) R 46296 46295 46295 0 -1 4194560 60 0 0 0 0 0 0 0 20 0 1 0 1730964 28450816 32 18446744073709551615 0 0 140726255554379 0 0 0 0 0 0 0 0 0 17 2 0 0 0 0 0 0 0 0 140726255554379 140726255554379 0 0 0\\n\",\"session\":46295,\"start_ticks\":1730964,\"state\":\"R\"},\"runner_pid\":46299,\"schema\":\"hol_remaining100_success_preservation_outer_outcome_v1\",\"scope\":\"byte preservation and full readback; no compiler or mathematical acceptance\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py\",\"sha256\":\"d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949\"},\"started_utc\":\"2026-12-10T18:38:21.818572+00:00\",\"unrecorded_child_group_identity\":false}\n",
+        "wall_time_seconds": 2.859e-05
+      }
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-10T18:39:20.722Z",
+  "schema": "hol_remaining100_success_preservation_actual_tool_terminal_collection_v1",
+  "session_id": 72360,
+  "start": {
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949 d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949 f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26",
+      "max_output_tokens": 10000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool": "exec_command",
+    "tool_result": {
+      "chunk_id": "92ce5e",
+      "original_token_count": 0,
+      "output": "",
+      "session_id": 72360,
+      "wall_time_seconds": 1.000477215
+    }
+  },
+  "tool": "write_stdin",
+  "tool_result": {
+    "chunk_id": "4168aa",
+    "exit_code": 0,
+    "original_token_count": 725,
+    "output": "{\"all_command_receipts_listed\":true,\"compiler_launch_authorized\":false,\"control_pids\":[46296,46299],\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T18:38:41.733632+00:00\",\"full_port_complete\":false,\"later_history_role\":\"ordinary_proof_or_audit\",\"launcher_identity\":{\"pgrp\":46295,\"pid\":46296,\"ppid\":46295,\"raw_stat\":\"46296 (python3.12) R 46295 46295 46295 0 -1 4194560 21018 766 0 0 9 23 0 0 20 0 1 0 1730618 43180032 4014 18446744073709551615 4329472 32290168 140729409145872 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 23068672 32290168 157364224 140729409152560 140729409155362 140729409155362 140729409159083 0\\n\",\"session\":46295,\"start_ticks\":1730618,\"state\":\"R\"},\"launcher_pid\":46296,\"outer_exit_code\":0,\"proof_acceptance\":false,\"receipt_refs\":[{\"path\":\"/workspace/.proof-native/hol-remaining100-success-preservation-jobs-v1/20261210T183825-f20deeea39714eb5b272bd0fe4151d71/receipt.json\",\"sha256\":\"319cf5b82c5e44c9f7fad518db0c5891ba6c9cef2d07cad0f6c225e059eb0fd7\"}],\"recipe\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/launch-recipe.json\",\"sha256\":\"4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc\"},\"root_disposition\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-preservation-outer-root-disposition-v2.json\",\"sha256\":\"f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26\"},\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":199,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLXN1Y2Nlc3MtcHJlc2VydmF0aW9uLWpvYnMtdjEvMjAyNjEyMTBUMTgzODI1LWYyMGRlZWVhMzk3MTRlYjViMjcyYmQwZmU0MTUxZDcxIiwgInN0YXR1cyI6ICJjb21tYW5kX3Bhc3NlZF9ub3RfcHJvb2ZfYWNjZXB0ZWQiLCAiZmFpbHVyZSI6IG51bGx9Cg==\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/runner-combined-output.bin\",\"sha256\":\"6a9c74a0d4681827611b57707c3179aa4c434cc00e6891b0b47580ec271535af\"},\"runner_exit_code\":0,\"runner_identity\":{\"pgrp\":46295,\"pid\":46299,\"ppid\":46296,\"raw_stat\":\"46299 (python3.12) R 46296 46295 46295 0 -1 4194560 60 0 0 0 0 0 0 0 20 0 1 0 1730964 28450816 32 18446744073709551615 0 0 140726255554379 0 0 0 0 0 0 0 0 0 17 2 0 0 0 0 0 0 0 0 140726255554379 140726255554379 0 0 0\\n\",\"session\":46295,\"start_ticks\":1730964,\"state\":\"R\"},\"runner_pid\":46299,\"schema\":\"hol_remaining100_success_preservation_outer_outcome_v1\",\"scope\":\"byte preservation and full readback; no compiler or mathematical acceptance\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py\",\"sha256\":\"d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949\"},\"started_utc\":\"2026-12-10T18:38:21.818572+00:00\",\"unrecorded_child_group_identity\":false}\n",
+    "wall_time_seconds": 2.859e-05
+  }
+}

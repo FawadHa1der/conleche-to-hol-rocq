@@ -1624,3 +1624,29 @@ actual899 acceptance. The unchanged compile/dependency/full-recursive-kernel
 policy is retained without claiming memory, time or disk sufficiency. The four
 F7 snapshots do not establish current generated lookup. No compiler or kernel
 ran for this source recipe. full_port_complete=false.
+
+### 2026-12-10: actual successful HOL archive72360 collected
+
+Root activationf0415385 issued at18:38:21UTC selected the reviewed V2 outer.
+Actual session72360 started with92ce5e and terminal4168aa collected exit0.
+The exact11-field complete tool collection274ba3ec preserves both returns;
+receipt319cf5b8 records16.637 seconds,149 raw samples,31186944-byte sampled
+peak and32461127680-byte minimum headroom. Launcher46296 and runner46299
+lead to command group46300/start1731039 with receipt parent46299. Root metadata
+reviewd17be4d5 rehashed25 finite files twice, checked all sampled arithmetic,
+raw stdout/transcript, receipt/output hashes and unchanged before/after inventory.
+Its actual helper terminalbcdd18 and source are retained separately.
+
+The produced whole archive is150222118 bytes, SHAd15b190d7c044fce204a8f98098e54c5a2d188a3f89912294ac73a829f993308,
+with1645 members and9728 bytes of terminal tar padding. Before/after inventories
+share15de6b66. The producer readback succeeded; independent actual metadata
+review and separate decoder/portable parts remain pending. The whole file stays
+outside Git pending reviewed48MiB splitting. Six new job metadata files have
+byte-identical portable copies. No additional mathematical acceptance, original
+42729 terminal recovery, compiler admission or full-port completion follows.
+
+Archive72360 is the only new proof/archive job after root29/finalizer20547.
+The complete next historical union is235 leaders and18 controls; it is not
+a fresh absence observation. The decoder outer must perform its own fresh
+strict scan and resource admission, and both archive/decoder jobs must enter
+V8 scheduling history before any compiler launch. full_port_complete=false.
