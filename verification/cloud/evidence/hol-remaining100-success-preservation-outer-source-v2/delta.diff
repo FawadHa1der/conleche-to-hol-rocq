@@ -1,0 +1,43 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/launcher.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py
+@@ -18,9 +18,9 @@
+ C = ROOT / 'verification/cloud'
+ E = C / 'evidence'
+ HERE = E / 'hol-remaining100-success-preservation-source-v1'
+-SELF = HERE / 'launcher.py'
++SELF = E / 'hol-remaining100-success-preservation-outer-source-v2/launcher.py'
+ OUT = E / 'hol-remaining100-success-preservation-outer-v1'
+-REVIEW = C / 'hol-remaining100-success-preservation-outer-root-disposition-v1.json'
++REVIEW = C / 'hol-remaining100-success-preservation-outer-root-disposition-v2.json'
+ RECIPE = HERE / 'launch-recipe.json'
+ RECIPE_SHA = '4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc'
+ WORKER = HERE / 'worker.py'
+@@ -224,9 +224,10 @@
+         require(not os.path.lexists(path), 'occupied output generation ' + str(path))
+     OUT.mkdir(mode=0o700)
+     runner = None; runner_code = None; error = None; receipt_refs = []; scan = None; runner_identity = None
+-    launcher_identity = process_identity(os.getpid(), h)
++    launcher_identity = None
+     transcript = OUT / 'runner-combined-output.bin'
+     try:
++        launcher_identity = process_identity(os.getpid(), h)
+         launch = {'schema':'hol_remaining100_success_preservation_outer_launch_start_v1',
+                   'started_utc':started,'recorded_utc':utc(),'launcher_pid':os.getpid(),'launcher_identity':launcher_identity,
+                   'source':source_ref,'root_disposition':review_ref,'recipe':reference(RECIPE,RECIPE_SHA),
+@@ -265,7 +266,7 @@
+         if runner is not None: runner_code = runner.wait()
+     raw = transcript.read_bytes() if transcript.exists() else b''
+     outcome = {'schema':'hol_remaining100_success_preservation_outer_outcome_v1',
+-        'started_utc':started,'finished_utc':utc(),'launcher_pid':os.getpid(),'launcher_identity':launcher_identity,
++        'started_utc':started,'finished_utc':utc(),'launcher_pid':os.getpid(),
+         'runner_exit_code':runner_code,
+         'outer_exit_code':0 if error is None and runner_code == 0 and receipt_refs else 1,
+         'source':source_ref,'root_disposition':review_ref,'recipe':reference(RECIPE,RECIPE_SHA),
+@@ -275,6 +276,7 @@
+              'sha256':hashlib.sha256(raw).hexdigest(),'encoding':'base64','data':base64.b64encode(raw).decode('ascii')},
+         'direct_tool_terminal_collected':False,'root_terminal_verification':None,
+         'proof_acceptance':False,'full_port_complete':False}
++    if launcher_identity is not None: outcome['launcher_identity']=launcher_identity
+     outcome['control_pids']=[os.getpid()]
+     if runner is not None:
+         outcome['runner_pid']=runner.pid

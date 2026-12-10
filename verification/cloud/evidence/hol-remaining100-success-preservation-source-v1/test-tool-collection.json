@@ -1,0 +1,48 @@
+{
+  "schema": "hol_remaining100_success_preservation_source_test_tool_collection_v1",
+  "worker_checks": {
+    "request": {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/test-pure.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2400,
+      "yield_time_ms": 1000
+    },
+    "start": {
+      "chunk_id": "a61ed0",
+      "wall_time_seconds": 1.0009038,
+      "session_id": 66825,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "terminal_request": {
+      "session_id": 66825,
+      "chars": "",
+      "max_output_tokens": 2400,
+      "yield_time_ms": 1000
+    },
+    "terminal": {
+      "chunk_id": "2c2341",
+      "wall_time_seconds": 0.000025841,
+      "exit_code": 0,
+      "original_token_count": 32,
+      "output": "{\"counts\": {\"positive\": 3, \"refusal\": 39, \"structural\": 31}, \"main_guard_runner_scanner_archive_executed\": false, \"total\": 73}\n"
+    }
+  },
+  "outer_checks": {
+    "request": {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/test-outer-pure.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2400
+    },
+    "result": {
+      "chunk_id": "5b1c6b",
+      "wall_time_seconds": 0.000037386,
+      "exit_code": 0,
+      "original_token_count": 23,
+      "output": "{\"actual_operational_calls\": false, \"counts\": {\"positive\": 3, \"refusal\": 32}, \"total\": 35}\n"
+    }
+  },
+  "actual_job_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

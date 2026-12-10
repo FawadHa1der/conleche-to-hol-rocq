@@ -1,0 +1,27 @@
+--- build-recipe-outer.py
++++ build-recipe-outer-v2.py
+@@ -5,11 +5,13 @@
+ HERE=E/'hol-remaining100-success-preservation-source-v1';I=E/'hol-remaining100-success-preservation-inventory-v1'
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(p,v):
+- with p.open('x') as f:json.dump(v,f,sort_keys=True,indent=2);f.write('\n')
++ data=json.dumps(v,sort_keys=True,indent=2)+'\n'
++ if p.exists(): assert p.read_text()==data;return
++ with p.open('x') as f:f.write(data)
+ old_recipe=E/'hol-completed-audit-failure-preservation-source-v1/launch-recipe.json'
+ assert sha(old_recipe)=='788d47c9663fd9296daaa75315375033a2fd76e71cc3a46f41a91e3e10972281'
+ old=json.loads(old_recipe.read_bytes());loader=old['runner_command_argv'][4]
+-with (HERE/'exact-source-dispatch-guard.py.txt').open('x') as f:f.write(loader)
++assert (HERE/'exact-source-dispatch-guard.py.txt').read_text()==loader
+ plan=json.loads((HERE/'extra-controls.json').read_bytes());inv=json.loads((I/'inventory.json').read_bytes())
+ pins={x['path']:x['sha256'] for x in inv.values() if x['kind']=='file'}
+ pins.update(plan['extra_controls']);pins[str(HERE/'extra-controls.json')]=sha(HERE/'extra-controls.json')
+@@ -34,7 +36,7 @@
+  'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False}
+ save(HERE/'launch-recipe.json',recipe)
+ old_outer=E/'hol-completed-audit-portable-source-v1/launcher.py'
+-assert sha(old_outer)=='a1a9dcd6ef01efa5da2b0b25c512cdbb4124c6a5f922f7f8c5f1ffae88df66'
++assert sha(old_outer)=='a1a9dcd6ef01efa5da2b0b25c512cdbb4124c6a5f922f7f8c8f5f1ffae88df66'
+ source=old_outer.read_text()
+ replacements={
+  'Source-only outer collection for the exact reviewed failed-audit preserver recipe.':'Source-only outer collection for exact successful producer/auditor byte preservation.',

@@ -1582,3 +1582,27 @@ complete subsequent job history, independent final boundary review, fresh live
 absence/resources and one-shot root scheduling remain required. The success
 archive outer has a separately reviewed narrow successor pending; its worker
 and recipe remain unchanged. full_port_complete=false.
+
+### 2026-12-10: successful HOL preservation worker and outer source cleared
+
+The whole-successful-generation preservation source has independent/root source
+clearance for unchanged worker6af183d0, unchanged1524-input recipe4f54118b and
+additive outerV2 d855a648. Peer1bfaf8f1 reproduced130 author source cases and
+passed69 independent source/mock checks. The V1 outer's identity read before
+its failure handler is preserved as a source blocker; V2 protects that read
+and omits an unknown identity from a failed envelope. No actual V1 failure or
+archive execution is claimed.
+
+The frozen inventory selects1518 regular files and121 directories,641464318
+bytes, including the full original106-command producer and145236068-byte raw
+replay log, completed auditor98727 and accepted342 evidence. Six source controls
+bring the planned archive to1645 members. Four old failed-generation archive/part
+leaves remain explicit external dependencies. The new archive alone cannot
+claim standalone prior-evidence completeness. Actual fresh234-group/16-control
+absence,9GiB headroom/4GiB disk and one-shot admission remain pending; future
+archive and independent decoder must run serially with all tool returns retained
+and enter V8 later history. No new mathematical acceptance is authorized.
+full_port_complete=false.
+
+Formatting validation preserves literal blank-context lines in immutable unified
+diff evidence; the remaining staged source/metadata passes git diff --check.
