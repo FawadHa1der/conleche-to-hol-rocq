@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 300,
+      "yield_time_ms": 1000,
+      "cmd": "python3 -B - <<'PY' > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/integrated-tests.stdout.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/integrated-tests.stderr.txt\nfrom pathlib import Path\nimport hashlib\np=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/test-source.py');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='a88a168f54a5b868fe67c74e4761353032be13e31bada3c264ea29e290b6c445'\ns=b.decode().replace(\"H/'source-test-results.json'\",\"H/'source-test-results-integrated.json'\")\nexec(compile(s,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})\nPY"
+    },
+    "tool_result": {
+      "chunk_id": "ab3750",
+      "wall_time_seconds": 0.417622312,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 300,
+      "yield_time_ms": 1000,
+      "cmd": "python3 -B - <<'PY' > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/integrated-selector.stdout.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/integrated-selector.stderr.txt\nfrom pathlib import Path\nimport hashlib\np=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/test-selector.py');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='0393c4ee925cdcab56110820efa3b12edfc6bac5cbfa62d762bcc5ee4d52d309'\ns=b.decode().replace(\"H/'selector-results.json'\",\"H/'selector-results-integrated.json'\")\nexec(compile(s,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})\nPY"
+    },
+    "tool_result": {
+      "chunk_id": "8cd3c8",
+      "wall_time_seconds": 0.131635489,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+]

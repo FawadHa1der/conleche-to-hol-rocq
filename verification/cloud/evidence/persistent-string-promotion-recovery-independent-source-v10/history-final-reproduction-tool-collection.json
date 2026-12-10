@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nimport contextlib,hashlib,io,json\nfrom pathlib import Path\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'persistent-string-promotion-recovery-gate-source-v10';P=E/'persistent-string-promotion-recovery-independent-source-v10'\nfor name,h in [('recovery_operational_v10.py','424a4e0f78b1c93a16caa74087af226ab4819a2df175763dfd1c9c3ff2ff3685'),('test_history_v10.py','d840510c0960feaefee748fbb3ed57e15d2e677b9176f18bfe550e17f5e4e62b')]:\n b=(H/name).read_bytes();assert hashlib.sha256(b).hexdigest()==h\ncapture=io.StringIO();p=H/'test_history_v10.py'\nwith contextlib.redirect_stdout(capture):exec(compile(p.read_bytes(),str(p),'exec'),{'__name__':'__independent_source_fixtures','__file__':str(p)})\nraw=capture.getvalue();result=json.loads(raw);assert result['all_passed']and result['check_count']==71\nwith (P/'reproduced-history-final-results.json').open('x')as f:f.write(raw)\nprint(json.dumps({'check_count':result['check_count'],'sha256':hashlib.sha256(raw.encode()).hexdigest(),'proof_acceptance':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "943b3b",
+    "wall_time_seconds": 0.306824346,
+    "exit_code": 0,
+    "original_token_count": 39,
+    "output": "{\"check_count\": 71, \"full_port_complete\": false, \"proof_acceptance\": false, \"sha256\": \"1e988dbc6f198750f8889649b9a9d8a2f5b58cbcdd3a860827b8f8758ac57df5\"}\n"
+  }
+}
+

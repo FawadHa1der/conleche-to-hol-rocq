@@ -1170,7 +1170,6 @@ remains 242. No additional Rocq, native or x64 proof acceptance is asserted.
 full_port_complete=false.
 
 
-
 ### 2026-12-10 — recovered HOL producer evidence; audit still pending
 
 After reconnecting, the original tool session 42729 was unavailable:
@@ -1922,3 +1921,23 @@ source work addresses the exact historical old-source mapping and genuine
 synchronous/null-session archive-failure terminal without inventing a session.
 Full native correspondence, later HOL proofs and final audits remain open;
 full_port_complete=false.
+
+### 2026-12-10: Clear V10 source and record independent archive review
+
+Independent archive metadata reviewdcc2ff56 verified39 checks, the complete
+actual46479 terminal/receipt,120 resource samples and all13339 inventory rows.
+It explicitly relies on the reviewed actual worker readback and root a70c's
+separate archive hash check; it did not independently decode archive payloads.
+Root exact13 disposition44bb7ca4 binds the whole failed35992 generation and
+its successful preservation46479, with unusable-as-origin/proof/full flags false.
+
+V10 dispatch/helper source is now independently/root cleared (df2e67d1 and
+6b2d6676). Independent review reproduced199 author cases and passed173 checks;
+root rehashed886 source/evidence files and checked conservation of all old
+definitions except the explicitly reviewed integration functions. Current9b
+canonical source and exact retained old5bad source have separate authenticated
+paths. The actual null-session archive failure stays null and is linked by its
+exact collection descriptor. V5 final materializer fills only the two issued
+source review descriptors; actual capture, fresh absence, independent boundary,
+new one-shot dispatch and the full694 recursive audit remain pending. No
+mathematical endpoint or completion flag advanced.

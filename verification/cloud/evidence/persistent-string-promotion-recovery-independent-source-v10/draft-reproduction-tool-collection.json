@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nR=Path('/workspace/conleche-to-hol-rocq'); H=R/'verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10'; P=R/'verification/cloud/evidence/persistent-string-promotion-recovery-independent-source-v10'\nP.mkdir(exist_ok=False)\nchecks={'source_migration.py':'54e6e9cfcd1ad403185e9bf238d5f5e919f1e5712b513945e311672dce9aecd5','test-source.py':'a88a168f54a5b868fe67c74e4761353032be13e31bada3c264ea29e290b6c445','test-selector.py':'0393c4ee925cdcab56110820efa3b12edfc6bac5cbfa62d762bcc5ee4d52d309'}\nfor name,h in checks.items():\n b=(H/name).read_bytes();assert hashlib.sha256(b).hexdigest()==h; (P/('draft-'+name)).write_bytes(b)\nfor name,target in [('test-source.py','source-test-results.json'),('test-selector.py','selector-results.json')]:\n text=(H/name).read_text();old=\"(H/'\"+target+\"').open('x')\";new=\"__import__('pathlib').Path(\"+repr(str(P/('reproduced-'+target)))+\").open('x')\";assert text.count(old)==1\n exec(compile(text.replace(old,new),str(H/name),'exec'),{'__name__':'__source_only_independent_reproduction'})\nfor target in ('source-test-results.json','selector-results.json'):\n a=(H/target).read_bytes();b=(P/('reproduced-'+target)).read_bytes();assert a==b\n print(target,hashlib.sha256(b).hexdigest(),'byte-identical')\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "2972d8",
+    "wall_time_seconds": 0.553878061,
+    "exit_code": 0,
+    "original_token_count": 164,
+    "output": "{\"authentication_mocked_in_protocol_cases\": true, \"full_port_complete\": false, \"old_recipe_predicate_mocked_only_in_routing_cases\": true, \"passed\": 128, \"positive\": 86, \"proof_acceptance\": false, \"refusal\": 42, \"schema\": \"persistent_string_promotion_v10_source_fixture_results_v1\"}\n{\"actual_prepare_or_materialize_called\": false, \"checked_source_count\": 5, \"full_port_complete\": false, \"proof_acceptance\": false, \"source_selection_passed\": true}\nsource-test-results.json 54de1c749e9d45243568261ec6295938a533801ed87e11865fb97bf9b3fbe26b byte-identical\nselector-results.json e749bb38df6c2d9134f3c0a10588dd26bc6eb4b01e728d1e32103e1176a6b919 byte-identical\n"
+  }
+}
+

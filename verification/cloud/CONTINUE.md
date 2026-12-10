@@ -27,8 +27,12 @@ under promotion recordb0106f2f. Its statement, model definitions and all other
 proofs are unchanged; the repaired source remains uncompiled. All694 current
 sources match the new V5 plan/pins. The failed build, retained before source and
 archive keep original5bad bytes. Next fresh admission must cover351 historical
-groups and33 controls. V10 dispatch/V5 materializer source review is underway,
-including exact old-source retention and genuine null-session terminal support.
+groups and33 controls. V10 dispatch source is independently/root cleared
+(peerdf2e67d1, root6b2d6676;886 current source/evidence pins checked). The source
+retains exact old-source provenance and genuine null-session terminal support.
+V5 materializer finalization, new physical capture and fresh admission are next.
+Independent actual archive metadatadcc2ff56 and root disposition44bb7ca4 bind
+the preserved failed35992 generation; neither grants proof/origin acceptance.
 Do not reuse the consumed V9 gate or accepted-origin claims for failed artifacts.
 Keep full_port_complete=false.
 

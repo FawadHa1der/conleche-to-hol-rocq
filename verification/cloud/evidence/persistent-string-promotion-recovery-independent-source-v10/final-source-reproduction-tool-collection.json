@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'persistent-string-promotion-recovery-gate-source-v10';P=E/'persistent-string-promotion-recovery-independent-source-v10'\nfor name,pin,target,baseline in [('test-source.py','a88a168f54a5b868fe67c74e4761353032be13e31bada3c264ea29e290b6c445','source-test-results.json','source-test-results-integrated.json'),('test-selector.py','0393c4ee925cdcab56110820efa3b12edfc6bac5cbfa62d762bcc5ee4d52d309','selector-results.json','selector-results-integrated.json')]:\n raw=(H/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==pin;text=raw.decode();old=\"(H/'\"+target+\"').open('x')\";dest=P/('final-reproduced-'+target);new=\"__import__('pathlib').Path(\"+repr(str(dest))+\").open('x')\";assert text.count(old)==1\n exec(compile(text.replace(old,new),str(H/name),'exec'),{'__name__':'__independent_final_source_reproduction'})\n assert dest.read_bytes()==(H/baseline).read_bytes();print(json.dumps({'result':dest.name,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'byte_identical':True},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "e27d44",
+    "wall_time_seconds": 0.559035529,
+    "exit_code": 0,
+    "original_token_count": 190,
+    "output": "{\"authentication_mocked_in_protocol_cases\": true, \"full_port_complete\": false, \"old_recipe_predicate_mocked_only_in_routing_cases\": true, \"passed\": 128, \"positive\": 86, \"proof_acceptance\": false, \"refusal\": 42, \"schema\": \"persistent_string_promotion_v10_source_fixture_results_v1\"}\n{\"byte_identical\": true, \"result\": \"final-reproduced-source-test-results.json\", \"sha256\": \"54de1c749e9d45243568261ec6295938a533801ed87e11865fb97bf9b3fbe26b\"}\n{\"actual_prepare_or_materialize_called\": false, \"checked_source_count\": 5, \"full_port_complete\": false, \"proof_acceptance\": false, \"source_selection_passed\": true}\n{\"byte_identical\": true, \"result\": \"final-reproduced-selector-results.json\", \"sha256\": \"769f9c45c1329ade580d1c028a8ad7f13ed58458aaa6a73e702d18281c42dbf5\"}\n"
+  }
+}
+

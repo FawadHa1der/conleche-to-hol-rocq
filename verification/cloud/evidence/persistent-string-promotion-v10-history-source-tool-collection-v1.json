@@ -1,0 +1,28 @@
+{
+  "actual_payload_archive_process_or_job_reads": false,
+  "arguments": {
+    "cmd": "python - <<'PY'\nfrom pathlib import Path\nimport contextlib,io,runpy,json,hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10')\nbuffer=io.StringIO()\nwith contextlib.redirect_stdout(buffer):runpy.run_path(str(h/'test_history_v10.py'),run_name='__main__')\nraw=buffer.getvalue();report=json.loads(raw)\nwith (h/'history-source-checks-v2.json').open('x') as out:out.write(raw)\nprint(json.dumps({'all_passed':report['all_passed'],'check_count':report['check_count'],'helper_sha256':report['helper_sha256'],'report_sha256':hashlib.sha256(raw.encode()).hexdigest(),'proof_acceptance':False,'full_port_complete':False},indent=2))\nPY",
+    "max_output_tokens": 1800,
+    "workdir": "/workspace/conleche-to-hol-rocq"
+  },
+  "collections": [],
+  "direct_tool_terminal_collected": true,
+  "execution_timestamp": null,
+  "execution_timestamp_not_recorded_in_tool_result": true,
+  "full_port_complete": false,
+  "ordinary_proof_or_preservation_job_created": false,
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-10T23:22:18+00:00",
+  "schema": "persistent_string_promotion_v10_history_source_tool_collection_v1",
+  "scope": "Retained exact visible synchronous source-test exec_command request/return; no proof or actual preservation execution. Core H10 source packet unchanged.",
+  "session_id": null,
+  "source_test_command_executed": true,
+  "tool": "exec_command",
+  "tool_result": {
+    "chunk_id": "1e97fd",
+    "exit_code": 0,
+    "original_token_count": 70,
+    "output": "{\n  \"all_passed\": true,\n  \"check_count\": 71,\n  \"helper_sha256\": \"424a4e0f78b1c93a16caa74087af226ab4819a2df175763dfd1c9c3ff2ff3685\",\n  \"report_sha256\": \"1e988dbc6f198750f8889649b9a9d8a2f5b58cbcdd3a860827b8f8758ac57df5\",\n  \"proof_acceptance\": false,\n  \"full_port_complete\": false\n}\n",
+    "wall_time_seconds": 0.367371919
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nimport ast,hashlib,json,copy,datetime,shlex\nfrom pathlib import Path\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'persistent-string-promotion-recovery-gate-source-v10';P=E/'persistent-string-promotion-recovery-independent-source-v10'\nsource=(H/'history-draft02/recovery_operational_v10.py').read_bytes();assert hashlib.sha256(source).hexdigest()=='2ac999150dd60b49aea383f8ecb22fe3bc2c96e3344f38e1fc6b6b21cc756e8d'\nns={'__name__':'_source_only_predecessor'};exec(compile(source,'<checked pure helper>','exec'),ns)\ntest=(H/'history-draft02/test_history_v10.py').read_bytes();assert hashlib.sha256(test).hexdigest()=='c974ef93a6aeb5f00a2a53034a6a848a6a1843a741bfc4a5795c63d6c450599c'\nnodes=[n for n in ast.parse(test).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name in {'FictionalInputs','receipt_case'}]\nfixture={'namespace':ns,'copy':copy,'json':json,'hashlib':hashlib,'post':b'not used'};exec(compile(ast.Module(body=nodes,type_ignores=[]),'<author fictional receipt builder only>','exec'),fixture)\nchecks=[]\nfor label,code in [('success-without-output-map',0),('outer-failure-with-successful-receipt',1)]:\n inputs,job,outcome,args,receipt=fixture['receipt_case']();job['exit_code']=code;outcome['status']='command_passed_not_proof_accepted' if code==0 else 'preservation_failed'\n ns['v10_preservation_receipt'](inputs,job,outcome,args,{'RUNNER_SHA':'fictional-runner'}, {})\n checks.append({'name':label,'predecessor_accepted':True,'scope':'fictional helper-level witness; authenticated source authority is mocked, no actual job claim'})\nresult={'schema':'v10_helper_predecessor_independent_receipt_witness_v1','source_sha256':hashlib.sha256(source).hexdigest(),'witnesses':checks,'successor_requested_by_source_author':True,'actual_payload_archive_process_or_job_reads':False,'proof_acceptance':False,'full_port_complete':False}\nwith (P/'helper-predecessor-witness.json').open('x')as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\\n')\nprint(json.dumps({'witnesses':len(checks),'source_sha256':result['source_sha256'],'proof_acceptance':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "0a805d",
+    "wall_time_seconds": 0.000036662,
+    "exit_code": 0,
+    "original_token_count": 40,
+    "output": "{\"full_port_complete\": false, \"proof_acceptance\": false, \"source_sha256\": \"2ac999150dd60b49aea383f8ecb22fe3bc2c96e3344f38e1fc6b6b21cc756e8d\", \"witnesses\": 2}\n"
+  }
+}
+
