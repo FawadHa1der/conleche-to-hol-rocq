@@ -1,0 +1,183 @@
+{
+  "F9_claimed": false,
+  "actual_coqdep_compiler_kernel_native_process_or_lock": false,
+  "all877_previous_rows_and_order_targets_preserved": true,
+  "all_source_and_controls_before_after_equal": true,
+  "anonymous_zero_source_fuel_retained": true,
+  "both_second_probe_outcomes_current_memory_model_and_write_derived": true,
+  "current_PersistentOps_sha256": "7c53986f3a8f471ec65aa63705cbcbf99858dfd045bfdc79306bc3c738f44349",
+  "empty_physical_memo_and_nonvacuous_corollaries": true,
+  "exact_original_number_roundtrip_retained": true,
+  "exact_public_initial_context_code_live_and_actual_success_only": true,
+  "execution_authorization": false,
+  "existing_source_or_frozen_map_edits": false,
+  "first_probe_slot_read_and_soundness_derived": true,
+  "full_port_complete": false,
+  "generated_source_resolution": {
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourceData.v": {
+      "expected_sha256": "1a277005e04ca398437fa3caada056f75e3ec4e7b28ba939df5af27481c4b335",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourceData.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v": {
+      "expected_sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart040.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart041.v": {
+      "expected_sha256": "9d0b9861f395ab48ac7342f0a442c700a31249a1396a62524ab90a7136c36044",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart041.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart042.v": {
+      "expected_sha256": "5e5d8b83f67e63e0eae90f65279ec35266a5abd2a0cce60ff6df6fd6b2e11226",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart042.v"
+    }
+  },
+  "local_edges": 8805,
+  "new_proof_scripts": 8,
+  "new_source_lines": 409,
+  "original_string_query_transported_across_actual_child_heap": true,
+  "paired_induction_on_interpreter_fuel_all_inputs_generalized": true,
+  "physical_and_typed_full_approved_post_candidate": true,
+  "pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-pair-f8-linux-source-pins-v1.json",
+    "sha256": "4c2a063958b15464d7778bc7f3cea58471b1d1e4b01d00225365cdf51bfbb27c"
+  },
+  "plan": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-pair-f8-linux-dependencies-v1.json",
+    "sha256": "31e6ebc848a6105fc494597b5ac681a5510bab92f714a41083980a7149b9ceb3"
+  },
+  "proof_acceptance": false,
+  "recursive_actual_F8_kernel_acceptance_claimed": false,
+  "recursive_actual_F8_source_implementation_only": true,
+  "schema": "name_promotion_actual_pair_f8_source_preparation_v1",
+  "source_lexical_import_topology_checks_only": true,
+  "source_modules": 879,
+  "source_word_guard_and_no_wrap_predecessor_from_F7": true,
+  "sources": {
+    "AguaLArenaNamePromotionActual": {
+      "declarations": {
+        "PNArmCorrect": {
+          "sha256": "7355042c42eb97e6201c63ea1e9990187806bd695c7d1789105de2a87854d3d4",
+          "text": "Definition PNArmCorrect totalFuel : Prop :=\n forall hashes p growth st rank memo h f state values final,\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> NLive st h ->\n invoke p(exec p totalFuel)\"pn_arm\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteArmChecked hashes(Z.to_nat(U f))memo st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "PNOuterCorrect": {
+          "sha256": "8d444f2f1a3ee09663247413aae58a01f35d4ce318b049e3c3664f5550f31481",
+          "text": "Definition PNOuterCorrect totalFuel : Prop :=\n forall hashes p growth st rank memo h f state values final,\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> NLive st h ->\n invoke p(exec p totalFuel)\"promote_n\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteChecked hashes(Z.to_nat(U f))memo st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "pn_actual_pair": {
+          "sha256": "63b3d3c697f814ec58cc1a24bd17939dfb774e37083b17cc7687c7bc9e0337a1",
+          "text": "Theorem pn_actual_pair : forall totalFuel,PNOuterCorrect totalFuel /\\ PNArmCorrect totalFuel."
+        }
+      },
+      "imports": [
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaHandleFields",
+        "AguaLArenaLevelColumnCode",
+        "AguaLArenaMemoLayout",
+        "AguaLArenaMemory",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameLiveSliceFrame",
+        "AguaLArenaNamePromotionActualContext",
+        "AguaLArenaNamePromotionActualEvents",
+        "AguaLArenaNamePromotionActualPost",
+        "AguaLArenaNamePromotionActualReads",
+        "AguaLArenaNamePromotionArmTrace",
+        "AguaLArenaNamePromotionControl",
+        "AguaLArenaNamePromotionMemoCalls",
+        "AguaLArenaNamePromotionMemoCodec",
+        "AguaLArenaNamePromotionMemoPhysical",
+        "AguaLArenaNamePromotionMemoSound",
+        "AguaLArenaNamePromotionOuterTrace",
+        "AguaLArenaNamePromotionReaderExpr",
+        "AguaLArenaNamePromotionSavedCalls",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaPoolGrow0",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNamePersistentOverlays",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNamePromotionArm",
+        "AguaLArenaTypedNamePromotionChecked",
+        "AguaLArenaTypedNamePromotionExtension",
+        "AguaLArenaTypedNamePromotionReaders",
+        "AguaLArenaTypedNamePromotionSuccess",
+        "AguaLArenaTypedNamePromotionWF",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLTypedNameNumberInternModel",
+        "AguaLTypedNameStringQuery",
+        "X64Words"
+      ],
+      "lines": 285,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActual.v",
+      "proofs": 1,
+      "sha256": "d119f59271cfd30fb69a0fbdf1d07cb4469de4934a3dcb2de22845f3ae63a323"
+    },
+    "AguaLArenaNamePromotionActualCorollaries": {
+      "declarations": {
+        "pn_arm_actual_anon_zero": {
+          "sha256": "3ee8b70d86818bbccdd09b491f61440bb6b11ca1501b31ad572d949c4934a5c6",
+          "text": "Theorem pn_arm_actual_anon_zero totalFuel hashes p growth st rank memo h state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> nStoreView st h=Some NAnonymous ->\n invoke p(exec p totalFuel)\"pn_arm\"[W 0;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteArmFinish hashes memo st NAnonymous=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "pn_arm_actual_denotes": {
+          "sha256": "74f20859532998a1a4403d3393fb6a275034fa5df7a190705c513a36414dd0bc",
+          "text": "Theorem pn_arm_actual_denotes totalFuel hashes p growth st rank memo h f state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> NLive st h ->\n invoke p(exec p totalFuel)\"pn_arm\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteArmChecked hashes(Z.to_nat(U f))memo st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank /\\\n exists name,nDenote st h=Some name /\\ nDenote after result=Some name."
+        },
+        "pn_arm_actual_empty_success": {
+          "sha256": "0a3a3b2e1337fc8bff51c8a34b167bf28c43c48ebf48ac299c83c34d790a74ab",
+          "text": "Theorem pn_arm_actual_empty_success totalFuel hashes p growth st rank h f state values final :\n PNCode p growth -> NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n NamePromotionMemoPhysical(heap state)namePromotionMemoEmpty -> NLive st h ->\n invoke p(exec p totalFuel)\"pn_arm\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteArmChecked hashes(Z.to_nat(U f))namePromotionMemoEmpty st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "pn_arm_actual_success": {
+          "sha256": "2e0a1916537f421f22c61b55386b6884b5f5acd7672e28ce7bc0dbcb9cb8e730",
+          "text": "Theorem pn_arm_actual_success totalFuel : PNArmCorrect totalFuel."
+        },
+        "promote_n_actual_denotes": {
+          "sha256": "066ae9404874cfbcda4fdfbe6d4a6a8e9a14c81a5641eff92e27439f35e95fe9",
+          "text": "Theorem promote_n_actual_denotes totalFuel hashes p growth st rank memo h f state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> NLive st h ->\n invoke p(exec p totalFuel)\"promote_n\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteChecked hashes(Z.to_nat(U f))memo st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank /\\\n exists name,nDenote st h=Some name /\\ nDenote after result=Some name."
+        },
+        "promote_n_actual_empty_success": {
+          "sha256": "4bc096c087b3d928bc8207206ede00085b921a1b1aa4fad8a807826d2924af03",
+          "text": "Theorem promote_n_actual_empty_success totalFuel hashes p growth st rank h f state values final :\n PNCode p growth -> NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n NamePromotionMemoPhysical(heap state)namePromotionMemoEmpty -> NLive st h ->\n invoke p(exec p totalFuel)\"promote_n\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteChecked hashes(Z.to_nat(U f))namePromotionMemoEmpty st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "promote_n_actual_success": {
+          "sha256": "365203cb8867b97ddc4af76c80ce67f8c7776dc07d4a79e62fba8a44024dc59b",
+          "text": "Theorem promote_n_actual_success totalFuel : PNOuterCorrect totalFuel."
+        }
+      },
+      "imports": [
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaNamePromotionActual",
+        "AguaLArenaNamePromotionActualContext",
+        "AguaLArenaNamePromotionActualPost",
+        "AguaLArenaNamePromotionMemoCodec",
+        "AguaLArenaNamePromotionMemoPhysical",
+        "AguaLArenaNamePromotionMemoSound",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNamePromotionArm",
+        "AguaLArenaTypedNamePromotionChecked",
+        "AguaLArenaTypedNamePromotionSuccess",
+        "AguaLArenaTypedNamePromotionWF",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "X64Words"
+      ],
+      "lines": 124,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualCorollaries.v",
+      "proofs": 7,
+      "sha256": "62b3046889539d5ae99618eeb55dfe01fd65131fb9eb3b9656f91adf34e33105"
+    }
+  }
+}

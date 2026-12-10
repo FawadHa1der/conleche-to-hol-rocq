@@ -1,0 +1,187 @@
+{
+  "actual_tool_artifact_process_archive_or_lock_read": false,
+  "compiler_or_HOL_executed": false,
+  "count": 16,
+  "full_port_complete": false,
+  "implementation_authorized": false,
+  "launch_authorized": false,
+  "proof_acceptance": false,
+  "source_spans": [
+    {
+      "exact_marker": "List.length actual_exports <> 146",
+      "excerpt": "let () =\n  if List.map fst actual_exports <> List.map fst expected_exports ||\n     List.length actual_exports <> 146\n  then failwith \"DYNAMIC RESTORE STAGE2: wrong ordered export set\";\n  List.iter2 (fun (name,th) (_,quoted) ->\n    let expected = parse_term quoted in\n",
+      "excerpt_first_line": 280,
+      "excerpt_last_line": 285,
+      "excerpt_sha256": "6d064e04c10472d10a0860e3c52861f912aa664a4e8b702e40fdabda3a31d02c",
+      "line": 282,
+      "obligation": "original_exact_export_cardinality",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "not (aconv expected (concl th))",
+      "excerpt": "    let expected = parse_term quoted in\n    if hyp th <> [] || frees (concl th) <> [] || frees expected <> [] ||\n       not (aconv expected (concl th))\n    then failwith (\"DYNAMIC RESTORE STAGE2: wrong or nonclosed theorem \" ^ name);\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 EXPECTED] %s %s\\n%!\" name (encode expected);\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 EXPORT] %s %s\\n%!\" name (encode (concl th)))\n",
+      "excerpt_first_line": 285,
+      "excerpt_last_line": 290,
+      "excerpt_sha256": "197e73443cbad03a77b486538dd125fa21cdf073c20958b4d07ada8a4b3fe017",
+      "line": 287,
+      "obligation": "exact_closed_expected_actual",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "list_mk_forall (frees parsed,parsed)",
+      "excerpt": "  List.iter (fun (name,close,quoted,th) ->\n    let parsed = parse_term quoted in\n    let expected = if close then list_mk_forall (frees parsed,parsed) else parsed in\n    if hyp th <> [] || not (aconv expected (concl th))\n    then failwith (\"DYNAMIC RESTORE STAGE2: source declaration mismatch \" ^ name);\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 DECLARATION EXPECTED] %s %s\\n%!\" name (encode expected);\n",
+      "excerpt_first_line": 292,
+      "excerpt_last_line": 297,
+      "excerpt_sha256": "d3a2418a7114d3fdb4e6ca225065e24f4b46a8270a0479d1a947623edd33aed3",
+      "line": 294,
+      "obligation": "declaration_universal_closure",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "open registration witness",
+      "excerpt": "    Printf.printf \"[DYNAMIC RESTORE STAGE2 DECLARATION ACTUAL] %s %s\\n%!\" name (encode (concl th))) declaration_expected;\n  List.iter (fun (name,th) ->\n    if hyp th <> [] then failwith (\"DYNAMIC RESTORE STAGE2: open registration witness \" ^ name);\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 REGISTRATION WITNESS] %s %s\\n%!\" name (encode (concl th))) registration_witnesses;\n  Native_dynamic_restore_stage2_prestate.check_closed_state ();\n  let prior = Native_dynamic_restore_stage2_prestate.before_definitions in\n",
+      "excerpt_first_line": 298,
+      "excerpt_last_line": 303,
+      "excerpt_sha256": "67096b4d22441091ac17dec273d1e4b1f3565ee4ba6c81b7bae80f995d045014",
+      "line": 300,
+      "obligation": "witness_hypotheses",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "if delta < 18",
+      "excerpt": "  let current = definitions () in\n  let delta = List.length current - List.length prior in\n  if delta < 18 then failwith \"DYNAMIC RESTORE STAGE2: missing declared definitions\";\n  let added,retained = split_prefix delta current in\n  if not (same_conclusions prior retained) then\n    failwith \"DYNAMIC RESTORE STAGE2: prior definition conclusions/order changed\";\n",
+      "excerpt_first_line": 304,
+      "excerpt_last_line": 309,
+      "excerpt_sha256": "3549f4859cb506a1d5e1a0c78791c28d5b58e077ae2eaa8b4c4935f09046d8ea",
+      "line": 306,
+      "obligation": "generated_definition_lower_bound",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "prior definition conclusions/order changed",
+      "excerpt": "  let added,retained = split_prefix delta current in\n  if not (same_conclusions prior retained) then\n    failwith \"DYNAMIC RESTORE STAGE2: prior definition conclusions/order changed\";\n  if not (same_conclusions Native_dynamic_restore_stage2_prestate.before_rewrites (basic_rewrites ())) then\n    failwith \"DYNAMIC RESTORE STAGE2: changed basic rewrite conclusions/order\";\n  let old_axioms = Native_dynamic_restore_stage2_prestate.before_axioms in\n",
+      "excerpt_first_line": 307,
+      "excerpt_last_line": 312,
+      "excerpt_sha256": "8884a7537c169d40da322ad67128c4c7ec91d62ed2d2c4c0ff7c504d51799986",
+      "line": 309,
+      "obligation": "old_definitions_order",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "changed basic rewrite conclusions/order",
+      "excerpt": "    failwith \"DYNAMIC RESTORE STAGE2: prior definition conclusions/order changed\";\n  if not (same_conclusions Native_dynamic_restore_stage2_prestate.before_rewrites (basic_rewrites ())) then\n    failwith \"DYNAMIC RESTORE STAGE2: changed basic rewrite conclusions/order\";\n  let old_axioms = Native_dynamic_restore_stage2_prestate.before_axioms in\n  let new_axioms = List.map concl (axioms ()) in\n  if List.length old_axioms <> List.length new_axioms ||\n",
+      "excerpt_first_line": 309,
+      "excerpt_last_line": 314,
+      "excerpt_sha256": "daddc34a608b2bd75eeaa54b5544f0ea59d3a9542107faca20ce2773821285e5",
+      "line": 311,
+      "obligation": "rewrites_order",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "changed ordered axiom conclusions",
+      "excerpt": "  if List.length old_axioms <> List.length new_axioms ||\n     not (List.for_all2 aconv old_axioms new_axioms) then\n    failwith \"DYNAMIC RESTORE STAGE2: changed ordered axiom conclusions\";\n  List.iteri (fun i tm ->\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 AFTER AXIOM] %d %s\\n%!\" i (encode tm)) new_axioms;\n  List.iteri (fun i th ->\n",
+      "excerpt_first_line": 314,
+      "excerpt_last_line": 319,
+      "excerpt_sha256": "a390a1f77e5398e98c03ab8324edf4223095267734daf3ae0a55652ba6b44e80",
+      "line": 316,
+      "obligation": "ordered_axioms",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "nonclosed generated definition",
+      "excerpt": "  List.iteri (fun i th ->\n    if hyp th <> [] || frees (concl th) <> [] then\n      failwith \"DYNAMIC RESTORE STAGE2: nonclosed generated definition\";\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 NEW DEFINITION] %d %s\\n%!\" i (encode (concl th))) added;\n  let old_types = Native_dynamic_restore_stage2_prestate.before_types in\n  let old_constants = Native_dynamic_restore_stage2_prestate.before_constants in\n",
+      "excerpt_first_line": 319,
+      "excerpt_last_line": 324,
+      "excerpt_sha256": "fed71d26e10eb335d97740079bb7c91b582b37224724cd22ccbea9257f735f2b",
+      "line": 321,
+      "obligation": "new_definitions_closed",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "prior type/constant registry changed",
+      "excerpt": "  if not (List.for_all (fun p -> List.mem p (types ())) old_types) ||\n     not (List.for_all (fun p -> List.mem p (constants ())) old_constants) then\n    failwith \"DYNAMIC RESTORE STAGE2: prior type/constant registry changed\";\n  let new_types = List.filter (fun p -> not (List.mem p old_types)) (types ()) in\n  let new_constants = List.filter (fun p -> not (List.mem p old_constants)) (constants ()) in\n  if List.sort compare new_types <>\n",
+      "excerpt_first_line": 325,
+      "excerpt_last_line": 330,
+      "excerpt_sha256": "6cfaa1054437a8d8c8e18f7f1658220b0c6bfedc2ac92b302655174f4b39fc54",
+      "line": 327,
+      "obligation": "old_types_constants_membership",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "unexpected datatype registry delta",
+      "excerpt": "  if List.sort compare new_types <>\n     List.sort compare [(\"source_mode_memos\",0);(\"source_cached_state\",0);(\"source_major_branch\",0)]\n  then failwith \"DYNAMIC RESTORE STAGE2: unexpected datatype registry delta\";\n  List.iteri (fun i (name,arity) ->\n    Printf.printf \"[DYNAMIC RESTORE STAGE2 NEW TYPE] %d %s %d\\n%!\" i\n      (Native_foundation_export_audit.native_export_hex name) arity) new_types;\n",
+      "excerpt_first_line": 330,
+      "excerpt_last_line": 335,
+      "excerpt_sha256": "c59550760d72cf9608f3680e93080ab83f511dc7f8175073a00138b3c53935c3",
+      "line": 332,
+      "obligation": "exact_type_delta",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "independent_delta_review_pending=true",
+      "excerpt": "        (Native_foundation_export_audit.native_export_atom name ^\n         Native_foundation_export_audit.native_export_type ty))) new_constants;\n  Printf.printf \"[DYNAMIC RESTORE STAGE2 STATE DELTA] definitions_before=%d definitions_after=%d new_definitions=%d new_constants=%d new_types=%d declaration_pairs=37 registration_witnesses=46 independent_delta_review_pending=true\\n%!\"\n    (List.length prior) (List.length current) delta (List.length new_constants) (List.length new_types);\n  Printf.printf \"[DYNAMIC RESTORE STAGE2 EXPORT AUDIT PASS] closed_exports=146 exactly_three_source_axioms=true state_delta_recorded=true\\n%!\"\n",
+      "excerpt_first_line": 339,
+      "excerpt_last_line": 343,
+      "excerpt_sha256": "77b541870fb195392da4fb058a6c44d7fa9215c6cee2e54b4b8165f8feb81297",
+      "line": 341,
+      "obligation": "independent_delta_review",
+      "source": "verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "source_sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "exact_marker": "module Make (Checker : sig val facts : (string * thm) list end) = struct",
+      "excerpt": "open Set_model_eq;;\nopen Set_model_quot;;\nmodule Make (Checker : sig val facts : (string * thm) list end) = struct\nlet fact s = List.assoc s Checker.facts;;\nlet falseName = fact \"falseName\";;\nlet emptyName = fact \"emptyName\";;\n",
+      "excerpt_first_line": 3,
+      "excerpt_last_line": 8,
+      "excerpt_sha256": "d034f3248c73bc7b2a4c2b0ca809b3e3df3c7cd0281cfa58499e661ac55d8a89",
+      "line": 5,
+      "obligation": "local functor parameter, not provider",
+      "source": "hol-light/eq_install.ml",
+      "source_sha256": "385465b3e863df243f9ea3840fc480dd3cabbdd3010befb8e55dde098d015b3e"
+    },
+    {
+      "exact_marker": "module Make (Checker : sig val facts : (string * thm) list end) = struct",
+      "excerpt": "open Checker_foundation;;\nopen Set_model_nat;;\nmodule Make (Checker : sig val facts : (string * thm) list end) = struct\nlet fact s = List.assoc s Checker.facts;;\nlet natName = fact \"natName\";;\nlet natZeroName = fact \"natZeroName\";;\n",
+      "excerpt_first_line": 4,
+      "excerpt_last_line": 9,
+      "excerpt_sha256": "676163ee0c8efb60a3123c498c75c58aa9993c356a2c036a1d8f8734b0b740b5",
+      "line": 6,
+      "obligation": "local functor parameter, not provider",
+      "source": "hol-light/nat_install.ml",
+      "source_sha256": "04fd27f167744e20487681bcd5b808165e6d6d5608299b62121f75bcccf87ef2"
+    },
+    {
+      "exact_marker": "module Make (Checker : sig val facts : (string * thm) list end) = struct",
+      "excerpt": "open Checker_foundation;;\nopen Set_model_quot;;\nmodule Make (Checker : sig val facts : (string * thm) list end) = struct\nlet fact s = List.assoc s Checker.facts;;\nlet falseName = fact \"falseName\";;\nlet emptyName = fact \"emptyName\";;\n",
+      "excerpt_first_line": 3,
+      "excerpt_last_line": 8,
+      "excerpt_sha256": "6e7d25bf09259d3b2ca7af282f99da0a9c03ef4f66598bfb71e3a79fae148419",
+      "line": 5,
+      "obligation": "local functor parameter, not provider",
+      "source": "hol-light/quot_install.ml",
+      "source_sha256": "0195d5af69a6c598df9066862e2ba22d1b98cd7bcf38b54dcfe51ad18ae23460"
+    },
+    {
+      "exact_marker": "module Make (Checker : sig val facts : (string * thm) list end) = struct",
+      "excerpt": "open Checker_foundation;;\nopen Set_model_quot;;\nmodule Make (Checker : sig val facts : (string * thm) list end) = struct\nlet fact s = List.assoc s Checker.facts;;\nlet falseName = fact \"falseName\";;\nlet emptyName = fact \"emptyName\";;\n",
+      "excerpt_first_line": 2,
+      "excerpt_last_line": 7,
+      "excerpt_sha256": "6e7d25bf09259d3b2ca7af282f99da0a9c03ef4f66598bfb71e3a79fae148419",
+      "line": 4,
+      "obligation": "local functor parameter, not provider",
+      "source": "hol-light/zero_install.ml",
+      "source_sha256": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b"
+    }
+  ]
+}

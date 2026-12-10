@@ -1,0 +1,1451 @@
+{
+  "Linux_prestate_counts": null,
+  "Linux_prestate_terms_receipt": null,
+  "actual_Linux_constant_delta": null,
+  "actual_Linux_definition_delta": null,
+  "exact_declaration_quotations": [
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MODE_MEMOS_EMPTY",
+      "quotation": "source_modeMemosEmpty=SourceModeMemos(\\e. NONE)(\\e. NONE)(\\e. NONE)(\\e. NONE)(\\e. NONE)(\\p. NONE)",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_EMPTY",
+      "quotation": "source_cachedEmpty=SourceCachedState(\\k. NONE)(\\k. NONE)(\\k. NONE)source_modeMemosEmpty\n   (\\l. NONE)(\\l. NONE)(\\p. NONE)(\\p. NONE)source_modeMemosEmpty",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_WITH_EAGER",
+      "quotation": "source_cachedWithEager mode (body:source_cached_state->source_error+(A#source_cached_state)) st=\n   let entry=source_cachedEnterEager(source_eagerMode mode)st in\n   match body(SND entry) with INL err -> INL err | INR(value,next) ->\n    INR(value,source_cachedLeaveEager next(FST entry))",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_FLUSH_RUN",
+      "quotation": "source_cachedFlush st=INR(T,source_cachedFlushed st):source_error+(bool#source_cached_state)",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_RESIDUE",
+      "quotation": "source_cachedResidue st <=>\n   (!u v. source_cachedSimp st u=SOME v ==> v=uc_simplify u) /\\\n   (!u b. source_cachedNonzero st u=SOME b ==> b=uc_nonzero u) /\\\n   (!l r b. source_cachedEquiv st(l,r)=SOME b ==> uc_equiv l r=SOME b)",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_OK",
+      "quotation": "source_cachedOK mode env st <=>\n   (!n us value. source_cachedTypes st(n,us)=SOME value ==> ?ci.\n     Env_find env n=SOME ci /\\\n     value=source_instantiateLevels(cv_lparams(toConstantVal ci))us(cv_type(toConstantVal ci))) /\\\n   (!n us value. source_cachedValues st(n,us)=SOME value ==> ?cv body hint.\n     Env_find env n=SOME(CIDefn cv body hint) /\\\n     value=source_instantiateLevels(cv_lparams cv)us body) /\\\n   (!c j us value. source_cachedRules st(c,j,us)=SOME value ==> ?cv mi rp rules rl.\n     Env_find env c=SOME(CIRec cv mi rp rules) /\\ source_findRecRule rules j=SOME rl /\\\n     value=source_instantiateLevels(cv_lparams cv)us(rr_rhs rl)) /\\\n   source_cachedModeOK mode env(source_cachedActive st) /\\\n   source_cachedResidue st /\\\n   (!k vs d value. source_cachedInst st(k,vs,d)=SOME value ==>\n     value=source_instantiateList vs k d) /\\\n   source_cachedModeOK(source_toEager mode)env(source_cachedEager st)",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MEMO_BACKED",
+      "quotation": "source_memoBacked (P:A->B->bool) memo <=> !key value. memo key=SOME value ==> P key value",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MEMO_INSERT",
+      "quotation": "source_memoInsert (key:A) (value:B) memo = (\\query. if query=key then SOME value else memo query)",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_SIMPLIFY_MAP",
+      "quotation": "source_cachedSimplifyMap u memo = match memo u with\n    SOME value -> (value,memo)\n   | NONE -> let value=uc_simplify u in (value,source_memoInsert u value memo)",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_EQUIV_RESULT",
+      "quotation": "source_cachedEquivResult (l:klevel) (r:klevel) left right =\n   if left=right then SOME T else\n    uc_and(uc_leqCore 10000 left right 0 0)(\\unused. uc_leqCore 10000 right left 0 0)",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_CACHED_EQUIV_M",
+      "quotation": "source_cachedEquivM l r st =\n   if l=r then INR(SOME T,st) else\n    match source_cachedEquiv st(l,r) with\n      SOME value -> INR(SOME value,st)\n     | NONE ->\n       let first=source_cachedSimplifyMap l(source_cachedSimp st) in\n       let second=source_cachedSimplifyMap r(SND first) in\n       let answer=source_cachedEquivResult l r(FST first)(FST second) in\n       let eqv=match answer with NONE -> source_cachedEquiv st\n         | SOME value -> source_memoInsert(l,r)value(source_cachedEquiv st) in\n       INR(answer,source_cachedLevelUpdate(SND second)eqv st):\n         source_error+((bool option)#source_cached_state)",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_FRAME_RESULT",
+      "quotation": "source_frameResult d (res:source_error+kexpr) <=> !v. res=INR v ==> source_frame d v",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_DEPTH_LEAF",
+      "quotation": "source_depthLeaf p(l:num#kexpr)=if p<=FST l then(SUC(FST l),source_depthShift p(SND l))else l",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_H_MEASURE",
+      "quotation": "source_hMeasure i degree target stack=source_hRemaining i target*SUC degree+LENGTH stack",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_H_WALK",
+      "quotation": "source_hWalk i degree edges target stack=source_hWalkFuel(source_hMeasure i degree target stack)i edges target stack",
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MAJOR_AFTER",
+      "quotation": "source_majorAfter mode r env d branch rl cvj cnP tn cvT caps major tm = match branch with\n  SourceMajorK -> (match getAppFn tm with EConst tn' us ->\n    if tn'=tn /\\ LENGTH(cv_lparams cvj)=LENGTH us then\n     if cnP<=LENGTH(getAppArgs tm) then source_checkedFabrication mode r env d tm major\n       (mkAppN(EConst(rr_ctor rl)us)(rule_take cnP(getAppArgs tm))) else INR major\n    else INR major | _ -> INR major)\n  | SourceMajorEta -> (match getAppFn tm with EConst tn' us ->\n    if tn'=tn /\\ LENGTH(getAppArgs tm)=caps_etaParams caps /\\ LENGTH us=LENGTH(cv_lparams cvT) /\\\n     source_capsNeverZero(cv_lparams cvT)us caps /\\ ~(MEM tn source_reservedBasisNames) /\\\n     ~(MEM(caps_etaCtor caps)source_reservedBasisNames) /\\ source_towerSlotsAll env tn(caps_etaFields caps) then\n      let fab=mkAppN(EConst(caps_etaCtor caps)us)(source_etaFabArgs tn(getAppArgs tm)major(caps_etaFields caps)) in\n      if source_scopeAllowed d fab major then INR fab else INR major\n    else INR major | _ -> INR major)\n  | SourceMajorAnd -> (match getAppFn tm with EConst tn' us ->\n    if tn'=tn /\\ LENGTH(getAppArgs tm)=cnP /\\ LENGTH(cv_lparams cvj)=LENGTH us /\\\n     source_andRescueSlots env(rr_ctor rl)cnP us then\n      source_checkedFabrication mode r env d tm major\n       (mkAppN(EConst(rr_ctor rl)us)(APPEND(getAppArgs tm)[EProj tn 0 major;EProj tn 1 major]))\n    else INR major | _ -> INR major)",
+      "unit": "Source_major_branches"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MAJOR_TYPED",
+      "quotation": "source_majorTyped mode r env d branch rl cvj cnP tn cvT caps major =\n   source_bind(source_call_inferio r env d major)(\\tm.\n    source_bind(source_call_whnf r env d tm)(\\w. source_majorAfter mode r env d branch rl cvj cnP tn cvT caps major w))",
+      "unit": "Source_major_branches"
+    },
+    {
+      "expected_term_operation": "universal_close_free_variables",
+      "kind": "new_definition",
+      "name": "SOURCE_MAJOR_CONVERSION",
+      "quotation": "source_majorConversion mode r env d (recName:kname) rules major = if source_isCtorApp env major then INR major else\n   match rules with [rl] -> (match Env_find env(rr_ctor rl) with SOME(CICtor cvj cnP cnF) ->\n    (match getAppFn(source_piResult(cv_type cvj)) with EConst tn tus -> (match Env_find env tn with\n     SOME(CIIndAll cvT caps) ->\n      if rr_k rl then source_majorTyped mode r env d SourceMajorK rl cvj cnP tn cvT caps major else\n      if rr_eta rl then source_majorTyped mode r env d SourceMajorEta rl cvj cnP tn cvT caps major else\n      if tn=source_andName then source_majorTyped mode r env d SourceMajorAnd rl cvj cnP tn cvT caps major else INR major\n     | _ -> INR major) | _ -> INR major) | _ -> INR major) | _ -> INR major",
+      "unit": "Source_major_branches"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_TYPES",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedTypes(SourceCachedState ty val rule active simp nz eqv inst eager)=ty",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_VALUES",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedValues(SourceCachedState ty val rule active simp nz eqv inst eager)=val",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_RULES",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedRules(SourceCachedState ty val rule active simp nz eqv inst eager)=rule",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_ACTIVE",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedActive(SourceCachedState ty val rule active simp nz eqv inst eager)=active",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_SIMP",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedSimp(SourceCachedState ty val rule active simp nz eqv inst eager)=simp",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_NONZERO",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedNonzero(SourceCachedState ty val rule active simp nz eqv inst eager)=nz",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_EQUIV",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedEquiv(SourceCachedState ty val rule active simp nz eqv inst eager)=eqv",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_INST",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedInst(SourceCachedState ty val rule active simp nz eqv inst eager)=inst",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_EAGER",
+      "quotation": "!ty val rule active simp nz eqv inst eager. source_cachedEager(SourceCachedState ty val rule active simp nz eqv inst eager)=eager",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_FLUSHED",
+      "quotation": "!ty val rule active simp nz eqv inst eager.\n   source_cachedFlushed(SourceCachedState ty val rule active simp nz eqv inst eager)=\n   SourceCachedState(\\k. NONE)(\\k. NONE)(\\k. NONE)source_modeMemosEmpty simp nz eqv(\\p. NONE)source_modeMemosEmpty",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_ENTER_EAGER",
+      "quotation": "!ty val rule active simp nz eqv inst eager already.\n   source_cachedEnterEager already(SourceCachedState ty val rule active simp nz eqv inst eager)=\n   if already then(NONE,SourceCachedState ty val rule active simp nz eqv inst eager)\n   else(SOME active,SourceCachedState ty val rule eager simp nz eqv inst source_modeMemosEmpty)",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_LEAVE_EAGER",
+      "quotation": "!ty val rule active simp nz eqv inst eager saved.\n   source_cachedLeaveEager(SourceCachedState ty val rule active simp nz eqv inst eager)saved=\n   match saved with NONE -> SourceCachedState ty val rule active simp nz eqv inst eager\n    | SOME plain -> SourceCachedState ty val rule plain simp nz eqv inst active",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_control"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_MODE_OK",
+      "quotation": "!mode env wc cheap wh infer io eq.\n  source_cachedModeOK mode env(SourceModeMemos wc cheap wh infer io eq) <=>\n   (!k v. wc k=SOME v ==> ?fuel. !d. source_wscoped d k ==>\n     source_call_whnfcore(source_pureKnot mode fuel)F env d k=INR v) /\\\n   (!k v. cheap k=SOME v ==> ?fuel. !d. source_wscoped d k ==>\n     source_call_whnfcore(source_pureKnot mode fuel)T env d k=INR v) /\\\n   (!k v. wh k=SOME v ==> ?fuel. !d. source_wscoped d k ==>\n     source_call_whnf(source_pureKnot mode fuel)env d k=INR v) /\\\n   (!k v. infer k=SOME v ==> ?fuel. !d. source_wscoped d k ==>\n     source_call_infer(source_pureKnot mode fuel)env d k=INR v) /\\\n   (!k v. io k=SOME v ==> ?fuel. !d. source_wscoped d k ==>\n     source_call_inferio(source_pureKnot mode fuel)env d k=INR v) /\\\n   (!a b value. eq(a,b)=SOME value ==> ?fuel. !d.\n     source_wscoped d a /\\ source_wscoped d b ==>\n     source_call_defeq(source_pureKnot mode fuel)env d a b=INR value)",
+      "recursion_theorem": "source_mode_memos_RECURSION",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_CACHED_LEVEL_UPDATE",
+      "quotation": "!ty val rule active simp nz eqv inst eager simp' eqv'.\n  source_cachedLevelUpdate simp' eqv'(SourceCachedState ty val rule active simp nz eqv inst eager)=\n   SourceCachedState ty val rule active simp' nz eqv' inst eager",
+      "recursion_theorem": "source_cached_state_RECURSION",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_H_PENDING",
+      "quotation": "(!i. source_hPending i NONE <=> T) /\\ (!i t. source_hPending i(SOME t) <=> i<t)",
+      "recursion_theorem": "option_RECURSION",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_H_AT",
+      "quotation": "(!k. source_hAt [] k=NONE) /\\\n  (!slot rest k. source_hAt(CONS slot rest)k=if k=0 then slot else source_hAt rest(PRE k))",
+      "recursion_theorem": "list_RECURSION",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_H_REMAINING",
+      "quotation": "(!i. source_hRemaining i []=0) /\\\n  (!slot rest i. source_hRemaining i(CONS slot rest)=if source_hPending i slot then SUC(source_hRemaining i rest) else source_hRemaining i rest)",
+      "recursion_theorem": "list_RECURSION",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_H_MARK",
+      "quotation": "(!k i. source_hMark [] k i=[]) /\\\n  (!slot rest k i. source_hMark(CONS slot rest)k i=if k=0 then CONS(SOME i)rest else CONS slot(source_hMark rest(PRE k)i))",
+      "recursion_theorem": "list_RECURSION",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "expected_term_operation": "identity",
+      "kind": "new_recursive_definition",
+      "name": "SOURCE_H_WALK_FUEL",
+      "quotation": "(!i edges target stack. source_hWalkFuel 0 i edges target stack=target) /\\\n  (!fuel i edges target stack. source_hWalkFuel(SUC fuel)i edges target stack=match stack with [] -> target | CONS k rest ->\n    if source_hPending i(source_hAt target k) then source_hWalkFuel fuel i edges(source_hMark target k i)(APPEND(REVERSE(edges k))rest)\n    else source_hWalkFuel fuel i edges target rest)",
+      "recursion_theorem": "num_RECURSION",
+      "unit": "Source_hoist_walk"
+    }
+  ],
+  "exact_export_quotations": [
+    {
+      "local_name": "SOURCE_INFER_BODY_REFINES",
+      "name": "Source_refinement_inference.SOURCE_INFER_BODY_REFINES",
+      "quotation": "!full env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferBody full left env d e)(source_inferBody full right env d e)",
+      "quotation_sha256": "240f381a90164707372498bf1ba374c6820a1e0c45111105565f6449120b553a",
+      "unit": "Source_refinement_inference"
+    },
+    {
+      "local_name": "SOURCE_INFER_FULL_REFINES",
+      "name": "Source_refinement_inference.SOURCE_INFER_FULL_REFINES",
+      "quotation": "!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferFullBody left env d e)(source_inferFullBody right env d e)",
+      "quotation_sha256": "d88ea10db4e34828900073686182561b45220a5d2506e3df3b12e9499a755ccf",
+      "unit": "Source_refinement_inference"
+    },
+    {
+      "local_name": "SOURCE_INFER_ONLY_REFINES",
+      "name": "Source_refinement_inference.SOURCE_INFER_ONLY_REFINES",
+      "quotation": "!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferOnlyBody left env d e)(source_inferOnlyBody right env d e)",
+      "quotation_sha256": "c78f60a8052a5159c27b88f8e7375fa59348969334d238ec02241cb181d7a321",
+      "unit": "Source_refinement_inference"
+    },
+    {
+      "local_name": "SOURCE_INFER_IO_BODY_REFINES",
+      "name": "Source_refinement_inference.SOURCE_INFER_IO_BODY_REFINES",
+      "quotation": "!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferOnlyBody(source_ioView left)env d e)\n    (source_inferOnlyBody(source_ioView right)env d e)",
+      "quotation_sha256": "ead18de0f90d24dfdb9a9cdb1d2f639cd82a3d559aa8feeed6e5d8b13308834d",
+      "unit": "Source_refinement_inference"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_LEVELS",
+      "name": "Source_cached_control.SOURCE_CACHED_FLUSH_LEVELS",
+      "quotation": "!st. source_cachedSimp(source_cachedFlushed st)=source_cachedSimp st /\\\n   source_cachedNonzero(source_cachedFlushed st)=source_cachedNonzero st /\\\n   source_cachedEquiv(source_cachedFlushed st)=source_cachedEquiv st",
+      "quotation_sha256": "2532b3b83f2c1045bcda4ec11050174967d4ad529e2e8a6554e9ed56e586e614",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_ENV_MEMOS",
+      "name": "Source_cached_control.SOURCE_CACHED_FLUSH_ENV_MEMOS",
+      "quotation": "!st. source_cachedTypes(source_cachedFlushed st)=(\\k. NONE) /\\\n   source_cachedValues(source_cachedFlushed st)=(\\k. NONE) /\\\n   source_cachedRules(source_cachedFlushed st)=(\\k. NONE) /\\\n   source_cachedActive(source_cachedFlushed st)=source_modeMemosEmpty /\\\n   source_cachedInst(source_cachedFlushed st)=(\\k. NONE) /\\\n   source_cachedEager(source_cachedFlushed st)=source_modeMemosEmpty",
+      "quotation_sha256": "b6c35e63459a1605ec67d8784a4169d56ab9828d0fd4d1e4c41994933af6ec2c",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_IDEMPOTENT",
+      "name": "Source_cached_control.SOURCE_CACHED_FLUSH_IDEMPOTENT",
+      "quotation": "!st. source_cachedFlushed(source_cachedFlushed st)=source_cachedFlushed st",
+      "quotation_sha256": "e5607b38a85ced17291f81430682cb9b3958ead0a01c652aaaea9e458783543e",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EAGER_NESTED",
+      "name": "Source_cached_control.SOURCE_CACHED_EAGER_NESTED",
+      "quotation": "!st. source_cachedEnterEager T st=(NONE,st) /\\ source_cachedLeaveEager st NONE=st",
+      "quotation_sha256": "efd8aaf38f2fbbb78b2249d711330f2ccde13405bd78c5e55e1458822428e135",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EAGER_ENTER",
+      "name": "Source_cached_control.SOURCE_CACHED_EAGER_ENTER",
+      "quotation": "!st. FST(source_cachedEnterEager F st)=SOME(source_cachedActive st) /\\\n   source_cachedActive(SND(source_cachedEnterEager F st))=source_cachedEager st /\\\n   source_cachedEager(SND(source_cachedEnterEager F st))=source_modeMemosEmpty",
+      "quotation_sha256": "64143f519ba0717c58b37e065d8b33d8e669f40f4229c3cff5854a6ebdca6a29",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EAGER_LEAVE",
+      "name": "Source_cached_control.SOURCE_CACHED_EAGER_LEAVE",
+      "quotation": "!st plain. source_cachedActive(source_cachedLeaveEager st(SOME plain))=plain /\\\n   source_cachedEager(source_cachedLeaveEager st(SOME plain))=source_cachedActive st /\\\n   source_cachedTypes(source_cachedLeaveEager st(SOME plain))=source_cachedTypes st /\\\n   source_cachedInst(source_cachedLeaveEager st(SOME plain))=source_cachedInst st",
+      "quotation_sha256": "03cb45949b7f49f201b5bebfdbec77825409c65c87c9d912e33d93ec363d841b",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EAGER_ROUNDTRIP",
+      "name": "Source_cached_control.SOURCE_CACHED_EAGER_ROUNDTRIP",
+      "quotation": "!st already. source_cachedLeaveEager(SND(source_cachedEnterEager already st))\n    (FST(source_cachedEnterEager already st))=st",
+      "quotation_sha256": "431fecee783608039e23309da9fdecfb501d3f469c4c931267b4d62482fe370a",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_WITH_EAGER_RUN",
+      "name": "Source_cached_control.SOURCE_CACHED_WITH_EAGER_RUN",
+      "quotation": "!mode body st value next. source_cachedWithEager mode body st=INR(value,next) <=>\n   ?after. body(SND(source_cachedEnterEager(source_eagerMode mode)st))=INR(value,after) /\\\n    next=source_cachedLeaveEager after(FST(source_cachedEnterEager(source_eagerMode mode)st))",
+      "quotation_sha256": "ab8108d55acca57b66c05caecf5ae8ed229e1a58febfe65fbd18d534ae2fd5dc",
+      "unit": "Source_cached_control"
+    },
+    {
+      "local_name": "SOURCE_CACHED_MODE_EMPTY_OK",
+      "name": "Source_cached_invariant.SOURCE_CACHED_MODE_EMPTY_OK",
+      "quotation": "!mode env. source_cachedModeOK mode env source_modeMemosEmpty",
+      "quotation_sha256": "be8a54dd60176c3c46431c262e9dbc47da856899e8e5b4e243ccf6a0441d27a1",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_OK_RESIDUE",
+      "name": "Source_cached_invariant.SOURCE_CACHED_OK_RESIDUE",
+      "quotation": "!mode env st. source_cachedOK mode env st ==> source_cachedResidue st",
+      "quotation_sha256": "d86b57b6526b2aa6fe07517421aa4eea3ea1c204a15cf2919e2c1d9f9d3be14f",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EMPTY_RESIDUE",
+      "name": "Source_cached_invariant.SOURCE_CACHED_EMPTY_RESIDUE",
+      "quotation": "source_cachedResidue source_cachedEmpty",
+      "quotation_sha256": "d4739bfa513477c88dcd523c84272e35bf3b7a6443ef64ea6d5ae2ab19e038f8",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_RESIDUE",
+      "name": "Source_cached_invariant.SOURCE_CACHED_FLUSH_RESIDUE",
+      "quotation": "!st. source_cachedResidue st ==> source_cachedResidue(source_cachedFlushed st)",
+      "quotation_sha256": "6cf7d78d4c599c0f45161673bbc0c64e0f74d076919a1602489db3ec78c81bda",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_OK",
+      "name": "Source_cached_invariant.SOURCE_CACHED_FLUSH_OK",
+      "quotation": "!mode env st. source_cachedResidue st ==>\n   source_cachedOK mode env(source_cachedFlushed st)",
+      "quotation_sha256": "0e24868bbf6678479619c1b81e22ef73502642bbf61f8332475c257738fe6d0b",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EMPTY_OK",
+      "name": "Source_cached_invariant.SOURCE_CACHED_EMPTY_OK",
+      "quotation": "!mode env. source_cachedOK mode env source_cachedEmpty",
+      "quotation_sha256": "c5b6502ce911c76bc1a28b834c1670b47d0865db1a3600397b87fb4d1585d01c",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_CACHED_FLUSH_RUN_OK",
+      "name": "Source_cached_invariant.SOURCE_CACHED_FLUSH_RUN_OK",
+      "quotation": "!mode env st value next. source_cachedResidue st /\\\n   source_cachedFlush st=INR(value,next) ==>\n   value=T /\\ next=source_cachedFlushed st /\\ source_cachedOK mode env next",
+      "quotation_sha256": "c28ef1dc47b1d4e7ebb33dfdad5856437e0a8f7545735e6161b6ab0b31231e1c",
+      "unit": "Source_cached_invariant"
+    },
+    {
+      "local_name": "SOURCE_MEMO_INSERT_BACKED",
+      "name": "Source_cached_level_operation.SOURCE_MEMO_INSERT_BACKED",
+      "quotation": "!P:A->B->bool. !memo key value. source_memoBacked P memo /\\ P key value ==>\n   source_memoBacked P(source_memoInsert key value memo)",
+      "quotation_sha256": "94bdbdc7b3cf7a4db87682ce8ff9add1661eb364ee0725ecda4cd82207b0f33a",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_MEMO_EMPTY_BACKED",
+      "name": "Source_cached_level_operation.SOURCE_MEMO_EMPTY_BACKED",
+      "quotation": "!P:A->B->bool. source_memoBacked P(\\key. NONE)",
+      "quotation_sha256": "9bca486130b9892432d4cbec05957a9771af39d82f3a4180114b3be7b3538c6e",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_CACHED_SIMPLIFY_MAP_CORRECT",
+      "name": "Source_cached_level_operation.SOURCE_CACHED_SIMPLIFY_MAP_CORRECT",
+      "quotation": "!u memo. source_memoBacked(\\key value. value=uc_simplify key)memo ==>\n   FST(source_cachedSimplifyMap u memo)=uc_simplify u /\\\n   source_memoBacked(\\key value. value=uc_simplify key)(SND(source_cachedSimplifyMap u memo))",
+      "quotation_sha256": "750622202974701d56abc6e4d40c69c59361f74d958f8cc5c949ffee74413ef5",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EQUIV_RESULT_CORRECT",
+      "name": "Source_cached_level_operation.SOURCE_CACHED_EQUIV_RESULT_CORRECT",
+      "quotation": "!l r. ~(l=r) ==>\n   source_cachedEquivResult l r(uc_simplify l)(uc_simplify r)=uc_equiv l r",
+      "quotation_sha256": "c160c8e3d498eac0b2c630868f7036fedfa94be82ac4e3f05da9655dd7726e1c",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_CACHED_LEVEL_UPDATE_OK",
+      "name": "Source_cached_level_operation.SOURCE_CACHED_LEVEL_UPDATE_OK",
+      "quotation": "!mode env st simp eqv. source_cachedOK mode env st /\\\n   source_memoBacked(\\u v. v=uc_simplify u)simp /\\\n   source_memoBacked(\\p b. uc_equiv(FST p)(SND p)=SOME b)eqv ==>\n   source_cachedOK mode env(source_cachedLevelUpdate simp eqv st)",
+      "quotation_sha256": "f7d7690ce9d0ca74a094c21c5ec9988fd8659058857962c5988ef763027a3786",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_CACHED_EQUIV_M_CORRECT",
+      "name": "Source_cached_level_operation.SOURCE_CACHED_EQUIV_M_CORRECT",
+      "quotation": "!mode env l r st answer next. source_cachedOK mode env st /\\\n   source_cachedEquivM l r st=INR(answer,next) ==>\n   answer=uc_equiv l r /\\ source_cachedOK mode env next",
+      "quotation_sha256": "24bacb13b33db926cdffdef220f0708752914913f308f820b8b612ce162afbf2",
+      "unit": "Source_cached_level_operation"
+    },
+    {
+      "local_name": "SOURCE_FRAME_RESULT_CASES",
+      "name": "Source_inference_frame_atoms.SOURCE_FRAME_RESULT_CASES",
+      "quotation": "(!d err. source_frameResult d(INL err)) /\\\n   (!d v. source_frameResult d(INR v) <=> source_frame d v) /\\\n   (!d k reason. source_frameResult d(source_fail k reason))",
+      "quotation_sha256": "e9f979cab606cf1c4b7ef32bf6010bdea09a9041bc224f3245fc67616e7154d4",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_FRAME_RESULT_BIND",
+      "name": "Source_inference_frame_atoms.SOURCE_FRAME_RESULT_BIND",
+      "quotation": "!d. !x:source_error+A. !k:A->source_error+kexpr.\n   source_frameResult d(source_bind x k) <=> !a. x=INR a ==> source_frameResult d(k a)",
+      "quotation_sha256": "f2127ed6a3bb7be8722fe04103f27ae2fdceb49860633b68a1ddf4e725f06b55",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_FRAME_RESULT_INFER",
+      "name": "Source_inference_frame_atoms.SOURCE_FRAME_RESULT_INFER",
+      "quotation": "!env r d e. source_callsFrames env r /\\ source_frame d e ==>\n   source_frameResult d(source_call_infer r env d e)",
+      "quotation_sha256": "da09871f72be130823e1e45b6fcb777bb381f17c3f907755abe2582ce70c666d",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_FRAME_RESULT_WHNF",
+      "name": "Source_inference_frame_atoms.SOURCE_FRAME_RESULT_WHNF",
+      "quotation": "!env r d e. source_callsFrames env r /\\ source_frame d e ==>\n   source_frameResult d(source_call_whnf r env d e)",
+      "quotation_sha256": "8d7647155b3b97084627a8d4a078b9d7de0eb73ae1f301017d426de5354b9403",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_STORED_TYPE_FRAME",
+      "name": "Source_inference_frame_atoms.SOURCE_STORED_TYPE_FRAME",
+      "quotation": "!env c ci d us. source_envScoped env /\\ Env_find env c=SOME ci ==>\n   source_frame d(source_instantiateLevels(cv_lparams(toConstantVal ci))us(cv_type(toConstantVal ci)))",
+      "quotation_sha256": "20229f74f389545bec826f5789cbb888c573811efc2c3769c6a385aee5a01989",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_INFER_VARIABLE_FRAME",
+      "name": "Source_inference_frame_atoms.SOURCE_INFER_VARIABLE_FRAME",
+      "quotation": "!env r full d i ty. source_frame d(EFVar i ty) ==>\n   source_frameResult d(source_inferBody full r env d(EFVar i ty))",
+      "quotation_sha256": "72717609bc62c36aa0532691f40e15f0a54dc75c17a1b6bc548bb4172b835f00",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_INFER_CONSTANT_FRAME",
+      "name": "Source_inference_frame_atoms.SOURCE_INFER_CONSTANT_FRAME",
+      "quotation": "!env r full d c us. source_envScoped env ==>\n   source_frameResult d(source_inferBody full r env d(EConst c us))",
+      "quotation_sha256": "9578fcbba7f17506e9cef0fc93a86d0ef08491581bd569f5a798e3e56c1a2e14",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_INFER_LITERAL_FRAME",
+      "name": "Source_inference_frame_atoms.SOURCE_INFER_LITERAL_FRAME",
+      "quotation": "!env r full d lit. source_frameResult d(source_inferBody full r env d(ELit lit))",
+      "quotation_sha256": "3f503983a780f6e6881ebc976dbcd211258fbcc40361b5a6f86e6bc04dc888a0",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_INFER_ATOMIC_FRAME",
+      "name": "Source_inference_frame_atoms.SOURCE_INFER_ATOMIC_FRAME",
+      "quotation": "(!env r full d i. source_frameResult d(source_inferBody full r env d(EBVar i))) /\\\n   (!env r full d u. source_frameResult d(source_inferBody full r env d(ESort u)))",
+      "quotation_sha256": "3b3f8aeb3d0fbb5ddcbe11acba66ec3387351e094eccdd14f5679e680a59db77",
+      "unit": "Source_inference_frame_atoms"
+    },
+    {
+      "local_name": "SOURCE_APP_RESULT_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_APP_RESULT_FRAME",
+      "quotation": "!env r full d a w. source_frame d a /\\ source_frame d w ==>\n   source_frameResult d\n    (match w with EForall ty b -> source_bind\n     (if full then source_bind(source_call_infer r env d a)(\\ta.\n       source_bind(source_defeqArg r env d a ta ty)(\\eq. source_guard eq SourceInvalid SourceParameterMismatch)) else INR T)\n     (\\ignored. INR(source_inst1 a 0 b))\n    | _ -> source_fail SourceInvalid SourceFormerTelescope)",
+      "quotation_sha256": "97aedd1f0fb608341fa75cfa853a7c21645d7db83f9b3d55535d2f56afe80599",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_APPLICATION_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_INFER_APPLICATION_FRAME",
+      "quotation": "!env r full d f a. source_callsFrames env r /\\ source_frame d(EApp f a) ==>\n   source_frameResult d(source_inferBody full r env d(EApp f a))",
+      "quotation_sha256": "57754fdd79b61a8db2e3c128cda9c86531b60d3f18344435e0641875751f5e9e",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_LAMBDA_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_INFER_LAMBDA_FRAME",
+      "quotation": "!env r full d A body. source_callsFrames env r /\\ source_frame d(ELam A body) ==>\n   source_frameResult d(source_inferBody full r env d(ELam A body))",
+      "quotation_sha256": "efb170c04838f8f1a9374b11bb840ae0db0f533df8f08530d06b81d3179b4725",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_PI_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_INFER_PI_FRAME",
+      "quotation": "!env r full d A body. source_frameResult d(source_inferBody full r env d(EForall A body))",
+      "quotation_sha256": "42f6e51356e88c9ac3cb42cf7c2270574defda174fdff52d56e6d505fb36030f",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_LET_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_INFER_LET_FRAME",
+      "quotation": "!env r full d A v body. source_callsFrames env r /\\ source_frame d(ELet A v body) ==>\n   source_frameResult d(source_inferBody full r env d(ELet A v body))",
+      "quotation_sha256": "2f2b399403ec795d7c950db781434fa772cd73b446894cfb4502f2976472345d",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_PROJECTION_FRAME",
+      "name": "Source_inference_frame_compound.SOURCE_INFER_PROJECTION_FRAME",
+      "quotation": "!env r full d sn i e. source_callsFrames env r /\\ source_projectionScoped env /\\ source_frame d(EProj sn i e) ==>\n   source_frameResult d(source_inferBody full r env d(EProj sn i e))",
+      "quotation_sha256": "8402b55eb7a014755193091b2145dc5667cd849bb6b0ebd11367f693740bcf60",
+      "unit": "Source_inference_frame_compound"
+    },
+    {
+      "local_name": "SOURCE_INFER_BODY_FRAME_RESULT",
+      "name": "Source_inference_frames.SOURCE_INFER_BODY_FRAME_RESULT",
+      "quotation": "!env r full d e. source_callsFrames env r /\\ source_envScoped env /\\ source_projectionScoped env /\\ source_frame d e ==>\n   source_frameResult d(source_inferBody full r env d e)",
+      "quotation_sha256": "dc516f8c7f5c86a6d9651a4357045cc07766fc07883c5ab0f69cd20f903a5323",
+      "unit": "Source_inference_frames"
+    },
+    {
+      "local_name": "SOURCE_INFER_BODY_FRAME",
+      "name": "Source_inference_frames.SOURCE_INFER_BODY_FRAME",
+      "quotation": "!env r full d e ty. source_callsFrames env r /\\ source_envScoped env /\\ source_projectionScoped env /\\\n   source_frame d e /\\ source_inferBody full r env d e=INR ty ==> source_frame d ty",
+      "quotation_sha256": "c7a4b90f50908e70e39a0748f8c392d5ef9995b9b15770b5f0a209cfaa09e9e0",
+      "unit": "Source_inference_frames"
+    },
+    {
+      "local_name": "SOURCE_INFER_FULL_FRAMES",
+      "name": "Source_inference_frames.SOURCE_INFER_FULL_FRAMES",
+      "quotation": "!env r. source_callsFrames env r /\\ source_envScoped env /\\ source_projectionScoped env ==>\n   source_unaryFrames(source_inferFullBody r env)",
+      "quotation_sha256": "5f8e13b0ea6b2f7d0706a3ab083f532aaeffe6bd9fe6c5d2246229321b249066",
+      "unit": "Source_inference_frames"
+    },
+    {
+      "local_name": "SOURCE_INFER_ONLY_FRAMES",
+      "name": "Source_inference_frames.SOURCE_INFER_ONLY_FRAMES",
+      "quotation": "!env r. source_callsFrames env r /\\ source_envScoped env /\\ source_projectionScoped env ==>\n   source_unaryFrames(source_inferOnlyBody(source_ioView r)env)",
+      "quotation_sha256": "c54224b1523197726b7a570344b824f50d8c3a67e6dd81cbbc6d055a0a98ada4",
+      "unit": "Source_inference_frames"
+    },
+    {
+      "local_name": "SOURCE_NATIVE_OUTPUT_CLOSED",
+      "name": "Source_normal_frames.SOURCE_NATIVE_OUTPUT_CLOSED",
+      "quotation": "!r env d e out. source_reduceNat r env d e=INR(SOME out) ==>\n   source_fvarRange out=0 /\\ source_bvarBound out=0",
+      "quotation_sha256": "b57e2c2318fca21c7f69827accc020e5f81f7df0e49702b9db25ce6219657dfe",
+      "unit": "Source_normal_frames"
+    },
+    {
+      "local_name": "SOURCE_NATIVE_OUTPUT_FRAME",
+      "name": "Source_normal_frames.SOURCE_NATIVE_OUTPUT_FRAME",
+      "quotation": "!r env d e out. source_reduceNat r env d e=INR(SOME out) ==> source_frame d out",
+      "quotation_sha256": "05c7fd0b8ea884bda47fe2a0dba404f87c58e9bbafd7f8961cdd46d0c9ab3d87",
+      "unit": "Source_normal_frames"
+    },
+    {
+      "local_name": "SOURCE_DELTA_OUTPUT_FRAME",
+      "name": "Source_normal_frames.SOURCE_DELTA_OUTPUT_FRAME",
+      "quotation": "!env d e out. source_envScoped env /\\ source_frame d e /\\ source_unfoldDefinition env e=SOME out ==>\n   source_frame d out",
+      "quotation_sha256": "98db751a278e7e128703c807db3a041da35430e2f6dc8df98349ad3413c92059",
+      "unit": "Source_normal_frames"
+    },
+    {
+      "local_name": "SOURCE_WHNF_STEP_FRAME",
+      "name": "Source_normal_loop_frames.SOURCE_WHNF_STEP_FRAME",
+      "quotation": "!r env d k e. source_callsFrames env r /\\ source_envScoped env /\\ source_frame d e /\\\n   (!v. source_frame d v ==> source_frameResult d(k v)) ==>\n   source_frameResult d(source_whnfStep r env d k e)",
+      "quotation_sha256": "8cb8ce083d5fbb256493ff516a6b5d91596ad97a55f7ea38d635e9a5b5210731",
+      "unit": "Source_normal_loop_frames"
+    },
+    {
+      "local_name": "SOURCE_WHNF_LOOP_FRAME_RESULT",
+      "name": "Source_normal_loop_frames.SOURCE_WHNF_LOOP_FRAME_RESULT",
+      "quotation": "!n r env d e. source_callsFrames env r /\\ source_envScoped env /\\ source_frame d e ==>\n   source_frameResult d(source_whnfLoop r env d n e)",
+      "quotation_sha256": "85eb533c87f831b018999fe515fe4d3c414e6a06bd0ebbb0ae11283976b80be9",
+      "unit": "Source_normal_loop_frames"
+    },
+    {
+      "local_name": "SOURCE_WHNF_BODY_FRAMES",
+      "name": "Source_normal_loop_frames.SOURCE_WHNF_BODY_FRAMES",
+      "quotation": "!env r. source_callsFrames env r /\\ source_envScoped env ==> source_unaryFrames(source_whnfBody r env)",
+      "quotation_sha256": "7069ac9a12b9d74ce5027c11278494e06c4e95ec61e6f83daa7d7d127549a6d0",
+      "unit": "Source_normal_loop_frames"
+    },
+    {
+      "local_name": "SOURCE_TAKE_MAP",
+      "name": "Source_shift_bulk.SOURCE_TAKE_MAP",
+      "quotation": "!xs:A list. !f:A->B. !n. source_take n(MAP f xs)=MAP f(source_take n xs)",
+      "quotation_sha256": "c099881e7bf8033bf72566606c4b907634b515201f27b235a98968709ae207b4",
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_NTH",
+      "name": "Source_shift_bulk.SOURCE_DEPTH_NTH",
+      "quotation": "!xs n p. source_nth n(MAP(source_depthShift p)xs)=source_depthShift p(source_nth n xs)",
+      "quotation_sha256": "628c1b049534abbc34b4a072cd23159c74c86183ddb7885c7ef2a26743fe3224",
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INST_WALK",
+      "name": "Source_shift_bulk.SOURCE_DEPTH_INST_WALK",
+      "quotation": "!e p count f g d. (!k n. g k n=source_depthShift p(f k n)) ==>\n   source_instWalk g count(source_depthShift p e)d=source_depthShift p(source_instWalk f count e d)",
+      "quotation_sha256": "dc24ebd86bd964920886f92741ad1c83f50b2d12ffc5db99c855ad60444a2737",
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INST_BOUNDED",
+      "name": "Source_shift_bulk.SOURCE_DEPTH_INST_BOUNDED",
+      "quotation": "!fuel p vs e d. source_instBounded fuel(MAP(source_depthShift p)vs)(source_depthShift p e)d=\n   source_depthShift p(source_instBounded fuel vs e d)",
+      "quotation_sha256": "6fb64f082cc97540dbd12618e655ea504de65070b55472e9a783f7dee937f53d",
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INSTANTIATE_LIST",
+      "name": "Source_shift_bulk.SOURCE_DEPTH_INSTANTIATE_LIST",
+      "quotation": "!p vs e d. source_instantiateList(MAP(source_depthShift p)vs)(source_depthShift p e)d=\n   source_depthShift p(source_instantiateList vs e d)",
+      "quotation_sha256": "85a8ebf950f4982bed0cbfb19a92c0ba5a143e33576cfa2a7e0a2da83cd156ac",
+      "unit": "Source_shift_bulk"
+    },
+    {
+      "local_name": "SOURCE_EAGER_SHAPE",
+      "name": "Source_shift_eager.SOURCE_EAGER_SHAPE",
+      "quotation": "!e. source_isEagerReduce e <=> ?us ty a. e=EApp(EApp(EConst source_eagerReduceName us)ty)a",
+      "quotation_sha256": "a310ff640f1b88d5ccdc7bc8c5476a71573ff82bb318dc60903492deaa068125",
+      "unit": "Source_shift_eager"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_IS_EAGER",
+      "name": "Source_shift_eager.SOURCE_DEPTH_IS_EAGER",
+      "quotation": "!p e. source_isEagerReduce(source_depthShift p e) <=> source_isEagerReduce e",
+      "quotation_sha256": "0ee93b98a99ab7f7144dd756e1a7ec6960a7f4d7bcf85dbbdca8571b0399c4b5",
+      "unit": "Source_shift_eager"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_DEFEQ_ARG",
+      "name": "Source_shift_eager.SOURCE_DEPTH_DEFEQ_ARG",
+      "quotation": "!env r p d a ta ty. source_callsShift env r /\\ p<=d /\\ source_frame d ta /\\ source_frame d ty ==>\n   source_defeqArg r env(SUC d)(source_depthShift p a)(source_depthShift p ta)(source_depthShift p ty)=\n    source_defeqArg r env d a ta ty",
+      "quotation_sha256": "1a41dc098b880a6054d38fa4f2a91aea735ee63a4127e18b8e2c011e07f2a6ab",
+      "unit": "Source_shift_eager"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LEAF_SELF",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_LEAF_SELF",
+      "quotation": "!p i ty. i<p ==> source_depthLeaf p(i,ty)=(i,ty)",
+      "quotation_sha256": "dbd46aad839bbfe0ff711b176494d3bf9714b93213338c0d96cde371eac1151b",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LEAVES_SELF",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_LEAVES_SELF",
+      "quotation": "!e p. source_wscoped p e ==> MAP(source_depthLeaf p)(source_fvarLeaves e)=source_fvarLeaves e",
+      "quotation_sha256": "0607b33f2f666c144893c64a5a49a34467ba8d6bee22603d393911cc864219fc",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_SHIFT_LEAVES",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_SHIFT_LEAVES",
+      "quotation": "!e p d. source_wscoped d e ==>\n   source_fvarLeaves(source_depthShift p e)=MAP(source_depthLeaf p)(source_fvarLeaves e)",
+      "quotation_sha256": "ed18a3edb007f4115aafbb3eb3def4b6735dc7d56109fa5fc5015e11e9224a39",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_SHIFT_LEVELS",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_SHIFT_LEVELS",
+      "quotation": "!e p ks us. source_depthShift p(source_instantiateLevels ks us e)=\n   source_instantiateLevels ks us(source_depthShift p e)",
+      "quotation_sha256": "245ca5892bcf0635e496f160ce95652e05b158d8d889786ef411cdecddd62a6f",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_SHIFT_HAS_FVAR",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_SHIFT_HAS_FVAR",
+      "quotation": "!e p. source_hasFvar(source_depthShift p e) <=> source_hasFvar e",
+      "quotation_sha256": "3bb63d6a7a0cc633c5f6f03cb1e0566cebb31a92592994b0e0e446c19bee1c39",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_SHIFT_CLOSED",
+      "name": "Source_shift_leaves.SOURCE_DEPTH_SHIFT_CLOSED",
+      "quotation": "!e p. ~source_hasFvar e ==> source_depthShift p e=e",
+      "quotation_sha256": "4587c9beab11b4fe5b5b67821996c108a1495c28b867d4ed4a0fa15a07ed56f5",
+      "unit": "Source_shift_leaves"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_OPENING",
+      "name": "Source_shift_infer_guards.SOURCE_DEPTH_OPENING",
+      "quotation": "!p d body ty. p<=d ==> source_depthShift p(source_inst1(EFVar d ty)0 body)=\n   source_inst1(EFVar(SUC d)(source_depthShift p ty))0(source_depthShift p body)",
+      "quotation_sha256": "f50a75b9e782de5b0f3412fbd131f2bf34ecf0808f7f7f47734baa60d5270ade",
+      "unit": "Source_shift_infer_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_ENSURE_SORT",
+      "name": "Source_shift_infer_guards.SOURCE_DEPTH_ENSURE_SORT",
+      "quotation": "!env r p d e. source_callsShift env r /\\ p<=d /\\ source_frame d e ==>\n   source_ensureSort r env(SUC d)(source_depthShift p e)=source_ensureSort r env d e",
+      "quotation_sha256": "d600e8fff7c4cf6d4984ec11b00b9a3156cd6b035001ffec8fca64b29ca46d37",
+      "unit": "Source_shift_infer_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_TYPE_AT",
+      "name": "Source_shift_infer_guards.SOURCE_DEPTH_TYPE_AT",
+      "quotation": "!entry us args pe p. source_fvarRange(source_pe_body entry)=0 ==>\n   source_typeAt entry us(MAP(source_depthShift p)args)(source_depthShift p pe)=\n    source_depthShift p(source_typeAt entry us args pe)",
+      "quotation_sha256": "d8c4bcd5763e0ec770a3e6c6e0222302fee7a49ab0df695056d9e005053344b7",
+      "unit": "Source_shift_infer_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INFER_PROJECTION",
+      "name": "Source_shift_infer_guards.SOURCE_DEPTH_INFER_PROJECTION",
+      "quotation": "!env sn i pe te p. source_projectionScoped env ==>\n   source_inferProjection env sn i(source_depthShift p pe)(source_depthShift p te)=\n    source_depthMap(source_depthShift p)(source_inferProjection env sn i pe te)",
+      "quotation_sha256": "f72b207fc1832e7eeb8df5d671aaa8ebe855f33fd1be1027706f5dc01b25cc6c",
+      "unit": "Source_shift_infer_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INFER_SORT",
+      "name": "Source_shift_infer_checks.SOURCE_DEPTH_INFER_SORT",
+      "quotation": "!env r p d A. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d A ==>\n   source_bind(source_call_infer r env(SUC d)(source_depthShift p A))(source_ensureSort r env(SUC d))=\n   source_bind(source_call_infer r env d A)(source_ensureSort r env d)",
+      "quotation_sha256": "6e28dbc0815d7eb2862f1bee38dccefcd6b27da365794df8264062084929b6e2",
+      "unit": "Source_shift_infer_checks"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_DOMAIN_CHECK",
+      "name": "Source_shift_infer_checks.SOURCE_DEPTH_DOMAIN_CHECK",
+      "quotation": "!env r p d A. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d A ==>\n   source_bind(source_call_infer r env(SUC d)(source_depthShift p A))(\\ty.\n    source_bind(source_ensureSort r env(SUC d)ty)(\\ignored. INR T))=\n   source_bind(source_call_infer r env d A)(\\ty.\n    source_bind(source_ensureSort r env d ty)(\\ignored. INR T))",
+      "quotation_sha256": "dd4716c0a1a8f81e37cc5e32e2674f2d395c81b9be40650522a85ec52db8532a",
+      "unit": "Source_shift_infer_checks"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_ARGUMENT_CHECK",
+      "name": "Source_shift_infer_checks.SOURCE_DEPTH_ARGUMENT_CHECK",
+      "quotation": "!env r p d a ty. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d a /\\ source_frame d ty ==>\n   source_bind(source_call_infer r env(SUC d)(source_depthShift p a))(\\ta.\n    source_bind(source_defeqArg r env(SUC d)(source_depthShift p a)ta(source_depthShift p ty))\n     (\\eq. source_guard eq SourceInvalid SourceParameterMismatch))=\n   source_bind(source_call_infer r env d a)(\\ta.\n    source_bind(source_defeqArg r env d a ta ty)(\\eq. source_guard eq SourceInvalid SourceParameterMismatch))",
+      "quotation_sha256": "4bab0a21ee6b4c9c68452f068950dc0a082a191757d866edf997372d5a3ac786",
+      "unit": "Source_shift_infer_checks"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LET_CHECK",
+      "name": "Source_shift_infer_checks.SOURCE_DEPTH_LET_CHECK",
+      "quotation": "!env r p d ty v. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d ty /\\ source_frame d v ==>\n   source_bind(source_call_infer r env(SUC d)(source_depthShift p ty))(\\tt.\n    source_bind(source_ensureSort r env(SUC d)tt)(\\ignored.\n     source_bind(source_call_infer r env(SUC d)(source_depthShift p v))(\\tv.\n      source_bind(source_call_defeq r env(SUC d)tv(source_depthShift p ty))\n       (\\eq. source_guard eq SourceInvalid SourceParameterMismatch))))=\n   source_bind(source_call_infer r env d ty)(\\tt.\n    source_bind(source_ensureSort r env d tt)(\\ignored.\n     source_bind(source_call_infer r env d v)(\\tv.\n      source_bind(source_call_defeq r env d tv ty)(\\eq. source_guard eq SourceInvalid SourceParameterMismatch))))",
+      "quotation_sha256": "47c3181a515cd95dbb169af8f593a3e7e279930e3f2ae9019dc43df591dd5884",
+      "unit": "Source_shift_infer_checks"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_BIND_UNCHANGED",
+      "name": "Source_shift_application.SOURCE_DEPTH_BIND_UNCHANGED",
+      "quotation": "!g:A->B. !x:source_error+C. !k:C->source_error+A. !k':C->source_error+B.\n   (!a. x=INR a ==> k' a=source_depthMap g(k a)) ==>\n   source_bind x k'=source_depthMap g(source_bind x k)",
+      "quotation_sha256": "5ef5d9777138b08e3dbd0f7b765e7be76b1768d751d4614cbe5af936cddd4130",
+      "unit": "Source_shift_application"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_APP_RESULT",
+      "name": "Source_shift_application.SOURCE_DEPTH_APP_RESULT",
+      "quotation": "!env r full p d a w. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d a /\\ source_frame d w ==>\n   (match source_depthShift p w with EForall ty b -> source_bind\n     (if full then source_bind(source_call_infer r env(SUC d)(source_depthShift p a))(\\ta.\n       source_bind(source_defeqArg r env(SUC d)(source_depthShift p a)ta ty)\n         (\\eq. source_guard eq SourceInvalid SourceParameterMismatch)) else INR T)\n     (\\ignored. INR(source_inst1(source_depthShift p a)0 b))\n    | _ -> source_fail SourceInvalid SourceFormerTelescope)=\n   source_depthMap(source_depthShift p)\n    (match w with EForall ty b -> source_bind\n     (if full then source_bind(source_call_infer r env d a)(\\ta.\n       source_bind(source_defeqArg r env d a ta ty)(\\eq. source_guard eq SourceInvalid SourceParameterMismatch)) else INR T)\n     (\\ignored. INR(source_inst1 a 0 b))\n    | _ -> source_fail SourceInvalid SourceFormerTelescope)",
+      "quotation_sha256": "b0d1ec4d205a67bc24c9dbaa9abb886614c09c183d5d8d12f06c637b706a2b26",
+      "unit": "Source_shift_application"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INFER_APPLICATION",
+      "name": "Source_shift_application.SOURCE_DEPTH_INFER_APPLICATION",
+      "quotation": "!env r full p d f a. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d(EApp f a) ==>\n   source_inferBody full r env(SUC d)(source_depthShift p(EApp f a))=\n    source_depthMap(source_depthShift p)(source_inferBody full r env d(EApp f a))",
+      "quotation_sha256": "337812d83ccdafa993a083ef66057255048a9a0d7a760884f451c7cc01abb343",
+      "unit": "Source_shift_application"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_INST_SPINE",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_INST_SPINE",
+      "quotation": "!xs p t e. source_depthShift p(source_instSpine xs t e)=\n   source_instSpine(MAP(source_depthShift p)xs)t(source_depthShift p e)",
+      "quotation_sha256": "3ce7c0d919fe787a213fec5ac84c91ebd9f37e4ce613e92c4c2cda027643b55d",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PI_RESIDUAL",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_PI_RESIDUAL",
+      "quotation": "!xs ty p. source_piResidual(MAP(source_depthShift p)xs)(source_depthShift p ty)=\n   source_optionMap(source_depthShift p)(source_piResidual xs ty)",
+      "quotation_sha256": "8ab2984bbe3043c529ba16112180ec997a2efe64fed5f8cddf46a1b87eafa594",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_HEAD_HINT",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_HEAD_HINT",
+      "quotation": "!env e p. source_headHint env(source_depthShift p e)=source_headHint env e",
+      "quotation_sha256": "f4982dabfba417f1128fda0072dc07081ead0e7400234118bf7a0461d9974ee0",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_UNFOLDABLE",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_UNFOLDABLE",
+      "quotation": "!env e p. source_unfoldableHead env(source_depthShift p e) <=> source_unfoldableHead env e",
+      "quotation_sha256": "6b1b15eec243ed4059e5643a3d97a8e42449543282de64cba9b4864e86b647e6",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_CTOR_APP",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_CTOR_APP",
+      "quotation": "!env e p. source_isCtorApp env(source_depthShift p e) <=> source_isCtorApp env e",
+      "quotation_sha256": "2dd25ea92c465f4aa9fd62a23f0dbc8004c878c6d9bd6630e1d38edc949d3799",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_UNFOLD_INFO",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_UNFOLD_INFO",
+      "quotation": "!ci us args p. source_constantScoped ci ==>\n   source_unfoldInfo ci us(MAP(source_depthShift p)args)=source_optionMap(source_depthShift p)(source_unfoldInfo ci us args)",
+      "quotation_sha256": "7a0b9fb2e3bfbdfcb16d09b86b16daef9189b13b03bd16e1c08856f84f2e3ab8",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_UNFOLD_FOUND",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_UNFOLD_FOUND",
+      "quotation": "!env c us args p. source_envScoped env ==>\n   source_unfoldFound(Env_find env c)us(MAP(source_depthShift p)args)=\n    source_optionMap(source_depthShift p)(source_unfoldFound(Env_find env c)us args)",
+      "quotation_sha256": "c7da77cfec634a37facfb5381fa393f9c9d1ac17e579d4f57f861df0a6e205e7",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_UNFOLD_DEFINITION",
+      "name": "Source_shift_reduction.SOURCE_DEPTH_UNFOLD_DEFINITION",
+      "quotation": "!env e p. source_envScoped env ==>\n   source_unfoldDefinition env(source_depthShift p e)=source_optionMap(source_depthShift p)(source_unfoldDefinition env e)",
+      "quotation_sha256": "8b457eac0217f4def34a67de3c9f59790f3f761e2fcdeb268024e417b38730e6",
+      "unit": "Source_shift_reduction"
+    },
+    {
+      "local_name": "SOURCE_H_MARK_LENGTH",
+      "name": "Source_hoist_walk.SOURCE_H_MARK_LENGTH",
+      "quotation": "!target k i. LENGTH(source_hMark target k i)=LENGTH target",
+      "quotation_sha256": "44dda13467b301d839512559d81683295a4ce52f93b9cefb3309d4c12ae54577",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "local_name": "SOURCE_H_MARK_DECREASES",
+      "name": "Source_hoist_walk.SOURCE_H_MARK_DECREASES",
+      "quotation": "!target k i. k<LENGTH target /\\ source_hPending i(source_hAt target k) ==>\n   SUC(source_hRemaining i(source_hMark target k i))=source_hRemaining i target",
+      "quotation_sha256": "56462a844dc45392f713dee9bff1598b5d403b8aebf618890d400d50d080fff3",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "local_name": "SOURCE_H_RUN_LENGTH",
+      "name": "Source_hoist_walk.SOURCE_H_RUN_LENGTH",
+      "quotation": "!i edges target stack final. source_hRun i edges target stack final ==> LENGTH final=LENGTH target",
+      "quotation_sha256": "1e6cab0b21ab1ae0831ad49d580cd07441d15a423a305463048fb73253f1c902",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "local_name": "SOURCE_H_RUN_DETERMINISTIC",
+      "name": "Source_hoist_walk.SOURCE_H_RUN_DETERMINISTIC",
+      "quotation": "!i edges target stack final. source_hRun i edges target stack final ==>\n   !other. source_hRun i edges target stack other ==> final=other",
+      "quotation_sha256": "3617894579bf3910f79b3d68ddfcca3d8655b57d1df4d95a2969c96004e97f41",
+      "unit": "Source_hoist_walk"
+    },
+    {
+      "local_name": "SOURCE_H_BUDGET_ARITH",
+      "name": "Source_hoist_measure.SOURCE_H_BUDGET_ARITH",
+      "quotation": "!a degree e r. e<=degree ==> SUC(a+e+r)<=(a+SUC degree)+SUC r",
+      "quotation_sha256": "8ab2132f830fa1588301b365612265f2eb3080b6d20c489caf93623286ebe6c4",
+      "unit": "Source_hoist_measure"
+    },
+    {
+      "local_name": "SOURCE_H_SKIP_MEASURE",
+      "name": "Source_hoist_measure.SOURCE_H_SKIP_MEASURE",
+      "quotation": "!i degree target k rest. source_hMeasure i degree target rest<source_hMeasure i degree target(CONS k rest)",
+      "quotation_sha256": "9c333f051fb793bbc8532f2808f42ff69255d212462d2e1bce2a358fe50f2f25",
+      "unit": "Source_hoist_measure"
+    },
+    {
+      "local_name": "SOURCE_H_VISIT_MEASURE",
+      "name": "Source_hoist_measure.SOURCE_H_VISIT_MEASURE",
+      "quotation": "!i degree target k (rest:num list) (edges:num->num list). k<LENGTH target /\\ source_hPending i(source_hAt target k) /\\ LENGTH(edges k)<=degree ==>\n   source_hMeasure i degree(source_hMark target k i)(APPEND(REVERSE(edges k))rest)<source_hMeasure i degree target(CONS k rest)",
+      "quotation_sha256": "36799a36ed5dd75d70c2d751b761f6fd59a517bc3dcfc2e40121523a40581ad4",
+      "unit": "Source_hoist_measure"
+    },
+    {
+      "local_name": "SOURCE_ALL_REVERSE",
+      "name": "Source_hoist_adequacy.SOURCE_ALL_REVERSE",
+      "quotation": "!xs P. ALL P(REVERSE(xs:A list)) <=> ALL P xs",
+      "quotation_sha256": "19dad6fa4860654f645f07d6a34e59145d6751d407cb27b2b802252f9f393f87",
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "local_name": "SOURCE_H_SMALLER_BUDGET",
+      "name": "Source_hoist_adequacy.SOURCE_H_SMALLER_BUDGET",
+      "quotation": "!a b f. a<b /\\ b<=SUC f ==> a<=f",
+      "quotation_sha256": "d868a4cb15382d04ba01ea4945efda12289c2e5c9754583ecba28c076474b948",
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "local_name": "SOURCE_H_ADEQUATE",
+      "name": "Source_hoist_adequacy.SOURCE_H_ADEQUATE",
+      "quotation": "!fuel i edges degree size target stack.\n   (!k. k<size ==> ALL(\\n. n<size)(edges k) /\\ LENGTH(edges k)<=degree) /\\\n   LENGTH target=size /\\ ALL(\\n. n<size)stack /\\ source_hMeasure i degree target stack<=fuel ==>\n   source_hRun i edges target stack(source_hWalkFuel fuel i edges target stack)",
+      "quotation_sha256": "a8f68b02c3357c41c7efb32952181de41c44a18efe4e5a775fc01f7a5b19b668",
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "local_name": "SOURCE_H_COMPLETE",
+      "name": "Source_hoist_adequacy.SOURCE_H_COMPLETE",
+      "quotation": "!i edges degree size target stack.\n   (!k. k<size ==> ALL(\\n. n<size)(edges k) /\\ LENGTH(edges k)<=degree) /\\\n   LENGTH target=size /\\ ALL(\\n. n<size)stack ==>\n   source_hRun i edges target stack(source_hWalk i degree edges target stack)",
+      "quotation_sha256": "c3362b759cc36182393530d03568c303b50093a3d825197dc6506d85c65272e0",
+      "unit": "Source_hoist_adequacy"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_DEFEQ_LIST",
+      "name": "Source_shift_spine.SOURCE_DEPTH_DEFEQ_LIST",
+      "quotation": "!xs env r p d ys. source_callsShift env r /\\ p<=d /\\ ALL(source_frame d)xs /\\ ALL(source_frame d)ys ==>\n   source_defEqList r env(SUC d)(MAP(source_depthShift p)xs)(MAP(source_depthShift p)ys)=\n   source_defEqList r env d xs ys",
+      "quotation_sha256": "d23793ff785c54fc2f8d1a538951245c1f78913537a6ddd6d31e087482b47397",
+      "unit": "Source_shift_spine"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_DEFEQ_SPINE",
+      "name": "Source_shift_spine.SOURCE_DEPTH_DEFEQ_SPINE",
+      "quotation": "!env r p d a b. source_callsShift env r /\\ p<=d /\\ source_frame d a /\\ source_frame d b ==>\n   source_defeqSpine r env(SUC d)(source_depthShift p a)(source_depthShift p b)=source_defeqSpine r env d a b",
+      "quotation_sha256": "0477fc495efe2770b059445b8b07e6ca3666fd9b728bf0cf8f488e6c733fd620",
+      "unit": "Source_shift_spine"
+    },
+    {
+      "local_name": "SOURCE_PI_RESIDUAL_FRAME",
+      "name": "Source_shift_iota_lists.SOURCE_PI_RESIDUAL_FRAME",
+      "quotation": "!xs ty d out. source_frame d ty /\\ ALL(source_frame d)xs /\\ source_piResidual xs ty=SOME out ==> source_frame d out",
+      "quotation_sha256": "00fd9c25da397d4acfa5df2c46e83d08a8e8c2351492b7250eeb0c36f3bf85c9",
+      "unit": "Source_shift_iota_lists"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_IOTA_CERTIFICATES",
+      "name": "Source_shift_iota_lists.SOURCE_DEPTH_IOTA_CERTIFICATES",
+      "quotation": "!xs env r p d ty. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\\n   source_frame d ty /\\ ALL(source_frame d)xs ==>\n   source_iotaCertsFull(MAP(source_depthShift p)xs)r env(SUC d)(source_depthShift p ty)=source_iotaCertsFull xs r env d ty",
+      "quotation_sha256": "7beecfbcb030a89525873458aa750b4aa944ccb8cb8bc62e354e1a7ed4e576e1",
+      "unit": "Source_shift_iota_lists"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_IOTA_INDICES",
+      "name": "Source_shift_iota_lists.SOURCE_DEPTH_IOTA_INDICES",
+      "quotation": "!env r p d mI rP cnP ty xs idx. source_callsShift env r /\\ p<=d /\\ source_frame d ty /\\\n   ALL(source_frame d)xs /\\ ALL(source_frame d)idx ==>\n   source_iotaIndexOk r env(SUC d)mI rP cnP(source_depthShift p ty)(MAP(source_depthShift p)xs)(MAP(source_depthShift p)idx)=\n   source_iotaIndexOk r env d mI rP cnP ty xs idx",
+      "quotation_sha256": "9784e74624cad49f5c1a01c5ede387968d86331dfc12479aa8ec9513f9faf542",
+      "unit": "Source_shift_iota_lists"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_FIRE_COMPARANDS",
+      "name": "Source_shift_iota_lists.SOURCE_DEPTH_FIRE_COMPARANDS",
+      "quotation": "!rl lps us ctorLps xs rP p.\n   (!ls pins. rr_fire rl=FireNested ls pins ==> ALL(\\pin. source_fvarRange pin=0)pins) ==>\n   source_recFireComparands rl lps us ctorLps(MAP(source_depthShift p)xs)rP=\n    (FST(source_recFireComparands rl lps us ctorLps xs rP),\n     MAP(source_depthShift p)(SND(source_recFireComparands rl lps us ctorLps xs rP)))",
+      "quotation_sha256": "063d6ad83f93164ad8800e403ea12527377be5e72ed0fddd99315db3e1769a57",
+      "unit": "Source_shift_iota_lists"
+    },
+    {
+      "local_name": "SOURCE_STORED_NESTED_PINS_CLOSED",
+      "name": "Source_shift_fire_check.SOURCE_STORED_NESTED_PINS_CLOSED",
+      "quotation": "!env c cv mI rP rules rl ls pins. source_rulesScoped env /\\\n   Env_find env c=SOME(CIRec cv mI rP rules) /\\ MEM rl rules /\\ rr_fire rl=FireNested ls pins ==>\n   ALL(\\pin. source_fvarRange pin=0)pins",
+      "quotation_sha256": "2c298e97670d50105c583e5af852a214d7ed4352e5b829eafb8acb309c6dd37c",
+      "unit": "Source_shift_fire_check"
+    },
+    {
+      "local_name": "SOURCE_STORED_TYPE_SHIFT",
+      "name": "Source_shift_fire_check.SOURCE_STORED_TYPE_SHIFT",
+      "quotation": "!env c ci p us. source_envScoped env /\\ Env_find env c=SOME ci ==>\n   source_depthShift p(source_instantiateLevels(cv_lparams(toConstantVal ci))us(cv_type(toConstantVal ci)))=\n   source_instantiateLevels(cv_lparams(toConstantVal ci))us(cv_type(toConstantVal ci))",
+      "quotation_sha256": "a1fac5b2960fe414fba1d7f014086638156034f32fdb8214430fac8673961d04",
+      "unit": "Source_shift_fire_check"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_FIRE_CHECK",
+      "name": "Source_shift_fire_check.SOURCE_DEPTH_FIRE_CHECK",
+      "quotation": "!env r mode c cv mI rP rules cj cvj np nf rl us usj xs ms p d.\n   source_callsShift env r /\\ source_callsFrames env r /\\ source_envScoped env /\\ source_rulesScoped env /\\\n   Env_find env c=SOME(CIRec cv mI rP rules) /\\ Env_find env cj=SOME(CICtor cvj np nf) /\\ MEM rl rules /\\\n   LENGTH xs=mI+1 /\\ p<=d /\\ ALL(source_frame d)xs /\\ ALL(source_frame d)ms ==>\n   source_fireCheck mode r env(SUC d)cv mI rP rl cvj us usj(MAP(source_depthShift p)xs)(MAP(source_depthShift p)ms)=\n   source_fireCheck mode r env d cv mI rP rl cvj us usj xs ms",
+      "quotation_sha256": "c938b289b08a580ca5a847ff57279d24bf3022b5a598234852905da8b415be73",
+      "unit": "Source_shift_fire_check"
+    },
+    {
+      "local_name": "SOURCE_STORED_RHS_FRAME",
+      "name": "Source_shift_iota_prepared.SOURCE_STORED_RHS_FRAME",
+      "quotation": "!env c cv mI rP rules rl us d. source_ruleRhsScoped env /\\\n   Env_find env c=SOME(CIRec cv mI rP rules) /\\ MEM rl rules ==>\n   source_frame d(source_instantiateLevels(cv_lparams cv)us(rr_rhs rl))",
+      "quotation_sha256": "c8d0250b015eb00eefbbf4584113b8dfe6f5308f185612bfbf882282d706be84",
+      "unit": "Source_shift_iota_prepared"
+    },
+    {
+      "local_name": "SOURCE_STORED_RHS_SHIFT",
+      "name": "Source_shift_iota_prepared.SOURCE_STORED_RHS_SHIFT",
+      "quotation": "!env c cv mI rP rules rl us p. source_ruleRhsScoped env /\\\n   Env_find env c=SOME(CIRec cv mI rP rules) /\\ MEM rl rules ==>\n   source_depthShift p(source_instantiateLevels(cv_lparams cv)us(rr_rhs rl))=\n   source_instantiateLevels(cv_lparams cv)us(rr_rhs rl)",
+      "quotation_sha256": "1d5bcdb69e47d3753537cee901882800b04e7b8fbeca7de8a490370e7d3c8f72",
+      "unit": "Source_shift_iota_prepared"
+    },
+    {
+      "local_name": "SOURCE_IOTA_PREPARED_FRAME",
+      "name": "Source_shift_iota_prepared.SOURCE_IOTA_PREPARED_FRAME",
+      "quotation": "!env r mode c cv mI rP rules us xs major d v.\n   source_ruleRhsScoped env /\\ Env_find env c=SOME(CIRec cv mI rP rules) /\\\n   ALL(source_frame d)xs /\\ source_frame d major /\\\n   source_iotaPrepared mode r env d cv mI rP rules us xs major=INR(SOME v) ==> source_frame d v",
+      "quotation_sha256": "4d04dc23f665ac45e76da54c8dfa07b49f957ca164840cc71f7045a2c49b8b09",
+      "unit": "Source_shift_iota_prepared"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_IOTA_PREPARED",
+      "name": "Source_shift_iota_prepared.SOURCE_DEPTH_IOTA_PREPARED",
+      "quotation": "!env r mode c cv mI rP rules us xs major p d.\n   source_callsShift env r /\\ source_callsFrames env r /\\ source_envScoped env /\\ source_rulesScoped env /\\ source_ruleRhsScoped env /\\\n   Env_find env c=SOME(CIRec cv mI rP rules) /\\ LENGTH xs=mI+1 /\\ p<=d /\\\n   ALL(source_frame d)xs /\\ source_frame d major ==>\n   source_iotaPrepared mode r env(SUC d)cv mI rP rules us(MAP(source_depthShift p)xs)(source_depthShift p major)=\n   source_depthMap(source_optionMap(source_depthShift p))(source_iotaPrepared mode r env d cv mI rP rules us xs major)",
+      "quotation_sha256": "303e586cde8b76bc87566a9616e8cb4ffd70f4d732302ac1a9ed9ef536401714",
+      "unit": "Source_shift_iota_prepared"
+    },
+    {
+      "local_name": "SOURCE_MAJOR_CONVERSION_REFERENCE",
+      "name": "Source_major_branches.SOURCE_MAJOR_CONVERSION_REFERENCE",
+      "quotation": "!mode r env d recName rules major.\n   source_majorConversion mode r env d recName rules major=source_majorToCtor mode r env d recName rules major",
+      "quotation_sha256": "fc3f5251ec0de77623898c589eefccc55c66f55f02216b7cbc655521b96bcde9",
+      "unit": "Source_major_branches"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LEAF_EXPR",
+      "name": "Source_shift_guards.SOURCE_DEPTH_LEAF_EXPR",
+      "quotation": "!p l. EFVar(FST(source_depthLeaf p l))(SND(source_depthLeaf p l))=\n   source_depthShift p(EFVar(FST l)(SND l))",
+      "quotation_sha256": "c8d5af175fe29027a7acbd6656aa586cd50d817672b34cef2b2bce2e80fba820",
+      "unit": "Source_shift_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LEAF_INJECTIVE",
+      "name": "Source_shift_guards.SOURCE_DEPTH_LEAF_INJECTIVE",
+      "quotation": "!p a b. source_depthLeaf p a=source_depthLeaf p b <=> a=b",
+      "quotation_sha256": "f4f413e60236fe541dbdc77d40401ebec68ce62d33ac17bb76c7418e62fc8b99",
+      "unit": "Source_shift_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LEAF_MEM",
+      "name": "Source_shift_guards.SOURCE_DEPTH_LEAF_MEM",
+      "quotation": "!p l xs. MEM(source_depthLeaf p l)(MAP(source_depthLeaf p)xs) <=> MEM l xs",
+      "quotation_sha256": "4974e8d5fd99f20be51af80fc2fa274069c25549219c13952bac2665930d9c83",
+      "unit": "Source_shift_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_SCOPE_ALLOWED",
+      "name": "Source_shift_guards.SOURCE_DEPTH_SCOPE_ALLOWED",
+      "quotation": "!d p fab major. p<=d /\\ source_wscoped d fab /\\ source_wscoped d major ==>\n   (source_scopeAllowed(SUC d)(source_depthShift p fab)(source_depthShift p major) <=>\n    source_scopeAllowed d fab major)",
+      "quotation_sha256": "316525105d9b33aafb44b6609b1ec147d8f3178b083a2aeec9c5220bc8e0da99",
+      "unit": "Source_shift_guards"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_RESIDUAL",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_RESIDUAL",
+      "quotation": "!e p. source_residualPW(source_optionMap(source_depthShift p)e)=source_residualPW e",
+      "quotation_sha256": "8a43a1f01de360527a266c4d625a537677c61c6ea9a8d4bdfd733a35386e6a95",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_LAM_PROJ",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_LAM_PROJ",
+      "quotation": "!e p k. source_lamProj k(source_depthShift p e)=source_lamProj k e",
+      "quotation_sha256": "dd277b0e531a9e4791dab558dfd98ed7ba4b8f7d04cd407a7bd2998a910f606f",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_NUM_ARGS",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_NUM_ARGS",
+      "quotation": "!e p. source_numArgs(source_depthShift p e)=source_numArgs e",
+      "quotation_sha256": "4e95fbcc84f8baa5c0c38563ace527a3e76ad967cdf013d08e67fe05d97acf4d",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_BINDER_DOM",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_BINDER_DOM",
+      "quotation": "!k e p. source_binderDom k(source_depthShift p e)=source_optionMap(source_depthShift p)(source_binderDom k e)",
+      "quotation_sha256": "bd8f31999a7d16de844d1035b5c7bb807363ea8ca6afa108a346c54e198fead5",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_UNWRAP",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_UNWRAP",
+      "quotation": "!fuel env e p. source_unwrapIdDefs env fuel(source_depthShift p e)=source_depthShift p(source_unwrapIdDefs env fuel e)",
+      "quotation_sha256": "a0fa54d21e330cf56ca76f898ca5f1b14fbbf827eebfa979bdbc7f9062d36923",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PEEL_WRAPPERS",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_PEEL_WRAPPERS",
+      "quotation": "!k env e p. source_peelPisW env k(source_depthShift p e)=source_optionMap(source_depthShift p)(source_peelPisW env k e)",
+      "quotation_sha256": "068a2608dea1694edfacced3b92eb5c362a1ab08dba6568516b813e897607d0d",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_RESIDUAL_PEEL",
+      "name": "Source_shift_reader_wrappers.SOURCE_DEPTH_RESIDUAL_PEEL",
+      "quotation": "!env n e p. source_residualPW(source_peelPisW env n(source_depthShift p e))=\n   source_residualPW(source_peelPisW env n e)",
+      "quotation_sha256": "5daa4aae6fbd4fd3e5e5112611d033765c10e7f5f2c582e9371f3d1e2b737039",
+      "unit": "Source_shift_reader_wrappers"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_HEAD_TYPE_PW",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_HEAD_TYPE_PW",
+      "quotation": "!env root d e n p. source_headTypePW env(source_depthShift p root)d(source_depthShift p e)n=\n   source_headTypePW env root d e n",
+      "quotation_sha256": "feb30a4dad7862c7ee64bdeeb175c37a3eebefa33b91e8731c426f0b3b046ca9",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_TYPE_SORT_FVAR",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_TYPE_SORT_FVAR",
+      "quotation": "!env root d i ty p. source_typeSortPWGo env(source_depthShift p root)d(source_depthShift p(EFVar i ty))=\n   source_typeSortPWGo env root d(EFVar i ty)",
+      "quotation_sha256": "5afda9301c770577555b7f75d3c73e7a553b7b18272223e7c3c287ce8f0b5dfa",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_TYPE_SORT_BVAR",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_TYPE_SORT_BVAR",
+      "quotation": "!env root d i p. source_typeSortPWGo env(source_depthShift p root)d(source_depthShift p(EBVar i))=\n   source_typeSortPWGo env root d(EBVar i)",
+      "quotation_sha256": "5a7a9be353e2ec71ac3572a5dddf8005c401d4d092e73df2b7ce59a444c3d5bc",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_TYPE_SORT_GO",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_TYPE_SORT_GO",
+      "quotation": "!e env root d p. source_typeSortPWGo env(source_depthShift p root)d(source_depthShift p e)=source_typeSortPWGo env root d e",
+      "quotation_sha256": "070b7085f93a509ae42554b700e7408f32635accb8b389bd3bd2cde059ddfa4d",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_TYPE_SORT_PW",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_TYPE_SORT_PW",
+      "quotation": "!env e p. source_typeSortPW env(source_depthShift p e)=source_typeSortPW env e",
+      "quotation_sha256": "ed03b91bd323f01b8eaa73a0cc501f3bbb9f9632e8078989d3b6a277e0e2eb9f",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_HEAD_PROOF_PW",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_HEAD_PROOF_PW",
+      "quotation": "!env e p. source_headProofPW env(source_depthShift p e)=source_headProofPW env e",
+      "quotation_sha256": "09a5c448a8a623d6df736aee00674a7e3732049cf0d98850d818005fb52e4bcc",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PROOF_PW",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_PROOF_PW",
+      "quotation": "!e env p. source_proofPW env(source_depthShift p e)=source_proofPW env e",
+      "quotation_sha256": "3c58a5eb95308f0b1d0e36fd78a0367e549fd2d3e69f791586c5ee333782ef42",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_FAST_PROOF_QUERIES",
+      "name": "Source_shift_prop_reader.SOURCE_DEPTH_FAST_PROOF_QUERIES",
+      "quotation": "!env e p. (source_notProofFast env(source_depthShift p e) <=> source_notProofFast env e) /\\\n   (source_isProofFast env(source_depthShift p e) <=> source_isProofFast env e)",
+      "quotation_sha256": "bb95db1e6daecfcefe1a519d4bc4ca2139970ff818db63e112205d2ab1844e2b",
+      "unit": "Source_shift_prop_reader"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PROOF_IRREL_RIGHT",
+      "name": "Source_shift_proof_irrel.SOURCE_DEPTH_PROOF_IRREL_RIGHT",
+      "quotation": "!env r p d b okA. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d b ==>\n   source_proofIrrelRight r env(SUC d)(source_depthShift p b)okA=source_proofIrrelRight r env d b okA",
+      "quotation_sha256": "4b03f5c83b54f29bd2962de6474bc3c734bef1755b056d6f9745504e735f262f",
+      "unit": "Source_shift_proof_irrel"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PROOF_IRREL",
+      "name": "Source_shift_proof_irrel.SOURCE_DEPTH_PROOF_IRREL",
+      "quotation": "!env r p d a b. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d a /\\ source_frame d b ==>\n   source_proofIrrel r env(SUC d)(source_depthShift p a)(source_depthShift p b)=source_proofIrrel r env d a b",
+      "quotation_sha256": "17251c67cd5b7aab7851e80f92bc887f2fb8703813ace58130dfa092267c34cd",
+      "unit": "Source_shift_proof_irrel"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PROP_IRREL",
+      "name": "Source_shift_proof_irrel.SOURCE_DEPTH_PROP_IRREL",
+      "quotation": "!env r p d a b. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d a /\\ source_frame d b ==>\n   source_propIrrel r env(SUC d)(source_depthShift p a)(source_depthShift p b)=source_propIrrel r env d a b",
+      "quotation_sha256": "df294dbac957db294fc990b67a0046352293964fcf0cce368a29e49781c07ee2",
+      "unit": "Source_shift_proof_irrel"
+    },
+    {
+      "local_name": "SOURCE_CHECKED_FABRICATION_FRAME",
+      "name": "Source_shift_fabrication.SOURCE_CHECKED_FABRICATION_FRAME",
+      "quotation": "!mode r env d tm major fab v. source_frame d major /\\\n   source_checkedFabrication mode r env d tm major fab=INR v ==> source_frame d v",
+      "quotation_sha256": "30d0ef67926b0a298ee8fedeb0cd2031b8b7c49d62c8fdb1c94812faef380cfc",
+      "unit": "Source_shift_fabrication"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_CHECKED_FABRICATION",
+      "name": "Source_shift_fabrication.SOURCE_DEPTH_CHECKED_FABRICATION",
+      "quotation": "!env r mode p d tm major fab. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\\n   source_frame d tm /\\ source_frame d major /\\ source_frame d fab ==>\n   source_checkedFabrication mode r env(SUC d)(source_depthShift p tm)(source_depthShift p major)(source_depthShift p fab)=\n   source_depthMap(source_depthShift p)(source_checkedFabrication mode r env d tm major fab)",
+      "quotation_sha256": "28f2164baf24be77d26d73056ad356fbb2d4bbf9d3a90a3a9ca0fa79cad57abd",
+      "unit": "Source_shift_fabrication"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_NEUTRAL",
+      "name": "Source_shift_structure.SOURCE_DEPTH_NEUTRAL",
+      "quotation": "!e p. source_neutral(source_depthShift p e) <=> source_neutral e",
+      "quotation_sha256": "5ad0152c97262d816638bfd2e982ce3c10614b7fc90e7d9f802592d1e775c4e7",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_ETA_CTOR_SHAPE",
+      "name": "Source_shift_structure.SOURCE_DEPTH_ETA_CTOR_SHAPE",
+      "quotation": "!env e p. source_etaCtorShape env(source_depthShift p e) <=> source_etaCtorShape env e",
+      "quotation_sha256": "74d0a17b8100ae0e5aacd10de0ea011c8cd7703203b618efdf8ab48b8a10fcf7",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_PROJECTIONS",
+      "name": "Source_shift_structure.SOURCE_DEPTH_PROJECTIONS",
+      "quotation": "!sn b xs p. MAP(\\j. EProj sn j(source_depthShift p b))xs=\n   MAP(source_depthShift p)(MAP(\\j. EProj sn j b)xs)",
+      "quotation_sha256": "27d306f742d702da98b55306431e140c88911683a97a1989fafffa9a8f415da7",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_PROJECTIONS_FRAME",
+      "name": "Source_shift_structure.SOURCE_PROJECTIONS_FRAME",
+      "quotation": "!d sn b xs. source_frame d b ==> ALL(source_frame d)(MAP(\\j. EProj sn j b)xs)",
+      "quotation_sha256": "aab6d1b734455ef463192090487c0a5727ac037eb93b0ca5497cbd962238a942",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_STRUCT_ETA_WITH",
+      "name": "Source_shift_structure.SOURCE_DEPTH_STRUCT_ETA_WITH",
+      "quotation": "!env r p d a b w. source_callsShift env r /\\ p<=d /\\ source_frame d a /\\ source_frame d b /\\ source_frame d w ==>\n   source_structEtaCertWith r env(SUC d)(source_depthShift p a)(source_depthShift p b)(source_depthShift p w)=\n   source_structEtaCertWith r env d a b w",
+      "quotation_sha256": "0be0102c4044d7c16c7acafa21a5b699a10560d316b0360c0cd828757bd4feda",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_STRUCT_ETA",
+      "name": "Source_shift_structure.SOURCE_DEPTH_STRUCT_ETA",
+      "quotation": "!env r p d a b. source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d a /\\ source_frame d b ==>\n   source_structEtaCert r env(SUC d)(source_depthShift p a)(source_depthShift p b)=source_structEtaCert r env d a b",
+      "quotation_sha256": "c5301b02c4c274ae32650f67afdd35a7fdca3aa17afa10d23ee36a6bc96e3256",
+      "unit": "Source_shift_structure"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_CONST_APPLICATION",
+      "name": "Source_shift_major_branches.SOURCE_DEPTH_CONST_APPLICATION",
+      "quotation": "!p c us xs. mkAppN(EConst c us)(MAP(source_depthShift p)xs)=source_depthShift p(mkAppN(EConst c us)xs)",
+      "quotation_sha256": "4aa3952eb0af284dd8c3179c289ba5e4efb64ddd98dabf989cea225cac1154c4",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_CONST_APPLICATION_FRAME",
+      "name": "Source_shift_major_branches.SOURCE_CONST_APPLICATION_FRAME",
+      "quotation": "!d c us xs. ALL(source_frame d)xs ==> source_frame d(mkAppN(EConst c us)xs)",
+      "quotation_sha256": "e85c2cc8e6a54845b496cb9dd9b4dc1835ada04eee8da6e2391decb5fe1f244a",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_ETA_FAB_ARGS",
+      "name": "Source_shift_major_branches.SOURCE_DEPTH_ETA_FAB_ARGS",
+      "quotation": "!tn xs major nf p. source_etaFabArgs tn(MAP(source_depthShift p)xs)(source_depthShift p major)nf=\n   MAP(source_depthShift p)(source_etaFabArgs tn xs major nf)",
+      "quotation_sha256": "d56e7a57a14e3f6894936001d5260780be74712c406be8915d57bed9a251d829",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_ETA_FAB_ARGS_FRAME",
+      "name": "Source_shift_major_branches.SOURCE_ETA_FAB_ARGS_FRAME",
+      "quotation": "!d tn xs major nf. ALL(source_frame d)xs /\\ source_frame d major ==>\n   ALL(source_frame d)(source_etaFabArgs tn xs major nf)",
+      "quotation_sha256": "7f5608857d58c243a48e03bc0546dc719ee90fbb74262d8260c03f2866e4b07e",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_AND_FAB_ARGS_FRAME",
+      "name": "Source_shift_major_branches.SOURCE_AND_FAB_ARGS_FRAME",
+      "quotation": "!d tn xs major. ALL(source_frame d)xs /\\ source_frame d major ==>\n   ALL(source_frame d)(APPEND xs[EProj tn 0 major;EProj tn 1 major])",
+      "quotation_sha256": "c47bb4ac9d4ec7dc338a6a68504252ff992deb172cb8ca70603d440e97dd8783",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_AND_FAB_ARGS",
+      "name": "Source_shift_major_branches.SOURCE_DEPTH_AND_FAB_ARGS",
+      "quotation": "!tn xs major p. APPEND(MAP(source_depthShift p)xs)[EProj tn 0(source_depthShift p major);EProj tn 1(source_depthShift p major)]=\n   MAP(source_depthShift p)(APPEND xs[EProj tn 0 major;EProj tn 1 major])",
+      "quotation_sha256": "2c11eedf5d99b259322c4b3a23fa1b0d35a4ae069bf57e87155a3761cb244aac",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_DEPTH_MAJOR_AFTER",
+      "name": "Source_shift_major_branches.SOURCE_DEPTH_MAJOR_AFTER",
+      "quotation": "!env r mode branch rl cvj cnP tn cvT caps p d major tm.\n   source_callsShift env r /\\ source_callsFrames env r /\\ p<=d /\\ source_frame d major /\\ source_frame d tm ==>\n   source_majorAfter mode r env(SUC d)branch rl cvj cnP tn cvT caps(source_depthShift p major)(source_depthShift p tm)=\n   source_depthMap(source_depthShift p)(source_majorAfter mode r env d branch rl cvj cnP tn cvT caps major tm)",
+      "quotation_sha256": "9a719552fa14e5aa112f56a27b6cd9047b00cc318bd7f26eafc9191b090597de",
+      "unit": "Source_shift_major_branches"
+    },
+    {
+      "local_name": "SOURCE_MAJOR_AFTER_FRAME",
+      "name": "Source_shift_major_branches.SOURCE_MAJOR_AFTER_FRAME",
+      "quotation": "!mode r env d branch rl cvj cnP tn cvT caps major tm v. source_frame d major /\\\n   source_majorAfter mode r env d branch rl cvj cnP tn cvT caps major tm=INR v ==> source_frame d v",
+      "quotation_sha256": "d06c63f168586781f545d6cecfdcf505b2ea059d9fe99f74005cdcc318dc57fa",
+      "unit": "Source_shift_major_branches"
+    }
+  ],
+  "exact_load_order": [
+    "Native_dynamic_restore_stage2_admission",
+    "Native_dynamic_restore_stage2_prestate",
+    "Source_refinement_inference",
+    "Source_cached_control",
+    "Source_cached_invariant",
+    "Source_cached_level_operation",
+    "Source_inference_frame_atoms",
+    "Source_inference_frame_compound",
+    "Source_inference_frames",
+    "Source_normal_frames",
+    "Source_normal_loop_frames",
+    "Source_shift_bulk",
+    "Source_shift_eager",
+    "Source_shift_leaves",
+    "Source_shift_infer_guards",
+    "Source_shift_infer_checks",
+    "Source_shift_application",
+    "Source_shift_reduction",
+    "Source_hoist_walk",
+    "Source_hoist_measure",
+    "Source_hoist_adequacy",
+    "Source_shift_spine",
+    "Source_shift_iota_lists",
+    "Source_shift_fire_check",
+    "Source_shift_iota_prepared",
+    "Source_major_branches",
+    "Source_shift_guards",
+    "Source_shift_reader_wrappers",
+    "Source_shift_prop_reader",
+    "Source_shift_proof_irrel",
+    "Source_shift_fabrication",
+    "Source_shift_structure",
+    "Source_shift_major_branches",
+    "Native_dynamic_restore_stage2_export_audit",
+    "Native_dynamic_restore_stage2_server"
+  ],
+  "expected_new_types": [
+    {
+      "arity": 0,
+      "name": "source_mode_memos"
+    },
+    {
+      "arity": 0,
+      "name": "source_cached_state"
+    },
+    {
+      "arity": 0,
+      "name": "source_major_branch"
+    }
+  ],
+  "historical_prestate_only": {
+    "constants": null,
+    "definitions": 1958,
+    "derivation": "Accepted stage1 before_definitions1956 plus exact2; ordered34 rewrites unchanged. Type/constant counts were not measured in stage1.",
+    "rewrites": 34,
+    "types": null
+  },
+  "old_registry446_and_prospective481_not_Linux_counts": true,
+  "protocol_labels": [
+    "BEFORE AXIOM",
+    "PRESTATE PASS",
+    "EXPECTED",
+    "EXPORT",
+    "DECLARATION EXPECTED",
+    "DECLARATION ACTUAL",
+    "REGISTRATION WITNESS",
+    "AFTER AXIOM",
+    "NEW DEFINITION",
+    "NEW TYPE",
+    "NEW CONSTANT",
+    "STATE DELTA",
+    "EXPORT AUDIT PASS"
+  ],
+  "registration_witnesses": [
+    "Source_cached_control.SOURCE_MODE_MEMOS_EMPTY",
+    "Source_cached_control.SOURCE_CACHED_EMPTY",
+    "Source_cached_control.SOURCE_CACHED_WITH_EAGER",
+    "Source_cached_control.SOURCE_CACHED_FLUSH_RUN",
+    "Source_cached_control.SOURCE_CACHED_TYPES",
+    "Source_cached_control.SOURCE_CACHED_VALUES",
+    "Source_cached_control.SOURCE_CACHED_RULES",
+    "Source_cached_control.SOURCE_CACHED_ACTIVE",
+    "Source_cached_control.SOURCE_CACHED_SIMP",
+    "Source_cached_control.SOURCE_CACHED_NONZERO",
+    "Source_cached_control.SOURCE_CACHED_EQUIV",
+    "Source_cached_control.SOURCE_CACHED_INST",
+    "Source_cached_control.SOURCE_CACHED_EAGER",
+    "Source_cached_control.SOURCE_CACHED_FLUSHED",
+    "Source_cached_control.SOURCE_CACHED_ENTER_EAGER",
+    "Source_cached_control.SOURCE_CACHED_LEAVE_EAGER",
+    "Source_cached_control.source_mode_memos_INDUCT",
+    "Source_cached_control.source_mode_memos_RECURSION",
+    "Source_cached_control.source_cached_state_INDUCT",
+    "Source_cached_control.source_cached_state_RECURSION",
+    "Source_cached_invariant.SOURCE_CACHED_RESIDUE",
+    "Source_cached_invariant.SOURCE_CACHED_OK",
+    "Source_cached_invariant.SOURCE_CACHED_MODE_OK",
+    "Source_cached_level_operation.SOURCE_MEMO_BACKED",
+    "Source_cached_level_operation.SOURCE_MEMO_INSERT",
+    "Source_cached_level_operation.SOURCE_CACHED_SIMPLIFY_MAP",
+    "Source_cached_level_operation.SOURCE_CACHED_EQUIV_RESULT",
+    "Source_cached_level_operation.SOURCE_CACHED_EQUIV_M",
+    "Source_cached_level_operation.SOURCE_CACHED_LEVEL_UPDATE",
+    "Source_inference_frame_atoms.SOURCE_FRAME_RESULT",
+    "Source_shift_leaves.SOURCE_DEPTH_LEAF",
+    "Source_hoist_walk.SOURCE_H_MEASURE",
+    "Source_hoist_walk.SOURCE_H_PENDING",
+    "Source_hoist_walk.SOURCE_H_AT",
+    "Source_hoist_walk.SOURCE_H_REMAINING",
+    "Source_hoist_walk.SOURCE_H_MARK",
+    "Source_hoist_walk.SOURCE_H_WALK_FUEL",
+    "Source_hoist_walk.SOURCE_H_RUN_RULES",
+    "Source_hoist_walk.SOURCE_H_RUN_INDUCT",
+    "Source_hoist_walk.SOURCE_H_RUN_CASES",
+    "Source_hoist_adequacy.SOURCE_H_WALK",
+    "Source_major_branches.SOURCE_MAJOR_AFTER",
+    "Source_major_branches.SOURCE_MAJOR_TYPED",
+    "Source_major_branches.SOURCE_MAJOR_CONVERSION",
+    "Source_major_branches.source_major_branch_INDUCT",
+    "Source_major_branches.source_major_branch_RECURSION"
+  ],
+  "runtime_acceptance": {
+    "actual_child_exit_zero": true,
+    "automatic_acceptance_promotion": false,
+    "capture_full_new_definition_and_constant_type_terms": true,
+    "closed_exports": 146,
+    "complete_parent_success_boundary": true,
+    "constant_delta": null,
+    "exact_source_axioms": 3,
+    "expected_actual_declaration_pairs": 37,
+    "expected_actual_export_pairs": 146,
+    "independent_term_and_registration_audit_required": true,
+    "kernel_definition_delta": null,
+    "new_parent_baseline481": true,
+    "new_type_count": 3,
+    "preserve_old_definition_conclusions_and_order": true,
+    "preserve_old_rewrite_conclusions_and_order": true,
+    "registration_witnesses": 46,
+    "retain_all18_before_after_identity_records": true
+  }
+}
