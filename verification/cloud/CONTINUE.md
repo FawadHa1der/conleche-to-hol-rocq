@@ -29,10 +29,13 @@ Earlier reset execution, slot and pool source reviews are separate. The next
 two typed/denotation and promotion-reset compositions are source work only.
 
 Immediate work is whole successful HOL producer/auditor portable preservation
-and the independent/root review of the frozen694 recovery gate V7. No actual
+and concrete694 recovery scheduling through source-cleared V8. Frozen V7 is
+blocked by a preserved receipt-parent omission; root V8 review51d1bbab closes
+that source defect only. Typed reset/promotion-reset source reviewc4a7d08e
+adds two uncompiled composition scripts. No actual
 proof/archive job has run after the new auditor98727 at this checkpoint. Any
-new archive/verification job must be collected, preserved and included in V7's
-post-disposition history before compiler admission. Source review and fictional
+new archive/verification job must be collected, preserved and included in the retained V7-protocol
+post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and
 process checks, or the shared serial proof lock. Read the latest entries in
 `PROGRESS.md` before acting; keep `full_port_complete=false`.

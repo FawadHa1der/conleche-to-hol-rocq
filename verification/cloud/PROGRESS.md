@@ -1561,3 +1561,24 @@ memo/PNContext/scratch-slice preservation, new initial invariant, postcondition
 callback, current generated lookup or totality is asserted. Finite fragments
 are not the full invariant or actual execution. Both proofs await compilation
 and recursive kernel audit. full_port_complete=false.
+
+### 2026-12-10: additive V8 receipt-parent gate source cleared
+
+Root exact10-field source review51d1bbab rehashed170 finite source/control
+files, read the full V7 source plus exact V8 delta and independent review, and
+clears only V8 source. Peer3bf72e1d rechecked153 source/control pins, reproduced
+335 author source/fictional cases and passed28 independent parent-control cases.
+Every later receipt parent must now be a positive primitive integer explicitly
+declared in that job's controls; single-command named runner identities must
+agree, while all distinct multi-command parents remain required. The complete
+control union propagates to the final absence checks. Only later_history changes
+behavior; all other helper ASTs,44 V6 definitions/globals and694 recipe/policy
+remain unchanged. Source generation8 retains the exact26-field scheduling
+protocolV7. V7 remains frozen and blocked; its failure is not retroactively
+cleared. All18 actual source-plan anchors remain null.
+
+No actual compiler gate is issued. Full actual auditor/capture/peer/root evidence,
+complete subsequent job history, independent final boundary review, fresh live
+absence/resources and one-shot root scheduling remain required. The success
+archive outer has a separately reviewed narrow successor pending; its worker
+and recipe remain unchanged. full_port_complete=false.

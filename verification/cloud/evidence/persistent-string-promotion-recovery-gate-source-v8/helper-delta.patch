@@ -1,0 +1,30 @@
+--- frozen V7 helper
++++ V8 helper
+@@ -347,6 +347,14 @@
+         start=inputs.doc(job['launch_start']);flags(start)
+         control=later_control_pids(start,outcome,job['control_pids'],earliest,ended,legacy)
+         pids.update(control)
++        # A one-command job may name its single runner directly. For multiple
++        # commands, do not infer that every receipt has the same runner parent.
++        named_runners=set()
++        if len(job['receipt_refs'])==1:
++            for record in (start,outcome):
++                if 'runner_pid' in record: named_runners.add(nat(record['runner_pid'],'single command runner',True))
++                if 'runner_identity' in record: named_runners.add(nat(record['runner_identity']['pid'],'single command runner identity',True))
++            need(len(named_runners)<=1,'one-command named runner identities disagree')
+         receipts=[]
+         for value in job['receipt_refs']:
+             value=ref(value);need(value['path'] not in seen,'duplicate complete command receipt');seen.add(value['path'])
+@@ -356,7 +364,11 @@
+             need(receipt['status'] in ('command_passed_not_proof_accepted','command_failed','resource_stopped') and
+                  ((rc==0)==(receipt['status']=='command_passed_not_proof_accepted')),'later terminal status/exit')
+             need(began<=utc(receipt['started_utc'])<=utc(receipt['finished_utc'])<=ended,'later receipt chronology')
+-            flags(receipt);legacy['validate_leader'](receipt['leader']);leaders.append(receipt['leader']);receipts.append(receipt)
++            flags(receipt);legacy['validate_leader'](receipt['leader'])
++            parent=nat(receipt['leader']['ppid'],'recorded command runner parent',True)
++            need(parent in control,'recorded command runner parent omitted from declared controls')
++            need(not named_runners or parent in named_runners,'one-command receipt parent disagrees with named runner')
++            leaders.append(receipt['leader']);receipts.append(receipt)
+         need(code!=0 or all(r['exit_code']==0 for r in receipts),'successful later outcome contains failed command')
+         if code: need(job['preservation'] is not None,'failed generation preservation required');failed.append(job)
+         else: need(job['preservation'] is None,'successful job has failure disposition')

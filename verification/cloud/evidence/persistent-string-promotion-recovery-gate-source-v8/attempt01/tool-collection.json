@@ -1,0 +1,32 @@
+{
+  "start": {
+    "args": {
+      "cmd": "set -e\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nh=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8');a=h/'attempt01';a.mkdir()\nrows={}\nfor name in ('test_operational_v8.py','test_integration_v8.py','test_parent_controls_v8.py','recovery_operational_v8.py','outer_v8_additions.py','guard_v8_additions.py'):\n b=(h/name).read_bytes();(a/name).write_bytes(b);rows[name]=hashlib.sha256(b).hexdigest()\n(a/'input-pins.json').write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n')\nPY\npython3 -B verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/test_parent_controls_v8.py > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/parent-controls.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/parent-controls.stderr\npython3 -B verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/test_operational_v8.py > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/components.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/components.stderr\npython3 -B verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/test_integration_v8.py > verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/integration.json 2> verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/attempt01/integration.stderr",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 1000,
+      "yield_time_ms": 1000
+    },
+    "result": {
+      "chunk_id": "2f24b7",
+      "wall_time_seconds": 1.000543941,
+      "session_id": 29494,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collection": {
+    "args": {
+      "session_id": 29494,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 1000
+    },
+    "result": {
+      "chunk_id": "cec84a",
+      "wall_time_seconds": 0.000027915,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+}
