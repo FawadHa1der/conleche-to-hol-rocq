@@ -1,0 +1,63 @@
+{
+  "schema": "hol_remaining100_v3_first_pure_tool_collection_v1",
+  "scope": "source_only_includes_preserved_timestamp_harness_import_blocker",
+  "calls": [
+    {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-guard-v3.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "469888",
+        "wall_time_seconds": 1.298202718,
+        "exit_code": 0,
+        "original_token_count": 37,
+        "output": "{\"cases\": 158, \"passed\": 158, \"positive\": 3, \"negative\": 155, \"source_sha256\": \"e4b0a042d0d43581db2a5b51d899062d6287cd5af95cce2baee3e593d6caf088\"}\n"
+      }
+    },
+    {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-buffer-boundary-v3.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "1899ec",
+        "wall_time_seconds": 0.233399055,
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"cases\": 36, \"passed\": 36, \"positive\": 7, \"negative\": 29, \"source_sha256\": \"e4b0a042d0d43581db2a5b51d899062d6287cd5af95cce2baee3e593d6caf088\"}\n"
+      }
+    },
+    {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-recipe-v3.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "148289",
+        "wall_time_seconds": 0.080130426,
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"cases\": 36, \"passed\": 36, \"positive\": 3, \"negative\": 33, \"recipe_sha256\": \"890036aa5900a9192f64544cc86aed50705de77dad4fd040d87449d054192d5e\"}\n"
+      }
+    },
+    {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-timestamp-delta.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "43db4b",
+        "wall_time_seconds": 0.109753503,
+        "exit_code": 1,
+        "original_token_count": 292,
+        "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-timestamp-delta.py\", line 47, in <module>\n    check('V3 accepts entire exact immutable missing-session record', exact_actual, True)\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-timestamp-delta.py\", line 37, in check\n    fn()\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-timestamp-delta.py\", line 46, in exact_actual\n    assert environment['validate_missing_collection'](record, same) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<selected-pure-v3>\", line 251, in validate_missing_collection\n  File \"<selected-pure-v3>\", line 72, in missing_collection_timestamp\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-source-v3/test-timestamp-delta.py\", line 24, in blocked\n    raise AssertionError('no runtime or I/O in pure fixture')\nAssertionError: no runtime or I/O in pure fixture\n"
+      }
+    },
+    {
+      "cmd": "python3 -I -B verification/cloud/evidence/hol-remaining100-completed-audit-outer-source-v2/test-pure.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "49838a",
+        "wall_time_seconds": 0.065334893,
+        "exit_code": 0,
+        "original_token_count": 78,
+        "output": "{\"actual_wrapper_loader_runner_guard_or_auditor_executed\": false, \"counts\": {\"negative\": 46, \"positive\": 10, \"structural\": 12}, \"forbidden_operation_attempts\": [], \"full_port_complete\": false, \"proof_acceptance\": false, \"schema\": \"hol_remaining100_outer_source_pure_tests_v1\", \"source_only\": true, \"total\": 68}\n"
+      }
+    }
+  ],
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

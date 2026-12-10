@@ -1,0 +1,393 @@
+{
+  "actual_guard_or_launcher_or_auditor_executed": false,
+  "cases": 50,
+  "forbidden_operation_attempts": [],
+  "full_port_complete": false,
+  "global_ISO_timestamp_AST_unchanged": true,
+  "inherited_functions_equal_after_declared_schema_and_single_call_normalization": [
+    "require",
+    "integer",
+    "timestamp",
+    "regular_bytes",
+    "load_pure_buffers",
+    "reference",
+    "false_flags",
+    "leader",
+    "identity_key",
+    "parse_observation",
+    "parse_fresh_proc_stat",
+    "scan_groups",
+    "exact",
+    "utc",
+    "regular_reference",
+    "validate_absence",
+    "validate_missing_collection",
+    "validate_peer",
+    "verify_receipt",
+    "verify_later_jobs",
+    "validate_recovery",
+    "validate_activation",
+    "write_record",
+    "main"
+  ],
+  "negative": 47,
+  "old_guard_sha256": "d7bbef9e4bb2f28865fe20d1081187117dbe7e9d94c8620050d759af1115a3b1",
+  "original_missing_record_sha256": "b597595babb623ec5299c5572f1f1168b3bfed845bd0eb1cac09f6c9d6b2e356",
+  "passed": 50,
+  "positive": 3,
+  "proof_acceptance": false,
+  "results": [
+    {
+      "actual_accept": false,
+      "error": "ValueError: Invalid isoformat string: '2026-12-10 13:53:49 UTC'",
+      "expected_accept": false,
+      "name": "old V2 rejects exact retained missing-session timestamp",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "V3 accepts entire exact immutable missing-session record",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "canonical leap date",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects None",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects 0",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects True",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects ''",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10T13:53:49+00:00'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10T13:53:49Z'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49 GMT'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49 utc'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49 UTC '",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects ' 2026-12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49 UTC\\n'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49+00:00'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-2-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-1 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 3:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:3:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:9 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:49.000 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: second must be in 0..59",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:53:60 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: hour must be in 0..23",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 24:00:00 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: minute must be in 0..59",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-10 13:60:00 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: month must be in 1..12",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-00-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: month must be in 1..12",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-13-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: day is out of range for month",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-00 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: day is out of range for month",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-12-32 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: day is out of range for month",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '2026-02-29 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: year 0 is out of range",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '0000-12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "missing timestamp rejects '\uff12\uff10\uff12\uff16-12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires schema",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires recorded_utc",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires original_session_id",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires session_retrieval",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires workspace_check",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires resource_and_retained_status_check",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires direct_tool_terminal_collected",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires parent_exit_reobserved",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires proof_acceptance",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "missing record still requires full_port_complete",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: invented direct collection or parent exit",
+      "expected_accept": false,
+      "name": "unchanged false flag direct_tool_terminal_collected",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: invented direct collection or parent exit",
+      "expected_accept": false,
+      "name": "unchanged false flag parent_exit_reobserved",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: scheduling evidence claims proof acceptance",
+      "expected_accept": false,
+      "name": "unchanged false flag proof_acceptance",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: scheduling evidence claims proof acceptance",
+      "expected_accept": false,
+      "name": "unchanged false flag full_port_complete",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "unknown missing-record field rejected",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "global ISO UTC remains accepted",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: Invalid isoformat string: '2026-12-10 13:53:49 UTC'",
+      "expected_accept": false,
+      "name": "global ISO restriction 2026-12-10 13:53:49 UTC",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: UTC timestamp required",
+      "expected_accept": false,
+      "name": "global ISO restriction 2026-12-10T13:53:49",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: UTC timestamp required",
+      "expected_accept": false,
+      "name": "global ISO restriction 2026-12-10T13:53:49+01:00",
+      "passed": true
+    }
+  ],
+  "schema": "hol_remaining100_v3_timestamp_delta_pure_result_v1",
+  "source_sha256": "78662532b88691c4624dbd4f79e421cf3078fb819d2d102100dd5e5a4738d902"
+}

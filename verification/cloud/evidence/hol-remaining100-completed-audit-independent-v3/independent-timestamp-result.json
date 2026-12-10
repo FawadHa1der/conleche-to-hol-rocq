@@ -1,0 +1,293 @@
+{
+  "actual_record_sha256": "b597595babb623ec5299c5572f1f1168b3bfed845bd0eb1cac09f6c9d6b2e356",
+  "cases": 44,
+  "forbidden_operation_attempts": [],
+  "full_port_complete": false,
+  "original_artifacts_or_runtime_providers_accessed": false,
+  "passed": 44,
+  "proof_acceptance": false,
+  "results": [
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "exact original closed metadata accepted",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session identity",
+      "expected_accept": false,
+      "name": "typed metadata refuses original_session_id",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: invented direct collection or parent exit",
+      "expected_accept": false,
+      "name": "typed metadata refuses direct_tool_terminal_collected",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: invented direct collection or parent exit",
+      "expected_accept": false,
+      "name": "typed metadata refuses parent_exit_reobserved",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: scheduling evidence claims proof acceptance",
+      "expected_accept": false,
+      "name": "typed metadata refuses proof_acceptance",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: scheduling evidence claims proof acceptance",
+      "expected_accept": false,
+      "name": "typed metadata refuses full_port_complete",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing session is not a terminal collection",
+      "expected_accept": false,
+      "name": "retrieval refuses tool",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing session is not a terminal collection",
+      "expected_accept": false,
+      "name": "retrieval refuses arguments",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing session is not a terminal collection",
+      "expected_accept": false,
+      "name": "retrieval refuses result",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing session is not a terminal collection",
+      "expected_accept": false,
+      "name": "retrieval refuses extra authority",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata refuses new acceptance field",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing schema",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing recorded_utc",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing original_session_id",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing session_retrieval",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing workspace_check",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing resource_and_retained_status_check",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing direct_tool_terminal_collected",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing parent_exit_reobserved",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing proof_acceptance",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: closed fields: missing-session observation",
+      "expected_accept": false,
+      "name": "closed metadata missing full_port_complete",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "valid calendar boundary 0001-01-01 00:00:00 UTC",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "valid calendar boundary 9999-12-31 23:59:59 UTC",
+      "passed": true
+    },
+    {
+      "actual_accept": true,
+      "error": null,
+      "expected_accept": true,
+      "name": "valid calendar boundary 2000-02-29 12:00:00 UTC",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: day is out of range for month",
+      "expected_accept": false,
+      "name": "strict actual field refusal '1900-02-29 12:00:00 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: day is out of range for month",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-04-31 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10\\t13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10 13:53:49\\xa0UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10 13:53:49 UTC\\r\\n'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10 13:53:49 UTC\\x00'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '\u0662\u0660\u0662\u0666-12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-\uff11\uff12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10 13:53:49 +00:00'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10T13:53:49Z'",
+      "passed": true
+    },
+    {
+      "actual_accept": false,
+      "error": "ValueError: missing-session timestamp must use canonical YYYY-MM-DD HH:MM:SS UTC",
+      "expected_accept": false,
+      "name": "strict actual field refusal '2026-12-10 13:53:49 UTC UTC'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical '2026-12-10T13:53:49Z'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical '2026-12-10T13:53:49.125+00:00'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical '2026-12-10 13:53:49+00:00'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical '2026-12-10 13:53:49 UTC'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical '2026-12-10T13:53:49+01:00'",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical None",
+      "passed": true
+    },
+    {
+      "name": "global ISO behavior remains identical True",
+      "passed": true
+    },
+    {
+      "name": "global ISO function byte-identical",
+      "passed": true
+    },
+    {
+      "name": "new parser only called by missing record validator",
+      "passed": true
+    }
+  ],
+  "schema": "hol_remaining100_v3_independent_actual_timestamp_tests"
+}
