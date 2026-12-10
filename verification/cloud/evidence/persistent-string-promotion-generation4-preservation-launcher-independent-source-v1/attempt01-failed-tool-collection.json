@@ -1,0 +1,18 @@
+{
+  "schema": "generation4_launcher_independent_source_tool_collection_v1",
+  "scope": "Initial fictional predicate test harness failed because new AST Expr lacked lineno; no actual main/probe/job/payload read.",
+  "request": {
+    "cmd": "python3 verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 6500
+  },
+  "response": {
+    "chunk_id": "8b9230",
+    "wall_time_seconds": 0.022220201,
+    "exit_code": 1,
+    "original_token_count": 431,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py\", line 95, in <module>\n    yes('exact control absence predicate passes', lambda: gate('prior control present',history={'required_absent_pids':[1000]},scan={'observations':[{'pid':2000}]}))\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py\", line 53, in yes\n    def yes(name, fn): fn(); cases.append({'name': name, 'expected': 'pass', 'passed': True})\n                       ^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py\", line 95, in <lambda>\n    yes('exact control absence predicate passes', lambda: gate('prior control present',history={'required_absent_pids':[1000]},scan={'observations':[{'pid':2000}]}))\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py\", line 77, in gate\n    exec(compile(ast.Module(body=[ast.Expr(value=call)], type_ignores=[]), '<exact launcher predicate>', 'exec'),\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: required field \"lineno\" missing from stmt\n"
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

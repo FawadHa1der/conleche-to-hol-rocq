@@ -1,0 +1,98 @@
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
+def same(left, right):
+    return canon(left) == canon(right)
+
+
+def strict_json(raw):
+    def pairs(rows):
+        result = {}
+        for key, value in rows:
+            require(key not in result, 'duplicate JSON key')
+            result[key] = value
+        return result
+    def reject(value):
+        raise ValueError('nonfinite JSON constant ' + value)
+    def finite_float(value):
+        parsed = float(value)
+        require(math.isfinite(parsed), 'nonfinite JSON float')
+        return parsed
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject, parse_float=finite_float)
+
+
+def integer(value, minimum=0):
+    require(type(value) is int and value >= minimum, 'invalid integer')
+    return value
+
+
+def utc(value):
+    value = datetime.datetime.fromisoformat(value)
+    require(value.utcoffset() == datetime.timedelta(0), 'UTC timestamp required')
+    return value
+
+
+def no_acceptance(record, fields=('proof_acceptance', 'full_port_complete')):
+    require(all(record[key] is False for key in fields), 'acceptance flag changed')
+
+
+def validate_failed_collection(collection, argv, outcome):
+    """The existing root collection format; actual returns, never persisted-exit inference."""
+    require(set(collection) == set('schema recorded_utc session_id tool arguments tool_result start collections '
+            'direct_tool_terminal_collected proof_acceptance full_port_complete'.split()), 'tool collection keys')
+    require(collection['schema'] == 'persistent_string_promotion_recovery_actual_tool_terminal_collection_v1'
+            and collection['direct_tool_terminal_collected'] is True, 'actual root terminal required')
+    no_acceptance(collection)
+    start = collection['start']
+    require(set(start) == {'tool', 'arguments', 'tool_result'} and start['tool'] == 'exec_command', 'start shape')
+    args = start['arguments']
+    require(set(args) <= {'cmd', 'workdir', 'max_output_tokens', 'yield_time_ms', 'tty'}
+            and args['cmd'] == shlex.join(argv) and args['workdir'] == str(ROOT)
+            and args.get('tty', False) is False, 'exact root dispatch required')
+    for key in ('max_output_tokens', 'yield_time_ms'):
+        integer(args[key], 1)
+    polls = collection['collections']
+    require(type(polls) is list, 'polls must preserve all returns')
+    calls = [start, *polls]
+    session = start['tool_result'].get('session_id')
+    require((session is None and collection['session_id'] is None and not polls)
+            or (integer(session, 1) == integer(collection['session_id'], 1)), 'root session differs')
+    output, previous = '', None
+    for index, call in enumerate(calls):
+        if index:
+            require(set(call) == {'tool', 'arguments', 'tool_result', 'recorded_utc'}, 'poll fields')
+            instant = utc(call['recorded_utc'])
+            require(previous is None or previous <= instant, 'poll chronology')
+            previous = instant
+            require(call['tool'] == 'write_stdin' and integer(session, 1) == integer(call['arguments']['session_id'], 1)
+                    and set(call['arguments']) <= {'session_id', 'chars', 'yield_time_ms', 'max_output_tokens'}
+                    and call['arguments'].get('chars', '') == '', 'wrong collected session')
+            for key in ('yield_time_ms', 'max_output_tokens'):
+                integer(call['arguments'][key], 1)
+        result = call['tool_result']
+        require(set(result) <= {'chunk_id', 'wall_time_seconds', 'exit_code', 'original_token_count', 'output', 'session_id'}
+                and {'chunk_id', 'wall_time_seconds', 'original_token_count', 'output'} <= set(result), 'raw result shape')
+        require(type(result['chunk_id']) is str and bool(result['chunk_id']) and type(result['output']) is str,
+                'raw tool output metadata')
+        require(type(result['wall_time_seconds']) in (int, float) and math.isfinite(result['wall_time_seconds'])
+                and result['wall_time_seconds'] >= 0, 'tool elapsed seconds')
+        integer(result['original_token_count'])
+        output += result['output']
+        if index < len(calls) - 1:
+            require(integer(result.get('session_id'), 1) == integer(session, 1) and 'exit_code' not in result,
+                    'unexpected terminal before final collection')
+        else:
+            require(type(result.get('exit_code')) is int and result['exit_code'] == 1
+                    and 'session_id' not in result, 'no exact failed actual terminal return')
+    last = calls[-1]
+    for key in ('tool', 'arguments', 'tool_result'):
+        require(same(collection[key], last[key]), 'top terminal is not last preserved return')
+    require(previous is None or previous <= utc(collection['recorded_utc']), 'collection predates final poll')
+    require(output == json.dumps({key:outcome[key] for key in OUTCOME_ORDER},allow_nan=False) + '\n' and same(strict_json(output), outcome), 'tool stdout differs from exact persisted envelope')
+    return output

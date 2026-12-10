@@ -1,0 +1,17 @@
+    collection,outcome=read(COLLECTION),read(OUTER/'outer-outcome.json')
+    require(set(outcome)==set(OUTCOME_ORDER),'closed failed outer outcome')
+    require(outcome['schema']=='persistent_string_promotion_recovery_outer_outcome_v7' and
+            outcome['status']=='producer_failed' and outcome['outer_exit_code']==outcome['producer_exit_code']==1,'exact failed producer outcome')
+    template=read(TEMPLATE);argv=list(template['argv'])
+    require(len(argv)==9 and argv[-1] is None and argv[-2]==outcome['root_gate_path'],'independent reviewed guard template')
+    argv[-1]=outcome['root_gate_sha256'];require(PINS[Path(argv[-2])]==argv[-1],'exact issued gate')
+    validate_failed_collection(collection,argv,outcome)
+    require(collection['session_id']==35992 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['ba9796','5395b5','1e266d','f50154'],'complete fixed actual tool returns')
+    need(result['status']=='not_passed' and receipt['status']=='command_failed' and receipt['exit_code']==1,'wrong terminal generation')
+    prior=read(OUTER/'preflight.json');absence=prior['prior_group_scan'];history=read(HISTORY)
+    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==236,'retained prior scan differs; not fresh absence')
+    need(history['prior_leaders']==prior['root_scheduling_gate']['leaders'] and history['prior_controls']==prior['root_scheduling_gate']['required_absent_pids'],'history prior boundary differs')
+    need(len(history['leaders'])==349 and len(history['required_absent_pids'])==25 and history['new_controls']==[81687,81689,81690,81691,81694],'fixed complete derived history scope')
+    need(len(result['commands'])==113 and result['commands'][-1]['label']=='compile_AguaLArenaPoolCopy0Loop','complete failed command inventory')
+    need('Not convertible' in (FAILED.parent/'command.log').read_text(),'unexpected source failure')
+    observed_leaders=[]

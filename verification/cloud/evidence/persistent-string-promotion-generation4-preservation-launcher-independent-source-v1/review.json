@@ -1,0 +1,81 @@
+{
+  "actual_boundary_validated": false,
+  "actual_preservation_performed": false,
+  "blocking_findings": [],
+  "checked_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v9.py": "c56b5ef1ceab031936659f1c95c5d086150a3127f5d7303032e373a3fcfa9a6f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/attempt01-failed-tool-collection.json": "1ad0d27b708cfb4d94fc1ed8f48e91927a761eb838cc75fdb0f7e80f6d2f8228",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/attempt02-tool-collection.json": "af90f0bb22a8862905891a527be850d662fda9211edadc35034ac5f7f4a21d61",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/launch-reviewed-attempt01.py": "26e41026d4f4fc71433f06cb11ab4399e7de32e6cbe25d13bcfff88ffa62bf64",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.attempt01-failed.py": "ac26279757f8d6c47b9ad9dbd1cb3fd62e0b172813fb1adcd611949126352009",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_source.py": "a4caa7a9c4a14a769555153ae6b5134e0966eed26464b2d5be75d37cb1e3441e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/test_launcher_v2_delta.py": "54a694d276f34af57d149b4b920845689398af0f199fa39b16dd23aebaab1f3c",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-launcher-independent-source-v1/v2-delta-tool-collection.json": "0bc3fcde4c0029079d10268ae2c2a4689eaf2e0f27b3f5c12d1b89092ac170f2",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-root-source-v1/launch.py": "26e41026d4f4fc71433f06cb11ab4399e7de32e6cbe25d13bcfff88ffa62bf64",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-root-source-v2/launch.py": "c613d7493b69f80e09e46d55c91555fefd87b725590eb90cef1232f679a4b458",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-source-v1/CONTRACT.md": "b5656cc3bb38fd006480e1ac1fa7fab0b735975d14390286f768e0dfd9371df5",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-source-v1/history.json": "da6e07d00c6f1b8f022d90d716c8e216bfa374f8fe73e1db2ea53608a3ce9e9f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-source-v1/launch-recipe.json": "e35bdef201dfc2511f25719981f174b23f1017847ffc10c18e62fe166f7eb0d9",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-v4-failure-root-metadata-clarification-v1.json": "fd6562a9e19394f5da1eafb2ca149e58bf8899bd3a64d484db1a556aeb7f1362"
+  },
+  "compiler_launch_authorized": false,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "launcher": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation4-preservation-root-source-v2/launch.py",
+    "sha256": "c613d7493b69f80e09e46d55c91555fefd87b725590eb90cef1232f679a4b458"
+  },
+  "limitations": [
+    "No full launcher main, actual runner, actual scan, resource probe, lock, job, archive, compiler or Git action ran.",
+    "History and explicitly named root clarification were read as metadata only; no referenced runtime payload path was dereferenced.",
+    "Scanner fixtures supplied an explicit in-memory fake proc argument; owned-file tests used only newly created temporary files.",
+    "The worker/archive/full predecessor audit belongs to the separate parent review; this report does not certify those artifacts.",
+    "Actual start/poll/terminal collection, complete receipt/resource/output review and fresh root serial admission remain required."
+  ],
+  "proof_acceptance": false,
+  "resolved_findings": [
+    {
+      "evidence": "v2-delta-tool-collection.json",
+      "id": "SIGTERM-direct-run-cleanup",
+      "problem": "V1 directly called linux_job.run without the CLI SIGTERM interruption handler, allowing default termination to bypass cleanup.",
+      "rejected_source_sha256": "26e41026d4f4fc71433f06cb11ab4399e7de32e6cbe25d13bcfff88ffa62bf64",
+      "resolution": "V2 adds signal import and the exact pinned linux_job.main interrupted handler plus SIGTERM registration immediately before run. All other AST remains unchanged."
+    }
+  ],
+  "reviewer": "draft_audit",
+  "schema": "generation4_preservation_root_launcher_independent_source_review_v1",
+  "scope": "root launcher V2 source, pinned scanner extraction, literal recipe/history controls, fictional predicates and owned-temp file helpers only",
+  "source_review_passed": true,
+  "status": "source_review_passed_for_root_launcher_v2_only",
+  "validation": {
+    "all_reported_checks_passed": true,
+    "exact_control_pids": 25,
+    "history_leaders": 349,
+    "initial_failure": "New AST Expr required fix_missing_locations; no production code changed.",
+    "initial_test_harness_failure_preserved": true,
+    "original_source_checks": 35,
+    "resource_boundary_bytes": {
+      "disk": 2147483648,
+      "headroom": 9663676416
+    },
+    "runner_limits": {
+      "lock": "/workspace/.proof-linux/proof.lock",
+      "reserve_bytes": 7516192768,
+      "rss_cap_bytes": 2147483648,
+      "sampling_seconds": 0.1,
+      "timeout_seconds": 600
+    },
+    "scanner_functions": [
+      "require",
+      "integer",
+      "utc",
+      "parse_proc_stat",
+      "validate_leader",
+      "scan_groups"
+    ],
+    "shared_daemon599_excluded": true,
+    "unique_historical_groups": 349,
+    "v2_delta_checks": 7
+  }
+}
