@@ -1168,3 +1168,70 @@ successful command receipts through 2026-12-04T11:48:01Z. This is a partial
 observation, not a complete receipt list or terminal collection. Accepted HOL
 remains 242. No additional Rocq, native or x64 proof acceptance is asserted.
 full_port_complete=false.
+
+
+### 2026-12-10 — recovered HOL producer evidence; audit still pending
+
+After reconnecting, the original tool session 42729 was unavailable:
+write_stdin returned "Unknown process id 42729". Its retained outer outcome
+records producer/outer exit 0 at 2026-12-04T13:07:18.801984Z, and the retained
+result lists all 106 successful command receipts. The last receipt ended at
+13:06:48.342354Z. These persisted records are not direct tool terminal
+collection or a reobserved parent exit. The earlier eight-command lower bound
+remains an exact subset; the job must never be described as a zero-command run.
+
+Root metadata observation cec0c746 and independent recovery review 3968fd9f
+verified the complete ordered receipt metadata and input identities. Fresh
+absence record 5ea9a856 covers all 230 inherited/producer groups and all eight
+known launcher/producer PIDs. Root recovery certificate d35e0aa7 grants only
+admission to a separately reviewed read-only completed auditor. It does not
+authorize compilation or accept the producer's mathematical claims. The
+observer's earlier 64 MiB cap refusal and narrow stream-only correction remain
+preserved. No new actual proof/archive job has run after session 42729.
+
+The completed-auditor V2 source recipe 44cbe0a3 and guard d7bbef9e preserve
+explicit lost-session recovery, all 106 receipts, exact-buffer Python imports,
+a separate root activation, final process absence, and a 2 GiB/3600-second
+budget with 7 GiB reserve. Its 230 pure cases passed; independent source review
+and concrete root activation are still pending. Accepted HOL remains 242.
+A producer claim of 342 units will require the actual completed audit and root
+review. The 145 MB raw HOL log remains external evidence awaiting bounded
+whole-generation preservation; it is not inserted into Git.
+
+F8 ActualPost/ActualEvents source passed peer and root review (root bfbc7f53).
+The complete paired actual-promotion induction and seven corollaries then
+passed independent review 5ac6c0f2 and root a83056cc, preserved in commit
+4db8cc90. Its source closure is 879 modules/8,805 edges/44 targets. The actual
+successful call, two memo probes, interner effects, typed extensions, memo
+soundness, meaning and caller locals are composed in source. None of these
+new F8 modules has compiled or passed a kernel audit. F9 and whole-program
+correspondence remain open.
+
+The HOL dynamic-stage2 source design passed independent review 1667824a and
+root b3aea321, also preserved in 4db8cc90. It requires fresh Linux bootstrap,
+35 loads, exact runtime admission and state extension, and independent audits;
+historical CMI identities or prospective registry counts supply no acceptance.
+Implementation and all actual stage2/stage3/body-target work remain open.
+
+Native bindings and canonical/structural codecs passed independent source
+review 91495ff5 and root c5672546, preserved in e01fbfcf. The codec checks are
+Python transcriptions and source censuses, not compiled Lean known answers.
+The stdout route was blocked by both Lean isolation wrappers. Frozen route V2
+selects a distinct raw-stderr protocol with the effective option disabled,
+complete stderr and empty stdout, and new versioned contract/ACK schemas.
+Independent source review 5c87a591 and root 70dcf0e7 clear bounded additive
+source implementation only. Actual Lean emission, authenticated collectors,
+provider/environment binding, all ten compiled gates and original D remain open.
+
+E7 source captures through V9 succeeded except the explicitly preserved V2
+failure. V9 added 49 leaves/942,540 bytes. Its source frontier has 2,866 nodes
+and 13,930 ordered edges, with 27 missing leaves still requiring exact finite
+acquisition. V10 has exact root clearance d4f9e886; no recursive acquisition
+or compiled-provider authority follows. These captures are not proof jobs.
+
+The existing 694 and prefix1713 source-cleared launchers require ordinary
+42729 terminal collection and therefore cannot be activated unchanged. A
+separate recovered scheduling successor is being designed, retaining the
+lost collection and requiring a newly collected audited serial boundary.
+No compiler authority comes from the read-only recovery certificate alone.
+The accepted x64 bounded result remains unchanged. full_port_complete=false.
