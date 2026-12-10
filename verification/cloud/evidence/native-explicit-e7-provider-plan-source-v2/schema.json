@@ -1,0 +1,619 @@
+{
+  "$comment": "provider_plan.py additionally enforces UTF8 byte limits, primitive types, duplicate-key rejection, exact frozen source bindings, candidate and module order, role stems, supplied-byte hashes, seven identity equalities, region groups and graph/meta correspondence. This schema alone is not the validator or an authentication boundary.",
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "observations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "intervalId": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "packageDirectoryPath": {
+                "maxLength": 4096,
+                "pattern": "^/",
+                "type": "string"
+              },
+              "packageDirectoryPresent": {
+                "type": "boolean"
+              },
+              "rootOleanPath": {
+                "maxLength": 4096,
+                "pattern": "^/",
+                "type": "string"
+              },
+              "rootOleanPresent": {
+                "type": "boolean"
+              },
+              "searchRoot": {
+                "maxLength": 4096,
+                "pattern": "^/",
+                "type": "string"
+              }
+            },
+            "required": [
+              "searchRoot",
+              "packageDirectoryPath",
+              "rootOleanPath",
+              "packageDirectoryPresent",
+              "rootOleanPresent",
+              "intervalId"
+            ],
+            "type": "object"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        },
+        "package": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "package",
+        "observations"
+      ],
+      "type": "object"
+    },
+    "Header": {
+      "additionalProperties": false,
+      "properties": {
+        "imports": {
+          "items": {
+            "$ref": "#/$defs/Import"
+          },
+          "maxItems": 16384,
+          "minItems": 0,
+          "type": "array"
+        },
+        "isModule": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isModule",
+        "imports"
+      ],
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "ctimeNs": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dev": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ino": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mtimeNs": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nlink": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "size": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dev",
+        "ino",
+        "mode",
+        "nlink",
+        "size",
+        "mtimeNs",
+        "ctimeNs"
+      ],
+      "type": "object"
+    },
+    "Import": {
+      "additionalProperties": false,
+      "properties": {
+        "importAll": {
+          "type": "boolean"
+        },
+        "isExported": {
+          "type": "boolean"
+        },
+        "isMeta": {
+          "type": "boolean"
+        },
+        "module": {
+          "$ref": "#/$defs/ModuleName"
+        }
+      },
+      "required": [
+        "module",
+        "isExported",
+        "isMeta",
+        "importAll"
+      ],
+      "type": "object"
+    },
+    "Module": {
+      "additionalProperties": false,
+      "properties": {
+        "E3E6IRProducer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "irParts": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Role"
+                },
+                {
+                  "properties": {
+                    "role": {
+                      "const": "ir.sig"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Role"
+                },
+                {
+                  "properties": {
+                    "role": {
+                      "const": "ir"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "module": {
+          "$ref": "#/$defs/ModuleName"
+        },
+        "oleanParts": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Role"
+                },
+                {
+                  "properties": {
+                    "header": {
+                      "$ref": "#/$defs/Header"
+                    },
+                    "role": {
+                      "const": "olean"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Role"
+                },
+                {
+                  "properties": {
+                    "header": {
+                      "$ref": "#/$defs/Header"
+                    },
+                    "role": {
+                      "const": "olean.server"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Role"
+                },
+                {
+                  "properties": {
+                    "header": {
+                      "$ref": "#/$defs/Header"
+                    },
+                    "role": {
+                      "const": "olean.private"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "requirements": {
+          "additionalProperties": false,
+          "properties": {
+            "hasData": {
+              "const": true
+            },
+            "importAll": {
+              "const": true
+            },
+            "irPhases": {
+              "const": "all"
+            },
+            "needsIR": {
+              "const": true
+            },
+            "needsIRTrans": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "hasData",
+            "importAll",
+            "needsIR",
+            "irPhases",
+            "needsIRTrans"
+          ],
+          "type": "object"
+        },
+        "selectedOleanPath": {
+          "maxLength": 4096,
+          "pattern": "^/",
+          "type": "string"
+        },
+        "selectedProviderRoot": {
+          "maxLength": 4096,
+          "pattern": "^/",
+          "type": "string"
+        },
+        "sourceSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "module",
+        "sourceSha256",
+        "E3E6IRProducer",
+        "requirements",
+        "selectedProviderRoot",
+        "selectedOleanPath",
+        "oleanParts",
+        "irParts"
+      ],
+      "type": "object"
+    },
+    "ModuleName": {
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "^[^./\\\\\\u0000]+$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Role": {
+      "additionalProperties": false,
+      "properties": {
+        "blobId": {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "byteCount": {
+          "maximum": 67108864,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "canonicalPath": {
+          "maxLength": 4096,
+          "pattern": "^/",
+          "type": "string"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Header"
+            }
+          ]
+        },
+        "identityAfter": {
+          "$ref": "#/$defs/Identity"
+        },
+        "identityBefore": {
+          "$ref": "#/$defs/Identity"
+        },
+        "identityOpen": {
+          "$ref": "#/$defs/Identity"
+        },
+        "intervalId": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "pattern": "^/",
+          "type": "string"
+        },
+        "priorRegions": {
+          "items": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "rereadSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "olean",
+            "olean.server",
+            "olean.private",
+            "ir.sig",
+            "ir"
+          ]
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "path",
+        "canonicalPath",
+        "blobId",
+        "byteCount",
+        "sha256",
+        "rereadSha256",
+        "identityBefore",
+        "identityOpen",
+        "identityAfter",
+        "priorRegions",
+        "header",
+        "intervalId"
+      ],
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "cache": {
+          "additionalProperties": false,
+          "properties": {
+            "initialEntries": {
+              "maxItems": 0,
+              "type": "array"
+            },
+            "initiallyEmptyClaim": {
+              "const": true
+            },
+            "onlyFindOLeanUpdatesClaim": {
+              "const": true
+            },
+            "prefixFilesystemStableClaim": {
+              "const": true
+            },
+            "searchPathUnchangedClaim": {
+              "const": true
+            }
+          },
+          "required": [
+            "initialEntries",
+            "initiallyEmptyClaim",
+            "searchPathUnchangedClaim",
+            "prefixFilesystemStableClaim",
+            "onlyFindOLeanUpdatesClaim"
+          ],
+          "type": "object"
+        },
+        "importArtifactMap": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "intervalId": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "loadIRSig": {
+          "const": false
+        },
+        "orderedSearchPath": {
+          "items": {
+            "maxLength": 4096,
+            "pattern": "^/",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "rootImportLevel": {
+          "const": "private"
+        },
+        "rootIsModule": {
+          "const": false
+        },
+        "setupOverride": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "setupOverride",
+        "importArtifactMap",
+        "rootImportLevel",
+        "rootIsModule",
+        "loadIRSig",
+        "orderedSearchPath",
+        "intervalId",
+        "cache"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:conleche:E7ProviderPlanV1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cacheClarificationSha256": {
+      "const": "32a0b2cecfc5a7a082f1168f1097cc39b8e20440f362d4abd364dfbaf6389245"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "modules": {
+          "const": 2960
+        },
+        "packages": {
+          "const": 4
+        },
+        "roleBindings": {
+          "const": 14800
+        },
+        "searchRoots": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sourceEdges": {
+          "const": 14263
+        },
+        "totalBlobBytes": {
+          "maximum": 4294967296,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "modules",
+        "roleBindings",
+        "sourceEdges",
+        "packages",
+        "searchRoots",
+        "totalBlobBytes"
+      ],
+      "type": "object"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/Module"
+      },
+      "maxItems": 2960,
+      "minItems": 2960,
+      "type": "array"
+    },
+    "packageCandidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "rootAliasSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "rootDesignSha256": {
+      "const": "8660b819f04ea882c00ee8ed3974fefd47b019cd94e8fa2b4b137bab06cfdc2b"
+    },
+    "route": {
+      "$ref": "#/$defs/Route"
+    },
+    "schema": {
+      "const": "native_explicit_e7_provider_plan_v1"
+    },
+    "sourceFrontierSha256": {
+      "const": "2b31ef124e68e70ea64cac14eee3a1901af5e82f79ee82504141bf3c37ebf1e5"
+    },
+    "supplierClaims": {
+      "additionalProperties": false,
+      "properties": {
+        "actualProviderAuthenticated": {
+          "type": "boolean"
+        },
+        "compiledCorrespondenceComplete": {
+          "type": "boolean"
+        },
+        "freshProcess": {
+          "type": "boolean"
+        },
+        "proofAccepted": {
+          "type": "boolean"
+        },
+        "runtimeAccepted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "actualProviderAuthenticated",
+        "compiledCorrespondenceComplete",
+        "runtimeAccepted",
+        "proofAccepted",
+        "freshProcess"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "sourceFrontierSha256",
+    "rootDesignSha256",
+    "cacheClarificationSha256",
+    "rootAliasSha256",
+    "counts",
+    "route",
+    "packageCandidates",
+    "modules",
+    "supplierClaims"
+  ],
+  "title": "Supplied E7 provider-plan consistency document; never actual authentication",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "native_e7_provider_plan_independent_v1_findings",
+  "candidate_sha256": "666e4b4db07a1df8985764293c77c2364421b1b475a51748e4e9626556dec496",
+  "validator_sha256": "aa18cdf70b7beeccf10c6467346017c7d4a3362f2ca2eaecfbf234bd8cdecabe",
+  "source_review_passed": false,
+  "findings": [
+    {
+      "id": "candidate_prefix_path_byte_limit",
+      "status": "requires_additive_source_correction",
+      "observation": "An unselected second root of exactly4096 ASCII bytes passes root validation. Its eight constructed packageDirectoryPath/rootOleanPath fields exceed4096 but the complete supplied plan is accepted.",
+      "source_cause": "The candidate fields are compared with constructed paths but are not passed to absolute_path; MAX_PATH_BYTES is therefore not enforced for them.",
+      "contract": "CONTRACT.md declares4096 UTF8 bytes per path, and schema Candidate path fields have maxLength4096.",
+      "evidence": "verification/cloud/evidence/native-explicit-e7-provider-plan-independent-source-v1/candidate-path-bound-probe-v1.json",
+      "requested_fix": "Preserve V1. In a narrow successor apply absolute_path to both candidate prefix fields, reproduce prior cases, and add ASCII and multibyte boundaries.",
+      "authentication_bypass": false,
+      "all_actual_acceptance_outputs_remained_false": true
+    }
+  ],
+  "other_source_review": "Full validator/schema/contracts and retained resolver/loader/writer owners read; no other source-level blocker identified.",
+  "author_cases_reproduced": 192,
+  "additional_independent_cases_passed": 75,
+  "schema_frozen_component_checks_passed": 1777,
+  "schema_name_boundary_cases_passed": 13,
+  "actual_provider_or_original_artifact_access": false,
+  "actual_compiler_or_supplier_executed": false,
+  "execution_authorization": false,
+  "proof_acceptance": false,
+  "runtime_acceptance": false,
+  "full_port_complete": false
+}
