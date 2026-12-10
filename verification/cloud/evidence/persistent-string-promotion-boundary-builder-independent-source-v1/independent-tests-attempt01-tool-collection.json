@@ -1,0 +1,20 @@
+{
+  "schema": "persistent_string_promotion_boundary_independent_source_tests_tool_collection_v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1')\nout=p/'independent-tests-attempt01';out.mkdir()\nrows=[]\nfor name in ['test_complete_collection.py','verify_reproduction_order.py']:\n r=subprocess.run([sys.executable,'-I','-B',str(p/name)],capture_output=True)\n (out/(name+'.stdout')).write_bytes(r.stdout);(out/(name+'.stderr')).write_bytes(r.stderr)\n row={'name':name,'exit_code':r.returncode}\n if r.returncode==0:\n  d=json.loads(r.stdout);row['check_count']=d.get('check_count');row['all_passed']=d.get('all_passed',d.get('all_188_source_cases_reproduced'))\n else:row['error_tail']=r.stderr.decode()[-1200:]\n rows.append(row)\n(out/'report.json').write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n')\nprint(json.dumps(rows,sort_keys=True));raise SystemExit(0 if all(r['exit_code']==0 for r in rows)else 1)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2000
+  },
+  "tool_result": {
+    "chunk_id": "84a1f8",
+    "wall_time_seconds": 0.289495445,
+    "exit_code": 0,
+    "original_token_count": 49,
+    "output": "[{\"all_passed\": true, \"check_count\": 35, \"exit_code\": 0, \"name\": \"test_complete_collection.py\"}, {\"all_passed\": true, \"check_count\": null, \"exit_code\": 0, \"name\": \"verify_reproduction_order.py\"}]\n"
+  },
+  "source_only": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

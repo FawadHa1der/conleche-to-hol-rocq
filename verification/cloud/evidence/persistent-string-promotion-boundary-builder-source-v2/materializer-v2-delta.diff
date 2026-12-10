@@ -1,0 +1,88 @@
+--- frozen-v1/materialize_boundary.py
++++ source-v2/materialize_boundary.py
+@@ -37,12 +37,13 @@
+  'archive_peer':(CLOUD+'/hol-remaining100-success-preservation-independent-source-review-v2.json','1bfaf8f1ea73d98a3b3bb1d19e42093db770aba93876b6d919507df71ea2333e'),
+  'portable_worker':(E+'/hol-remaining100-success-portable-source-v2/worker.py','7168d6004360732d37a0f91d2bc3fab5d7e97e53816bb30b88aef0118d5ecab2'),
+  'portable_factory':(E+'/hol-remaining100-success-portable-source-v2/make-recipe.py','19d21ec0eecb3b2ad97a3f12e8fc58150c8c08fd90733d8aecd5c0ac1e4f64b7'),
+- 'portable_outer':(E+'/hol-remaining100-success-portable-outer-source-v1/launcher.py','dfd0c858460f8e733dcf13953a931dbe94e0fb1e6768116646aee34c11dce0f0'),
++ 'portable_outer':(E+'/hol-remaining100-success-portable-outer-source-v2/launcher.py','cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780'),
+  'portable_history_guard':(E+'/guard-hol-remaining100-completed-audit-v3.py','78662532b88691c4624dbd4f79e421cf3078fb819d2d102100dd5e5a4738d902'),
+  'portable_source_root':(CLOUD+'/hol-remaining100-success-portable-root-source-review-v2.json','c3cab13ca841247a8b399507f13dc699d023b5a561f8b613463b3023f96f0a71'),
+  'portable_source_peer':(CLOUD+'/hol-remaining100-success-portable-independent-source-review-v2.json','bd705e2085a988691c5ac6e47e221e09185c63a58a1a2a1b9dc06dc9749540f9'),
+- 'portable_outer_template':(E+'/hol-remaining100-success-portable-outer-source-v1/outer-command-template.json','1985739aa30e437279e2b4963a0fd07cbf6566ca039e520d15613000c5763cd6'),
+- 'portable_outer_peer':(CLOUD+'/hol-remaining100-success-portable-outer-independent-source-review-v1.json','65f4897258e8c0ba5f29cb94cbed78af0fcc776ea12348f950f05d7f6940de56'),
++ 'portable_outer_template':(E+'/hol-remaining100-success-portable-outer-source-v2/outer-command-template.json','7c648505dafa0c0af7b739eb85077069f4e5f73f6b4fd2e31aa402d0cc4ae72e'),
++ 'precommand_failure_controls':(E+'/persistent-string-promotion-boundary-builder-source-v2/precommand-failure-controls.json','06da30cb0ac9a2268e3a9f72359f5088e2f9bbf3bd46dca554fc6e12d33edf51'),
++ 'portable_outer_peer':(CLOUD+'/hol-remaining100-success-portable-outer-independent-source-review-v2.json','91c51b57b455a61e2f5ba784e21018b1d50ddd3da3d44c8ee4693dc91e1c7ef5'),
+ }
+ PYTHON='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'
+ PYTHON_SHA='fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'
+@@ -354,6 +355,41 @@
+          for k in ('portable_worker','portable_factory','portable_source_peer')),'complete decoder source checked map')
+  memory.map(root['checked_files'])
+ 
++def precommand_failure_contract(value,whitelist,jobs,recorded_utc):
++ """A collected zero-child refusal is retained control evidence, never a job."""
++ exact(value,'''actual_archive_history_unchanged_since72360 actual_exit_code actual_terminal_collected actual_tool_chunk
++ archive_decoder_started checked_files command_child_spawned compiler_launch_authorized failed_activation_and_request_will_not_be_reused
++ fresh_serial_admission_still_required full_port_complete issuer missing_required_pins observed_absent_destinations
++ process_or_resource_scan_performed proof_acceptance receipt_created recorded_utc required_recovery root_cause schema session_id
++ source_v1_remains_clear status trace_source_line validation_precedes_output_mkdir_and_popen''','exact retained precommand disposition')
++ require(value['schema']=='hol_remaining100_success_portable_precommand_failure_root_disposition_v1' and value['issuer']=='root' and
++         value['status']=='collected_precommand_activation_refusal_preserved','root retained precommand disposition')
++ require(type(value['actual_exit_code'])is int and value['actual_exit_code']==1 and value['actual_tool_chunk']=='804e7a' and
++         value['session_id']is None,'direct failed precommand terminal identity')
++ for key in ('actual_archive_history_unchanged_since72360','actual_terminal_collected','failed_activation_and_request_will_not_be_reused',
++             'fresh_serial_admission_still_required','source_v1_remains_clear','validation_precedes_output_mkdir_and_popen'):
++  require(value[key]is True,'retained precommand prerequisite '+key)
++ for key in ('archive_decoder_started','command_child_spawned','compiler_launch_authorized','process_or_resource_scan_performed',
++             'receipt_created','proof_acceptance','full_port_complete'):
++  require(value[key]is False,'precommand refusal has no child or proof authority '+key)
++ require(type(value['checked_files'])is dict and len(value['checked_files'])==11 and
++         value['checked_files']==whitelist['checked_files'],'complete exact precommand control whitelist')
++ failed_collection=E+'/hol-remaining100-success-portable-root-launch-v1/tool-terminal-collection.json'
++ require(type(jobs)is list and all(job['collection']['path']!=failed_collection for job in jobs),
++         'precommand refusal cannot be fabricated as a command history job')
++ require(utc(value['recorded_utc'])<=utc(recorded_utc),'boundary predates retained precommand refusal')
++ return value
++
++def precommand_failure(memory,jobs,recorded_utc):
++ whitelist=memory.doc(ref('precommand_failure_controls'))
++ exact(whitelist,'schema root_disposition checked_files proof_acceptance full_port_complete','precommand source/control whitelist')
++ require(whitelist['schema']=='persistent_string_promotion_boundary_precommand_control_whitelist_v1','fixed precommand whitelist schema')
++ false(whitelist)
++ value=memory.doc(whitelist['root_disposition'])
++ precommand_failure_contract(value,whitelist,jobs,recorded_utc)
++ memory.map(whitelist['checked_files'])
++ return value
++
+ def portable_outer_pure(memory,w,checked,legacy):
+  """Replay frozen outer predicates with authenticated byte access only."""
+  names={'require','reference','validate_disposition','validate_retained_absence','history_reference','validate_history','validate_receipt'}
+@@ -374,7 +410,7 @@
+ 
+ def portable_collection(memory,job,start,outcome,recipe,post):
+  collection=memory.doc(job['collection'])
+- require(job['collection']['path']==E+'/hol-remaining100-success-portable-root-launch-v1/tool-terminal-collection.json' and
++ require(job['collection']['path']==E+'/hol-remaining100-success-portable-root-launch-v2/tool-terminal-collection.json' and
+          collection['schema']==job['collection_schema']=='hol_remaining100_success_portable_actual_tool_terminal_collection_v1' and
+          job['outcome_schema']=='hol_remaining100_success_portable_outer_outcome_v1','fixed actual decoder collection schema/path')
+  template=memory.doc(ref('portable_outer_template'));argv=list(template['argv'])
+@@ -416,6 +452,9 @@
+  require(outcome['root_disposition']==start['root_disposition'] and outcome['root_disposition']['path']==str(outer['REVIEW']),
+          'exact independent decoder operational disposition')
+  activation=memory.doc(outcome['root_disposition'])
++ failure=precommand_failure(memory,binding['post_disposition_jobs'],activation['issued_utc'])
++ require(utc(memory.doc(producer_job['outcome'])['finished_utc'])<=utc(failure['recorded_utc']),
++         'selected archive predates its retained precommand refusal disposition')
+  require(activation['independent_source_review']==ref('portable_outer_peer'),'fixed outer source peer')
+  outer['validate_disposition'](activation,SOURCES['portable_outer'][1],h,utc(outcome['started_utc']))
+  memory.map(activation['checked_files'])
+@@ -501,6 +540,7 @@
+  for k in ('ready','execution_authorization','compiler_launch_authorized','proof_acceptance','full_port_complete'):require(plan[k]is False,'source plan grants no authority')
+  legacy,guard=retained_pure_functions(memory,checked['post']);root=source_closure(memory,plan,guard)
+  require(utc(root['recorded_utc'])<=utc(binding['recorded_utc']),'binding predates source clearance')
++ precommand_failure(memory,binding['post_disposition_jobs'],binding['recorded_utc'])
+  base=memory.doc(plan['base_plan']);memory.map(base['source_pins']);snapshot=RetainedSnapshot(memory)
+  legacy['verify_recipe'](snapshot,base);previous=legacy['predecessors'](snapshot,base)
+  inputs=h['Inputs'](snapshot,memory,memory.pins,checked['post']['strict_json']);inputs.all();h['source_reviews'](inputs)

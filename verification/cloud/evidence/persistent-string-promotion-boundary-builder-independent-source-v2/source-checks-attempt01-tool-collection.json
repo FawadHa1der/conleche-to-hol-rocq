@@ -1,0 +1,41 @@
+{
+  "schema": "persistent_string_promotion_boundary_v2_independent_source_test_collection_v1",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,subprocess,sys\nr=Path('/workspace/conleche-to-hol-rocq');e=r/'verification/cloud/evidence';s=e/'persistent-string-promotion-boundary-builder-source-v2';p=e/'persistent-string-promotion-boundary-builder-independent-source-v2';out=p/'source-checks-attempt01';out.mkdir()\nexpected={'manifest.json':'b59a8b08e7ce26c045d3973fed10e7bd4cc19c258f9e9d26fc03e38331ba3da0','freeze.json':'06def9723a11f21cbc71d9ea6bc37192002b85e0f4555acf92e787e5cf3fd7da','materialize_boundary.py':'c0a124febe5343c087ab963fe3804a7c720226b9bbc939aad1f52aa576892d9b'}\nfor n,h in expected.items():assert hashlib.sha256((s/n).read_bytes()).hexdigest()==h\nm=json.loads((s/'manifest.json').read_bytes())\nfor n,d in m['files'].items():\n raw=(s/n).read_bytes();assert hashlib.sha256(raw).hexdigest()==d['sha256'] and len(raw)==d['bytes']\nfor n,h in m['source_dependencies'].items():assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h\nrows=[]\nfor name in ['test_memory_and_parts.py','test_issuance.py','test_portable_reports.py','test_portable_outer.py','test_precommand_controls.py','test_precommand_buffer_authentication.py']:\n q=p/name if name=='test_precommand_buffer_authentication.py' else s/name\n x=subprocess.run([sys.executable,'-I','-B',str(q)],capture_output=True)\n (out/(name+'.stdout')).write_bytes(x.stdout);(out/(name+'.stderr')).write_bytes(x.stderr)\n row={'name':name,'exit_code':x.returncode}\n if x.returncode==0:\n  d=json.loads(x.stdout);row.update(check_count=d['check_count'],all_passed=d['all_passed'])\n  if q.parent==s:\n   original=(s/'attempt01'/(name+'.stdout')).read_bytes();old=json.loads(original)\n   row['byte_identical_to_author']=original==x.stdout\n   if name=='test_memory_and_parts.py':\n    assert set(old)==set(d) and all(old[k]==d[k] for k in old if k!='checks')\n    assert len(old['checks'])==len(d['checks'])==65 and len({v['name']for v in d['checks']})==65\n    assert sorted(old['checks'],key=lambda v:v['name'])==sorted(d['checks'],key=lambda v:v['name'])\n   else:assert original==x.stdout\n   row['all_case_values_match_author']=True\n else:row['error_tail']=x.stderr.decode()[-1200:]\n rows.append(row)\nreport={'source_packet_files':len(m['files']),'source_dependencies':len(m['source_dependencies']),'results':rows,'all_passed':all(x['exit_code']==0 and x['all_passed']for x in rows),'actual_controls_read':False,'proof_acceptance':False,'full_port_complete':False}\n(out/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\\n');print(json.dumps(report,sort_keys=True));raise SystemExit(0 if report['all_passed']else 1)\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "tool_result": {
+      "chunk_id": "41c4f3",
+      "wall_time_seconds": 1.001553145,
+      "session_id": 84695,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 84695,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 3000
+      },
+      "tool_result": {
+        "chunk_id": "60b451",
+        "wall_time_seconds": 0.000027574,
+        "exit_code": 0,
+        "original_token_count": 276,
+        "output": "{\"actual_controls_read\": false, \"all_passed\": true, \"full_port_complete\": false, \"proof_acceptance\": false, \"results\": [{\"all_case_values_match_author\": true, \"all_passed\": true, \"byte_identical_to_author\": false, \"check_count\": 65, \"exit_code\": 0, \"name\": \"test_memory_and_parts.py\"}, {\"all_case_values_match_author\": true, \"all_passed\": true, \"byte_identical_to_author\": true, \"check_count\": 36, \"exit_code\": 0, \"name\": \"test_issuance.py\"}, {\"all_case_values_match_author\": true, \"all_passed\": true, \"byte_identical_to_author\": true, \"check_count\": 51, \"exit_code\": 0, \"name\": \"test_portable_reports.py\"}, {\"all_case_values_match_author\": true, \"all_passed\": true, \"byte_identical_to_author\": true, \"check_count\": 36, \"exit_code\": 0, \"name\": \"test_portable_outer.py\"}, {\"all_case_values_match_author\": true, \"all_passed\": true, \"byte_identical_to_author\": true, \"check_count\": 29, \"exit_code\": 0, \"name\": \"test_precommand_controls.py\"}, {\"all_passed\": true, \"check_count\": 37, \"exit_code\": 0, \"name\": \"test_precommand_buffer_authentication.py\"}], \"source_dependencies\": 22, \"source_packet_files\": 34}\n"
+      }
+    }
+  ],
+  "source_only": true,
+  "actual_failure_controls_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

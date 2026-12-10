@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 44, in no
+    try:fn()
+        ^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 100, in <lambda>
+    values=model();mut(values);no(name,lambda values=values:evaluate(values),part)
+                                                            ^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 77, in evaluate
+    return H['later_history'](memory,history_ref,context,L,B['strict_json'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/recovery_operational_v8.py", line 348, in later_history
+    control=later_control_pids(start,outcome,job['control_pids'],earliest,ended,legacy)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/recovery_operational_v8.py", line 300, in later_control_pids
+    need(type(value) is list and all(type(pid) is int and pid>0 and pid in declared for pid in value),
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v8/recovery_operational_v8.py", line 50, in need
+    if not value: raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: known control PID vector omitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 145, in <module>
+    try:tests()
+        ^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 100, in tests
+    values=model();mut(values);no(name,lambda values=values:evaluate(values),part)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v1/history-caps/test_history_caps.py", line 46, in no
+    if part is not None:assert part in str(error),(name,str(error),part)
+                               ^^^^^^^^^^^^^^^^^^
+AssertionError: ('omitted receipt parent', 'known control PID vector omitted', 'known control PID omitted')
