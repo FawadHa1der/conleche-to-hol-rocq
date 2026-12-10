@@ -1,0 +1,38 @@
+[
+  {
+    "end_line": 155,
+    "excerpt": "def mkState (env : Environment) (messages : MessageLog := {}) (opts : Options := {}) : State := {\n  env         := env\n  messages    := messages\n  scopes      := [{ header := \"\", opts }]\n  maxRecDepth := maxRecDepth.get opts\n  -- Outside of declarations, fall back to a module-specific prefix\n  auxDeclNGen := .ofPrefix <| mkPrivateName env .anonymous\n}\n",
+    "excerpt_sha256": "2570ca3a365f842897f988c787b99dae3389c529078f3b8659f87c18604fa7c8",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+    "purpose": "mkState stores supplied options",
+    "sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+    "start_line": 148
+  },
+  {
+    "end_line": 232,
+    "excerpt": "@[always_inline]\ninstance : MonadOptions CommandElabM where\n  getOptions := do pure (\u2190 get).scopes.head!.opts\n",
+    "excerpt_sha256": "6b9b567001962755f902fa5af5dd840da23782af62881242d1316cad01ecde32",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+    "purpose": "getOptions reads scoped state",
+    "sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+    "start_line": 230
+  },
+  {
+    "end_line": 923,
+    "excerpt": "def elabCommandTopLevel (stx : Syntax) : CommandElabM Unit := withRef stx do profileitM Exception \"elaboration\" (\u2190 getOptions) do\n  withReader ({ \u00b7 with suppressElabErrors :=\n    stx.hasMissing && !showPartialSyntaxErrors.get (\u2190 getOptions) }) do\n  -- initialize quotation context using hash of input string\n  let ss? := stx.getSubstring? (withLeading := false) (withTrailing := false)\n  withInitQuotContext (ss?.map (hash \u00b7.toString.trimAscii.copy)) do\n  -- Reset messages and info state, which are both per-command\n  modify fun st => { st with messages := {}, infoState := { enabled := st.infoState.enabled } }\n  try\n    -- We should *not* factor out `elabCommand`'s `withLogging` to here since it would make its error\n    -- recovery more coarse. In particular, if `c` in `set_option ... in $c` fails, the remaining\n    -- `end` command of the `in` macro would be skipped and the option would be leaked to the outside!\n    elabCommand stx\n  finally\n    -- This call could be placed at a prior point in this function except that it\n    -- would then record uses of `#guard_msgs` before that elaborator is run, which\n    -- would increase noise in related tests. Thus all other things being equal, we\n    -- place it here.\n    recordUsedSyntaxKinds stx\n",
+    "excerpt_sha256": "4a5264036f228fbd10822fbe0dbc8b917ba41d8f31d39bcc906c01701b543988",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Elab/Command.lean",
+    "purpose": "top-level execution and option-scope caveat",
+    "sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+    "start_line": 905
+  },
+  {
+    "end_line": 547,
+    "excerpt": "  let setup? \u2190 opts.setupFileName?.mapM ModuleSetup.load\n  let mainModuleName \u2190\n    if let some setup := setup? then\n      pure setup.name\n    else if let some fileName := fileName? then\n      try moduleNameOfFileName fileName opts.rootDir? catch e =>\n        if opts.oleanFileName?.isNone && opts.cFileName?.isNone then\n          pure `_stdin\n        else\n          throw e\n    else\n      pure `_stdin\n  let env? \u2190 Elab.runFrontend contents opts.leanOpts fileName mainModuleName\n    opts.trustLevel opts.oleanFileName? opts.ileanFileName? opts.jsonOutput opts.errorOnKinds\n    #[] opts.printStats setup?\n    (incrSaveFileName? := opts.incrSaveFileName?)\n    (incrLoadFileName? := opts.incrLoadFileName?)\n",
+    "excerpt_sha256": "572d5feb730523e227b1b6e0e4dab0bccf198b5dd9f76a7d3c7450c2d777f7c7",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/selected-nightly/Lean/Shell.lean",
+    "purpose": "setup load only when named; frontend options",
+    "sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+    "start_line": 531
+  }
+]

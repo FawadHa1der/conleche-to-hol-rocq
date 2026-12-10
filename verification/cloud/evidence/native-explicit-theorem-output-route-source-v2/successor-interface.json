@@ -1,0 +1,109 @@
+{
+  "acceptance": {
+    "actual_Lean_execution": false,
+    "full_port_complete": false,
+    "implementation_authorized": false,
+    "original_D_satisfied": false,
+    "proof_acceptance": false,
+    "runtime_acceptance": false
+  },
+  "actual_bindings": {
+    "CLI_command": null,
+    "OS_stream_correspondence": null,
+    "collector_ack": null,
+    "completed_report": null,
+    "current_provider": null,
+    "effective_option": null,
+    "nonce": null,
+    "observed_stderr": null,
+    "observed_stdout": null,
+    "run_contract": null
+  },
+  "collection_policy": {
+    "M1_consumer_with_relabelled_ACK_allowed": false,
+    "complete_both_streams_and_EOF_required": true,
+    "explicit_terminal_collection_required": true,
+    "extra_bytes_refused": true,
+    "flush_is_not_EOF_or_terminal_collection": true,
+    "new_consumer_and_collector_review_required": true,
+    "payload_extraction_filtering_stream_swapping_or_fallback_allowed": false,
+    "resource_bounds": null,
+    "retain_original_raw_streams": true,
+    "stdout_required_empty": true,
+    "whole_stderr_is_audit_payload": true
+  },
+  "collector_ack": {
+    "auditChannel": "stderr",
+    "collected": true,
+    "complete": true,
+    "fields": [
+      "schema",
+      "nonce",
+      "runContractSha256",
+      "auditChannel",
+      "stdoutSha256",
+      "stdoutBytes",
+      "stderrSha256",
+      "stderrBytes",
+      "records",
+      "producerExit",
+      "collected",
+      "complete"
+    ],
+    "producerExit": "0",
+    "records_bound_to": "complete raw stderr LF records",
+    "schema": "native_explicit_theorem_stderr_collector_ack_v1",
+    "status": "unimplemented required schema, not an actual ACK",
+    "stderr_fields_describe": "complete actual process stderr bytes",
+    "stdout_fields_describe": "complete actual process stdout bytes"
+  },
+  "invocation": {
+    "additional_cli_argument": "-DstderrAsMessages=false",
+    "effective_option_checked_before_first_audit_write": true,
+    "emitter_dispatch": "existing run_cmd, no new custom command required",
+    "emitter_writes": "IO.getStderr -> FS.Stream.write canonical UTF-8 plus LF; flush after footer",
+    "option_accessor": "Lean.Core.stderrAsMessages",
+    "option_mutation_allowed": false,
+    "registered_option_name": "stderrAsMessages",
+    "required_effective_option": false,
+    "setup_incremental_run_or_plugin_flags_allowed": false,
+    "stream_replacement_allowed": false,
+    "weak_or_duplicate_option_allowed": false
+  },
+  "preserved_requirements": {
+    "CLI_argument_alone_does_not_establish_effective_option": true,
+    "M1_candidate_and_consumer_unchanged": true,
+    "all_ten_compiled_gates_open": true,
+    "current_Lean_stderr_to_external_OS_capture_correspondence_unproved": true,
+    "eleven_imports_unchanged": true,
+    "exact_four_roots_and_kernel_graph_alias_checks_retained": true,
+    "independent_provider_contract_and_collector_authentication_required": true,
+    "protected_tree_and_initializer_observation_required": true,
+    "seven_environment_bindings_unchanged": true
+  },
+  "raw_records": {
+    "all_other_M1_row_and_semantic_requirements_preserved": true,
+    "header_added_fields": {
+      "auditChannel": "stderr",
+      "stderrAsMessages": false
+    },
+    "header_and_footer_schema": "native_explicit_theorem_stderr_audit_raw_v1"
+  },
+  "run_contract": {
+    "M1_fields_removed": [
+      "expectedStderrSha256",
+      "expectedStderrBytes"
+    ],
+    "added_fields": {
+      "auditChannel": "stderr",
+      "expectedStdoutBytes": "0",
+      "expectedStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requiredStderrAsMessages": false
+    },
+    "expected_audit_payload_hash_in_own_contract": null,
+    "remaining_M1_fields_preserved": true,
+    "schema": "native_explicit_theorem_stderr_run_contract_v1"
+  },
+  "schema": "native_explicit_theorem_output_route_interface_proposal_v2",
+  "selected_route": "complete_raw_stderr_with_false_effective_stderrAsMessages"
+}
