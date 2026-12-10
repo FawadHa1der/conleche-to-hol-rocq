@@ -1390,3 +1390,43 @@ progress. The new recovery certificate must retain the ordered actual jobs
 82422, 52489 and 11972 plus every later actual job. No completed HOL audit retry,
 new compiler/kernel acceptance, or recovered original 42729 terminal is claimed.
 Accepted HOL replay remains 242 and full_port_complete=false.
+
+### 2026-12-10: preservation accepted, recovery metadata refusal retained
+
+Independent actual preservation review bff3c04a checked 888 finite input pins,
+both explicitly collected archive jobs, the original failed audit82422, complete
+reports and ordered portable-part bytes. Root acceptance 06df4332 accepts only
+byte/metadata preservation and portability. It grants no proof, original-session
+recovery, auditor or compiler admission. Commit f2eac2b5 retains this review and
+acceptance. Original42729 still has no collected terminal or reobserved parent exit.
+
+The source-reviewed reconnect assembler retains exactly the three actual later
+jobs82422,52489,11972 and requires all233 group identities plus14 known control
+PIDs. Metadata-only observer session85269 was explicitly collected exit1, before
+creating its new observation directory or issuing any certificate. The exact
+failure was `SHA256 required`: V3 preparer's control closure reached the inert
+portable outer root-disposition template and tried to interpret its
+`OUTER_PEER_REVIEW_SHA256` placeholder as an actual checked-file hash. The old
+template, preparer and failed observer bytes remain unchanged. Commit06ea51d4
+preserves the derivation source, reviews and exact failed tool collection. A
+strict exact-path/exact-hash opaque-template successor is under review; generic
+placeholder hashes or relaxed real evidence maps are not permitted.
+
+Commit c2ce547c adds seven source-reviewed literal scratch-reset Rocq modules,
+their 35 proof scripts, preserved drafts, independent source/transcription checks
+and portable index. They cover19 scratch tables, ordinary/wrap epoch behavior,
+the saved PT0 tail, exact memory framing and guarded actual finite-fuel invocation.
+These modules have not been compiled or kernel checked. Physical name-store,
+nDropScratch, persistent-pool/string-slice and full NameWF correspondence remain
+open.
+
+The pure E7 provider-plan V1 has192 passing author checks but independent review
+found an oversized derived candidate-path case, so source acceptance is pending
+an additive correction. It authenticates no actual provider, artifact decoder,
+environment, IR or runtime. The completed-audit post-validator V2 corrects an
+admission-map subset check and the guard's legitimate zero-tree snapshot; its
+independent source review and concrete finite capture helper remain in progress.
+The694 recovery compiler gate is source work only and has not been activated.
+No proof/archive job ran during these metadata/source actions. Accepted HOL
+replay remains242, no new compiler/kernel acceptance is claimed, and
+full_port_complete=false.
