@@ -1,0 +1,21 @@
+{
+  "schema": "hol_remaining100_success_portable_independent_actual_tool_collection_v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python -I -B -c 'import hashlib,sys; from pathlib import Path; p=Path(sys.argv[1]); b=p.read_bytes(); assert hashlib.sha256(b).hexdigest()==sys.argv[2]; sys.argv=[str(p),*sys.argv[3:]]; exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-independent-actual-procedure-v1/review-actual.py 8f88c923ff87149c6a7a65b3aa951b6c03972815b69421568c97ea51dad9f54b authorized-session87689",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 10000,
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "858d3e",
+    "wall_time_seconds": 1.052537526,
+    "exit_code": 0,
+    "original_token_count": 83,
+    "output": "{\"captured_files\":35,\"checks\":92,\"error\":null,\"full_port_complete\":false,\"proof_acceptance\":false,\"review\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-independent-actual-v1/review.json\",\"sha256\":\"20b46e79913bee202c1a5b3fed3d9bd20f3e7e9caf03e8a6e1668535c3bbfbcc\",\"status\":\"passed\"}\n"
+  },
+  "metadata_readback_only": true,
+  "archive_parser_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

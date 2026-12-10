@@ -9,7 +9,8 @@ The actual independent decoder session87689 collected exit0 and verified all1645
 members (642351669 payload bytes), full tar metadata/padding and the single gzip
 envelope. Root's separate metadata review verifies complete tool collection,
 receipt/resource/output evidence, all raw part hashes and ordered concatenation.
-Independent actual output review remains pending at this checkpoint.
+Independent actual output review passed92 checks; root confirmation is
+`../../hol-remaining100-success-portable-root-confirmation-v1.json`.
 
 This archive deliberately excludes the old failed-auditor whole archive and its
 redundant three parts. Its explicit external legacy dependency is retained in

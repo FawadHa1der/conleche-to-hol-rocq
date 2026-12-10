@@ -14,9 +14,10 @@ The full retained-byte validator, independent actual review and final
 `cloud/hol-linux-math-prefix342-root-acceptance-v1.json`.
 Original session42729's transport remains lost; the new auditor's terminal was
 explicitly collected. This does not accept the historical446 registry, later
-HOL stages, compiler admission, or the full port. Whole-producer portable
-preservation and the remaining definition-level correspondences and recursive
-audits remain open. Historical endpoint counters below retain their original
+HOL stages, compiler admission, or the full port. Selected whole-producer portable
+preservation is confirmed in `cloud/hol-remaining100-success-portable-root-confirmation-v1.json`,
+with its explicit old failed-auditor parts dependency. Definition-level
+correspondences and recursive audits remain open. Historical endpoint counters below retain their original
 scope. `full_port_complete=false`.
 
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.

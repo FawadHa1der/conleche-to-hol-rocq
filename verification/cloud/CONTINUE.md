@@ -37,10 +37,15 @@ archive72360 has now collected exit0 after auditor98727, preserving1645 members
 in150222118 bytes (root metadata reviewd17be4d5). Its consumed one-shot
 admission must not be reused. Independent decoder87689 has now collected exit0,
 verified all1645 members and produced three portable parts. Root metadata and
-ordered reconstruction review7c2c34f3 passed; independent actual output review
-remains pending. The new historical union is236 leaders/20 controls. The earlier
+ordered reconstruction review7c2c34f3 and independent actual review85bdfd55
+passed. Root confirmation2b2a2e77 accepts this selected portable preservation
+with the explicit old failed-auditor three-part dependency, whose bytes were
+rehash-verified. Standalone full prior evidence closure remains false. The new historical union is236 leaders/20 controls. The earlier
 precommand activation refusal804e7a is preserved separately and spawned no job.
-Both consumed decoder/archive activations must remain immutable. Any
+Both consumed decoder/archive activations must remain immutable.
+V8 finite byte selection is in progress; a fixed Python executable alias exposed
+a pure snapshot-adapter mismatch. Preserve the source counterexample and repair
+that adapter without changing the V6/V8 predicates or canonical input-map rules. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and
