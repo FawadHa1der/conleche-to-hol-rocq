@@ -28,8 +28,9 @@ reset correspondence source; all23 new proof scripts remain uncompiled.
 Earlier reset execution, slot and pool source reviews are separate. The next
 two typed/denotation and promotion-reset compositions are source work only.
 
-Immediate work is whole successful HOL producer/auditor portable preservation
-and concrete694 recovery scheduling through source-cleared V8. Frozen V7 is
+Selected HOL producer/auditor portable preservation is complete within its
+stated dependency scope. Immediate work is concrete694 recovery scheduling
+through a reviewed additive V9 dispatch successor. Frozen V7 is
 blocked by a preserved receipt-parent omission; root V8 review51d1bbab closes
 that source defect only. Typed reset/promotion-reset source reviewc4a7d08e
 adds two uncompiled composition scripts. Actual
@@ -56,7 +57,15 @@ unchanged full V3 preparation, both complete physical passes and final identitie
 passed. Root actual acceptance dc76e7ea and commit48b1fe16 retain the exact
 2834-entry prepared map (including generated history),236 leaders and20 controls.
 Fresh process absence, independent actual boundary review and one-shot compiler
-admission remain pending; no gate is issued. Any
+admission remain pending; no gate is issued. Source-only witness1134da44
+subsequently showed that the actual V8 outer rejects the required historical
+Python alias against its canonical-only input map. Root rejection8a135b1c
+(`persistent-string-promotion-recovery-root-dispatch-source-rejection-v8.json`)
+blocks V8 actual dispatch while preserving the successful pure-preparation
+evidence. An additive V9 outer/guard and V4 materializer must exercise the same
+fixed-alias closure function, retain all physical Snapshot observations and
+canonical input rules, and use a new exclusive prepared-history generation.
+Do not issue the prepared V8 scan or gate. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and

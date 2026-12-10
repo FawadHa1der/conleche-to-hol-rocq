@@ -1760,3 +1760,17 @@ reread or current process absence. Commit48b1fe16 preserves all actual evidence.
 Final absence, independent boundary review and source-reviewed exclusive gate
 materialization remain pending. No compiler gate, new mathematical acceptance
 or full-port completion is claimed.
+
+### 2026-12-10: Hold actual V8 dispatch on a source counterexample
+
+Independent witness1134da44 uses the unchanged real Snapshot with a fictional
+symlink: native receipt normalization passes, but the exact V8 outer closure
+rejects its retained lexical key against the canonical gate map. Adding the
+alias violates unchanged V8 Inputs. No actual interpreter payload, guard,
+outer, scan or proof job was inspected/executed for the witness. Root8a135b1c
+blocks actual V8 dispatch; commit172bba50 preserves the finding, and8b4cc11b
+preserves the independent report and held final-boundary source fixtures.
+Successful preparation77953 remains accepted for its exact pure-preparation
+and physical-capture scope. An additive V9/V4 successor will share the closure
+check while retaining canonical pins and real physical observations. No limits,
+proof requirements, mathematical counters or full-port flags are weakened.

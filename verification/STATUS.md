@@ -29,6 +29,9 @@ both complete physical passes and final identity checks. Root acceptance is
 `cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v1.json`.
 Fresh absence, independent boundary review and compiler admission remain pending;
 no compiler gate or new mathematical proof acceptance is claimed.
+Actual V8 dispatch is now source-blocked by a reproduced Python-alias closure
+mismatch. Root rejection8a135b1c preserves the successful pure preparation while
+an additive dispatch/materializer successor is reviewed; no scan or gate ran.
 
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.
 
