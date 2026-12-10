@@ -1507,3 +1507,20 @@ without rewriting historical endpoint counts. No proof/archive job has run
 since auditor98727; subsequent preservation/compiler work needs its separately
 reviewed serial boundary. The694 V7 implementation and new full-NameStores
 source candidate are still under source review. full_port_complete=false.
+
+### 2026-12-10: full physical NameStores reset source reviewed
+
+Root source review3ac7651d checks714 source/control files and accepts only the
+three uncompiled NameControl/PersistentTables/NameStores modules and their23
+proof scripts as source candidates. Independent review128ddd33 rechecked711
+frozen members, reproduced964 author cases and passed430 bounded groups. The
+statements preserve the complete existing physical NameStores relation through
+literal successful zero reset and the exact nStoreGraph(nDropScratch) projection,
+without strengthening initial NameStores or supplying a postcondition callback.
+They retain complete persistent tables/records/hashes/maps, empty scratch tables,
+all three zero counts, flag and epoch bounds. CTL62 access comes from successful
+execution; optional PoolOK/NameStringSlices retain their existing premises.
+No tactic/kernel result, actual success, Nat/word injectivity, NWF/denotation,
+generated lookup or full-port acceptance follows. Two small typed/denotation
+and actual promotion-reset composition modules are being prepared separately.
+full_port_complete=false.
