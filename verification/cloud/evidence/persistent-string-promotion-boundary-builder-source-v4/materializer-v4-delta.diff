@@ -1,0 +1,224 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v3/materialize_boundary.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v4/materialize_boundary.py
+@@ -1,9 +1,9 @@
+-"""Pure finite V8 boundary materialization. No filesystem, clock or process I/O.
++"""Pure finite V9 boundary materialization. No filesystem, clock or process I/O.
+ 
+ The caller supplies a complete explicit byte map and actual root-owned metadata.
+ No actual gate is issued by importing this source. Canonical source/leaf identity,
+ fresh scans, resources, independent review and dispatch remain separate runtime
+-obligations of the already reviewed V8 guard/outer and root procedure.
++obligations of the already reviewed V9 guard/outer and root procedure.
+ """
+ import ast
+ import base64
+@@ -18,16 +18,17 @@
+ ROOT='/workspace/conleche-to-hol-rocq'
+ CLOUD=ROOT+'/verification/cloud'
+ E=CLOUD+'/evidence'
+-OUTPUT=E+'/persistent-string-promotion-boundary-bindings-v8'
++OUTPUT=E+'/persistent-string-promotion-boundary-bindings-v9'
+ HISTORY_PATH=OUTPUT+'/post-disposition-history.json'
+ GATE_PATH=OUTPUT+'/root-one-shot-gate.json'
+ SOURCES={
+- 'plan':(CLOUD+'/persistent-string-promotion-launcher-candidate-v8.json','9bb68ebb603d93eaadebe1cb4c3ae7f4e996cbb89add10adff0863ee64e0645e'),
+- 'guard':(E+'/run-persistent-string-promotion-guard-v8.py','616c17459a62591ea81744115d01c20561ad0ea1bc41264abf94a2236fd20c6b'),
+- 'outer':(E+'/launch-persistent-string-promotion-actual-v8.py','8618c9df51015b1215d8d374a443c88be3937d981ea8123d6562c7b98ecffcc1'),
+- 'helper':(E+'/persistent-string-promotion-recovery-gate-source-v8/recovery_operational_v8.py','bf174f0efc624744185db32f75a1abc375f6d8d6386eec45a5123e1ed75a4204'),
+- 'source_root':(CLOUD+'/persistent-string-promotion-recovery-root-source-review-v8.json','51d1bbabe78b622821f8bcbfb7c52722229951f74ffae8905b4684d8cd6b092b'),
+- 'source_peer':(CLOUD+'/persistent-string-promotion-recovery-independent-source-review-v8.json','3bf72e1d27e121a99942716351c1d6684e07853d96098689c0fddbd480e71d54'),
++ 'plan':(CLOUD+'/persistent-string-promotion-launcher-candidate-v9.json','831a1f7c4a006b1d4154106467646d20b210e4f4c0cf235d60b64c6640296a4a'),
++ 'guard':(E+'/run-persistent-string-promotion-guard-v9.py','bd1b969ba85194df0a5438fa0d7ac7d62ada4ec83686f38e2dbb946b3b13823e'),
++ 'outer':(E+'/launch-persistent-string-promotion-actual-v9.py','c56b5ef1ceab031936659f1c95c5d086150a3127f5d7303032e373a3fcfa9a6f'),
++ 'helper':(E+'/persistent-string-promotion-recovery-gate-source-v9/recovery_operational_v9.py','bf174f0efc624744185db32f75a1abc375f6d8d6386eec45a5123e1ed75a4204'),
++ 'source_root':(CLOUD+'/persistent-string-promotion-recovery-root-source-review-v9.json','4b4fbed3d5112f7c5b28fb9c6124b870a65fb4f5a8ce51a25eefea6c56f5cd37'),
++ 'source_peer':(CLOUD+'/persistent-string-promotion-recovery-independent-source-review-v9.json','35dcf1c5ce537f1e9f600a16f345a8e1cc69153596fb9fb0a29116e235f2bbe2'),
++ 'observed_input_closure':(E+'/persistent-string-promotion-recovery-gate-source-v9/observed_input_closure.py','912b12de6cd7595fb7b3c96dadee84cb2991206c6abceb1e3b986e59732ae9d9'),
+  'legacy':(E+'/launch-persistent-string-promotion-actual-v6.py','15c8c5b4d9881ca6c3dbc00edd88b71ef993608a48a97ad8e7101fb19a6afc42'),
+  'post':(E+'/hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py','35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3'),
+  'peer':(E+'/hol-remaining100-completed-audit-post-capture-source-v2/actual-peer-contract.py','cecc6f5d7411360bbdab66878b6b3ecdc483088f4e403e5a49352f283bcea6d3'),
+@@ -118,45 +119,57 @@
+   return {'path':HISTORY_PATH,'sha256':h}
+ 
+ class RetainedSnapshot:
+- """Snapshot-shaped access to authenticated bytes; no physical path observation.
+-
+- Canonical labels retain the V2 adapter behavior. Only the fixed legacy python3
+- label maps to the canonical pinned Python buffer. The shared files map records
+- lexical reads; it is an authenticated-byte observation, not a filesystem claim.
+- No alias is inserted into Memory.pins, buffers or inputs. The actual V8 runtime
+- must separately observe physical alias resolution, identities and fresh state.
++ """Independent lexical retained-byte observations; no physical path observation.
++
++ Memory authenticates canonical supplied buffers. This separate files dict
++ records only explicit completed snapshot reads under their lexical labels.
++ bind authenticates its permitted label but does not manufacture a file read.
++ Canonical Python must be explicitly read before the shared V9 alias closure.
+  """
+  PYTHON_ALIAS='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3'
+- def __init__(self,memory):self.memory=memory;self.files=memory.files
+- def _alias_bytes(self,expected=None,observe=True):
+-  require(expected is None or type(expected)is str and expected==PYTHON_SHA,'exact legacy Python alias expected digest')
+-  require(self.memory.pins.get(PYTHON)==PYTHON_SHA,'canonical pinned Python buffer required for legacy alias')
+-  raw=self.memory.read(PYTHON,PYTHON_SHA)
+-  require(type(raw)is bytes and digest(raw)==PYTHON_SHA,'canonical Python buffer differs for legacy alias')
+-  if observe:
+-   require(self.files.get(self.PYTHON_ALIAS,PYTHON_SHA)==PYTHON_SHA,'legacy Python alias observation differs')
+-   self.files[self.PYTHON_ALIAS]=PYTHON_SHA
+-  return raw
+- def bind(self,p):
++ def __init__(self,memory):self.memory=memory;self.files={}
++ def _bytes(self,p,expected=None):
+   p=str(p)
+   if p==self.PYTHON_ALIAS:
+-   self._alias_bytes(observe=False);return Path(p),Path(PYTHON)
+-  self.memory.file(p);label=Path(p);return label,label
++   require(expected is None or type(expected)is str and expected==PYTHON_SHA,'exact legacy Python alias expected digest')
++   require(self.memory.pins.get(PYTHON)==PYTHON_SHA,'canonical pinned Python buffer required for legacy alias')
++   raw=self.memory.read(PYTHON,PYTHON_SHA);h=PYTHON_SHA
++  else:
++   raw=self.memory.read(p,expected);h=self.memory.pins[p]
++  require(type(raw)is bytes and digest(raw)==h,'retained snapshot buffer differs from canonical pin')
++  return raw,h
++ def _observe(self,p,h):
++  p=str(p);require(p not in self.files or self.files[p]==h,'retained lexical observation differs')
++  self.files[p]=h
++ def bind(self,p):
++  p=str(p);self._bytes(p)
++  return Path(p),Path(PYTHON if p==self.PYTHON_ALIAS else p)
+  def read(self,p,expected=None,retain=True):
+-  if str(p)==self.PYTHON_ALIAS:
+-   raw=self._alias_bytes(expected);return raw if retain else PYTHON_SHA
+-  return self.memory.read(p,expected) if retain else self.memory.file(p,expected)
+- def file(self,p,expected=None):
+-  if str(p)==self.PYTHON_ALIAS:self._alias_bytes(expected);return PYTHON_SHA
+-  return self.memory.file(p,expected)
+- def json(self,p,expected=None):
+-  if str(p)==self.PYTHON_ALIAS:return strict_json(self._alias_bytes(expected))
+-  return self.memory.json(p,expected)
++  raw,h=self._bytes(p,expected);self._observe(p,h);return raw if retain else h
++ def file(self,p,expected=None):return self.read(p,expected,retain=False)
++ def json(self,p,expected=None):return strict_json(self.read(p,expected))
+  def lines(self,p):
+-  raw=self._alias_bytes() if str(p)==self.PYTHON_ALIAS else self.memory.read(p);start=0
++  raw,h=self._bytes(p);start=0
+   while start<len(raw):
+    end=raw.find(b'\n',start);end=len(raw) if end<0 else end+1
+    yield raw[start:end].decode('utf-8');start=end
++  self._observe(p,h)
++
++def prepared_snapshot(memory):
++ """Retrieve the exact completed lexical view carried by this preparation."""
++ snapshot=getattr(memory,'_prepared_snapshot',None)
++ anchor=getattr(memory,'_prepared_snapshot_identity',None)
++ observed=getattr(memory,'_prepared_snapshot_observations',None)
++ require(type(snapshot)is RetainedSnapshot and snapshot.memory is memory and type(snapshot.files)is dict and
++         snapshot.files is not memory.files,'exact independently observed prepared snapshot')
++ require(type(anchor)is tuple and len(anchor)==2 and anchor[0]is snapshot and anchor[1]is snapshot.files,
++         'prepared snapshot object or observation dictionary replaced')
++ require(type(observed)is dict and observed is not snapshot.files and observed is not memory.files and
++         snapshot.files==observed,'prepared lexical observation map changed or copied view replaced')
++ require(snapshot.files.get(PYTHON)==PYTHON_SHA and
++         snapshot.files.get(RetainedSnapshot.PYTHON_ALIAS)==PYTHON_SHA,
++         'prepared view must retain explicit canonical and legacy alias observations')
++ return snapshot
+ 
+ def modules(memory):
+  result={}
+@@ -177,20 +190,34 @@
+  guard_names={'require','strict_json','same_json','v7_bind_base_source_closure'}
+  tree=ast.parse(memory.raw(ref('guard')))
+  nodes=[n for n in tree.body if isinstance(n,ast.Assign)or isinstance(n,ast.FunctionDef)and n.name in guard_names]
+- require({n.name for n in nodes if isinstance(n,ast.FunctionDef)}==guard_names,'fixed pure V8 source-closure functions')
++ require({n.name for n in nodes if isinstance(n,ast.FunctionDef)}==guard_names,'fixed pure V9 source-closure functions')
+  guard={'Path':Path,'hashlib':hashlib,'json':json,'re':re,'math':math}
+- exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned V8 pure source closure>','exec'),guard)
++ exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned V9 pure source closure>','exec'),guard)
++ # Select the exact shared outer predicate; no outer preflight or physical I/O runs.
++ closure_constants={'V9_PYTHON_ALIAS','V9_PYTHON_CANONICAL','V9_PYTHON_SHA'}
++ def closure_nodes(raw):
++  return [n for n in ast.parse(raw).body if
++   isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in closure_constants
++   or isinstance(n,ast.FunctionDef) and n.name=='v9_validate_observed_input_closure']
++ nodes=closure_nodes(memory.raw(ref('outer')));standalone=closure_nodes(memory.raw(ref('observed_input_closure')))
++ require(len(nodes)==4 and {n.targets[0].id for n in nodes if isinstance(n,ast.Assign)}==closure_constants and
++         sum(isinstance(n,ast.FunctionDef) for n in nodes)==1,'exact V9 shared closure selection')
++ require([ast.dump(n,include_attributes=False) for n in nodes]==[ast.dump(n,include_attributes=False) for n in standalone],
++         'shared outer closure differs from reviewed standalone source')
++ exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned V9 observed-input closure>','exec'),legacy)
++ require(legacy['V9_PYTHON_ALIAS']==RetainedSnapshot.PYTHON_ALIAS and legacy['V9_PYTHON_CANONICAL']==PYTHON and
++         legacy['V9_PYTHON_SHA']==PYTHON_SHA,'exact shared closure Python constants')
+  return legacy,guard
+ 
+ def source_closure(memory,plan,guard):
+  root=memory.doc(ref('source_root'));peer=memory.doc(ref('source_peer'))
+- exact(root,'schema issuer recorded_utc source_review_passed blocking_findings checked_files independent_source_review execution_authorization proof_acceptance full_port_complete','V8 root source review')
+- require(root['schema']=='persistent_string_promotion_recovery_root_source_review_v8' and root['issuer']=='root'
+-         and root['source_review_passed']is True and root['blocking_findings']==[] and root['execution_authorization']is False,'V8 source clearance')
+- false(root);false(peer);require(root['independent_source_review']==ref('source_peer'),'V8 source peer binding')
++ exact(root,'schema issuer recorded_utc source_review_passed blocking_findings checked_files independent_source_review execution_authorization proof_acceptance full_port_complete','V9 root source review')
++ require(root['schema']=='persistent_string_promotion_recovery_root_source_review_v9' and root['issuer']=='root'
++         and root['source_review_passed']is True and root['blocking_findings']==[] and root['execution_authorization']is False,'V9 source clearance')
++ false(root);false(peer);require(root['independent_source_review']==ref('source_peer'),'V9 source peer binding')
+  required={**plan['source_inputs'],**{ref(k)['path']:ref(k)['sha256']for k in ('plan','guard','outer','source_peer')},
+            **{str(Path(CLOUD)/(name+'.py')):h for name,h in guard['HELPERS'].items()}}
+- require(type(root['checked_files'])is dict and all(root['checked_files'].get(p)==h for p,h in required.items()),'complete fixed V8 source checked map')
++ require(type(root['checked_files'])is dict and all(root['checked_files'].get(p)==h for p,h in required.items()),'complete fixed V9 source checked map')
+  memory.map(root['checked_files']);memory.map(plan['source_inputs']);memory.file(PYTHON,PYTHON_SHA)
+  guard['v7_bind_base_source_closure'](memory)
+  return root
+@@ -555,15 +582,22 @@
+  require(binding['schema']=='persistent_string_promotion_v8_boundary_bindings_v1' and binding['issuer']=='root','root finite binding declaration')
+  require(binding['all_jobs_since_disposition_listed']is True and binding['all_command_receipts_listed']is True,'root must explicitly list complete serial history')
+  false(binding);utc(binding['recorded_utc'])
+- memory=Memory(binding['input_refs'],buffers);checked=modules(memory);h=checked['recovery']
+- plan=memory.doc(ref('plan'));require(plan['schema']=='persistent_string_promotion_recovery_source_plan_v8','fixed V8 source plan')
++ memory=Memory(binding['input_refs'],buffers);snapshot=RetainedSnapshot(memory)
++ # Mirror the actual outer's explicit canonical interpreter observation before imports.
++ snapshot.file(PYTHON,PYTHON_SHA)
++ checked=modules(memory);h=checked['recovery']
++ plan=memory.doc(ref('plan'));require(plan['schema']=='persistent_string_promotion_recovery_source_plan_v9','fixed V9 source plan')
+  require(len(plan['actual_anchors'])==18 and all(v is None for v in plan['actual_anchors'].values()),'source anchors remain inert')
+  for k in ('ready','execution_authorization','compiler_launch_authorized','proof_acceptance','full_port_complete'):require(plan[k]is False,'source plan grants no authority')
+  legacy,guard=retained_pure_functions(memory,checked['post']);root=source_closure(memory,plan,guard)
+  require(utc(root['recorded_utc'])<=utc(binding['recorded_utc']),'binding predates source clearance')
+  precommand_failure(memory,binding['post_disposition_jobs'],binding['recorded_utc'])
+- base=memory.doc(plan['base_plan']);memory.map(base['source_pins']);snapshot=RetainedSnapshot(memory)
++ base=memory.doc(plan['base_plan']);memory.map(base['source_pins'])
++ # Replay explicit completed reads of the authenticated preimport/source inputs.
++ # This is not constructor auto-population and does not copy Memory.files.
++ for path,(pinned_sha,_) in tuple(memory.inputs.items()):snapshot.file(path,pinned_sha)
+  legacy['verify_recipe'](snapshot,base);previous=legacy['predecessors'](snapshot,base)
++ legacy['v9_validate_observed_input_closure'](snapshot,GATE_PATH,memory.pins)
+  inputs=h['Inputs'](snapshot,memory,memory.pins,checked['post']['strict_json']);inputs.all();h['source_reviews'](inputs)
+  context=h['bundle_checks'](inputs,binding['auditor_bundle'],checked,legacy,previous)
+  history={'schema':'persistent_string_promotion_post_disposition_history_v7','issuer':'root','recorded_utc':binding['recorded_utc'],
+@@ -577,6 +611,10 @@
+   'complete_input_refs':dict(memory.pins),'leaders':leaders,'required_absent_pids':pids,
+   'latest_history_utc':last.isoformat(),'post_disposition_sessions':sessions,'archive_representation':representation,
+   'physical_identity_or_current_absence_observed':False,'gate_issued':False,'compiler_launch_authorized':False,**FALSE}
++ memory._prepared_snapshot=snapshot
++ memory._prepared_snapshot_identity=(snapshot,snapshot.files)
++ memory._prepared_snapshot_observations=dict(snapshot.files)
++ prepared_snapshot(memory)
+  return result,memory,checked,legacy,plan,base,previous
+ 
+ def materialize(binding,buffers,issuance):
+@@ -586,6 +624,7 @@
+          and issuance['one_shot']is True and issuance['serial_slot_assigned']is True,'separate explicit root one-shot issuance')
+  false(issuance);utc(issuance['issued_utc'])
+  prepared,memory,checked,legacy,plan,base,previous=prepare(binding,buffers)
++ snapshot=prepared_snapshot(memory)
+  for key in ('fresh_root_absence','independent_boundary_review'):memory.raw(issuance[key])
+  gate={'schema':'persistent_string_promotion_root_recovery_one_shot_schedule_v7','issuer':'root','issued_utc':issuance['issued_utc'],
+   'one_shot':True,'serial_slot_assigned':True,'all_intervening_jobs_listed':True,'all_command_receipts_listed':True,
+@@ -596,7 +635,8 @@
+   'input_refs':dict(memory.pins),'auditor_bundle':binding['auditor_bundle'],'post_disposition_history':prepared['history_ref'],
+   'fresh_root_absence':issuance['fresh_root_absence'],'independent_boundary_review':issuance['independent_boundary_review'],**FALSE}
+  raw=encode(gate);gate_ref={'path':GATE_PATH,'sha256':digest(raw)}
+- result=checked['recovery']['validate'](RetainedSnapshot(memory),memory,gate,gate_ref,plan,base,previous,legacy,checked)
++ legacy['v9_validate_observed_input_closure'](snapshot,GATE_PATH,gate['input_refs'])
++ result=checked['recovery']['validate'](snapshot,memory,gate,gate_ref,plan,base,previous,legacy,checked)
+  return {'schema':'persistent_string_promotion_v8_materialized_boundary_v1','gate':gate,'gate_ref':gate_ref,
+   'history':prepared['history'],'history_ref':prepared['history_ref'],'checked_boundary':result,
+   'guard_source':ref('guard'),'guard_arguments':[GATE_PATH,gate_ref['sha256']],

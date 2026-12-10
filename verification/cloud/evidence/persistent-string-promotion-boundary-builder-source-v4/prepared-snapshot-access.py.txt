@@ -1,0 +1,15 @@
+def prepared_snapshot(memory):
+ """Retrieve the exact completed lexical view carried by this preparation."""
+ snapshot=getattr(memory,'_prepared_snapshot',None)
+ anchor=getattr(memory,'_prepared_snapshot_identity',None)
+ observed=getattr(memory,'_prepared_snapshot_observations',None)
+ require(type(snapshot)is RetainedSnapshot and snapshot.memory is memory and type(snapshot.files)is dict and
+         snapshot.files is not memory.files,'exact independently observed prepared snapshot')
+ require(type(anchor)is tuple and len(anchor)==2 and anchor[0]is snapshot and anchor[1]is snapshot.files,
+         'prepared snapshot object or observation dictionary replaced')
+ require(type(observed)is dict and observed is not snapshot.files and observed is not memory.files and
+         snapshot.files==observed,'prepared lexical observation map changed or copied view replaced')
+ require(snapshot.files.get(PYTHON)==PYTHON_SHA and
+         snapshot.files.get(RetainedSnapshot.PYTHON_ALIAS)==PYTHON_SHA,
+         'prepared view must retain explicit canonical and legacy alias observations')
+ return snapshot

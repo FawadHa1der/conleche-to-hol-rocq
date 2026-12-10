@@ -1,0 +1,38 @@
+{
+  "schema": "persistent_string_promotion_v4_independent_prototype_reproduction_v1",
+  "copy": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v4');p=h/'test-observation-prototype.py';b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='4b774a6f7ef8f1375b3297b17c7fcc96d71b8ee61a6a4a80f7bf4962ddafc06c'\nout=Path('verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v4');out.mkdir(exist_ok=False)\ns=b.decode();old=\"(P/'observation-prototype-results.json')\";assert s.count(old)==1;target=str((out/'observation-prototype-reproduction-results.json').resolve());(out/'test-observation-prototype-reproduction.py').write_text(s.replace(old,'Path('+repr(target)+')'))\nprint({'original_test_sha256':hashlib.sha256(b).hexdigest(),'reproduction_source_sha256':hashlib.sha256((out/'test-observation-prototype-reproduction.py').read_bytes()).hexdigest(),'only_output_expression_changed':True})\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "644cc3",
+      "wall_time_seconds": 0.000048529,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{'original_test_sha256': '4b774a6f7ef8f1375b3297b17c7fcc96d71b8ee61a6a4a80f7bf4962ddafc06c', 'reproduction_source_sha256': 'cf2ec9332e3238c2557a7e4373fa4f57484b2bf00017d61c29f5b2dbcbba9cff', 'only_output_expression_changed': True}\n"
+    }
+  },
+  "reproduction": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v4/test-observation-prototype-reproduction.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 2500,
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "bee78a",
+      "wall_time_seconds": 1.000414271,
+      "exit_code": 0,
+      "original_token_count": 51,
+      "output": "{\"counts\": {\"positive\": 35, \"refusal\": 39}, \"full_port_complete\": false, \"full_prepare_or_materialize_executed\": false, \"only_fictional_true_hash_buffers\": true, \"proof_acceptance\": false, \"total\": 74}\n"
+    }
+  },
+  "source_only": true,
+  "full_production_prepare_or_materialize_claimed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

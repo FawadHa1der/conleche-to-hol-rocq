@@ -1,0 +1,36 @@
+class RetainedSnapshot:
+ """Independent lexical retained-byte observations; no physical path observation.
+
+ Memory authenticates canonical supplied buffers. This separate files dict
+ records only explicit completed snapshot reads under their lexical labels.
+ bind authenticates its permitted label but does not manufacture a file read.
+ Canonical Python must be explicitly read before the shared V9 alias closure.
+ """
+ PYTHON_ALIAS='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3'
+ def __init__(self,memory):self.memory=memory;self.files={}
+ def _bytes(self,p,expected=None):
+  p=str(p)
+  if p==self.PYTHON_ALIAS:
+   require(expected is None or type(expected)is str and expected==PYTHON_SHA,'exact legacy Python alias expected digest')
+   require(self.memory.pins.get(PYTHON)==PYTHON_SHA,'canonical pinned Python buffer required for legacy alias')
+   raw=self.memory.read(PYTHON,PYTHON_SHA);h=PYTHON_SHA
+  else:
+   raw=self.memory.read(p,expected);h=self.memory.pins[p]
+  require(type(raw)is bytes and digest(raw)==h,'retained snapshot buffer differs from canonical pin')
+  return raw,h
+ def _observe(self,p,h):
+  p=str(p);require(p not in self.files or self.files[p]==h,'retained lexical observation differs')
+  self.files[p]=h
+ def bind(self,p):
+  p=str(p);self._bytes(p)
+  return Path(p),Path(PYTHON if p==self.PYTHON_ALIAS else p)
+ def read(self,p,expected=None,retain=True):
+  raw,h=self._bytes(p,expected);self._observe(p,h);return raw if retain else h
+ def file(self,p,expected=None):return self.read(p,expected,retain=False)
+ def json(self,p,expected=None):return strict_json(self.read(p,expected))
+ def lines(self,p):
+  raw,h=self._bytes(p);start=0
+  while start<len(raw):
+   end=raw.find(b'\n',start);end=len(raw) if end<0 else end+1
+   yield raw[start:end].decode('utf-8');start=end
+  self._observe(p,h)
