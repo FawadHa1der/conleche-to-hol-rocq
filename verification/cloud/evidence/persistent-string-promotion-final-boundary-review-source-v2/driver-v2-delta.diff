@@ -1,0 +1,112 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v1/review.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v2/review.py
+@@ -15,25 +15,26 @@
+ import traceback
+ 
+ ROOT=Path('/workspace/conleche-to-hol-rocq');C=ROOT/'verification/cloud';E=C/'evidence'
+-HERE=E/'persistent-string-promotion-final-boundary-review-source-v1'
+-SELF=HERE/'review.py';CAPSULE=C/'persistent-string-promotion-final-boundary-review-root-capsule-v1.json'
+-ROOT_REVIEW=C/'persistent-string-promotion-final-boundary-review-root-source-review-v1.json'
++HERE=E/'persistent-string-promotion-final-boundary-review-source-v2'
++SELF=HERE/'review.py';CAPSULE=C/'persistent-string-promotion-final-boundary-review-root-capsule-v2.json'
++ROOT_REVIEW=C/'persistent-string-promotion-final-boundary-review-root-source-review-v2.json'
+ OUT=E/'persistent-string-promotion-final-boundary-review-v1'
+ REPORT=OUT/'independent-final-boundary-review.json'
+-GATE=E/'persistent-string-promotion-boundary-bindings-v8/root-one-shot-gate.json'
++GATE=E/'persistent-string-promotion-boundary-bindings-v9/root-one-shot-gate.json'
+ REVIEWER='v8_materializer_peer'
+ OUTER=E/'hol-remaining100-success-portable-outer-source-v2/launcher.py'
+ OUTER_SHA='cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780'
+ SOURCES={
+  'outer':(OUTER,OUTER_SHA),
+- 'capture':(HERE/'canonical_capture.py','c2554ee9dc33e1b367f7f2820c0a5ce18e638a730c4076b2c9e657147119a5eb'),
+- 'builder':(E/'persistent-string-promotion-boundary-builder-source-v3/materialize_boundary.py','723bfaff98e69a26868b438e960b925df6a47ed51a9cb2a2d91befb5a963ab4f'),
++ 'capture':(E/'persistent-string-promotion-final-boundary-review-source-v1/canonical_capture.py','c2554ee9dc33e1b367f7f2820c0a5ce18e638a730c4076b2c9e657147119a5eb'),
++ 'builder':(E/'persistent-string-promotion-boundary-builder-source-v4/materialize_boundary.py','b8613cf43381e69ba0f5823055a0fdcdca0e9d2831ac9e7a1fd205c6c032bcd5'),
+  'post':(E/'hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py','35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3'),
+- 'collector':(E/'persistent-string-promotion-final-absence-source-v2/collector.py','423b0228894163350559e8e8160626582ed82ccd6caeae52696c9f31e00559ac'),
+- 'scan_template':(E/'persistent-string-promotion-final-absence-source-v2/command-template.json','deb3d6ecd0fcd315f878ca82da035735312042560e5be15939ddd4aa3d5c1c4b'),
+- 'preparation':(E/'persistent-string-promotion-boundary-preparation-source-v2/prepare.py','abe2a23f09e92eaec8ee745ecf2c07c2040fde81b517ea5c5b389df86595149e'),
+- 'preparation_template':(E/'persistent-string-promotion-boundary-preparation-source-v2/command-template.json','c91ed3c5c1d4d03373195e6d8fca79a5d19cedce9649bd1086a60dd3789311f7'),
+- 'preparation_contract':(E/'persistent-string-promotion-boundary-preparation-source-v2/terminal-collection-contract.json','35c76c8471cfb9307dfc4a3982e9f2a281f3adb667648be8cbd705e3a3582550'),
++ 'collector':(E/'persistent-string-promotion-final-absence-source-v3/collector.py','79a99e9ce7cc32608148042bb069d8728119a59d1dae9741115fdbab8b954f8a'),
++ 'scan_template':(E/'persistent-string-promotion-final-absence-source-v3/command-template.json','01b20f032c563d03e0a675ca71b4c87f8073fbb4bac2f1fcc41431424fbc6233'),
++ 'preparation':(E/'persistent-string-promotion-boundary-preparation-source-v3/prepare.py','b12244a4741754dbd3a8951d2af63b61f8b56832c55fb5428c16041f1ebc5046'),
++ 'preparation_template':(E/'persistent-string-promotion-boundary-preparation-source-v3/command-template.json','800e4bd4fd323bfe2be03d92981bac261e23dc9c08bb39066bd6790cdea0573e'),
++ 'preparation_contract':(E/'persistent-string-promotion-boundary-preparation-source-v3/terminal-collection-contract.json','7ca8b1b0a4a246c52149ea3ef760fe4819d61bb0cfab296a69b3b76a717d1bb2'),
++ 'preparation_acceptance_contract':(E/'persistent-string-promotion-boundary-preparation-acceptance-contract-v2.json','e03211469f1867136416b8c34121bf646e30f855683bf9e50700a3939da5f37e'),
+  'preparation_clarification':(E/'persistent-string-promotion-boundary-preparation-source-clarification-v1.json','f16935c5e1c4d0d365116e60874370fa9d10f1d7b3d3c19e4beaa2ec0ec75b7f'),
+ }
+ BOOTSTRAP_SOURCES={
+@@ -42,9 +43,13 @@
+  str(C/'linux_job.py'):'d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6',
+ }
+ REQUIRED_CONTROL_PINS={
++ str(C/'persistent-string-promotion-boundary-builder-root-source-review-v4.json'):'d657df551550ef62c3e70bd04081f4b465ae93f7394028297e53042bd76f3fec',
++ str(C/'persistent-string-promotion-final-absence-root-source-review-v3.json'):'5a9b2aa7f464d79128a2d0b7310e96b2bd1cbf6b571e33994423dd5b32a5dd3c',
+  str(C/'persistent-string-promotion-boundary-preparation-failure-root-disposition-v1.json'):'bfedf2af899c9d79dc4b191d7ef55a047ada027b71b98bf22caa7702b39130b4',
+  str(C/'persistent-string-promotion-boundary-preparation-root-actual-acceptance-v1.json'):'dc76e7eabb2e5d3db4bfa6b3785992f388366ebdb96f297dd9fbfb4031a53e80',
+ }
++ROOT_PREPARATION_ACCEPTANCE=C/'persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json'
++PREPARATION_ACCEPTANCE_FIELDS='schema issuer recorded_utc checked_files preparation_result history tool_terminal_collection actual_tool_session actual_tool_terminal_collected actual_tool_terminal_exit_code actual_full_preparation_accepted exact_reviewed_dispatch_and_full_collection_verified both_complete_input_pass_journals_verified input_count input_bytes_per_pass complete_input_count_with_history independent_actual_boundary_review_accepted independent_physical_reread_performed_by_root_metadata_helper current_process_absence_observed ordinary_proof_or_audit_command_job_created gate_issued compiler_launch_authorized proof_acceptance full_port_complete'
+ CAPSULE_FIELDS='schema issuer recorded_utc source root_source_review input_refs original_binding original_preparation preparation_collection preparation_outcome scan_activation scan_collection scan_outcome scan_raw final_absence all_relevant_controls_listed no_intervening_command_jobs actual_review_authorized proof_acceptance full_port_complete'
+ SCAN_SCHEMA='persistent_string_promotion_final_absence_actual_tool_terminal_collection_v1'
+ SCAN_OUTCOME_FIELDS='schema issuer started_utc finished_utc source root_activation prepared_result status raw_scan_available raw_scan files absence_validated actual_preparation_revalidated command_child_spawned compiler_launch_authorized proof_acceptance full_port_complete error traceback'
+@@ -105,6 +110,7 @@
+         value=b['descriptor'](capsule[name]);need(pins.get(value['path'])==value['sha256'],'missing exact capsule anchor '+name)
+     for p,d in SOURCES.values():need(pins.get(str(p))==d,'missing fixed review dependency '+str(p))
+     for p,d in {**BOOTSTRAP_SOURCES,**REQUIRED_CONTROL_PINS}.items():need(pins.get(p)==d,'missing exact required source/control '+p)
++    need(str(ROOT_PREPARATION_ACCEPTANCE)in pins,'future exact root preparation acceptance must be capsule-bound')
+     pins[str(CAPSULE)]=capsule_sha
+     need(len(pins)<8192,'one input slot must remain for the future peer report')
+     return pins
+@@ -136,7 +142,30 @@
+         exact(value,'mode dev ino nlink','root ancestor identity')
+         for k,v in value.items():integer(v,'root ancestor '+k)
+         need(stat.S_ISDIR(value['mode']),'root ancestor directory')
+-    if inventory is not None:need(inventory=={'path':path,'expected_sha256':digest,'identity':identity,'ancestors':ancestors},'root read differs from captured inventory')
++    if inventory is not None:need(encode(inventory)==encode({'path':path,'expected_sha256':digest,'identity':identity,'ancestors':ancestors}),'root read differs from captured inventory')
++
++def verify_preparation_acceptance(capsule,original,collection,retained,modules):
++    """Authenticate the exact future root acceptance through the existing capsule map."""
++    value=retained.at(ROOT_PREPARATION_ACCEPTANCE);p=modules['preparation'];same=modules['post']['same']
++    exact(value,PREPARATION_ACCEPTANCE_FIELDS,'root actual preparation acceptance v2')
++    need(value['schema']=='persistent_string_promotion_boundary_preparation_root_actual_acceptance_v2'and value['issuer']=='root','exact root actual preparation acceptance schema')
++    for k in ('actual_tool_terminal_collected','actual_full_preparation_accepted','exact_reviewed_dispatch_and_full_collection_verified','both_complete_input_pass_journals_verified'):
++        need(value[k]is True,'complete root preparation assertion '+k)
++    for k in ('independent_actual_boundary_review_accepted','independent_physical_reread_performed_by_root_metadata_helper','current_process_absence_observed','ordinary_proof_or_audit_command_job_created','gate_issued','compiler_launch_authorized','proof_acceptance','full_port_complete'):
++        need(value[k]is False,'limited root preparation acceptance scope '+k)
++    need(type(value['actual_tool_terminal_exit_code'])is int and value['actual_tool_terminal_exit_code']==0,'actual accepted primitive exit zero')
++    session=value['actual_tool_session'];need(session is None or(type(session)is int and session>0),'actual accepted synchronous or positive primitive session')
++    need(same(session,collection['session_id']),'accepted session must equal independently verified actual collection')
++    expected={'preparation_result':capsule['original_preparation'],'history':original['history_ref'],'tool_terminal_collection':capsule['preparation_collection']}
++    need(type(value['checked_files'])is dict and all(retained.pins.get(path)==digest for path,digest in value['checked_files'].items()),'complete root acceptance evidence map must be retained')
++    for key,descriptor in expected.items():
++        need(same(value[key],descriptor)and value['checked_files'].get(descriptor['path'])==descriptor['sha256'],'accepted exact preparation anchor '+key)
++        retained.raw(descriptor)
++    need(len(original['complete_input_refs'])==p['EXPECTED_FILES']+1,'accepted preparation adds exactly one generated history entry')
++    for key,count in [('input_count',p['EXPECTED_FILES']),('input_bytes_per_pass',p['EXPECTED_BYTES']),('complete_input_count_with_history',p['EXPECTED_FILES']+1)]:
++        need(integer(value[key],key)==count,'root acceptance exact verified census '+key)
++    need(p['utc_time'](collection['recorded_utc'])<=p['utc_time'](value['recorded_utc'])<=p['utc_time'](capsule['recorded_utc']),'root acceptance follows actual preparation terminal and precedes capsule')
++    return value
+ 
+ def verify_preparation(capsule,retained,modules,identities):
+     p=modules['preparation'];post=modules['post'];contract=modules['preparation_contract']
+@@ -188,6 +217,7 @@
+     metadata=retained.doc(files['metadata_capture']);expected=[source_ref('preparation'),request_ref,request['runner_root_source_review'],request['materializer_root_source_review'],capsule['original_binding'],source_ref('builder')]
+     need(type(metadata)is list and len(metadata)==len(expected),'complete preparation metadata read sequence')
+     for row,value in zip(metadata,expected):observation(row,value['path'],value['sha256'],retained.buffers,p)
++    verify_preparation_acceptance(capsule,original,collection,retained,modules)
+     return binding,original,collection
+ 
+ def replay_preparation(binding,original,retained,modules):
+@@ -229,7 +259,8 @@
+         need(same(h['parse_fresh_proc_stat'](str(row['pid']),row['raw_stat']),row),'strict fresh raw stat reparse')
+     expected={**raw,'schema':collector['ABSENCE_SCHEMA'],'issuer':'root','leaders':prepared['leaders'],'required_absent_pids':prepared['required_absent_pids'],'proof_acceptance':False,'full_port_complete':False}
+     need(same(absence,expected),'exact full thirteen-field absence projection')
+-    times=[activation['issued_utc'],outcome['started_utc'],raw['started_utc'],raw['finished_utc'],outcome['finished_utc'],collection['recorded_utc'],capsule['recorded_utc'],observed_utc]
++    acceptance=retained.at(ROOT_PREPARATION_ACCEPTANCE)
++    times=[acceptance['recorded_utc'],activation['issued_utc'],outcome['started_utc'],raw['started_utc'],raw['finished_utc'],outcome['finished_utc'],collection['recorded_utc'],capsule['recorded_utc'],observed_utc]
+     need(all(recovery['utc'](a)<=recovery['utc'](b)for a,b in zip(times,times[1:])),'complete scan and independent observation chronology')
+     recovery['validate_absence'](absence,prepared['leaders'],prepared['required_absent_pids'],recovery['utc'](prepared['latest_history_utc']),recovery['utc'](observed_utc),legacy,collector['ABSENCE_SCHEMA'])
+     return absence

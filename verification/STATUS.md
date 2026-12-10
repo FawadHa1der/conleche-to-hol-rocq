@@ -25,8 +25,10 @@ exit0: full reviewed V4 preparation and both complete physical read passes over
 2988 files/1343321300 bytes passed, with all final identities checked. Root
 acceptance `cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json`
 (`d36fbb63`) binds the complete actual tool collection and journals. V9 dispatch
-and V4 materializer source are cleared; fresh absence, independent actual
-boundary review and compiler admission remain pending. No gate or new
+and V4 materializer source are cleared. Fresh actual scan e14972 passed with
+236 groups and20 controls absent; root e50428d8 verified its complete terminal
+and strict raw projection. Independent actual boundary review and compiler
+admission remain pending. No gate or new
 mathematical acceptance is claimed.
 
 Earlier actual capture4053 authenticated

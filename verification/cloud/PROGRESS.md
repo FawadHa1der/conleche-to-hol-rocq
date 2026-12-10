@@ -1801,3 +1801,17 @@ the Cloud reconnection. Branch tracking is configured. Source reviews and
 capture progress do not advance mathematical endpoint counters. The final
 absence, independent actual boundary, one-shot gate and694 replay remain ahead;
 `full_port_complete=false`.
+
+### 2026-12-10: Verify the fresh final absence observation
+
+CollectorV3 actuale14972 returned synchronously with exit0, nullsession and no
+polls. Its complete11-field collection9c9e1326 preserves the actual return.
+All236 groups and20 controls were absent across93 strict raw observations;
+no members, errors or disappeared entries occurred. Root metadata review
+e50428d8 independently validates the reviewed dispatch, exact retained stdout,
+raw stat reparsing, unchanged full absence predicates and chronology. Projection
+f7f61436 is a point-in-time observation, with no new scan performed by the root
+metadata helper. Commit5621b5c5 preserves this and is pushed to GitHub. Writer
+source rootd0f572f4 is cleared in commitcdecc831; no actual gate exists. Final
+independent retained-byte boundary review and694 dispatch remain pending.
+`full_port_complete=false`.

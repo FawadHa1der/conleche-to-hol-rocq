@@ -18,7 +18,10 @@ final identity checks. Root acceptance `d36fbb63` is
 `persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json`.
 Use only the new `boundary-bindings-v9` result/history for the next boundary.
 The earlier failed capture and V8 dispatch rejection remain preserved. Fresh
-absence, independent actual boundary review and compiler admission remain
+absence now passed: synchronous actual `e14972` exited0 with236 groups and20
+controls absent,93 strict observations and no errors/disappeared entries. Root
+`e50428d8` accepts its complete terminal and projection; commit `5621b5c5` is
+pushed. Independent actual boundary review and compiler admission remain
 pending; no gate or new mathematical acceptance is claimed. The user now
 authorizes periodic commits and pushes to `complete-upstream-port`; GitHub was
 verified at `c82ab8e2` before this newer capture checkpoint. No force-push is needed.
