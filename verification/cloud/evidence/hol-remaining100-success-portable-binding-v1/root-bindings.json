@@ -1,0 +1,60 @@
+{
+  "archive": {
+    "bytes": 150222118,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/whole-successful-producer-and-auditor.tar.gz",
+    "sha256": "d15b190d7c044fce204a8f98098e54c5a2d188a3f89912294ac73a829f993308"
+  },
+  "compiler_launch_authorized": false,
+  "full_port_complete": false,
+  "inventory_after": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/inventory-after.json",
+    "sha256": "15de6b66d26565e9d512139d926b6d171c37777beb3d03c0784063c9f8799f9f"
+  },
+  "inventory_before": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/inventory-before.json",
+    "sha256": "15de6b66d26565e9d512139d926b6d171c37777beb3d03c0784063c9f8799f9f"
+  },
+  "issuer": "root",
+  "outer_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/launcher.py",
+    "d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949",
+    "d855a64849aa0e4280fecb3ebdb19d8458505ec44909d82154b9881e42c69949",
+    "f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26"
+  ],
+  "outer_outcome": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/outer-outcome.json",
+    "sha256": "f624f5037b26ecc627780623c6ada8197ea0c9005626dd3ab562f433781e5a85"
+  },
+  "outer_transcript": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/runner-combined-output.bin",
+    "sha256": "6a9c74a0d4681827611b57707c3179aa4c434cc00e6891b0b47580ec271535af"
+  },
+  "producer_manifest": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/archive-manifest.json",
+    "sha256": "4f4a68b50ce85093d1b0b03f9b179d32e934850388de91e1eab919be11e650b2"
+  },
+  "producer_receipt": {
+    "path": "/workspace/.proof-native/hol-remaining100-success-preservation-jobs-v1/20261210T183825-f20deeea39714eb5b272bd0fe4151d71/receipt.json",
+    "sha256": "319cf5b82c5e44c9f7fad518db0c5891ba6c9cef2d07cad0f6c225e059eb0fd7"
+  },
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-10T19:07:16.918577+00:00",
+  "root_activation": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-preservation-outer-root-disposition-v2.json",
+    "sha256": "f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26"
+  },
+  "root_observation": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-root-launch-v1/root-evidence-observation.json",
+    "sha256": "d17be4d59ae88488fadf51bd6865ce332081f605a54c3785e600f81f6865de19"
+  },
+  "schema": "hol_remaining100_success_portable_root_bindings_v1",
+  "tool_collection": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-root-launch-v1/tool-terminal-collection.json",
+    "sha256": "274ba3eccf730be2a8c4431dd514e1129543f3a10a53d7c91a5f9ecedb3ff588"
+  }
+}

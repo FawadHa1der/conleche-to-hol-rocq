@@ -1,0 +1,85 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-source-v1/worker.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-source-v2/worker.py
+@@ -166,7 +166,7 @@
+ MANIFEST_SCOPE='Byte preservation of full original producer directories, successful auditor and selected reviewed controls; prior failed-generation payload is an explicit separately retained dependency.'
+ 
+ ROOT=Path('/workspace/conleche-to-hol-rocq'); C=ROOT/'verification/cloud'; E=C/'evidence'
+-HERE=E/'hol-remaining100-success-portable-source-v1'; SELF=HERE/'worker.py'
++HERE=E/'hol-remaining100-success-portable-source-v2'; SELF=HERE/'worker.py'
+ BINDING=E/'hol-remaining100-success-portable-binding-v1/root-bindings.json'
+ PRESERVED=E/'hol-remaining100-success-preserved-v1'; ARCHIVE=PRESERVED/'whole-successful-producer-and-auditor.tar.gz'
+ OUT=E/'hol-remaining100-success-portable-parts-v1'
+@@ -288,6 +288,52 @@
+     timestamp(manifest['recorded_utc']);need(manifest['scope']==MANIFEST_SCOPE,'exact source-produced scope')
+     return total
+ 
++def require(value, message):
++    if not value:
++        raise ValueError(message)
++
++def integer(value, name, positive=False):
++    require(type(value) is int and value >= (1 if positive else 0), 'invalid integer ' + name)
++    return value
++
++def leader(value):
++    require(type(value) is dict and set(value) == {'pid', 'pgrp', 'ppid', 'start_ticks', 'rss_bytes', 'state'}, 'leader shape')
++    for key in ('pid', 'pgrp', 'start_ticks'):
++        integer(value[key], key, True)
++    for key in ('ppid', 'rss_bytes'):
++        integer(value[key], key)
++    require(value['pid'] == value['pgrp'] and type(value['state']) is str and (len(value['state']) == 1) and (value['state'] in 'RSDZTWtXxKWPI'), 'leader group/state')
++    return value
++
++def parse_fresh_proc_stat(name, raw):
++    """Pure Linux stat decoder; comm may contain spaces, newlines or ')'."""
++    require(type(name) is str and re.fullmatch('[1-9][0-9]*', name) is not None, 'noncanonical process entry PID')
++    require(type(raw) is str, 'raw stat must be text')
++    payload = raw[:-1] if raw.endswith('\n') else raw
++    header, separator, tail = payload.rpartition(') ')
++    require(bool(separator), 'missing stat comm delimiter')
++    raw_pid, opening, comm = header.partition(' (')
++    require(bool(opening) and raw_pid == name, 'raw stat PID differs from process entry')
++    fields = tail.split(' ')
++    require(len(fields) >= 50, 'incomplete Linux stat fields')
++    require(len(fields[0]) == 1 and fields[0] in 'RSDZTtXxKWPI', 'invalid Linux process state')
++    require(all((re.fullmatch('-?[0-9]+', token) is not None for token in fields[1:])), 'invalid numeric Linux stat field')
++    values = [int(token) for token in fields[1:]]
++    require(all((values[index] >= 0 for index in (0, 1, 2, 18))), 'negative ppid/pgrp/session/start_ticks')
++    return {'pid': int(name), 'pgrp': values[1], 'start_ticks': values[18], 'state': fields[0], 'raw_stat': raw}
++
++def validate_control_identity(identity,pid,parent=None):
++    need(type(identity)is dict and set(identity)=={'pid','ppid','pgrp','session','start_ticks','state','raw_stat'},'closed control identity')
++    positive(pid)
++    for key in ('pid','ppid','pgrp','session','start_ticks'):positive(identity[key])
++    raw=identity['raw_stat'];need(type(raw)is str and '\x00'not in raw,'complete raw control stat')
++    parsed=parse_fresh_proc_stat(str(pid),raw)
++    fields=(raw[:-1] if raw.endswith('\n') else raw).rpartition(') ')[2].split(' ')
++    need(len(fields)==50,'exact Linux stat field count')
++    parsed.update(ppid=int(fields[1]),session=int(fields[3]))
++    need(same(identity,parsed) and (parent is None or identity['ppid']==positive(parent)),'exact primitive/raw control aliases and parent')
++    return identity
++
+ def validate_terminal(binding,values,raw,recipe,functions):
+     outcome=values['outer_outcome'];receipt=values['producer_receipt'];collection=values['tool_collection']
+     validate_collection(collection,binding['outer_argv'],outcome,functions)
+@@ -324,16 +370,10 @@
+     launcher=positive(outcome['launcher_pid']);runner=positive(outcome['runner_pid'])
+     need(launcher!=runner and same(outcome['control_pids'],[launcher,runner]),'complete distinct producer controls')
+     for key,pid,parent in [('launcher_identity',launcher,None),('runner_identity',runner,launcher)]:
+-        identity=outcome[key];positive(identity['pid']);positive(identity['ppid']);positive(identity['start_ticks'])
+-        need(identity['pid']==pid and (parent is None or identity['ppid']==parent),'producer control parent chain')
+-        rawstat=identity['raw_stat'];suffix=rawstat.rstrip('\n').rpartition(') ')[2].split(' ')
+-        need(type(rawstat)is str and len(suffix)==50 and int(rawstat.partition(' ')[0])==pid
+-             and int(suffix[1])==identity['ppid'] and int(suffix[2])==identity['pgrp'] and int(suffix[19])==identity['start_ticks']
+-             and suffix[0]==identity['state'],'raw producer control identity')
+-    leader=receipt['leader'];need(type(leader)is dict and set(leader)=={'pid','pgrp','ppid','start_ticks','rss_bytes','state'},'closed receipt leader')
+-    for key in ('pid','pgrp','ppid','start_ticks'):positive(leader[key])
+-    need(type(leader['rss_bytes'])is int and leader['rss_bytes']>=0 and type(leader['state'])is str and len(leader['state'])==1,'strict receipt state/resource fields')
+-    need(leader['pid']==leader['pgrp'] and leader['ppid']==runner,'receipt parent is recorded runner')
++        validate_control_identity(outcome[key],pid,parent)
++    receipt_leader=leader(receipt['leader'])
++    need(receipt_leader['ppid']==runner,'receipt parent is recorded runner')
++
+ 
+ def recombine(parts,expected_total,expected_sha):
+     sizes=part_sizes(expected_total);need(type(parts)is list and len(parts)==len(sizes),'exact dynamic part count')

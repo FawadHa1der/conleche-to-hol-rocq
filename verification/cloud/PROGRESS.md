@@ -1670,3 +1670,33 @@ to235 leaders/18 controls. It explicitly makes no fresh-absence claim. Decoder
 V1 is source-blocked by malformed fictional raw process identities; an additive
 strict successor is being reviewed before any actual decoder admission. No
 additional proof/archive job has run since72360. full_port_complete=false.
+
+### 2026-12-10: strict decoder V2 source and concrete bindings reviewed
+
+Root source reviewc3cab13c rehashed72 source/control files and clears only
+strict decoderV2 worker7168d600 and pure factory19d21ec0. Independent review
+bd705e20 reproduced272 author cases and passed52 full-terminal identity cases;
+27 earlier synthetic archive cases remain covered by15 unchanged byte helpers.
+Frozen V1 still has three malformed fictional identity counterexamples and is
+not cleared. V2 copies four exact strict guard functions, adds a seven-field
+identity validator, and conserves26 other worker functions plus the pure recipe
+API. All failed/superseded source and review transport history are retained.
+
+Root materialization54c6ac collected exit0 without any decoder/archive job.
+The exact17-field bindingb83f0f36 and20-input concrete recipe4993ae0a bind the
+actual archive metadata. Reviewed pure terminal and inventory predicates pass
+on the actual retained data. Expected parts are50331648,50331648,49558822 bytes;
+expected decoded payload is642351669 bytes across1645 members. Observation
+e4a494d2 and full tool collection retain this data preparation. The separate
+outer still needs final source/peer/root review and fresh admission. No actual
+decoder, new live absence or compiler launch has occurred.
+
+Cloud briefly reported starting, then ready. Read-only reconnect checks found
+HEAD4bd6c574 and all selected source/metadata/archive hashes intact; no decoder
+job or output directory existed. No actual command was interrupted. Lost
+subagent workers were restarted from their preserved source drafts.
+full_port_complete=false.
+
+Formatting checks retain literal whitespace in frozen unified-diff evidence
+and the two frozen decoder workers' final blank line. Other staged source and
+metadata passes git diff --check; no immutable byte was rewritten.
