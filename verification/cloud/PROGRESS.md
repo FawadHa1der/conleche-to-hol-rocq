@@ -1815,3 +1815,22 @@ metadata helper. Commit5621b5c5 preserves this and is pushed to GitHub. Writer
 source rootd0f572f4 is cleared in commitcdecc831; no actual gate exists. Final
 independent retained-byte boundary review and694 dispatch remain pending.
 `full_port_complete=false`.
+
+### 2026-12-10: Launch the reviewed actual694 recovery
+
+Independent review82696/startddaef6/terminal48bee4 exited0. Both full reads
+covered3388 inputs/1362319917 bytes; full V4 preparation and actual preparation/
+scan terminals passed. Root terminal acceptancebe154f3a verifies full11
+collection22070205 and complete physical/output metadata; exact19 report079db31d
+remains limited to the serial boundary. Commit5dc5981e is pushed.
+
+Actual writer23137/startb1ed2e/terminal8c74e9 exited0. Both3389-input passes
+covered1362970169 bytes; full V4 prepare/materialize passed and old history
+remained unchanged. Root post verifier5e82f1 exited0 and issued acceptance12ec886c
+after full terminal/journal/gate validation. Gate307a4139 was then dispatched
+through the exact reviewed V9 guard within the existing120-second window.
+Actual compiler session35992/startba9796 is running; marker667/694 has been
+observed. This passes the previous614-module compilation stopping point but
+does not yet accept the build, recursive kernel audit or full port. Preserve
+all actual start/poll/terminal returns in the existing gate-materialization
+root-launch-v1 directory; no terminal or proof acceptance is claimed yet.

@@ -6,6 +6,12 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+The reviewed actual694 Rocq recovery is in progress in session35992. The full
+independent boundary and one-shot gate materialization passed; marker667/694
+was observed. This is compilation progress, with terminal and recursive kernel
+audit acceptance still pending. Existing mathematical endpoint counts below
+are unchanged; `full_port_complete=false`.
+
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the
 100-source extension, all106 command receipts and516 exact new closed exports.

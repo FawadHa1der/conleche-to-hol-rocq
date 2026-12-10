@@ -10,6 +10,17 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+The actual694 recovery is now running in tool session35992 (startba9796), through
+the reviewed V9 guard and the exclusive V4 build/log/evidence destinations.
+Module667/694 was observed; terminal and recursive audit acceptance are pending.
+Independent boundary82696 passed both3388-input reads and full preparation;
+rootbe154f3a accepted its actual terminal. Writer23137 passed both3389-input
+reads and full materialization, root12ec886c accepted its actual terminal,
+and gate307a4139 was dispatched within120 seconds. Do not reuse this consumed
+gate or launch another real proof/audit job concurrently. Collect every poll
+and terminal in the existing gate-materialization-root-launch-v1 directory.
+Keep mathematical acceptance and full_port_complete false until actual audits.
+
 Latest checkpoint: V9 dispatch and V4 materializer source are root-cleared
 (`4b4fbed3` and `d657df55`). The new finite selection and capture source are
 cleared in commit `d3e75e8e`. Actual capture `49016` collected exit0 and completed
