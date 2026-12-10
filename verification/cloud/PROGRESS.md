@@ -1859,3 +1859,16 @@ The root clarification helper's separate nonexistent generated-path check
 failed after saving the correction; that failure is retained, and a separate
 source-review helper2074bb passed. No mathematical counters advanced and
 `full_port_complete=false`. Periodic normal GitHub pushes remain authorized.
+
+### 2026-12-10: Clear additive HOL stage2 artifact observer source
+
+ObserverV2 bd9240c0 closes the preserved V1 review's three source blockers:
+unchecked ancestor metadata traversal, double-leading-slash forbidden-root
+bypass, and child descriptor cleanup after parent-close failure. The author41
+cases and14 independent cases passed; independent review8ca024d9 and root
+review4bf6d871 authenticate the source packets. Root checked47 source/evidence
+files and conservation of complete before/after maps, limits and closed CLI.
+No production artifact observation or ordinary proof job ran. Actual catalog,
+activation, native origin, metadata/clock producers, runtime capture and terminal
+remain separate; all proof/full-port flags remain false. Original rejected V1
+source, negative review and frozen73/152/265 packets remain unchanged.

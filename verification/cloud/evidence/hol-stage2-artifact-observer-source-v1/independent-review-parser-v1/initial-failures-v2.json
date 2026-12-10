@@ -1,0 +1,39 @@
+{
+  "actual_resource_or_proof_access": false,
+  "errors": [],
+  "execution_authorized": false,
+  "failure_families": [
+    "forbidden-double-leading-slash-catalog",
+    "unchecked-ancestor-alias-metadata",
+    "directory-fd-close-handoff"
+  ],
+  "failures": [
+    {
+      "test": "test_double_leading_slash_forbidden_catalog_is_refused_without_io (<run_path>.MemoryReview.test_double_leading_slash_forbidden_catalog_is_refused_without_io) (root='//proc')",
+      "trace": "Traceback (most recent call last):\n  File \"verification/cloud/evidence/hol-stage2-artifact-observer-source-v1/independent-review-parser-v1/test_observer_independent_initial_v2.py\", line 112, in test_double_leading_slash_forbidden_catalog_is_refused_without_io\n    with self.subTest(root=root),self.assertRaises(ValueError):\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n"
+    },
+    {
+      "test": "test_double_leading_slash_forbidden_catalog_is_refused_without_io (<run_path>.MemoryReview.test_double_leading_slash_forbidden_catalog_is_refused_without_io) (root='//sys')",
+      "trace": "Traceback (most recent call last):\n  File \"verification/cloud/evidence/hol-stage2-artifact-observer-source-v1/independent-review-parser-v1/test_observer_independent_initial_v2.py\", line 112, in test_double_leading_slash_forbidden_catalog_is_refused_without_io\n    with self.subTest(root=root),self.assertRaises(ValueError):\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n"
+    },
+    {
+      "test": "test_double_leading_slash_forbidden_catalog_is_refused_without_io (<run_path>.MemoryReview.test_double_leading_slash_forbidden_catalog_is_refused_without_io) (root='//dev')",
+      "trace": "Traceback (most recent call last):\n  File \"verification/cloud/evidence/hol-stage2-artifact-observer-source-v1/independent-review-parser-v1/test_observer_independent_initial_v2.py\", line 112, in test_double_leading_slash_forbidden_catalog_is_refused_without_io\n    with self.subTest(root=root),self.assertRaises(ValueError):\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n"
+    },
+    {
+      "test": "test_forbidden_ancestor_alias_must_refuse_before_target_metadata (<run_path>.MemoryReview.test_forbidden_ancestor_alias_must_refuse_before_target_metadata)",
+      "trace": "Traceback (most recent call last):\n  File \"verification/cloud/evidence/hol-stage2-artifact-observer-source-v1/independent-review-parser-v1/test_observer_independent_initial_v2.py\", line 107, in test_forbidden_ancestor_alias_must_refuse_before_target_metadata\n    self.assertEqual(touched,[],'forbidden target touched through unchecked ancestor alias')\nAssertionError: Lists differ: [('/sample/alias/fictional-entry', '/proc/fictional-entry')] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n('/sample/alias/fictional-entry', '/proc/fictional-entry')\n\n- [('/sample/alias/fictional-entry', '/proc/fictional-entry')]\n+ [] : forbidden target touched through unchecked ancestor alias\n"
+    },
+    {
+      "test": "test_handoff_close_error_does_not_leak_child_descriptor (<run_path>.OwnedFilesystemReview.test_handoff_close_error_does_not_leak_child_descriptor)",
+      "trace": "Traceback (most recent call last):\n  File \"verification/cloud/evidence/hol-stage2-artifact-observer-source-v1/independent-review-parser-v1/test_observer_independent_initial_v2.py\", line 157, in test_handoff_close_error_does_not_leak_child_descriptor\n    self.assertFalse(self.guard.fds,'anchored child leaked when prior directory close raised')\nAssertionError: {4: '/tmp/hol-observer-independent-fiction-p50vw8or/sub'} is not false : anchored child leaked when prior directory close raised\n"
+    }
+  ],
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "ready": false,
+  "schema": "independent_artifact_observer_initial_failures_v2",
+  "source_sha256": "fec9467d620ba754e253fa1b0adfae7c496eb057c38771a8c131ba4efcd85aff",
+  "temporary_descriptors_and_files_cleaned": true,
+  "tests": 9
+}
