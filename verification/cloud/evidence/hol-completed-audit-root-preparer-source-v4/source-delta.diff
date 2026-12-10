@@ -1,0 +1,45 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/prepare-hol-completed-audit-root-v3.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/prepare-hol-completed-audit-root-v4.py
+@@ -1,4 +1,4 @@
+-"""Unexecuted source proposal: finite V3 preparation, never a job launcher.
++"""Unexecuted source proposal: finite V4 source-input preparation, never a job launcher.
+ 
+ verify authenticates metadata and derives the complete old/later leader union.
+ activate observes fresh resources/processes and writes an inert exact request.
+@@ -18,8 +18,8 @@
+ 
+ ROOT = Path('/workspace/conleche-to-hol-rocq')
+ CLOUD = ROOT / 'verification/cloud'
+-SELF = CLOUD / 'evidence/prepare-hol-completed-audit-root-v3.py'
+-SELF_LOADER = CLOUD / 'evidence/prepare-hol-completed-audit-root-v3-loader.py'
++SELF = CLOUD / 'evidence/prepare-hol-completed-audit-root-v4.py'
++SELF_LOADER = CLOUD / 'evidence/prepare-hol-completed-audit-root-v4-loader.py'
+ OUT = CLOUD / 'evidence/hol-remaining100-completed-audit-activation-v3'
+ GUARD = CLOUD / 'evidence/guard-hol-remaining100-completed-audit-v3.py'
+ GUARD_SHA = '78662532b88691c4624dbd4f79e421cf3078fb819d2d102100dd5e5a4738d902'
+@@ -35,6 +35,10 @@
+ FAILED_RECEIPT = {'path': '/workspace/.proof-native/hol-remaining100-completed-audit-jobs-v2/20261210T145512-ecd6e02c54944364a6dca4eba4f90fd4/receipt.json',
+                   'sha256': 'bb57155e92d574ea272015e2c90c6578989f5ab3f095dff1a4854f1a50e87f97'}
+ POLICY = {'timeout_seconds': 3600, 'rss_cap_bytes': 2147483648, 'reserve_bytes': 7516192768, 'sampling_seconds': 0.1}
++
++# Exact, individually reviewed inert source bytes; never runtime/review records.
++# Each document is retained/hash-checked before this table suppresses expansion.
++OPAQUE_RETAINED_SOURCE = {'/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-outer-source-v1/root-disposition-template.json': {'schema': 'hol_completed_audit_failure_preservation_outer_root_disposition_v1', 'sha256': '959de89c9953802fc465bd0cd244f0b99a619fce88f9b93d667e4e73e8ef4d8a'}, '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-source-v1/freeze.json': {'schema': 'hol_completed_audit_failure_preservation_source_freeze_v1', 'sha256': 'f6cc550706041d0d28f7bf058240629e003b4f8b058874cfde63a2b52d2c8d46'}, '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-failure-preservation-source-v1/manifest.json': {'schema': 'hol_completed_audit_failure_preservation_source_manifest_v1', 'sha256': 'aa8420cf9126c0775c6aef43137a7aeb40e2e85a3c06a4adba7ed189fb0268c8'}, '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-portable-source-v1/root-disposition-template.json': {'schema': 'hol_completed_audit_portable_outer_root_disposition_v1', 'sha256': 'f4bfa26dd3e4a2fc7708d2dcd240adda15ff9a7c5b3ebdde01998e11368f71c1'}, '/workspace/conleche-to-hol-rocq/verification/cloud/hol-completed-audit-failure-preservation-source-v1.json': {'schema': 'hol_completed_audit_failure_preservation_source_candidate_v1', 'sha256': 'bb8eda533c3d546b53d966314fb6e40cf18f35269706760172157b6f6ad47115'}, '/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-completed-audit-source-candidate-v2.json': {'schema': 'hol_remaining100_completed_audit_source_candidate_v2', 'sha256': '1cae377acb21351f8b5881487b2121e10c165512cea3f21c59a6e9bf22d8c312'}}
+ 
+ 
+ def require(value, message):
+@@ -250,6 +254,14 @@
+         # Only explicitly reached repository control JSON is decoded further.
+         if path.suffix == '.json' and path.is_relative_to(CLOUD):
+             control = snapshot.document(value)
++            opaque = OPAQUE_RETAINED_SOURCE.get(value['path'])
++            if opaque is not None:
++                require(value['sha256'] == opaque['sha256'], 'exact inert source hash differs')
++                require(type(control) is dict and control.get('schema') == opaque['schema'],
++                        'exact inert source schema differs')
++                continue
++            require(value['sha256'] not in {item['sha256'] for item in OPAQUE_RETAINED_SOURCE.values()},
++                    'exact inert source path differs')
+             nested_control_maps(snapshot, control)
+             queue.extend(nested_refs(control))
+     return {'later_job_count': len(jobs), 'later_receipt_count': sum(len(job['receipt_refs']) for job in jobs),
