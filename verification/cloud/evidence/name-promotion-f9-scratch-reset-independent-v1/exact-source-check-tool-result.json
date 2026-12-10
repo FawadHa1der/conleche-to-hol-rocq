@@ -1,0 +1,29 @@
+{
+  "schema": "f9_independent_source_check_tool_result_v1",
+  "invocation": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/name-promotion-f9-scratch-reset-independent-v1/check_recon.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2500
+    },
+    "tool_result": {
+      "chunk_id": "c237f4",
+      "wall_time_seconds": 0.250207421,
+      "exit_code": 0,
+      "original_token_count": 87,
+      "output": "{\"result\": \"d9f1b1deb83a7086c5aaff3ad1b16e5e2362aec751e9b6ab086b1c191774e001\", \"input_pins\": \"569f5221b9c2fe68e3d42a2ec8f2da288a5540e9a701dd1d21cd568a40b79891\", \"checked_repository_files\": 60, \"author_pins\": 47, \"spans\": 74, \"upstream_copies\": 9, \"matched_old_sources\": 13, \"pure_boundary_cases\": 32, \"mismatches\": [], \"full_port_complete\": false}\n"
+    }
+  },
+  "earlier_read_only_lookup_diagnostic": {
+    "chunk_id": "b6917a",
+    "exit_code": 1,
+    "operation": "Read author packet metadata using an assumed source-freeze.json basename",
+    "diagnostic": "FileNotFoundError: author packet uses freeze.json, not source-freeze.json.",
+    "resolution": "Read the observed freeze.json path; no checker or proof failure, file mutation, or freeze rerun occurred."
+  },
+  "actual_compiler_or_kernel_execution": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
