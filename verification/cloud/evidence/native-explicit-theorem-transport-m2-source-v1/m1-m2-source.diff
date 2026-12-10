@@ -1,0 +1,163 @@
+--- frozen_M1
++++ additive_M2
+@@ -1,14 +1,14 @@
+-"""Pure closed-stream consistency checker; no IO, Lean execution or acceptance.
++"""Pure M2 stderr consistency checker; no IO, Lean execution or acceptance.
+ 
+ The caller supplies the exact pinned structural model and independently bound
+-run contract/collector ACK. Successful validation is NOT authentication of that
++run contract, exact ACK bytes and exact collection bytes. Successful validation is NOT authentication of that
+ caller, a kernel judgment, compiled trust, or a complete audit implementation.
+ """
+ import hashlib
+ import json
+ import re
+ 
+-SCHEMA = 'native_explicit_theorem_audit_raw_v1'
++SCHEMA = 'native_explicit_theorem_stderr_audit_raw_v1'
+ GATES = ['environment_enumeration_provider', 'private_ir_companions',
+          'initializer_source_ir_native_order', 'source_compiler_evaluation',
+          'compiled_provider_resolution', 'replacement_correspondence',
+@@ -126,13 +126,18 @@
+     scalar(contract)
+     obj(contract, 'schema candidateSha256 emitterSha256 runContractSha256 nonce roots '
+                   'authorities mainModule universePolicy expectedConstantNames expectedCSimpEntries providers '
+-                  'compiledObligationsSha256 expectedStderrSha256 expectedStderrBytes')
+-    if contract['schema'] != 'native_explicit_theorem_run_contract_v1':
++                  'compiledObligationsSha256 expectedStdoutSha256 expectedStdoutBytes auditChannel requiredStderrAsMessages')
++    if contract['schema'] != 'native_explicit_theorem_stderr_run_contract_v1':
+         fail('run contract schema')
+     for field in ('candidateSha256', 'emitterSha256', 'runContractSha256',
+-                  'compiledObligationsSha256', 'expectedStderrSha256'):
++                  'compiledObligationsSha256', 'expectedStdoutSha256'):
+         sha(contract[field])
+-    nat(contract['expectedStderrBytes'])
++    nat(contract['expectedStdoutBytes'])
++    boolean(contract['requiredStderrAsMessages'])
++    if (contract['auditChannel'] != 'stderr' or contract['requiredStderrAsMessages'] is not False
++            or contract['expectedStdoutSha256'] != hashlib.sha256(b'').hexdigest()
++            or contract['expectedStdoutBytes'] != '0'):
++        fail('stderr route requires a false effective option and empty stdout')
+     sha(contract['nonce'])
+     if contract['roots'] != expected_roots(m):
+         fail('exact four roots')
+@@ -262,34 +267,86 @@
+     fail('Option Name encoding')
+ 
+ 
+-def validate_stream(raw, ack, contract, m):
+-    """Return source-report consistency only. Caller authentication stays external."""
++def parse_record(raw, label):
++    if type(raw) is not bytes or not raw or not raw.endswith(b'\n'):
++        fail(label + ' must be complete canonical JSON plus LF')
++    return parse_json(raw[:-1])
++
++
++def collection_check(stdout, stderr, ack_raw, collection_raw, ack, contract):
++    """Check reported collection consistency, never authenticate its supplier."""
++    record = parse_record(collection_raw, 'collection')
++    obj(record, 'schema nonce runContractSha256 ackSha256 ackBytes streams terminal complete errors')
++    if record['schema'] != 'native_explicit_theorem_stderr_collection_v1':
++        fail('collection schema')
++    for key in ('nonce', 'runContractSha256', 'ackSha256'): sha(record[key])
++    nat(record['ackBytes']); boolean(record['complete']); array(record['errors'])
++    if (record['nonce'] != contract['nonce'] or record['runContractSha256'] != contract['runContractSha256']
++            or record['ackSha256'] != hashlib.sha256(ack_raw).hexdigest()
++            or record['ackBytes'] != str(len(ack_raw)) or record['complete'] is not True
++            or record['errors'] != []):
++        fail('exact collection/ACK identity or completeness differs')
++    obj(record['streams'], 'stdout stderr')
++    for name, raw in (('stdout', stdout), ('stderr', stderr)):
++        observed = record['streams'][name]
++        obj(observed, 'sha256 bytes eof complete truncated')
++        sha(observed['sha256']); nat(observed['bytes'])
++        for key in ('eof', 'complete', 'truncated'): boolean(observed[key])
++        if (observed['sha256'] != hashlib.sha256(raw).hexdigest()
++                or observed['bytes'] != str(len(raw)) or observed['eof'] is not True
++                or observed['complete'] is not True or observed['truncated'] is not False):
++            fail('complete actual ' + name + ' bytes and EOF required')
++    terminal = record['terminal']
++    obj(terminal, 'producerExit exited collected timedOut resourceStopped cancelled')
++    nat(terminal['producerExit'])
++    for key in ('exited', 'collected', 'timedOut', 'resourceStopped', 'cancelled'): boolean(terminal[key])
++    if (terminal['producerExit'] != '0' or terminal['producerExit'] != ack['producerExit']
++            or terminal['exited'] is not True or terminal['collected'] is not True
++            or terminal['timedOut'] is not False or terminal['resourceStopped'] is not False
++            or terminal['cancelled'] is not False):
++        fail('collected successful terminal required; flush/footer is insufficient')
++
++
++def validate_stream(stdout, stderr, ack_raw, collection_raw, contract, m):
++    """Pure consistency of supplied bytes and reports; all actual gates stay open."""
+     providers = contract_check(m, contract)
+-    if type(raw) is not bytes or not raw or not raw.endswith(b'\n'):
+-        fail('complete LF-terminated byte stream required')
++    if type(stdout) is not bytes or type(stderr) is not bytes:
++        fail('actual complete stdout and stderr bytes required')
++    if stdout != b'':
++        fail('actual stdout must be empty, with no filtering or stream swapping')
++    if not stderr or not stderr.endswith(b'\n'):
++        fail('complete LF-terminated stderr byte stream required')
++    raw = stderr
+     lines = raw[:-1].split(b'\n')
+     rows = [parse_json(line) for line in lines]
+-    scalar(ack)
+-    obj(ack, 'schema nonce runContractSha256 stdoutSha256 stdoutBytes records '
++    ack = parse_record(ack_raw, 'ACK')
++    obj(ack, 'schema nonce runContractSha256 auditChannel stdoutSha256 stdoutBytes records '
+              'stderrSha256 stderrBytes producerExit collected complete')
+-    if ack['schema'] != 'native_explicit_theorem_collector_ack_v1': fail('ACK schema')
++    if ack['schema'] != 'native_explicit_theorem_stderr_collector_ack_v1': fail('ACK schema')
+     for field in ('nonce', 'runContractSha256', 'stdoutSha256', 'stderrSha256'): sha(ack[field])
+     for field in ('stdoutBytes', 'records', 'stderrBytes', 'producerExit'): nat(ack[field])
+     for field in ('collected', 'complete'): boolean(ack[field])
+     if (ack['nonce'] != contract['nonce'] or ack['runContractSha256'] != contract['runContractSha256']
+-            or ack['stdoutSha256'] != hashlib.sha256(raw).hexdigest()
+-            or ack['stdoutBytes'] != str(len(raw)) or ack['records'] != str(len(rows))
+-            or ack['stderrSha256'] != contract['expectedStderrSha256']
+-            or ack['stderrBytes'] != contract['expectedStderrBytes']
++            or ack['auditChannel'] != 'stderr'
++            or ack['stdoutSha256'] != hashlib.sha256(stdout).hexdigest()
++            or ack['stdoutBytes'] != str(len(stdout)) or ack['records'] != str(len(rows))
++            or ack['stdoutSha256'] != contract['expectedStdoutSha256']
++            or ack['stdoutBytes'] != contract['expectedStdoutBytes']
++            or ack['stderrSha256'] != hashlib.sha256(stderr).hexdigest()
++            or ack['stderrBytes'] != str(len(stderr))
+             or ack['producerExit'] != '0' or ack['collected'] is not True or ack['complete'] is not True):
+-        fail('independently bound ACK mismatch or unsuccessful process')
++        fail('independently bound stderr ACK mismatch or unsuccessful process')
++    collection_check(stdout, stderr, ack_raw, collection_raw, ack, contract)
+     count = len(contract['expectedConstantNames'])
+     if len(rows) != 2 * count + 7:
+         fail('exact complete record count')
+     header, footer = rows[0], rows[-1]
+     obj(header, 'schema kind candidateSha256 emitterSha256 runContractSha256 nonce roots '
+-                'authorities mainModule universePolicy checkedConstantCount checkedCSimpCount')
++                'authorities mainModule universePolicy checkedConstantCount checkedCSimpCount auditChannel stderrAsMessages')
+     if header['schema'] != SCHEMA or header['kind'] != 'header': fail('header')
++    boolean(header['stderrAsMessages'])
++    if header['auditChannel'] != 'stderr' or header['stderrAsMessages'] is not False:
++        fail('stderr header channel and false effective-option observation required')
+     for field in ('candidateSha256', 'emitterSha256', 'runContractSha256', 'nonce', 'roots',
+                   'authorities', 'mainModule', 'universePolicy'):
+         if header[field] != contract[field]: fail('header contract mismatch: ' + field)
+@@ -408,10 +465,16 @@
+     if footer['errors'] != [] or footer['openGates'] != GATES: fail('footer errors/open gates')
+     boolean(footer['sourceAuditComplete'])
+     if footer['sourceAuditComplete'] is not True: fail('incomplete source report')
+-    return {'schema': 'native_explicit_theorem_stream_consistency_v1',
++    return {'schema': 'native_explicit_theorem_stderr_stream_consistency_v1',
+             'source_report_consistent': True, 'actual_audit_accepted': False,
+             'proof_acceptance': False, 'compiled_trust_accepted': False,
+             'full_port_complete': False, 'open_gates': list(GATES),
+-            'stdout_sha256': hashlib.sha256(raw).hexdigest(),
++            'audit_payload_channel': 'stderr',
++            'stdout_sha256': hashlib.sha256(stdout).hexdigest(),
++            'stderr_sha256': hashlib.sha256(stderr).hexdigest(),
++            'ack_sha256': hashlib.sha256(ack_raw).hexdigest(),
++            'collection_sha256': hashlib.sha256(collection_raw).hexdigest(),
++            'actual_collection_authenticated': False,
++            'effective_outer_wrapper_condition_authenticated': False,
+             'record_count': str(len(rows)), 'constant_count': str(count),
+-            'authority_limit': 'Contract, ACK, environment/provider enumeration and kernel calls require independent runtime authentication; this function checks their serialized consistency only.'}
++            'authority_limit': 'Contract, original process streams, ACK, collection/EOF/terminal observations, both isolation conditions, environment/provider enumeration and kernel calls require independent runtime authentication; this function checks their serialized consistency only.'}
