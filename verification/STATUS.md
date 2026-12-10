@@ -6,11 +6,14 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-The reviewed actual694 Rocq recovery is in progress in session35992. The full
-independent boundary and one-shot gate materialization passed; marker667/694
-was observed. This is compilation progress, with terminal and recursive kernel
-audit acceptance still pending. Existing mathematical endpoint counts below
-are unchanged; `full_port_complete=false`.
+The reviewed actual694 Rocq recovery terminated with exit1 in session35992
+after687/694 markers (577 reused partial certificates,110 fresh compiles).
+AguaLArenaPoolCopy0Loop failed at line87 with "Not convertible"; no recursive
+kernel audit ran. The full independent boundary and one-shot gate materialization
+passed, but this failed build adds no accepted mathematical endpoint. Complete
+actual returns and bounded failure metadata are retained; whole-generation
+preservation is pending. A proof-body-only repair is independently/root reviewed
+and uncompiled. Existing endpoint counts remain unchanged; `full_port_complete=false`.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the
@@ -26,16 +29,16 @@ with its explicit old failed-auditor parts dependency. Definition-level
 correspondences and recursive audits remain open. Historical endpoint counters below retain their original
 scope. `full_port_complete=false`.
 
-Cloud V9 compiler scheduling remains pending. Actual capture49016 collected
+Cloud V9 compiler scheduling passed for the failed attempt above. Actual capture49016 collected
 exit0: full reviewed V4 preparation and both complete physical read passes over
 2988 files/1343321300 bytes passed, with all final identities checked. Root
 acceptance `cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json`
 (`d36fbb63`) binds the complete actual tool collection and journals. V9 dispatch
 and V4 materializer source are cleared. Fresh actual scan e14972 passed with
 236 groups and20 controls absent; root e50428d8 verified its complete terminal
-and strict raw projection. Independent actual boundary review and compiler
-admission remain pending. No gate or new
-mathematical acceptance is claimed.
+and strict raw projection. Independent boundary82696 and writer23137 subsequently
+passed, and their one-shot gate was consumed by session35992. No new mathematical
+acceptance is claimed.
 
 Earlier actual capture4053 authenticated
 2808 selected files, but complete preparation refused an omitted historical
@@ -44,12 +47,11 @@ has2833 files/1330047874 bytes, including that194-byte log and the failed-captur
 controls. Successor capture77953 collected exit0 after unchanged full preparation,
 both complete physical passes and final identity checks. Root acceptance is
 `cloud/persistent-string-promotion-boundary-preparation-root-actual-acceptance-v1.json`.
-Fresh absence, independent boundary review and compiler admission remain pending;
-no compiler gate or new mathematical proof acceptance is claimed.
-Actual V8 dispatch is now source-blocked by a reproduced Python-alias closure
+At that historical V8 checkpoint fresh absence, independent boundary review and
+compiler admission remained pending. Actual V8 dispatch was source-blocked by a reproduced Python-alias closure
 mismatch. Root rejection8a135b1c preserves the successful pure preparation while
-the additive V9/V4 successor now has source clearance and actual preparation;
-no scan or gate ran.
+the additive V9/V4 successor subsequently passed preparation, scan, boundary
+review and gate dispatch. Its actual failed compiler run is recorded above.
 
 Latest con-agua source checkpoint: **5,684 cumulative target-checked modules**. Four new modules establish exact typed string table projection, valid UTF-8 pool-word queries, collision-safe actual string lookup and loaded checker-call readback. All 31 original public statements and proof bodies are unchanged; the missing pool-lifetime module import was explicitly reviewed and preserved separately. The kernel audit passed in 8.39 seconds at 296,480 KiB sampled peak RSS with all four unsafe-assumption categories empty. Allocating string interning, caller integration, promotion/reset, native primitives and final recursive audits remain open. Evidence: `x64/checker-typed-name-string-projection-checkpoint.json` and `logs/x64-typed-name-string-projection-root-endpoint-review.json`.
 

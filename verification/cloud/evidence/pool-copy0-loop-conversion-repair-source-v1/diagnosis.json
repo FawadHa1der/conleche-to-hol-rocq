@@ -1,0 +1,26 @@
+{
+  "candidate_sha256": "9b8dff6f7dbe6b9d83e973e67414a9d0deb6283a9e2d33b5416796b52c20daa6",
+  "canonical_source": "rocq/AguaLArenaPoolCopy0Loop.v",
+  "canonical_source_replaced": false,
+  "change_scope": "Only the proof body of copy0_body_success: retain Seq outer bind until the load and store-bound cases are known, then reduce bind.",
+  "compiler_executed": false,
+  "diagnosis": {
+    "actual_error": "AguaLArenaPoolCopy0Loop.v:87, characters 1-306: Not convertible.",
+    "cause": "The existing change fuses bind (bind load store) continuation into bind load (fun value => store-and-assign). With an unknown load result the outer match is stuck, so bind associativity is not definitional conversion.",
+    "correction": "Express the exact nested bind from step Seq; keep existing case analysis on load and bound, and explicitly reduce bind after the bound cases.",
+    "opacity": "No transparency change is required to address the observed nested-bind mismatch; compiler replay remains required to verify all conversions."
+  },
+  "failed_build_modified": false,
+  "failed_build_source": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0Loop.v",
+  "failed_run": "/workspace/.proof-native/linux-persistent-string-promotion-v4/evidence/20261210T221844-1b6c3a6c5d8c4a5696971699a6e9d8bb",
+  "frozen_pins_modified": false,
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "original_sha256": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+  "proof_acceptance": false,
+  "proof_only_patch_sha256": "8f19b58bceb159eb4e09c951760997f01b1eeca9be08ab622018a8e35047aede",
+  "proof_subprocess_executed": false,
+  "schema": "pool-copy0-loop-conversion-repair-source-v1",
+  "status": "additive_source_candidate_pending_independent_review_and_real_replay",
+  "validation_limit": "Bounded source comparison and independent source reasoning only. This candidate has not been elaborated or kernel checked."
+}

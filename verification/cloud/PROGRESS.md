@@ -1834,3 +1834,28 @@ observed. This passes the previous614-module compilation stopping point but
 does not yet accept the build, recursive kernel audit or full port. Preserve
 all actual start/poll/terminal returns in the existing gate-materialization
 root-launch-v1 directory; no terminal or proof acceptance is claimed yet.
+
+### 2026-12-10: Preserve actual694 conversion failure and review minimal repair
+
+Session35992 terminalf50154 returned exit1 after687/694 markers:577 reused
+partial certificates and110 fresh compiles. All113 command receipts remain
+available (two dependency scans,110 successful compiles,one failed compile).
+AguaLArenaPoolCopy0Loop line87 failed with "Not convertible"; this was a proof
+conversion error, not a resource or timeout refusal. No kernel audit ran.
+All actual start/three-poll/terminal returns are retained. Root metadata2bdb3f82
+preserves130 unique original metadata paths and the failed source. Its incorrect
+reuse_markers=0 field is explicitly corrected by additivefd6562a9 to577; the
+original remains immutable. Whole-generation archival is still pending.
+
+The required future admission union is349 historical command groups and25
+controls, including observed transient controls81687/81689/81690/81691 and
+producer81694. This is history, not a new absence observation. The consumed
+V9 gate remains immutable. A source-only patch9b8dff6f preserves the nested
+Seq bind until checked load/store case analysis permits reduction. Independent
+review2c531322 and rootfb56bd43 verify that only copy0_body_success's proof
+changes, with all theorem statements/model definitions unchanged. The patch
+has not compiled; canonical and failed build sources remain untouched.
+The root clarification helper's separate nonexistent generated-path check
+failed after saving the correction; that failure is retained, and a separate
+source-review helper2074bb passed. No mathematical counters advanced and
+`full_port_complete=false`. Periodic normal GitHub pushes remain authorized.

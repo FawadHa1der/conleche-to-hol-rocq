@@ -1,0 +1,91 @@
+{
+  "schema": "persistent_string_promotion_recovery_actual_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-10T22:19:41.653Z",
+  "session_id": 35992,
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 35992,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 50000
+  },
+  "tool_result": {
+    "chunk_id": "f50154",
+    "wall_time_seconds": 0.000028758,
+    "exit_code": 1,
+    "original_token_count": 401,
+    "output": "{\"schema\": \"persistent_string_promotion_recovery_outer_outcome_v7\", \"started_utc\": \"2026-12-10T22:14:55.075331+00:00\", \"finished_utc\": \"2026-12-10T22:18:45.312986+00:00\", \"status\": \"producer_failed\", \"outer_exit_code\": 1, \"producer_exit_code\": 1, \"outer_log\": \"/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v4.log\", \"command_argv\": [\"python3\", \"/workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_partial_v3.py\", \"--partial-result\", \"/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json\", \"--partial-result-sha256\", \"66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3\", \"--plan\", \"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v4.json\", \"--source-pins\", \"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v4.json\", \"--source-root\", \"/workspace/.proof-native/linux-generated\", \"--prefix\", \"/workspace/.proof-native/opam/conleche-linux\", \"--build\", \"/workspace/.proof-native/linux-persistent-string-promotion-v4\", \"--compile-seconds\", \"300\", \"--compile-rss-gib\", \"4\", \"--audit-seconds\", \"3600\", \"--audit-rss-gib\", \"4\", \"--reserve-gib\", \"7\"], \"expected_request_sha256\": \"aa31fc63e6d7b879aea906f9ac97ee568842be267476eded5e54bf7f5d260405\", \"root_gate_path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v9/root-one-shot-gate.json\", \"root_gate_sha256\": \"307a413960ba7deea3921d0dbb7e58af36ca9379bdb27fe5b5578f6dfe6d65a3\", \"proof_acceptance\": false, \"full_port_complete\": false}\n"
+  },
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v9.py bd1b969ba85194df0a5438fa0d7ac7d62ada4ec83686f38e2dbb946b3b13823e /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v9/root-one-shot-gate.json 307a413960ba7deea3921d0dbb7e58af36ca9379bdb27fe5b5578f6dfe6d65a3",
+      "max_output_tokens": 6000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "ba9796",
+      "wall_time_seconds": 1.001086938,
+      "session_id": 35992,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 35992,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 50000
+      },
+      "tool_result": {
+        "chunk_id": "5395b5",
+        "wall_time_seconds": 5.00186806,
+        "session_id": 35992,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "recorded_utc": "2026-12-10T22:15:41.208Z"
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 35992,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 50000
+      },
+      "tool_result": {
+        "chunk_id": "1e266d",
+        "wall_time_seconds": 5.001490048,
+        "session_id": 35992,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "recorded_utc": "2026-12-10T22:16:35.552Z"
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 35992,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 50000
+      },
+      "tool_result": {
+        "chunk_id": "f50154",
+        "wall_time_seconds": 0.000028758,
+        "exit_code": 1,
+        "original_token_count": 401,
+        "output": "{\"schema\": \"persistent_string_promotion_recovery_outer_outcome_v7\", \"started_utc\": \"2026-12-10T22:14:55.075331+00:00\", \"finished_utc\": \"2026-12-10T22:18:45.312986+00:00\", \"status\": \"producer_failed\", \"outer_exit_code\": 1, \"producer_exit_code\": 1, \"outer_log\": \"/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v4.log\", \"command_argv\": [\"python3\", \"/workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_partial_v3.py\", \"--partial-result\", \"/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json\", \"--partial-result-sha256\", \"66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3\", \"--plan\", \"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v4.json\", \"--source-pins\", \"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v4.json\", \"--source-root\", \"/workspace/.proof-native/linux-generated\", \"--prefix\", \"/workspace/.proof-native/opam/conleche-linux\", \"--build\", \"/workspace/.proof-native/linux-persistent-string-promotion-v4\", \"--compile-seconds\", \"300\", \"--compile-rss-gib\", \"4\", \"--audit-seconds\", \"3600\", \"--audit-rss-gib\", \"4\", \"--reserve-gib\", \"7\"], \"expected_request_sha256\": \"aa31fc63e6d7b879aea906f9ac97ee568842be267476eded5e54bf7f5d260405\", \"root_gate_path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v9/root-one-shot-gate.json\", \"root_gate_sha256\": \"307a413960ba7deea3921d0dbb7e58af36ca9379bdb27fe5b5578f6dfe6d65a3\", \"proof_acceptance\": false, \"full_port_complete\": false}\n"
+      },
+      "recorded_utc": "2026-12-10T22:19:16.733Z"
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

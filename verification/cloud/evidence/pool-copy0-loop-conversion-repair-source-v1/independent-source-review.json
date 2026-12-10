@@ -1,0 +1,146 @@
+{
+  "schema": "independent-source-review/v1",
+  "reviewer": "/root/poolcopy0_repair/conversion_peer",
+  "scope": "Source-only independent review of additive copy0_body_success conversion repair",
+  "source_review_passed": true,
+  "checks": [
+    {
+      "name": "before_has_original_frozen_hash",
+      "passed": true
+    },
+    {
+      "name": "after_has_candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "patch_has_reported_hash",
+      "passed": true
+    },
+    {
+      "name": "canonical_source_unchanged",
+      "passed": true
+    },
+    {
+      "name": "failed_build_source_unchanged",
+      "passed": true
+    },
+    {
+      "name": "one_body_success_declaration_6508",
+      "passed": true
+    },
+    {
+      "name": "one_body_success_declaration_6688",
+      "passed": true
+    },
+    {
+      "name": "all_bytes_before_changed_proof_identical_including_statement",
+      "passed": true
+    },
+    {
+      "name": "all_bytes_after_changed_proof_identical",
+      "passed": true
+    },
+    {
+      "name": "proof_was_actually_changed",
+      "passed": true
+    },
+    {
+      "name": "proof_and_qed_counts_unchanged",
+      "passed": true
+    },
+    {
+      "name": "no_new_admissions_axioms_parameters_or_abort",
+      "passed": true
+    },
+    {
+      "name": "patch_exactly_matches_full_before_after_diff",
+      "passed": true
+    },
+    {
+      "name": "load_and_bounds_case_splits_retained",
+      "passed": true
+    },
+    {
+      "name": "nested_bind_and_all_signal_cases_retained",
+      "passed": true
+    },
+    {
+      "name": "bind_reduction_added_after_bounds_split",
+      "passed": true
+    },
+    {
+      "name": "remaining_success_argument_unchanged",
+      "passed": true
+    },
+    {
+      "name": "source_seq_semantics_has_outer_bind",
+      "passed": true
+    },
+    {
+      "name": "source_store_semantics_has_checked_store",
+      "passed": true
+    }
+  ],
+  "check_count": 19,
+  "inputs": {
+    "before": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-loop-conversion-repair-source-v1/before/AguaLArenaPoolCopy0Loop.v",
+      "sha256": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+      "bytes": 6508
+    },
+    "after": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-loop-conversion-repair-source-v1/after/AguaLArenaPoolCopy0Loop.v",
+      "sha256": "9b8dff6f7dbe6b9d83e973e67414a9d0deb6283a9e2d33b5416796b52c20daa6",
+      "bytes": 6688
+    },
+    "patch": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-loop-conversion-repair-source-v1/proof-only.patch",
+      "sha256": "8f19b58bceb159eb4e09c951760997f01b1eeca9be08ab622018a8e35047aede",
+      "bytes": 1336
+    },
+    "canonical": {
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0Loop.v",
+      "sha256": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+      "bytes": 6508
+    },
+    "failed_build": {
+      "path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0Loop.v",
+      "sha256": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+      "bytes": 6508
+    },
+    "semantics": {
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaL.v",
+      "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+      "bytes": 12528
+    },
+    "operators": {
+      "path": "/workspace/conleche-to-hol-rocq/rocq/X64CompilerBin.v",
+      "sha256": "f60b028d8dc0a6e063c69db9b8a7efe8843f3692ad166fbb87916968f63791bc",
+      "bytes": 6078
+    },
+    "pool": {
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPool.v",
+      "sha256": "4af1a199b89d76984fdc1a953655e5fe4a7a27538151d674d777cdc759640b3d",
+      "bytes": 3219
+    }
+  },
+  "diagnosis": "The old change target fuses bind (bind load store) continuation into bind load (fun value => fused continuation). For an unknown load result those matches are not definitionally convertible. The candidate retains the outer Seq bind, then reduces it after the existing load and bounds case analyses.",
+  "semantic_review": [
+    "The nested target follows AguaL.step Seq and St64T evaluation order: checked load, checked store, then Assign of local 3.",
+    "The outer continuation preserves Normal execution and propagates non-Normal signal/state pairs exactly as Seq does.",
+    "The added cbn[bind] reduces known constructor cases after the bounds split; it does not add a hypothesis, axiom, or semantic change.",
+    "Every byte outside copy0_body_success proof is unchanged, including definitions, all theorem statements, imports, local opacity declarations and Print Assumptions commands."
+  ],
+  "compiler_executed": false,
+  "kernel_conversion_checked": false,
+  "compiled_proof_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "limitations": [
+    "This is source inspection and byte/hash checking only. The proposed change and the rest of the module still require the root-controlled Rocq replay before compilation or proof acceptance may be claimed."
+  ],
+  "writes": [
+    "independent-source-review.json"
+  ],
+  "prohibited_operations_performed": []
+}

@@ -10,15 +10,24 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
-The actual694 recovery is now running in tool session35992 (startba9796), through
-the reviewed V9 guard and the exclusive V4 build/log/evidence destinations.
-Module667/694 was observed; terminal and recursive audit acceptance are pending.
+The actual694 recovery in tool session35992 (startba9796) terminated with exit1
+(terminalf50154) after687/694 markers:577 reused partial certificates and110
+fresh compiles. The next module, AguaLArenaPoolCopy0Loop, failed at line87 with
+Rocq's "Not convertible" error. No recursive kernel audit ran and no new proof
+boundary is accepted. Root failure metadata2bdb3f82 and additive correction
+fd6562a9 preserve the exact failure; the correction fixes the original metadata's
+reuse-token count without changing that frozen record. Whole-generation
+preservation is pending, with required349 historical groups and25 controls.
+Source-only repair9b8dff6f is independently/root reviewed (rootfb56bd43); it
+changes only copy0_body_success's proof and remains uncompiled. Do not modify
+the failed build or reuse its consumed gate. Preserve the whole failed
+generation before applying the candidate in a new reviewed generation.
 Independent boundary82696 passed both3388-input reads and full preparation;
 rootbe154f3a accepted its actual terminal. Writer23137 passed both3389-input
 reads and full materialization, root12ec886c accepted its actual terminal,
 and gate307a4139 was dispatched within120 seconds. Do not reuse this consumed
-gate or launch another real proof/audit job concurrently. Collect every poll
-and terminal in the existing gate-materialization-root-launch-v1 directory.
+gate or launch real proof/audit jobs concurrently. Every actual start, all three
+polls and the exit1 terminal are retained in gate-materialization-root-launch-v1.
 Keep mathematical acceptance and full_port_complete false until actual audits.
 
 Latest checkpoint: V9 dispatch and V4 materializer source are root-cleared
@@ -32,8 +41,8 @@ The earlier failed capture and V8 dispatch rejection remain preserved. Fresh
 absence now passed: synchronous actual `e14972` exited0 with236 groups and20
 controls absent,93 strict observations and no errors/disappeared entries. Root
 `e50428d8` accepts its complete terminal and projection; commit `5621b5c5` is
-pushed. Independent actual boundary review and compiler admission remain
-pending; no gate or new mathematical acceptance is claimed. The user now
+pushed. Independent actual boundary review and compiler admission subsequently
+passed for this failed V4 attempt; no new mathematical acceptance is claimed. The user now
 authorizes periodic commits and pushes to `complete-upstream-port`; GitHub was
 verified at `c82ab8e2` before this newer capture checkpoint. No force-push is needed.
 
