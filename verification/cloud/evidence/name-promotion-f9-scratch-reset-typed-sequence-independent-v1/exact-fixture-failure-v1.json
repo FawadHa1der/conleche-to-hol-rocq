@@ -1,0 +1,18 @@
+{
+  "schema": "f9_typed_sequence_independent_fixture_failure_v1",
+  "command": "python -I -B verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/test_semantic_fragments.py",
+  "workdir": "/workspace/conleche-to-hol-rocq",
+  "result": {
+    "chunk_id": "af2d5a",
+    "wall_time_seconds": 0.203213925,
+    "exit_code": 1,
+    "original_token_count": 174,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/test_semantic_fragments.py\", line 201, in <module>\n    check('canonical_fuels_are_not_assumed_equal',any(x['initial']!=x['final'] for x in FUELS) and any(x['middle']!=x['final'] for x in FUELS))\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/test_semantic_fragments.py\", line 138, in check\n    assert condition,name;CASES.append({'case':name,'kind':kind,'passed':True})\n           ^^^^^^^^^\nAssertionError: canonical_fuels_are_not_assumed_equal\n"
+  },
+  "cause": "Reviewer generated only promoted scratch chains. Promotion copied exactly those nodes into persistent storage, so dropping scratch made initial and final counts equal in every generated case. The intended unequal-canonical-fuel witness was absent.",
+  "successor_resolution": "Add one distinct unrelated scratch numeric row to each generated fragment; it remains counted initially and is dropped without promotion. No theorem or author source changes.",
+  "candidate_changed": false,
+  "source_only": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

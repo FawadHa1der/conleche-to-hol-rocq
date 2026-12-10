@@ -1,0 +1,18 @@
+{
+  "schema": "f9_typed_sequence_independent_source_census_failure_v2",
+  "command": "python -I -B verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/review_source_v2.py",
+  "workdir": "/workspace/conleche-to-hol-rocq",
+  "result": {
+    "chunk_id": "e68597",
+    "wall_time_seconds": 0.642042388,
+    "exit_code": 1,
+    "original_token_count": 118,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/review_source_v2.py\", line 105, in <module>\n    assert failed.replace(b'sequence = uncomment(read(\"rocq/AguaLArenaNamePromotionReset.v\").decode().split(\"Proof.\")[0])',\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "cause": "Reviewer exact historical-checker delta expectation used a misplaced split parenthesis and omitted the successor additions that preserve failed source/collection and increment its failure counter.",
+  "successor_resolution": "Check the exact four reviewed byte substitutions: raw/masked sequence separation, raw literal check, retained failure-control members, and failure counter zero to one. Candidate bytes remain unchanged.",
+  "candidate_changed": false,
+  "source_only": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

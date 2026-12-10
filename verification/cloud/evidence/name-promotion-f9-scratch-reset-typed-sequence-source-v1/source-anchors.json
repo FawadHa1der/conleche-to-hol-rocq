@@ -1,0 +1,219 @@
+{
+  "anchors": [
+    {
+      "declaration": "nDropScratch",
+      "end_line_inclusive": 71,
+      "path": "rocq/AguaLArenaTypedNameLevelStore.v",
+      "source_sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+      "span_sha256": "5203ebf219db51e43ed53a66096cee07a3e474cdea026010248c18efdb0feffa",
+      "start_line": 63,
+      "text": "Definition nDropScratch (st:NStore) : NStore := MakeNStore(nPers st)nTablesEmpty false.\n\nInductive LNodeView :=\n| LZeroView\n| LSuccView (u:handle LevelKind)\n| LMaxView (u v:handle LevelKind)\n| LIMaxView (u v:handle LevelKind)\n| LParamView (n:handle NameKind).\n\n"
+    },
+    {
+      "declaration": "nStoreView",
+      "end_line_inclusive": 57,
+      "path": "rocq/AguaLArenaTypedNameLevelStore.v",
+      "source_sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+      "span_sha256": "b7be6d33cff709955cadb9e1deda832bd32006b70155cacb58253c50c6163bd7",
+      "start_line": 55,
+      "text": "Definition nStoreView (st:NStore) (h:handle NameKind) : option NNodeView :=\n if persistent h then nTableGet(nPers st)h\n else if nScratchOn st then nTableGet(nScr st)h else None.\n"
+    },
+    {
+      "declaration": "NStoreNumbersFit",
+      "end_line_inclusive": 62,
+      "path": "rocq/AguaLArenaTypedNameProjection.v",
+      "source_sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+      "span_sha256": "7714f962786b7f4a2e1407b0602ad9050063979c72c7263a74bab89f261b6301",
+      "start_line": 60,
+      "text": "Definition NStoreNumbersFit (st:NStore) : Prop :=\n NTableNumbersFit(nPers st) /\\ NTableNumbersFit(nScr st).\n\n"
+    },
+    {
+      "declaration": "n_store_numbers_fit_drop",
+      "end_line_inclusive": 112,
+      "path": "rocq/AguaLArenaTypedNameProjection.v",
+      "source_sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+      "span_sha256": "d8eb22119411b13c192a4bebfdcb8f2459cd8d27da2a2c128d6a993fef06c3d0",
+      "start_line": 110,
+      "text": "Theorem n_store_numbers_fit_drop st : NStoreNumbersFit st -> NStoreNumbersFit(nDropScratch st).\nProof. intros[P S];split;[exact P|apply n_table_numbers_fit_empty]. Qed.\n\n"
+    },
+    {
+      "declaration": "n_store_graph_drop",
+      "end_line_inclusive": 100,
+      "path": "rocq/AguaLArenaTypedNameProjection.v",
+      "source_sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+      "span_sha256": "25873665ee336c1926f151bda5ea758588df2c527ddc62f814a91c81a4d000b5",
+      "start_line": 97,
+      "text": "Theorem n_store_graph_drop st : nStoreGraph(nDropScratch st)=\n NameGraph(nTablesWords(nPers st))emptyNameTables false.\nProof. reflexivity. Qed.\n\n"
+    },
+    {
+      "declaration": "NWFAt",
+      "end_line_inclusive": 50,
+      "path": "rocq/AguaLArenaTypedNameWF.v",
+      "source_sha256": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+      "span_sha256": "161b1f749e60c534a66d3b6bfe5230987f27a24601c6c5059dedcb1a7a66cedc",
+      "start_line": 30,
+      "text": "Record NWFAt (hashes:NameHashPrimitives) (st:NStore) (rank:handle NameKind->nat) : Prop := MakeNWFAt {\n n_wf_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_wf_rank_p:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_wf_rank_s:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_wf_cons_p:forall v h,nTableFind(nPers st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=true);\n n_wf_cons_s:forall v h,nTableFind(nScr st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=false);\n n_wf_fresh:forall v h,nTableFind(nScr st)v=Some h -> nTableFind(nPers st)v=None;\n n_wf_der_exact:forall h v,nStoreView st h=Some v ->\n  nStoreDerived st h=nStoreDerOfView hashes st v;\n n_wf_sized_p:NTablesSized(nPers st);\n n_wf_sized_s:NTablesSized(nScr st);\n n_wf_cap_p:forall v,Z.of_nat(nTableSizeOf(nPers st)v)<=nameIndexCap;\n n_wf_cap_s:forall v,Z.of_nat(nTableSizeOf(nScr st)v)<=nameIndexCap;\n n_wf_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}.\n\n"
+    },
+    {
+      "declaration": "NPromotionWFAt",
+      "end_line_inclusive": 43,
+      "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+      "source_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+      "span_sha256": "3e31ff89770ec589a1225e1f5d5364b8d45b7c8732a308ddaf75ae7053def4db",
+      "start_line": 23,
+      "text": "Record NPromotionWFAt (hashes:NameHashPrimitives) (st:NStore)\n (rank:handle NameKind->nat) : Prop := MakeNPromotionWFAt {\n n_promotion_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_promotion_rank_p:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_promotion_rank_s:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_promotion_cons_p:forall v h,nTableFind(nPers st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=true);\n n_promotion_cons_s:forall v h,nTableFind(nScr st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=false);\n n_promotion_der_exact:forall h v,nStoreView st h=Some v ->\n  nStoreDerived st h=nStoreDerOfView hashes st v;\n n_promotion_sized_p:NTablesSized(nPers st);\n n_promotion_sized_s:NTablesSized(nScr st);\n n_promotion_cap_p:forall v,Z.of_nat(nTableSizeOf(nPers st)v)<=nameIndexCap;\n n_promotion_cap_s:forall v,Z.of_nat(nTableSizeOf(nScr st)v)<=nameIndexCap;\n n_promotion_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}.\n\n"
+    },
+    {
+      "declaration": "n_promotion_of_full",
+      "end_line_inclusive": 63,
+      "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+      "source_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+      "span_sha256": "2019b92e178a61616ce657d570aef2a0673d49986ae2ccaa66428db9b39075cc",
+      "start_line": 46,
+      "text": "Theorem n_promotion_of_full hashes st rank :\n NWFAt hashes st rank -> NPromotionWFAt hashes st rank.\nProof.\n intro WF;constructor.\n - exact(n_wf_children hashes st rank WF).\n - exact(n_wf_rank_p hashes st rank WF).\n - exact(n_wf_rank_s hashes st rank WF).\n - exact(n_wf_cons_p hashes st rank WF).\n - exact(n_wf_cons_s hashes st rank WF).\n - exact(n_wf_der_exact hashes st rank WF).\n - exact(n_wf_sized_p hashes st rank WF).\n - exact(n_wf_sized_s hashes st rank WF).\n - exact(n_wf_cap_p hashes st rank WF).\n - exact(n_wf_cap_s hashes st rank WF).\n - exact(n_wf_scratch_off hashes st rank WF).\nQed.\n\n(** Precisely the missing clause recovers the original full invariant. *)\n"
+    },
+    {
+      "declaration": "n_promotion_drop_full",
+      "end_line_inclusive": 136,
+      "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+      "source_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+      "span_sha256": "a9e83d029fbf2ebe2a64c25b0ea00a2e244d4dbf984195b24b5c8eb613b7f5fe",
+      "start_line": 133,
+      "text": "Theorem n_promotion_drop_full hashes st rank :\n NPromotionWFAt hashes st rank -> NWFAt hashes(nDropScratch st)rank.\nProof. exact(n_promotion_reset_full hashes st rank false). Qed.\n\n"
+    },
+    {
+      "declaration": "n_promotion_drop_denotation",
+      "end_line_inclusive": 153,
+      "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+      "source_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+      "span_sha256": "8c23ecf028cabeadc1a98b35901107eca1ec079894e360e701cba871511a7d5e",
+      "start_line": 141,
+      "text": "Theorem n_promotion_drop_denotation hashes st rank h :\n NPromotionWFAt hashes st rank -> persistent h=true ->\n nDenote(nDropScratch st)h=nDenote st h.\nProof.\n intros WF Pers;exact(n_denote_drop_persistent st rank h(n_promotion_rank hashes st rank WF)Pers).\nQed.\n\nEnd AguaLArenaTypedNamePromotionWF.\nPrint Assumptions AguaLArenaTypedNamePromotionWF.n_promotion_of_full.\nPrint Assumptions AguaLArenaTypedNamePromotionWF.n_promotion_with_fresh.\nPrint Assumptions AguaLArenaTypedNamePromotionWF.n_promotion_reset_full.\nPrint Assumptions AguaLArenaTypedNamePromotionWF.n_promotion_drop_full.\nPrint Assumptions AguaLArenaTypedNamePromotionWF.n_promotion_drop_denotation.\n"
+    },
+    {
+      "declaration": "n_drop_strings_valid",
+      "end_line_inclusive": 145,
+      "path": "rocq/AguaLArenaTypedNameStringBytes.v",
+      "source_sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a",
+      "span_sha256": "e81b2907a9e32641d69295b6370da0a5d3e92f4485f48511d286bdff53d350c5",
+      "start_line": 142,
+      "text": "Theorem n_drop_strings_valid st : NStoreStringsValid st ->\n NStoreStringsValid(nDropScratch st).\nProof. exact(n_reset_strings_valid st false). Qed.\n\n"
+    },
+    {
+      "declaration": "nDenoteAux",
+      "end_line_inclusive": 51,
+      "path": "rocq/AguaLArenaTypedNameDenotation.v",
+      "source_sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+      "span_sha256": "d447c80ea39b471541a7bc732b2f0dd60ffd1b9cf8eccb308b13090397413c9e",
+      "start_line": 41,
+      "text": "Fixpoint nDenoteAux (st:NStore) (fuel:nat) (h:handle NameKind) : option Syntax.Name :=\n match fuel with\n | O=>None\n | Datatypes.S rest=>match nStoreView st h with\n   | None=>None\n   | Some NAnonymous=>Some Syntax.NAnon\n   | Some(NString p s)=>option_map(fun q=>Syntax.NStr q s)(nDenoteAux st rest p)\n   | Some(NNumber p n)=>option_map(fun q=>Syntax.NNum q n)(nDenoteAux st rest p)\n   end\n end.\n\n"
+    },
+    {
+      "declaration": "nDenote",
+      "end_line_inclusive": 55,
+      "path": "rocq/AguaLArenaTypedNameDenotation.v",
+      "source_sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+      "span_sha256": "77ebcf696afa0eca6dd70ca198fb9cc2473fa2fb3a2511ca68fe4f0c82feb958",
+      "start_line": 52,
+      "text": "Definition nDenote (st:NStore) (h:handle NameKind) : option Syntax.Name :=\n nDenoteAux st (Datatypes.S(nNodeCount st)) h.\n\n(** No numeric bound is required for this exact source equation. *)\n"
+    },
+    {
+      "declaration": "n_denote_memory",
+      "end_line_inclusive": 116,
+      "path": "rocq/AguaLArenaTypedNameDenotation.v",
+      "source_sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+      "span_sha256": "57fcbc8c40e1d2e1ff35d844e6980687993f51fea5bf26f01e8021d725f3b828",
+      "start_line": 112,
+      "text": "Theorem n_denote_memory st m h :\n NStoreNumbersFit st -> NameStores(nStoreGraph st)m ->\n denoteMemorySyntaxName m(Datatypes.S(nNodeCount st))(encode h)=nDenote st h.\nProof. unfold nDenote;apply n_denote_aux_memory. Qed.\n\n"
+    },
+    {
+      "declaration": "n_denote_aux_memory_word",
+      "end_line_inclusive": 128,
+      "path": "rocq/AguaLArenaTypedNameDenotation.v",
+      "source_sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+      "span_sha256": "f2a647a4e5b90e9355c1e530a3d47bc872a628dc0bfdcc7cc717fcdb0b8b4b00",
+      "start_line": 117,
+      "text": "Theorem n_denote_aux_memory_word st m fuel w :\n NStoreNumbersFit st -> NameStores(nStoreGraph st)m -> (U w<hmodulus)%Z ->\n denoteMemorySyntaxName m fuel w=nDenoteAux st fuel(@decode NameKind w).\nProof.\n intros Fits Stores Fit;rewrite <- (encode_decode NameKind w Fit) at 1.\n apply n_denote_aux_memory;assumption.\nQed.\n\nEnd AguaLArenaTypedNameDenotation.\nPrint Assumptions AguaLArenaTypedNameDenotation.n_denote_aux_projection.\nPrint Assumptions AguaLArenaTypedNameDenotation.n_denote_memory.\nPrint Assumptions AguaLArenaTypedNameDenotation.source_name_bytes_decode.\n"
+    },
+    {
+      "declaration": "NPromotionExtension",
+      "end_line_inclusive": 32,
+      "path": "rocq/AguaLArenaTypedNamePromotionExtension.v",
+      "source_sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72",
+      "span_sha256": "e1bce7cc0254767ce5de58dff544d5d71ba879d33765b67ca1469584c9074455",
+      "start_line": 22,
+      "text": "Record NPromotionExtension (before:NStore)(beforeRank:handle NameKind->nat)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promotion_ext_view:forall h view,nStoreView before h=Some view -> nStoreView after h=Some view;\n n_promotion_ext_derived:forall h,NLive before h -> nStoreDerived after h=nStoreDerived before h;\n n_promotion_ext_scratch:nScr after=nScr before;\n n_promotion_ext_flag:nScratchOn after=nScratchOn before;\n n_promotion_ext_rank:forall h,NLive before h -> afterRank h=beforeRank h;\n n_promotion_ext_aux:forall fuel h,NLive before h -> nDenoteAux after fuel h=nDenoteAux before fuel h;\n n_promotion_ext_denote:forall h,NLive before h -> nDenote after h=nDenote before h\n}.\n\n"
+    },
+    {
+      "declaration": "NPromotionPost",
+      "end_line_inclusive": 39,
+      "path": "rocq/AguaLArenaTypedNamePromotionSuccess.v",
+      "source_sha256": "395c3a697c689d64da7742ff647c67246fce617d24f34fc1811ad6759d78745f",
+      "span_sha256": "3d36c5fc54c1417dbd7b23529857ec5466657a12a846d39e9ada354bb41eda30",
+      "start_line": 27,
+      "text": "Record NPromotionPost hashes (before:NStore)(beforeRank:handle NameKind->nat)\n (original:handle NameKind)(memo:NamePromotionMemo)(result:handle NameKind)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promote_post_wf:NPromotionWFAt hashes after afterRank;\n n_promote_post_extension:NPromotionExtension before beforeRank after afterRank;\n n_promote_post_numbers:NStoreNumbersFit after;\n n_promote_post_strings:NStoreStringsValid after;\n n_promote_post_memo:NamePromotionMemoSound after memo;\n n_promote_post_live:NLive after result;\n n_promote_post_persistent:persistent result=true;\n n_promote_post_meaning:nDenote after result=nDenote before original\n}.\n\n"
+    },
+    {
+      "declaration": "PNCode",
+      "end_line_inclusive": 86,
+      "path": "rocq/AguaLArenaNamePromotionActualContext.v",
+      "source_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4",
+      "span_sha256": "719382e460ed7da0d9404f38bb4709fd7af951b930c729c98deb73688a0a811b",
+      "start_line": 61,
+      "text": "Record PNCode p growth : Prop := {\n pn_code_outer:lookup p \"promote_n\"=Some AguaCheckerSourceFn1347;\n pn_code_arm:lookup p \"pn_arm\"=Some AguaCheckerSourceFn1307;\n pn_code_find:lookup p \"pn_find\"=Some AguaCheckerSourceFn1310;\n pn_code_put:lookup p \"pn_put\"=Some AguaCheckerSourceFn1311;\n pn_code_anon:lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280;\n pn_code_number:lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281;\n pn_code_string:lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282;\n pn_code_copy:lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314;\n pn_code_alloc:lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312;\n pn_code_anon_find:lookup p \"nanon_find\"=Some(exactNullaryFind 34);\n pn_code_anon_push:lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth);\n pn_code_anon_intern:lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\");\n pn_code_number_find:lookup p \"nnum_find\"=Some exactNumberFind;\n pn_code_number_push:lookup p \"nnum_push\"=Some completeNumberPush;\n pn_code_number_intern:lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376));\n pn_code_hash:lookup p \"lit_hash\"=Some exactLitHash;\n pn_code_equal:lookup p \"limbs_eq\"=Some exactLimbsEq;\n pn_code_match:lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\");\n pn_code_string_find:lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\");\n pn_code_string_push:lookup p \"nstr_push\"=Some completeStringPush;\n pn_code_string_intern:lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512));\n pn_code_number_bases:WordBases(constructorSchema CNum)(W 134217728)(W 2281701376);\n pn_code_string_bases:WordBases(constructorSchema CStr)(W 67108864)(W 2214592512)\n}.\n\n"
+    },
+    {
+      "declaration": "PNContext",
+      "end_line_inclusive": 60,
+      "path": "rocq/AguaLArenaNamePromotionActualContext.v",
+      "source_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4",
+      "span_sha256": "2dd07d49edd9366ec01fa31b76d520198d6bfd6d549e245e3ab11d22dfe78c6f",
+      "start_line": 50,
+      "text": "Record PNContext hashes st rank memo m : Prop := {\n pn_context_wf:NPromotionWFAt hashes st rank;\n pn_context_numbers:NStoreNumbersFit st;\n pn_context_strings:NStoreStringsValid st;\n pn_context_stores:NameStores(nStoreGraph st)m;\n pn_context_slices:NameStringSlices m;\n pn_context_pool:PoolOK m;\n pn_context_physical:NamePromotionMemoPhysical m memo;\n pn_context_sound:NamePromotionMemoSound st memo\n}.\n\n"
+    },
+    {
+      "declaration": "PNActualPost",
+      "end_line_inclusive": 54,
+      "path": "rocq/AguaLArenaNamePromotionActualPost.v",
+      "source_sha256": "a9dc8488842b1fb4c21331208cfbca5dcfcc2287d4bfde81f9663ff52446276f",
+      "span_sha256": "ee81a37bd50926f9b1c6f66dfcfdecc6afad3838e78ef5219d21ffd634342f47",
+      "start_line": 43,
+      "text": "Record PNActualPost hashes st rank h state values final nextMemo result after afterRank : Prop := {\n pn_actual_values:values=[encode result];\n pn_actual_locals:locals final=locals state;\n pn_actual_semantic:NPromotionPost hashes st rank h nextMemo result after afterRank;\n pn_actual_stores:NameStores(nStoreGraph after)(heap final);\n pn_actual_slices:NameStringSlices(heap final);\n pn_actual_pool:PoolOK(heap final);\n pn_actual_memo:NamePromotionMemoPhysical(heap final)nextMemo;\n pn_actual_keep:PoolSlKeep(heap state)(heap final);\n pn_actual_flag:scratchFlag(heap final)=scratchFlag(heap state)\n}.\n\n"
+    },
+    {
+      "declaration": "promote_n_actual_denotes",
+      "end_line_inclusive": 81,
+      "path": "rocq/AguaLArenaNamePromotionActualCorollaries.v",
+      "source_sha256": "62b3046889539d5ae99618eeb55dfe01fd65131fb9eb3b9656f91adf34e33105",
+      "span_sha256": "811004bdf799a1b7b43b24339c62fca06a7550321f02f0d5e6af717228a89a9b",
+      "start_line": 62,
+      "text": "Theorem promote_n_actual_denotes totalFuel hashes p growth st rank memo h f state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) -> NLive st h ->\n invoke p(exec p totalFuel)\"promote_n\"[f;encode h]state=Ok(values,final) ->\n exists nextMemo result after afterRank,\n nPromoteChecked hashes(Z.to_nat(U f))memo st h=Some(nextMemo,result,after) /\\\n PNActualPost hashes st rank h state values final nextMemo result after afterRank /\\\n exists name,nDenote st h=Some name /\\ nDenote after result=Some name.\nProof.\n intros Code Context Live Run.\n destruct(promote_n_actual_success totalFuel hashes p growth st rank memo h f state values final\n  Code Context Live Run)as[nextMemo[result[after[afterRank[Computed Post]]]]].\n destruct(n_denote_live st rank h\n  (n_promotion_rank hashes st rank(pn_context_wf hashes st rank memo(heap state)Context))Live)\n as[name Meaning].\n exists nextMemo,result,after,afterRank;split;[exact Computed|split;[exact Post|exists name]].\n split;[exact Meaning|].\n rewrite(n_promote_post_meaning hashes st rank h nextMemo result after afterRank\n  (pn_actual_semantic hashes st rank h state values final nextMemo result after afterRank Post));exact Meaning.\nQed.\n\n"
+    },
+    {
+      "declaration": "scratch_reset_success_nDropScratch",
+      "end_line_inclusive": 119,
+      "path": "rocq/AguaLArenaScratchResetNameStores.v",
+      "source_sha256": "2ff2f952ec49202af75f90d12460c0b744bcf9efb08db5700b4d9f2360140597",
+      "span_sha256": "1ae62639e4de4ea7d7d30842332270a05550063817e735d8bbb60c72247adf54",
+      "start_line": 111,
+      "text": "Theorem scratch_reset_success_nDropScratch p fuel s values final st :\n  lookup p \"scratch_reset\"=Some exactScratchReset -> NameStores(nStoreGraph st)(heap s) ->\n  invoke p(exec p fuel)\"scratch_reset\"[W 0]s=Ok(values,final) ->\n  NameStores(nStoreGraph(nDropScratch st))(heap final).\nProof.\n  intros Code Stores Run;rewrite n_store_graph_drop.\n  change(NameStores(scratchResetNameGraph(nStoreGraph st))(heap final)).\n  exact(scratch_reset_success_name_stores p fuel s values final(nStoreGraph st)Code Stores Run).\nQed.\n"
+    },
+    {
+      "declaration": "scratch_reset_success_nDropScratch_pool",
+      "end_line_inclusive": 133,
+      "path": "rocq/AguaLArenaScratchResetNameStores.v",
+      "source_sha256": "2ff2f952ec49202af75f90d12460c0b744bcf9efb08db5700b4d9f2360140597",
+      "span_sha256": "a6af4ca08a6b475376a861768c58db9eeb4750644c8973c7ae227eb2ada74263",
+      "start_line": 120,
+      "text": "Theorem scratch_reset_success_nDropScratch_pool p fuel s values final st :\n  lookup p \"scratch_reset\"=Some exactScratchReset -> NameStores(nStoreGraph st)(heap s) ->\n  PoolOK(heap s) -> NameStringSlices(heap s) ->\n  invoke p(exec p fuel)\"scratch_reset\"[W 0]s=Ok(values,final) ->\n  NameStores(nStoreGraph(nDropScratch st))(heap final) /\\ PoolOK(heap final) /\\ NameStringSlices(heap final).\nProof.\n  intros Code Stores Pool Slices Run;split.\n  - exact(scratch_reset_success_nDropScratch p fuel s values final st Code Stores Run).\n  - split;[exact(scratch_reset_success_pool_ok p fuel s values final Code Pool Run)|\n      exact(scratch_reset_success_name_string_slices p fuel s values final Code Pool Slices Run)].\nQed.\nEnd AguaLArenaScratchResetNameStores.\nPrint Assumptions AguaLArenaScratchResetNameStores.scratch_reset_success_nDropScratch.\nPrint Assumptions AguaLArenaScratchResetNameStores.scratch_reset_success_nDropScratch_pool.\n"
+    }
+  ],
+  "compiler_kernel_or_coqdep_run": false,
+  "count": 23,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "original_artifact_or_generated_extractor_access": false,
+  "proof_acceptance": false,
+  "schema": "f9_typed_sequence_source-anchors_v1",
+  "source_only": true
+}

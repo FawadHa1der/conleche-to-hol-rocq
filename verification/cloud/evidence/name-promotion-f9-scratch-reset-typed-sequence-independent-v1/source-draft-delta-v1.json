@@ -1,0 +1,19 @@
+{
+  "full_port_complete": false,
+  "reset_draft_diff": [
+    "--- initial reset draft\n",
+    "+++ frozen reset source\n",
+    "@@ -49,8 +49,7 @@\n",
+    "   - exact AfterStores.",
+    "   - exact AfterPool.",
+    "   - exact AfterSlices.",
+    "-  - exact(n_promotion_drop_denotation hashes st rank).",
+    "-    exact WF.",
+    "+  - intros h Persistent;exact(n_promotion_drop_denotation hashes st rank h WF Persistent).",
+    "   - intros h Persistent.",
+    "     rewrite(n_denote_memory(nDropScratch st)(heap final)h AfterFits AfterStores).",
+    "     rewrite(n_denote_memory st(heap state)h Fits Stores)."
+  ],
+  "sequence_draft_identical": true,
+  "source_only": true
+}

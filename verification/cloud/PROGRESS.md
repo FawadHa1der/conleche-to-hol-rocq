@@ -1541,3 +1541,23 @@ parent for a single command, and retains distinct parents for multi-command
 jobs. Its335 source/fictional checks passed; independent/root review is pending.
 No actual gate, compiler or archive job ran. The694 recipe and historical
 proof requirements are unchanged. full_port_complete=false.
+
+### 2026-12-10: typed reset and conditional promotion/reset sources reviewed
+
+Root source reviewc4a7d08e rehashed1075 finite source/control files and accepts
+only two uncompiled composition scripts. Peerb93b7054 rechecked1072 frozen
+members, reproduced1068 author cases and passed834 independent finite groups.
+All author drafts, one checker failure, one mistaken source lookup, three peer
+checker/fixture failures and their narrow successors remain preserved.
+
+The reset source consumes the existing eleven-clause transient typed invariant
+and derives the full twelve-clause drop result together with existing physical
+NameStores, numeric/string bounds, pool and slices. Persistent optional meanings
+use each store's own canonical fuel. The sequence source derives PNActualPost
+from the existing actual-success theorem and composes a separate successful
+reset invocation; it retains initial liveness for old persistent handles.
+The historical promotion postcondition ends at the intermediate state. No final
+memo/PNContext/scratch-slice preservation, new initial invariant, postcondition
+callback, current generated lookup or totality is asserted. Finite fragments
+are not the full invariant or actual execution. Both proofs await compilation
+and recursive kernel audit. full_port_complete=false.

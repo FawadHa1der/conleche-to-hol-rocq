@@ -1,0 +1,18 @@
+{
+  "schema": "f9_typed_sequence_independent_source_census_failure_v1",
+  "command": "python -I -B verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/review_source.py",
+  "workdir": "/workspace/conleche-to-hol-rocq",
+  "result": {
+    "chunk_id": "c01300",
+    "wall_time_seconds": 0.000038699,
+    "exit_code": 1,
+    "original_token_count": 186,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/review_source.py\", line 37, in <module>\n    for path,row in inputs['files'].items():read(path,row['sha256'],row['bytes'])\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-f9-scratch-reset-typed-sequence-independent-v1/review_source.py\", line 14, in read\n    assert path.startswith(('rocq/',C))and str(Path(path))==path and '..'not in Path(path).parts\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "cause": "Reviewer inherited source path scope allowed rocq/ and verification/cloud/ only. Candidate finite input whitelist also pins verification/check_rocq_tokens.py. No file outside reviewer scope was read in this attempt.",
+  "successor_resolution": "Allow only that exact additional frozen repository source file, retaining its pinned size and hash verification.",
+  "candidate_changed": false,
+  "source_only": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
