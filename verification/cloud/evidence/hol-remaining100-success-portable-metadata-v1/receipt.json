@@ -1,0 +1,92 @@
+{
+  "children_peak_rss_kib": 31636,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-source-v2/worker.py",
+    "7168d6004360732d37a0f91d2bc3fab5d7e97e53816bb30b88aef0118d5ecab2",
+    "b83f0f363482a7423a969dee7c89481a78b3abd4cd28ac689f29fbfcb21df350"
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "elapsed_seconds": 5.899029583997617,
+  "evidence_files": {
+    "admission.json": "fe95b8328dfa521cb235f529aa22e4d1e860cbc495a02a5a81709348a525b987",
+    "command.log": "5eb7edc486a921493cce9a0e246875686db6f3f2b80f19a2a415924853281c5d",
+    "final-memory.json": "baa0e11331c3b39bad4b68fcc15eb38112fc3636f9584073a8d2c4074aa20253",
+    "request.json": "f50b31843f7c4eeb14cd7231cf15712166e81a124072ec3fa7bc10115931d0fe",
+    "samples.jsonl": "f156a08a19d2dff68f45322a1f1136b65dbf54d6c86a8b53fbaf27c161783aae"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": 0,
+  "expected_outputs": [
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-000",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-001",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-002",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/independent-verification.json",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/parts-manifest.json"
+  ],
+  "failure": null,
+  "finished_utc": "2026-12-10T19:31:37.835721+00:00",
+  "full_port_complete": false,
+  "inputs": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "/workspace/.proof-native/hol-remaining100-success-preservation-jobs-v1/20261210T183825-f20deeea39714eb5b272bd0fe4151d71/receipt.json": "319cf5b82c5e44c9f7fad518db0c5891ba6c9cef2d07cad0f6c225e059eb0fd7",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py": "35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-binding-v1/root-bindings.json": "b83f0f363482a7423a969dee7c89481a78b3abd4cd28ac689f29fbfcb21df350",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-source-v2/exact-source-dispatch-guard.py.txt": "3a849524ca01835662229b06f66dd545f70bba0bdf99bf752fcf912083aad694",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-source-v2/worker.py": "7168d6004360732d37a0f91d2bc3fab5d7e97e53816bb30b88aef0118d5ecab2",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-inventory-v1/inventory.json": "4aaa65b909b1723c5da3e7616a23df1847385a023f7f2c0131b3d87f714f38b9",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-source-v2/outer-command-template.json": "4c7231499bfc9c9941fa8b5cddc677b981e740f16e543375ab26f7e2ac96bace",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/outer-outcome.json": "f624f5037b26ecc627780623c6ada8197ea0c9005626dd3ab562f433781e5a85",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-outer-v1/runner-combined-output.bin": "6a9c74a0d4681827611b57707c3179aa4c434cc00e6891b0b47580ec271535af",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-root-launch-v1/root-evidence-observation.json": "d17be4d59ae88488fadf51bd6865ce332081f605a54c3785e600f81f6865de19",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-root-launch-v1/tool-terminal-collection.json": "274ba3eccf730be2a8c4431dd514e1129543f3a10a53d7c91a5f9ecedb3ff588",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/extra-controls.json": "3652b34f27a88eac0392390774d20f151c1dc2178845bbdfd7315757a410f8fa",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-source-v1/launch-recipe.json": "4f54118ba48fe0bc6d0b4a87a45b2472a4890736b498babc7087bc1e99b0d1dc",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/archive-manifest.json": "4f4a68b50ce85093d1b0b03f9b179d32e934850388de91e1eab919be11e650b2",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/inventory-after.json": "15de6b66d26565e9d512139d926b6d171c37777beb3d03c0784063c9f8799f9f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/inventory-before.json": "15de6b66d26565e9d512139d926b6d171c37777beb3d03c0784063c9f8799f9f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preserved-v1/whole-successful-producer-and-auditor.tar.gz": "d15b190d7c044fce204a8f98098e54c5a2d188a3f89912294ac73a829f993308",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-preservation-outer-root-disposition-v2.json": "f04153854775a9203de534c09431eeb6ce8aca006e6e1f5f33dba9304830fa26",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+  },
+  "leader": {
+    "pgrp": 55349,
+    "pid": 55349,
+    "ppid": 55347,
+    "rss_bytes": 0,
+    "start_ticks": 2049680,
+    "state": "R"
+  },
+  "minimum_headroom_bytes": 33074221056,
+  "outputs": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/independent-verification.json": "b35dfd0504a8f86d0b3282ed771ef7e7ae62f0d783b17dcc1883d3d0c36b63a3",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/parts-manifest.json": "e6319047e16c795e31e86c79cc17b5b8bbe233a7c618821f8a842b2e29b473ed",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-000": "52c6b5edeb806f192e3cc3bcf56d5aa6929e62e8776ac8590bc0ae0b4c37c756",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-001": "16e38aa235efba157f40b962498536d2a5bf7b9eb8ac31e23e7af325af4fb745",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-parts-v1/whole-successful-producer-and-auditor.tar.gz.part-002": "b2c8cfac5dc3a4feefee5193093c90094547c78e2a5693728bf11564f393a7d5"
+  },
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 2147483648,
+    "sampling_seconds": 0.1,
+    "timeout_seconds": 600.0,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+  "sampled_peak_group_rss_bytes": 32133120,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-10T19:31:31.936621+00:00",
+  "status": "command_passed_not_proof_accepted"
+}

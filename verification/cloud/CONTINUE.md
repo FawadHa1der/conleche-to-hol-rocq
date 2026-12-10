@@ -35,8 +35,12 @@ that source defect only. Typed reset/promotion-reset source reviewc4a7d08e
 adds two uncompiled composition scripts. Actual
 archive72360 has now collected exit0 after auditor98727, preserving1645 members
 in150222118 bytes (root metadata reviewd17be4d5). Its consumed one-shot
-admission must not be reused. Independent decoding and portable parts are
-pending; the next historical union is235 leaders/18 controls. Any
+admission must not be reused. Independent decoder87689 has now collected exit0,
+verified all1645 members and produced three portable parts. Root metadata and
+ordered reconstruction review7c2c34f3 passed; independent actual output review
+remains pending. The new historical union is236 leaders/20 controls. The earlier
+precommand activation refusal804e7a is preserved separately and spawned no job.
+Both consumed decoder/archive activations must remain immutable. Any
 new archive/verification job must be collected, preserved and included in the retained V7-protocol
 post-disposition history used by V8 before compiler admission. Source review and fictional
 checks do not replace a complete actual boundary review, fresh resource and

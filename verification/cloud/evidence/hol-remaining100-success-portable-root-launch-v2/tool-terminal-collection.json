@@ -1,0 +1,57 @@
+{
+  "schema": "hol_remaining100_success_portable_actual_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-10T19:31:53.992Z",
+  "session_id": 87689,
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 87689,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 10000
+  },
+  "tool_result": {
+    "chunk_id": "10da78",
+    "wall_time_seconds": 0.000033266,
+    "exit_code": 0,
+    "original_token_count": 740,
+    "output": "{\"all_command_receipts_listed\":true,\"compiler_launch_authorized\":false,\"control_pids\":[55343,55347],\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T19:31:37.848809+00:00\",\"full_port_complete\":false,\"later_history_role\":\"ordinary_proof_or_audit\",\"launcher_identity\":{\"pgrp\":55342,\"pid\":55343,\"ppid\":55342,\"raw_stat\":\"55343 (python3.12) R 55342 55342 55342 0 -1 4194560 21039 763 0 0 11 24 0 0 20 0 1 0 2049562 43171840 4022 18446744073709551615 4329472 32290168 140722598031840 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 23068672 32290168 379654144 140722598037044 140722598039842 140722598039842 140722598043563 0\\n\",\"session\":55342,\"start_ticks\":2049562,\"state\":\"R\"},\"launcher_pid\":55343,\"outer_exit_code\":0,\"proof_acceptance\":false,\"receipt_refs\":[{\"path\":\"/workspace/.proof-native/hol-remaining100-success-portable-jobs-v1/20261210T193131-f8900a0be951401b86b5876538ddcc53/receipt.json\",\"sha256\":\"44dd063a918cc1e5935c83691cf2aff100ac5c40d34c3f5d51041d56856aafb9\"}],\"recipe\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-binding-v1/root-concrete-recipe.json\",\"sha256\":\"4993ae0aa073d6d6bd7898a3b00cbe7ea8099d5e1be04d85714fcf21eb487579\"},\"root_disposition\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-portable-outer-root-disposition-v2.json\",\"sha256\":\"b8de393a31123cba395a258f2e0fc2419388a0c7d51998698e41d010000e505a\"},\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":195,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLXN1Y2Nlc3MtcG9ydGFibGUtam9icy12MS8yMDI2MTIxMFQxOTMxMzEtZjg5MDBhMGJlOTUxNDAxYjg2YjU4NzY1MzhkZGNjNTMiLCAic3RhdHVzIjogImNvbW1hbmRfcGFzc2VkX25vdF9wcm9vZl9hY2NlcHRlZCIsICJmYWlsdXJlIjogbnVsbH0K\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-v1/runner-combined-output.bin\",\"sha256\":\"44113e3334c345db4337b6d78c0a7579d2bd4ce7920f0285c0d6606b6194f401\"},\"runner_exit_code\":0,\"runner_identity\":{\"pgrp\":55342,\"pid\":55347,\"ppid\":55343,\"raw_stat\":\"55347 (python3.12) R 55343 55342 55342 0 -1 4194560 27 0 0 0 0 0 0 0 20 0 1 0 2049656 28266496 0 18446744073709551615 4329472 32290168 140722180928144 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 23068672 32290168 51273728 140722180931115 140722180940066 140722180940066 140722180943787 0\\n\",\"session\":55342,\"start_ticks\":2049656,\"state\":\"R\"},\"runner_pid\":55347,\"schema\":\"hol_remaining100_success_portable_outer_outcome_v1\",\"scope\":\"independent byte-level archive decoding and portable split; no compiler or mathematical acceptance\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v2/launcher.py\",\"sha256\":\"cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780\"},\"started_utc\":\"2026-12-10T19:31:31.290294+00:00\",\"unrecorded_child_group_identity\":false}\n"
+  },
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v2/launcher.py cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780 cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780 b8de393a31123cba395a258f2e0fc2419388a0c7d51998698e41d010000e505a",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 10000
+    },
+    "tool_result": {
+      "chunk_id": "4badea",
+      "wall_time_seconds": 1.000209402,
+      "session_id": 87689,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 87689,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 10000
+      },
+      "tool_result": {
+        "chunk_id": "10da78",
+        "wall_time_seconds": 0.000033266,
+        "exit_code": 0,
+        "original_token_count": 740,
+        "output": "{\"all_command_receipts_listed\":true,\"compiler_launch_authorized\":false,\"control_pids\":[55343,55347],\"direct_tool_terminal_collected\":false,\"error\":null,\"finished_utc\":\"2026-12-10T19:31:37.848809+00:00\",\"full_port_complete\":false,\"later_history_role\":\"ordinary_proof_or_audit\",\"launcher_identity\":{\"pgrp\":55342,\"pid\":55343,\"ppid\":55342,\"raw_stat\":\"55343 (python3.12) R 55342 55342 55342 0 -1 4194560 21039 763 0 0 11 24 0 0 20 0 1 0 2049562 43171840 4022 18446744073709551615 4329472 32290168 140722598031840 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 23068672 32290168 379654144 140722598037044 140722598039842 140722598039842 140722598043563 0\\n\",\"session\":55342,\"start_ticks\":2049562,\"state\":\"R\"},\"launcher_pid\":55343,\"outer_exit_code\":0,\"proof_acceptance\":false,\"receipt_refs\":[{\"path\":\"/workspace/.proof-native/hol-remaining100-success-portable-jobs-v1/20261210T193131-f8900a0be951401b86b5876538ddcc53/receipt.json\",\"sha256\":\"44dd063a918cc1e5935c83691cf2aff100ac5c40d34c3f5d51041d56856aafb9\"}],\"recipe\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-binding-v1/root-concrete-recipe.json\",\"sha256\":\"4993ae0aa073d6d6bd7898a3b00cbe7ea8099d5e1be04d85714fcf21eb487579\"},\"root_disposition\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/hol-remaining100-success-portable-outer-root-disposition-v2.json\",\"sha256\":\"b8de393a31123cba395a258f2e0fc2419388a0c7d51998698e41d010000e505a\"},\"root_terminal_verification\":null,\"runner_combined_output\":{\"byte_count\":195,\"data\":\"eyJhdHRlbXB0IjogIi93b3Jrc3BhY2UvLnByb29mLW5hdGl2ZS9ob2wtcmVtYWluaW5nMTAwLXN1Y2Nlc3MtcG9ydGFibGUtam9icy12MS8yMDI2MTIxMFQxOTMxMzEtZjg5MDBhMGJlOTUxNDAxYjg2YjU4NzY1MzhkZGNjNTMiLCAic3RhdHVzIjogImNvbW1hbmRfcGFzc2VkX25vdF9wcm9vZl9hY2NlcHRlZCIsICJmYWlsdXJlIjogbnVsbH0K\",\"encoding\":\"base64\",\"exists\":true,\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-v1/runner-combined-output.bin\",\"sha256\":\"44113e3334c345db4337b6d78c0a7579d2bd4ce7920f0285c0d6606b6194f401\"},\"runner_exit_code\":0,\"runner_identity\":{\"pgrp\":55342,\"pid\":55347,\"ppid\":55343,\"raw_stat\":\"55347 (python3.12) R 55343 55342 55342 0 -1 4194560 27 0 0 0 0 0 0 0 20 0 1 0 2049656 28266496 0 18446744073709551615 4329472 32290168 140722180928144 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 23068672 32290168 51273728 140722180931115 140722180940066 140722180940066 140722180943787 0\\n\",\"session\":55342,\"start_ticks\":2049656,\"state\":\"R\"},\"runner_pid\":55347,\"schema\":\"hol_remaining100_success_portable_outer_outcome_v1\",\"scope\":\"independent byte-level archive decoding and portable split; no compiler or mathematical acceptance\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-portable-outer-source-v2/launcher.py\",\"sha256\":\"cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780\"},\"started_utc\":\"2026-12-10T19:31:31.290294+00:00\",\"unrecorded_child_group_identity\":false}\n"
+      },
+      "recorded_utc": "2026-12-10T19:31:39.819Z"
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
