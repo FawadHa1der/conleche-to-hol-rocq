@@ -1,0 +1,198 @@
+{
+  "schema": "remaining-six-nested-bind-source-review/v1",
+  "reviewer": "/root/poolcopy0_repair/conversion_peer",
+  "scope": "Source-only inspection of the six modules after AguaLArenaPoolCopy0Loop in the actual V4 coqdep compilation order",
+  "status": "no_repeat_of_observed_nested_bind_conversion_mismatch_found",
+  "source_review_passed": true,
+  "checks": {
+    "actual_order_has_694_entries": true,
+    "loop_failure_is_position_688": true,
+    "actual_order_metadata_hash": true,
+    "exact_six_remaining_modules": true,
+    "AguaLArenaPoolCopy0Memory_canonical_equals_failed_build": true,
+    "AguaLArenaPoolCopy0Memory_matches_v4_frozen_source_pin": true,
+    "AguaLArenaPoolCopy0Memory_no_admission_or_axiom": true,
+    "AguaLArenaPoolCopy0_canonical_equals_failed_build": true,
+    "AguaLArenaPoolCopy0_matches_v4_frozen_source_pin": true,
+    "AguaLArenaPoolCopy0_no_admission_or_axiom": true,
+    "AguaLArenaPoolCopy0Facts_canonical_equals_failed_build": true,
+    "AguaLArenaPoolCopy0Facts_matches_v4_frozen_source_pin": true,
+    "AguaLArenaPoolCopy0Facts_no_admission_or_axiom": true,
+    "AguaLArenaPoolCopy0StringQuery_canonical_equals_failed_build": true,
+    "AguaLArenaPoolCopy0StringQuery_matches_v4_frozen_source_pin": true,
+    "AguaLArenaPoolCopy0StringQuery_no_admission_or_axiom": true,
+    "AguaLArenaNameStringPromotionPreparation_canonical_equals_failed_build": true,
+    "AguaLArenaNameStringPromotionPreparation_matches_v4_frozen_source_pin": true,
+    "AguaLArenaNameStringPromotionPreparation_no_admission_or_axiom": true,
+    "AguaLArenaPersistentStringPromotion_canonical_equals_failed_build": true,
+    "AguaLArenaPersistentStringPromotion_matches_v4_frozen_source_pin": true,
+    "AguaLArenaPersistentStringPromotion_no_admission_or_axiom": true,
+    "only_one_change_bind_site_across_six": true,
+    "copy0_allocator_case_split_precedes_change_bind": true,
+    "copy0_retains_signal_sensitive_outer_continuation": true,
+    "copy0_loop_result_split_follows_change_bind": true
+  },
+  "check_count": 26,
+  "actual_order": {
+    "path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/coqdep.json",
+    "sha256": "9de74fd7828cb18622d244a596ac7d42afecb029023f667ef7a374766eb68b2a",
+    "bytes": 20816,
+    "count": 694,
+    "coqdep_receipt": "/workspace/.proof-native/linux-persistent-string-promotion-v4/evidence/20261210T221539-f53bd70953ef495b9fa8be42e71fe3b7/receipt.json",
+    "coqdep_receipt_sha256": "16c0c100d675775138e29f278b480cfe49b76612b9aee80ad25f0e2c0ee2c881"
+  },
+  "frozen_source_pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v4.json",
+    "sha256": "5dd906301b54f5d271391e002d2471485c68bd9e7e9eec42193cdea551c7d187",
+    "bytes": 66366
+  },
+  "modules": [
+    {
+      "position_one_based": 689,
+      "module": "AguaLArenaPoolCopy0Memory",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0Memory.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0Memory.v",
+      "bytes": 8493,
+      "sha256": "35005378f818aef9635d8afab363e56c9aadb0127cad59b9cd97f24587651653",
+      "change_sites": [
+        {
+          "line": 50,
+          "text": "change(readWord(set64 m(tier0 0)(add q j)(poolRead m(add o j)))"
+        },
+        {
+          "line": 75,
+          "text": "change(nth_error(setZ(words m(tier0 0))(U(add q j))(poolRead m(add o j)))k="
+        },
+        {
+          "line": 176,
+          "text": "change(readWord m(tier0 0)(poolIndex address)=readWord m(tier0 0)address)."
+        }
+      ],
+      "bind_lines": [],
+      "inspection": "Pure memory model proofs. The three change statements concern readWord or nth_error equalities, with no result binds or execution continuations.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    },
+    {
+      "position_one_based": 690,
+      "module": "AguaLArenaPoolCopy0",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0.v",
+      "bytes": 4658,
+      "sha256": "31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280",
+      "change_sites": [
+        {
+          "line": 38,
+          "text": "change(bind(step p(exec p fuel)copy0Loop ready)"
+        },
+        {
+          "line": 46,
+          "text": "change(exec p(Datatypes.S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop."
+        },
+        {
+          "line": 75,
+          "text": "change(step p(exec p fuel)poolCopy0Body(State(heap s)(localsInit[offset;length]))"
+        }
+      ],
+      "bind_lines": [
+        27,
+        29,
+        38,
+        45,
+        74
+      ],
+      "inspection": "One comparable change(bind...) at line38. Earlier allocator invoke has already been destructed at lines28-29. The target retains bind(step ... copy0Loop ready) with an explicit signal-sensitive continuation for Return, rather than fusing unknown nested binds. The loop result is then destructed before extracting its success theorem. The two other changes only relate exec(S fuel) and step definitions.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    },
+    {
+      "position_one_based": 691,
+      "module": "AguaLArenaPoolCopy0Facts",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0Facts.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0Facts.v",
+      "bytes": 9136,
+      "sha256": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+      "change_sites": [
+        {
+          "line": 102,
+          "text": "{ unfold poolWords;change(W 0)with(W(Z.of_nat 0));rewrite !pool_words_sequence."
+        },
+        {
+          "line": 139,
+          "text": "rewrite Memory;change(ScratchCopy0Result(heap s)offset length(scratchCopy0(heap s)offset length))."
+        }
+      ],
+      "bind_lines": [],
+      "inspection": "No bind use. Two change statements only refold W(Z.of_nat 0) and scratchCopy0 in mathematical model facts.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    },
+    {
+      "position_one_based": 692,
+      "module": "AguaLArenaPoolCopy0StringQuery",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0StringQuery.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPoolCopy0StringQuery.v",
+      "bytes": 5506,
+      "sha256": "414969e1f3ad75be802fa4832d29cdc9c4ac481931479dc0e6a9e586688d4a99",
+      "change_sites": [],
+      "bind_lines": [],
+      "inspection": "No change or bind tactics. Existing actual-call results are composed through established theorems.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    },
+    {
+      "position_one_based": 693,
+      "module": "AguaLArenaNameStringPromotionPreparation",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameStringPromotionPreparation.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaNameStringPromotionPreparation.v",
+      "bytes": 7414,
+      "sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e",
+      "change_sites": [
+        {
+          "line": 125,
+          "text": "change(PiNStrPreparation graph(heap state)offset length payload ready)in Prepared."
+        }
+      ],
+      "bind_lines": [],
+      "inspection": "No bind use. One change statement specializes PiNStrPreparation after constructing localsInit arguments.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    },
+    {
+      "position_one_based": 694,
+      "module": "AguaLArenaPersistentStringPromotion",
+      "source_path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentStringPromotion.v",
+      "failed_build_source_path": "/workspace/.proof-native/linux-persistent-string-promotion-v4/AguaLArenaPersistentStringPromotion.v",
+      "bytes": 10299,
+      "sha256": "6efc3afc35608e8998dcd9fe69773022cb6870fa799284428eaab307e5a3a995",
+      "change_sites": [
+        {
+          "line": 119,
+          "text": "change(heap final=reflagMemory(heap interAfter)saved)in Memory."
+        }
+      ],
+      "bind_lines": [],
+      "inspection": "No bind use. One change statement refolds reflagMemory in an already-derived heap equality.",
+      "same_nested_bind_mismatch_found": false,
+      "compiler_failure_inferred": false
+    }
+  ],
+  "definite_same_pattern_mismatches": [],
+  "potential_same_pattern_failures": [],
+  "other_conversion_sites": "Listed per module for root-controlled replay. No claim is made that source inspection establishes their convertibility or that the modules compile.",
+  "source_edits": [],
+  "failed_build_edits": [],
+  "frozen_pin_edits": [],
+  "compiler_executed": false,
+  "kernel_conversion_checked": false,
+  "proof_subprocess_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "limitations": [
+    "This review covers recurrence of the observed nested-bind change-pattern in these six exact sources. It is not a full proof audit or Rocq elaboration/kernel check; unobserved tactic or conversion failures remain possible.",
+    "The provisional source-plan order differs from the actual coqdep order and was not used to choose the six modules."
+  ],
+  "writes": [
+    "remaining-six-bind-pattern-review.json"
+  ]
+}

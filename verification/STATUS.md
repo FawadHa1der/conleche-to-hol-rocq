@@ -11,9 +11,11 @@ after687/694 markers (577 reused partial certificates,110 fresh compiles).
 AguaLArenaPoolCopy0Loop failed at line87 with "Not convertible"; no recursive
 kernel audit ran. The full independent boundary and one-shot gate materialization
 passed, but this failed build adds no accepted mathematical endpoint. Complete
-actual returns and bounded failure metadata are retained; whole-generation
-preservation is pending. A proof-body-only repair is independently/root reviewed
-and uncompiled. Existing endpoint counts remain unchanged; `full_port_complete=false`.
+actual returns and the whole failed generation are retained in the verified
+44,581,916-byte archive (root a70c1c8b, pushed commit618691cc). The independently/
+root-reviewed proof-body-only repair is applied to canonical source and remains
+uncompiled. All694 current sources match the V5 plan; fresh dispatch and kernel
+audit remain pending. Existing endpoint counts remain unchanged; `full_port_complete=false`.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the

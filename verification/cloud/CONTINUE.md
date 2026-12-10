@@ -10,23 +10,28 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
-The actual694 recovery in tool session35992 (startba9796) terminated with exit1
-(terminalf50154) after687/694 markers:577 reused partial certificates and110
-fresh compiles. The next module, AguaLArenaPoolCopy0Loop, failed at line87 with
-Rocq's "Not convertible" error. No recursive kernel audit ran and no new proof
-boundary is accepted. Root failure metadata2bdb3f82 and additive correction
-fd6562a9 preserve the exact failure; the correction fixes the original metadata's
-reuse-token count without changing that frozen record. Whole-generation
-preservation is pending. Its first supervised attempt (3c7b87, synchronous exit1)
-failed before archive creation because the worker omitted the canonical source
-pin. All five attempt files and the exact terminal are retained; root failure
-1d8a6f85 records the next required350 historical groups and29 controls.
-The additive worker/launcher repair is under review. Original349/25 history
-remains immutable for its historical scope.
-Source-only repair9b8dff6f is independently/root reviewed (rootfb56bd43); it
-changes only copy0_body_success's proof and remains uncompiled. Do not modify
-the failed build or reuse its consumed gate. Preserve the whole failed
-generation before applying the candidate in a new reviewed generation.
+The actual694 recovery in session35992 terminated with exit1 after687/694
+markers:577 reused partial certificates and110 fresh compiles. Module688,
+AguaLArenaPoolCopy0Loop, failed at line87 with "Not convertible". No recursive
+kernel audit ran and no new proof boundary is accepted.
+
+The whole failed generation is now preserved. Supervised archive46479 completed
+exit0 with13,339 members in44,581,916 bytes, complete member/readback/CRC/EOF
+checks and identical inventories. Root actual reviewa70c1c8b separately verified
+the transcript, receipt, archive digest and all1028 inputs of the prior failed
+archive attempt. Archive commit618691cc is pushed. That earlier missing-source-
+pin failure and the independent fixture scope incident remain explicitly retained.
+
+The proof-body-only Copy0Loop repair9b8dff6f is now applied to canonical source
+under promotion recordb0106f2f. Its statement, model definitions and all other
+proofs are unchanged; the repaired source remains uncompiled. All694 current
+sources match the new V5 plan/pins. The failed build, retained before source and
+archive keep original5bad bytes. Next fresh admission must cover351 historical
+groups and33 controls. V10 dispatch/V5 materializer source review is underway,
+including exact old-source retention and genuine null-session terminal support.
+Do not reuse the consumed V9 gate or accepted-origin claims for failed artifacts.
+Keep full_port_complete=false.
+
 Independent boundary82696 passed both3388-input reads and full preparation;
 rootbe154f3a accepted its actual terminal. Writer23137 passed both3389-input
 reads and full materialization, root12ec886c accepted its actual terminal,

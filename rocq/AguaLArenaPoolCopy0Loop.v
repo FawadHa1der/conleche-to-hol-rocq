@@ -84,15 +84,21 @@ Theorem copy0_body_success p k s signal t :
  locals t 3=add(locals s 3)(W 1) /\ Copy0Frame s t.
 Proof.
  intro Run.
- change(bind(copy0Load(heap s)(locals s 0)(locals s 3))
-   (fun value=>if bound(add(locals s 2)(locals s 3))(words(heap s)(tier0 0))
-    then Ok(Normal,setLoc(setHeap s(set64(heap s)(tier0 0)
-      (add(locals s 2)(locals s 3))value))3(add(locals s 3)(W 1)))
-    else Error OutOfBounds)=Ok(signal,t))in Run.
+ change(bind
+   (bind(copy0Load(heap s)(locals s 0)(locals s 3))
+    (fun value=>if bound(add(locals s 2)(locals s 3))(words(heap s)(tier0 0))
+     then Ok(Normal,setHeap s(set64(heap s)(tier0 0)
+       (add(locals s 2)(locals s 3))value))
+     else Error OutOfBounds))
+   (fun outcome=>let '(outSignal,after):=outcome in
+    match outSignal with
+    | Normal=>Ok(Normal,setLoc after 3(add(locals after 3)(W 1)))
+    | _=>Ok(outSignal,after)
+    end)=Ok(signal,t))in Run.
  destruct(copy0Load(heap s)(locals s 0)(locals s 3))as[value|error]eqn:Load;
  cbn[bind]in Run;[|discriminate].
  destruct(bound(add(locals s 2)(locals s 3))(words(heap s)(tier0 0)))eqn:Store;
- [|discriminate].
+ cbn[bind]in Run;[|discriminate].
  injection Run as Signal State;subst signal t.
  split;[reflexivity|split].
  - cbn[heap setLoc setHeap];unfold copy0Cell.

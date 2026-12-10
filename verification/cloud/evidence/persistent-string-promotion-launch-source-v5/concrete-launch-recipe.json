@@ -1,0 +1,180 @@
+{
+  "compiler_launch_authorized": false,
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "execution_authorization": false,
+  "expected_request": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-launch-source-v5/expected-request.json",
+    "sha256": "572bcdd53e6b7a6ed62b2f286c10d5ce5170cbc251e428852e8ae3f7a89dbeb5"
+  },
+  "fresh_build": "/workspace/.proof-native/linux-persistent-string-promotion-v5",
+  "fresh_paths_inspected_or_created": false,
+  "full_port_complete": false,
+  "minimum_free_disk_bytes": 4294967296,
+  "minimum_headroom_bytes": 11811160064,
+  "outer_launcher_created": false,
+  "pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v5.json",
+    "sha256": "827d45ea36a0ad1384e2df0fc32bd165feccaa9c39901b012d60208c8d541212"
+  },
+  "plan": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v5.json",
+    "sha256": "f405407f508090cecbbdcd94c01c052e663222524cd2d63da95a00592f0132c2"
+  },
+  "producer": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_partial_v3.py",
+    "sha256": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417"
+  },
+  "producer_argv": [
+    "python3",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_partial_v3.py",
+    "--partial-result",
+    "/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json",
+    "--partial-result-sha256",
+    "66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3",
+    "--plan",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v5.json",
+    "--source-pins",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v5.json",
+    "--source-root",
+    "/workspace/.proof-native/linux-generated",
+    "--prefix",
+    "/workspace/.proof-native/opam/conleche-linux",
+    "--build",
+    "/workspace/.proof-native/linux-persistent-string-promotion-v5",
+    "--compile-seconds",
+    "300",
+    "--compile-rss-gib",
+    "4",
+    "--audit-seconds",
+    "3600",
+    "--audit-rss-gib",
+    "4",
+    "--reserve-gib",
+    "7"
+  ],
+  "producer_argv_is_not_a_direct_launch_authorization": true,
+  "producer_shell_rendering_for_review_only": "python3 /workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_partial_v3.py --partial-result /workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json --partial-result-sha256 66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3 --plan /workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-dependencies-v5.json --source-pins /workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-linux-source-pins-v5.json --source-root /workspace/.proof-native/linux-generated --prefix /workspace/.proof-native/opam/conleche-linux --build /workspace/.proof-native/linux-persistent-string-promotion-v5 --compile-seconds 300 --compile-rss-gib 4 --audit-seconds 3600 --audit-rss-gib 4 --reserve-gib 7",
+  "proof_acceptance": false,
+  "proposed_boundary_outputs": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v5",
+  "proposed_outer_evidence": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-actual-launch-v5",
+  "proposed_outer_log": "/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v5.log",
+  "python_historical_identity": {
+    "command_token": "python3",
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "which_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "python_identity_rechecked_now": false,
+  "ready": false,
+  "resource_contract": {
+    "baseline_compile_policy": {
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "reserve_bytes": 7516192768,
+      "rss_cap_bytes": 4294967296,
+      "sampling_seconds": 0.1,
+      "timeout_seconds": 300,
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "dependency_policy": {
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "reserve_bytes": 7516192768,
+      "rss_cap_bytes": 1073741824,
+      "sampling_seconds": 0.1,
+      "timeout_seconds": 120,
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "exact_source_exception": {
+      "module": "AguaLFrontStringCoreGrowth",
+      "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+      "original_rss_cap_bytes": 402653184,
+      "rss_cap_bytes": 536870912,
+      "source_sha256": "474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a",
+      "timeout_seconds": 45
+    },
+    "fixed_arguments": {
+      "audit_rss_gib": 4,
+      "audit_seconds": 3600,
+      "compile_rss_gib": 4,
+      "compile_seconds": 300,
+      "reserve_gib": 7
+    },
+    "historical_compile_policy": {
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "reserve_bytes": 7516192768,
+      "rss_cap_bytes": 402653184,
+      "sampling_seconds": 0.1,
+      "timeout_seconds": 45,
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "linux_pending_source_exceptions": [
+      {
+        "module": "AguaLFrontTypedStringLoaded",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+        "timeout_seconds": 45
+      },
+      {
+        "module": "AguaLFrontTypedStringQuery",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+        "timeout_seconds": 45
+      },
+      {
+        "module": "AguaLTypedNameStringInternModel",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24",
+        "timeout_seconds": 45
+      },
+      {
+        "module": "AguaLTypedNameStringInternPush",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+        "timeout_seconds": 45
+      },
+      {
+        "module": "AguaLTypedNameStringInternPushWF",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9",
+        "timeout_seconds": 45
+      },
+      {
+        "module": "AguaLTypedNameStringInternSlices",
+        "nonmatching_source_policy": "retain original historical 384 MiB / 45 seconds",
+        "original_rss_cap_bytes": 402653184,
+        "rss_cap_bytes": 1073741824,
+        "source_sha256": "398885260c41ab6a5ae6ad4df664387d9852be40a23ffd807fce6944ca47b780",
+        "timeout_seconds": 45
+      }
+    ],
+    "recursive_kernel_policy": {
+      "admission": "headroom >= RSS cap + reserve",
+      "live": "headroom >= reserve; summed process-group RSS <= cap",
+      "reserve_bytes": 7516192768,
+      "rss_cap_bytes": 4294967296,
+      "sampling_seconds": 0.1,
+      "timeout_seconds": 3600,
+      "warning": "sampling is not an allocation reservation or hard cgroup limit"
+    },
+    "schema": "rocq_partial_extension_linux_profile_v3"
+  },
+  "root_must_check_python_at_launch": true,
+  "schema": "persistent_string_promotion_v5_inert_recipe_v1",
+  "serial_slot_assigned": false,
+  "shared_proof_lock": "/workspace/.proof-linux/proof.lock"
+}

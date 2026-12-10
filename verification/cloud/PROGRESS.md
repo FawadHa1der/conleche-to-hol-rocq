@@ -1894,3 +1894,31 @@ and transient controls87171/87173/87174/87175 extend the next required admission
 to350groups/29controls. No identity is fabricated for fixture17581. An additive
 pin-map/launcher repair is pending; source and failed build remain unchanged.
 No mathematical counters or completion flags advanced.
+
+### 2026-12-10: Preserve full failed generation and apply the proof repair
+
+Minimal archive successor08c99863 changes only the PINS assignment, including
+canonical source5bad and all1028 inputs from the failed archive receipt. All16
+worker functions remain unchanged; author36 and independent62 checks passed.
+Root67d4c84b cleared the source and new350-group/29-control admission. Actual
+46479/start6813f6/poll9b3c56/terminal8fda98 completed exit0 in12.63seconds under
+unchanged600s/2GiB/7GiB/shared-lock policy. The archive contains13339 members in
+44581916 bytes (8d273cca); both inventory hashes arebf1834c0. Full member/content/
+metadata readback, gzip CRC/EOF and tar padding passed. Root a70c1c8b verified
+full actual returns, receipt77097b69,120 resource samples, metadata coverage and
+archive digest. Its first metadata helperfb40fb used the persisted manifest's
+sorted nested-key order for worker stdout; that failure is preserved, and the
+source-correct ordered successor0f390c passed without altering any actual return.
+No independent root archive decode or proof acceptance is claimed. Archive
+checkpoint618691cc is pushed, preserving original failed sources and artifacts.
+
+Canonical AguaLArenaPoolCopy0Loop.v now contains the reviewed9b8dff6f proof repair
+under promotion recordb0106f2f. Only copy0_body_success's proof changes; theorem
+statements, model definitions and other proof bodies remain identical. Failed
+build and before-source retain5bad. All694 current V5 source hashes match
+(3008627 bytes, actualsource-check1c1274); no repaired compiler/kernel run has
+occurred. The next historical admission union is351 groups/33 controls. V10
+source work addresses the exact historical old-source mapping and genuine
+synchronous/null-session archive-failure terminal without inventing a session.
+Full native correspondence, later HOL proofs and final audits remain open;
+full_port_complete=false.
