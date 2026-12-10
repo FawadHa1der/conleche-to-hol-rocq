@@ -1,0 +1,16 @@
+{
+  "schema": "hol_success_preservation_actual_independent_failure_collection_v1",
+  "command": "python -I -B verification/cloud/evidence/hol-remaining100-success-preservation-actual-independent-v1/review_metadata.py",
+  "workdir": "/workspace/conleche-to-hol-rocq",
+  "tool_result": {
+    "chunk_id": "b78798",
+    "wall_time_seconds": 0.171291,
+    "exit_code": 1,
+    "original_token_count": 184,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-actual-independent-v1/review_metadata.py\", line 346, in <module>\n    try:main()\n        ^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-actual-independent-v1/review_metadata.py\", line 244, in main\n    need(exact(receipt['policy'], expected_policy), 'exact2GiB600s7GiB resource policy')\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-success-preservation-actual-independent-v1/review_metadata.py\", line 40, in need\n    raise ValueError(message)\nValueError: exact2GiB600s7GiB resource policy\n"
+  },
+  "correction": "Frozen linux_job.py CLI parses --timeout as float; compare the source-derived expected timeout600.0, retaining every other exact policy field.",
+  "actual_evidence_changed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

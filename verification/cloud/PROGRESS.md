@@ -1650,3 +1650,23 @@ The complete next historical union is235 leaders and18 controls; it is not
 a fresh absence observation. The decoder outer must perform its own fresh
 strict scan and resource admission, and both archive/decoder jobs must enter
 V8 scheduling history before any compiler launch. full_port_complete=false.
+
+### 2026-12-10: independent archive72360 metadata review confirmed
+
+Independent actual review453855ef passed98 finite file checks,149 resource
+samples, complete start/poll/terminal and raw output, exact234-group/16-control
+prior-to-fresh recorded absence with57 raw observations, and the full
+46300→46299→46296 parent/control chain. It verifies all four real output hashes
+and the1639-to1645 inventory extension, hashing the150222118-byte archive only.
+The original1518 payloads were not reopened and no archive decoding ran.
+Its16-member supplement64f197c8 retains the successfulfed070 terminal and the
+failed reviewer expected-timeout normalization case. Root confirms the finite
+review after rehashing its exact inputs and controls. The corrected checker
+also strengthens exit-code checks to primitive integers; both deltas are
+explicit in the additive root confirmation, preserving the frozen narrative.
+
+Historical record8fbcb5d2 binds the exact old absence and new archive references
+to235 leaders/18 controls. It explicitly makes no fresh-absence claim. Decoder
+V1 is source-blocked by malformed fictional raw process identities; an additive
+strict successor is being reviewed before any actual decoder admission. No
+additional proof/archive job has run since72360. full_port_complete=false.
