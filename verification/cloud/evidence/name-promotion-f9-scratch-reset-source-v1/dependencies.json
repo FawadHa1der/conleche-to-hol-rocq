@@ -1,0 +1,801 @@
+{
+  "compiler_kernel_or_coqdep_run": false,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "module_count": 60,
+  "modules": {
+    "AguaL": {
+      "imports": [
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaL.v",
+      "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4"
+    },
+    "AguaLArenaGrowZeroCode": {
+      "imports": [
+        "AguaL",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaGrowZeroCode.v",
+      "sha256": "02fd8ec148858b726071c788c6b91af3a58f236ffdaa4bbe72bd72b8ceae0974"
+    },
+    "AguaLArenaGrowZeroLoop": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLArenaGrowZeroStep",
+        "AguaLArenaSlots",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaGrowZeroLoop.v",
+      "sha256": "c638b482689d6b792db9d017b192e84d059f3f887170170f363a06f0093261f5"
+    },
+    "AguaLArenaGrowZeroMemory": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLArenaMemory",
+        "AguaLBceState",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaGrowZeroMemory.v",
+      "sha256": "5f867f546579c7e0930c358534cfb48c60d7fa7e36259cd50da0a33be3818f54"
+    },
+    "AguaLArenaGrowZeroState": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLArenaGrowZeroLoop",
+        "AguaLArenaSlots",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaGrowZeroState.v",
+      "sha256": "9b2f7efc757aed92cbe58897cab9d7c10af70b6e71a20ca70370b2323ad03fe1"
+    },
+    "AguaLArenaGrowZeroStep": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLBceLoads",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaGrowZeroStep.v",
+      "sha256": "ca547fe3df5611769ca979bc71ed6fb960b4119e11177a4bd417dc987739fa9c"
+    },
+    "AguaLArenaHandle": {
+      "imports": [
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaHandle.v",
+      "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729"
+    },
+    "AguaLArenaHandleFields": {
+      "imports": [
+        "AguaLArenaHandle"
+      ],
+      "path": "rocq/AguaLArenaHandleFields.v",
+      "sha256": "24caaa51a63fe313e09968c5968c8adb37a990d36b0432f943a8f2437e2c0775"
+    },
+    "AguaLArenaHandleWords": {
+      "imports": [
+        "AguaLArenaHandle",
+        "AguaLArenaHandleFields",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaHandleWords.v",
+      "sha256": "2c5ec328b0f8c281bd68dbcadaa3594e7ad5f181182e2bbe49c9f0c35b574af7"
+    },
+    "AguaLArenaMemory": {
+      "imports": [
+        "AguaL",
+        "AguaLArrayWrites",
+        "AguaLBceFacts",
+        "AguaLBceState",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaMemory.v",
+      "sha256": "81f628e900636a09331a2b4d77995f42042f9a1f5b6caec41b9367e2e7875b28"
+    },
+    "AguaLArenaSchema": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaHandleWords",
+        "AguaLArenaMemory",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaSchema.v",
+      "sha256": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909"
+    },
+    "AguaLArenaScratchResetCode": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLMapSource",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetCode.v",
+      "sha256": "075e3d21cdd5399c743e99445b189c28fd3d5378001131204e12942454d784f2"
+    },
+    "AguaLArenaScratchResetEpoch": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaScratchResetFrame",
+        "AguaLArenaScratchResetInvoke",
+        "AguaLArenaScratchResetMemory",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetEpoch.v",
+      "sha256": "cc6663381c58d2ce0bddd742a4e880e8a7ce83ff9ea5c009f5751de39b307656"
+    },
+    "AguaLArenaScratchResetFrame": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroMemory",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaScratchResetMemory",
+        "AguaLBceState",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetFrame.v",
+      "sha256": "311d99bb510a342ce757ebbb82d79aacec14bd26f413852e8377777d008f8ecf"
+    },
+    "AguaLArenaScratchResetInvoke": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaScratchResetFrame",
+        "AguaLArenaScratchResetMemory",
+        "AguaLArenaScratchResetTail",
+        "AguaLArenaScratchResetVacate",
+        "AguaLBceLoads",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetInvoke.v",
+      "sha256": "c40b3f87888562853eaa8d153ea173b315a073da64e01b4a1c785ecfe4cfdd09"
+    },
+    "AguaLArenaScratchResetMemory": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLArenaGrowZeroLoop",
+        "AguaLArenaGrowZeroMemory",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaSlots",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetMemory.v",
+      "sha256": "b19e7379e2934753c4f89fdc47fd5b4cb951c6dcc787cc8a4d9c43180dea008a"
+    },
+    "AguaLArenaScratchResetTail": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaScratchResetMemory",
+        "AguaLArenaScratchResetVacate",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetTail.v",
+      "sha256": "45e1640158c53ae4f77b539d29bae116fdd4b233a8ff97b60b628fff0995afe8"
+    },
+    "AguaLArenaScratchResetVacate": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaGrowZeroCode",
+        "AguaLArenaGrowZeroLoop",
+        "AguaLArenaGrowZeroState",
+        "AguaLArenaMemory",
+        "AguaLArenaScratchResetCode",
+        "AguaLArenaScratchResetMemory",
+        "AguaLArenaSlots",
+        "AguaLMapExec",
+        "AguaLMapSource",
+        "AguaLMapState",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaScratchResetVacate.v",
+      "sha256": "23d9b64c99c786f204a2174dd38764979fd1d582a32aa98c8d5d8b0cf11f9fec"
+    },
+    "AguaLArenaSlots": {
+      "imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArenaSlots.v",
+      "sha256": "56f005a1814774fd9b248180ca0c3ecd5968db005b69eb1f51164c2e698906e5"
+    },
+    "AguaLArrayMemory": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLoad",
+        "AguaLCompilerRead",
+        "X64",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64MemoryPacked",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArrayMemory.v",
+      "sha256": "cccfa80cbc1f4dbafd3f07f89a2d318361d40944c355095b06c36af54bfe69e4"
+    },
+    "AguaLArrayWrites": {
+      "imports": [
+        "AguaL",
+        "AguaLArrayMemory",
+        "X64",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLArrayWrites.v",
+      "sha256": "4823a6b587db02af041913e5a580683143d4627e36554bc6fadb6c6dd6668f3d"
+    },
+    "AguaLBce": {
+      "imports": [
+        "AguaL",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBce.v",
+      "sha256": "8cf073c797c000701b731a3792b7147ebd79a8f6a7fecbd78e0373272342339b"
+    },
+    "AguaLBceArithmetic": {
+      "imports": [
+        "AguaLBce",
+        "AguaLBceFacts",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceArithmetic.v",
+      "sha256": "08069dacd0289d74e6c6f95ca7499a4b66f801fd816a4f148d3be284070b61ee"
+    },
+    "AguaLBceBounds": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "AguaLBceArithmetic",
+        "AguaLBceFacts",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceBounds.v",
+      "sha256": "41c64fc6322efcf610ea6b75a23db9348b5bb3092c523a2fb1e7499b4dd467bf"
+    },
+    "AguaLBceConnect": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "AguaLBceBounds",
+        "AguaLBceFacts",
+        "AguaLCompileExpr",
+        "AguaLGen",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceConnect.v",
+      "sha256": "4651f486b7bab03a517c4ac1b9a0ae194772ffc61105900df262dc3fc8664234"
+    },
+    "AguaLBceFacts": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceFacts.v",
+      "sha256": "7793f10e31039caaf110c5bbf5aa611778fbac8db8c5bdfac6cef8da798ad910"
+    },
+    "AguaLBceLoads": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "AguaLBceConnect",
+        "AguaLBceFacts",
+        "AguaLBceOperations",
+        "AguaLCompilerLoad",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceLoads.v",
+      "sha256": "7f2363418f0f293be9c16edb193fe78c2b4a5f80eb6672146a0da236639978c0"
+    },
+    "AguaLBceOperations": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "AguaLBceBounds",
+        "AguaLBceFacts",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceOperations.v",
+      "sha256": "f75d9796ef2d7b20c8e6be289048111033be54e2007e3a503cd4162c6feddd97"
+    },
+    "AguaLBceState": {
+      "imports": [
+        "AguaL",
+        "AguaLBce",
+        "AguaLBceBounds",
+        "AguaLBceFacts",
+        "AguaLBceLoads",
+        "AguaLBceOperations",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLBceState.v",
+      "sha256": "136b9e19149693d3f61884ef37a40c5d61fc1df0d993b2c3c2c03c88caef3199"
+    },
+    "AguaLCompileExpr": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerBool",
+        "AguaLCompilerCmp",
+        "AguaLCompilerCompose",
+        "AguaLCompilerLeaf",
+        "AguaLCompilerSimple",
+        "AguaLOperands",
+        "AguaLTemps",
+        "X64",
+        "X64CompilerBin",
+        "X64Parse",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompileExpr.v",
+      "sha256": "be4a1fc998413c26e24159c95db5407fe159e2ea3074ee16885c2a519a0a051d"
+    },
+    "AguaLCompilerBool": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerCmp",
+        "AguaLCompilerCompose",
+        "X64",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerBool.v",
+      "sha256": "002b9ed5c65e3025c353cb2bce00f7dbb1b53b927a360d82495dfd6d28493878"
+    },
+    "AguaLCompilerCmp": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerCmp.v",
+      "sha256": "e0b0a9cd96d85aed0308df5202d9aa1cf18b92c567a1e6622aebb2d12c4617a7"
+    },
+    "AguaLCompilerCompose": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64CompilerBin",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Memory",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerCompose.v",
+      "sha256": "01b3b658858c28babe842d368ca7c9544341bad2efce8a3ef22d2f8aa6ec0822"
+    },
+    "AguaLCompilerDirect": {
+      "imports": [
+        "AguaLCompilerCompose",
+        "AguaLOperands",
+        "X64",
+        "X64CompilerBin",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerDirect.v",
+      "sha256": "94cf14917fb5721e02342543401d5dd154d4887536ebfb0c033788c644de83e1"
+    },
+    "AguaLCompilerLeaf": {
+      "imports": [
+        "AguaL",
+        "X64",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerLeaf.v",
+      "sha256": "7107f224123f399f5f814c8c3611d3c451cfbb8d69d467dd174609df447ec394"
+    },
+    "AguaLCompilerLoad": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerLoad.v",
+      "sha256": "64993f8fc78d5c68760fe988d33f0c0404d912e21d0cb5b59372377e6b350832"
+    },
+    "AguaLCompilerRead": {
+      "imports": [
+        "AguaLCompileExpr",
+        "AguaLCompilerCompose",
+        "AguaLCompilerLeaf",
+        "AguaLCompilerLoad",
+        "X64",
+        "X64Frames",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerRead.v",
+      "sha256": "0fc805c94c5f392110a331968ee9cbcb0306e22b6d12db5acb4287267f2c11e8"
+    },
+    "AguaLCompilerShift": {
+      "imports": [
+        "AguaLCompilerCompose",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64CompilerBin",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerShift.v",
+      "sha256": "92f9b08a7a3d6e8ed6c3f609ece341958e2c808ac442f3b221a28fda19447bb5"
+    },
+    "AguaLCompilerSimple": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerCompose",
+        "AguaLCompilerDirect",
+        "AguaLCompilerLeaf",
+        "AguaLCompilerShift",
+        "AguaLOperands",
+        "X64",
+        "X64CompilerBin",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLCompilerSimple.v",
+      "sha256": "7a75ce77dfe12710bf35e299b8d2b702bc4c594b69c1cba6fdcec6d7510d6c60"
+    },
+    "AguaLGen": {
+      "imports": [
+        "AguaL",
+        "AguaLCompileExpr",
+        "AguaLCompilerCmp",
+        "AguaLCompilerDirect",
+        "AguaLCompilerLeaf",
+        "AguaLGenPrimitive",
+        "AguaLOperands",
+        "X64",
+        "X64CompilerBin",
+        "X64Parse",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLGen.v",
+      "sha256": "001f6d8d71452bd14bbaca2d432ddb32e52d6feda5da0039d9ed7bafa5cee88c"
+    },
+    "AguaLGenPrimitive": {
+      "imports": [
+        "AguaL",
+        "AguaLCompileExpr",
+        "AguaLCompilerDirect",
+        "AguaLCompilerLeaf",
+        "AguaLCompilerShift",
+        "AguaLLeafObservation",
+        "AguaLOperands",
+        "X64",
+        "X64CompilerBin",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64RegFrame",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLGenPrimitive.v",
+      "sha256": "a84791649991ce341425257f62e2044a477e05fa88777a4699273d1e7d2a8143"
+    },
+    "AguaLLeafObservation": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLeaf",
+        "AguaLOperands",
+        "X64",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Memory",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLLeafObservation.v",
+      "sha256": "ee26bb0e8127528b65a1a734436d9b6354cc67977feb70538f6f359eddf93520"
+    },
+    "AguaLMapExec": {
+      "imports": [
+        "AguaL",
+        "AguaLMapSource",
+        "AguaLMapState",
+        "AguaLMapStep"
+      ],
+      "path": "rocq/AguaLMapExec.v",
+      "sha256": "a925a4ab2c3901b676d0acc035324903ef78a2f907f67923d8d99c1c2f02d80b"
+    },
+    "AguaLMapSource": {
+      "imports": [
+        "AguaL"
+      ],
+      "path": "rocq/AguaLMapSource.v",
+      "sha256": "e64d56f55852a2fdb83bd6a7723f54e1e5f56bdecf3a7622cb7513cfd293ea9b"
+    },
+    "AguaLMapState": {
+      "imports": [
+        "AguaL",
+        "AguaLMapSource",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLMapState.v",
+      "sha256": "a92b116809f795071c2a728b073a4c9a3f043ebb7a6258cfc881614af1eaa22f"
+    },
+    "AguaLMapStep": {
+      "imports": [
+        "AguaL",
+        "AguaLMapSource",
+        "AguaLMapState",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLMapStep.v",
+      "sha256": "d6c5abe39c2f0198428217cacbb08161bf6584c0e458735792d57d0e805ceac0"
+    },
+    "AguaLOperands": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64Frames",
+        "X64Hoare",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLOperands.v",
+      "sha256": "2e831b57abadf0f831bf58eb044c730f15c26bd38aa318f43fa9f461d7a423de"
+    },
+    "AguaLTemps": {
+      "imports": [
+        "AguaL",
+        "AguaLCompilerCompose",
+        "AguaLCompilerLeaf",
+        "X64",
+        "X64Frames",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Words"
+      ],
+      "path": "rocq/AguaLTemps.v",
+      "sha256": "e44d2fb9670a2dae73c2ad08430cfabecd0bdf28e64ab662bdaff115f07d7d3f"
+    },
+    "X64": {
+      "imports": [
+        "X64Words"
+      ],
+      "path": "rocq/X64.v",
+      "sha256": "cfa6d0144c13bd811c80d9de331865eec4004e1a5de79e57816ebdf77ad88c2d"
+    },
+    "X64CompilerBin": {
+      "imports": [
+        "X64",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64CompilerBin.v",
+      "sha256": "f60b028d8dc0a6e063c69db9b8a7efe8843f3692ad166fbb87916968f63791bc"
+    },
+    "X64Frames": {
+      "imports": [
+        "X64",
+        "X64CompilerBin",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Words"
+      ],
+      "path": "rocq/X64Frames.v",
+      "sha256": "19165129e14c31c6d6c9270a0f39e4c9173ef3800c584b730994e488e992a4e9"
+    },
+    "X64Hoare": {
+      "imports": [
+        "X64",
+        "X64CompilerBin",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64Hoare.v",
+      "sha256": "7c0fb118388d29aca1c1bffefa9f2112def1296d08d6e71c1d098113adbc9b5c"
+    },
+    "X64Layout": {
+      "imports": [
+        "X64",
+        "X64Parse",
+        "X64Words"
+      ],
+      "path": "rocq/X64Layout.v",
+      "sha256": "50e2d708e1c7d04577d21acdbf6c879a4c84f3d37208d7412d239e4a108a9ff5"
+    },
+    "X64Memory": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Memory.v",
+      "sha256": "6b8a6b521c1988600ab81c28d5d5353b2acaec7824945876c752587c92f06ced"
+    },
+    "X64MemoryFrames": {
+      "imports": [
+        "X64",
+        "X64Memory",
+        "X64Words"
+      ],
+      "path": "rocq/X64MemoryFrames.v",
+      "sha256": "d5d2e164dd0af4ae55cd695dee328a7f1f5ff63b4708845c94d4383f699797f2"
+    },
+    "X64MemoryPacked": {
+      "imports": [
+        "X64",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64MemoryPacked.v",
+      "sha256": "4cd73f173073b3c188ea318afef411752477bac1c4e76015c59e91f675040a22"
+    },
+    "X64Parse": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Parse.v",
+      "sha256": "b9050cb51c0aaa8061193e8c5c35092bb1aec1f373f2d2ad112ff0cd691c29a0"
+    },
+    "X64Proofs": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Proofs.v",
+      "sha256": "1085507512a7f9ba83de388e154aa039ee1224517d964f219986a619a351cefd"
+    },
+    "X64RegFrame": {
+      "imports": [
+        "X64",
+        "X64Frames",
+        "X64Words"
+      ],
+      "path": "rocq/X64RegFrame.v",
+      "sha256": "d6358d01c56570d66ca7ef7db79c6f130ca879b1e564187ce1ba825ef4e4cd17"
+    },
+    "X64Words": {
+      "imports": [],
+      "path": "rocq/X64Words.v",
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d"
+    }
+  },
+  "order": [
+    "X64Words",
+    "X64",
+    "X64Parse",
+    "X64Layout",
+    "X64Proofs",
+    "X64CompilerBin",
+    "AguaL",
+    "AguaLArenaGrowZeroCode",
+    "AguaLMapSource",
+    "AguaLArenaScratchResetCode",
+    "AguaLBce",
+    "AguaLBceFacts",
+    "AguaLBceArithmetic",
+    "AguaLBceBounds",
+    "AguaLCompilerLeaf",
+    "AguaLCompilerCmp",
+    "X64Memory",
+    "X64MemoryFrames",
+    "X64Frames",
+    "X64Hoare",
+    "AguaLCompilerCompose",
+    "AguaLCompilerBool",
+    "AguaLOperands",
+    "AguaLCompilerDirect",
+    "AguaLCompilerShift",
+    "AguaLCompilerSimple",
+    "AguaLTemps",
+    "AguaLCompileExpr",
+    "AguaLLeafObservation",
+    "X64RegFrame",
+    "AguaLGenPrimitive",
+    "AguaLGen",
+    "AguaLBceConnect",
+    "AguaLBceOperations",
+    "AguaLCompilerLoad",
+    "AguaLBceLoads",
+    "AguaLArenaGrowZeroStep",
+    "AguaLCompilerRead",
+    "X64MemoryPacked",
+    "AguaLArrayMemory",
+    "AguaLArrayWrites",
+    "AguaLBceState",
+    "AguaLArenaMemory",
+    "AguaLArenaHandle",
+    "AguaLArenaHandleFields",
+    "AguaLArenaHandleWords",
+    "AguaLArenaSchema",
+    "AguaLArenaSlots",
+    "AguaLArenaGrowZeroLoop",
+    "AguaLArenaGrowZeroMemory",
+    "AguaLArenaScratchResetMemory",
+    "AguaLArenaGrowZeroState",
+    "AguaLMapState",
+    "AguaLMapStep",
+    "AguaLMapExec",
+    "AguaLArenaScratchResetVacate",
+    "AguaLArenaScratchResetFrame",
+    "AguaLArenaScratchResetTail",
+    "AguaLArenaScratchResetInvoke",
+    "AguaLArenaScratchResetEpoch"
+  ],
+  "original_artifact_or_generated_source_access": false,
+  "proof_acceptance": false,
+  "schema": 1,
+  "scope": "complete provisional repository source closure; authoritative coqdep and compilation remain open",
+  "source_only": true,
+  "targets": [
+    "AguaLArenaScratchResetCode",
+    "AguaLArenaScratchResetMemory",
+    "AguaLArenaScratchResetVacate",
+    "AguaLArenaScratchResetFrame",
+    "AguaLArenaScratchResetTail",
+    "AguaLArenaScratchResetInvoke",
+    "AguaLArenaScratchResetEpoch"
+  ]
+}
