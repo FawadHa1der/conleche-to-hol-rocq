@@ -1,0 +1,21 @@
+{
+  "schema": "persistent_string_promotion_boundary_v3_independent_alias_test_collection_v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v3');q=p/'test_independent_alias.py';x=subprocess.run([sys.executable,'-I','-B',str(q)],capture_output=True)\n(p/'independent-attempt01.stdout').write_bytes(x.stdout);(p/'independent-attempt01.stderr').write_bytes(x.stderr)\nif x.returncode==0:\n d=json.loads(x.stdout);print(json.dumps({k:d[k]for k in ['check_count','all_passed','actual_binary_alias_or_runtime_metadata_read','full_port_complete']},sort_keys=True))\nelse:print(x.stderr.decode())\nraise SystemExit(x.returncode)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "518ab5",
+    "wall_time_seconds": 0.15126043,
+    "exit_code": 0,
+    "original_token_count": 31,
+    "output": "{\"actual_binary_alias_or_runtime_metadata_read\": false, \"all_passed\": true, \"check_count\": 22, \"full_port_complete\": false}\n"
+  },
+  "source_only": true,
+  "actual_binary_alias_or_runtime_metadata_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

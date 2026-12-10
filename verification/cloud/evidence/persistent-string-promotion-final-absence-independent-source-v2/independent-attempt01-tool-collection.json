@@ -1,0 +1,21 @@
+{
+  "schema": "persistent_string_promotion_final_absence_independent_fixture_collection_v2",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\nr=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');p=r/'persistent-string-promotion-final-absence-independent-source-v2';q=p/'test_independent_collector.py';source=r/'persistent-string-promotion-final-absence-source-v2/collector.py'\nargv=[sys.executable,'-I','-B',str(q),str(source),'423b0228894163350559e8e8160626582ed82ccd6caeae52696c9f31e00559ac'];x=subprocess.run(argv,capture_output=True)\n(p/'independent-attempt01.stdout').write_bytes(x.stdout);(p/'independent-attempt01.stderr').write_bytes(x.stderr)\nif x.returncode==0:\n d=json.loads(x.stdout);print(json.dumps({k:d[k]for k in ['check_count','all_passed','actual_process_or_prepared_records_read','full_port_complete']},sort_keys=True))\nelse:print(x.stderr.decode())\nraise SystemExit(x.returncode)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "05672f",
+    "wall_time_seconds": 0.115078869,
+    "exit_code": 0,
+    "original_token_count": 30,
+    "output": "{\"actual_process_or_prepared_records_read\": false, \"all_passed\": true, \"check_count\": 25, \"full_port_complete\": false}\n"
+  },
+  "source_only": true,
+  "actual_process_or_prepared_records_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "persistent_string_promotion_boundary_v3_independent_author_reproduction_collection_v1",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,subprocess,sys\nr=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');s=r/'persistent-string-promotion-boundary-builder-source-v3';p=r/'persistent-string-promotion-boundary-builder-independent-source-v3'\nassert hashlib.sha256((s/'manifest.json').read_bytes()).hexdigest()=='ed04509beb20fe15909f68d13e3b07327038a0460e9291edde18c12ccb745fa0'\nm=json.loads((s/'manifest.json').read_bytes());skip=str(r/'persistent-string-promotion-boundary-selection-v2/attempt01/alias-counterexample-v1.json');checked={}\nfor path,h in m['checked_files'].items():\n if path==skip:continue\n assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==h;checked[path]=h\nassert len(checked)==28 and skip in m['checked_files']\noriginal=(s/'test-alias-adapter.py').read_text();before=\"P/'alias-regression-results.json'\";after=\"Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-independent-source-v3/author-reproduction-results.json')\";assert original.count(before)==1\ncopy=original.replace(before,after);q=p/'test-author-reproduction.py'\nwith q.open('x')as f:f.write(copy)\n(p/'author-fixture-adaptation.json').write_text(json.dumps({'source_sha256':hashlib.sha256(original.encode()).hexdigest(),'adapted_sha256':hashlib.sha256(copy.encode()).hexdigest(),'only_literal_replacement':{'before':before,'after':after},'checked_source_and_control_files':checked,'actual_metadata_witness_not_opened':{'path':skip,'sha256':m['checked_files'][skip]},'actual_witness_verified_here':False,'proof_acceptance':False,'full_port_complete':False},indent=2,sort_keys=True)+'\\n')\nx=subprocess.run([sys.executable,'-I','-B',str(q)],capture_output=True)\n(p/'author-reproduction-attempt01.stdout').write_bytes(x.stdout);(p/'author-reproduction-attempt01.stderr').write_bytes(x.stderr)\nif x.returncode==0:\n expected=(s/'alias-regression-results.json').read_bytes();actual=(p/'author-reproduction-results.json').read_bytes();assert expected==actual;d=json.loads(actual)\n print(json.dumps({'cases':d['total'],'byte_identical_results':True,'checked_source_control_files':len(checked),'actual_metadata_witness_read':False,'full_port_complete':False},sort_keys=True))\nelse:print(x.stderr.decode())\nraise SystemExit(x.returncode)\nPY",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "18cb70",
+      "wall_time_seconds": 1.000872517,
+      "session_id": 95707,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 95707,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2000
+      },
+      "tool_result": {
+        "chunk_id": "74564e",
+        "wall_time_seconds": 0.00002785,
+        "exit_code": 0,
+        "original_token_count": 38,
+        "output": "{\"actual_metadata_witness_read\": false, \"byte_identical_results\": true, \"cases\": 164, \"checked_source_control_files\": 28, \"full_port_complete\": false}\n"
+      }
+    }
+  ],
+  "source_only": true,
+  "actual_metadata_witness_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

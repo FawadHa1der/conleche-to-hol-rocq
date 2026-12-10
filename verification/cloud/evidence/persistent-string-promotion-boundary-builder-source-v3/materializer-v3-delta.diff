@@ -1,0 +1,50 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v2/materialize_boundary.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v3/materialize_boundary.py
+@@ -120,19 +120,40 @@
+ class RetainedSnapshot:
+  """Snapshot-shaped access to authenticated bytes; no physical path observation.
+ 
+- The legacy snapshot's pair-valued bind API differs from the guard's byte-valued
+- bound reader. Both paths here are explicit canonical lexical labels only.
+- The actual V8 guard/outer must separately validate real paths and identities.
++ Canonical labels retain the V2 adapter behavior. Only the fixed legacy python3
++ label maps to the canonical pinned Python buffer. The shared files map records
++ lexical reads; it is an authenticated-byte observation, not a filesystem claim.
++ No alias is inserted into Memory.pins, buffers or inputs. The actual V8 runtime
++ must separately observe physical alias resolution, identities and fresh state.
+  """
++ PYTHON_ALIAS='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3'
+  def __init__(self,memory):self.memory=memory;self.files=memory.files
++ def _alias_bytes(self,expected=None,observe=True):
++  require(expected is None or type(expected)is str and expected==PYTHON_SHA,'exact legacy Python alias expected digest')
++  require(self.memory.pins.get(PYTHON)==PYTHON_SHA,'canonical pinned Python buffer required for legacy alias')
++  raw=self.memory.read(PYTHON,PYTHON_SHA)
++  require(type(raw)is bytes and digest(raw)==PYTHON_SHA,'canonical Python buffer differs for legacy alias')
++  if observe:
++   require(self.files.get(self.PYTHON_ALIAS,PYTHON_SHA)==PYTHON_SHA,'legacy Python alias observation differs')
++   self.files[self.PYTHON_ALIAS]=PYTHON_SHA
++  return raw
+  def bind(self,p):
+-  p=str(p);self.memory.file(p);label=Path(p);return label,label
++  p=str(p)
++  if p==self.PYTHON_ALIAS:
++   self._alias_bytes(observe=False);return Path(p),Path(PYTHON)
++  self.memory.file(p);label=Path(p);return label,label
+  def read(self,p,expected=None,retain=True):
++  if str(p)==self.PYTHON_ALIAS:
++   raw=self._alias_bytes(expected);return raw if retain else PYTHON_SHA
+   return self.memory.read(p,expected) if retain else self.memory.file(p,expected)
+- def file(self,p,expected=None):return self.memory.file(p,expected)
+- def json(self,p,expected=None):return self.memory.json(p,expected)
++ def file(self,p,expected=None):
++  if str(p)==self.PYTHON_ALIAS:self._alias_bytes(expected);return PYTHON_SHA
++  return self.memory.file(p,expected)
++ def json(self,p,expected=None):
++  if str(p)==self.PYTHON_ALIAS:return strict_json(self._alias_bytes(expected))
++  return self.memory.json(p,expected)
+  def lines(self,p):
+-  raw=self.memory.read(p);start=0
++  raw=self._alias_bytes() if str(p)==self.PYTHON_ALIAS else self.memory.read(p);start=0
+   while start<len(raw):
+    end=raw.find(b'\n',start);end=len(raw) if end<0 else end+1
+    yield raw[start:end].decode('utf-8');start=end

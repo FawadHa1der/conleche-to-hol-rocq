@@ -1,0 +1,21 @@
+{
+  "schema": "persistent_string_promotion_final_absence_independent_author_reproduction_collection_v2",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,subprocess,sys\nr=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');s=r/'persistent-string-promotion-final-absence-source-v2';p=r/'persistent-string-promotion-final-absence-independent-source-v2'\nassert hashlib.sha256((s/'manifest.json').read_bytes()).hexdigest()=='f7226f722cf0c3add9070cd84ebe25bb1e5849d8fd730148ab5e9512ffd470ce'\nm=json.loads((s/'manifest.json').read_bytes())\nfor path,h in m['checked_files'].items():assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==h\noriginal=(s/'test-fictional.py').read_text();before=\"H/'fictional-results.json'\";after=\"Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-independent-source-v2/author-reproduction-results.json')\";assert original.count(before)==1\ncopy=original.replace(before,after);q=p/'test-author-reproduction.py'\nwith q.open('x')as f:f.write(copy)\n(p/'author-fixture-adaptation.json').write_text(json.dumps({'original':str(s/'test-fictional.py'),'original_sha256':hashlib.sha256(original.encode()).hexdigest(),'adapted':str(q),'adapted_sha256':hashlib.sha256(copy.encode()).hexdigest(),'only_literal_replacement':{'before':before,'after':after},'scope':'output destination only; fixture predicates unchanged','proof_acceptance':False,'full_port_complete':False},indent=2,sort_keys=True)+'\\n')\nx=subprocess.run([sys.executable,'-I','-B',str(q)],capture_output=True)\n(p/'author-reproduction-attempt01.stdout').write_bytes(x.stdout);(p/'author-reproduction-attempt01.stderr').write_bytes(x.stderr)\nif x.returncode==0:\n original_raw=(s/'fictional-results.json').read_bytes();reproduced=(p/'author-reproduction-results.json').read_bytes();assert original_raw==reproduced\n d=json.loads(reproduced);print(json.dumps({'author_files_rehashed':len(m['checked_files']),'cases':d['total'],'byte_identical_results':True,'source_only':True,'full_port_complete':False},sort_keys=True))\nelse:print(x.stderr.decode())\nraise SystemExit(x.returncode)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "c0e26b",
+    "wall_time_seconds": 0.163939936,
+    "exit_code": 0,
+    "original_token_count": 32,
+    "output": "{\"author_files_rehashed\": 29, \"byte_identical_results\": true, \"cases\": 45, \"full_port_complete\": false, \"source_only\": true}\n"
+  },
+  "source_only": true,
+  "actual_process_or_prepared_records_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

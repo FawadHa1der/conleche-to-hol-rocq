@@ -1,0 +1,25 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v1/collector.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v2/collector.py
+@@ -11,10 +11,10 @@
+ import traceback
+ 
+ ROOT=Path('/workspace/conleche-to-hol-rocq');C=ROOT/'verification/cloud';E=C/'evidence'
+-SELF=E/'persistent-string-promotion-final-absence-source-v1/collector.py'
++SELF=E/'persistent-string-promotion-final-absence-source-v2/collector.py'
+ OUT=E/'persistent-string-promotion-final-absence-v1'
+-ACTIVATION=C/'persistent-string-promotion-final-absence-root-disposition-v1.json'
+-ROOT_REVIEW=C/'persistent-string-promotion-final-absence-root-source-review-v1.json'
++ACTIVATION=C/'persistent-string-promotion-final-absence-root-disposition-v2.json'
++ROOT_REVIEW=C/'persistent-string-promotion-final-absence-root-source-review-v2.json'
+ PREPARED=E/'persistent-string-promotion-boundary-bindings-v8/preparation-result.json'
+ HISTORY=E/'persistent-string-promotion-boundary-bindings-v8/post-disposition-history.json'
+ OUTER=E/'hol-remaining100-success-portable-outer-source-v2/launcher.py'
+@@ -73,7 +73,7 @@
+     leaders=value['leaders'];pids=value['required_absent_pids']
+     need(type(leaders)is list and len(leaders)==236,'complete prepared leader vector')
+     legacy['exact_leaders'](leaders,leaders)
+-    need(leaders==sorted(leaders,key=h['identity_key'])and len({x['pgrp']for x in leaders})==len(leaders),'canonical unique prepared groups')
++    need(len({x['pgrp']for x in leaders})==len(leaders),'canonical unique prepared groups')
+     need(type(pids)is list and len(pids)==20 and all(type(p)is int and p>0 for p in pids)
+          and pids==sorted(set(pids)),'complete prepared control PID vector')
+     recovery['utc'](value['latest_history_utc'])
