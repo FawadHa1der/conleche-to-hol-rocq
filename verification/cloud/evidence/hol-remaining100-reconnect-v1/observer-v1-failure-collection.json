@@ -1,0 +1,38 @@
+{
+  "schema": "hol_remaining100_recovery_metadata_observer_failure_v1",
+  "scope": "read-only metadata observer; not a proof or archive job",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B verification/cloud/evidence/observe-hol-remaining100-recovery-v1.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "59e7a1",
+      "wall_time_seconds": 1.001219046,
+      "session_id": 43976,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 43976,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "tool_result": {
+      "chunk_id": "96f57b",
+      "wall_time_seconds": 0.000029183,
+      "exit_code": 1,
+      "original_token_count": 250,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/observe-hol-remaining100-recovery-v1.py\", line 134, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/observe-hol-remaining100-recovery-v1.py\", line 111, in main\n    for name,digest in r['evidence_files'].items():read(attempt/name,digest,retain=False)\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/observe-hol-remaining100-recovery-v1.py\", line 43, in read\n    require(before.st_size<=64*1024*1024,'metadata file exceeds64MiB')\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/observe-hol-remaining100-recovery-v1.py\", line 17, in require\n    if not test: raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: metadata file exceeds64MiB\n"
+    }
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
