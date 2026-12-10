@@ -1,0 +1,39 @@
+{
+  "schema": "hol_remaining100_independent_review_issuance_failure_v1",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/hol-remaining100-recovery-independent-v2/issue-review.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "result": {
+      "chunk_id": "eea8b0",
+      "wall_time_seconds": 1.001948888,
+      "session_id": 55786,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 55786,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2000
+    },
+    "result": {
+      "chunk_id": "18f1bf",
+      "wall_time_seconds": 0.000037675,
+      "exit_code": 1,
+      "original_token_count": 201,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-recovery-independent-v2/issue-review.py\", line 46, in <module>\n    ns['stream'](path, digest)\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-recovery-independent-v2/review-finite.py\", line 95, in stream\n    need(observed == INITIAL[name], 'finite identity changed since initial pass: ' + name)\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-recovery-independent-v2/review-finite.py\", line 38, in need\n    raise ValueError(message)\nValueError: finite identity changed since initial pass: /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-recovery-independent-v2/review-finite.py\n"
+    }
+  },
+  "main_review_written": false,
+  "certificate_issued": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

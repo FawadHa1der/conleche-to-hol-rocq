@@ -1,0 +1,55 @@
+{
+  "schema": "hol_remaining100_independent_metadata_review_tool_collection_v2",
+  "scope": "finite_metadata_review_only",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/hol-remaining100-recovery-independent-v2/review-finite.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "result": {
+      "chunk_id": "915367",
+      "wall_time_seconds": 1.00118119,
+      "session_id": 33953,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 33953,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "result": {
+      "chunk_id": "04cfaa",
+      "wall_time_seconds": 2.927998947,
+      "exit_code": 0,
+      "original_token_count": 86,
+      "output": "{\"passed\": true, \"checks\": 143, \"input_files\": 981, \"observed_pins\": 977, \"original_receipts\": 106, \"later_receipts\": 3, \"leaders\": 233, \"pids\": 14, \"result\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-recovery-independent-v2/actual-check-result.json\", \"proof_acceptance\": false, \"full_port_complete\": false}\n"
+    }
+  },
+  "additional": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/hol-remaining100-recovery-independent-v2/additional-metadata-checks.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 1500
+    },
+    "result": {
+      "chunk_id": "ea768a",
+      "wall_time_seconds": 0.88359364,
+      "exit_code": 0,
+      "original_token_count": 22,
+      "output": "{\"passed\": true, \"checks\": 6, \"proof_acceptance\": false, \"full_port_complete\": false}\n"
+    }
+  },
+  "execution_authorization": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "hol_completed_audit_actual_peer_failed_tool_collection_v2",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python -I -B verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py 880ddc797a65196a15882761201b26bb58bc19cddd7e12e7c153f1678538758d",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "result": {
+      "chunk_id": "31ad99",
+      "wall_time_seconds": 1.000919766,
+      "session_id": 73481,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 73481,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "result": {
+      "chunk_id": "3c6f97",
+      "wall_time_seconds": 1.006207923,
+      "exit_code": 1,
+      "original_token_count": 279,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py\", line 351, in <module>\n    main()\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py\", line 275, in main\n    counts = [resources['verify_resource_evidence'](adapter, v['Path'](ref['path']).parent, receipt)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<retained-five-pure-resource-functions>\", line 90, in verify_resource_evidence\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py\", line 90, in strict\n    need(type(raw) is bytes and len(raw) <= 64 * 2**20, 'selected JSON bound')\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py\", line 37, in need\n    raise ValueError(label)\nValueError: selected JSON bound\n"
+    }
+  },
+  "source_sha256": "880ddc797a65196a15882761201b26bb58bc19cddd7e12e7c153f1678538758d",
+  "actual_peer_issued": false,
+  "full_pinned_validator_reproduced_before_failure": true,
+  "independent_actual_review_complete": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

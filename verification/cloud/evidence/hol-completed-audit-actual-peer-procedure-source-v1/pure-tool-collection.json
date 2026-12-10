@@ -1,0 +1,21 @@
+{
+  "schema": "hol_completed_audit_actual_peer_procedure_pure_tool_collection_v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python -I -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,json,hashlib\np=Path('verification/cloud/evidence/hol-completed-audit-actual-peer-procedure-source-v1');r=subprocess.run(['python','-I','-B',str(p/'test-pure.py')],stdout=subprocess.PIPE,stderr=subprocess.PIPE)\n(p/'pure-stdout-attempt1.json').open('xb').write(r.stdout);(p/'pure-stderr-attempt1.txt').open('xb').write(r.stderr)\nprint(json.dumps({'exit_code':r.returncode,'cases':json.loads(r.stdout).get('case_count') if r.returncode==0 else None,'stdout_sha256':hashlib.sha256(r.stdout).hexdigest(),'stderr':r.stderr.decode()}))\nraise SystemExit(r.returncode)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2000
+  },
+  "result": {
+    "chunk_id": "8d29fe",
+    "wall_time_seconds": 0.10974511,
+    "exit_code": 0,
+    "original_token_count": 33,
+    "output": "{\"exit_code\": 0, \"cases\": 142, \"stdout_sha256\": \"e462ef5a02ba00d9045201ef4b2b7a736628fac03f30eada559cac23850a22fe\", \"stderr\": \"\"}\n"
+  },
+  "actual_artifacts_read": false,
+  "full_validator_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

@@ -1,0 +1,25 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py
+@@ -166,8 +166,11 @@
+     sup = namespace(selected(SUP, SUP_SHA), '_independent_supplement')
+     same = sup['same']
+     need(set(refs) == set(api['REF_KEYS']) and auth['scope'] == api['SCOPE'], 'exact peer descriptor names/scope')
+-    for ref in refs.values():
+-        document(ref)
++    for name, ref in refs.items():
++        # The fixed source_contract descriptor is Markdown, not JSON. Its full
++        # bytes were already hashed in the exact1167 initial finite pass.
++        if name != 'source_contract':
++            document(ref)
+     capsule = document(auth['capture_capsule'])
+     observation = document(refs['root_evidence_observation'])
+     summary = document(refs['capture_result'])
+@@ -347,7 +350,7 @@
+     try:
+         main()
+     except BaseException as error:
+-        save('failed-review-attempt1.json', {'schema': 'hol_completed_audit_independent_actual_failure_v1',
++        save('failed-review-attempt2.json', {'schema': 'hol_completed_audit_independent_actual_failure_v1',
+              'recorded_utc': stamp(), 'phase': PHASE, 'error': type(error).__name__ + ': ' + str(error),
+              'traceback': traceback.format_exc(), 'completed_checks': CHECKS,
+              'proof_acceptance': False, 'full_port_complete': False})

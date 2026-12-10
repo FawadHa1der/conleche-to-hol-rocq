@@ -1,0 +1,25 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v2.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-completed-audit-independent-actual-terminal-review-v1/review-v3.py
+@@ -259,7 +259,12 @@
+     resource_names = {'natural', 'finite_seconds', 'memory_headroom', 'process_identity', 'verify_resource_evidence'}
+     nodes = [n for n in ast.parse(resource_source).body if isinstance(n, ast.FunctionDef) and n.name in resource_names]
+     need({n.name for n in nodes} == resource_names, 'exact pure resource function selection')
+-    resources = {'Path': v['Path'], 'math': math, 'strict_json_loads': strict}
++    def strict_resource_line(line):
++        # RetainedResources.lines yields UTF8-decoded samples.jsonl text.
++        # Keep the general selected-document parser byte-only and bounded.
++        need(type(line) is str, 'resource sample line must be text')
++        return strict(line.encode('utf-8'))
++    resources = {'Path': v['Path'], 'math': math, 'strict_json_loads': strict_resource_line}
+     exec(compile(ast.Module(body=nodes, type_ignores=[]), '<retained-five-pure-resource-functions>', 'exec'), resources)
+     class RetainedResources:
+         def file(self, path, expected=None):
+@@ -350,7 +355,7 @@
+     try:
+         main()
+     except BaseException as error:
+-        save('failed-review-attempt2.json', {'schema': 'hol_completed_audit_independent_actual_failure_v1',
++        save('failed-review-attempt3.json', {'schema': 'hol_completed_audit_independent_actual_failure_v1',
+              'recorded_utc': stamp(), 'phase': PHASE, 'error': type(error).__name__ + ': ' + str(error),
+              'traceback': traceback.format_exc(), 'completed_checks': CHECKS,
+              'proof_acceptance': False, 'full_port_complete': False})

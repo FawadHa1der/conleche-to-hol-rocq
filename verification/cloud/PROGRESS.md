@@ -1170,6 +1170,7 @@ remains 242. No additional Rocq, native or x64 proof acceptance is asserted.
 full_port_complete=false.
 
 
+
 ### 2026-12-10 — recovered HOL producer evidence; audit still pending
 
 After reconnecting, the original tool session 42729 was unavailable:
@@ -1429,4 +1430,50 @@ independent source review and concrete finite capture helper remain in progress.
 The694 recovery compiler gate is source work only and has not been activated.
 No proof/archive job ran during these metadata/source actions. Accepted HOL
 replay remains242, no new compiler/kernel acceptance is claimed, and
+full_port_complete=false.
+
+### 2026-12-10: completed HOL auditor collected; final disposition pending
+
+The narrow V4 preparer correction preserves six exact inert source records as
+opaque bytes and leaves real runtime maps strict. Its source reviews, the V3
+observer and the alias-safe V3 certificate issuer are retained in ac7bef35.
+Observer44502 collected exit0 over977 finite inputs. Independent recovery peer
+0a0846f4 checked992 inputs, all106 original receipts and the three later jobs.
+Root issued recovery certificate4c92d8f9 after a complete233-group/14-control
+absence. Original42729 still has no collected terminal or reobserved parent exit.
+
+Preparer verify43197 and activation63848 both collected exit0. The activated
+1064-input audit ran alone under the shared proof lock. Auditor session98727
+collected exit0 after541.36 seconds; its sampled peak was491798528 bytes under
+the2GiB cap. Complete terminal collection4214eafe, receipt4566c1a7 and full
+report4607bd38 retain the exact106 command anchors,516 exports,403 new
+definitions and prospective342-source mathematical prefix. Historical446,
+stage2 and full-port acceptance remain false.
+
+The root-reviewed finite capture V2 ran as session17917 and collected exit0.
+Observationcde6794d contains1162 files and895087665 bytes, with unchanged leaf
+identities and exact three-directory inventories. Full retained-byte validator
+resulta2cf6cad passed, including5277 resource samples for the new audit command.
+Complete capture collection97037fd3 and the exact1167-file independent actual
+review authorization1726f7c1 are retained. Independent reviewer27056 collected
+exit0 and issuer18d76b issued exact27-field peerafb925a6. It reread896022809
+bytes twice, checked all30 report fields,106 receipt/resource chains and both
+complete tool histories, and reproduced the full retained validator result.
+Its21-member supplemental manifestbe8cb878 preserves reviewer failures19521
+(Markdown treated as JSON) and73481 (resource-line text/bytes adapter), both
+narrow corrections and all tool returns. Root provenance review673dc554
+accepts that finite independent review. Fresh post-peer234-group/16-control
+absence and the29-field disposition remain pending. Accepted HOL replay
+remains242 at this point. Manifest383f5244 preserves byte-identical portable
+copies of all six current auditor job metadata files, totaling3812394 bytes;
+this is not whole-producer preservation.
+
+Source progress remains separate from compiled proof acceptance. Commitd74df82b
+accepts only the corrected pure E7 provider-plan source. Commitbf535f02 adds
+eight reviewed Rocq reset-slot/pool/string-slice source modules with78
+uncompiled proof scripts and719 root-checked source/control files. The pool
+fixture's V1 count-before-cursor defect is preserved; the V2 correction is
+required. Full NameStores, NWF, denotation, generated lookup, native artifact
+and compiler-to-x64 correspondences remain open. The694 recovery gate remains
+source work; no new compiler/kernel/archive job has run since auditor98727.
 full_port_complete=false.
