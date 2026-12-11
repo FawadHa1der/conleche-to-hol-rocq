@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport ast,hashlib,pathlib\nh=pathlib.Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/integration-represented-v1')\np=h/'build-combined-source.py';s=p.read_text();ast.parse(s)\nprint({'source_sha256':hashlib.sha256(s.encode()).hexdigest(),'syntax_valid':True,'source_executed':False,'outputs_generated':False,'fresh_gate_template_path':'boundary-bindings-v10/root-one-shot-gate.json'})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "a1d754",
+    "wall_time_seconds": 0.00005113,
+    "exit_code": 0,
+    "original_token_count": 60,
+    "output": "{'source_sha256': '037686a2b7331adb9a4567c6c44cc55ced0438caa9cf0f816b6327972b38e064', 'syntax_valid': True, 'source_executed': False, 'outputs_generated': False, 'fresh_gate_template_path': 'boundary-bindings-v10/root-one-shot-gate.json'}\n"
+  }
+}

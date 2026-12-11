@@ -74,7 +74,17 @@ save calls. Phase analysis retains a15311-file/1857824235B proposed base and an
 89791485B nominal allowance before all final additions and external buffer copies.
 The complete physical closure, all temporary allocations and integrated downstream
 sources remain pending. No caps were raised; hard Python heap/RSS bounds and actual
-physical feasibility are not claimed. Combined V13/MAT8 review remains separate.
+physical feasibility are not claimed. Combined V13/MAT8 source review is now
+complete: peer6ab1a790 and root19a88b4d bind all694 current sources. Final MAT8
+5e57cfd0 changes only the two review hashes from draftd669d66b; independent64-check
+review675f88b5 and rootaba1a930 verify every other byte/AST definition unchanged.
+The summary validator016d30d8 passed246 independent checks and rootf7fb73d7;
+it validates exact logical witnesses and each authenticated per-path census.
+Root checkpointc2abc7cc preserves these sources and1324 source/metadata pins,
+including three exact external generated Rocq source dependencies. A stat-only
+known source union is15570 paths/1875072260B; final downstream controls, generated
+history and capture metadata remain uncounted, so this is not admission. The
+preparation/boundary/writer adapters and complete phase budget remain pending.
 The goal remains active; no new compiler or kernel acceptance.
 
 

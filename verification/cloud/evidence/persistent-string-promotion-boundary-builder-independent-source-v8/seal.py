@@ -1,0 +1,24 @@
+"""Freeze narrow MAT8 resulting-source review with the prior V7 envelope."""
+import datetime,hashlib,json,stat
+from pathlib import Path
+R=Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';O=Path(__file__).parent;pins={}
+def read(p,h=None):
+ p=Path(p);assert p.is_relative_to(C)and p.suffix in ('.py','.json','.md','.txt');a=p.lstat();assert p.resolve(strict=True)==p and stat.S_ISREG(a.st_mode)and a.st_nlink==1 and a.st_size<=16*2**20
+ b=p.read_bytes();z=p.lstat();assert all(getattr(a,k)==getattr(z,k)for k in ('st_mode','st_uid','st_gid','st_dev','st_ino','st_nlink','st_size','st_mtime_ns','st_ctime_ns'));s=hashlib.sha256(b).hexdigest();assert h is None or h==s;pins[str(p)]=s;return b
+def doc(p,h=None):return json.loads(read(p,h))
+def ref(p):return {'path':str(p),'sha256':pins[str(p)]}
+def write(p,v):
+ b=(json.dumps(v,indent=2,sort_keys=True,allow_nan=False)+'\n').encode()
+ with p.open('xb')as f:f.write(b)
+ read(p,hashlib.sha256(b).hexdigest());return ref(p)
+results=doc(O/'results.json','0326d68de028b2fa9c1c1e857f550dfdfd7b08dfb871c2ed443f6852b1e288cb');assert results['checks_passed']==64 and results['actual_prepare_or_materialize_called']is False
+for p,h in results['checked_files'].items():read(p,h)
+terminal=doc(O/'checks-tool-return.json')['result'];assert terminal['chunk_id']=='21f9c0'and terminal['exit_code']==0 and json.loads(terminal['output'])['sha256']==pins[str(O/'results.json')]
+for p in sorted(O.iterdir()):assert p.is_file();read(p)
+old=doc(C/'persistent-string-promotion-boundary-builder-independent-source-review-v7.json')
+manifest_ref=write(O/'manifest.json',{'schema':'persistent_string_promotion_boundary_builder_independent_source_manifest_v8','files':dict(pins),'file_count':len(pins),'source_only':True,'actual_prepare_or_materialize_called':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+freeze_ref=write(O/'freeze.json',{'schema':'persistent_string_promotion_boundary_builder_independent_source_freeze_v8','manifest':manifest_ref,'results':ref(O/'results.json'),'source':results['source'],'source_review_passed':True,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+record={'schema':'persistent_string_promotion_boundary_builder_independent_source_review_v8','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'reviewer':'v11_history_boundary_peer','source_review_passed':True,'blocking_findings':[],'source':results['source'],'frozen_draft':results['frozen_draft'],'source_finalization':results['source_finalization'],'finalizer':results['finalizer'],'source_root':results['source_root'],'source_peer':results['source_peer'],'finalization_command':results['finalization_command'],'finalization_tool_return':results['finalization_command'],'candidate':results['candidate'],'author_manifest':results['author_manifest'],'author_freeze':results['author_freeze'],'prior_materializer_review':results['source_peer'],'contract':ref(O/'REVIEW.md'),'details':ref(O/'results.json'),'independent_manifest':manifest_ref,'independent_freeze':freeze_ref,'checked_files':dict(pins),'verification':results['verification'],'scope':'Narrow final source review of the independently reviewed MAT8 draft and V13 composition. Only the two root/peer review SHA literals changed. Exact byte/AST comparison, prepared-context joins and retained55bb3b source-finalization command/return authenticated; no actual materialization or runtime admission.','limitations':['Root and peer source-review metadata were authenticated, but their1278-entry and1276-entry checked maps were not followed. Only the21 selected finite source/metadata files were rehashed by the narrow check.','The inert draft freeze and earlier combined independent review remain historical records; their unresolved-pin and finalized-source-false statements are not retroactively upgraded.','The candidate descriptor identifies the existing inert V13 launcher source plan. Downstream writer/capture/dispatch integration, final selection and phase budgets, physical capture, actual review and root scheduling remain separate.'],'runtime_metadata_maps_followed':False,'actual_inputs_opened':False,'actual_prepare_or_materialize_called':False,'actual_gate_created':False,'compiler_launch_authorized':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False}
+assert set(record)==set(old),'prior V7 envelope keys conserved'
+review_ref=write(C/'persistent-string-promotion-boundary-builder-independent-source-review-v8.json',record)
+print(json.dumps({'review':review_ref,'manifest':manifest_ref,'freeze':freeze_ref,'checked_files':len(record['checked_files']),'checks_passed':64,'all33_definitions_unchanged':True,'source_review_passed':True,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False}))
