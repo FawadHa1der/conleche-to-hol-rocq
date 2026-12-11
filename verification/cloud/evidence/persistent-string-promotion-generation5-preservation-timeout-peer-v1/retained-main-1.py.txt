@@ -1,0 +1,105 @@
+def main():
+    for path, expected in PINS.items():
+        need(sha(path) == expected, 'pinned failure changed: ' + str(path))
+    need(sha(BUILD / SOURCE.name) == PINS[SOURCE], 'staged/current source differs')
+    result, receipt = read(BUILD / 'partial-extension-result.json'), read(FAILED)
+    collection,outcome=read(COLLECTION),read(OUTER/'outer-outcome.json')
+    require(set(outcome)==set(OUTCOME_ORDER),'closed failed outer outcome')
+    require(outcome['schema']=='persistent_string_promotion_recovery_outer_outcome_v7' and
+            outcome['status']=='producer_failed' and outcome['outer_exit_code']==outcome['producer_exit_code']==1,'exact failed producer outcome')
+    template=read(TEMPLATE);argv=list(template['argv'])
+    require(len(argv)==9 and argv[-1] is None and argv[-2]==outcome['root_gate_path'],'independent reviewed guard template')
+    argv[-1]=outcome['root_gate_sha256'];require(PINS[Path(argv[-2])]==argv[-1],'exact issued gate')
+    validate_failed_collection(collection,argv,outcome)
+    require(collection['session_id']==73700 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['553b84', '984e11', 'e6968e', '2869e3', 'caf272', 'b973e1', 'e3f27c', 'ce38a1', 'd85c22', '6e8529', 'cc03ef', '29e5a5', '3e57c1', '8642d8', '30a9ee', '136ccb', '29ac59', '65f5d9', '9d0631', 'b0f3c5'],'complete fixed actual tool returns')
+    need(result['status']=='not_passed' and receipt['status']=='resource_stopped' and receipt['exit_code']==-15,'wrong terminal generation')
+    prior=read(OUTER/'preflight.json');absence=prior['prior_group_scan'];history=read(HISTORY)
+    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==351,'retained prior scan differs; not fresh absence')
+    need(history['prior_leaders']==prior['root_scheduling_gate']['leaders'] and history['prior_controls']==prior['root_scheduling_gate']['required_absent_pids'],'history prior boundary differs')
+    need(len(history['leaders'])==466 and len(history['required_absent_pids'])==38 and history['new_controls']==[105111,105113,105114,105115,105205],'fixed complete derived history scope')
+    need(len(result['commands'])==115 and result['commands'][-1]['label']=='compile_AguaLArenaPoolCopy0','complete failed command inventory')
+    need(receipt['failure']=='RuntimeError: wall time cap' and receipt['elapsed_seconds']==300.10398433799855 and receipt['policy']['timeout_seconds']==300 and receipt['policy']['rss_cap_bytes']==4*2**30 and receipt['policy']['reserve_bytes']==7*2**30 and receipt['stop_action']==[{'pid':105627,'signal':15,'start_ticks':3927349}] and sha(FAILED.parent/'command.log')=='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','unexpected supervised wall-time failure')
+    observed_leaders=[]
+    controls = set(PINS) | set(OUTER.glob('*.json')) | {Path(__file__).absolute()}
+    for item in result['commands']:
+        path = Path(item['receipt'])
+        need(sha(path) == item['receipt_sha256'], 'receipt changed')
+        command = read(path)
+        observed_leaders.append(command['leader'])
+        for name, expected in command['inputs'].items():
+            target = Path(name)
+            need(sha(target) == expected, 'command input changed')
+            controls.add(target)
+        for name, expected in command['evidence_files'].items():
+            need(sha(path.parent / name) == expected, 'raw evidence changed')
+    need(observed_leaders==history['new_leaders'],'all exact new receipt leaders')
+    markers = [read(p) for p in (BUILD / 'compiled').glob('*.json')]
+    need(len(markers) == 689 and sum(x['kind'] == 'compiled' for x in markers) == 112 and
+         sum(x['kind'] == 'reused_partial_certificate' for x in markers) == 577, 'marker boundary differs')
+    before = inventory(controls)
+    generation=[v for k,v in before.items() if k=='generation' or k.startswith('generation/')]
+    need(sum(v['kind']=='file' for v in generation)==12411 and sum(v['kind']=='directory' for v in generation)==718 and sum(v['size'] for v in generation if v['kind']=='file')==99085223,'complete failed generation census')
+    need(not DEST.exists() and not DEST.is_symlink() and DEST.parent.resolve() == DEST.parent, 'destination not fresh')
+    DEST.mkdir()
+    save(DEST / 'inventory-before.json', before)
+    archive = DEST / 'whole-failed-generation.tar.gz'
+    with archive.open('xb') as stream:
+        with gzip.GzipFile(filename='', fileobj=stream, mode='wb', mtime=0, compresslevel=1) as zipped:
+            with tarfile.open(fileobj=zipped, mode='w|', format=tarfile.PAX_FORMAT) as tar:
+                for name, expected in before.items():
+                    path = Path(expected['path'])
+                    need(row(path) == expected, 'input changed before archive')
+                    info = tar.gettarinfo(str(path), arcname=name)
+                    info.pax_headers['mtime'] = str(decimal.Decimal(expected['mtime_ns']) / decimal.Decimal(10**9))
+                    if expected['kind'] == 'file':
+                        with path.open('rb') as data:
+                            tar.addfile(info, data)
+                    else:
+                        tar.addfile(info)
+        stream.flush()
+        os.fsync(stream.fileno())
+    archive_sha = sha(archive)
+    seen, last_end = set(), 0
+    with tarfile.open(archive, 'r:gz') as tar:
+        for member in tar:
+            name = member.name.rstrip('/')
+            need(name in before and name not in seen, 'unexpected or duplicate archive member')
+            seen.add(name)
+            expected = before[name]
+            need((member.mode, member.uid, member.gid) ==
+                 (stat.S_IMODE(expected['mode']), expected['uid'], expected['gid']), 'archive metadata changed')
+            need(decimal.Decimal(member.pax_headers['mtime']) * 10**9 == expected['mtime_ns'], 'archive mtime changed')
+            if expected['kind'] == 'file':
+                need(member.isfile() and member.size == expected['size'], 'archive file differs')
+                with tar.extractfile(member) as stream:
+                    need(hashlib.file_digest(stream, 'sha256').hexdigest() == expected['sha256'], 'archive bytes differ')
+            else:
+                need(member.isdir() and member.size == 0, 'archive directory differs')
+            last_end = member.offset_data + ((member.size + 511) // 512) * 512
+    need(seen == set(before), 'incomplete archive membership')
+    total, tail = complete_gzip(archive)
+    padding = total - last_end
+    need(1024 <= padding <= 11264 and total % 10240 == 0 and padding <= len(tail) and
+         tail[-padding:] == bytes(padding), 'tar end blocks or zero padding differ')
+    after = inventory(controls)
+    need(after == before and sha(archive) == archive_sha, 'preservation inputs/archive changed')
+    save(DEST / 'inventory-after.json', after)
+    report = {'schema': 'persistent_string_promotion_failed_generation_preservation_v5',
+        'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'status': 'failed_generation_bytes_metadata_and_complete_archive_readback_preserved_before_repair',
+        'archive': {'path': str(archive), 'sha256': archive_sha, 'bytes': archive.stat().st_size},
+        'inventory_before_sha256': sha(DEST / 'inventory-before.json'),
+        'inventory_after_sha256': sha(DEST / 'inventory-after.json'),
+        'pins': {str(p): h for p, h in PINS.items()}, 'members': len(seen),
+        'single_gzip_envelope_crc_size_eof_checked': True, 'tar_end_zero_padding_bytes': padding,
+        'outer_session': 73700, 'outer_exit_code': 1, 'successful_markers': 689,
+        'original_partial_reuse': 577, 'fresh_compiles': 112,
+        'failure': 'compile690 AguaLArenaPoolCopy0.v: supervised300s wall-time cap; command exit-15, no diagnostic source line',
+        'source_before_sha256': PINS[SOURCE], 'retained_history': {'path':str(HISTORY),'sha256':PINS[HISTORY]}, 'fresh_absence_claimed_by_worker':False, 'originals_unchanged': True,
+        'whole_generation_preserved': True, 'kernel_executed': False,
+        'usable_as_origin': False, 'proof_acceptance': False, 'full_port_complete': False,
+        'scope': 'Readonly failed-generation preservation. No successful proof or audit; source repair may follow.'}
+    save(DEST / 'archive-manifest.json', report)
+    need(inventory(controls) == before and sha(archive) == archive_sha, 'final preservation anchors changed')
+    print(json.dumps({'manifest': str(DEST / 'archive-manifest.json'),
+        'manifest_sha256': sha(DEST / 'archive-manifest.json'), 'archive': report['archive'], 'members': len(seen)}))

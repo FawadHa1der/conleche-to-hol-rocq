@@ -2054,3 +2054,21 @@ flags remain false. No destination is probed or source promoted by this review.
 V11 source design84ca749b retains the V10 Loop migration and composes a scoped
 Pool historical reader, plus exact raw -15 stopped-receipt handling. These
 source plans do not replace whole V5 preservation or a fresh actual admission.
+
+
+Cloud checkpoint: V5 whole-generation preservation completed (2026-12-11 UTC).
+Actual archive64642 collected exit0 at4282c6, preserving13,289 members in
+44,407,803 bytes (6080e94c). Root source49302f72 hashed all2,482 declared
+worker inputs after retaining an access-time identity-check refusal. Root actual
+18a9ef78 separately hashed the archive and all2,550 runner inputs, reviewed
+120 raw resource samples and exact before/after inventories. Worker readback
+includes all member contents/metadata, gzipCRC/EOF and tar padding. Root does
+not claim independent decoding. Poll wrappers lack local timestamps; complete
+raw returns remain immutable and the strict timestamp refusalc840e4 is retained.
+The closed64642 adapter validates exact ordered calls without inventing times.
+Independent actual review/final disposition pending; canonical PoolCopy0 still
+31b, candidate5167 uncompiled, HELD V11 source work continues. No new accepted
+proof origin, recursive audit or full-port completion. full_port_complete=false.
+Cloud restarted after this archive; root rehashed archive/transcript/rootactual
+unchanged after startup. Prior agents were lost; successor reviewers continue
+from retained files. No proof/archive job was active during the restart.

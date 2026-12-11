@@ -1,0 +1,13 @@
+{
+  "arguments": {
+    "cmd": "python3 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nH=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation5-preservation-metadata-v1')\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef ref(p):return {'path':str(p),'sha256':sha(p)}\ndef save(p,v):\n with p.open('x')as f:f.write(json.dumps(v,sort_keys=True,indent=2)+'\\n')\nobs=json.loads((H/'observation.json').read_bytes());checked=dict(obs['checked_files'])\nfor p,h in checked.items():assert sha(Path(p))==h,p\nfor p in sorted(H.iterdir()):assert p.is_file();checked[str(p)]=sha(p)\nman={'schema':'persistent_string_promotion_generation5_preservation_metadata_manifest_v1','checked_files':checked,'metadata_file_count':len(checked),'observation':ref(H/'observation.json'),'history':ref(H/'history.json'),'census':ref(H/'generation-census.json'),'archive_or_proof_job_run':False,'whole_generation_content_hashes_computed':False,'fresh_current_absence_observed':False,'proof_acceptance':False,'full_port_complete':False};save(H/'manifest.json',man)\nfr={'schema':'persistent_string_promotion_generation5_preservation_metadata_freeze_v1','manifest':ref(H/'manifest.json'),'history':ref(H/'history.json'),'census':ref(H/'generation-census.json'),'proof_acceptance':False,'full_port_complete':False};save(H/'freeze.json',fr)\nprint(json.dumps({'manifest':ref(H/'manifest.json'),'freeze':ref(H/'freeze.json'),'metadata_files':len(checked),'archive_or_job':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "max_output_tokens": 1200
+  },
+  "result": {
+    "chunk_id": "87142e",
+    "wall_time_seconds": 0.00004033,
+    "exit_code": 0,
+    "original_token_count": 140,
+    "output": "{\"archive_or_job\": false, \"freeze\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation5-preservation-metadata-v1/freeze.json\", \"sha256\": \"cb6d43da22a8df8ce79afe18cffb8a0bafc3f71612b0a76bfedd310e6e5c451b\"}, \"full_port_complete\": false, \"manifest\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation5-preservation-metadata-v1/manifest.json\", \"sha256\": \"1fb44f44558f0ad34d7da9e5cd6b76907759e145889c572ae10a8a7948122d43\"}, \"metadata_files\": 822}\n"
+  }
+}

@@ -10,6 +10,17 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+Actual V5 archive64642 exited0:13,289 members/44,407,803 bytes, archive6080e94c.
+Root actual18a9ef78 verified all2,550 runner inputs,120 resource samples,
+matching complete inventories and archive digest. The reviewed worker performed
+full member readback/CRC/EOF/padding checks; root did not independently decode.
+All raw start/two polls/terminal are retained. Poll wrapper timestamps were
+omitted; failed strict-validator reviewc840e4 is retained and the exact64642
+adapter checks complete call order without inventing timestamps. Independent
+actual review and final preservation disposition are pending. CanonicalPoolCopy0
+remains31b; candidate5167 and inertV6recipe are source-cleared only. V11 is HELD.
+Do not reuse failedV5 artifacts or its consumed gate. full_port_complete=false.
+
 Latest actual proof result: session73700 exited1 after689/694 markers
 (577 reused +112 fresh). The repaired Loop688 and Memory689 compiled. Module690,
 AguaLArenaPoolCopy0.v, was stopped at300.104 seconds; peak sampled RSS888356864
