@@ -2389,3 +2389,14 @@ still pending. Fresh boundary output will use boundary-bindings-v10; v8/v9
 already hold historical evidence and must not be overwritten.
 
 The MAT-only historical-map census found one20-entry portable-decoder input map containing the success HOL whole. The provider will bind that exact map, the separately identified992-entry failed-HOL guard peer map, and the fixed historical post replay. Current source/origin reads remain physical. These are source constraints; no new run or proof acceptance occurred.
+
+## 2026-12-11 — full39 late-evidence source closure
+
+The later full39 integration sources are also reviewed: clockV4 e6090cfa
+adds all228 raw receipt/evidence copies before observer39, and pure instantiatorV2
+70ba444b constructs the held source/context/plan chain. Clock21 author/25 peer
+and instantiator51 author/17 peer checks passed. Root checkpoint79ecf06d
+rehashes48 new packet files and49 existing dependencies. Actual public request,
+current native closure, staging and all39 jobs remain unperformed; the runtime
+adapter stays closed. No additional HOL proof is accepted.
+

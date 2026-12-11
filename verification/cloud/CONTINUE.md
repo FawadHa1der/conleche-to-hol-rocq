@@ -92,6 +92,14 @@ successor/3 peer source checks passed. Root source checkpointd80d01ee rehashed
 The full39-job execution, actual initial context/native origins, runtime capture
 and final audits remain unperformed. This adds no accepted HOL endpoint.
 
+The later full39 integration sources are also reviewed: clockV4 e6090cfa
+adds all228 raw receipt/evidence copies before observer39, and pure instantiatorV2
+70ba444b constructs the held source/context/plan chain. Clock21 author/25 peer
+and instantiator51 author/17 peer checks passed. Root checkpoint79ecf06d
+rehashes48 new packet files and49 existing dependencies. Actual public request,
+current native closure, staging and all39 jobs remain unperformed; the runtime
+adapter stays closed. No additional HOL proof is accepted.
+
 Root terminal-only checker output8a3058e8 was written during a brief executor
 transport disconnect. Its tool terminal was not observed and is not invented.
 Readback7f4a85 rehashed all839 declared files after reconnect without rerunning
