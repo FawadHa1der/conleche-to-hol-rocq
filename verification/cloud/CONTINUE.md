@@ -116,8 +116,10 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-The retry physical capture is accepted. Finish the physical boundary driver source
-review before process absence and independent
+The retry physical capture is accepted. Boundary driver V4 source60f531b2 is
+cleared by peer891a9594/root eed9a421 (698 source checks,137 root pins), pushed
+in f012fdad. All22 definitions remain unchanged; complete46-file writer and
+22-file applicability contexts are bound. Next perform process absence and independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
 a later binding timestamp than root history4e6; do not assume their hashes match.
