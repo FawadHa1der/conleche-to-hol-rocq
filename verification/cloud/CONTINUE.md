@@ -96,7 +96,10 @@ restoration and zero full-pass reads. V8 applicability author923b/peerf7f1/
 rootc8df permits the unchanged writer/collector/post sources with selected
 contract1a115; their V7 review fields remain historical. The future driver root
 review and capsule must bind all three applicability records explicitly.
-Capture source V7/attempt V8 is being finalized against this corrected selection.
+Capture source V7/attempt V8 is cleared: source61d251bc, peere72ef1f3
+(110checks) and root491593ab (actual0a204f,80pins). Acceptance helperfcc76bb7
+and issuer3b7e7a71 are included. All25 capture definitions remain unchanged.
+Actual retry capture is next; its request remains unissued at this checkpoint.
 
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
@@ -107,8 +110,8 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next finish independent/root review of the retry capture source, then perform
-fresh physical capture. Finish the physical boundary driver source
+Next perform the cleared retry physical capture under complete writer quiescence.
+Finish the physical boundary driver source
 review before process absence and independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have

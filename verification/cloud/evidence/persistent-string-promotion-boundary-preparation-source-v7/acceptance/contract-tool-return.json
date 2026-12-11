@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python - <<'PY'\nimport hashlib,json,pathlib\nR=pathlib.Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';H=E/'persistent-string-promotion-boundary-preparation-source-v7/acceptance';H.mkdir(parents=True,exist_ok=False)\nbaseline=E/'persistent-string-promotion-boundary-preparation-source-v6/acceptance/confirm-preparation.candidate.py';b=baseline.read_bytes();print('baseline',hashlib.sha256(b).hexdigest())\np=E/'persistent-string-promotion-boundary-preparation-acceptance-contract-v7.json';raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()=='f283b7bcb1758d04bdf91f05b6483842cce416a0492d85058abd04c99a2b4e0c';old=json.loads(raw);new=dict(old);new['tool_terminal_collection_path']=str(E/'persistent-string-promotion-boundary-preparation-root-launch-v8/tool-terminal-collection.json');assert {k for k in old if old[k]!=new[k]}=={'tool_terminal_collection_path'}\ndef save(p,obj):\n b=(json.dumps(obj,indent=2,sort_keys=True)+'\\n').encode()\n with p.open('xb')as f:f.write(b)\n return {'path':str(p),'sha256':hashlib.sha256(b).hexdigest()}\nref=save(E/'persistent-string-promotion-boundary-preparation-acceptance-contract-v8.json',new)\nr=save(H/'contract-derivation.json',{'schema':'persistent_string_promotion_capture_v7_acceptance_contract_derivation_v1','baseline':{'path':str(p),'sha256':hashlib.sha256(raw).hexdigest()},'successor':ref,'only_changed_fields':['tool_terminal_collection_path'],'all_other_fields_exactly_unchanged':True,'actual_capture_or_acceptance_executed':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nprint(json.dumps({'contract':ref,'derivation':r},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "235037",
+    "wall_time_seconds": 0.000035248,
+    "exit_code": 0,
+    "original_token_count": 144,
+    "output": "baseline 49131a557faecde4d07b9def6ad59e22cb491c07ccc342f3666bdf4dff6aa47f\n{\"contract\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-acceptance-contract-v8.json\", \"sha256\": \"1a115ef74dc468cf4032004c5cb49a23b790a8990188e2264bb937fc329b8a3d\"}, \"derivation\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v7/acceptance/contract-derivation.json\", \"sha256\": \"ec4af954c8727ed722742a96a7e1dd3a919975c0d4af58ecce9bc4cfe38e0c37\"}}\n"
+  }
+}

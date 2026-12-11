@@ -2170,3 +2170,12 @@ All seven ordinary jobs/467/42 remain unchanged. ApplicabilityV8 author923b
 writer/collector/post sources and historicalV7 review fields; future driver
 and capsule must bind all three records and selectedcontract1a115. No actual
 retry capture, preparation, scan, gate or proof yet. full_port_complete=false.
+
+Retry capture source61d251bc/acceptancefcc76bb7/issuer3b7e7a71 are cleared
+by peere72ef1f3 (110new checks; prior191/69 bound) and root491593ab
+(actual0a204f exit0,80pins). Capture25defs/8globals, acceptance4defs/21
+literals and issuer2defs/5paths conserve all operational predicates. Fresh
+attempt/rootlaunchV8 uses selection901088/b31,7719inputs/1666193488bytes,
+MAT6/bindings6 and eventual acceptance6. Exact author dispatches, independent
+issuer-metadata path refusal and corrected checker are retained. No actual
+retry request or capture yet. full_port_complete=false.
