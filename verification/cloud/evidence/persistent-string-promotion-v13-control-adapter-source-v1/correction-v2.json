@@ -1,0 +1,18 @@
+{
+  "schema": "promotion_v13_held_control_source_correction_v2",
+  "earlier_source": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/build.py",
+    "sha256": "179724b44cd6ea9249abba2b67e935b6f33c566e9730e07c7207cdc566a27316"
+  },
+  "selected_source": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/build.draft02.py",
+    "sha256": "ff6c53226d00b23c3c18f869cbead411806bdf81ba8b0980227d07e01b577f87"
+  },
+  "finding": "Root review found missing issuer was inferred as root by review.get('issuer','root').",
+  "correction": "Require explicit review.get('issuer') == 'root'; regression rehashes a valid-shaped review without issuer and rejects all three roles.",
+  "source_change": "Exactly one expression substitution; original frozen source, tests, source checks and manifest remain unchanged.",
+  "actual_control_invoked": false,
+  "execution_authorization": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

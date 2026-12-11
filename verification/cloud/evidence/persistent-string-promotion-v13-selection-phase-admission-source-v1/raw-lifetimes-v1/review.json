@@ -1,0 +1,165 @@
+{
+  "actual_operational_entrypoints_executed": false,
+  "boundary_additional_bootstrap_compile_calls": 1,
+  "boundary_additional_bootstrap_policy_parse_calls": 1,
+  "boundary_bootstrap_lifetime": "Inherited load_sources independently reads both additions into source_raw. main retains that map throughout full capture, prepare replay, reread and serialization; equality checks do not replace either byte object. Count 4,082,560 additional raw bytes beyond their captured physical counterparts.",
+  "boundary_incremental_bootstrap_raw_bytes": 4082560,
+  "capture_metadata_overlap": "full_prepare encodes returned history and result before summary validation while its sealed seven-tuple, Memory, provider, physical buffers and generated history remain live. Captured N/P excludes generated H; provider N/P includes H. Result/history encodings are distinct from retained generated history bytes.",
+  "check_count": 54,
+  "checked_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py": "5e57cfd017a212e448e2d70c8f790d5b974ad71d410ffb977aa7699554cd3e71",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py": "ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py": "23384f1a1c7d68d1c478902d432be0b4e0c73d9b8d530f3542fa262dfdb10f68",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py": "de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-historical-representation-summary-source-v1/summary_contract.py": "016d30d8b3769ffb3e23ef0d97faa4b4f91880ac1a1aa70bbd5a6944fae68277",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy-v4.json": "de41922a25350051238bf6a196da734f0f357e28d9cc8497442f0bb1d24b4d43",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py": "3a25e4cc1e7e5e7d0b2bccbd93294dcf1ad28482dc5608a3bb44ccb4d942289f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py": "98e7307e50b11235c4c1f60459f13c85f519dc715ff362f4a6eecaec1b8dd51e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py": "4784802536acbf98ab0a3fce054a835c1252b68306ef322733dbf4a7ca08dc69",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-phase-buffer-budget-independent-v1/ANALYSIS.md": "71391e49ef9adf5ca74f1bf16d2a5193132709b558310869d224c32d8a9cdfed",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-phase-buffer-budget-independent-v1/review.json": "8d3792a97f7e356de2df81dd1814e3bd893bab46911cad99ee7f34fc19cb236c"
+  },
+  "checks": [
+    "exact source/metadata SHA persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py",
+    "bounded source/metadata persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py",
+    "exact source/metadata SHA persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py",
+    "bounded source/metadata persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py",
+    "exact source/metadata SHA persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+    "bounded source/metadata persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+    "exact source/metadata SHA persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+    "bounded source/metadata persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+    "exact source/metadata SHA persistent-string-promotion-historical-representation-summary-source-v1/summary_contract.py",
+    "bounded source/metadata persistent-string-promotion-historical-representation-summary-source-v1/summary_contract.py",
+    "exact source/metadata SHA persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy-v4.json",
+    "bounded source/metadata persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy-v4.json",
+    "exact source/metadata SHA persistent-string-promotion-final-boundary-review-source-v6/review.py",
+    "bounded source/metadata persistent-string-promotion-final-boundary-review-source-v6/review.py",
+    "exact source/metadata SHA persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+    "bounded source/metadata persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+    "exact source/metadata SHA persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+    "bounded source/metadata persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+    "exact source/metadata SHA persistent-string-promotion-v13-phase-buffer-budget-independent-v1/review.json",
+    "bounded source/metadata persistent-string-promotion-v13-phase-buffer-budget-independent-v1/review.json",
+    "exact source/metadata SHA persistent-string-promotion-v13-phase-buffer-budget-independent-v1/ANALYSIS.md",
+    "bounded source/metadata persistent-string-promotion-v13-phase-buffer-budget-independent-v1/ANALYSIS.md",
+    "boundary adds both summary sources to bootstrap SOURCES",
+    "bootstrap retains each source raw",
+    "bootstrap retains parsed JSON policy",
+    "bootstrap retains compiled summary namespace",
+    "boundary main holds raw source map",
+    "later physical capture is equality checked, not replaced by bootstrap bytes",
+    "retained loader aliases authenticated physical bytes",
+    "one fresh compiled namespace per helper call",
+    "retained helper has no filesystem/provider/export calls",
+    "capture retains history and result encodings before summary validation",
+    "capture tuple is live during summary validation",
+    "capture preserves byte-object identity",
+    "capture returns encoded history/result, not Memory",
+    "boundary returns selected objects but no lifetime release",
+    "Memory retains sealed seven-tuple cycle",
+    "Memory owns single representation provider",
+    "generated history precedes owner creation",
+    "writer transform passes exact original tuple",
+    "supplied tuple follows reuse branch without prepare",
+    "reuse requires binding and buffer identities",
+    "prepare finishes provider once",
+    "writer checks second-phase summary after materialize",
+    "writer invokes retained API twice sequentially",
+    "capture and boundary invoke retained API once each",
+    "comparison parses fixed policy once for both summaries",
+    "comparison validates both witnesses against shared parsed policy",
+    "single-summary validation parses fixed policy once",
+    "policy parsing allocates decoded metadata",
+    "coverage hashes a temporary canonical encoded map",
+    "exact fixed nine-map canonical temporary census",
+    "exact added summary/policy source byte lengths",
+    "earlier analysis grants no admission or heap proof"
+  ],
+  "complete_phase_budget_admitted": false,
+  "context_reuse": "Writer transform passes prepared_context=returned; MAT8 authenticates and reuses the exact original tuple and byte-object anchors. No second prepare or owner is required on this branch. Snapshot/context cycles mean no implicit release can be assumed after capture or boundary replay.",
+  "coverage_canonical_encodings": [
+    {
+      "canonical_bytes": 274802,
+      "count": 1528,
+      "tag": "archive87576.expected_inputs"
+    },
+    {
+      "canonical_bytes": 274802,
+      "count": 1528,
+      "tag": "archive87576.root_actual_checked"
+    },
+    {
+      "canonical_bytes": 2,
+      "count": 0,
+      "tag": "archive87576.source_peer_checked"
+    },
+    {
+      "canonical_bytes": 274802,
+      "count": 1528,
+      "tag": "archive87576.source_root_checked"
+    },
+    {
+      "canonical_bytes": 39039,
+      "count": 247,
+      "tag": "failed48634.declared_inputs"
+    },
+    {
+      "canonical_bytes": 119800,
+      "count": 589,
+      "tag": "failed48634.declared_raw"
+    },
+    {
+      "canonical_bytes": 2,
+      "count": 0,
+      "tag": "failed48634.final_peer_checked"
+    },
+    {
+      "canonical_bytes": 208,
+      "count": 1,
+      "tag": "helper.bundle_checks.guard_validate_peer"
+    },
+    {
+      "canonical_bytes": 213,
+      "count": 1,
+      "tag": "mat.portable_decoder_job.recipe_inputs"
+    }
+  ],
+  "coverage_temp_phase": "Successful summary helpers run after the relevant provider prepare/materialize has returned. Their canonical raw temporary is not automatically concurrent with the derived-whole replay. Charge it in the actual summary-validation phase; bootstrap raw duplicates remain live through replay.",
+  "execution_authorization": false,
+  "final_physical_selection_complete": false,
+  "full_port_complete": false,
+  "hard_python_heap_or_RSS_bound_proved": false,
+  "helper_compile_calls_by_success_path": {
+    "boundary": 1,
+    "capture": 1,
+    "writer": 2
+  },
+  "helper_policy_parse_calls_by_success_path": {
+    "boundary": 1,
+    "capture": 1,
+    "writer": 2
+  },
+  "maximum_single_coverage_raw_temporary_bytes": 274802,
+  "namespace_lifetime": "Each exec creates a fresh function namespace; functions refer back to their globals. No cache, explicit clearing or cycle collection is present. Budget potentially retained namespaces; do not assume collection between writer calls.",
+  "parsed_policy_lifetime": "Each public summary API parses its fixed 4,072,580-byte policy again. Comparison shares one newly parsed policy for its two validations. Parsed dicts, decoded text, map-size dictionaries, sets and witness objects are Python heap allocations distinct from retained raw byte accounting.",
+  "payload_opened_or_statted": false,
+  "proof_acceptance": false,
+  "provider_called": false,
+  "recorded_utc": "2026-12-11T10:06:23.595070+00:00",
+  "retained_loader_raw_lifetime": "historical_summary_api holds references to buffers[path], with no explicit second source/policy byte allocation. Compiling and JSON decoding still allocate separate Python metadata.",
+  "reviewer": "/root/phase_admission/raw_lifetimes",
+  "schema": "promotion_v13_summary_raw_lifetime_source_subreview_v1",
+  "scope": "Exact source/retained policy metadata only; no concrete role source generation, provider, payload capture, payload stat, current absence, acceptance or proof.",
+  "source_analysis_complete": true,
+  "summary_policy_raw_bytes": 4072580,
+  "summary_source_raw_bytes": 9980,
+  "unchanged_obligations": [
+    "Exact whole-stage bootstrap A_t accounting",
+    "Capture sorted chunk/join peak",
+    "Boundary journal splitlines and physical-capture serialization",
+    "Writer gate/materialization encodings and final full-journal hashing",
+    "Failure traceback and poisoned-provider retained reservations",
+    "Exact later U/K/R physical unions and actual metadata sizes",
+    "Existing RSS/headroom/time checks"
+  ]
+}

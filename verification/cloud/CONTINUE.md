@@ -105,6 +105,24 @@ review is separate. The root metadata review's mistyped hash and failed check
 remain preserved; the corrected check passed. Complete stage-budget admission
 and the final control adapters remain pending; full_port_complete=false.
 
+The initial V13 source selection is now concretely derived and stat-counted.
+Reviewed driverf6db91a2 passed78 author and444 independent checks; rootc14fdee1
+clears58 source/metadata pins. Actual source/stat call56e647 finished exit0:
+15714 paths/1879111469B, largest leaf145236068B, sorted first-pass raw upper
+envelope1879878851B. It read fixed source metadata and lstat metadata only;
+selected nonmetadata payload hashes and identities remain unchecked. Root66f06d30
+independently re-derived the exact planner declaration and checked the actual
+output/return joins over45 metadata pins. Necessary provider margin is68504251B
+before generated history and later controls; this is not complete admission.
+The three held request-control transforms now have230 author/358 independent
+checks and rootfe225fd0, including explicit root-issuer rejection when omitted.
+Checkpoint0a08506a preserves175 source/metadata files/20525946B and the source
+phase ledger. Concrete binding/history, capsule controls, complete laterU/K/R
+selection and real phase allocation admission remain pending. Conditional
+serializer scenarios are source forecasts, not observed capture outputs or
+proof of fit/failure. No new provider, capture, absence scan, gate, compiler or
+kernel run is accepted; full_port_complete=false.
+
 
 A pure preparation-reuse fragment now passes13 author and14 independent
 checks (source6645730c, root0363f08e, peerb6ca2c79). It retains the exact prepared

@@ -1,0 +1,17 @@
+{
+  "schema": "promotion_v13_root_source_probe_observation_v1",
+  "actual_tool_result": {
+    "chunk_id": "798019",
+    "wall_time_seconds": 0.000056697,
+    "exit_code": 1,
+    "original_token_count": 22,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nAssertionError\n"
+  },
+  "probe_scope": "Read and SHA-check driver03, then compare AST constant-list lengths against driver02.",
+  "failed_assumption": "The changed output label was accompanied by a new explanatory field, so equal AST constant counts was an invalid root probe assumption.",
+  "resolution": "Exact source diff c87025 shows the one expected output-field rename and added scope string. Root review-source.py checks that complete literal replacement and byte equality.",
+  "source_modified": false,
+  "operational_job_performed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nH=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1')\nold=json.loads((H/'manifest.json').read_bytes());files=dict(old['files'])\nselected=['manifest.json','freeze.json','seal-tool-return.json','build.draft02.py','test_build_v2.py','source-checks-v2.json','tests-v2-tool-return.json','correction-v2.json','direct-actual-adapters-delta-contract.json','commit-allowlist.txt']\nfor n in selected:\n p=H/n;files[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()\ndelta=json.loads((H/'direct-actual-adapters-delta-contract.json').read_bytes())\nfor ref in [*delta['baseline_sources'].values(),*delta['source_references'].values()]:\n raw=Path(ref['path']).read_bytes();assert hashlib.sha256(raw).hexdigest()==ref['sha256'];files[ref['path']]=ref['sha256']\nassert (H/'build.draft02.py').read_text()==(H/'build.py').read_text().replace(\"review.get('issuer','root')=='root'\",\"review.get('issuer')=='root'\")\nsizes={p:Path(p).stat().st_size for p in files}\ndef save(p,v):\n with p.open('x')as f:json.dump(v,f,indent=2,sort_keys=True);f.write('\\n')\n return {'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\nm=save(H/'manifest-v2.json',{'schema':'promotion_v13_held_control_source_manifest_v2','files':dict(sorted(files.items())),'sizes':dict(sorted(sizes.items())),'file_count':len(files),'total_bytes':sum(sizes.values()),'source_check_count':230,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nfr=save(H/'freeze-v2.json',{'schema':'promotion_v13_held_control_source_freeze_v2','manifest':m,'source':{'path':str(H/'build.draft02.py'),'sha256':files[str(H/'build.draft02.py')]},'held_parameters_remain_pending':True,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nprint(json.dumps({'manifest':m,'freeze':fr,'source':files[str(H/'build.draft02.py')],'files':len(files),'bytes':sum(sizes.values()),'actual_control_invoked':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "cc30a1",
+    "wall_time_seconds": 0.000043181,
+    "exit_code": 0,
+    "original_token_count": 154,
+    "output": "{\"actual_control_invoked\": false, \"bytes\": 258858, \"files\": 30, \"freeze\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/freeze-v2.json\", \"sha256\": \"5d8360ef60bcc89a1b2d527c8f66d40dccd7b115e4383d03f2c2b0f6731ed87b\"}, \"manifest\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/manifest-v2.json\", \"sha256\": \"4be6de15ec044292cc947be2bbdd991316fe211713d20f990c681f45954b6715\"}, \"source\": \"ff6c53226d00b23c3c18f869cbead411806bdf81ba8b0980227d07e01b577f87\"}\n"
+  }
+}
