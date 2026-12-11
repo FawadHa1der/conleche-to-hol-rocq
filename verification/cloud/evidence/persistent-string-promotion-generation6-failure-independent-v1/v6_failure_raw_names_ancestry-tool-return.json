@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json,pathlib,collections\nB=pathlib.Path('/workspace/.proof-native/linux-persistent-string-promotion-v6');items=list((B/'evidence').glob('*/receipt.json'));counts=collections.Counter();examples={}\nfor p in items:\n r=json.loads(p.read_text());keys=tuple(sorted(r['evidence_files']));counts[keys]+=1;examples.setdefault(keys,str(p))\nprint([(k,n,examples[k])for k,n in counts.items()])\nE=pathlib.Path('verification/cloud/evidence');p=json.loads((E/'persistent-string-promotion-actual-launch-v6/preflight.json').read_text());rows={r['pid']:r for r in p['prior_group_scan']['observations']};n=132230\nfor _ in range(6):\n r=rows.get(n)\n if r is None:break\n print('recorded_ancestor',{k:r[k]for k in ('pid','ppid','pgrp','start_ticks')});n=r['ppid']\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1400
+  },
+  "tool_result": {
+    "chunk_id": "882230",
+    "wall_time_seconds": 0.000042476,
+    "exit_code": 0,
+    "original_token_count": 219,
+    "output": "[(('admission.json', 'command.log', 'final-memory.json', 'request.json', 'samples.jsonl'), 114, '/workspace/.proof-native/linux-persistent-string-promotion-v6/evidence/20261211T032835-dbf92d3fdc5e46338dbf7b4febc8f73b/receipt.json'), (('admission.json', 'command.log', 'request.json', 'samples.jsonl'), 1, '/workspace/.proof-native/linux-persistent-string-promotion-v6/evidence/20261211T032913-6120320c20b44887bc618da1bdda1340/receipt.json')]\nrecorded_ancestor {'pid': 132230, 'ppid': 132229, 'pgrp': 132229, 'start_ticks': 4892279}\nrecorded_ancestor {'pid': 132229, 'ppid': 132228, 'pgrp': 132229, 'start_ticks': 4892279}\nrecorded_ancestor {'pid': 132228, 'ppid': 132226, 'pgrp': 132228, 'start_ticks': 4892278}\nrecorded_ancestor {'pid': 132226, 'ppid': 599, 'pgrp': 132226, 'start_ticks': 4892277}\nrecorded_ancestor {'pid': 599, 'ppid': 0, 'pgrp': 599, 'start_ticks': 1908}\n"
+  }
+}
