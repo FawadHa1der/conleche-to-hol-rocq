@@ -6,33 +6,22 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-Current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after689
-markers (577 original-certificate reuses,112 fresh compiles). The300-second cap
-stopped it again; peak sampled RSS was854339584 bytes, with28004646912 bytes
-minimum headroom. Complete actual terminale4be7f06 and not_passed partial result
-are retained. Whole-generation preservation and isolated timing diagnostics are
-pending. No new endpoint or recursive kernel audit is accepted.
+The current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after
+689 markers (577 original-certificate reuses,112 fresh compiles). The unchanged
+300-second cap stopped it; peak sampled group RSS was854339584 bytes, with
+28004646912 bytes minimum headroom. No new endpoint or recursive kernel audit
+is accepted. Full terminale4be7f06 and failed partial resultd1efcdb6 are retained.
+Independent failure review7023185d and root metadata dispositiond73d4192 passed;
+checkpoint05499e1d is pushed. Whole V6 archive/readback and the isolated timing
+diagnostic remain pending. `full_port_complete=false`.
 
-The previous completed 694-module Rocq recovery terminated with exit1 in session73700
-at689/694 markers (577 reused from the original accepted partial certificate,
-112 fresh compiles). The earlier Loop repair and following Memory module
-compiled; AguaLArenaPoolCopy0 hit the unchanged300-second wall-time cap.
-No recursive kernel audit ran and this failed batch adds no accepted endpoint.
-Complete actual returns and the whole failed V5 generation are preserved in
-archive6080e94c, accepted for retained bytes by root91fe0ac2. The independently/
-root-reviewed PoolCopy0 proof-body repair51671305 is now canonical under
-promotion4dec58d1 and remains uncompiled. All694 current sources match V6 pins.
-V11 guard/outer source is cleared by peer46e4fafe/root2715da49, and finalized
-V6 materializer source by peerdfe21ca8/roote36f17b3. Actual capture51307
-completed with exit0: two full reads and final identity checks passed over7719
-inputs/1666193488 bytes. Root acceptanceb0855bf1 verified the complete terminal
-and journals. Fresh process scan143067 and root69bbd749 verified all467 recorded
-groups and42 controls absent. Independent boundary review, dispatch and recursive
-kernel audit remain pending. Accepted endpoint counts remain unchanged; `full_port_complete=false`.
-A subsequent input capture (session39652) refused a changed helper-file census
-before reading payloads. Root restored the exact historical helper and retained
-the failed attempt; the additive retry capture above subsequently passed. This
-preparation failure changes no mathematical endpoint.
+The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.
+The canonical Pool proof-body repair51671305 was attempted in70628 and timed
+out; Loop9b and Memory compiled. For this failed attempt, capture51307,
+absence143067, independent boundary64157, writer50136 and post27666 passed.
+Their gate231228 is consumed. These completed checks grant no new proof origin
+and cannot be reused to admit another run. The Linux toolchain and saved draft5
+configuration remain available. See cloud/CONTINUE.md for the next serial steps.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the

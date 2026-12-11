@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nO=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-timing-diagnostic-independent-source-v1');r=json.loads((O/'proposal-checks.json').read_text());assert r['checks_passed']==84\npins=dict(r['checked_files'])\nfor name in ['proposal-checks.json','proposal-review-tool-return.json']:\n p=O/name;pins[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()\nfor p,h in pins.items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h\nj={'schema':'pool_copy0_v6_timing_independent_proposal_freeze_v1','checked_files':pins,'checks_passed':84,'proposal_review_passed':True,'isolated_copy_helper_review_pending':True,'actual_preservation_prerequisites_pending':True,'execution_authorization':False,'compiler_or_runner_executed':False,'actual_copy_created':False,'proof_acceptance':False,'full_port_complete':False,'usable_as_origin':False}\nb=(json.dumps(j,sort_keys=True,indent=2)+'\\n').encode();(O/'proposal-freeze.json').open('xb').write(b);print(json.dumps({'proposal_freeze_sha256':hashlib.sha256(b).hexdigest(),'checked_files':len(pins),'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 700
+  },
+  "tool_result": {
+    "chunk_id": "65767d",
+    "wall_time_seconds": 0.000045004,
+    "exit_code": 0,
+    "original_token_count": 37,
+    "output": "{\"checked_files\": 17, \"full_port_complete\": false, \"proposal_freeze_sha256\": \"e43183e5dcd9b3add44e293b501179fdef6de5cff8e4ab6be5a6073344f40926\"}\n"
+  }
+}

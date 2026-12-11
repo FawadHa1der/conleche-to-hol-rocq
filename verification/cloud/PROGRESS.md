@@ -4,11 +4,14 @@ This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 `../CLOUD_HANDOFF.json`; those historical handoff records and accepted
 checkpoints remain unchanged. **`full_port_complete=false`.**
 
-Latest source checkpoint: boundary driver V4 source60f531b2 is cleared by
-peer891a9594/root eed9a421 and pushed in f012fdad. Independent source checks599d73
-passed698 assertions; root27911e verified137 bounded pins, including46 writer
-context files and22 applicability context files. All22 definitions are unchanged.
-Actual independent boundary review and compiler admission remain pending.
+Latest pushed checkpoint05499e1d preserves independently/root-reviewed failure
+metadata for repaired694 replay70628. It reached689 markers (577 reused,
+112 freshly compiled) before PoolCopy0 hit300 seconds;115 receipts and complete
+terminal returns are retained. No new endpoint or recursive kernel audit passed.
+Root dispositiond73d4192 rehashed1584 bounded inputs and adopted147 retained
+copies. Whole-generation archive/readback is being prepared, followed by an
+isolated unchanged-limit timing diagnostic. Previous capture/boundary/writer
+checks passed for70628; consumed gate231228 cannot admit another run.
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Coherent progress is committed and pushed periodically;

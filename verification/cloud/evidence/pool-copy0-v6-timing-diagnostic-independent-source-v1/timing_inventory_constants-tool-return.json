@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json,ast\nC=pathlib.Path('verification/cloud');j=json.loads((C/'linux-rocq-toolchain-inventory-v1.json').read_text());print('inventory_prefix',j['prefix'],'entries',len(j['sha256']),'first',list(j['sha256'].items())[:3]);s=(C/'linux_job.py').read_text()\nfor n in ast.parse(s).body:\n if isinstance(n,ast.Assign):print(ast.get_source_segment(s,n))\nj=json.loads((C/'evidence/pool-copy0-v6-timing-diagnostic-source-v1/source-creation-tool-collection.json').read_text());print('source_creationkeys',list(j));print('source_creation_schema',j.get('schema'))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "79bc3f",
+    "wall_time_seconds": 0.000033957,
+    "exit_code": 0,
+    "original_token_count": 164,
+    "output": "inventory_prefix /workspace/.proof-native/opam/conleche-linux entries 8047 first [('bin/coqworkmgr', 'b4a66f81b9c9bd57774710e163e590c47b04217318ad957da9d0bc48e9cbcd1f'), ('bin/ocamlopt.byte', '75184542f4a68aded4ff9239313b59f05df0e1c57aa2041a63933075cd11bdae'), ('bin/ocamloptp', 'f5d5207a2f2fdb4e3cedf6236820fb9317fd5a403b06a13de33b118614bc8a03')]\nGIB = 1024 ** 3\nDEFAULT_LOCK = Path('/workspace/.proof-linux/proof.lock')\nsource_creationkeys ['schema', 'call', 'prior_orchestration_refusal', 'compiler_or_runner_executed', 'proof_acceptance', 'full_port_complete']\nsource_creation_schema pool_copy0_v6_timing_diagnostic_source_creation_tool_collection_v1\n"
+  }
+}
