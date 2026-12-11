@@ -2377,3 +2377,15 @@ The full39-job execution, actual initial context/native origins, runtime capture
 and final audits remain unperformed. This adds no accepted HOL endpoint.
 
 Current runtime remains32GiB cgroup RAM with about30GiB headroom and23GiB free disk. Rocq V8 remains held pending lossless evidence-provider integration and exact fixed-cap admission. The original proof counts and full_port_complete=false are unchanged.
+
+## 2026-12-11 — reviewed preparation reuse
+
+A pure preparation-reuse fragment now passes13 author and14 independent
+checks (source6645730c, root0363f08e, peerb6ca2c79). It retains the exact prepared
+tuple and original byte-object references so the future writer can use one
+shared provider owner. The first version's identity gap and correction are
+preserved. MAT/provider/writer integration and final input/phase admission are
+still pending. Fresh boundary output will use boundary-bindings-v10; v8/v9
+already hold historical evidence and must not be overwritten.
+
+The MAT-only historical-map census found one20-entry portable-decoder input map containing the success HOL whole. The provider will bind that exact map, the separately identified992-entry failed-HOL guard peer map, and the fixed historical post replay. Current source/origin reads remain physical. These are source constraints; no new run or proof acceptance occurred.

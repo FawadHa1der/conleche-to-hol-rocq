@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-prepared-context-source-v1/candidate.json",
+    "sha256": "7f5b48cadc5029b1e5cb9cb52cde7c9968ab4eb85a70ba7385c2ff5fab2ec0f8"
+  },
+  "check_count": 13,
+  "coordinated_equal_byte_replacement_accepted": true,
+  "execution_authorization": false,
+  "finding": "Seal retains the original mutable buffer-map object, but no independent per-path original byte-object references. Replacing one immutable byte value with an equal distinct object in BOTH caller buffers and Memory.buffers passes reuse. No digest/proof bypass is established; however standalone original-byte-identity preservation is conditional on reviewed callers not mutating both maps. Integration owner identity validation may reject it, or source can retain a shallow immutable path/byte-reference tuple without copying bytes.",
+  "full_port_complete": false,
+  "integration_source_cleared": false,
+  "positive_and_negative_checks": [
+    "same tuple succeeds with generated history",
+    "same tuple succeeds with existing history",
+    "equal copied tuple",
+    "equal copied binding",
+    "equal copied buffer map",
+    "changed binding field",
+    "changed prepared result",
+    "replaced caller byte object only",
+    "added caller input",
+    "changed memory pin",
+    "changed generated history bytes",
+    "changed snapshot token",
+    "resealing rejected"
+  ],
+  "proof_acceptance": false,
+  "schema": "promotion_v13_prepared_context_independent_contract_probe_v1",
+  "scope": "Actual frozen fragment executed only against small fictional Memory and snapshot stubs. No real MAT/provider/input maps or runtime entrypoint. Correct same-tuple/generated-history/map/digest rejections checked; whole integrated prepared/provider phase remains unreviewed.",
+  "source": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-prepared-context-source-v1/prepared_context.py",
+    "sha256": "e6377104111f3a270f5811aa22ef4f5d77ad5de60442de7d25ad98e82507a94e"
+  },
+  "standalone_original_byte_identity_guarantee_proved": false
+}

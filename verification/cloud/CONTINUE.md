@@ -76,6 +76,14 @@ all current694 and original583 proof-origin reads preserved. No archive-backed
 provider is implemented or accepted yet. The goal remains active.
 
 
+A pure preparation-reuse fragment now passes13 author and14 independent
+checks (source6645730c, root0363f08e, peerb6ca2c79). It retains the exact prepared
+tuple and original byte-object references so the future writer can use one
+shared provider owner. The first version's identity gap and correction are
+preserved. MAT/provider/writer integration and final input/phase admission are
+still pending. Fresh boundary output will use boundary-bindings-v10; v8/v9
+already hold historical evidence and must not be overwritten.
+
 The next HOL execution source chain is now independently reviewed: metadata
 readerV2 bf6ce200/helper227d4633, context binderV3 683c90c0 and generation
 clockV3 34d278ee. Reader49 author/18 peer, binder18 author/27 peer and clock4
