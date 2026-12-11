@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nR=Path('/workspace/conleche-to-hol-rocq');E=R/'verification/cloud/evidence';H=E/'persistent-string-promotion-generation7-preservation-source-v1';RH=E/'persistent-string-promotion-generation7-preservation-root-source-v1';O=E/'persistent-string-promotion-generation7-preservation-independent-source-v1'\ndef ref(p,h):assert hashlib.sha256(p.read_bytes()).hexdigest()==h;return{'path':str(p),'sha256':h}\nc={'manifest':ref(H/'manifest.json','d6d402021cf19e23cd2febf39391692d52063740a60091f60fcb9ebb92a56896'),'freeze':ref(H/'freeze.json','13813bd429e91423d7a7d8699793939c704401d9672280e77d3309398a273e32'),'worker':ref(H/'worker.py','edaedfd4218799ced487473592ff69edce6a8aa361cf7da2288981d68b8eb0ee'),'recipe':ref(H/'launch-recipe.json','bf55e265b5bdcd5f4c46de8ae8860bf085ef0b9039ba12c6484b40f02bc17793'),'launcher':ref(RH/'launch.py','1c0d8fe03c40f8f211b014b4ea0074ac0fbe4f9ac7224d00d0adc83c973be70d'),'template':ref(RH/'command-template.json','85c69ab92a684198eb4508bad9fae1d8c700ccd21b60568b7f4373f1f676abb9'),'history':ref(E/'persistent-string-promotion-generation7-preservation-metadata-v1/history.json','56566dd43f85e499d9bb44e37ea2f07f806629eff70ae96fed65fe7a0241b0cd'),'conservation_peer':ref(E/'persistent-string-promotion-generation7-preservation-independent-source-conservation-v1/review.json','233a9b47404ba22d5d66d459f4e23197f033c864bd6889c62865b374b1e4d8b9'),'worker_pin_count':3154,'runner_input_count':3156,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False};b=(json.dumps(c,sort_keys=True,indent=2)+'\\n').encode();(O/'configuration.json').open('xb').write(b);print(json.dumps({'configuration_sha256':hashlib.sha256(b).hexdigest()}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "cce036",
+    "wall_time_seconds": 0.000045043,
+    "exit_code": 0,
+    "original_token_count": 24,
+    "output": "{\"configuration_sha256\": \"624b9bc21d7a1294d87cc56379334d300ff099551f4d98448d94d9376c6883a9\"}\n"
+  }
+}

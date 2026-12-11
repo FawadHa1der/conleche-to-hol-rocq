@@ -24,9 +24,16 @@ The exact five-return full11 terminal is retained at
 `evidence/persistent-string-promotion-gate-materialization-root-launch-v8/guard-tool-terminal-collection.json`
 (SHA643ff19e). Independent failure reviewf7f0fe04 and root metadata disposition
 e7b5515c agree on the boundary. Root adopted147 peer copies after byte comparison
-and retained the failed source separately. Whole failed V7 preservation remains
-pending; neither failed objects nor the syntax candidate are accepted reuse origins.
-The failed tree stat census is12441 files/721 directories/97433822 file bytes.
+and retained the failed source separately. Whole failed V7 preservation is now
+accepted by root792d7bbc and peera9b6f0d2. Archive job87576 finished exit0 in
+12.691s; archive5e44d5f4 contains13392 members/49276239 compressed bytes. The
+reviewed worker checked complete member contents/metadata, gzip CRC/EOF, tar
+padding and unchanged before/after/final inventories. Root and the independently
+authored reviewer separately rehashed the complete compressed file. The failed
+generation itself contains12441 files/721 directories/97433822 file bytes.
+No failed objects are accepted reuse origins. The exact three-return full11
+archive terminal is evidence/persistent-string-promotion-generation7-preservation-actual-v1/tool-terminal-collection.json
+(SHA9f70f030); all actual returns are preserved unchanged.
 
 All preceding launch steps passed: independent boundary56240 (13576 inputs,
 1997588551B per pass, rootc016ea1f), writer34705 (13577 inputs,2000152517B per
@@ -43,12 +50,16 @@ before reviewing its raw-file references. This preserves metadata only.
 Source-only candidatece2fa82a adds one missing closing bracket at byte6334,
 line121; every other byte, statement, definition and import remains unchanged.
 Independent51-check reviewcfa62f8b and root81d3d0c9 clear this exact source delta.
-It is uncompiled and unpromoted. Canonical and failed source remaina7debe5c.
-Next finish the reviewed whole V7 preservation, verify the complete history
-extension, then prepare a fresh reviewed replay with the candidate and unchanged
-proof limits. The new proof job brings the proposed history to12 jobs/703leaders/
-64controls; this source derivation is not a fresh absence scan. Include any later
-preservation/diagnostic jobs before future admission. Keep the original null job.
+The fix is now promoted under the shared lock by root72613bec, actualb3827fexit0.
+Canonical source isce2fa82a; retained before-source and failed native source stay
+a7debe5c. All694 current source files/3010307B were physically rehashed against
+the V8 pins. The fix remains uncompiled; no694 endpoint or kernel acceptance.
+V8 source peer83af3b46 passed218 checks:694 modules/6675 import edges/eight
+targets,577 original583-certificate reuses and117 fresh compiles, unchanged
+resource limits and no failed/diagnostic origins. The source packet is frozen;
+new V13 launch/history admission is pending. Proof48634 and preservation87576
+bring the required history to13 jobs/704 leaders/68 controls, retaining the
+original null-session job. This is recorded history, not a fresh absence scan.
 
 Root terminal-only checker output8a3058e8 was written during a brief executor
 transport disconnect. Its tool terminal was not observed and is not invented.

@@ -118,7 +118,7 @@ Theorem pi_nstr_literal_prepared graph p totalFuel state parent offset length pa
 Proof.
  intros Lookup Copy Alloc Pool Query Slices Stores Run.
  destruct(pi_nstr_literal_success p totalFuel state parent offset length returned final Lookup Run)
-   as[Locals[fuel[ready[saved[values[after[Fuel[Path[Bracket[Parent[Length[Values Memory]]]]]]]]]]].
+   as[Locals[fuel[ready[saved[values[after[Fuel[Path[Bracket[Parent[Length[Values Memory]]]]]]]]]]]].
  pose proof(pi_nstr_copy_name_context graph p fuel
    (State(heap state)(localsInit[parent;offset;length]))ready payload
    Copy Alloc Pool Query Slices Stores Path)as Prepared.

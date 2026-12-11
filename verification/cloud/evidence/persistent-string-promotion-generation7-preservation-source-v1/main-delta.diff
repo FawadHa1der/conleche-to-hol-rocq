@@ -1,0 +1,59 @@
+--- worker-generation6-main
++++ worker-generation7-main
+@@ -11,14 +11,14 @@
+     require(len(argv)==9 and argv[-1] is None and argv[-2]==outcome['root_gate_path'],'independent reviewed guard template')
+     argv[-1]=outcome['root_gate_sha256'];require(PINS[Path(argv[-2])]==argv[-1],'exact issued gate')
+     validate_failed_collection(collection,argv,outcome)
+-    require(collection['session_id']==70628 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['fcfa63', '56550b', '3783ba', 'f9ae8f', 'a367fe', '53318d', '8aa122'],'complete fixed actual tool returns')
+-    need(result['status']=='not_passed' and receipt['status']=='resource_stopped' and receipt['exit_code']==-15,'wrong terminal generation')
++    require(collection['session_id']==48634 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['9c7cf9', '945b4f', '9a35e0', 'e98a5f', 'd92acb'],'complete fixed actual tool returns')
++    need(result['status']=='not_passed' and receipt['status']=='command_failed' and receipt['exit_code']==1,'wrong terminal generation')
+     prior=read(OUTER/'preflight.json');absence=prior['prior_group_scan'];history=read(HISTORY)
+-    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==467,'retained prior scan differs; not fresh absence')
++    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==585,'retained prior scan differs; not fresh absence')
+     need(history['prior_leaders']==prior['root_scheduling_gate']['leaders'] and history['prior_controls']==prior['root_scheduling_gate']['required_absent_pids'],'history prior boundary differs')
+-    need(len(history['leaders'])==582 and len(history['required_absent_pids'])==47 and history['new_controls']==[132226, 132228, 132229, 132230, 132233],'fixed complete derived history scope')
+-    need(len(result['commands'])==115 and result['commands'][-1]['label']=='compile_AguaLArenaPoolCopy0','complete failed command inventory')
+-    need(receipt['failure']=='RuntimeError: wall time cap' and receipt['elapsed_seconds']==300.14434465199884 and receipt['policy']['timeout_seconds']==300 and receipt['policy']['rss_cap_bytes']==4*2**30 and receipt['policy']['reserve_bytes']==7*2**30 and receipt['stop_action']==[{'pid': 132797, 'signal': 15, 'start_ticks': 4915789}] and sha(FAILED.parent/'command.log')=='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','unexpected supervised wall-time failure')
++    need(len(history['leaders'])==703 and len(history['required_absent_pids'])==64 and history['new_controls']==[166343, 166345, 166346, 166347, 166363],'fixed complete derived history scope')
++    need(len(result['commands'])==118 and result['commands'][-1]['label']=='compile_AguaLArenaNameStringPromotionPreparation','complete failed command inventory')
++    need(receipt['failure']=='RuntimeError: nonzero command exit' and receipt['elapsed_seconds']==0.6428923299972666 and receipt['policy']['timeout_seconds']==300 and receipt['policy']['rss_cap_bytes']==4*2**30 and receipt['policy']['reserve_bytes']==7*2**30 and 'stop_action' not in receipt and sha(FAILED.parent/'command.log')=='80f0e8e653fe5fd4125b8e30ad168991090eb2a559b751404f1511223125c980','exact retained compiler failure differs')
+     observed_leaders=[]
+     controls = set(PINS) | set(OUTER.glob('*.json')) | {Path(__file__).absolute()}
+     for item in result['commands']:
+@@ -34,11 +34,11 @@
+             need(sha(path.parent / name) == expected, 'raw evidence changed')
+     need(observed_leaders==history['new_leaders'],'all exact new receipt leaders')
+     markers = [read(p) for p in (BUILD / 'compiled').glob('*.json')]
+-    need(len(markers) == 689 and sum(x['kind'] == 'compiled' for x in markers) == 112 and
++    need(len(markers) == 692 and sum(x['kind'] == 'compiled' for x in markers) == 115 and
+          sum(x['kind'] == 'reused_partial_certificate' for x in markers) == 577, 'marker boundary differs')
+     before = inventory(controls)
+     generation=[v for k,v in before.items() if k=='generation' or k.startswith('generation/')]
+-    need(sum(v['kind']=='file' for v in generation)==12411 and sum(v['kind']=='directory' for v in generation)==718 and sum(v['size'] for v in generation if v['kind']=='file')==99063667,'complete failed generation census')
++    need(sum(v['kind']=='file' for v in generation)==12441 and sum(v['kind']=='directory' for v in generation)==721 and sum(v['size'] for v in generation if v['kind']=='file')==97433822,'complete failed generation census')
+     need(not DEST.exists() and not DEST.is_symlink() and DEST.parent.resolve() == DEST.parent, 'destination not fresh')
+     DEST.mkdir()
+     save(DEST / 'inventory-before.json', before)
+@@ -84,7 +84,7 @@
+     after = inventory(controls)
+     need(after == before and sha(archive) == archive_sha, 'preservation inputs/archive changed')
+     save(DEST / 'inventory-after.json', after)
+-    report = {'schema': 'persistent_string_promotion_failed_generation_preservation_v6',
++    report = {'schema': 'persistent_string_promotion_failed_generation_preservation_v7',
+         'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         'status': 'failed_generation_bytes_metadata_and_complete_archive_readback_preserved_before_repair',
+         'archive': {'path': str(archive), 'sha256': archive_sha, 'bytes': archive.stat().st_size},
+@@ -92,9 +92,9 @@
+         'inventory_after_sha256': sha(DEST / 'inventory-after.json'),
+         'pins': {str(p): h for p, h in PINS.items()}, 'members': len(seen),
+         'single_gzip_envelope_crc_size_eof_checked': True, 'tar_end_zero_padding_bytes': padding,
+-        'outer_session': 70628, 'outer_exit_code': 1, 'successful_markers': 689,
+-        'original_partial_reuse': 577, 'fresh_compiles': 112,
+-        'failure': 'compile690 AguaLArenaPoolCopy0.v: supervised300s wall-time cap; command exit-15, no diagnostic source line',
++        'outer_session': 48634, 'outer_exit_code': 1, 'successful_markers': 692,
++        'original_partial_reuse': 577, 'fresh_compiles': 115,
++        'failure': 'compile693 AguaLArenaNameStringPromotionPreparation.v: syntax error at retained line121; command exit1, no supervised stop action',
+         'source_before_sha256': PINS[SOURCE], 'retained_history': {'path':str(HISTORY),'sha256':PINS[HISTORY]}, 'fresh_absence_claimed_by_worker':False, 'originals_unchanged': True,
+         'whole_generation_preserved': True, 'kernel_executed': False,
+         'usable_as_origin': False, 'proof_acceptance': False, 'full_port_complete': False,
