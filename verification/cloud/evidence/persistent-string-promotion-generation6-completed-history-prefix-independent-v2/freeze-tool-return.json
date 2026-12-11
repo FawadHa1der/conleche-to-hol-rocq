@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python -B - <<'PY'\nimport pathlib,json,hashlib,datetime\nD=pathlib.Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation6-completed-history-prefix-independent-v2')\ndef h(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef write(name,d):\n p=D/name\n with p.open('x')as f:json.dump(d,f,indent=2,sort_keys=True);f.write('\\n')\n return {'path':str(p),'sha256':h(p)}\nr=json.loads((D/'review.json').read_text());checked=dict(r['checked_files'])\nfor p in D.iterdir():\n if p.is_file():checked[str(p)]=h(p)\nfor p,s in checked.items():assert h(pathlib.Path(p))==s\nm=write('manifest.json',{'schema':'completed_history_prefix_independent_manifest_v2','checked_files':checked,'file_count':len(checked),'complete_for_future_admission':False,'proof_acceptance':False,'full_port_complete':False})\nf=write('freeze.json',{'schema':'completed_history_prefix_independent_freeze_v2','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest':m,'review':{'path':str(D/'review.json'),'sha256':h(D/'review.json')},'actual_review_tool_chunk':'e9be40','actual_review_tool_exit_code':0,'retained_harness_correction':'588 runner inputs are587 copied-file declarations plus the copy manifest; executable is separately recorded and bound to the reviewed proposal. No production changes.','complete_for_future_admission':False,'proof_acceptance':False,'full_port_complete':False})\nprint(json.dumps({'manifest':m,'freeze':f,'files':len(checked),'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000,
+    "yield_time_ms": 1000
+  },
+  "tool_result": {
+    "chunk_id": "a6710b",
+    "wall_time_seconds": 0.000036959,
+    "exit_code": 0,
+    "original_token_count": 139,
+    "output": "{\"files\": 41, \"freeze\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation6-completed-history-prefix-independent-v2/freeze.json\", \"sha256\": \"80b3095c7b9e690995d2e9c0fcb35d602b3b7c224fbeb4fba3cbb7b2fe1a2301\"}, \"full_port_complete\": false, \"manifest\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation6-completed-history-prefix-independent-v2/manifest.json\", \"sha256\": \"c770461797eff30f5f20f51e8586cb7d130a2a9a1ebbe1159c756f37a32aa674\"}}\n"
+  }
+}

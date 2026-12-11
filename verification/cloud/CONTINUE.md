@@ -14,7 +14,7 @@ Continue the existing checkout and `complete-upstream-port` branch. Do not reset
 to the original starting commit. The exact Linux toolchain is installed and
 tested; reusable install/start configuration is saved as draft5, unpublished.
 The user authorizes periodic coherent commits and pushes without force-pushing.
-Latest archive checkpoint: `684bbf1f`; reviewed timing source: `cf2a563f`.
+Latest promoted-source checkpoint: `ce6eb800`; archive checkpoint: `684bbf1f`.
 
 The repaired694 replay, session70628, finished exit1 at module690,
 `AguaLArenaPoolCopy0`. It reached689 markers:577 original-certificate reuses
@@ -61,6 +61,11 @@ source and earlier diagnostic context remain unchanged. V7 plan1931ac41 and
 pinsfef512b2 still require577 original reuses and117 fresh compiles. Next perform
 the full694 replay and recursive audit with unchanged proof resource limits.
 Diagnostic objects are never reusable proof origins or a whole694 accepted endpoint.
+
+V7 endpoint readiness is source-only: projectiond061e652 and template354ff3b3
+reuse unchanged read-only auditor35c61965. Its56 source checks passed; freeze
+c368421e binds seven files. Actual terminal/result/identity/request anchors remain
+null. This preparation neither invokes an auditor nor accepts any proof result.
 
 Complete history must include both direct linux_job diagnostics:42707 failed
 with worker140062/controls140055,140057,140058,140059;46293 passed with worker
