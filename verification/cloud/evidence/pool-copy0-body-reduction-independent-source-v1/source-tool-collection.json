@@ -1,0 +1,43 @@
+{
+  "schema": "pool_copy0_body_controlled_reduction_independent_source_tool_collection_v1",
+  "source_authentication": {
+    "request": {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nh=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1')\nf=h/'freeze.json';raw=f.read_bytes();assert hashlib.sha256(raw).hexdigest()=='bed6fad49f0f8c02e127367d553e7bc7992e2d912d5881698740a3b069503594'\nz=json.loads(raw)\nfor p,s in {**z['files'],**z['reference_sources']}.items():\n b=Path(p).read_bytes();assert hashlib.sha256(b).hexdigest()==s,p\n print(json.dumps({'path':p,'bytes':len(b),'sha256':s}))\nt=json.loads((h/'source-tool-collection.json').read_bytes())\nprint(json.dumps({'tool_collection':t},indent=2))\nPY",
+        "workdir": "/workspace/conleche-to-hol-rocq",
+        "max_output_tokens": 6500
+      }
+    },
+    "returned": {
+      "chunk_id": "658b2a",
+      "wall_time_seconds": 0.000040128,
+      "exit_code": 0,
+      "original_token_count": 964,
+      "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/after/AguaLArenaPoolCopy0.v\", \"bytes\": 4981, \"sha256\": \"51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/before/AguaLArenaPoolCopy0.v\", \"bytes\": 4658, \"sha256\": \"31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/candidate.diff\", \"bytes\": 887, \"sha256\": \"6ba6a1cb9efd9ed07078d06fea2a7bc77657d4a6dafd259c80df1b6ab9bdc62c\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/diagnosis.json\", \"bytes\": 2606, \"sha256\": \"260a4ead2d725044823215c1e545e889a6d250dc84efa481bcf1afaf1ee5977f\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/prepare.py\", \"bytes\": 6495, \"sha256\": \"3eeb7395a0ea851dc37640bcfbb0e57031455647305ecef4f79fac9f7c64b349\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/source-checks.json\", \"bytes\": 1607, \"sha256\": \"e2f80ebf2b196a7a979f903b8ff6eea5528f6630e6f8a0f31b791822575feeaf\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/source-tool-collection.json\", \"bytes\": 1866, \"sha256\": \"edad3e48173a8a0ab7f1466172eaa384a47515c798a4093bc8196acde11fb42a\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/rocq/AguaL.v\", \"bytes\": 12528, \"sha256\": \"80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4\"}\n{\"path\": \"/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0Loop.v\", \"bytes\": 6688, \"sha256\": \"9b8dff6f7dbe6b9d83e973e67414a9d0deb6283a9e2d33b5416796b52c20daa6\"}\n{\n  \"tool_collection\": {\n    \"schema\": \"pool_copy0_body_controlled_reduction_source_tool_collection_v1\",\n    \"request\": {\n      \"tool\": \"exec_command\",\n      \"arguments\": {\n        \"cmd\": \"python3 verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/prepare.py\",\n        \"workdir\": \"/workspace/conleche-to-hol-rocq\",\n        \"max_output_tokens\": 3000,\n        \"yield_time_ms\": 1000\n      }\n    },\n    \"returned\": {\n      \"chunk_id\": \"769bfb\",\n      \"wall_time_seconds\": 5.305e-05,\n      \"exit_code\": 0,\n      \"original_token_count\": 283,\n      \"output\": \"{\\n  \\\"before\\\": {\\n    \\\"path\\\": \\\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/before/AguaLArenaPoolCopy0.v\\\",\\n    \\\"sha256\\\": \\\"31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280\\\",\\n    \\\"bytes\\\": 4658\\n  },\\n  \\\"candidate\\\": {\\n    \\\"path\\\": \\\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/after/AguaLArenaPoolCopy0.v\\\",\\n    \\\"sha256\\\": \\\"51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d\\\",\\n    \\\"bytes\\\": 4981\\n  },\\n  \\\"source_checks\\\": {\\n    \\\"path\\\": \\\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/source-checks.json\\\",\\n    \\\"sha256\\\": \\\"e2f80ebf2b196a7a979f903b8ff6eea5528f6630e6f8a0f31b791822575feeaf\\\",\\n    \\\"bytes\\\": 1607\\n  },\\n  \\\"diagnosis\\\": {\\n    \\\"path\\\": \\\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/diagnosis.json\\\",\\n    \\\"sha256\\\": \\\"260a4ead2d725044823215c1e545e889a6d250dc84efa481bcf1afaf1ee5977f\\\",\\n    \\\"bytes\\\": 2606\\n  },\\n  \\\"checks\\\": 15,\\n  \\\"canonical_unchanged\\\": true,\\n  \\\"compiler_executed\\\": false\\n}\\n\"\n    },\n    \"compiler_executed\": false,\n    \"canonical_source_modified\": false,\n    \"proof_acceptance\": false,\n    \"full_port_complete\": false\n  }\n}\n"
+    }
+  },
+  "independent_review": {
+    "request": {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "python3 verification/cloud/evidence/pool-copy0-body-reduction-independent-source-v1/review.py",
+        "workdir": "/workspace/conleche-to-hol-rocq",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2000
+      }
+    },
+    "returned": {
+      "chunk_id": "4bd8c9",
+      "wall_time_seconds": 0.000043948,
+      "exit_code": 0,
+      "original_token_count": 85,
+      "output": "{\"check_count\": 28, \"checked_files\": 11, \"full_port_complete\": false, \"proof_acceptance\": false, \"report\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-body-reduction-independent-source-review-v1.json\", \"sha256\": \"a3b56ba0ac557d67ef47cea5e3daf5d30d031e2db29f009c669bd906577ab49b\"}, \"source_review_passed\": true}\n"
+    }
+  },
+  "compiler_executed": false,
+  "canonical_target_read_or_modified": false,
+  "failed_build_read_or_modified": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

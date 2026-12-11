@@ -1,0 +1,42 @@
+{
+  "actual_failure_reported_by_root": {
+    "kernel_audit_reached": false,
+    "last_compiled_module": 689,
+    "minimum_headroom_bytes": 28788727808,
+    "module": "AguaLArenaPoolCopy0",
+    "module_index": 690,
+    "outer_exit_code": 1,
+    "peak_rss_bytes": 888356864,
+    "session_id": 73700,
+    "supervisor_wall_seconds": 300.103984,
+    "terminal_chunk": "b0f3c5",
+    "worker_exit_code": -15
+  },
+  "before": {
+    "bytes": 4658,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/before/AguaLArenaPoolCopy0.v",
+    "sha256": "31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280"
+  },
+  "candidate": {
+    "bytes": 4981,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-body-reduction-repair-source-v1/after/AguaLArenaPoolCopy0.v",
+    "sha256": "51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d"
+  },
+  "candidate_strategy": "Replace that reduction with the exact nested bind shape of outer Seq and Call. Keep the tail as step over Seq(copy0Loop,Return). The existing allocator destruct then resolves the Call bind before any later conversion exposes the tail.",
+  "canonical_source_modified": false,
+  "compiler_executed": false,
+  "conversion_argument": [
+    "Unfold poolCopy0Body into Seq(Call[2] pool_alloc0 [Var1],Seq(copy0Loop,Return[Var2])).",
+    "Unfold step only at the outer Seq and Call.",
+    "evalArgs[Var1] s reduces to Ok[locals s 1].",
+    "Retain the Call bind around invoke and the outer Seq bind; do not reassociate binds.",
+    "The outer Normal continuation is exactly step of the remaining Seq, and nonnormal signals pass through unchanged."
+  ],
+  "exact_stalled_tactic_observed": false,
+  "full_port_complete": false,
+  "limits": "Source checks do not prove convertibility, compilation success, runtime improvement, or absence of a later hotspot. Candidate remains uncompiled and canonical source remains unchanged.",
+  "proof_acceptance": false,
+  "schema": "pool_copy0_body_controlled_reduction_diagnosis_v1",
+  "source_identified_reduction_boundary": "The first proof starts by reducing poolCopy0Body, recursive step, evalArgs, evalE and bind across the complete body, before the allocator invoke is destructed. The tail contains the embedded copy loop. This is the broadest explicit reduction at that boundary; the timeout receipt alone does not locate the stalled tactic.",
+  "unchanged_scope": "Both theorem statements, imports, module context, all definitions, and every proof byte after the replaced initial tactic are unchanged."
+}

@@ -2030,3 +2030,14 @@ Root e0303b validates complete guard dispatch/returns,115 receipts and132
 retained metadata files in dispositione4b58431. No recursive kernel audit ran;
 the failed generation is not reusable or accepted. Whole-generation archival
 and source-only narrow reduction repair are next. Completion remains false.
+
+### 2026-12-10: Review controlled-reduction Copy0 body candidate
+
+Candidate51671305 replaces only the initial broad cbn in pool_copy0_body_success
+with the exact nested Seq/Call bind form, leaving the loop tail opaque to that
+initial reduction. Before source31b28fa5 and all statements/imports/remaining
+proof bytes are retained. Independent source reviewa3b56ba0 passed28 checks;
+root33cd54 verified14 source/control pins in root review1600534b. No exact
+stalled tactic or runtime improvement has been observed; the candidate remains
+uncompiled. Canonical31b and failedV5 bytes stay unchanged pending whole failed
+generation preservation and fresh full replay. Full port remains false.
