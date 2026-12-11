@@ -10,16 +10,22 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
-Next: finish concrete source review of the directly adapted V7 capsule issuer
-and confirmer, then issue the root capsule and run the independent boundary
-driver. DriverV5 source49685c24 is cleared by peer147614f9/rootbf893f0c; root
-rehashed195 finite source/metadata pins, including the complete65-entry writer
-map and132-entry required context. Its source freeze remains manifest8c83cd29/
-freeze17920614. All capsule-helper anchors are now real, including driver root
-bf893f0c and actual scan root8a637279. Do not run the writer until actual independent
-boundary acceptance. Writer issuer source is root-cleared60dea0de; post source
-is root-cleared8f859a02. Once the writer issues a gate, preserve the unchanged
-120-second gate freshness through post acceptance and V12 guard dispatch.
+Boundary attempt638ed7 refused before output creation and full input capture.
+The runtime source_clearance predicate correctly rejected rootbf893f0c because
+its195-entry checked map omitted exactly three required BOOTSTRAP_SOURCES:
+portable worker7168d600, HOL guard78662532 and linux_job d6b55ade. All15 runtime
+implementation pins were already present in capsuleef9d2e65; this is a source
+review coverage gap, not a changed payload. Root refusal dispositionf7d1b81f
+retains the exact synchronous exit1/full11 and stdout; no boundary OUT, gate
+or compiler was created. The old root review must not admit a retry.
+
+A fresh immutable retry is being prepared: DriverV6/capsuleV8/boundaryOUTV8,
+WriterV5/postV8 and direct companion helpers. MAT7/bindingsV7, accepted capture
+a2634904, recorded absence8a637279, V12 guard/outer and proof requirements stay
+unchanged. The exact old root map must fail, and the corrected final map must
+pass the unchanged actual source_clearance function before a new dispatch.
+No ordinary proof/audit/archive job has run since46293; full_port_complete=false.
+
 Root alone issues actual jobs; pause all other commands during scans/captures.
 
 Final finite selection is cleared by peer239edb4b and root060c5e08:13,200
