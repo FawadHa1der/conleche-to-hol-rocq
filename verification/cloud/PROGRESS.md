@@ -2128,3 +2128,15 @@ with46pins, all32 definitions unchanged and only14 generation assignments.
 Capture and later boundary/scan/post helpers remain source work. No V6 actual
 preparation, gate or compiler run; no new mathematical acceptance.
 full_port_complete=false.
+
+Capture V6 sourcecc76dc0d is cleared by independent2aafa0c1 (191checks)
+and root078775d9 (actual2cd61c exit0,67pins); acceptance helper49131a55
+and inert request issuera332501e are included. Collector V5 ac781ea8 is
+cleared by peerf28eac68 (98fixtures/251helper checks) and rootf290e129
+(actual3dc4c8 exit0,43pins). Post helper7c8115a4 is cleared by final
+peerc4bcb126 (129checks, prior159projection checks) and root36927c5e
+(actualea0cc3 exit0,40pins). Root's two earlier source-review schema-key
+errors c6f4ff/945c2e are preserved with scripts/returns; neither invoked
+a production helper or issued a positive review. All unchanged physical
+read, process identity, freshness and tool-terminal requirements remain.
+No actual V6 capture/scan/gate/proof yet. full_port_complete=false.

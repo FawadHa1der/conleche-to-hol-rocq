@@ -69,8 +69,11 @@ with 1,638,318,523 stat-only bytes and the complete seven-job history. Root
 checked 739 bounded metadata/source files. Fifteen bounded origin parts reconstruct
 the oversized original diagnostic hash; root did not reread that original file.
 Writer V3 `9847b8bd...` is cleared by peer `5bf9d695...` and root `8ade21c4...`;
-all 32 definitions remain unchanged. Capture, scan, physical boundary and
-post-writer source successors are being finalized.
+all 32 definitions remain unchanged. Capture V6 source `cc76dc0d...` is cleared
+by peer `2aafa0c1...` and root `078775d9...`; collector V5 `ac781ea8...` by
+peer `f28eac68...` and root `f290e129...`; post-writer helper `7c8115a4...` by
+final peer `c4bcb126...` and root `36927c5e...`. The physical boundary driver
+source is being finalized. Actual capture is next; no V6 runtime acceptance exists.
 
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
@@ -81,8 +84,8 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next finish and independently/root review the capture, scan, physical boundary
-and post-writer source companions. Then perform fresh physical capture, process absence, independent
+Next finish the physical boundary driver source review and perform the cleared
+physical capture. Then perform process absence, independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
 a later binding timestamp than root history4e6; do not assume their hashes match.
