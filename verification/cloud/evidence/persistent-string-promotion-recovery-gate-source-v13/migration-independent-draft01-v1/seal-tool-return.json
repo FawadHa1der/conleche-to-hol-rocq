@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nO=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/migration-independent-draft01-v1');files={}\nfor n in ['review-source.py','review.json','source-tool-returns.json']:\n p=O/n;b=p.read_bytes();files[str(p)]={'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}\nassert files[str(O/'review.json')]['sha256']=='d4cf89e9bf32888ce99a74dbeb3c34f5115018c8ec0e5b99865fdbad2c2e28e1'\ndef write(n,v):\n p=O/n\n with p.open('x')as f:json.dump(v,f,sort_keys=True,indent=2);f.write('\\n')\n b=p.read_bytes();return {'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}\nm=write('manifest.json',{'schema':'persistent_string_promotion_v13_held_migration_independent_manifest_v1','file_count':3,'files':files,'final_source_clearance':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nf=write('freeze.json',{'schema':'persistent_string_promotion_v13_held_migration_independent_freeze_v1','manifest':m,'review':files[str(O/'review.json')],'held_component_checks_passed':True,'checks':67,'source_prefix_and_all24_prior_defs_conserved':True,'new_blocking_findings':[],'actual_canonical_source_read':False,'concrete_static_provenance_checked':False,'production_entrypoint_executed':False,'final_source_clearance':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False,'seal_return_retained_separately':True})\nprint(json.dumps({'review':files[str(O/'review.json')],'manifest':m,'freeze':f},sort_keys=True))\nPY",
+    "max_output_tokens": 1600,
+    "workdir": "/workspace/conleche-to-hol-rocq"
+  },
+  "tool": "exec_command",
+  "tool_result": {
+    "chunk_id": "099f3c",
+    "exit_code": 0,
+    "original_token_count": 207,
+    "output": "{\"freeze\": {\"bytes\": 1123, \"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/migration-independent-draft01-v1/freeze.json\", \"sha256\": \"6fdb3bba556e8943b0cff60cdba3dc658abf19a5d10c28c18eb07f8a0af244f6\"}, \"manifest\": {\"bytes\": 1653, \"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/migration-independent-draft01-v1/manifest.json\", \"sha256\": \"1f6639a6daac6e38e70a9e376203a90329256b54d4687305162a088817f67d1a\"}, \"review\": {\"bytes\": 4471, \"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/migration-independent-draft01-v1/review.json\", \"sha256\": \"d4cf89e9bf32888ce99a74dbeb3c34f5115018c8ec0e5b99865fdbad2c2e28e1\"}}\n",
+    "wall_time_seconds": 3.6671e-05
+  }
+}

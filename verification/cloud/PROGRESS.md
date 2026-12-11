@@ -55,6 +55,21 @@ new V13 launch/history admission is pending. Proof48634 and preservation87576
 bring the required history to13 jobs/704 leaders/68 controls, retaining the
 original null-session job. This is recorded history, not a fresh absence scan.
 
+The completed13-job prefix is independently reviewed (9b1a2ed6) and frozen
+(ca3a3e78 history;4bd2207b vectors). Fresh V8 execution is held by the unchanged
+evidence-input budget:16,384 paths/2GiB aggregate/256MiB per leaf. The stat-only
+required union already has16,806 paths/2136821349B; adding frozen route evidence
+reaches16,841 paths/2152386868B,457 paths and4903220B over the limits, before
+remaining launch/capture controls. This is an internal capture-design gap, not a
+new compiler failure. V13 component peers7eaf51b7/660123da clear only migration
+and historical routes. Held checkpoint4044c01d grants no combined source or
+execution authority; no final V13 guard/outer/launcher or MAT8 has been generated.
+Do not increase caps or omit checks. Continue reviewed lossless historical
+representations, including exact whole-archive/portable-part equivalence, with
+all current694 and original583 proof-origin reads preserved. No archive-backed
+provider is implemented or accepted yet. The goal remains active.
+
+
 Root terminal-only checker output8a3058e8 was written during a brief executor
 transport disconnect. Its tool terminal was not observed and is not invented.
 Readback7f4a85 rehashed all839 declared files after reconnect without rerunning

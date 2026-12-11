@@ -1,0 +1,117 @@
+def v13_require_activation():
+    require(V13_STATUS=='SOURCE_CANDIDATE' and set(V13_STATIC_PROVENANCE)=={
+        'canonical_promotion','v7_root_preservation_disposition','v7_independent_preservation_review',
+        'v7_whole_generation_manifest','v7_preservation_collection','v7_root_actual_review',
+        'v7_source_root_review','v7_source_peer_review'} and
+        all(value is not None for value in V13_STATIC_PROVENANCE.values()),
+        'HELD V13: completed Preparation preservation and canonical promotion required')
+    for value in V13_STATIC_PROVENANCE.values():v10_ref(value)
+
+def v13_static_provenance(reader):
+    """Completed source/archive provenance only; no future gate or proof authority."""
+    v13_require_activation()
+    values={key:v10_doc(reader,value) for key,value in V13_STATIC_PROVENANCE.items()}
+    record=values['v7_root_preservation_disposition'];peer=values['v7_independent_preservation_review']
+    require(type(record)is dict and set(record)==set('schema issuer recorded_utc failed_session failed_collection whole_generation_manifest whole_generation_preserved originals_unchanged usable_as_origin preserved_by_sessions independent_review proof_acceptance full_port_complete'.split()),
+            'V13 exact root G7 preservation envelope')
+    require(record['schema']=='persistent_string_promotion_later_failure_preservation_v7' and record['issuer']=='root' and
+        type(record['failed_session'])is int and record['failed_session']==48634 and
+        same_json(record['failed_collection'],V13_FAILED_COLLECTION) and
+        same_json(record['preserved_by_sessions'],[87576]) and
+        same_json(record['whole_generation_manifest'],V13_STATIC_PROVENANCE['v7_whole_generation_manifest']) and
+        same_json(record['independent_review'],V13_STATIC_PROVENANCE['v7_independent_preservation_review']),
+        'V13 exact failed48634 and preserving87576 links')
+    require(type(peer)is dict and set(peer)==set('schema reviewer recorded_utc failed_collection whole_generation_manifest preservation_collections checked_files whole_generation_preserved originals_unchanged usable_as_origin blocking_findings proof_acceptance full_port_complete'.split()) and
+        peer['schema']=='persistent_string_promotion_later_failure_preservation_review_v7' and
+        type(peer['reviewer'])is str and peer['reviewer'].strip() and peer['reviewer']!='root' and
+        same_json(peer['failed_collection'],V13_FAILED_COLLECTION) and same_json(peer['whole_generation_manifest'],record['whole_generation_manifest']) and
+        same_json(peer['preservation_collections'],[V13_STATIC_PROVENANCE['v7_preservation_collection']]) and same_json(peer['blocking_findings'],[]),
+        'V13 exact independent G7 preservation envelope')
+    for value in (record,peer):
+        for key in ('whole_generation_preserved','originals_unchanged'):require(value[key]is True,'V13 preservation incomplete '+key)
+        for key in ('usable_as_origin','proof_acceptance','full_port_complete'):require(value[key]is False,'V13 preservation scope '+key)
+    manifest=values['v7_whole_generation_manifest']
+    require(manifest['schema']=='persistent_string_promotion_failed_generation_preservation_v7' and
+        type(manifest['outer_session'])is int and manifest['outer_session']==48634 and
+        type(manifest['outer_exit_code'])is int and manifest['outer_exit_code']==1 and manifest['source_before_sha256']==V13_PREP_OLD and
+        same_json(manifest['archive'],V13_ARCHIVE) and manifest['members']==13392 and
+        manifest['successful_markers']==692 and manifest['original_partial_reuse']==577 and manifest['fresh_compiles']==115,
+        'V13 exact preserved G7 archive and failed progress')
+    for key in ('whole_generation_preserved','originals_unchanged','single_gzip_envelope_crc_size_eof_checked'):
+        require(manifest[key]is True,'V13 whole archive incomplete '+key)
+    for key in ('kernel_executed','usable_as_origin','proof_acceptance','full_port_complete','fresh_absence_claimed_by_worker'):
+        require(manifest[key]is False,'V13 preserved archive cannot accept proof/origin '+key)
+    root=values['v7_root_actual_review']
+    require(root['schema']=='promotion_generation7_preservation_root_actual_review_v1' and root['issuer']=='root' and
+        type(root['actual_tool_session'])is int and root['actual_tool_session']==87576 and
+        type(root['actual_terminal_exit_code'])is int and root['actual_terminal_exit_code']==0 and root['actual_terminal_chunk']=='9565ee' and
+        root['full_actual_dispatch_start_all_polls_terminal_verified']is True and root['archive_digest_rechecked']is True and
+        root['archive_independently_decoded_by_root']is False and same_json(root['archive'],V13_ARCHIVE) and
+        root['archive_manifest_sha256']==V13_STATIC_PROVENANCE['v7_whole_generation_manifest']['sha256'] and
+        root['whole_failed_generation_preserved']is True and root['originals_unchanged_during_preservation']is True and
+        root['per_poll_local_recorded_utc_available']is True and root['per_poll_clock_chronology_claimed']is True and
+        root['terminal_validation_variant']==V13_G7_TERMINAL_VARIANT,
+        'V13 completed exact G7 root actual review and narrow raw-command encoding scope')
+    for key in ('current_absence_observed_by_this_review','failed_generation_usable_as_origin','kernel_audit_performed','proof_acceptance','full_port_complete'):
+        require(root[key]is False,'V13 actual preservation review scope '+key)
+    archive_ref={'path':V13_ARCHIVE['path'],'sha256':V13_ARCHIVE['sha256']}
+    for value in (V13_FAILED_COLLECTION,V13_STATIC_PROVENANCE['v7_whole_generation_manifest'],V13_STATIC_PROVENANCE['v7_preservation_collection'],archive_ref):
+        require(type(peer['checked_files'])is dict and peer['checked_files'].get(value['path'])==value['sha256'],'V13 peer omitted required archive anchor')
+    source=values['v7_source_root_review'];source_peer=values['v7_source_peer_review']
+    require(source['schema']=='persistent_string_promotion_generation7_preservation_root_source_review_v1' and source['issuer']=='root' and
+        source['source_review_passed']is True and source['actual_preservation_authorized_after_fresh_serial_admission']is True and
+        same_json(source['independent_review'],V13_STATIC_PROVENANCE['v7_source_peer_review']) and
+        source_peer['schema']=='persistent_string_promotion_generation7_preservation_independent_source_review_v1' and
+        source_peer['source_review_passed']is True and same_json(source_peer['blocking_findings'],[]) and
+        source['compiler_launch_authorized']is False and source_peer['execution_authorization']is False,
+        'V13 archive source clearances retain limited authority')
+    for value in (source,source_peer):
+        for key in ('proof_acceptance','full_port_complete'):require(value[key]is False,'V13 archive source cannot accept proof '+key)
+    promotion=values['canonical_promotion']
+    require(type(promotion)is dict and sorted(promotion)==V13_PROMOTION_FIELDS and
+        promotion['schema']=='name_string_preparation_v7_canonical_source_promotion_v1' and promotion['issuer']=='root',
+        'V13 exact canonical Preparation source promotion interface')
+    for key in ('canonical_promotion_executed','exact_one_closing_bracket_inserted','every_other_byte_unchanged',
+                'shared_lock_held_during_promotion_and_rehash','all_694_v8_current_source_pins_match','retained_and_failed_sources_unchanged'):
+        require(promotion[key]is True,'V13 completed source-only promotion '+key)
+    require(type(promotion['insertion_byte_offset'])is int and promotion['insertion_byte_offset']==6334 and
+        type(promotion['physically_checked_current_source_count'])is int and promotion['physically_checked_current_source_count']==694,
+        'V13 exact one-byte location and current source count')
+    for key in ('candidate_compiled','recursive_kernel_audit_performed','whole694_endpoint_accepted','compiler_launch_authorized',
+                'current_absence_observed','failed_objects_reusable','usable_as_origin','proof_acceptance','full_port_complete'):
+        require(promotion[key]is False,'V13 source-only bracket promotion scope '+key)
+    expected={'canonical_source':{'path':V13_PREP_SOURCE,'sha256':V13_PREP_NEW},
+        'candidate_source':{'path':V13_PREP_CANDIDATE,'sha256':V13_PREP_NEW},
+        'retained_before_source':{'path':V13_PREP_BEFORE,'sha256':V13_PREP_OLD},
+        'failed_build_source':{'path':V13_PREP_FAILED_SOURCE,'sha256':V13_PREP_OLD},
+        'root_failure_preservation':V13_STATIC_PROVENANCE['v7_root_preservation_disposition'],
+        'root_actual_preservation':V13_STATIC_PROVENANCE['v7_root_actual_review'],
+        'independent_actual_preservation':V13_STATIC_PROVENANCE['v7_independent_preservation_review'],
+        'root_source_candidate_review':V13_CANDIDATE_ROOT_SOURCE,'independent_source_candidate_review':V13_CANDIDATE_PEER_SOURCE,
+        'v8_independent_source_review':V13_V8_SOURCE_PEER,'v8_plan':V13_V8_PLAN,'v8_pins':V13_V8_PINS}
+    for key,value in expected.items():require(same_json(promotion[key],value),'V13 exact promotion anchor '+key)
+    plan=v10_doc(reader,V13_V8_PLAN);pins=v10_doc(reader,V13_V8_PINS);current=promotion['current_sources']
+    require(type(current)is dict and set(current)==set(plan['modules'])==set(pins) and len(current)==694,
+        'V13 exact module-indexed physical source census')
+    total=0
+    for name,row in plan['modules'].items():
+        value=current[name]
+        require(type(value)is dict and set(value)=={'path','sha256','bytes'} and value['path']==str(ROOT/row['path']) and
+            value['sha256']==row['sha256']==pins[name] and type(value['bytes'])is int and value['bytes']>=0,
+            'V13 root physically checked current module '+name)
+        total+=value['bytes']
+    require(type(promotion['physically_checked_current_source_bytes'])is int and promotion['physically_checked_current_source_bytes']==total,
+        'V13 root physical source-byte sum')
+    candidate_root=v10_doc(reader,V13_CANDIDATE_ROOT_SOURCE);candidate_peer=v10_doc(reader,V13_CANDIDATE_PEER_SOURCE)
+    require(candidate_root['schema']=='name_string_preparation_v7_syntax_root_source_review_v1' and candidate_root['issuer']=='root' and
+        candidate_root['source_review_passed']is True and same_json(candidate_root['blocking_findings'],[]) and
+        candidate_root['compiler_checked']is False and candidate_root['exact_one_closing_bracket_inserted']is True and
+        candidate_root['every_other_byte_unchanged']is True and same_json(candidate_root['candidate'],expected['candidate_source']) and
+        same_json(candidate_root['independent_review'],V13_CANDIDATE_PEER_SOURCE) and candidate_peer['source_only_review_passed']is True,
+        'V13 reviewed one-bracket syntax candidate is not compiled acceptance')
+    for value in (candidate_root,candidate_peer):
+        for key in ('proof_acceptance','full_port_complete'):require(value[key]is False,'V13 syntax review cannot accept proof '+key)
+    for value in (expected['canonical_source'],expected['candidate_source'],expected['retained_before_source'],expected['failed_build_source'],V13_V8_SOURCE_PEER):
+        if hasattr(reader,'file'):reader.file(value['path'],value['sha256'])
+        else:reader.bind(value['path'],value['sha256'],retain=False)
+    return values

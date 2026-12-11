@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast,json\ns=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v12/recovery_operational_v12.py').read_text();n=next(n for n in ast.parse(s).body if isinstance(n,ast.FunctionDef)and n.name=='validate');print(ast.get_source_segment(s,n)[:1200])\np=Path('verification/cloud/evidence/persistent-string-promotion-generation7-preservation-actual-v1/retained-attempt/receipt.json');d=json.loads(p.read_bytes());print('archive evidencefiles',d['evidence_files']);print('receipt keys of failure copy');m=json.loads(Path('verification/cloud/evidence/persistent-string-promotion-generation7-failure-independent-v1/receipt-metadata.json').read_bytes());r=json.loads(Path(m['rows'][-1]['retained_receipt']['path']).read_bytes());print('raw keys',list(r['evidence_files']));print('rootchecked count',len(json.loads(Path('verification/cloud/persistent-string-promotion-generation7-preservation-root-actual-review-v1.json').read_bytes())['checked_files']))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2000
+  },
+  "tool_result": {
+    "chunk_id": "0e15cd",
+    "wall_time_seconds": 0.000035181,
+    "exit_code": 0,
+    "original_token_count": 445,
+    "output": "def validate(snapshot,bound,gate,gate_ref,v7plan,baseplan,previous,legacy,modules):\n    v12_history_require_activation()\n    legacy=dict(legacy);legacy['v11_pool_provenance']=legacy['v12_prior_pool_provenance']\n    exact(gate,GATE_KEYS,'root recovery one-shot gate')\n    need(gate['schema']=='persistent_string_promotion_root_recovery_one_shot_schedule_v7' and gate['issuer']=='root','dedicated root recovery lane')\n    for key in ('one_shot','serial_slot_assigned','all_intervening_jobs_listed','all_command_receipts_listed'):\n        need(gate[key] is True,'root must explicitly attest and schedule '+key)\n    flags(gate)\n    for key,value in [('base_plan',v7plan['base_plan']),('recipe_sha256',baseplan['recipe']['sha256']),\n                      ('expected_request_sha256',baseplan['expected_request_sha256']),('concrete_recipe',baseplan['concrete_recipe']),\n                      ('command_argv',baseplan['command_argv']),('resource_contract',baseplan['resource_contract']),\n                      ('destinations',v7plan['destinations'])]: need(same(gate[key],value),'unchanged V4 recipe/gate field '+key)\n    inputs=Inputs(snapshot,bound,gate['input_refs'],modules['post']['strict_json'])\n    ne\narchive evidencefiles {'admission.json': '2341f7d9fe42f6d0f7eafd2a84fd57f5a9de1638c88b4d29f3bf308d231641e7', 'command.log': '3378443e437649100ef6885a08fd6c41a1df1a199ec92809bc5b1f19c56930ba', 'final-memory.json': 'ace900fc4301475b0a18148a3b8b20db9d5827a17b67c7a890e5aacc60e46ac0', 'request.json': '643d2b25af2db8532f14491dc106495627987cf7153f878f6a626366b5a0b4d1', 'samples.jsonl': 'd0411b966c31bf5627771434f589c7117700c86d87ee523f8f81616939b41bbe'}\nreceipt keys of failure copy\nraw keys ['admission.json', 'command.log', 'request.json', 'samples.jsonl']\nrootchecked count 3232\n"
+  }
+}

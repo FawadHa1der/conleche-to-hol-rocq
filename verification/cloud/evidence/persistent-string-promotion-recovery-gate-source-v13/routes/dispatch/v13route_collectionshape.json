@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\np=Path('verification/cloud/evidence/persistent-string-promotion-generation7-preservation-actual-v1/tool-terminal-collection.json');d=json.loads(p.read_bytes());print(list(d));print('top', {k:v for k,v in d.items()if not isinstance(v,(dict,list))});print('alltoken',d['start']['arguments']['cmd'][:80])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "2d17c5",
+    "wall_time_seconds": 0.000084499,
+    "exit_code": 0,
+    "original_token_count": 135,
+    "output": "['schema', 'recorded_utc', 'session_id', 'tool', 'arguments', 'tool_result', 'start', 'collections', 'direct_tool_terminal_collected', 'proof_acceptance', 'full_port_complete']\ntop {'schema': 'promotion_generation7_preservation_actual_tool_terminal_collection_v1', 'recorded_utc': '2026-12-11T07:17:38.495Z', 'session_id': 87576, 'tool': 'write_stdin', 'direct_tool_terminal_collected': True, 'proof_acceptance': False, 'full_port_complete': False}\nalltoken '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' '\n"
+  }
+}

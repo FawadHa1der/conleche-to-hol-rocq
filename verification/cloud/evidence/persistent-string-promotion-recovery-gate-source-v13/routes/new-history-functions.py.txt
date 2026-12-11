@@ -1,0 +1,140 @@
+def v13_history_require_activation():
+    v12_history_require_activation()
+    need(V13_HELPER_STATUS=='SOURCE_CANDIDATE' and set(V13_HISTORY_STATIC_BINDINGS)=={
+        'canonical_promotion','v7_root_preservation_disposition','v7_independent_preservation_review',
+        'v7_manifest','v7_collection','v7_root_actual','v7_root_source','v7_source_peer',
+        'prefix_history','prefix_vectors','prefix_status'},'closed V13 source binding interface')
+    for value in V13_HISTORY_STATIC_BINDINGS.values():ref(value)
+
+def v13_history_scope(inputs,history,context):
+    prefix=inputs.doc(V13_PREFIX_HISTORY);vectors=inputs.doc(V13_PREFIX_VECTORS);status=inputs.doc(V13_PREFIX_STATUS)
+    prior=inputs.doc(V12_PREFIX_HISTORY)
+    need(prefix['schema']=='persistent_string_promotion_completed_prefix_with_direct_linux_job_v1' and
+         prefix['issuer']=='source_candidate' and prefix['all_jobs_since_disposition_listed']is False,
+         'frozen thirteen-job source prefix never becomes root authority')
+    need(same(status['history'],V13_PREFIX_HISTORY)and same(status['vectors'],V13_PREFIX_VECTORS)and
+         status['source_only']is True and status['complete_for_future_admission']is False and
+         status['root_history_issued']is False and type(status['included_completed_job_count'])is int and
+         status['included_completed_job_count']==13,'mandatory incomplete thirteen-job source status')
+    flags(prefix);flags(vectors);flags(status)
+    need(same(vectors['history'],V13_PREFIX_HISTORY)and len(vectors['leaders'])==704 and
+         len(vectors['required_absent_pids'])==68 and
+         same(vectors['counts'],{'full_leaders':704,'full_controls':68,'listed_job_receipts':470,
+                                'earlier_baseline_leaders_outside_listed_jobs':234}),
+         'closed thirteen-job vector and baseline accounting')
+    need(type(history['jobs'])is list and len(history['jobs'])==13 and same(history['jobs'],prefix['jobs'])and
+         same(history['jobs'][:11],prior['jobs'])and same(history['root_disposition'],prior['root_disposition']),
+         'exact prior eleven plus48634/87576 jobs only')
+    need([j['session_id']for j in history['jobs']]==[72360,87689,35992,None,46479,73700,64642,70628,20696,42707,46293,48634,87576] and
+         sum(len(j['receipt_refs'])for j in history['jobs'])==470 and len(history['jobs'][3]['receipt_refs'])==1,
+         'genuine null session and complete470 listed receipts')
+    need(len(context['leaders'])==234 and same(context['leaders'],vectors['leaders'][:234]),
+         'authenticated234 earlier baseline leaders retained')
+    need(same(history['all_known_control_pids'],vectors['required_absent_pids']),
+         'exact68 recorded controls without current absence inference')
+
+def v13_receipt_exit(inputs,job,receipt_ref,receipt):
+    if type(job['session_id'])is not int or job['session_id']!=48634:
+        return v12_receipt_exit(inputs,job,receipt_ref,receipt)
+    need(job['role']=='ordinary_proof_or_audit' and type(job['exit_code'])is int and job['exit_code']==1,
+         'exact failed48634 receipt route')
+    for key,value in V13_FAILED_JOB_ANCHORS.items():
+        need(same(job[key],value),'exact48634 receipt job '+key)
+    code=receipt['exit_code']
+    need(type(code)is int and code in (0,1),'48634 allows only primitive zero or compiler +1')
+    if same(receipt_ref,V13_FAILED_RECEIPT):
+        need(code==1 and receipt['status']=='command_failed' and receipt['failure']=='RuntimeError: nonzero command exit' and
+             'stop_action'not in receipt,'exact compiler syntax failure, no invented stop action')
+    else:
+        need(code==0 and receipt['status']=='command_passed_not_proof_accepted' and receipt['failure']is None and
+             'stop_action'not in receipt,'all other48634 receipts successful without resource stop')
+    return code
+
+def v13_failed_job_controls(inputs,job,legacy):
+    need(type(job['session_id'])is int and job['session_id']==48634 and
+         job['role']=='ordinary_proof_or_audit' and type(job['exit_code'])is int and job['exit_code']==1,
+         'exact retained V7 job for complete receipt/control closure')
+    for key,value in V13_FAILED_JOB_ANCHORS.items():
+        need(same(job[key],value),'exact V7 actual anchor '+key)
+    history=inputs.doc(V13_FAILED_CONTROL_HISTORY)
+    need(history['schema']=='persistent_string_promotion_generation7_preservation_history_metadata_v1' and
+         type(history['actual_session'])is int and history['actual_session']==48634 and
+         type(history['actual_exit_code'])is int and history['actual_exit_code']==1 and
+         same(history['root_failure_metadata'],V13_FAILURE_METADATA) and
+         same(history['actual_tool_collection'],V13_FAILED_JOB_ANCHORS['collection']),
+         'exact retained V7 failure/control metadata')
+    flags(history,('fresh_current_absence_observed','compiler_launch_authorized','proof_acceptance','full_port_complete'))
+    expected=[166343,166345,166346,166347,166363]
+    need(same(history['new_controls'],expected)and same(job['control_pids'],expected),
+         'all five observed V7 launcher ancestry and producer controls')
+    rows=history['observed_per_attempt_control_rows']
+    need(type(rows)is list and [row['pid']for row in rows]==[166347,166346,166345,166343],
+         'exact four V7 raw launcher ancestry rows')
+    excluded=history['excluded_persistent_executor']
+    need(excluded['observed_parent_boundary']is True and type(excluded['pid'])is int and excluded['pid']==599,
+         'only observed shared executor excluded')
+    preflight=inputs.doc(history['prior_preflight']);flags(preflight)
+    need(preflight['schema']=='persistent_string_promotion_recovery_launch_preflight_v7','retained V7 preflight schema')
+    observed={row['pid']:row for row in preflight['prior_group_scan']['observations']}
+    for index,row in enumerate(rows):
+        parsed=legacy['parse_proc_stat'](row['raw_stat'],row['pid'])
+        for key in ('pid','ppid','pgrp','start_ticks','state'):
+            need(same(row[key],parsed[key]),'V7 retained raw ancestry identity '+key)
+        need(row['ppid']==(rows[index+1]['pid']if index+1<len(rows)else 599), 'V7 raw ancestry linkage')
+        need(row['pid']in observed and observed[row['pid']]['raw_stat']==row['raw_stat'],
+             'V7 ancestry joined to exact retained preflight')
+    metadata=inputs.doc(V13_FAILURE_METADATA)
+    need(type(metadata['command_receipt_count'])is int and metadata['command_receipt_count']==118 and
+         type(metadata['compile_markers'])is int and metadata['compile_markers']==692 and
+         metadata['reuse_markers']==577 and metadata['fresh_compile_markers']==115 and
+         same(metadata['observed_command_parent_pids'],[166363]),'V7 exact failure and marker accounting')
+    flags(metadata,('kernel_audit_performed','proof_acceptance','full_port_complete'))
+    need(len(history['new_leaders'])==118 and all(type(row['ppid'])is int and row['ppid']==166363 for row in history['new_leaders']),
+         'all118 receipt parents authenticate producer control')
+    need(type(history['command_receipts'])is list and len(history['command_receipts'])==118 and
+         all(type(value)is dict and set(value)=={'path','sha256'} for value in history['command_receipts']),
+         'V7 closed retained receipt descriptors')
+    refs=[{key:value[key]for key in ('path','sha256')}for value in history['command_receipts']]
+    need(same(refs,job['receipt_refs']) and type(job['actual_command_count'])is int and job['actual_command_count']==118 and
+         job['all_command_receipts_listed']is True and same(history['failed_receipt'],V13_FAILED_RECEIPT) and
+         history['failed_receipt_stop_action_key_absent']is True,'V7 exact complete receipt vector')
+    evidence=inputs.doc(V13_FAILED_RECEIPT_METADATA)
+    need(same(history['failure_receipt_metadata'],V13_FAILED_RECEIPT_METADATA) and
+         evidence['schema']=='persistent_string_promotion_generation7_failed_receipt_metadata_v1' and
+         type(evidence['receipt_count'])is int and evidence['receipt_count']==118 and
+         type(evidence['successful_command_count'])is int and evidence['successful_command_count']==117 and
+         type(evidence['failed_command_count'])is int and evidence['failed_command_count']==1,
+         'exact complete V7 retained receipt metadata')
+    flags(evidence,('execution_authorization','compiler_launch_authorized','kernel_audit_performed','proof_acceptance','full_port_complete'))
+    need(type(evidence['rows'])is list and len(evidence['rows'])==118 and
+         same([r['receipt']for r in evidence['rows']],refs),'V7 exact retained metadata row order')
+    declared_inputs={};declared_raw={};leaders=[]
+    def merge(target,mapping):
+        need(type(mapping)is dict and bool(mapping),'finite nonempty V7 receipt declaration')
+        for path,sha in mapping.items():
+            ref({'path':path,'sha256':sha})
+            need(path not in target or target[path]==sha,'conflicting V7 receipt declaration')
+            target[path]=sha
+    for value,row in zip(refs,evidence['rows']):
+        receipt=inputs.doc(value);retained=inputs.doc(row['retained_receipt'])
+        need(row['retained_receipt']['sha256']==value['sha256']and same(receipt,retained),'V7 retained receipt exact copy')
+        for key in ('inputs','leader','exit_code','failure','status','policy','elapsed_seconds','sampled_peak_group_rss_bytes','minimum_headroom_bytes'):
+            need(same(receipt[key],row[key]),'V7 retained row/receipt '+key)
+        v13_receipt_exit(inputs,job,value,receipt);flags(receipt)
+        need(type(receipt['leader']['ppid'])is int and receipt['leader']['ppid']==166363,'V7 actual receipt parent')
+        names=receipt['evidence_files']
+        expected_names={'admission.json','command.log','request.json','samples.jsonl'}
+        if receipt['exit_code']==0:expected_names.add('final-memory.json')
+        need(type(names)is dict and set(names)==expected_names,'closed actual receipt raw filenames')
+        raw={value['path'].rsplit('/',1)[0]+'/'+name:sha for name,sha in names.items()}
+        need(same(raw,row['evidence_files']),'V7 raw basename declarations joined to exact attempt paths')
+        leaders.append(receipt['leader']);merge(declared_inputs,receipt['inputs']);merge(declared_raw,raw)
+    need(same(leaders,history['new_leaders'])and same(leaders,evidence['new_recorded_leaders']), 'complete118 V7 leader vector')
+    need(len(declared_inputs)==956 and len(declared_raw)==589 and
+         same(declared_inputs,evidence['declared_input_refs'])and same(declared_raw,evidence['declared_raw_evidence_refs']),
+         'complete956 input and589 raw evidence union, without inventing final-memory on failed receipt')
+    v10_historical_checked_map(inputs,declared_inputs,legacy,history)
+    v10_historical_checked_map(inputs,declared_raw,legacy,history)
+    start=inputs.doc(job['launch_start'])
+    need(type(start['launcher_pid'])is int and start['launcher_pid']==rows[0]['pid'],'V7 launch-start raw identity')
+    return expected

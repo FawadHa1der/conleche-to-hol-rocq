@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/migration/draft02/source_migration_v13.draft.py');s=p.read_text();t=ast.parse(s)\nprint(next(ast.get_source_segment(s,n)for n in t.body if isinstance(n,ast.FunctionDef)and n.name=='v10_rejected_fixture'))\nfor p in [Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-failure-v7/inventory-before.json'),Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-failure-v7/inventory-after.json')]:print(p.name,p.stat().st_size)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "tool_result": {
+    "chunk_id": "aa3293",
+    "wall_time_seconds": 0.000056687,
+    "exit_code": 0,
+    "original_token_count": 407,
+    "output": "def v10_rejected_fixture(reader,history):\n    value=v10_doc(reader,V10_INCIDENT)\n    require(value['schema']=='generation4_independent_fixture_scope_incident_root_disposition_v1' and value['issuer']=='root' and\n            type(value['actual_tool_session'])is int and value['actual_tool_session']==17581 and\n            value['actual_terminal_chunk']=='df5bad' and type(value['actual_terminal_exit_code'])is int and\n            value['actual_terminal_exit_code']==1 and value['actual_tool_return_collected']is True,'V10 retained rejected fixture identity')\n    for key in ('authorized_source_only_scope_respected','subprocess_fork_or_thread_created_by_fixture','production_worker_main_invoked',\n                'ordinary_linux_job_receipt_available','pid_or_group_identity_available','fabricated_process_identity',\n                'original_source_or_build_mutated_by_reviewed_fixture','temporary_archive_retained','actual_preservation_accepted','proof_acceptance','full_port_complete'):\n        require(value[key]is False,'V10 rejected fixture cannot gain command/proof authority')\n    require(all(j.get('session_id')!=17581 for j in history['jobs']),'V10 rejected fixture cannot become a fabricated command job')\n    controls=value['checked_source_and_failure_records']\n    require(type(controls)is list and len(controls)==4,'V10 complete retained rejected fixture controls')\n    for ref in controls:\n        ref=v10_ref(ref)\n        if hasattr(reader,'file'):reader.file(ref['path'],ref['sha256'])\n        else:reader.bind(ref['path'],ref['sha256'],retain=False)\ninventory-before.json 7610396\ninventory-after.json 7610396\n"
+  }
+}

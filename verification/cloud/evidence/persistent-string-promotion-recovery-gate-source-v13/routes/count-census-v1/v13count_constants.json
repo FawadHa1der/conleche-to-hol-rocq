@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast,json\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13')\nfor fn in ['migration/draft02/source_migration_v13.draft.py','routes/recovery_operational_v13.draft03.py']:\n print(fn)\n for n in ast.parse((H/fn).read_bytes()).body:\n  if isinstance(n,ast.Assign):\n   names=[x.id for x in n.targets if isinstance(x,ast.Name)and x.id.startswith('V13_')]\n   if names:print(names[0])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1800
+  },
+  "tool_result": {
+    "chunk_id": "655231",
+    "wall_time_seconds": 0.024042821,
+    "exit_code": 0,
+    "original_token_count": 231,
+    "output": "migration/draft02/source_migration_v13.draft.py\nV13_STATUS\nV13_STATIC_PROVENANCE\nV13_PREP_SOURCE\nV13_PREP_OLD\nV13_PREP_NEW\nV13_PREP_BEFORE\nV13_PREP_CANDIDATE\nV13_PREP_FAILED_SOURCE\nV13_PREP_MANIFEST\nV13_ARCHIVE\nV13_G7_TERMINAL_VARIANT\nV13_PROMOTION_FIELDS\nV13_FAILED_COLLECTION\nV13_FROZEN_V12\nV13_V8_RECIPE\nV13_V8_PLAN\nV13_V8_PINS\nV13_V8_SOURCE_PEER\nV13_CANDIDATE_ROOT_SOURCE\nV13_CANDIDATE_PEER_SOURCE\nV13_INERT_V8_ANCHORS\nroutes/recovery_operational_v13.draft03.py\nV13_HELPER_STATUS\nV13_PREPARATION_CHECKED_SOURCE\nV13_PREPARATION_CHECKED_BEFORE\nV13_PREPARATION_CHECKED_OLD\nV13_PREFIX_HISTORY\nV13_PREFIX_VECTORS\nV13_PREFIX_STATUS\nV13_FAILURE_METADATA\nV13_FAILED_RECEIPT\nV13_FAILED_JOB_ANCHORS\nV13_FAILED_CONTROL_HISTORY\nV13_FAILED_RECEIPT_METADATA\nV13_G7_COLLECTION_SCHEMA\nV13_G7_OUTCOME_SCHEMA\nV13_G7_SOURCE\nV13_G7_OUTER\nV13_G7_EVIDENCE_ROOT\nV13_G7_ATTEMPT\nV13_G7_ANCHORS\nV13_G7_RAW_EVIDENCE\nV13_HISTORY_STATIC_BINDINGS\n"
+  }
+}
