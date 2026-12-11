@@ -1,0 +1,1002 @@
+{
+  "actual_U_census_performed": false,
+  "authority_rules": [
+    {
+      "id": "issuer_binding",
+      "line": 22,
+      "mandatory": true,
+      "map": "binding.input_refs",
+      "mode": "read supplying binding and include every pair",
+      "source_role": "issuer"
+    },
+    {
+      "id": "issuer_preparation",
+      "line": 25,
+      "mandatory": true,
+      "map": "prepared.complete_input_refs",
+      "mode": "read supplying preparation and include every pair; successor verifies exact S_C+H",
+      "source_role": "issuer"
+    },
+    {
+      "id": "issuer_six_fixed_review_maps",
+      "lines": [
+        27,
+        28,
+        30,
+        31,
+        32
+      ],
+      "mandatory": true,
+      "map": "checked_files",
+      "mode": "read each supplying record and add every named map pair",
+      "named_roles": [
+        "capture actual acceptance",
+        "scan actual review",
+        "boundary source root",
+        "capture source root",
+        "collector source root",
+        "writer source root"
+      ],
+      "source_role": "issuer"
+    },
+    {
+      "id": "issuer_two_direct_directories",
+      "line": 33,
+      "mandatory": true,
+      "mode": "all direct regular non-symlink children; at most32 each; no recursion",
+      "source_role": "issuer"
+    },
+    {
+      "id": "issuer_templates_and_eleven_anchors",
+      "lines": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "mandatory": true,
+      "mode": "two direct templates and eleven named descriptor reads; nine NULL hashes are resolved by actual read/add conflict checks",
+      "source_role": "issuer"
+    },
+    {
+      "function": "include_explicit_controls",
+      "id": "issuer_new_direct_refs",
+      "mandatory_after_explicit_selection": true,
+      "mode": "only root-selected explicit extra_control_refs supplying files; no nested expansion",
+      "source_role": "extra_closure"
+    },
+    {
+      "function": "include_explicit_controls",
+      "id": "issuer_new_shallow_authorities",
+      "mandatory_after_explicit_selection": true,
+      "mode": "only root-selected exact named checked_files authorities; include supplying record and every declared member",
+      "source_role": "extra_closure"
+    },
+    {
+      "function": "capsule_pins",
+      "id": "boundary_constants",
+      "mandatory": true,
+      "mode": "all SOURCES, BOOTSTRAP_SOURCES, REQUIRED_CONTROL_PINS and11capsule refs plus root preparation acceptance; add exactlyK",
+      "source_role": "boundary"
+    },
+    {
+      "function": "source_clearance",
+      "id": "boundary_root_source_map",
+      "mandatory": true,
+      "mode": "implementation subset check plus full concrete boundary root checked_files containment",
+      "source_role": "boundary"
+    },
+    {
+      "function": "verify_preparation_acceptance",
+      "id": "boundary_capture_actual_map",
+      "mandatory": true,
+      "mode": "full exact root capture actual checked_files containment plus exact three anchor joins",
+      "source_role": "boundary"
+    },
+    {
+      "function": "source_closure",
+      "id": "materializer_combined_source_map",
+      "mandatory": true,
+      "mode": "full fixed combined root checked_files and plan.source_inputs; exact peer descriptor and implementation subset; no arbitrary peer recursion",
+      "source_role": "materializer"
+    },
+    {
+      "function": "prepare",
+      "id": "materializer_current_base",
+      "mandatory": true,
+      "mode": "full base source_pins and current recipe/provenance predicates; add or verify sameH; full physical Inputs.all",
+      "source_role": "materializer"
+    },
+    {
+      "function": "source_reviews",
+      "id": "helper_fixed_source_maps",
+      "mandatory": true,
+      "mode": "all FIXED descriptors and exactly two historical post/capture root checked_files maps plus named peer descriptors",
+      "source_role": "helper"
+    },
+    {
+      "function": "later_history",
+      "id": "helper_historical_authorities",
+      "mandatory": true,
+      "mode": "specific declared13-job receipt/collection/preservation maps remain; only exact already-reviewed representation/source substitutions",
+      "source_role": "helper"
+    },
+    {
+      "function": "boundary_review",
+      "id": "helper_boundary_equation",
+      "mandatory": true,
+      "mode": "R.checked_files equals finalphysicalpins minus onlyR; S_W=U+K+R",
+      "source_role": "helper"
+    },
+    {
+      "function": "v7_source_authority",
+      "id": "guard_root_source_map",
+      "mandatory": true,
+      "mode": "full combined root checked_files and exact plan/peer joins; unchanged120second freshness",
+      "source_role": "guard"
+    }
+  ],
+  "blanket_new_authoring_map_expansion_required": false,
+  "check_count": 191,
+  "checked_source_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py": "5e57cfd017a212e448e2d70c8f790d5b974ad71d410ffb977aa7699554cd3e71",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py": "ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/role-static-contract-v1/contract-v2.json": "f337ea7bede08bcaa53c15ec032db92eec0334870c32424a19554b4cac72a83e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/selection-resolution-source-v1/CONTRACT.md": "ee120c3f5529a9330d841e798a929d5bbb5ed0fa594296904b086b75b22d12f9",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v7/terminal-collection-contract.json": "677205d92f46b93c5b2c200f346e1841beade07a77cada35e6fcf1591c438a71",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/confirm-boundary.py": "764d2cd89173b4b9543a22b06d8e33d6635f0873f3ab8beaf26b5fa87253e696",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py": "e283c49485e00c3a28e6361d5cbba2e63fb008e4d76d64cc784f4a165de732b1",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/capsule-template.json": "5d0da32e9ef2c297ef50199c52875ae12238c141370550bd8c3e5681d3d6960e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py": "23384f1a1c7d68d1c478902d432be0b4e0c73d9b8d530f3542fa262dfdb10f68",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py": "de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft09.py": "b55630fa703309092b4cbbbf21e90287d89aca7ac570bfb652ac7fe0e5095ce3",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py": "e9c7341963134cadde79b32db7d5b793f3361e2fae1c294004fe6cdbad8db588",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/READER_AUTHORITY_INVENTORY.md": "bd07cf42ac4d4d0cd51ef2a7f0e00be2f88ccd5be91f15cf2681c1d4cecec28e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/build.draft05.py": "fee660bebbf710a594b8650db494cb28072c1f8f764fd0f8f2870b523652a1ec",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py": "630284c3a7ca1e36d85963df747027577eebf8e579f4c4fa8572337590c0c74e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/reader-authority-inventory-attempt01-tool-return.json": "7e3ccb856e215f43d04ecefd1b85e2d2e0c241a61cfbd293421aea2c8b859dd2",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/reader_authority_inventory.py": "86a135e60a0f78b8934bbd85bea4a90f5c3cffc34a24c22352ba5b1af43b50c9",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/reader_authority_inventory_v2.py": "dc8fe78c63452ca0fbc80b2163a4df07d8a4f9dbc6898797367f255561683a09",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/CLARIFICATION.md": "4923c0ec51942031f8ab9e407fac6867e76a79dd3cad451791a881be71e54451",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/INVENTORY.md": "575f052bf2cfc476eb1fb5dcd7b306178f40ce11abb326a5c45544b93ddad3bc",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/inventory.json": "5f4389640c6275c509730e52ec4c8c3524b0c6dd23113a9b48265d5df68dbd13",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py": "3a25e4cc1e7e5e7d0b2bccbd93294dcf1ad28482dc5608a3bb44ccb4d942289f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py": "98e7307e50b11235c4c1f60459f13c85f519dc715ff362f4a6eecaec1b8dd51e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py": "4784802536acbf98ab0a3fce054a835c1252b68306ef322733dbf4a7ca08dc69",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v13.py": "582b357bbee221320917326624de9dd4eefdd2319884935e653c819343e589f1"
+  },
+  "checks": [
+    "bounded static source issue-capsule.py",
+    "stable static source issue-capsule.py",
+    "exact fixed source issue-capsule.py",
+    "consistent source pin issue-capsule.py",
+    "bounded static source confirm-boundary.py",
+    "stable static source confirm-boundary.py",
+    "exact fixed source confirm-boundary.py",
+    "consistent source pin confirm-boundary.py",
+    "bounded static source build.draft05.py",
+    "stable static source build.draft05.py",
+    "exact fixed source build.draft05.py",
+    "consistent source pin build.draft05.py",
+    "bounded static source extra_closure.py",
+    "stable static source extra_closure.py",
+    "exact fixed source extra_closure.py",
+    "consistent source pin extra_closure.py",
+    "bounded static source review.py",
+    "stable static source review.py",
+    "exact fixed source review.py",
+    "consistent source pin review.py",
+    "bounded static source materialize_boundary.py",
+    "stable static source materialize_boundary.py",
+    "exact fixed source materialize_boundary.py",
+    "consistent source pin materialize_boundary.py",
+    "bounded static source recovery_operational_v13.py",
+    "stable static source recovery_operational_v13.py",
+    "exact fixed source recovery_operational_v13.py",
+    "consistent source pin recovery_operational_v13.py",
+    "bounded static source provider.draft09.py",
+    "stable static source provider.draft09.py",
+    "exact fixed source provider.draft09.py",
+    "consistent source pin provider.draft09.py",
+    "bounded static source run-persistent-string-promotion-guard-v13.py",
+    "stable static source run-persistent-string-promotion-guard-v13.py",
+    "exact fixed source run-persistent-string-promotion-guard-v13.py",
+    "consistent source pin run-persistent-string-promotion-guard-v13.py",
+    "bounded static source build.py",
+    "stable static source build.py",
+    "exact fixed source build.py",
+    "consistent source pin build.py",
+    "bounded static source integration_fragments.py",
+    "stable static source integration_fragments.py",
+    "exact fixed source integration_fragments.py",
+    "consistent source pin integration_fragments.py",
+    "bounded static source retained_summary.py",
+    "stable static source retained_summary.py",
+    "exact fixed source retained_summary.py",
+    "consistent source pin retained_summary.py",
+    "bounded static source prepare.py",
+    "stable static source prepare.py",
+    "exact fixed source prepare.py",
+    "consistent source pin prepare.py",
+    "bounded static source materialize.py",
+    "stable static source materialize.py",
+    "exact fixed source materialize.py",
+    "consistent source pin materialize.py",
+    "bounded static source contract-v2.json",
+    "stable static source contract-v2.json",
+    "exact fixed source contract-v2.json",
+    "consistent source pin contract-v2.json",
+    "bounded static source CONTRACT.md",
+    "stable static source CONTRACT.md",
+    "exact fixed source CONTRACT.md",
+    "consistent source pin CONTRACT.md",
+    "bounded static source terminal-collection-contract.json",
+    "stable static source terminal-collection-contract.json",
+    "exact fixed source terminal-collection-contract.json",
+    "consistent source pin terminal-collection-contract.json",
+    "bounded static source capsule-template.json",
+    "stable static source capsule-template.json",
+    "exact fixed source capsule-template.json",
+    "consistent source pin capsule-template.json",
+    "bounded static source inventory.json",
+    "stable static source inventory.json",
+    "exact fixed source inventory.json",
+    "consistent source pin inventory.json",
+    "bounded static source INVENTORY.md",
+    "stable static source INVENTORY.md",
+    "exact fixed source INVENTORY.md",
+    "consistent source pin INVENTORY.md",
+    "bounded static source CLARIFICATION.md",
+    "stable static source CLARIFICATION.md",
+    "exact fixed source CLARIFICATION.md",
+    "consistent source pin CLARIFICATION.md",
+    "bounded static source prepare.py",
+    "stable static source prepare.py",
+    "exact fixed source prepare.py",
+    "consistent source pin prepare.py",
+    "bounded static source materialize.py",
+    "stable static source materialize.py",
+    "exact fixed source materialize.py",
+    "consistent source pin materialize.py",
+    "bounded static source INVENTORY.md",
+    "stable static source INVENTORY.md",
+    "exact fixed source INVENTORY.md",
+    "consistent source pin INVENTORY.md",
+    "bounded static source build.py",
+    "stable static source build.py",
+    "exact fixed source build.py",
+    "consistent source pin build.py",
+    "bounded static source integration_fragments.py",
+    "stable static source integration_fragments.py",
+    "exact fixed source integration_fragments.py",
+    "consistent source pin integration_fragments.py",
+    "bounded static source retained_summary.py",
+    "stable static source retained_summary.py",
+    "exact fixed source retained_summary.py",
+    "consistent source pin retained_summary.py",
+    "bounded static source READER_AUTHORITY_INVENTORY.md",
+    "stable static source READER_AUTHORITY_INVENTORY.md",
+    "exact fixed source READER_AUTHORITY_INVENTORY.md",
+    "consistent source pin READER_AUTHORITY_INVENTORY.md",
+    "exact function issuer.add",
+    "exact function issuer.read",
+    "exact function issuer.doc",
+    "exact function issuer.include_review",
+    "exact function capsule_builder.validate_parameters",
+    "exact function capsule_builder.transform",
+    "exact function extra_closure.explicit_descriptor",
+    "exact function extra_closure.explicit_review_json",
+    "exact function extra_closure.include_explicit_controls",
+    "exact function extra_closure.validate_expanded_closure",
+    "exact function boundary.load_sources",
+    "exact function boundary.Retained.raw",
+    "exact function boundary.capsule_pins",
+    "exact function boundary.source_clearance",
+    "exact function boundary.verify_preparation_acceptance",
+    "exact function boundary.verify_preparation",
+    "exact function boundary.replay_preparation",
+    "exact function materializer.Memory.__init__",
+    "exact function materializer.Memory.raw",
+    "exact function materializer.Memory.map",
+    "exact function materializer.Memory.add_history",
+    "exact function materializer.modules",
+    "exact function materializer.retained_pure_functions",
+    "exact function materializer.source_closure",
+    "exact function materializer.portable_source_reviews",
+    "exact function materializer.precommand_failure",
+    "exact function materializer.prepare",
+    "exact function materializer.materialize",
+    "exact function helper.Inputs.raw",
+    "exact function helper.Inputs.all",
+    "exact function helper.source_reviews",
+    "exact function helper.bundle_checks",
+    "exact function helper.v10_historical_checked_map",
+    "exact function helper.later_history",
+    "exact function helper.boundary_review",
+    "exact function helper.validate",
+    "exact function helper.new_representation_provider",
+    "exact function helper.v13_representation_checked_map",
+    "exact function helper.v13_generation7_template_argv",
+    "exact function helper.v13_generation7_preservation_receipt",
+    "exact function helper.v13_generation7_collected_pair",
+    "exact function provider._OperationBudget.__init__",
+    "exact function provider.create_owner",
+    "exact function guard.v7_source_authority",
+    "exact function downstream_builder._render",
+    "exact function integration_fragments.full_prepare",
+    "exact function integration_fragments.replay_preparation",
+    "exact function integration_fragments.compare_prepared",
+    "exact function integration_fragments.validate_materialized_summary",
+    "exact function summary_loader.historical_summary_api",
+    "exact function summary_loader.historical_summary_sizes",
+    "exact function capture.source_review",
+    "exact function capture.preflight",
+    "exact function capture.full_prepare",
+    "exact function capture.main",
+    "exact function writer.source_review",
+    "exact function writer.derive_final_map",
+    "exact function writer.validate_attestations",
+    "exact function writer.main",
+    "three direct review calls and one three-role loop",
+    "exact named three source-root loop",
+    "unchanged finite direct directory walk",
+    "unchanged late descriptor fill",
+    "full extra closure after all existing late reads",
+    "extra map explicit shallow loop",
+    "exact baseline two fixed nine NULL",
+    "role contract explicit stage closure",
+    "bounded static source reader_authority_inventory_v2.py",
+    "stable static source reader_authority_inventory_v2.py",
+    "exact fixed source reader_authority_inventory_v2.py",
+    "consistent source pin reader_authority_inventory_v2.py",
+    "bounded static source reader_authority_inventory.py",
+    "stable static source reader_authority_inventory.py",
+    "exact fixed source reader_authority_inventory.py",
+    "consistent source pin reader_authority_inventory.py",
+    "bounded static source reader-authority-inventory-attempt01-tool-return.json",
+    "stable static source reader-authority-inventory-attempt01-tool-return.json",
+    "exact fixed source reader-authority-inventory-attempt01-tool-return.json",
+    "consistent source pin reader-authority-inventory-attempt01-tool-return.json"
+  ],
+  "concrete_v13_operational_sources_generated": false,
+  "documentation": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/READER_AUTHORITY_INVENTORY.md",
+    "sha256": "bd07cf42ac4d4d0cd51ef2a7f0e00be2f88ccd5be91f15cf2681c1d4cecec28e"
+  },
+  "embedded_runtime_values": [
+    "selected fixed paths and hashes",
+    "exact extra_control_refs",
+    "exact extra_review_maps including supplying record hash/field/pass/count",
+    "EXPECTED_U_FILES and EXPECTED_U_BYTES",
+    "copied four extra closure helper definitions"
+  ],
+  "execution_authorization": false,
+  "existing_selected_map_pruning_authorized": false,
+  "final_U_selected": false,
+  "full_port_complete": false,
+  "function_index": {
+    "boundary": {
+      "Retained.raw": {
+        "definition_sha256": "441084f6ece4e4e4a1eff52b768e62a3f8682a7c8f41d962311bd50931545fc6",
+        "end_line": 88,
+        "line": 85,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "capsule_pins": {
+        "definition_sha256": "82a0abdab5377a05233e204e03864d27a3e9fc372390918515c874d2faadad82",
+        "end_line": 109,
+        "line": 92,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "load_sources": {
+        "definition_sha256": "78b25ac06882eb9ddb3c4076b017719b5285bc91e1a84e778f8650dc548dd282",
+        "end_line": 81,
+        "line": 66,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "replay_preparation": {
+        "definition_sha256": "4081b7853811d0b43265fc6990b1fc7050d255fcf0973115cfa6a3918b554de5",
+        "end_line": 229,
+        "line": 216,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "source_clearance": {
+        "definition_sha256": "e865b3312648bf9b637ff9ac22b8cf623191359fd668b05e8b24dfcc361dde46",
+        "end_line": 117,
+        "line": 111,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "verify_preparation": {
+        "definition_sha256": "107ed85fc6dd336c1affd8f682974e23c99fcd6b112633bcb1efcc7728da4413",
+        "end_line": 214,
+        "line": 163,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      },
+      "verify_preparation_acceptance": {
+        "definition_sha256": "357dc950da0ae1158d938bc7bb4eecfccc6c820dfa5889ff4c5e9adbfce0539a",
+        "end_line": 161,
+        "line": 140,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+        "source_role": "boundary"
+      }
+    },
+    "capsule_builder": {
+      "transform": {
+        "definition_sha256": "0e0ecd711fe73c768af0cfada02095ea17d872b82deb6df7807a8330f881b6fe",
+        "end_line": 222,
+        "line": 177,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/build.draft05.py",
+        "source_role": "capsule_builder"
+      },
+      "validate_parameters": {
+        "definition_sha256": "b4fb46dcca735cc0727048a16e0615c55eb657a736e448f5286b9da57db7b459",
+        "end_line": 172,
+        "line": 79,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/build.draft05.py",
+        "source_role": "capsule_builder"
+      }
+    },
+    "capture": {
+      "full_prepare": {
+        "definition_sha256": "5081a6be890541da34f6bd933e590c54c9e9c3136ad49c293c82063e76fc73a9",
+        "end_line": 151,
+        "line": 136,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+        "source_role": "capture"
+      },
+      "main": {
+        "definition_sha256": "11fa97d236a633a6c16bdd07c74e97d81a0d109098c0622fcc6469572ace48bc",
+        "end_line": 218,
+        "line": 153,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+        "source_role": "capture"
+      },
+      "preflight": {
+        "definition_sha256": "9e7317edfd828696f0f5e51a5d8e1b73ad271e87bc66fe29fe3c2acba1f1423c",
+        "end_line": 134,
+        "line": 123,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+        "source_role": "capture"
+      },
+      "source_review": {
+        "definition_sha256": "40d6d1f028da1b670124c03f5440271f776c2d5e01b865a270ee638ef6d797a0",
+        "end_line": 117,
+        "line": 114,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+        "source_role": "capture"
+      }
+    },
+    "downstream_builder": {
+      "_render": {
+        "definition_sha256": "81bc27bb2c1a70811e577699973d216628986b07f5b180cff479248e00af73c7",
+        "end_line": 309,
+        "line": 171,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py",
+        "source_role": "downstream_builder"
+      }
+    },
+    "extra_closure": {
+      "explicit_descriptor": {
+        "definition_sha256": "09bf2564b770c0353cf62a7960af46eb6f2089a9ac374674a75278ebbcba5e4d",
+        "end_line": 12,
+        "line": 4,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py",
+        "source_role": "extra_closure"
+      },
+      "explicit_review_json": {
+        "definition_sha256": "818cb41ef5e787609524b5c372ef17c5b52dd9f9302240b51c0c1227f77b01cf",
+        "end_line": 28,
+        "line": 15,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py",
+        "source_role": "extra_closure"
+      },
+      "include_explicit_controls": {
+        "definition_sha256": "19a6a6b4b7b397af4116b41c964a73a143788f624cc9aa173a5d07071bc61e29",
+        "end_line": 50,
+        "line": 31,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py",
+        "source_role": "extra_closure"
+      },
+      "validate_expanded_closure": {
+        "definition_sha256": "efb3d16765676c202d94099a8c529320ff0f4177a637fe7ea667689f92ebf991",
+        "end_line": 60,
+        "line": 53,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py",
+        "source_role": "extra_closure"
+      }
+    },
+    "guard": {
+      "v7_source_authority": {
+        "definition_sha256": "6b4bedb4b45f0b3d77cd65540d42e99e7f65a6be2301e10fbe1380306e4aa532",
+        "end_line": 1740,
+        "line": 1707,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v13.py",
+        "source_role": "guard"
+      }
+    },
+    "helper": {
+      "Inputs.all": {
+        "definition_sha256": "4b8879d6eaa1e9217ff7f0830ed1ac11f5f19282962ab4b133df1ddc2c3adf4d",
+        "end_line": 124,
+        "line": 123,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "Inputs.raw": {
+        "definition_sha256": "c25777351ae049f2c333f5e0ef3380fe9af6366540f7560cef7db66ffb913a74",
+        "end_line": 113,
+        "line": 103,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "boundary_review": {
+        "definition_sha256": "fa4bbadcfe2d23dfec56cae5f56462f8c417aa22ce4ecd75661a54dbab120b85",
+        "end_line": 787,
+        "line": 771,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "bundle_checks": {
+        "definition_sha256": "3c2233a420fe16f2af73a4d025a1f2e550758e3381fb112fa9696537e235df2a",
+        "end_line": 279,
+        "line": 154,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "later_history": {
+        "definition_sha256": "e1aaaa2d21141f75857533b6be51c3fa9a6d4caa2418f0b605973e0159cb70b4",
+        "end_line": 768,
+        "line": 628,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "new_representation_provider": {
+        "definition_sha256": "b9f63043f873ce5f510fc95b4570faf0e717542c7857db5b963a3f6af7c4d582",
+        "end_line": 2402,
+        "line": 2385,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "source_reviews": {
+        "definition_sha256": "e2088b7336e29832493918308132e13e8f981cda7c729f0cb5f43727ff7c2acf",
+        "end_line": 151,
+        "line": 127,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "v10_historical_checked_map": {
+        "definition_sha256": "a2f3121b3f2552c6a945cfa107bd6e80317b835763896d1aa92bc3ddd6b45cb9",
+        "end_line": 446,
+        "line": 418,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "v13_generation7_collected_pair": {
+        "definition_sha256": "86b9b2f1a0f72c254776be41d17283bca1523f54c599e94076bfbe6e0bd4e0d2",
+        "end_line": 2321,
+        "line": 2287,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "v13_generation7_preservation_receipt": {
+        "definition_sha256": "887367b2fdd96eadbf54406a628070ae878765359e8773ab41b202ecd1ebc842",
+        "end_line": 2285,
+        "line": 2222,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "v13_generation7_template_argv": {
+        "definition_sha256": "20085327ac77326b5e28401eeba8ab83d24ade84c40b120a0d2a2fc8d30380aa",
+        "end_line": 2202,
+        "line": 2168,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "v13_representation_checked_map": {
+        "definition_sha256": "7e55f3e1a5d723dc5020e094951ff474b97d76ad027109e6e42367d92d4c1ec7",
+        "end_line": 2413,
+        "line": 2404,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      },
+      "validate": {
+        "definition_sha256": "58fdce0de9dafca5bbd54d87149df5fb21a4faab84c3dfc92cc0352d10254ff1",
+        "end_line": 825,
+        "line": 790,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+        "source_role": "helper"
+      }
+    },
+    "integration_fragments": {
+      "compare_prepared": {
+        "definition_sha256": "c188d6a1e11bad49c17e8e82ca762d80530075c935a955a5e9def41bd89f8a43",
+        "end_line": 55,
+        "line": 46,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+        "source_role": "integration_fragments"
+      },
+      "full_prepare": {
+        "definition_sha256": "1b836c365ffc13d1429fef33f054708ec334d1324b27d3227f17e6a4abd33810",
+        "end_line": 24,
+        "line": 4,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+        "source_role": "integration_fragments"
+      },
+      "replay_preparation": {
+        "definition_sha256": "3973c8766b8bc1822e0574a62f29cf8f8f1fd02711d38db1c3ffdc33417c08ec",
+        "end_line": 43,
+        "line": 27,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+        "source_role": "integration_fragments"
+      },
+      "validate_materialized_summary": {
+        "definition_sha256": "bfa1df5f4df79d7ef86f85d2b149f59a14935c8201227410ec6d0fc3f7981e80",
+        "end_line": 61,
+        "line": 58,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+        "source_role": "integration_fragments"
+      }
+    },
+    "issuer": {
+      "add": {
+        "definition_sha256": "96a4437ad9e71f9966e20631a966644d298e9f4e3221652ec3df0fae575e6e24",
+        "end_line": 7,
+        "line": 6,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py",
+        "source_role": "issuer"
+      },
+      "doc": {
+        "definition_sha256": "06c6e884c4aefedeb4b83dd69d1c6dd6c2009f3b91ef7d029536263c7db22a2a",
+        "end_line": 11,
+        "line": 11,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py",
+        "source_role": "issuer"
+      },
+      "include_review": {
+        "definition_sha256": "959cd29367a0d49a5f6234e5c1b37a0fd1af2b1c6ce9f3071f48f5d8d163f336",
+        "end_line": 16,
+        "line": 13,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py",
+        "source_role": "issuer"
+      },
+      "read": {
+        "definition_sha256": "0df4109d2cda419812d5d49d44b8b10728dbebdebed3e7bc484a89b70d124c40",
+        "end_line": 10,
+        "line": 8,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py",
+        "source_role": "issuer"
+      }
+    },
+    "materializer": {
+      "Memory.__init__": {
+        "definition_sha256": "1eb2b068045e4ae48f579ec6fa8cf94afa60f7ba48da0a796948098266883b10",
+        "end_line": 72,
+        "line": 65,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "Memory.add_history": {
+        "definition_sha256": "2713e8e25da673204d5bb95322809358d94c15f368e192c799896c426066cca8",
+        "end_line": 95,
+        "line": 89,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "Memory.map": {
+        "definition_sha256": "ba60dffc205101e4a232d39f86cbd78b6c0587d0e38d38cd252ac088ca157722",
+        "end_line": 87,
+        "line": 85,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "Memory.raw": {
+        "definition_sha256": "0429ff0a6e7e05e9c77829f47f2a75d4ec8513ef42e00ab4ffc02742c57abbf6",
+        "end_line": 76,
+        "line": 73,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "materialize": {
+        "definition_sha256": "19dc0981897b238e4e5569a12252b8dc979080d6956897cee70424b5cb6986a9",
+        "end_line": 654,
+        "line": 625,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "modules": {
+        "definition_sha256": "0755547536fe22ff6af2124d9d4bd3fa207d83befd0e40fa78346f6b3fc1dce9",
+        "end_line": 156,
+        "line": 150,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "portable_source_reviews": {
+        "definition_sha256": "df99f4960a16c636cf064583ee63f146f0f19e694f17921a055b191e8b7452c6",
+        "end_line": 391,
+        "line": 377,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "precommand_failure": {
+        "definition_sha256": "5fc7eb8aee39af30af52089888f6238a6ffedbe81d9f7cd31731f767152da7ea",
+        "end_line": 426,
+        "line": 418,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "prepare": {
+        "definition_sha256": "fde662a4797af600fa358ceb4c404c3079d0e87cdff6ee69daf3aebb237c2a63",
+        "end_line": 623,
+        "line": 571,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "retained_pure_functions": {
+        "definition_sha256": "8c5f824dd031c7166842b53c80c09eccba88644fdad172fcbe17726a83e0b74b",
+        "end_line": 195,
+        "line": 158,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      },
+      "source_closure": {
+        "definition_sha256": "82a58c08845ced4e141848fd54b0b9d2a1ec9500c94f752deb96f21beec983ea",
+        "end_line": 210,
+        "line": 197,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+        "source_role": "materializer"
+      }
+    },
+    "provider": {
+      "_OperationBudget.__init__": {
+        "definition_sha256": "9c90ac1c259584d181963dff74271237a6d4400ce1c5c4b5addf9fdf1ccfb39c",
+        "end_line": 140,
+        "line": 114,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft09.py",
+        "source_role": "provider"
+      },
+      "create_owner": {
+        "definition_sha256": "564e8361e80308e4ad49c4f4b803f0c9ac154336718352c637fe8f8170884b80",
+        "end_line": 484,
+        "line": 476,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft09.py",
+        "source_role": "provider"
+      }
+    },
+    "summary_loader": {
+      "historical_summary_api": {
+        "definition_sha256": "bf1ed795ce779fbc54a3d73b01c521f27b6db2649bcc2ed4451baa05ac11da0b",
+        "end_line": 18,
+        "line": 4,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py",
+        "source_role": "summary_loader"
+      },
+      "historical_summary_sizes": {
+        "definition_sha256": "a2efa5935d84499e6818b4add47df268524d8fab0f531b674962f0452670fc5e",
+        "end_line": 24,
+        "line": 21,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py",
+        "source_role": "summary_loader"
+      }
+    },
+    "writer": {
+      "derive_final_map": {
+        "definition_sha256": "57bdd96770609403bb3ee396ff3c6672f506eda8381fa3747b7e3549ae5e7a05",
+        "end_line": 157,
+        "line": 143,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+        "source_role": "writer"
+      },
+      "main": {
+        "definition_sha256": "1501783f245c7529791fd1631b3da04badc558881068b11eb87c78253e5ad71b",
+        "end_line": 278,
+        "line": 210,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+        "source_role": "writer"
+      },
+      "source_review": {
+        "definition_sha256": "40d6d1f028da1b670124c03f5440271f776c2d5e01b865a270ee638ef6d797a0",
+        "end_line": 122,
+        "line": 119,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+        "source_role": "writer"
+      },
+      "validate_attestations": {
+        "definition_sha256": "7f796036fbc7e275462803582b94a73504fe56afc6a591b809545a50577fb454",
+        "end_line": 180,
+        "line": 166,
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+        "source_role": "writer"
+      }
+    }
+  },
+  "issuer_additional_union": "Only the exact explicitly selected direct control refs and named shallow source-review maps; zero implicit recursive ancestry",
+  "issuer_existing_union": "S_C plus H plus binding/preparation records plus six fixed review records/maps plus two bounded direct-directory member sets plus two templates plus eleven named anchors, deduplicated by identical path/hash",
+  "operational_consumers_executed": false,
+  "parent_capture_writer_inventory": {
+    "bytes": 1700,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/inventory.json",
+    "sha256": "5f4389640c6275c509730e52ec4c8c3524b0c6dd23113a9b48265d5df68dbd13"
+  },
+  "parent_summary_mode_clarification": {
+    "bytes": 981,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/CLARIFICATION.md",
+    "sha256": "4923c0ec51942031f8ab9e407fac6867e76a79dd3cad451791a881be71e54451"
+  },
+  "payload_map_traversed": false,
+  "phase_equations": {
+    "boundary": "S_B = U disjoint-union K",
+    "capsule_map_requirement": "U contains S_C and H and the exact reviewed finite capture/scan/source/control closure",
+    "captured_preparation": "S_C disjoint-union H",
+    "writer": "S_W = U disjoint-union K disjoint-union R"
+  },
+  "preparation_summary_modes": "Both original and expanded preparation summaries are prepare-only. Subsequent nested materialized checked_boundary summary is prepare+validate.",
+  "proof_acceptance": false,
+  "representation_scope": {
+    "generic_new_review_map_compression_authorized": false,
+    "new_extra_api_invokes_provider": false,
+    "only_already_reviewed_exceptions": [
+      "four exact historical source path/hash substitutions in v10_historical_checked_map",
+      "seven exact G7 scope authorities through v13_representation_checked_map",
+      "two exact HOL whole-map contexts and fixed post replay, with unchanged raw consumers"
+    ],
+    "provider_exact_physical_base_required": true,
+    "two_logical_whole_paths_forbidden_as_physical": true
+  },
+  "resource_context_reported_by_root_not_observed_here": {
+    "final_metadata_lengths_and_phase_allocations_pending": true,
+    "initial_SC_bytes": 1879111469,
+    "initial_SC_files": 15714,
+    "necessary_provider_physical_max_bytes": 1947615720,
+    "remaining_nominal_bytes_before_H_U_K_R": 68504251
+  },
+  "root_stage_contract_interpretation": {
+    "capsule_U_text": "Explicit conflict-free current finite map containing all S_C and actual H, plus exact reviewed capture/scan/source controls. No arbitrary recursive JSON expansion. Charge all final physical leaves and stage metadata; reserve K and R slots before issuance.",
+    "exact_source": {
+      "bytes": 11302,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/role-static-contract-v1/contract-v2.json",
+      "sha256": "f337ea7bede08bcaa53c15ec032db92eec0334870c32424a19554b4cac72a83e"
+    },
+    "initial_selection_scope_text": "This acyclic split supersedes the old phase-analysis phrase including concrete capture source in S_C; the frozen analysis stays intact. Resolved configuration, driver output declarations, stat census and driver provenance do not select themselves. They are later provenance controls. Stat values never replace current hash capture or identity checks.",
+    "interpretation": "Later provenance accountability is explicit. These narrative clauses do not themselves enumerate recursive runtime expansion of every authoring output. Root decides and records each concrete additional authority; nothing already in S_C or a required selected map/direct directory can be omitted.",
+    "nested_source_references_do_not_expand_initial_selection": true,
+    "source_generation_label_alone_authorizes_omission": false
+  },
+  "runtime_admission": false,
+  "schema": "promotion_v13_runtime_reader_and_explicit_authority_inventory_v1",
+  "selection_decision_record_required_fields": [
+    "path",
+    "sha256",
+    "actual_size_bytes",
+    "phase",
+    "reader_or_explicit_authority_source_ref",
+    "function_or_line_or_exact_contract_field",
+    "already_required_by_selected_SC_or_map_or_directory",
+    "new_addition_reason_if_any",
+    "conflict_and_cycle_check_result"
+  ],
+  "source_generation_only_inputs_without_automatic_runtime_read": [
+    "serialized parameter file",
+    "resolution driver source and generic builder source",
+    "resolved configuration",
+    "declaration and origins map",
+    "stat census",
+    "source provenance and generation reports",
+    "author fixtures/check inventories",
+    "historical drafts/manifests/review packets unless another concrete authority selects them",
+    "old baseline templates and collector contract used only to validate generated source"
+  ],
+  "source_references": {
+    "boundary": {
+      "bytes": 35330,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+      "sha256": "23384f1a1c7d68d1c478902d432be0b4e0c73d9b8d530f3542fa262dfdb10f68"
+    },
+    "capsule_builder": {
+      "bytes": 24022,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/build.draft05.py",
+      "sha256": "fee660bebbf710a594b8650db494cb28072c1f8f764fd0f8f2870b523652a1ec"
+    },
+    "capture": {
+      "bytes": 17090,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+      "sha256": "ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15"
+    },
+    "collector_contract": {
+      "bytes": 2806,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v7/terminal-collection-contract.json",
+      "sha256": "677205d92f46b93c5b2c200f346e1841beade07a77cada35e6fcf1591c438a71"
+    },
+    "confirmer": {
+      "bytes": 8574,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/confirm-boundary.py",
+      "sha256": "764d2cd89173b4b9543a22b06d8e33d6635f0873f3ab8beaf26b5fa87253e696"
+    },
+    "downstream_builder": {
+      "bytes": 19908,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py",
+      "sha256": "3a25e4cc1e7e5e7d0b2bccbd93294dcf1ad28482dc5608a3bb44ccb4d942289f"
+    },
+    "extra_closure": {
+      "bytes": 3381,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capsule-source-v1/extra_closure.py",
+      "sha256": "630284c3a7ca1e36d85963df747027577eebf8e579f4c4fa8572337590c0c74e"
+    },
+    "guard": {
+      "bytes": 155442,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v13.py",
+      "sha256": "582b357bbee221320917326624de9dd4eefdd2319884935e653c819343e589f1"
+    },
+    "helper": {
+      "bytes": 208248,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py",
+      "sha256": "e9c7341963134cadde79b32db7d5b793f3361e2fae1c294004fe6cdbad8db588"
+    },
+    "integration_fragments": {
+      "bytes": 5754,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py",
+      "sha256": "98e7307e50b11235c4c1f60459f13c85f519dc715ff362f4a6eecaec1b8dd51e"
+    },
+    "issuer": {
+      "bytes": 6846,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-root-launch-v8/issue-capsule.py",
+      "sha256": "e283c49485e00c3a28e6361d5cbba2e63fb008e4d76d64cc784f4a165de732b1"
+    },
+    "materializer": {
+      "bytes": 62250,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+      "sha256": "5e57cfd017a212e448e2d70c8f790d5b974ad71d410ffb977aa7699554cd3e71"
+    },
+    "old_capsule_template": {
+      "bytes": 2575,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/capsule-template.json",
+      "sha256": "5d0da32e9ef2c297ef50199c52875ae12238c141370550bd8c3e5681d3d6960e"
+    },
+    "parent_capture_writer_inventory": {
+      "bytes": 1700,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/inventory.json",
+      "sha256": "5f4389640c6275c509730e52ec4c8c3524b0c6dd23113a9b48265d5df68dbd13"
+    },
+    "parent_capture_writer_text": {
+      "bytes": 5563,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/INVENTORY.md",
+      "sha256": "575f052bf2cfc476eb1fb5dcd7b306178f40ce11abb326a5c45544b93ddad3bc"
+    },
+    "parent_summary_mode_clarification": {
+      "bytes": 981,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/CLARIFICATION.md",
+      "sha256": "4923c0ec51942031f8ab9e407fac6867e76a79dd3cad451791a881be71e54451"
+    },
+    "provider": {
+      "bytes": 38752,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft09.py",
+      "sha256": "b55630fa703309092b4cbbbf21e90287d89aca7ac570bfb652ac7fe0e5095ce3"
+    },
+    "resolution_contract": {
+      "bytes": 2924,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/selection-resolution-source-v1/CONTRACT.md",
+      "sha256": "ee120c3f5529a9330d841e798a929d5bbb5ed0fa594296904b086b75b22d12f9"
+    },
+    "role_contract": {
+      "bytes": 11302,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/role-static-contract-v1/contract-v2.json",
+      "sha256": "f337ea7bede08bcaa53c15ec032db92eec0334870c32424a19554b4cac72a83e"
+    },
+    "summary_loader": {
+      "bytes": 1482,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py",
+      "sha256": "4784802536acbf98ab0a3fce054a835c1252b68306ef322733dbf4a7ca08dc69"
+    },
+    "writer": {
+      "bytes": 26409,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+      "sha256": "de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77"
+    }
+  },
+  "static_predicate_inventory_only": true
+}

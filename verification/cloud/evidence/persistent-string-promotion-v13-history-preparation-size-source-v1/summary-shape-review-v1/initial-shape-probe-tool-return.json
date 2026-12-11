@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport ast,hashlib,json\nfrom pathlib import Path\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');S=E/'persistent-string-promotion-historical-representation-summary-source-v1/summary_contract.py';raw=S.read_bytes();assert hashlib.sha256(raw).hexdigest()=='016d30d8b3769ffb3e23ef0d97faa4b4f91880ac1a1aa70bbd5a6944fae68277'\nP=E/'persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy-v4.json';praw=P.read_bytes();assert hashlib.sha256(praw).hexdigest()=='de41922a25350051238bf6a196da734f0f357e28d9cc8497442f0bb1d24b4d43';policy=json.loads(praw)\nnames={'_need','_canon','_sha','_coverage','_expected_witness','_expected_accounting'};tree=ast.parse(raw);nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name in names];assert len(nodes)==6\nns={'json':json,'hashlib':hashlib,'PHASE_MODES':{'prepare-only':('materializer.prepare',)},'INDEX_BYTES':16777216};exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pure summary-shape constructors only>','exec'),ns)\nmeasurements=[]\nfor total in [1879111469,1947615720]:\n model=ns['_expected_witness'](policy,hashlib.sha256(praw).hexdigest(),'prepare-only');model['accounting']=ns['_expected_accounting']('prepare-only',15715,total)\n enc=lambda v:(json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+'\\n').encode()\n standalone=enc(model);nested=enc({'a':0,'historical_representation':model,'z':1});stub=enc({'a':0,'historical_representation':None,'z':1});absent=enc({'a':0,'z':1})\n measurements.append({'conditional_physical_bytes':total,'standalone_pretty_bytes':len(standalone),'standalone_pretty_newlines':standalone.count(b'\\n'),'replace_top_level_null_delta_bytes':len(nested)-len(stub),'add_top_level_member_delta_bytes':len(nested)-len(absent),'compact_with_newline_bytes':len((json.dumps(model,sort_keys=True,separators=(',',':'),allow_nan=False)+'\\n').encode())})\nprint(json.dumps({'numeric_summary_shape_only':True,'measurements':measurements,'provider_or_prepare_called':False,'modeled_summary_saved':False,'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "result": {
+    "chunk_id": "cd85cf",
+    "wall_time_seconds": 0.000055836,
+    "exit_code": 0,
+    "original_token_count": 157,
+    "output": "{\"full_port_complete\": false, \"measurements\": [{\"add_top_level_member_delta_bytes\": 10475, \"compact_with_newline_bytes\": 8236, \"conditional_physical_bytes\": 1879111469, \"replace_top_level_null_delta_bytes\": 10438, \"standalone_pretty_bytes\": 10087, \"standalone_pretty_newlines\": 179}, {\"add_top_level_member_delta_bytes\": 10475, \"compact_with_newline_bytes\": 8236, \"conditional_physical_bytes\": 1947615720, \"replace_top_level_null_delta_bytes\": 10438, \"standalone_pretty_bytes\": 10087, \"standalone_pretty_newlines\": 179}], \"modeled_summary_saved\": false, \"numeric_summary_shape_only\": true, \"provider_or_prepare_called\": false}\n"
+  }
+}

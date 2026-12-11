@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nR=Path('/workspace/conleche-to-hol-rocq');E=R/'verification/cloud/evidence';H=E/'persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1'\nrefs={str(E/'persistent-string-promotion-boundary-preparation-source-v8/prepare.py'):'ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15',str(E/'persistent-string-promotion-gate-materialization-source-v5/materialize.py'):'de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77',str(E/'persistent-string-promotion-v13-downstream-summary-integration-source-v1/build.py'):'3a25e4cc1e7e5e7d0b2bccbd93294dcf1ad28482dc5608a3bb44ccb4d942289f',str(E/'persistent-string-promotion-v13-downstream-summary-integration-source-v1/integration_fragments.py'):'98e7307e50b11235c4c1f60459f13c85f519dc715ff362f4a6eecaec1b8dd51e',str(E/'persistent-string-promotion-v13-downstream-summary-integration-source-v1/retained_summary.py'):'4784802536acbf98ab0a3fce054a835c1252b68306ef322733dbf4a7ca08dc69'}\nfor p,h in refs.items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h\np=H/'INVENTORY.md';refs[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()\nr={'schema':'promotion_v13_capture_writer_reader_inventory_v1','checked_source_files':refs,'runtime_controls_or_payloads_read':False,'concrete_V13_sources_generated':False,'final_U_selected':False,'automatic_provenance_exclusion_authorized':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False}\nwith(H/'inventory.json').open('x')as f:json.dump(r,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({'inventory':str(H/'inventory.json'),'sha256':hashlib.sha256((H/'inventory.json').read_bytes()).hexdigest(),'markdown_sha256':refs[str(p)],'source_refs_checked':5,'runtime_inputs_selected':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1300
+  },
+  "result": {
+    "chunk_id": "7e1b51",
+    "wall_time_seconds": 0.000050797,
+    "exit_code": 0,
+    "original_token_count": 103,
+    "output": "{\"inventory\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-control-adapter-source-v1/capture-writer-reader-inventory-v1/inventory.json\", \"markdown_sha256\": \"575f052bf2cfc476eb1fb5dcd7b306178f40ce11abb326a5c45544b93ddad3bc\", \"runtime_inputs_selected\": false, \"sha256\": \"5f4389640c6275c509730e52ec4c8c3524b0c6dd23113a9b48265d5df68dbd13\", \"source_refs_checked\": 5}\n"
+  }
+}

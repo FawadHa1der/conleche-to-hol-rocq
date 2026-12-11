@@ -2452,3 +2452,32 @@ selection and real phase allocation admission remain pending. Conditional
 serializer scenarios are source forecasts, not observed capture outputs or
 proof of fit/failure. No new provider, capture, absence scan, gate, compiler or
 kernel run is accepted; full_port_complete=false.
+
+## 2026-12-11: concrete V13 capture source and advisory widths
+
+The V13 binding and six concrete capture source/template files are now generated
+and reviewed, with no operational request or capture. Binding source02 passed485
+independent checks; the actual binding/history companion reproduced exactly in129
+checks. The original13 jobs/704 leaders/68 controls and verified three-part HOL
+representation remain unchanged. The six capture files reproduced exactly in321
+independent checks and root1cc6fd; concrete root review5d7683c6 covers their ten
+runtime source dependencies. The binding and history companion remain separate
+mandatory later U inputs; offline source-generation provenance remains preserved.
+Capsule adapter05 passed443 independent checks plus15 late-resolution checks,
+preserving two fixed template pins and nine late NULLs without a self-hash cycle.
+
+Advisory stat observation measured15714 leaf and1554 ancestor width vectors.
+The five distinct compact capture metadata files have a54428540-byte successful
+shape for those widths. Independently checked source projections add142293 bytes
+of generated history and3243304 bytes of preparation result. After the3124899-byte
+binding, the necessary provider allowance is7565215 bytes before all other U
+controls and K/R. This is conditional size accounting, not runtime admission or
+a hard Python heap/RSS bound. Current payload hashes and future identities are
+not accepted. All remaining controls, full closure and external buffer lifetimes
+still require final admission under unchanged limits.
+
+Root checkpointfd98ddfd rehashed343 source/metadata files totaling25698449 bytes,
+preserving failed drafts and the root tool-envelope read failure before its
+successful correction. Concrete capture request issuer, boundary/writer controls,
+actual capture/acceptance, fresh absence scan and the new proof replay remain
+pending. No new compiler/kernel endpoint is accepted; full_port_complete=false.
