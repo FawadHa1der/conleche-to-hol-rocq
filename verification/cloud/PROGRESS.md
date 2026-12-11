@@ -2156,3 +2156,17 @@ selectionV8/capture-sourceV7/attemptV8 with exclusive new paths is in progress.
 A separate driver-generator parameter-shadowing refusal827f83 was preserved
 before candidate output; an additive source correction is in progress.
 full_port_complete=false.
+
+Independent failure accountability143aef81 passed32checks (ab4ea7), including
+read-only Git restoration and currentstat7570; it distinguishes zero full-pass
+reads from one bootstrap and six metadata reads. Retry selectionV8 author
+assembly20101 (8cbaf7/c936f5 exit0) produced901088aa:7719inputs/1666193488
+stat bytes, original7570 unchanged and149controls added. Peer03a151d9 passed
+4571 finite assertions/24fixtures; rootb31cac44 passedc1d306 exit0 with864
+bounded metadata/source pins and independent map reconstruction. Only held
+oldpath+580 maps to preserved580copy; restoredcurrentf339 stays physical.
+All seven ordinary jobs/467/42 remain unchanged. ApplicabilityV8 author923b
+(60checks), peerf7f1 (69checks) and rootc8df (c893d7 exit0,22pins) retain
+writer/collector/post sources and historicalV7 review fields; future driver
+and capsule must bind all three records and selectedcontract1a115. No actual
+retry capture, preparation, scan, gate or proof yet. full_port_complete=false.

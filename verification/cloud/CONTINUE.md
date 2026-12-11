@@ -86,6 +86,18 @@ capture source V7/attempt V8 and new root clearance are being prepared; MAT6,
 V11 dispatch and the PoolCopy0 repair remain unchanged. Create new helper paths
 exclusively; an Add File patch alone does not prevent overwriting an old path.
 
+Retry selection V8 is now cleared by peer `03a151d9...` and root `b31cac44...`
+(actualc1d306,864 bounded pins). Binding `901088aa...` selects7,719 inputs and
+1,666,193,488 stat-only bytes: all original7,570 pins plus149 bounded controls.
+Only the held helper declaration at SHA580877 maps to its preserved copy; the
+original physical helper remainsf339. All seven ordinary jobs/467 leaders/42
+controls are unchanged. Failure peer `143aef81...` independently confirms the
+restoration and zero full-pass reads. V8 applicability author923b/peerf7f1/
+rootc8df permits the unchanged writer/collector/post sources with selected
+contract1a115; their V7 review fields remain historical. The future driver root
+review and capsule must bind all three applicability records explicitly.
+Capture source V7/attempt V8 is being finalized against this corrected selection.
+
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
 Pool31b-to-before substitution around the V10/V5 verifier, and validate current
@@ -95,8 +107,8 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next independently/root review the additive retry selection and capture source,
-then perform fresh physical capture. Finish the physical boundary driver source
+Next finish independent/root review of the retry capture source, then perform
+fresh physical capture. Finish the physical boundary driver source
 review before process absence and independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
