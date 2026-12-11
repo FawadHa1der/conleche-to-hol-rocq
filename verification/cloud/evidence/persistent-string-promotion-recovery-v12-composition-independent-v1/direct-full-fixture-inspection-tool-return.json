@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v12/routes')\nfor p in H.glob('*.py'):print(p.name)\np=H/'verify-metadata-interfaces.py'\nif p.exists():print(p.read_text()[:22000])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 6500
+  },
+  "tool_result": {
+    "chunk_id": "834422",
+    "wall_time_seconds": 0.000043402,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "check-metadata-interfaces.py\ndirect-routes.py\nbuild-routes.py\ncapture-count-census.py\nverify-routes.py\nfreeze-source.py\nrecovery_operational_v12.draft.py\nv12-routes.py\n"
+  }
+}

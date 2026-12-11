@@ -26,6 +26,12 @@ and physically verified all694 V7 source pins. The full694 replay and recursive
 audit remain pending; no whole-port proof acceptance is claimed.
 `full_port_complete=false`.
 
+The next V12 guard/launcher source is cleared by independent reviewff016ad8 and
+root275c1fe9. Root rehashed984 source/metadata files and all694 current sources.
+The complete eleven-job history is required. MAT7 and collectorV6 source are
+also cleared (root054d1342/root898cc35d). Final selection, physical capture and
+fresh serial admission remain pending; no new proof run has started.
+
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.
 The earlier Pool proof-body repair51671305 was attempted in70628 and timed
 out; Loop9b and Memory compiled. For this failed attempt, capture51307,

@@ -1,0 +1,7 @@
+# Final MAT7 source review
+
+Final materialize_boundary.py42847931 differs from frozen draft86f3205b only in the two SOURCES review hashes: root275c1fe9 and independentff016ad8. Both descriptor paths are unchanged. Reproducing the reviewed finalizer's exact text selector yields the final bytes. All bytes outside that assignment, all remaining module AST and all31 function/class definitions are identical. The final Memory class retains exact SHA9bf7de85, including the16384-entry constructor and history insertion boundaries,256MiB leaf cap and2GiB total cap.
+
+The exact retained source-finalization command and synchronous0a0e61 exit0 return are authenticated. Root and peer source-review descriptors, their draft/five-source joins, and the finalization record are checked. Their broad984/979-entry maps are not followed; the prior concrete composition/interface checks remain historical evidence and are not rerun or retroactively upgraded. The source plan field identifies the existing inert V12 launcher candidate, not a new runtime candidate.
+
+This reviewer performed98 bounded source/metadata checks and read16 finite selected files. No actual runtime input, compiler, process scan, finalizer, prepare/materialize operation, gate, or canonical edit was performed by this review. Downstream source clearances, complete selection, physical capture, independent actual boundary review and root scheduling remain separate requirements. full_port_complete remains false.

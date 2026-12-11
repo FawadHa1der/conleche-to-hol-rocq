@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nH=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v12')\nfor p in H.glob('*return*.json'):\n b=p.read_bytes();o=json.loads(b);print(p.name,hashlib.sha256(b).hexdigest(),list(o),str(o.get('tool_result',{}))[:600])\nfor p in H.glob('*dispatch*.json'):\n b=p.read_bytes();o=json.loads(b);print(p.name,hashlib.sha256(b).hexdigest(),list(o),str(o.get('tool_result',{}))[:600])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1800
+  },
+  "tool_result": {
+    "chunk_id": "f1e1c1",
+    "wall_time_seconds": 0.000050267,
+    "exit_code": 0,
+    "original_token_count": 65,
+    "output": "freeze-tool-return.json 2517d849b2f6f758fa021537936f607cba5ea8bb31bede08198a1ed9b6ee836c ['arguments', 'result'] {}\nmigration-freeze-tool-return.json d855961092b05772f048e38bcdb4249b7eb59950cb4760e436d374e8e7caeefb ['arguments', 'result', 'retention_note'] {}\n"
+  }
+}

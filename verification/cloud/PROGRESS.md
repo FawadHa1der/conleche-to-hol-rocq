@@ -19,6 +19,13 @@ under the shared lock and physically verified all694 V7 sources (3,010,306 bytes
 Retained before and failed V6 sources remain5167. The full694 replay and recursive
 audit are still required; V12 admission/source preparation is active.
 
+V12 source clearance now passed: peerff016ad8 and root275c1fe9 bind guard0e19b366,
+outer1aee4d3e, helper552cabb6 and migration520c1f0b. Root checked984 files and all694
+current source pins. MAT7 source42847931/root054d1342 and collectorV6 source39ac2985/
+root898cc35d are also cleared. Final selection/capture/absence/boundary/writer steps
+remain pending. Source-only count/capture components are pushed inbe2afd4f;
+no actual new proof run is claimed.
+
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Coherent progress is committed and pushed periodically;
 consult the branch history for the latest published checkpoint.

@@ -73,10 +73,18 @@ with worker140062/controls140055,140057,140058,140059;46293 passed with worker
 returns are retained. Do not invent outer launch envelopes. The resulting
 completed prefix is11jobs/585leaders/59controls before any later jobs; no current
 absence or future compiler admission is implied. V7 source plan is frozen and
-V12 admission successors are being prepared, keeping historical Pool31b/5167
-views intact. The growing required metadata closure exceeds the old8192-entry
-helper limit; a finite16384-entry successor requires exact count/byte measurement
-and independent source review. No proof resource or origin requirement changes.
+V12 guard/outer source is cleared by root275c1fe9 and peerff016ad8. Root physically
+rehashed984 source/metadata files, including all834 plan inputs and694 current
+modules. Historical Pool31b/5167 and Loop5bad views remain intact. The corrected
+42707 route explicitly requires root5f9 and its four raw evidence files. Helper
+552cabb6 and migration520c1f0b preserve the original proof/origin/resource rules.
+The metadata-entry ceiling is16384; the total byte cap remains2GiB. Final MAT7
+source42847931 is cleared by root054d1342/peeraee31fc0; collectorV6 source39ac2985
+is cleared by root898cc35d/peer277dff35. Final selection, physical capture, actual
+absence, boundary and writer admission are still pending.
+The preliminary selection census is13022 files/1910837833 stat-only bytes; it is
+not a final selection or physical capture. Count design/capture components are
+pushed inbe2afd4f. No new compiler or audit run has started.
 
 The previous failed V5 generation is preserved: archive6080e94c has13289 members
 and44407803 bytes, with final root disposition91fe0ac2. Its actual archive

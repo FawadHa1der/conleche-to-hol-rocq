@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python -B - <<'PY'\nimport pathlib,json,hashlib,datetime\nC=pathlib.Path('/workspace/conleche-to-hol-rocq/verification/cloud');D=C/'evidence/persistent-string-promotion-final-absence-independent-source-v6';P=C/'persistent-string-promotion-final-absence-independent-source-review-v6.json'\ndef h(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef write(name,d):\n p=D/name\n with p.open('x')as f:json.dump(d,f,sort_keys=True,indent=2);f.write('\\n')\n return {'path':str(p),'sha256':h(p)}\nr=json.loads(P.read_text());assert h(P)=='277dff35c8f93fd1ba5a2bd50c167b010db6f9ca757b3163e183af512bf580f4';assert P.read_bytes()==(D/'review.json').read_bytes();checked=dict(r['checked_files']);checked[str(P)]=h(P)\nfor p in D.iterdir():\n if p.is_file():checked[str(p)]=h(p)\nfor p,d in checked.items():assert h(pathlib.Path(p))==d\nmanifest=write('manifest.json',{'schema':'persistent_string_promotion_final_absence_independent_source_manifest_v6','checked_files':dict(sorted(checked.items())),'file_count':len(checked),'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nfreeze=write('freeze.json',{'schema':'persistent_string_promotion_final_absence_independent_source_freeze_v6','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest':manifest,'review':{'path':str(P),'sha256':h(P)},'actual_review_session':2030,'actual_review_chunks':['33d5a0','7ffeee'],'actual_review_exit_code':0,'actual_scan_or_activation':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})\nprint(json.dumps({'status':'frozen','manifest':manifest,'freeze':freeze,'file_count':len(checked),'full_port_complete':False},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1100,
+    "yield_time_ms": 1000
+  },
+  "tool_result": {
+    "chunk_id": "ac9668",
+    "wall_time_seconds": 0.000064447,
+    "exit_code": 0,
+    "original_token_count": 137,
+    "output": "{\"file_count\": 41, \"freeze\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-independent-source-v6/freeze.json\", \"sha256\": \"4c957de4ea182f69076b7e4f8656f5cd22419c5e58fb62dfc8c65253ee55e46e\"}, \"full_port_complete\": false, \"manifest\": {\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-independent-source-v6/manifest.json\", \"sha256\": \"419db7bf05b21e23067602780cae595f0876d9c9643f86e5551f2be8042ea6a7\"}, \"status\": \"frozen\"}\n"
+  }
+}

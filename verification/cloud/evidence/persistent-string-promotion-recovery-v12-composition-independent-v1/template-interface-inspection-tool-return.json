@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');p=E/'persistent-string-promotion-recovery-gate-source-v12/guard-command-template.json';o=json.loads(p.read_bytes());print({k:v for k,v in o.items()if not isinstance(v,list)});print({k:[(i,(x[:100]+'...'if isinstance(x,str)and len(x)>100 else x))for i,x in enumerate(v)]for k,v in o.items()if isinstance(v,list)});print('MIGBASE',[str(p)for p in(E/'persistent-string-promotion-recovery-gate-source-v11').glob('*migration*.py')]);print('MATFILES',[p.name for p in(E/'persistent-string-promotion-boundary-builder-source-v7').iterdir()])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1600
+  },
+  "tool_result": {
+    "chunk_id": "b68fd6",
+    "wall_time_seconds": 0.000053377,
+    "exit_code": 0,
+    "original_token_count": 440,
+    "output": "{'actual_command_request': None, 'actual_gate': None, 'compiler_launch_authorized': False, 'cwd': '/workspace/conleche-to-hol-rocq', 'execution_authorization': False, 'full_port_complete': False, 'guard': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v12.py', 'sha256': '0e19b3665e8c2aa3e6b050321dd0fd6f215cda582794e309c407abacd92ab3a5'}, 'only_null_argument': 'exact successfully materialized gate SHA256 after root actual writer review', 'outer': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v12.py', 'sha256': '1aee4d3e8ea081d71394db80b5a08da43dd9acf8cb6655990eedb6ee4c70d76d'}, 'outer_route': 'only unchanged guard checked-frame handoff; no direct outer command', 'proof_acceptance': False, 'schema': 'persistent_string_promotion_v12_guard_dispatch_template_v1'}\n{'argv': [(0, '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'), (1, '-I'), (2, '-B'), (3, '-c'), (4, 'import hashlib,os,stat,sys\\nfrom pathlib import Path\\ndef need(v,m):\\n    if not v:raise RuntimeError(m...'), (5, '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v1...'), (6, '0e19b3665e8c2aa3e6b050321dd0fd6f215cda582794e309c407abacd92ab3a5'), (7, '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bin...'), (8, None)]}\nMIGBASE ['/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v11/source_migration.py']\nMATFILES ['finalizer-derivation.json', 'generation-tool-return.json', 'conservation.json', 'build-source.py', 'finalize-source.py', 'materialize_boundary.draft.py']\n"
+  }
+}
