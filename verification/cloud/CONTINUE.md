@@ -10,6 +10,13 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
+Current actual repaired694 replay: session70628 is running. Latest observed
+log has689 markers (577 original-certificate reuses,112 fresh compiles); the
+PoolCopy0 repair and final recursive audit are not yet accepted. Physical
+boundary64157/root906d5e and writer50136/post27666/root151c2ff3 passed; gate231228
+was dispatched to the reviewed V11 guard. Preserve this active job and collect
+its exact terminal before any new proof job or accepted-endpoint claim.
+
 Continue the existing checkout and branch. Reviewed V11 components were pushed
 in `703f0db4`; consult Git for subsequent checkpoints.
 The exact Linux toolchain is installed and tested; reusable configuration was saved
@@ -17,7 +24,7 @@ as draft5. Do not reset the checkout to the original starting commit or discard
 historical failed generations. The user authorizes periodic commits and pushes to
 `complete-upstream-port` without force-pushing.
 
-The latest actual 694-module Rocq replay, session73700, exited1 after689 markers:
+The previous completed 694-module Rocq replay, session73700, exited1 after689 markers:
 577 reused from the original accepted partial583 certificate and112 fresh
 compiles. The repaired `AguaLArenaPoolCopy0Loop` and following Memory module
 compiled. Module690, `AguaLArenaPoolCopy0.v`, hit its300-second wall-time cap.

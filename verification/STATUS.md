@@ -6,7 +6,10 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-The latest actual 694-module Rocq recovery terminated with exit1 in session73700
+Current repaired694 Cloud replay70628 is running; the latest observed log has
+689 module markers. No new endpoint or recursive kernel audit is accepted yet.
+
+The previous completed 694-module Rocq recovery terminated with exit1 in session73700
 at689/694 markers (577 reused from the original accepted partial certificate,
 112 fresh compiles). The earlier Loop repair and following Memory module
 compiled; AguaLArenaPoolCopy0 hit the unchanged300-second wall-time cap.

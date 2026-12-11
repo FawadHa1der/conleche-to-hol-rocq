@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v4/review.py 60f531b28c5cc289828336c6e6ddda33f8d013b20803733918b4468a17779209 60f531b28c5cc289828336c6e6ddda33f8d013b20803733918b4468a17779209 88b73b0c67ca262445104852f05c3792f23ea4a5090353fe5d5aa3e68634a058",
+    "max_output_tokens": 12000,
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000
+  },
+  "tool_result": {
+    "chunk_id": "fef29a",
+    "wall_time_seconds": 1.000706543,
+    "session_id": 64157,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

@@ -2203,3 +2203,12 @@ and all actual returns are retained. Source launch clearance71bb792e and
 writer-issuer clearance0dc1705e preserve their predecessor predicates. Next is
 the independent physical boundary review; no gate or proof run has occurred.
 full_port_complete=false.
+
+Actual V6 guarded694 replay is running in session70628, dispatched after
+independent boundary64157/root906d5e and writer50136/post27666/root151c2ff3
+passed. Boundary verified7963 inputs/1704160466 bytes per pass; writer verified
+7964/1705697395 and issued gate231228. Complete actual returns/journals are
+retained. Latest observed log:689 markers,577 original-certificate reuses and
+112 fresh compiles. Repaired PoolCopy0 is next; no new accepted endpoint or
+recursive audit yet. Source-only next899/auditor preparation may continue;
+canonical and frozen proof inputs must remain unchanged. full_port_complete=false.
