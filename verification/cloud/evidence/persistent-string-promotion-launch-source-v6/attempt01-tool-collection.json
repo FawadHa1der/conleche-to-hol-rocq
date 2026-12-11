@@ -1,0 +1,22 @@
+{
+  "schema": "persistent_string_promotion_v6_source_prepare_attempt_v1",
+  "request": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 verification/cloud/evidence/persistent-string-promotion-launch-source-v6/prepare.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "max_output_tokens": 3000,
+      "yield_time_ms": 1000
+    }
+  },
+  "returned": {
+    "chunk_id": "d7eae5",
+    "wall_time_seconds": 0.000051696,
+    "exit_code": 1,
+    "original_token_count": 250,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-launch-source-v6/prepare.py\", line 40, in <module>\n    b=read(path,old_pins[name]);source_bytes+=len(b)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-launch-source-v6/prepare.py\", line 11, in read\n    p=Path(path);check('source_or_metadata_path:'+str(p),str(p).startswith(str(R)+'/') and p.suffix in ('.v','.py','.json'))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-launch-source-v6/prepare.py\", line 9, in check\n    checks[name]=bool(value);assert value,name\n                                    ^^^^^\nAssertionError: source_or_metadata_path:/workspace/.proof-native/linux-generated/AguaCheckerSourceData.v\n"
+  },
+  "scope": "Source-only generation refused an unchanged generated Rocq source path before writing draft outputs.",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

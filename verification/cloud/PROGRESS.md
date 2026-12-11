@@ -2041,3 +2041,16 @@ root33cd54 verified14 source/control pins in root review1600534b. No exact
 stalled tactic or runtime improvement has been observed; the candidate remains
 uncompiled. Canonical31b and failedV5 bytes stay unchanged pending whole failed
 generation preservation and fresh full replay. Full port remains false.
+
+### 2026-12-10: Freeze inert V6 recipe and review next admission gaps
+
+Inert candidate6cb5364c selects exactly one pending source substitution:
+PoolCopy0 old31b28fa5 to detached candidate51671305. The694-module/6675-edge
+graph/order and Loop9b are unchanged. Original577 reuse/117 fresh, producer,
+partial certificate and all resource policies remain fixed. Peerb87f216d
+passed49 source checks; root9011ee verifies31 source/metadata pins in7b23e3a3.
+Eleven actual anchors remain null; current-canonical-match/ready/execution/proof
+flags remain false. No destination is probed or source promoted by this review.
+V11 source design84ca749b retains the V10 Loop migration and composes a scoped
+Pool historical reader, plus exact raw -15 stopped-receipt handling. These
+source plans do not replace whole V5 preservation or a fresh actual admission.
