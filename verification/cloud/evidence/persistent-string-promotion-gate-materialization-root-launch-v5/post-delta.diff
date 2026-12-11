@@ -1,0 +1,62 @@
+--- preserved predecessor
++++ candidate V5
+@@ -1,18 +1,18 @@
+ """Root-owned writer-terminal metadata review. No guard, compiler, scan or payload replay."""
+-import datetime,hashlib,json,math,os,re,shlex,stat,sys
++import ast,datetime,hashlib,json,math,os,re,shlex,stat,sys
+ from pathlib import Path
+ ROOT=Path('/workspace/conleche-to-hol-rocq');C=ROOT/'verification/cloud';E=C/'evidence'
+-H=E/'persistent-string-promotion-gate-materialization-source-v1'
+-SELF=E/'persistent-string-promotion-gate-materialization-root-post-source-v1/review.py'
+-OUT=E/'persistent-string-promotion-gate-materialization-root-post-v1'
+-ACCEPTANCE=C/'persistent-string-promotion-gate-materialization-root-actual-acceptance-v1.json'
+-COLLECTION=E/'persistent-string-promotion-gate-materialization-root-launch-v1/tool-terminal-collection.json'
+-WRITER=(H/'materialize.py','8bc23aad9e98ace228a766693bf2c76033358b9d951a83db7becfc019e02ceb4')
+-WRITER_REVIEW=(C/'persistent-string-promotion-gate-materialization-root-source-review-v1.json','d0f572f4c52d6a9e52a7a7ec79ee8bcfb2c81725ed55dadd5aaa758152c5e89f')
++H=E/'persistent-string-promotion-gate-materialization-source-v2'
++SELF=E/'persistent-string-promotion-gate-materialization-root-launch-v5/review-writer.py'
++OUT=E/'persistent-string-promotion-gate-materialization-root-post-v5'
++ACCEPTANCE=C/'persistent-string-promotion-gate-materialization-root-actual-acceptance-v5.json'
++COLLECTION=E/'persistent-string-promotion-gate-materialization-root-launch-v5/tool-terminal-collection.json'
++WRITER=(H/'materialize.py','952e2ccb6da2e62ec218c7ede3e1a439d05260996c68d94828cc438c1e05639e')
++WRITER_REVIEW=(C/'persistent-string-promotion-gate-materialization-root-source-review-v2.json','cc105cb21b3ac1ab9aede6864c14bc55d49b52e44f229b99ed7681cfb3a7142d')
+ POST=(E/'hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py','35d7fcf77065485df9bb0fdafe6b265b5a1253331096b0da6e79168e147227c3')
+-COMMAND=(H/'command-template.json','603045799c8fe526709b8188846f925dd3e7cc536f47b8131001504a055889a9')
+-GUARD_COMMAND=(H/'guard-command-template.json','9a503df6d5db5c1e4ea3d55101b4962553df06f7f6f0fb543896663186946311')
+-TERMINAL=(H/'terminal-collection-contract.json','34a9fc770ccc86bb8a07a1b4d61b169bf4691fabc6ccbc31901abcb82b6d3e71')
++COMMAND=(H/'command-template.json','684118edf1a7255c7690985705607b7fedd99fa1b4924597bca9bdf467c24d82')
++GUARD_COMMAND=(H/'guard-command-template.json','a1108d21616e03893af9416609a269dc0a81425b1ae1f0885d35fc15decb7cc3')
++TERMINAL=(H/'terminal-collection-contract.json','269f1a12a7417cf1e9d7a0fa0d07308797e671f016900fad15d9a2c3538d38ab')
+ MAX_META=64*2**20;MAX_META_TOTAL=256*2**20
+ FALSE={'proof_acceptance':False,'full_port_complete':False}
+ IDENTITY='mode uid gid dev ino nlink size mtime_ns ctime_ns'.split()
+@@ -105,6 +105,18 @@
+         for line,(p,d)in zip(lines,sorted(pins.items())):
+             row=strict(line);need(line==compact(row),'exact compact newline journal row');observation(row,p,d,inventory[p])
+     return total
++
++def current_base(read,mat,plan,historical):
++    """Exact frozen V10 pure current-plan projection; never runs preparation or migration IO."""
++    migration_ref=mat['ref']('source_migration')
++    need(migration_ref==ref(E/'persistent-string-promotion-recovery-gate-source-v10/source_migration.py','54e6e9cfcd1ad403185e9bf238d5f5e919f1e5712b513945e311672dce9aecd5'),'fixed V10 current-plan source')
++    raw=read.raw(migration_ref);tree=ast.parse(raw)
++    selected=[node for node in tree.body if isinstance(node,ast.FunctionDef)and node.name=='v10_current_plan']
++    need(len(selected)==1,'one exact frozen current-plan function')
++    namespace={'require':need,'same_json':same}
++    exec(compile(ast.fix_missing_locations(ast.Module(body=selected,type_ignores=[])),'<exact pinned V10 current-plan projection>','exec',dont_inherit=True,optimize=0),namespace)
++    recipe=read.doc(plan['current_recipe'])
++    return namespace['v10_current_plan'](historical,plan,recipe)
+ 
+ def verify(read,w,post,mat,collection_ref,request_ref,reviewed_at):
+     """Metadata-only replay of terminal/output contracts; never calls prepare/materialize/guard."""
+@@ -164,8 +176,8 @@
+     expected_issuance={'schema':'persistent_string_promotion_v8_root_boundary_issuance_v1','issuer':'root','issued_utc':issuance['issued_utc'],'one_shot':True,'serial_slot_assigned':True,'fresh_root_absence':capsule['final_absence'],'independent_boundary_review':request['independent_boundary_review'],**FALSE}
+     need(same(issuance,expected_issuance)and utc(outcome['started_utc'])<=utc(issuance['issued_utc'])<=utc(outcome['finished_utc']),'exact bounded issuance')
+     need(0<=(utc(reviewed_at)-utc(issuance['issued_utc'])).total_seconds()<=120,'existing gate freshness; never reset issuance')
+-    plan=read.doc(mat['ref']('plan'));base=read.doc(plan['base_plan'])
+-    for value in (mat['ref']('plan'),plan['base_plan']):need(pins.get(value['path'])==value['sha256'],'gate plan in closed map')
++    plan=read.doc(mat['ref']('plan'));historical=read.doc(plan['base_plan']);base=current_base(read,mat,plan,historical)
++    for value in (mat['ref']('plan'),plan['base_plan'],plan['current_recipe'],mat['ref']('source_migration')):need(pins.get(value['path'])==value['sha256'],'gate plan in closed map')
+     expected_gate={'schema':'persistent_string_promotion_root_recovery_one_shot_schedule_v7','issuer':'root','issued_utc':issuance['issued_utc'],'one_shot':True,'serial_slot_assigned':True,'all_intervening_jobs_listed':True,'all_command_receipts_listed':True,'plan':mat['ref']('plan'),'base_plan':plan['base_plan'],'guard':mat['ref']('guard'),'launcher':mat['ref']('outer'),'recipe_sha256':base['recipe']['sha256'],'expected_request_sha256':base['expected_request_sha256'],'concrete_recipe':base['concrete_recipe'],'command_argv':base['command_argv'],'resource_contract':base['resource_contract'],'destinations':plan['destinations'],'source_root_review':mat['ref']('source_root'),'source_peer_review':mat['ref']('source_peer'),'input_refs':pins,'auditor_bundle':binding['auditor_bundle'],'post_disposition_history':original['history_ref'],'fresh_root_absence':issuance['fresh_root_absence'],'independent_boundary_review':issuance['independent_boundary_review'],**FALSE}
+     gate=docs['gate'];need(len(expected_gate)==26 and same(gate,expected_gate)and read.raw(files['gate'])==encode(gate),'exact 26-field source-derived gate bytes')
+     materialized=docs['materialization_result'];expected_boundary={'gate':files['gate'],'issued_utc':issuance['issued_utc'],'intervening_sessions':original['post_disposition_sessions'],'leaders':original['leaders'],'required_absent_pids':original['required_absent_pids'],'original_tool_terminal_collected':False,'original_parent_exit_reobserved':False,'auditor_root_disposition':binding['auditor_bundle']['root_disposition'],'root_assertion_scope':'Explicit complete finite serial history and one-shot root slot; no proof or reusable-origin acceptance.',**FALSE}

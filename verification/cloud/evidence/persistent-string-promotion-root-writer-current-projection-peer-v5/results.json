@@ -1,0 +1,128 @@
+{
+  "actual_records_or_payloads_read": false,
+  "cases": [
+    {
+      "expected": "pass",
+      "name": "exact seven-field projection; history intact; source then recipe",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "wrong source path refused before any read",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "wrong source digest refused before any read",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "extra source descriptor field refused before any read",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "source bytes changed before AST compilation",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "recipe bytes changed before projection",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "recovery recipe/current descriptor mismatch",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects schema",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects resource reserve",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects producer",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects original baseline",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects reuse577",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects fresh117",
+      "passed": true
+    },
+    {
+      "expected": "refusal",
+      "name": "projection rejects typed resource int versus float",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "selector exact name and only function AST compilation",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "projection then closed-map verification then expected gate",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "base is selected current_base result",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "projection source/current recipe both in mandatory final map",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "exact26 gate keeps historical base descriptor and current recipe fields",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "raw historical gate differs in exactly four required projection fields",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "raw historical expected gate rejected by exact same predicate",
+      "passed": true
+    },
+    {
+      "expected": "pass",
+      "name": "projected gate retains false proof/full flags",
+      "passed": true
+    }
+  ],
+  "checked_source_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-launch-v5/review-writer.py": "401742d78cbdd037756d4cc14067377bd4619de675365d0caf5b844f000f99e4",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/source_migration.py": "54e6e9cfcd1ad403185e9bf238d5f5e919f1e5712b513945e311672dce9aecd5"
+  },
+  "full_port_complete": false,
+  "full_verify_main_prepare_or_migration_io_executed": false,
+  "passed": 22,
+  "positive": 9,
+  "projection_integrated_before_expected_gate": true,
+  "proof_acceptance": false,
+  "refusal": 13,
+  "schema": "root_writer_current_projection_source_peer_checks_v1",
+  "source_function_selected_exactly": true
+}
