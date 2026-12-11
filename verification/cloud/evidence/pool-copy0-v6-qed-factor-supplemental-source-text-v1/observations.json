@@ -1,0 +1,124 @@
+{
+  "exact_tool_calls": [
+    {
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,difflib\nr=Path('/workspace/conleche-to-hol-rocq');paths=[(r/'rocq/AguaLArenaPoolCopy0.v','51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d'),(r/'verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v','809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617'),(r/'verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/command.log','56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11')]\ncontents=[]\nfor p,h in paths:\n b=p.read_bytes();assert len(b)<=16*2**20 and hashlib.sha256(b).hexdigest()==h;contents.append(b);print(p,len(b),h)\nprint('DIFF')\nprint(''.join(difflib.unified_diff(contents[0].decode().splitlines(True),contents[1].decode().splitlines(True),fromfile='canonical',tofile='candidate')))\nprint('DIAGNOSTIC_LOG')\nprint(contents[2].decode())\nPY",
+        "max_output_tokens": 13000,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "qed_factor_source_and_log",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "3ef4df",
+        "exit_code": 0,
+        "original_token_count": 2463,
+        "output": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0.v 4981 51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d\n/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v 6337 809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617\n/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/command.log 4064 56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11\nDIFF\n--- canonical\n+++ candidate\n@@ -24,44 +24,77 @@\n  heap t=cp0W(alloc0Mem(heap s)(locals s 1))(alloc0Q(heap s))\n    (locals s 0)(locals s 1)(locals s 3).\n Proof.\n+ (** Generic opaque cuts keep concrete allocator values outside the\n+     operational eliminations. Error and non-Normal branches are retained. *)\n+ assert(CallSeq:forall p0 k0 st tail sig fin,\n+   step p0 k0(Seq(Call[2%nat]\"pool_alloc0\"[Var 1])tail)st=Ok(sig,fin) ->\n+   exists vs mid,\n+    invoke p0 k0 \"pool_alloc0\"[locals st 1]st=Ok(vs,mid) /\\\n+    step p0 k0 tail(setLocs mid[2%nat]vs)=Ok(sig,fin)).\n+ { abstract(\n+    intros p0 k0 st tail sig fin Run0;\n+    change(bind\n+      (bind(invoke p0 k0 \"pool_alloc0\"[locals st 1]st)\n+       (fun callResult=>let '(values,mid):=callResult in\n+        Ok(Normal,setLocs mid[2%nat]values)))\n+      (fun outcome=>let '(outSignal,after):=outcome in\n+       match outSignal with\n+       | Normal=>step p0 k0 tail after\n+       | _=>Ok(outSignal,after)\n+       end)=Ok(sig,fin))in Run0;\n+    destruct(invoke p0 k0 \"pool_alloc0\"[locals st 1]st)\n+      as[[vs mid]|error]eqn:Call0;cbn[bind]in Run0;[|discriminate];\n+    exists vs,mid;split;[reflexivity|exact Run0]). }\n+ assert(LoopSeq:forall p0 k0 st loop sig fin,\n+   step p0 k0(Seq loop(Return[Var 2]))st=Ok(sig,fin) ->\n+   exists loopSignal after,\n+    step p0 k0 loop st=Ok(loopSignal,after) /\\\n+    (match loopSignal with\n+     | Normal=>Ok(Returned[locals after 2],after)\n+     | _=>Ok(loopSignal,after)\n+     end)=Ok(sig,fin)).\n+ { abstract(\n+    intros p0 k0 st loop sig fin Run0;\n+    change(bind(step p0 k0 loop st)\n+      (fun outcome=>let '(outSignal,after):=outcome in\n+       match outSignal with\n+       | Normal=>Ok(Returned[locals after 2],after)\n+       | _=>Ok(outSignal,after)\n+       end)=Ok(sig,fin))in Run0;\n+    destruct(step p0 k0 loop st)as[[loopSignal after]|error]eqn:Loop0;\n+    cbn[bind]in Run0;[|discriminate];\n+    exists loopSignal,after;split;[reflexivity|exact Run0]). }\n+ assert(ReadyFrame:forall mid q after,\n+   Copy0Frame(setLocs mid[2%nat][q])after -> locals after 2=q).\n+ { abstract(intros mid q after Frame0;\n+    unfold Copy0Frame in Frame0;rewrite(Frame0 2%nat ltac:(discriminate));\n+    reflexivity). }\n+ assert(ReadyModel:forall mid q,\n+   copy0At(setLocs mid[2%nat][q])=\n+   cp0W(heap mid)q(locals mid 0)(locals mid 1)(locals mid 3)).\n+ { abstract(intros mid q;reflexivity). }\n  intros Lookup Run.\n- change(bind\n-   (bind(invoke p(exec p fuel)\"pool_alloc0\"[locals s 1]s)\n-    (fun callResult=>let '(values,mid):=callResult in\n-     Ok(Normal,setLocs mid[2%nat]values)))\n-   (fun outcome=>let '(outSignal,after):=outcome in\n-    match outSignal with\n-    | Normal=>step p(exec p fuel)(Seq copy0Loop(Return[Var 2]))after\n-    | _=>Ok(outSignal,after)\n-    end)=Ok(signal,t))in Run.\n- destruct(invoke p(exec p fuel)\"pool_alloc0\"[locals s 1]s)\n-   as[[values mid]|error]eqn:Call;cbn[bind]in Run;[|discriminate].\n+ destruct(CallSeq p(exec p fuel)s(Seq copy0Loop(Return[Var 2]))signal t Run)\n+   as[values[mid[Call Tail]]].\n  destruct(pool_alloc0_success p fuel \"pool_alloc0\" s(locals s 1)values mid Lookup Call)\n    as[Locals Facts].\n- pose proof(alloc0_returned _ _ _ _ Facts)as Returned;subst values.\n+ pose proof(alloc0_returned _ _ _ _ Facts)as Returned.\n  pose proof(alloc0_memory _ _ _ _ Facts)as Memory.\n- assert(Mid:mid=State(alloc0Mem(heap s)(locals s 1))(locals s)).\n- { destruct mid as[hm ls];cbn[heap locals]in Locals,Memory;subst hm ls;reflexivity. }\n- subst mid;cbn[setLocs hd tl]in Run.\n- set(ready:=setLoc(State(alloc0Mem(heap s)(locals s 1))(locals s))2(alloc0Q(heap s))).\n- change(bind(step p(exec p fuel)copy0Loop ready)\n-   (fun outcome=>let '(outSignal,after):=outcome in\n-    match outSignal with\n-    | Normal=>Ok(Returned[locals after 2],after)\n-    | _=>Ok(outSignal,after)\n-    end)=Ok(signal,t))in Run.\n- destruct(step p(exec p fuel)copy0Loop ready)as[[loopSignal after]|error]eqn:Loop;\n- cbn[bind]in Run;[|discriminate].\n- change(exec p(Datatypes.S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.\n- destruct(copy0_loop_success p(Datatypes.S fuel)ready loopSignal after Loop)\n-   as[Signal[LoopMemory Frame]];subst loopSignal.\n- injection Run as Signal State;subst signal t.\n+ destruct(LoopSeq p(exec p fuel)(setLocs mid[2%nat]values)copy0Loop signal t Tail)\n+   as[loopSignal[after[Loop Return]]].\n+ assert(LoopExec:exec p(Datatypes.S fuel)copy0Loop(setLocs mid[2%nat]values)\n+   =Ok(loopSignal,after)).\n+ { rewrite exec_unroll;exact Loop. }\n+ destruct(copy0_loop_success p(Datatypes.S fuel)(setLocs mid[2%nat]values)\n+   loopSignal after LoopExec)as[Signal[LoopMemory Frame]].\n+ subst loopSignal;injection Return as Signal State;subst signal t.\n+ rewrite Returned in Frame,LoopMemory,Facts.\n+ rewrite Memory in Facts.\n  split.\n- - unfold Copy0Frame in Frame;rewrite(Frame 2%nat ltac:(discriminate)).\n-   unfold ready;reflexivity.\n+ - rewrite(ReadyFrame _ _ _ Frame);reflexivity.\n  - split;[exact Facts|].\n-   unfold copy0At,ready in LoopMemory.\n-   cbn[heap locals setLoc Nat.eqb]in LoopMemory;exact LoopMemory.\n+   rewrite ReadyModel in LoopMemory;rewrite Memory,Locals in LoopMemory.\n+   exact LoopMemory.\n Qed.\n \n (** Successful-call direction of pinned PromoteCopy.poolCopy0_spec'.\n\nDIAGNOSTIC_LOG\nChars 454 - 531 [From~Stdlib~Require~Import~Lis...] 1.047 secs (0.206u,0.833s)\nChars 532 - 647 [From~ConLeche~Require~Import~X...] 0.434 secs (0.083u,0.35s)\nChars 648 - 729 [Import~ListNotations~X64Words~...] 0.002 secs (0.u,0.002s)\nChars 730 - 754 [Open~Scope~string_scope.] 0. secs (0.u,0.s)\nChars 755 - 774 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)\nChars 775 - 800 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)\nChars 801 - 828 [Module~AguaLArenaPoolCopy0.] 0. secs (0.u,0.s)\nChars 986 - 1368 [Theorem~pool_copy0_body_succes...] 0.213 secs (0.071u,0.137s)\nChars 1369 - 1375 [Proof.] 0. secs (0.u,0.s)\nChars 1523 - 1774 [assert~~(CallSeq~:~~~forall~p0...] 0.003 secs (0.003u,0.s)\nChars 1776 - 1777 [{] 0. secs (0.u,0.s)\nChars 1778 - 2362 [abstract~(intros~p0~k0~st~tail...] 0.01 secs (0.01u,0.s)\nChars 2363 - 2364 [}] 0. secs (0.u,0.s)\nChars 2366 - 2673 [assert~~(LoopSeq~:~~~forall~p0...] 0.002 secs (0.002u,0.s)\nChars 2675 - 2676 [{] 0. secs (0.u,0.s)\nChars 2677 - 3131 [abstract~(intros~p0~k0~st~loop...] 0.007 secs (0.007u,0.s)\nChars 3132 - 3133 [}] 0. secs (0.u,0.s)\nChars 3135 - 3236 [assert~~(ReadyFrame~:~~~forall...] 0. secs (0.u,0.s)\nChars 3238 - 3239 [{] 0. secs (0.u,0.s)\nChars 3240 - 3368 [abstract~(intros~mid~q~after~F...] 0.002 secs (0.002u,0.s)\nChars 3369 - 3370 [}] 0. secs (0.u,0.s)\nChars 3372 - 3501 [assert~~(ReadyModel~:~~~forall...] 0. secs (0.u,0.s)\nChars 3503 - 3504 [{] 0. secs (0.u,0.s)\nChars 3505 - 3540 [abstract~(intros~mid~q;~reflex...] 0.001 secs (0.u,0.001s)\nChars 3541 - 3542 [}] 0. secs (0.u,0.s)\nChars 3544 - 3562 [intros~Lookup~Run.] 0. secs (0.u,0.s)\nChars 3564 - 3670 [destruct~~(CallSeq~p~(exec~p~f...] 0.001 secs (0.001u,0.s)\nChars 3672 - 3779 [destruct~~(pool_alloc0_success...] 0.001 secs (0.001u,0.s)\nChars 3781 - 3834 [pose~proof~(alloc0_returned~_~...] 0. secs (0.u,0.s)\nChars 3836 - 3885 [pose~proof~(alloc0_memory~_~_~...] 0. secs (0.u,0.s)\nChars 3887 - 4007 [destruct~~(LoopSeq~p~(exec~p~f...] 0.001 secs (0.001u,0.s)\nChars 4009 - 4111 [assert~~(LoopExec~:~~~exec~p~(...] 0. secs (0.u,0.s)\nChars 4113 - 4114 [{] 0. secs (0.u,0.s)\nChars 4115 - 4146 [rewrite~exec_unroll;~exact~Loop.] 0. secs (0.u,0.s)\nChars 4147 - 4148 [}] 0. secs (0.u,0.s)\nChars 4150 - 4282 [destruct~~(copy0_loop_success~...] 0.001 secs (0.001u,0.s)\nChars 4284 - 4349 [subst~loopSignal;~injection~Re...] 0.004 secs (0.004u,0.s)\nChars 4351 - 4394 [rewrite~Returned~in~Frame,~Loo...] 0. secs (0.u,0.s)\nChars 4396 - 4420 [rewrite~Memory~in~Facts.] 0. secs (0.u,0.s)\nChars 4422 - 4428 [split.] 0. secs (0.u,0.s)\nChars 4430 - 4431 [-] 0. secs (0.u,0.s)\nChars 4432 - 4476 [rewrite~(ReadyFrame~_~_~_~Fram...] 0. secs (0.u,0.s)\nChars 4478 - 4479 [-] 0. secs (0.u,0.s)\nChars 4480 - 4501 [split;~[~exact~Facts~|~~].] 0. secs (0.u,0.s)\nChars 4505 - 4574 [rewrite~ReadyModel~in~LoopMemo...] 0. secs (0.u,0.s)\nChars 4578 - 4595 [exact~LoopMemory.] 0. secs (0.u,0.s)\nChars 4596 - 4600 [Qed.] 0.011 secs (0.007u,0.003s)\nChars 4822 - 5291 [Theorem~pool_copy0_literal_suc...] 0.018 secs (0.004u,0.014s)\nChars 5292 - 5298 [Proof.] 0. secs (0.u,0.s)\nChars 5300 - 5398 [intros~Copy~Alloc~Run;~rewrite...] 0.001 secs (0.u,0.s)\nChars 5400 - 5481 [destruct~fuel~as~[|~fuel];~~[~...] 0.002 secs (0.002u,0.s)\nChars 5483 - 5555 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)\nChars 5557 - 5715 [destruct~~(exec~p~(Datatypes.S...] 0.003 secs (0.003u,0.s)\nChars 5717 - 5828 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)\nChars 5830 - 5964 [destruct~~(pool_copy0_body_suc...] 0.001 secs (0.u,0.s)\nChars 5966 - 6046 [rewrite~Signal~in~Run;~~cbn[re...] 0.001 secs (0.001u,0.s)\nChars 6048 - 6101 [injection~Run~as~Returned~Fina...] 0.001 secs (0.001u,0.s)\nChars 6103 - 6176 [split;~~[~reflexivity~~|~split...] 0. secs (0.u,0.s)\nChars 6177 - 6181 [Qed.] 0.007 secs (0.007u,0.s)\nChars 6183 - 6207 [End~AguaLArenaPoolCopy0.] 0. secs (0.u,0.s)\nClosed under the global context\nChars 6208 - 6270 [Print~Assumptions~AguaLArenaPo...] 0.306 secs (0.241u,0.064s)\nClosed under the global context\nChars 6271 - 6336 [Print~Assumptions~AguaLArenaPo...] 0.225 secs (0.213u,0.012s)\n\n",
+        "wall_time_seconds": 4.5724e-05
+      }
+    },
+    {
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,re,json\nr=Path('/workspace/conleche-to-hol-rocq');c=r/'rocq/AguaLArenaPoolCopy0.v';p=r/'verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v';l=r/'verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/command.log'\nexpected={c:'51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d',p:'809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617',l:'56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11'}\nraw={}\nfor path,digest in expected.items():\n b=path.read_bytes();assert len(b)<=16*2**20 and hashlib.sha256(b).hexdigest()==digest;raw[path]=b\nold,new,log=raw[c],raw[p],raw[l].decode();checks=[]\ndef check(n,v):assert v,n;checks.append(n)\nstatements=lambda b:re.findall(rb'(?ms)^Theorem\\s+([A-Za-z0-9_]+).*?^Proof\\.',b)\ncheck('two unchanged theorem names',statements(old)==statements(new)==[b'pool_copy0_body_success',b'pool_copy0_literal_success'])\ndef theorem_statements(b):return re.findall(rb'(?ms)^Theorem\\s+[A-Za-z0-9_]+.*?(?=^Proof\\.)',b)\ncheck('both theorem statements byte-identical',theorem_statements(old)==theorem_statements(new))\noldproof=old.index(b'Proof.');newproof=new.index(b'Proof.');oldqed=old.index(b'Qed.',oldproof)+4;newqed=new.index(b'Qed.',newproof)+4\ncheck('entire prefix including imports and body statement unchanged',old[:oldproof]==new[:newproof])\ncheck('entire suffix including second theorem proof and assumption commands unchanged',old[oldqed:]==new[newqed:])\ncheck('exact four local opaque abstract blocks',new[newproof:newqed].count(b'abstract(')==4)\nfor local in [b'CallSeq',b'LoopSeq',b'ReadyFrame',b'ReadyModel']:\n check('generic local assertion '+local.decode(),b'assert('+local+b':forall 'in new[newproof:newqed])\ndef strip_comments(b):\n out=bytearray();depth=0;i=0\n while i<len(b):\n  if b[i:i+2]==b'(*':depth+=1;i+=2\n  elif b[i:i+2]==b'*)':assert depth>0;depth-=1;i+=2\n  else:\n   if depth==0:out.append(b[i])\n   i+=1\n assert depth==0;return bytes(out)\ncode=strip_comments(new)\nbanned=re.compile(rb'\\b(?:Admitted|admit|Axiom|Axioms|Parameter|Parameters|Hypothesis|Hypotheses|Conjecture|Conjectures|Abort|admit_no_check|exact_no_check|vm_cast_no_check|native_cast_no_check|Unset\\s+Guard\\s+Checking|Unset\\s+Positivity\\s+Checking|Unset\\s+Universe\\s+Checking)\\b',re.I)\ncheck('no assumptions admission unchecked tactics or checking-disable commands in comment-free source',not banned.search(code))\ncheck('both proofs close with Qed and no Defined',len(re.findall(rb'(?m)^Qed\\.',code))==2 and not re.search(rb'\\bDefined\\.',code))\nrows=[]\nfor m in re.finditer(r'^Chars (\\d+) - (\\d+) \\[(.*?)\\] ([0-9.]+) secs \\((.*?)\\)$',log,re.M):\n a,b=int(m[1]),int(m[2]);assert 0<=a<b<=len(new);rows.append({'start':a,'end':b,'printed':m[3],'seconds':float(m[4]),'source':new[a:b].decode()})\nqeds=[x for x in rows if x['printed']=='Qed.'];prints=[x for x in rows if x['printed'].startswith('Print~Assumptions~')]\ncheck('exact body and literal Qed log byte ranges',[ (x['start'],x['end'],x['source'])for x in qeds]==[(4596,4600,'Qed.'),(6177,6181,'Qed.')])\ncheck('Qed timing log confirms both small completed checks',[x['seconds']for x in qeds]==[0.011,0.007])\ncheck('exact two Print Assumptions byte ranges',[ (x['start'],x['end'],x['source'])for x in prints]==[(6208,6270,'Print Assumptions AguaLArenaPoolCopy0.pool_copy0_body_success.'),(6271,6336,'Print Assumptions AguaLArenaPoolCopy0.pool_copy0_literal_success.')])\ncheck('two closed global-context outputs paired with assumption timings',len(re.findall(r'^Closed under the global context\\nChars \\d+ - \\d+ \\[Print~Assumptions~',log,re.M))==2 and log.count('Closed under the global context')==2)\ncheck('no error or warning line in diagnostic text',not re.search(r'(?mi)^(?:Error|Warning|Anomaly):',log))\nprint(json.dumps({'schema':'pool_copy0_qed_factor_supplemental_source_text_review_v1','checked_files':{str(k):v for k,v in expected.items()},'checks':checks,'checks_passed':len(checks),'theorem_names':[x.decode()for x in statements(new)],'old_first_proof_byte_range':[oldproof,oldqed],'new_first_proof_byte_range':[newproof,newqed],'qed_log_rows':qeds,'assumption_log_rows':prints,'closed_global_context_messages':2,'diagnostic_process_status_independently_checked':False,'binary_payloads_read':False,'compiler_invoked':False,'canonical_promotion_performed':False,'proof_acceptance':False,'full_port_complete':False},sort_keys=True))\nPY",
+        "max_output_tokens": 4500,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "qed_factor_bounded_check",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "bbee53",
+        "exit_code": 0,
+        "original_token_count": 616,
+        "output": "{\"assumption_log_rows\": [{\"end\": 6270, \"printed\": \"Print~Assumptions~AguaLArenaPo...\", \"seconds\": 0.306, \"source\": \"Print Assumptions AguaLArenaPoolCopy0.pool_copy0_body_success.\", \"start\": 6208}, {\"end\": 6336, \"printed\": \"Print~Assumptions~AguaLArenaPo...\", \"seconds\": 0.225, \"source\": \"Print Assumptions AguaLArenaPoolCopy0.pool_copy0_literal_success.\", \"start\": 6271}], \"binary_payloads_read\": false, \"canonical_promotion_performed\": false, \"checked_files\": {\"/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0.v\": \"51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d\", \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/command.log\": \"56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11\", \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v\": \"809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617\"}, \"checks\": [\"two unchanged theorem names\", \"both theorem statements byte-identical\", \"entire prefix including imports and body statement unchanged\", \"entire suffix including second theorem proof and assumption commands unchanged\", \"exact four local opaque abstract blocks\", \"generic local assertion CallSeq\", \"generic local assertion LoopSeq\", \"generic local assertion ReadyFrame\", \"generic local assertion ReadyModel\", \"no assumptions admission unchecked tactics or checking-disable commands in comment-free source\", \"both proofs close with Qed and no Defined\", \"exact body and literal Qed log byte ranges\", \"Qed timing log confirms both small completed checks\", \"exact two Print Assumptions byte ranges\", \"two closed global-context outputs paired with assumption timings\", \"no error or warning line in diagnostic text\"], \"checks_passed\": 16, \"closed_global_context_messages\": 2, \"compiler_invoked\": false, \"diagnostic_process_status_independently_checked\": false, \"full_port_complete\": false, \"new_first_proof_byte_range\": [1369, 4600], \"old_first_proof_byte_range\": [1369, 3244], \"proof_acceptance\": false, \"qed_log_rows\": [{\"end\": 4600, \"printed\": \"Qed.\", \"seconds\": 0.011, \"source\": \"Qed.\", \"start\": 4596}, {\"end\": 6181, \"printed\": \"Qed.\", \"seconds\": 0.007, \"source\": \"Qed.\", \"start\": 6177}], \"schema\": \"pool_copy0_qed_factor_supplemental_source_text_review_v1\", \"theorem_names\": [\"pool_copy0_body_success\", \"pool_copy0_literal_success\"]}\n",
+        "wall_time_seconds": 9.2378e-05
+      }
+    }
+  ],
+  "findings": {
+    "assumption_log_rows": [
+      {
+        "end": 6270,
+        "printed": "Print~Assumptions~AguaLArenaPo...",
+        "seconds": 0.306,
+        "source": "Print Assumptions AguaLArenaPoolCopy0.pool_copy0_body_success.",
+        "start": 6208
+      },
+      {
+        "end": 6336,
+        "printed": "Print~Assumptions~AguaLArenaPo...",
+        "seconds": 0.225,
+        "source": "Print Assumptions AguaLArenaPoolCopy0.pool_copy0_literal_success.",
+        "start": 6271
+      }
+    ],
+    "binary_payloads_read": false,
+    "canonical_promotion_performed": false,
+    "checked_files": {
+      "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolCopy0.v": "51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d",
+      "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/command.log": "56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11",
+      "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v": "809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617"
+    },
+    "checks": [
+      "two unchanged theorem names",
+      "both theorem statements byte-identical",
+      "entire prefix including imports and body statement unchanged",
+      "entire suffix including second theorem proof and assumption commands unchanged",
+      "exact four local opaque abstract blocks",
+      "generic local assertion CallSeq",
+      "generic local assertion LoopSeq",
+      "generic local assertion ReadyFrame",
+      "generic local assertion ReadyModel",
+      "no assumptions admission unchecked tactics or checking-disable commands in comment-free source",
+      "both proofs close with Qed and no Defined",
+      "exact body and literal Qed log byte ranges",
+      "Qed timing log confirms both small completed checks",
+      "exact two Print Assumptions byte ranges",
+      "two closed global-context outputs paired with assumption timings",
+      "no error or warning line in diagnostic text"
+    ],
+    "checks_passed": 16,
+    "closed_global_context_messages": 2,
+    "compiler_invoked": false,
+    "diagnostic_process_status_independently_checked": false,
+    "full_port_complete": false,
+    "new_first_proof_byte_range": [
+      1369,
+      4600
+    ],
+    "old_first_proof_byte_range": [
+      1369,
+      3244
+    ],
+    "proof_acceptance": false,
+    "qed_log_rows": [
+      {
+        "end": 4600,
+        "printed": "Qed.",
+        "seconds": 0.011,
+        "source": "Qed.",
+        "start": 4596
+      },
+      {
+        "end": 6181,
+        "printed": "Qed.",
+        "seconds": 0.007,
+        "source": "Qed.",
+        "start": 6177
+      }
+    ],
+    "schema": "pool_copy0_qed_factor_supplemental_source_text_review_v1",
+    "theorem_names": [
+      "pool_copy0_body_success",
+      "pool_copy0_literal_success"
+    ]
+  },
+  "full_port_complete": false,
+  "manual_source_observations": [
+    "Four local opaque cuts abstract the generic operational Call/Seq and Loop/Return eliminations and the generic ready-state frame/model identities. Error branches still discharge by discrimination and the non-Normal signal branch remains explicit.",
+    "The theorem statements are unchanged, and the entire second theorem proof plus Print Assumptions suffix is byte-identical.",
+    "The diagnostic log is authenticated to SHA56ab1aecc83695defab6aefcc54cf22c2b4878ebf8da72bbf143f5d4741e5c11. Its byte ranges map to exactly the candidate Qed and Print Assumptions commands; both assumption prints report closed global context."
+  ],
+  "proof_acceptance": false,
+  "reviewer": "/root/gen5_actual_peer_resume/writer_v3_handoff_peer",
+  "schema": "pool_copy0_qed_factor_supplemental_source_text_observations_v1",
+  "scope": "Source and diagnostic text only; process terminal, binary payload and artifact identity acceptance remain the parent independent actual review."
+}

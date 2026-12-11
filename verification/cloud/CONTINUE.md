@@ -47,13 +47,31 @@ No .vo was produced; .glob and .aux are empty. Full timed terminal collection
 inputs after the run; copied, canonical and failed-generation source bytes are
 unchanged. Copy69448 used587 accepted archive inputs, manifesta23a7713.
 
-Source agents are preparing a proof-body decomposition with smaller helper
-lemmas for an isolated same-limit candidate test. Canonical Pool5167 remains
-unchanged and unaccepted. Keep all definitions, theorem statements, kernel checks
-and original577-only reuse constraints. Complete history must include the direct
-linux_job diagnostic protocol and its recorded worker140062/controls140055,
-140057,140058,140059. Its live raw ancestry is retained; do not invent an outer
-launch envelope. No current absence is implied by historical observations.
+Proof-body candidate809b35b5 passed isolated compile46293 in2.692760077996354
+seconds under the same limits. First Qed completed in0.011s, second in0.007s;
+both original exports report Closed under the global context. Receipt45971252,
+full terminalaad1c1d6 and root actual5054e57b are retained. Root rehashed all588
+inputs and retained the23850-byte .vo,31382-byte .glob and490-byte .aux. Candidate
+source peer72444137 preserves both statements, imports, models and entire second
+proof; four generic opaque cuts replace only the first proof body. Checkpoint
+80dfb5bf is pushed. Independent actual review b4823568 passed 7,001 checks.
+Root promotion 184ca4ed installed exact809b under the shared lock and physically
+verified all694 V7 source pins (3,010,306 bytes). Retained before.v, the failed V6
+source and earlier diagnostic context remain unchanged. V7 plan1931ac41 and
+pinsfef512b2 still require577 original reuses and117 fresh compiles. Next perform
+the full694 replay and recursive audit with unchanged proof resource limits.
+Diagnostic objects are never reusable proof origins or a whole694 accepted endpoint.
+
+Complete history must include both direct linux_job diagnostics:42707 failed
+with worker140062/controls140055,140057,140058,140059;46293 passed with worker
+142476/controls142469,142471,142472,142473. Raw live ancestries and full actual
+returns are retained. Do not invent outer launch envelopes. The resulting
+completed prefix is11jobs/585leaders/59controls before any later jobs; no current
+absence or future compiler admission is implied. V7 source plan is frozen and
+V12 admission successors are being prepared, keeping historical Pool31b/5167
+views intact. The growing required metadata closure exceeds the old8192-entry
+helper limit; a finite16384-entry successor requires exact count/byte measurement
+and independent source review. No proof resource or origin requirement changes.
 
 The previous failed V5 generation is preserved: archive6080e94c has13289 members
 and44407803 bytes, with final root disposition91fe0ac2. Its actual archive
@@ -61,10 +79,10 @@ session64642 has two historical poll wrappers without local timestamps; retain
 the exact narrowly bound64642 adapter and strict-validator refusalc840e4.
 Do not fabricate missing timestamps or generalize that exception.
 
-The current Pool proof-body source is51671305; statements, model definitions,
-imports and remaining proof text are unchanged from31b28fa5. This source was
-attempted in70628 and timed out; its runtime benefit is unconfirmed. Loop source
-remains9b8dff6f. The next899 source packet is inert: it requires a successful
+The current Pool proof-body source is809b35b5; statements, model definitions,
+imports and remaining proof text are unchanged. Its isolated compile passed,
+but full replay acceptance remains pending. Loop source remains9b8dff6f.
+The next899 source packet is inert: it requires a successful
 694 endpoint and final audit first, and still uses only the original583 partial
 certificate for577 reusable objects, requiring322 fresh compiles.
 

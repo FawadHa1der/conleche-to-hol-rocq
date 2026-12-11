@@ -17,8 +17,13 @@ bytes) is accepted for preservation by root03328d58/peerd7c29b65 and pushed
 in684bbf1f. Isolated diagnostic42707 also hit300 seconds, after34 reported
 commands totaling1.996 seconds. Timing stops immediately before the first Qed
 atline65; root actual review5f9fc370 verifies that boundary and all588 unchanged
-inputs. No object was produced. A proof-body decomposition is being prepared
-for an isolated same-limit candidate test; no proof acceptance is claimed.
+inputs. No object was produced for that attempt. Candidate809b35b5 subsequently passed
+isolated compile46293 in2.693s; both Qeds completed and both exports report
+Closed under the global context. Root actual5054e57b retained all outputs and
+checked all588 input hashes. Checkpoint80dfb5bf is pushed. Independent actual
+review b4823568 passed7,001 checks. Root promotion184ca4ed installed exact809b
+and physically verified all694 V7 source pins. The full694 replay and recursive
+audit remain pending; no whole-port proof acceptance is claimed.
 `full_port_complete=false`.
 
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.

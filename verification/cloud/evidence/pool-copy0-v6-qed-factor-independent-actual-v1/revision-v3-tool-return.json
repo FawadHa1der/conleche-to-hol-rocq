@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nO=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-independent-actual-v1')\ns=(O/'review-v2.py').read_text();old=\"for p,h in root_actual['checked_files'].items():\\n    if p not in checked:\";new=\"read('/workspace/.proof-native/pool-copy0-v6-timing-diagnostic-v1/AguaLArenaPoolCopy0.v',hashlib.sha256(original).hexdigest())\\n\"+old\nassert s.count(old)==1;s=s.replace(old,new)\nwith (O/'review-v3.py').open('x') as f:f.write(s)\nwith (O/'revision-v3.json').open('x') as f:json.dump({'schema':'pool_copy0_actual_review_source_revision_v1','original_sha256':hashlib.sha256((O/'review-v2.py').read_bytes()).hexdigest(),'successor_sha256':hashlib.sha256(s.encode()).hexdigest(),'change':'Add explicit bounded read of the original timing-v1 PoolCopy0.v, requiring exact canonical original digest51671305ba1c9b5ea92a060a8461e0be228f1f1f839b5f25d3ea70dd1f6a564d. No generalized path fallback.','original_failure':'attempt02-tool-return.json','production_records_modified':False,'proof_acceptance':False,'full_port_complete':False},f,indent=2);f.write('\\n')\nprint(hashlib.sha256(s.encode()).hexdigest())\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "a942ac",
+    "wall_time_seconds": 0.000036927,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "1d6384c81e9a188d10da114119acd6b9a76206ab216886fce644566e2240d559\n"
+  }
+}

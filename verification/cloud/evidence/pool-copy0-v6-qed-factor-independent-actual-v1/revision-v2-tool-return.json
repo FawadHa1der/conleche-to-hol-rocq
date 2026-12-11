@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nO=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-independent-actual-v1')\ns=(O/'review.py').read_text();old=\"old['elapsed_seconds']==300.114898648\";new=\"old['elapsed_seconds']==300.1148986480039\";assert s.count(old)==1;s=s.replace(old,new)\nold=\"ck(all(checked[p]==h for p,h in root_actual['checked_files'].items()),'all606 root actual pins independently read and matched')\"\nnew=\"\"\"js(E/'pool-copy0-v6-qed-factor-supplemental-source-text-v1/observations.json','b2049c9f0082dcd15bc25b395e15b472623fd94208988a394c0ccdc03f5026b2')\nfor p,h in root_actual['checked_files'].items():\n    if p not in checked:\n        ck(pathlib.Path(p).is_relative_to(C) or pathlib.Path(p).is_relative_to(D) or p==str(B/'AguaLArenaPoolCopy0.v'),'finite corroborating root pin domain:'+p)\n        read(p,h,keep=False)\nck(all(checked[p]==h for p,h in root_actual['checked_files'].items()),'all606 root actual pins independently read and matched')\"\"\"\nassert s.count(old)==1;s=s.replace(old,new)\nwith (O/'review-v2.py').open('x') as f:f.write(s)\nwith (O/'revision-v2.json').open('x') as f:json.dump({'schema':'pool_copy0_actual_review_source_revision_v1','original_sha256':hashlib.sha256((O/'review.py').read_bytes()).hexdigest(),'successor_sha256':hashlib.sha256(s.encode()).hexdigest(),'changes':['Correct prior elapsed literal from rounded message value to exact authenticated receipt value300.1148986480039.','Bind independent supplemental source/text observations and rehash any remaining finite corroborating root actual pins before asserting complete checked-map agreement.'],'original_failure':'attempt01-tool-return.json','production_records_modified':False,'proof_acceptance':False,'full_port_complete':False},f,indent=2);f.write('\\n')\nprint(hashlib.sha256(s.encode()).hexdigest())\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "2c5094",
+    "wall_time_seconds": 0.000036656,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "7426472e9454d9033127616150a4bede162cee138ff4bb2b706c22b296eade1e\n"
+  }
+}

@@ -11,8 +11,13 @@ only; no new endpoint or recursive kernel audit passed. Timing/copy source285
 checks and root review2883a2d2 are pushed incf2a563f. Diagnostic42707 hit300s
 after34 commands totaling1.996 seconds, immediately before first Qed atline65.
 Root actual5f9fc370 verifies full terminal9eee0a03 and all588 unchanged inputs.
-No object was produced. Canonical Pool5167 remains unchanged and unaccepted;
-a proof-body decomposition is being prepared for an isolated same-limit test.
+No object was produced for42707. The factored proof candidate809b subsequently
+passed isolated46293 in2.693s, with Qeds0.011s/0.007s and both exports closed.
+Root actual5054e57b retained the outputs; checkpoint80dfb5bf is pushed. Independent
+actual reviewb4823568 passed7,001 checks. Root promotion184ca4ed installed exact809b
+under the shared lock and physically verified all694 V7 sources (3,010,306 bytes).
+Retained before and failed V6 sources remain5167. The full694 replay and recursive
+audit are still required; V12 admission/source preparation is active.
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Coherent progress is committed and pushed periodically;
