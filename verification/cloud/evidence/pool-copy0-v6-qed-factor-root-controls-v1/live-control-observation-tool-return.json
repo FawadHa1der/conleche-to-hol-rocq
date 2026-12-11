@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-11T04:25:27.287Z",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python - <<'PY'\nfrom pathlib import Path\nimport json,datetime,hashlib\nE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence');H=E/'pool-copy0-v6-qed-factor-root-controls-v1';A=E/'pool-copy0-v6-qed-factor-diagnostic-actual-v1';ds=list(A.iterdir());assert len(ds)==1;A=ds[0];b=(A/'samples.jsonl').open('rb').readline();sample=json.loads(b);lead=[x for x in sample['members']if x['pid']==x['pgrp']];assert len(lead)==1;pid=lead[0]['pid'];rows=[];missing=[];seen=set()\nwhile pid and pid not in seen:\n seen.add(pid)\n try:s=(Path('/proc')/str(pid)/'stat').read_text()\n except FileNotFoundError:missing.append(pid);break\n t=s[s.rfind(')')+2:].split();v={'pid':pid,'state':t[0],'ppid':int(t[1]),'pgrp':int(t[2]),'start_ticks':int(t[19]),'raw_stat':s};rows.append(v);pid=v['ppid']\nif rows:assert rows[0]['start_ticks']==lead[0]['start_ticks']and rows[0]['pgrp']==lead[0]['pgrp']\nj={'schema':'pool_copy0_v6_qed_factor_live_control_observation_v1','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'attempt':str(A),'sample_prefix_sha256':hashlib.sha256(b).hexdigest(),'sample_prefix_line':sample,'recorded_worker_ancestry':rows,'unobserved_pids':missing,'complete_chain_observed_at_this_time':bool(rows)and not missing and rows[-1]['pid']==599 and rows[-1]['ppid']==0,'current_absence_observed':False,'diagnostic_terminal_collected':False,'proof_acceptance':False,'full_port_complete':False};p=H/'live-control-observation.json';p.open('x').write(json.dumps(j,indent=2,sort_keys=True)+'\\n');print(json.dumps({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'pid_chain':[x['pid']for x in rows],'missing':missing}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 1500
+  },
+  "tool_result": {
+    "chunk_id": "85f5f7",
+    "wall_time_seconds": 0.000042585,
+    "exit_code": 0,
+    "original_token_count": 75,
+    "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-root-controls-v1/live-control-observation.json\", \"sha256\": \"93e535c7cff89bb3e0b0a72a677b1064716d46ce88fcc7c6e180e859602ade02\", \"pid_chain\": [142476, 142473, 142472, 142471, 142469, 599], \"missing\": []}\n"
+  }
+}

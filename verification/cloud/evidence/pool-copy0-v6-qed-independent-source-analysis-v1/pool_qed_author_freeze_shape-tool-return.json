@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json\nH=pathlib.Path('verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1')\nfor name in ['manifest.json','freeze.json']:\n j=json.loads((H/name).read_text());print(name,list(j));print({k:v for k,v in j.items()if k not in ('checked_files','files','file_sizes')})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "14fe8c",
+    "wall_time_seconds": 0.000041467,
+    "exit_code": 0,
+    "original_token_count": 396,
+    "output": "manifest.json ['candidate', 'checked_files', 'compiler_or_runner_executed', 'file_count', 'file_sizes', 'full_port_complete', 'proof_acceptance', 'schema']\n{'candidate': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v', 'sha256': '809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617'}, 'compiler_or_runner_executed': False, 'file_count': 8, 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'pool_copy0_v6_qed_factor_source_manifest_v1'}\nfreeze.json ['candidate', 'candidate_kernel_checked', 'candidate_performance_verified', 'canonical_sources_modified', 'compiler_or_runner_executed', 'execution_authorization', 'full_port_complete', 'manifest', 'proof_acceptance', 'schema', 'source_conservation_passed']\n{'candidate': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/AguaLArenaPoolCopy0.v', 'sha256': '809b35b51e020483aad9ac3974c2cc761ea264c09a866a567f3e13945f9c0617'}, 'candidate_kernel_checked': False, 'candidate_performance_verified': False, 'canonical_sources_modified': False, 'compiler_or_runner_executed': False, 'execution_authorization': False, 'full_port_complete': False, 'manifest': {'path': '/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-source-v1/manifest.json', 'sha256': '35f3abc3344c28bed788b41d8888fb321996692bbb6f15d7fa2ce885f4dbb3de'}, 'proof_acceptance': False, 'schema': 'pool_copy0_v6_qed_factor_source_freeze_v1', 'source_conservation_passed': True}\n"
+  }
+}

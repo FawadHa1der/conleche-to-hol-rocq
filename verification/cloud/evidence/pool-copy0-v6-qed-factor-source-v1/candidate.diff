@@ -1,0 +1,112 @@
+--- canonical/AguaLArenaPoolCopy0.v
++++ isolated/AguaLArenaPoolCopy0.v
+@@ -24,44 +24,77 @@
+  heap t=cp0W(alloc0Mem(heap s)(locals s 1))(alloc0Q(heap s))
+    (locals s 0)(locals s 1)(locals s 3).
+ Proof.
++ (** Generic opaque cuts keep concrete allocator values outside the
++     operational eliminations. Error and non-Normal branches are retained. *)
++ assert(CallSeq:forall p0 k0 st tail sig fin,
++   step p0 k0(Seq(Call[2%nat]"pool_alloc0"[Var 1])tail)st=Ok(sig,fin) ->
++   exists vs mid,
++    invoke p0 k0 "pool_alloc0"[locals st 1]st=Ok(vs,mid) /\
++    step p0 k0 tail(setLocs mid[2%nat]vs)=Ok(sig,fin)).
++ { abstract(
++    intros p0 k0 st tail sig fin Run0;
++    change(bind
++      (bind(invoke p0 k0 "pool_alloc0"[locals st 1]st)
++       (fun callResult=>let '(values,mid):=callResult in
++        Ok(Normal,setLocs mid[2%nat]values)))
++      (fun outcome=>let '(outSignal,after):=outcome in
++       match outSignal with
++       | Normal=>step p0 k0 tail after
++       | _=>Ok(outSignal,after)
++       end)=Ok(sig,fin))in Run0;
++    destruct(invoke p0 k0 "pool_alloc0"[locals st 1]st)
++      as[[vs mid]|error]eqn:Call0;cbn[bind]in Run0;[|discriminate];
++    exists vs,mid;split;[reflexivity|exact Run0]). }
++ assert(LoopSeq:forall p0 k0 st loop sig fin,
++   step p0 k0(Seq loop(Return[Var 2]))st=Ok(sig,fin) ->
++   exists loopSignal after,
++    step p0 k0 loop st=Ok(loopSignal,after) /\
++    (match loopSignal with
++     | Normal=>Ok(Returned[locals after 2],after)
++     | _=>Ok(loopSignal,after)
++     end)=Ok(sig,fin)).
++ { abstract(
++    intros p0 k0 st loop sig fin Run0;
++    change(bind(step p0 k0 loop st)
++      (fun outcome=>let '(outSignal,after):=outcome in
++       match outSignal with
++       | Normal=>Ok(Returned[locals after 2],after)
++       | _=>Ok(outSignal,after)
++       end)=Ok(sig,fin))in Run0;
++    destruct(step p0 k0 loop st)as[[loopSignal after]|error]eqn:Loop0;
++    cbn[bind]in Run0;[|discriminate];
++    exists loopSignal,after;split;[reflexivity|exact Run0]). }
++ assert(ReadyFrame:forall mid q after,
++   Copy0Frame(setLocs mid[2%nat][q])after -> locals after 2=q).
++ { abstract(intros mid q after Frame0;
++    unfold Copy0Frame in Frame0;rewrite(Frame0 2%nat ltac:(discriminate));
++    reflexivity). }
++ assert(ReadyModel:forall mid q,
++   copy0At(setLocs mid[2%nat][q])=
++   cp0W(heap mid)q(locals mid 0)(locals mid 1)(locals mid 3)).
++ { abstract(intros mid q;reflexivity). }
+  intros Lookup Run.
+- change(bind
+-   (bind(invoke p(exec p fuel)"pool_alloc0"[locals s 1]s)
+-    (fun callResult=>let '(values,mid):=callResult in
+-     Ok(Normal,setLocs mid[2%nat]values)))
+-   (fun outcome=>let '(outSignal,after):=outcome in
+-    match outSignal with
+-    | Normal=>step p(exec p fuel)(Seq copy0Loop(Return[Var 2]))after
+-    | _=>Ok(outSignal,after)
+-    end)=Ok(signal,t))in Run.
+- destruct(invoke p(exec p fuel)"pool_alloc0"[locals s 1]s)
+-   as[[values mid]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
++ destruct(CallSeq p(exec p fuel)s(Seq copy0Loop(Return[Var 2]))signal t Run)
++   as[values[mid[Call Tail]]].
+  destruct(pool_alloc0_success p fuel "pool_alloc0" s(locals s 1)values mid Lookup Call)
+    as[Locals Facts].
+- pose proof(alloc0_returned _ _ _ _ Facts)as Returned;subst values.
++ pose proof(alloc0_returned _ _ _ _ Facts)as Returned.
+  pose proof(alloc0_memory _ _ _ _ Facts)as Memory.
+- assert(Mid:mid=State(alloc0Mem(heap s)(locals s 1))(locals s)).
+- { destruct mid as[hm ls];cbn[heap locals]in Locals,Memory;subst hm ls;reflexivity. }
+- subst mid;cbn[setLocs hd tl]in Run.
+- set(ready:=setLoc(State(alloc0Mem(heap s)(locals s 1))(locals s))2(alloc0Q(heap s))).
+- change(bind(step p(exec p fuel)copy0Loop ready)
+-   (fun outcome=>let '(outSignal,after):=outcome in
+-    match outSignal with
+-    | Normal=>Ok(Returned[locals after 2],after)
+-    | _=>Ok(outSignal,after)
+-    end)=Ok(signal,t))in Run.
+- destruct(step p(exec p fuel)copy0Loop ready)as[[loopSignal after]|error]eqn:Loop;
+- cbn[bind]in Run;[|discriminate].
+- change(exec p(Datatypes.S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.
+- destruct(copy0_loop_success p(Datatypes.S fuel)ready loopSignal after Loop)
+-   as[Signal[LoopMemory Frame]];subst loopSignal.
+- injection Run as Signal State;subst signal t.
++ destruct(LoopSeq p(exec p fuel)(setLocs mid[2%nat]values)copy0Loop signal t Tail)
++   as[loopSignal[after[Loop Return]]].
++ assert(LoopExec:exec p(Datatypes.S fuel)copy0Loop(setLocs mid[2%nat]values)
++   =Ok(loopSignal,after)).
++ { rewrite exec_unroll;exact Loop. }
++ destruct(copy0_loop_success p(Datatypes.S fuel)(setLocs mid[2%nat]values)
++   loopSignal after LoopExec)as[Signal[LoopMemory Frame]].
++ subst loopSignal;injection Return as Signal State;subst signal t.
++ rewrite Returned in Frame,LoopMemory,Facts.
++ rewrite Memory in Facts.
+  split.
+- - unfold Copy0Frame in Frame;rewrite(Frame 2%nat ltac:(discriminate)).
+-   unfold ready;reflexivity.
++ - rewrite(ReadyFrame _ _ _ Frame);reflexivity.
+  - split;[exact Facts|].
+-   unfold copy0At,ready in LoopMemory.
+-   cbn[heap locals setLoc Nat.eqb]in LoopMemory;exact LoopMemory.
++   rewrite ReadyModel in LoopMemory;rewrite Memory,Locals in LoopMemory.
++   exact LoopMemory.
+ Qed.
+ 
+ (** Successful-call direction of pinned PromoteCopy.poolCopy0_spec'.
