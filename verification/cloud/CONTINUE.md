@@ -10,6 +10,14 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+Root issued the complete V11 retained history4e6cd61d (fdd2b0 exit0): seven
+actual jobs,467 leaders and42 controls. All five prior jobs are unchanged,
+including the genuine null-session archive failure; append only73700 and64642.
+The timeout receipt remains raw-15. Assembly sourceccf0/peer7b0f/rooteb4410
+are cleared; no fresh absence, boundary, gate or compiler authority is claimed.
+V11 successor source review continues with exact ancestor controls and separate
+static provenance versus future runtime admission. Latest repair7677da22 is pushed.
+
 CanonicalPoolCopy0 repair51671305 is applied under root promotion4dec58d1,
 after complete V5 archive/acceptance commit3fa9b90b was verified pushed. Only
 initial proof-body reduction changed; statements/models/imports/rest unchanged.
