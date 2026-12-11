@@ -27,7 +27,7 @@ audit remain pending; no whole-port proof acceptance is claimed.
 `full_port_complete=false`.
 
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.
-The canonical Pool proof-body repair51671305 was attempted in70628 and timed
+The earlier Pool proof-body repair51671305 was attempted in70628 and timed
 out; Loop9b and Memory compiled. For this failed attempt, capture51307,
 absence143067, independent boundary64157, writer50136 and post27666 passed.
 Their gate231228 is consumed. These completed checks grant no new proof origin

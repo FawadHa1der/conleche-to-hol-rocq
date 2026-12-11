@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport ast,pathlib,hashlib\np=pathlib.Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.py');s=p.read_text();print('SHA',hashlib.sha256(s.encode()).hexdigest());tree=ast.parse(s);lines=s.splitlines()\nfor n in tree.body:\n if isinstance(n,ast.ClassDef) and n.name=='Memory':print('\\n'.join(f'{i+1}: {lines[i]}' for i in range(n.lineno-1,n.end_lineno)))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 4000
+  },
+  "tool_result": {
+    "chunk_id": "dcfa8d",
+    "wall_time_seconds": 0.000039171,
+    "exit_code": 0,
+    "original_token_count": 571,
+    "output": "SHA ad1f2a7f47a02e1a6823122e16c463c037ca4bc730fd9c91b0ef1138e47f25cd\n63: class Memory:\n64:  \"\"\"Authentication of supplied bytes only; makes no physical identity observation.\"\"\"\n65:  def __init__(self,pins,buffers):\n66:   require(type(pins)is dict and type(buffers)is dict and 0<len(pins)<=8192 and set(pins)==set(buffers),'complete finite supplied map')\n67:   self.pins=dict(pins);self.buffers=dict(buffers);self.files={};self.inputs={};self.total=0\n68:   for p,h in pins.items():\n69:    descriptor({'path':p,'sha256':h});raw=buffers[p]\n70:    require(type(raw)is bytes and len(raw)<=256*2**20,'unchanged per-leaf256MiB cap')\n71:    require(digest(raw)==h,'supplied bytes do not match finite pin: '+p);self.total+=len(raw)\n72:   require(self.total<=2*2**30,'unchanged total2GiB cap')\n73:  def raw(self,value):\n74:   value=descriptor(value);p,h=value['path'],value['sha256']\n75:   require(self.pins.get(p)==h,'required input absent or conflicting: '+p)\n76:   self.files[p]=h;self.inputs[p]=(h,None);return self.buffers[p]\n77:  def bind(self,p,h,retain=True,gate=False):\n78:   raw=self.raw({'path':str(p),'sha256':h});return raw if retain else None\n79:  def read(self,p,h=None):return self.raw({'path':str(p),'sha256':self.pins[str(p)] if h is None else h})\n80:  def file(self,p,h=None):\n81:   h=self.pins[str(p)]if h is None else h;self.read(p,h);return h\n82:  def json(self,p,h=None):return strict_json(self.read(p,h))\n83:  def doc(self,value):return strict_json(self.raw(value))\n84:  def descriptor(self,value):return self.doc(value)\n85:  def map(self,values):\n86:   require(type(values)is dict,'explicit pin map')\n87:   for p,h in values.items():self.raw({'path':p,'sha256':h})\n88:  def lines(self,p):return iter(self.read(p).decode('utf-8').splitlines(keepends=True))\n89:  def add_history(self,history):\n90:   raw=encode(history);h=digest(raw)\n91:   if HISTORY_PATH in self.pins:require(self.pins[HISTORY_PATH]==h and self.buffers[HISTORY_PATH]==raw,'existing history differs from exact construction')\n92:   else:\n93:    require(len(self.pins)<8192 and len(raw)<=256*2**20 and self.total+len(raw)<=2*2**30,'history exceeds unchanged finite limits')\n94:    self.pins[HISTORY_PATH]=h;self.buffers[HISTORY_PATH]=raw;self.total+=len(raw)\n95:   return {'path':HISTORY_PATH,'sha256':h}\n"
+  }
+}

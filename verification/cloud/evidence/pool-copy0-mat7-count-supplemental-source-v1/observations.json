@@ -1,0 +1,203 @@
+{
+  "actual_runtime_admission_granted": false,
+  "before_memory": {
+    "bytes": 2081,
+    "exact_source": "class Memory:\n \"\"\"Authentication of supplied bytes only; makes no physical identity observation.\"\"\"\n def __init__(self,pins,buffers):\n  require(type(pins)is dict and type(buffers)is dict and 0<len(pins)<=8192 and set(pins)==set(buffers),'complete finite supplied map')\n  self.pins=dict(pins);self.buffers=dict(buffers);self.files={};self.inputs={};self.total=0\n  for p,h in pins.items():\n   descriptor({'path':p,'sha256':h});raw=buffers[p]\n   require(type(raw)is bytes and len(raw)<=256*2**20,'unchanged per-leaf256MiB cap')\n   require(digest(raw)==h,'supplied bytes do not match finite pin: '+p);self.total+=len(raw)\n  require(self.total<=2*2**30,'unchanged total2GiB cap')\n def raw(self,value):\n  value=descriptor(value);p,h=value['path'],value['sha256']\n  require(self.pins.get(p)==h,'required input absent or conflicting: '+p)\n  self.files[p]=h;self.inputs[p]=(h,None);return self.buffers[p]\n def bind(self,p,h,retain=True,gate=False):\n  raw=self.raw({'path':str(p),'sha256':h});return raw if retain else None\n def read(self,p,h=None):return self.raw({'path':str(p),'sha256':self.pins[str(p)] if h is None else h})\n def file(self,p,h=None):\n  h=self.pins[str(p)]if h is None else h;self.read(p,h);return h\n def json(self,p,h=None):return strict_json(self.read(p,h))\n def doc(self,value):return strict_json(self.raw(value))\n def descriptor(self,value):return self.doc(value)\n def map(self,values):\n  require(type(values)is dict,'explicit pin map')\n  for p,h in values.items():self.raw({'path':p,'sha256':h})\n def lines(self,p):return iter(self.read(p).decode('utf-8').splitlines(keepends=True))\n def add_history(self,history):\n  raw=encode(history);h=digest(raw)\n  if HISTORY_PATH in self.pins:require(self.pins[HISTORY_PATH]==h and self.buffers[HISTORY_PATH]==raw,'existing history differs from exact construction')\n  else:\n   require(len(self.pins)<8192 and len(raw)<=256*2**20 and self.total+len(raw)<=2*2**30,'history exceeds unchanged finite limits')\n   self.pins[HISTORY_PATH]=h;self.buffers[HISTORY_PATH]=raw;self.total+=len(raw)\n  return {'path':HISTORY_PATH,'sha256':h}",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1/Memory.original.py",
+    "sha256": "f92cd070008c3b9947d55c35fc6f355ce48749667c75838634908c870aae9456"
+  },
+  "exact_tool_calls": [
+    {
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast,hashlib\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.py');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='ad1f2a7f47a02e1a6823122e16c463c037ca4bc730fd9c91b0ef1138e47f25cd';s=b.decode();t=ast.parse(s)\nn=next(n for n in t.body if isinstance(n,ast.ClassDef)and n.name=='Memory');print('MEMORY',n.lineno,n.end_lineno);print(ast.get_source_segment(s,n))\nfor n in t.body:\n if isinstance(n,ast.FunctionDef)and n.name in ['need','ref','encode','sha','digest','exact','descriptor','path','false','validate_ref','history_ref','canonical','get_sha','canonical_path']:print('\\nFUNCTION',n.name,n.lineno);print(ast.get_source_segment(s,n))\nPY",
+        "max_output_tokens": 7000,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "mat7_count_source_inspection",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "e992e9",
+        "exit_code": 0,
+        "original_token_count": 814,
+        "output": "MEMORY 63 95\nclass Memory:\n \"\"\"Authentication of supplied bytes only; makes no physical identity observation.\"\"\"\n def __init__(self,pins,buffers):\n  require(type(pins)is dict and type(buffers)is dict and 0<len(pins)<=8192 and set(pins)==set(buffers),'complete finite supplied map')\n  self.pins=dict(pins);self.buffers=dict(buffers);self.files={};self.inputs={};self.total=0\n  for p,h in pins.items():\n   descriptor({'path':p,'sha256':h});raw=buffers[p]\n   require(type(raw)is bytes and len(raw)<=256*2**20,'unchanged per-leaf256MiB cap')\n   require(digest(raw)==h,'supplied bytes do not match finite pin: '+p);self.total+=len(raw)\n  require(self.total<=2*2**30,'unchanged total2GiB cap')\n def raw(self,value):\n  value=descriptor(value);p,h=value['path'],value['sha256']\n  require(self.pins.get(p)==h,'required input absent or conflicting: '+p)\n  self.files[p]=h;self.inputs[p]=(h,None);return self.buffers[p]\n def bind(self,p,h,retain=True,gate=False):\n  raw=self.raw({'path':str(p),'sha256':h});return raw if retain else None\n def read(self,p,h=None):return self.raw({'path':str(p),'sha256':self.pins[str(p)] if h is None else h})\n def file(self,p,h=None):\n  h=self.pins[str(p)]if h is None else h;self.read(p,h);return h\n def json(self,p,h=None):return strict_json(self.read(p,h))\n def doc(self,value):return strict_json(self.raw(value))\n def descriptor(self,value):return self.doc(value)\n def map(self,values):\n  require(type(values)is dict,'explicit pin map')\n  for p,h in values.items():self.raw({'path':p,'sha256':h})\n def lines(self,p):return iter(self.read(p).decode('utf-8').splitlines(keepends=True))\n def add_history(self,history):\n  raw=encode(history);h=digest(raw)\n  if HISTORY_PATH in self.pins:require(self.pins[HISTORY_PATH]==h and self.buffers[HISTORY_PATH]==raw,'existing history differs from exact construction')\n  else:\n   require(len(self.pins)<8192 and len(raw)<=256*2**20 and self.total+len(raw)<=2*2**30,'history exceeds unchanged finite limits')\n   self.pins[HISTORY_PATH]=h;self.buffers[HISTORY_PATH]=raw;self.total+=len(raw)\n  return {'path':HISTORY_PATH,'sha256':h}\n\nFUNCTION exact 32\ndef exact(value,names,label):\n require(type(value)is dict and set(value)==set(names.split() if type(names)is str else names),label+': exact fields')\n\nFUNCTION encode 34\ndef encode(value):return (json.dumps(value,indent=2,sort_keys=True,allow_nan=False)+'\\n').encode()\n\nFUNCTION digest 35\ndef digest(raw):return hashlib.sha256(raw).hexdigest()\n\nFUNCTION ref 36\ndef ref(name):\n path,sha=SOURCES[name];return {'path':path,'sha256':sha}\n\nFUNCTION descriptor 38\ndef descriptor(value):\n exact(value,'path sha256','descriptor');p,h=value['path'],value['sha256']\n require(type(p)is str and p.startswith('/') and str(Path(p))==p and '\\x00'not in p and '\\\\'not in p and\n         all(x not in ('','.','..')for x in p[1:].split('/')),'canonical explicit file path')\n require(type(h)is str and re.fullmatch('[0-9a-f]{64}',h)is not None,'complete SHA256')\n require(p.startswith(ROOT+'/') or p.startswith('/workspace/.proof-native/') or p.startswith('/workspace/.proof-linux/') or\n         (p==PYTHON and h==PYTHON_SHA),'finite file domain')\n return value\n\nFUNCTION false 61\ndef false(record):require(all(record[k]is False for k in FALSE),'no acceptance')\n",
+        "wall_time_seconds": 3.498e-05
+      }
+    },
+    {
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.py');s=p.read_text();t=ast.parse(s)\nfor n in t.body:\n if isinstance(n,ast.FunctionDef)and n.name in ['require','strict_json']:print(ast.get_source_segment(s,n))\n if isinstance(n,ast.Assign)and any(isinstance(x,ast.Name)and x.id in ['ROOT','HISTORY_PATH','PYTHON','PYTHON_SHA','OUTPUT']for x in n.targets):print(ast.get_source_segment(s,n))\nPY",
+        "max_output_tokens": 3000,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "mat7_count_pure_dependencies",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "fcc292",
+        "exit_code": 0,
+        "original_token_count": 207,
+        "output": "ROOT='/workspace/conleche-to-hol-rocq'\nOUTPUT = E+'/persistent-string-promotion-boundary-bindings-v6'\nHISTORY_PATH=OUTPUT+'/post-disposition-history.json'\nPYTHON='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'\nPYTHON_SHA='fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'\ndef require(value,message):\n if not value:raise ValueError(message)\ndef strict_json(raw):\n def pairs(rows):\n  result={}\n  for key,value in rows:\n   require(key not in result,'duplicate JSON key');result[key]=value\n  return result\n def reject(value):raise ValueError('nonfinite JSON constant')\n def floating(value):\n  value=float(value);require(math.isfinite(value),'nonfinite JSON float');return value\n return json.loads(raw.decode('utf-8'),object_pairs_hook=pairs,parse_constant=reject,parse_float=floating)\n",
+        "wall_time_seconds": 4.5753e-05
+      }
+    },
+    {
+      "arguments": {
+        "cmd": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1')\np.mkdir(exist_ok=False)\nprint(str(p))\nPY",
+        "max_output_tokens": 500,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "mat7_count_owned_directory",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "10fc6b",
+        "exit_code": 0,
+        "original_token_count": 27,
+        "output": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1\n",
+        "wall_time_seconds": 4.942e-05
+      }
+    },
+    {
+      "arguments": "*** Begin Patch\n*** Add File: /workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1/test-proposed-memory.py\n+\"\"\"Design-only two-literal Memory count test; no production module import.\"\"\"\n+import ast,copy,hashlib,json,math,re\n+from pathlib import Path\n+O=Path(__file__).parent\n+SOURCE=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.py')\n+SOURCE_SHA='ad1f2a7f47a02e1a6823122e16c463c037ca4bc730fd9c91b0ef1138e47f25cd'\n+raw=SOURCE.read_bytes();assert hashlib.sha256(raw).hexdigest()==SOURCE_SHA\n+source=raw.decode();tree=ast.parse(source)\n+memory=next(n for n in tree.body if isinstance(n,ast.ClassDef)and n.name=='Memory')\n+original=ast.get_source_segment(source,memory)\n+assert original.count('8192')==2\n+proposed=original.replace('8192','16384')\n+old_tree=ast.parse(original);new_tree=ast.parse(proposed)\n+checks=[]\n+def check(name,value):\n+ assert value,name\n+ checks.append(name)\n+def ast_deltas(a,b,path='module'):\n+ if type(a)is not type(b):return [(path,a,b)]\n+ if isinstance(a,ast.AST):\n+  out=[]\n+  for key,value in ast.iter_fields(a):out+=ast_deltas(value,getattr(b,key),path+'.'+key)\n+  return out\n+ if isinstance(a,list):\n+  if len(a)!=len(b):return [(path,a,b)]\n+  out=[]\n+  for i,(x,y)in enumerate(zip(a,b)):out+=ast_deltas(x,y,path+'['+str(i)+']')\n+  return out\n+ return []if a==b else[(path,a,b)]\n+deltas=ast_deltas(old_tree,new_tree)\n+check('exactly two AST constant values change8192 to16384',len(deltas)==2 and all(a==8192 and b==16384 and p.endswith('.value')for p,a,b in deltas))\n+old_methods={n.name:ast.get_source_segment(original,n)for n in old_tree.body[0].body if isinstance(n,ast.FunctionDef)}\n+new_methods={n.name:ast.get_source_segment(proposed,n)for n in new_tree.body[0].body if isinstance(n,ast.FunctionDef)}\n+check('only constructor and add_history method bytes differ',set(old_methods)==set(new_methods)and {n for n in old_methods if old_methods[n]!=new_methods[n]}=={'__init__','add_history'})\n+for name in ('__init__','add_history'):\n+ check(name+' changes only one cardinality literal',old_methods[name].count('8192')==1 and old_methods[name].replace('8192','16384')==new_methods[name])\n+check('constructor remains inclusive and new-history insertion remains strict','0<len(pins)<=16384'in new_methods['__init__']and 'len(self.pins)<16384'in new_methods['add_history'])\n+check('256MiB per-leaf and2GiB total expressions remain byte-identical',all(old_methods[name].count(text)==new_methods[name].count(text)==1 for name in ('__init__','add_history')for text in ('256*2**20','2*2**30')))\n+changed_source=source.replace(original,proposed,1)\n+check('full module AST differs only at the same two literal values',len(ast_deltas(tree,ast.parse(changed_source)))==2 and all(a==8192 and b==16384 for p,a,b in ast_deltas(tree,ast.parse(changed_source))))\n+outside_old=source.split(original,1);outside_new=changed_source.split(proposed,1)\n+check('all full-module bytes outside Memory preserved',outside_old==outside_new)\n+required={'require','exact','encode','digest','descriptor','strict_json'}\n+definitions=[n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name in required]\n+check('exact six pure helper definitions selected',len(definitions)==6 and {n.name for n in definitions}==required)\n+for n in definitions+[memory]:\n+ check('selected '+n.name+' has no filesystem process or import operations',not any(isinstance(x,(ast.Import,ast.ImportFrom,ast.With,ast.AsyncWith))or(isinstance(x,ast.Call)and isinstance(x.func,ast.Attribute)and x.func.attr in ('open','read_bytes','read_text','write_bytes','write_text','stat','lstat','resolve','mkdir','run','Popen','system'))for x in ast.walk(n)))\n+constants={}\n+for n in tree.body:\n+ if isinstance(n,ast.Assign)and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)and n.targets[0].id in ('ROOT','PYTHON','PYTHON_SHA'):\n+  constants[n.targets[0].id]=ast.literal_eval(n.value)\n+assert set(constants)=={'ROOT','PYTHON','PYTHON_SHA'}\n+fictional_history=str(O/'fictional-inputs/history.json')\n+namespace={'__builtins__':__builtins__,'json':json,'hashlib':hashlib,'math':math,'re':re,'Path':Path,**constants,'HISTORY_PATH':fictional_history}\n+pure=ast.Module(body=[copy.deepcopy(n)for n in definitions]+[copy.deepcopy(new_tree.body[0])],type_ignores=[])\n+exec(compile(ast.fix_missing_locations(pure),'<six-pure-helpers-and-proposed-Memory>','exec'),namespace)\n+Memory=namespace['Memory'];digest=namespace['digest'];encode=namespace['encode']\n+old_namespace=dict(namespace);exec(compile(old_tree,'<frozen-original-Memory>','exec'),old_namespace)\n+Original=old_namespace['Memory']\n+tiny=b'x';tiny_hash=digest(tiny)\n+def fixture(count,history=None):\n+ buffers={str(O/'fictional-inputs'/('leaf-'+str(i)+'.json')):tiny for i in range(count-(history is not None))}\n+ if history is not None:buffers[fictional_history]=encode(history)\n+ return {p:digest(b)for p,b in buffers.items()},buffers\n+def rejects(label,fn):\n+ try:fn()\n+ except ValueError:check(label,True)\n+ else:raise AssertionError(label+' did not reject')\n+boundary_results=[]\n+for count in (0,1,8192,8193,12274,16384,16385):\n+ pins,buffers=fixture(count)\n+ expected=1<=count<=16384\n+ if expected:\n+  m=Memory(pins,buffers);check('constructor accepts count'+str(count),len(m.pins)==count and m.total==count)\n+ else:rejects('constructor rejects count'+str(count),lambda:Memory(pins,buffers))\n+ boundary_results.append({'count':count,'accepted':expected})\n+pins,buffers=fixture(8192);check('original constructor8192 baseline retained',len(Original(pins,buffers).pins)==8192)\n+pins,buffers=fixture(8193);rejects('original constructor8193 rejects as expected',lambda:Original(pins,buffers))\n+history={'fictional_history':True,'proof_acceptance':False,'full_port_complete':False}\n+history_raw=encode(history);history_sha=digest(history_raw)\n+pins,buffers=fixture(16383);m=Memory(pins,buffers);before=m.total;ref=m.add_history(history)\n+check('new history16383 to16384 succeeds',len(m.pins)==16384 and m.total==before+len(history_raw)and ref=={'path':fictional_history,'sha256':history_sha}and m.buffers[fictional_history]==history_raw)\n+pins,buffers=fixture(16384);m=Memory(pins,buffers);state=(dict(m.pins),dict(m.buffers),m.total)\n+rejects('new history from16384 rejects',lambda:m.add_history(history));check('rejected new history leaves map and total unchanged',(m.pins,m.buffers,m.total)==state)\n+pins,buffers=fixture(16384,history);m=Memory(pins,buffers);state=(dict(m.pins),dict(m.buffers),m.total);ref=m.add_history(history)\n+check('existing identical history at16384 accepted without mutation',ref=={'path':fictional_history,'sha256':history_sha}and(m.pins,m.buffers,m.total)==state)\n+rejects('existing history atcap with changed value rejects',lambda:m.add_history({**history,'fictional_history':False}));check('mismatched existing history leaves map unchanged',(m.pins,m.buffers,m.total)==state)\n+m.buffers[fictional_history]=b'wrong-bytes';rejects('same existing pin but mismatching history bytes rejects',lambda:m.add_history(history))\n+check('fixture buffers are tiny and fictional',len(history_raw)<256 and tiny==b'x'and fictional_history.startswith(str(O)+'/fictional-inputs/'))\n+report={'schema':'proposed_mat7_memory_count_independent_design_review_v1','source':{'path':str(SOURCE),'sha256':SOURCE_SHA},'scope':'Proposed isolated Memory class only; final MAT7 source does not exist in this review. Six selected pure helpers plus old/proposed Memory were executed on tiny fictional buffers. No complete module, prepare, materialize, payload or process was run.','checks':checks,'checks_passed':len(checks),'ast_deltas':[{'path':p,'old':a,'new':b}for p,a,b in deltas],'constructor_boundaries':boundary_results,'unchanged_other_memory_methods':sorted(set(old_methods)-{'__init__','add_history'}),'history_fixture_path':fictional_history,'fictional_path_not_created_or_opened':True,'proposed_memory_sha256':digest(proposed.encode()),'old_memory_sha256':digest(original.encode()),'per_leaf_bytes':256*2**20,'total_bytes':2*2**30,'final_mat7_source_reviewed':False,'canonical_changes':False,'actual_runtime_payloads_read':False,'prepare_or_materialize_called':False,'compiler_or_kernel_executed':False,'proof_acceptance':False,'full_port_complete':False}\n+for name,data in [('Memory.original.py',original.encode()),('Memory.proposed.py',proposed.encode()),('results.json',(json.dumps(report,indent=2,sort_keys=True)+'\\n').encode())]:\n+ with(O/name).open('xb')as stream:stream.write(data)\n+print(json.dumps({'checks_passed':len(checks),'results_sha256':digest((O/'results.json').read_bytes()),'proposed_memory_sha256':report['proposed_memory_sha256'],'final_mat7_source_reviewed':False,'full_port_complete':False}))\n*** End Patch",
+      "cache_key": "mat7_count_test_source_write",
+      "tool": "apply_patch",
+      "tool_result": {}
+    },
+    {
+      "arguments": {
+        "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1/test-proposed-memory.py",
+        "max_output_tokens": 3000,
+        "workdir": "/workspace/conleche-to-hol-rocq"
+      },
+      "cache_key": "mat7_count_test_execution",
+      "tool": "exec_command",
+      "tool_result": {
+        "chunk_id": "387e85",
+        "exit_code": 0,
+        "original_token_count": 67,
+        "output": "{\"checks_passed\": 33, \"results_sha256\": \"225d541e9428c91e8a14062f0ac71d0837b6b831eb274536354990c4cac241bd\", \"proposed_memory_sha256\": \"9bf7de85fcb53d4952925890f73727d4d476e20471be0722a6a293b2ad467192\", \"final_mat7_source_reviewed\": false, \"full_port_complete\": false}\n",
+        "wall_time_seconds": 1.5223551419999999
+      }
+    }
+  ],
+  "final_mat7_source_reviewed": false,
+  "findings": {
+    "actual_runtime_payloads_read": false,
+    "ast_deltas": [
+      {
+        "new": 16384,
+        "old": 8192,
+        "path": "module.body[0].body[1].body[0].value.args[0].values[2].comparators[1].value"
+      },
+      {
+        "new": 16384,
+        "old": 8192,
+        "path": "module.body[0].body[11].body[2].orelse[0].value.args[0].values[0].comparators[0].value"
+      }
+    ],
+    "canonical_changes": false,
+    "checks": [
+      "exactly two AST constant values change8192 to16384",
+      "only constructor and add_history method bytes differ",
+      "__init__ changes only one cardinality literal",
+      "add_history changes only one cardinality literal",
+      "constructor remains inclusive and new-history insertion remains strict",
+      "256MiB per-leaf and2GiB total expressions remain byte-identical",
+      "full module AST differs only at the same two literal values",
+      "all full-module bytes outside Memory preserved",
+      "exact six pure helper definitions selected",
+      "selected require has no filesystem process or import operations",
+      "selected exact has no filesystem process or import operations",
+      "selected encode has no filesystem process or import operations",
+      "selected digest has no filesystem process or import operations",
+      "selected descriptor has no filesystem process or import operations",
+      "selected strict_json has no filesystem process or import operations",
+      "selected Memory has no filesystem process or import operations",
+      "constructor rejects count0",
+      "constructor accepts count1",
+      "constructor accepts count8192",
+      "constructor accepts count8193",
+      "constructor accepts count12274",
+      "constructor accepts count16384",
+      "constructor rejects count16385",
+      "original constructor8192 baseline retained",
+      "original constructor8193 rejects as expected",
+      "new history16383 to16384 succeeds",
+      "new history from16384 rejects",
+      "rejected new history leaves map and total unchanged",
+      "existing identical history at16384 accepted without mutation",
+      "existing history atcap with changed value rejects",
+      "mismatched existing history leaves map unchanged",
+      "same existing pin but mismatching history bytes rejects",
+      "fixture buffers are tiny and fictional"
+    ],
+    "checks_passed": 33,
+    "compiler_or_kernel_executed": false,
+    "constructor_boundaries": [
+      {
+        "accepted": false,
+        "count": 0
+      },
+      {
+        "accepted": true,
+        "count": 1
+      },
+      {
+        "accepted": true,
+        "count": 8192
+      },
+      {
+        "accepted": true,
+        "count": 8193
+      },
+      {
+        "accepted": true,
+        "count": 12274
+      },
+      {
+        "accepted": true,
+        "count": 16384
+      },
+      {
+        "accepted": false,
+        "count": 16385
+      }
+    ],
+    "fictional_path_not_created_or_opened": true,
+    "final_mat7_source_reviewed": false,
+    "full_port_complete": false,
+    "history_fixture_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1/fictional-inputs/history.json",
+    "old_memory_sha256": "f92cd070008c3b9947d55c35fc6f355ce48749667c75838634908c870aae9456",
+    "per_leaf_bytes": 268435456,
+    "prepare_or_materialize_called": false,
+    "proof_acceptance": false,
+    "proposed_memory_sha256": "9bf7de85fcb53d4952925890f73727d4d476e20471be0722a6a293b2ad467192",
+    "schema": "proposed_mat7_memory_count_independent_design_review_v1",
+    "scope": "Proposed isolated Memory class only; final MAT7 source does not exist in this review. Six selected pure helpers plus old/proposed Memory were executed on tiny fictional buffers. No complete module, prepare, materialize, payload or process was run.",
+    "source": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.py",
+      "sha256": "ad1f2a7f47a02e1a6823122e16c463c037ca4bc730fd9c91b0ef1138e47f25cd"
+    },
+    "total_bytes": 2147483648,
+    "unchanged_other_memory_methods": [
+      "bind",
+      "descriptor",
+      "doc",
+      "file",
+      "json",
+      "lines",
+      "map",
+      "raw",
+      "read"
+    ]
+  },
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "proposed_memory": {
+    "bytes": 2083,
+    "exact_source": "class Memory:\n \"\"\"Authentication of supplied bytes only; makes no physical identity observation.\"\"\"\n def __init__(self,pins,buffers):\n  require(type(pins)is dict and type(buffers)is dict and 0<len(pins)<=16384 and set(pins)==set(buffers),'complete finite supplied map')\n  self.pins=dict(pins);self.buffers=dict(buffers);self.files={};self.inputs={};self.total=0\n  for p,h in pins.items():\n   descriptor({'path':p,'sha256':h});raw=buffers[p]\n   require(type(raw)is bytes and len(raw)<=256*2**20,'unchanged per-leaf256MiB cap')\n   require(digest(raw)==h,'supplied bytes do not match finite pin: '+p);self.total+=len(raw)\n  require(self.total<=2*2**30,'unchanged total2GiB cap')\n def raw(self,value):\n  value=descriptor(value);p,h=value['path'],value['sha256']\n  require(self.pins.get(p)==h,'required input absent or conflicting: '+p)\n  self.files[p]=h;self.inputs[p]=(h,None);return self.buffers[p]\n def bind(self,p,h,retain=True,gate=False):\n  raw=self.raw({'path':str(p),'sha256':h});return raw if retain else None\n def read(self,p,h=None):return self.raw({'path':str(p),'sha256':self.pins[str(p)] if h is None else h})\n def file(self,p,h=None):\n  h=self.pins[str(p)]if h is None else h;self.read(p,h);return h\n def json(self,p,h=None):return strict_json(self.read(p,h))\n def doc(self,value):return strict_json(self.raw(value))\n def descriptor(self,value):return self.doc(value)\n def map(self,values):\n  require(type(values)is dict,'explicit pin map')\n  for p,h in values.items():self.raw({'path':p,'sha256':h})\n def lines(self,p):return iter(self.read(p).decode('utf-8').splitlines(keepends=True))\n def add_history(self,history):\n  raw=encode(history);h=digest(raw)\n  if HISTORY_PATH in self.pins:require(self.pins[HISTORY_PATH]==h and self.buffers[HISTORY_PATH]==raw,'existing history differs from exact construction')\n  else:\n   require(len(self.pins)<16384 and len(raw)<=256*2**20 and self.total+len(raw)<=2*2**30,'history exceeds unchanged finite limits')\n   self.pins[HISTORY_PATH]=h;self.buffers[HISTORY_PATH]=raw;self.total+=len(raw)\n  return {'path':HISTORY_PATH,'sha256':h}",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-mat7-count-supplemental-source-v1/Memory.proposed.py",
+    "sha256": "9bf7de85fcb53d4952925890f73727d4d476e20471be0722a6a293b2ad467192"
+  },
+  "reviewer": "/root/gen5_actual_peer_resume/writer_v3_handoff_peer",
+  "schema": "proposed_mat7_memory_count_supplemental_observations_v1",
+  "scope": "Design-only two-literal count relaxation in isolated Memory; no final MAT7 source or runtime admission clearance."
+}

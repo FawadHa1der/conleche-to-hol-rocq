@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json,hashlib\nH=pathlib.Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v12')\nfor p in sorted(H.rglob('*')):\n if p.is_file():print(str(p.relative_to(H)),p.stat().st_size)\np=H/'routes/conservative-input-count-census.json'\nif p.exists():\n b=p.read_bytes();o=json.loads(b);print('CENSUS',hashlib.sha256(b).hexdigest(),{k:v for k,v in o.items() if k not in ['declared_digest_variants']});print('CONFLICTS',{k:v for k,v in o['declared_digest_variants'].items() if len(v)>1})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1800
+  },
+  "tool_result": {
+    "chunk_id": "6c5f71",
+    "wall_time_seconds": 0.000045057,
+    "exit_code": 0,
+    "original_token_count": 43,
+    "output": "migration/activation-and-public.py 1615\nmigration/build-source.py 10700\nmigration/promotion-checks.py 4086\nmigration/test-core.py 11017\nroutes/capture-count-census.py 2383\n"
+  }
+}
