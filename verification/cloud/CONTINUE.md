@@ -73,7 +73,18 @@ all 32 definitions remain unchanged. Capture V6 source `cc76dc0d...` is cleared
 by peer `2aafa0c1...` and root `078775d9...`; collector V5 `ac781ea8...` by
 peer `f28eac68...` and root `f290e129...`; post-writer helper `7c8115a4...` by
 final peer `c4bcb126...` and root `36927c5e...`. The physical boundary driver
-source is being finalized. Actual capture is next; no V6 runtime acceptance exists.
+source requires a fresh capture-source successor. Actual capture39652 failed
+preflight before any payload read because root accidentally reused an existing
+selected helper path: `boundary-selection-root-review-v6/review.py`. The old
+6075-byte source `f339b4b5...` was replaced by root's8828-byte `580877dc...`.
+The exact historical bytes are restored from commit2c937305, and the colliding
+source is retained under `capture-v7-census-refusal-v1`. The7570-input stat total
+again matches1,638,318,523. Failure/correction disposition `153e5305...` preserves
+the complete39652 terminal and explicitly supersedes selection root `e0de3830...`
+for new admission. No preparation, gate or proof ran. Additive selection V8,
+capture source V7/attempt V8 and new root clearance are being prepared; MAT6,
+V11 dispatch and the PoolCopy0 repair remain unchanged. Create new helper paths
+exclusively; an Add File patch alone does not prevent overwriting an old path.
 
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
@@ -84,8 +95,9 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next finish the physical boundary driver source review and perform the cleared
-physical capture. Then perform process absence, independent
+Next independently/root review the additive retry selection and capture source,
+then perform fresh physical capture. Finish the physical boundary driver source
+review before process absence and independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
 a later binding timestamp than root history4e6; do not assume their hashes match.

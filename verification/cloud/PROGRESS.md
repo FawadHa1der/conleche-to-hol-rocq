@@ -2140,3 +2140,19 @@ errors c6f4ff/945c2e are preserved with scripts/returns; neither invoked
 a production helper or issued a positive review. All unchanged physical
 read, process identity, freshness and tool-terminal requirements remain.
 No actual V6 capture/scan/gate/proof yet. full_port_complete=false.
+
+Actual capture39652 (startb97134,pollb4f40a exit1) refused preflight census
+before any payload read or MAT.prepare call. Root caused a historical helper
+path collision: selected boundary-selection-root-review-v6/review.py was
+6075B/f339b4 but overwritten by8828B/580877 in be49e68b, adding2753B to
+the census. Full start/poll/request/outcome are retained. Root restored exact
+f339 from2c937305 (ba495c), preserving580 at capture-v7-census-refusal-v1.
+The original7570-leaf stat census again matches1638318523 (81b77d). Root
+disposition153e5305 passed76f8ad exit0 with21pins and explicitly supersedes
+e0de3830 for new admission; it grants no preparation/proof acceptance. Only
+this historical source path was unintentionally changed across the two recent
+source commits; proof sources and accepted evidence remain unchanged. Additive
+selectionV8/capture-sourceV7/attemptV8 with exclusive new paths is in progress.
+A separate driver-generator parameter-shadowing refusal827f83 was preserved
+before candidate output; an additive source correction is in progress.
+full_port_complete=false.

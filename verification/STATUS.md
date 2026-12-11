@@ -19,6 +19,10 @@ V11 guard/outer source is cleared by peer46e4fafe/root2715da49, and finalized
 V6 materializer source by peerdfe21ca8/roote36f17b3. Fresh V6 physical preparation,
 process absence, independent boundary review, dispatch and recursive kernel audit
 remain pending. Accepted endpoint counts remain unchanged; `full_port_complete=false`.
+A subsequent input capture (session39652) refused a changed helper-file census
+before reading payloads. Root restored the exact historical helper and retained
+the failed attempt; fresh reviewed capture remains pending. This was a preparation
+failure and changes no mathematical endpoint.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the
