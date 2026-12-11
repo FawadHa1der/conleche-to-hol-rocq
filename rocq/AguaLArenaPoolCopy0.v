@@ -24,7 +24,16 @@ Theorem pool_copy0_body_success p fuel s signal t :
  heap t=cp0W(alloc0Mem(heap s)(locals s 1))(alloc0Q(heap s))
    (locals s 0)(locals s 1)(locals s 3).
 Proof.
- intros Lookup Run;cbn[poolCopy0Body step evalArgs evalE bind]in Run.
+ intros Lookup Run.
+ change(bind
+   (bind(invoke p(exec p fuel)"pool_alloc0"[locals s 1]s)
+    (fun callResult=>let '(values,mid):=callResult in
+     Ok(Normal,setLocs mid[2%nat]values)))
+   (fun outcome=>let '(outSignal,after):=outcome in
+    match outSignal with
+    | Normal=>step p(exec p fuel)(Seq copy0Loop(Return[Var 2]))after
+    | _=>Ok(outSignal,after)
+    end)=Ok(signal,t))in Run.
  destruct(invoke p(exec p fuel)"pool_alloc0"[locals s 1]s)
    as[[values mid]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
  destruct(pool_alloc0_success p fuel "pool_alloc0" s(locals s 1)values mid Lookup Call)

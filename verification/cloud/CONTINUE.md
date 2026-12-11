@@ -10,6 +10,15 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+CanonicalPoolCopy0 repair51671305 is applied under root promotion4dec58d1,
+after complete V5 archive/acceptance commit3fa9b90b was verified pushed. Only
+initial proof-body reduction changed; statements/models/imports/rest unchanged.
+All694 current sources match V6 plan/pins. FailedV5 and retained-before31b
+remain unchanged. Repairedsource is uncompiled. Next: finish source-reviewed
+V11 successor and complete467-leader/42-control history, then fresh capture,
+absence, independent boundary, one-shot gate and actual694 recursive replay.
+No prior gate is reusable. full_port_complete=false.
+
 V5 preservation is accepted for byte retention only: independent87799efd and
 root disposition91fe0ac2 bind failed73700 to successfularchive64642. Archive
 checkpointe65dd3c4 is pushed. The independent reviewer rehashed the archive and

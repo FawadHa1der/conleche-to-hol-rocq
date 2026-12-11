@@ -2079,3 +2079,10 @@ preservation by actual64642. Root actual18a9 and independent review each hashed
 archive6080e94c; neither claims independent decoding. Archive checkpointe65dd3c4
 is pushed. CanonicalPoolCopy0 remains31b until this disposition is pushed.
 Proof acceptance and full_port_complete remain false.
+
+CanonicalPoolCopy0 source5167 applied by root66a071 exit0 under sharedproof
+lock after preservation3fa9b90b verifiedpushed. Promotion4dec58d1 verifies
+all694 currentV6 sourcepins and unchanged failedV5/retainedbefore31b. Only
+initial tactic changed; runtime benefit/compiler/kernel still unverified.
+V11 source successor/history and fresh actual admission remain next.
+full_port_complete=false.
