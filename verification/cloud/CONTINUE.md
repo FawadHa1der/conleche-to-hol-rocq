@@ -34,7 +34,13 @@ V5 materializer is root-cleared (da66045b). The4,282-file/1,432,216,344-byte
 selection is independently/root reviewed (dd94a034/bdd16897). Capture source9e3
 and corrected command template0702 are root-cleared (fbfd750c). The rejected
 argv template8ebf and incorrect positive peer review remain preserved. Actual
-physical capture and fresh admission are next.
+capture43674 subsequently failed exit1 before full preparation:2337 files /
+635171883 bytes read, then an ancestor link-count change from concurrent source
+directory creation. Root failure33aa5807 preserves the full terminal and seven
+attempt metadata files. The named leaf identity/hash is unchanged; no compiler
+ran. Retry selection-v6/capture source-v5/attempt-v6 is being prepared, retaining
+unused bindings-v5 destinations. All writers must be quiescent during actual
+physical passes; preserve ancestor checks unchanged.
 Independent actual archive metadatadcc2ff56 and root disposition44bb7ca4 bind
 the preserved failed35992 generation; neither grants proof/origin acceptance.
 Do not reuse the consumed V9 gate or accepted-origin claims for failed artifacts.

@@ -1968,3 +1968,21 @@ Corrected template0702 changes only argv7 to duplicate the source hash. Twelve
 independent argument-flow checks and root actual-source AST handoff checks
 passed; rootfbfd750c clears only source9e3 plus corrected template0702. No
 actual capture or compiler run has yet occurred. All completion flags stayfalse.
+
+### 2026-12-10 UTC: Preserve failed capture and coordinate a quiet retry
+
+Checkpoint6841fa84 was pushed before fresh requesta4428a22. Admission showed
+31722508288 bytes container headroom and26304204800 free disk. Actual capture
+43674/start8aff6f/terminal9132fb exited1 after2337 complete first-pass files
+(635171883 bytes), before full preparation, second pass or final identities.
+The first repository evidence leaf refused its pre-open inventory comparison.
+Root50b1eb verified full unchanged11-field collection23d6c429 and all7 attempt
+files; root disposition33aa5807 accepts preservation only. Post-terminal leaf
+identity and hash still match; the E ancestor link count changed706 to708. Two
+evidence child directories have ctimes within the captured interval, matching
+concurrent source-review preparation. The failure did not retain its current
+identity snapshot; this diagnosis explicitly uses the post-terminal comparison.
+Root had allowed those concurrent writes and now requires all writers to pause
+for physical capture. No check is weakened, ordinary history remains351/33,
+no compiler ran, and bindings-v5 was never created. A fresh attempt-v6 will
+retain this failed generation and use a new finite selection. Full port false.
