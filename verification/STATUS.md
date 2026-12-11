@@ -12,8 +12,12 @@ The current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after
 28004646912 bytes minimum headroom. No new endpoint or recursive kernel audit
 is accepted. Full terminale4be7f06 and failed partial resultd1efcdb6 are retained.
 Independent failure review7023185d and root metadata dispositiond73d4192 passed;
-checkpoint05499e1d is pushed. Whole V6 archive/readback and the isolated timing
-diagnostic remain pending. `full_port_complete=false`.
+checkpoint05499e1d is pushed. Whole V6 archive4ff6cd1d (13343 members,47944859
+bytes) is accepted for preservation by root03328d58/peerd7c29b65 and pushed
+in684bbf1f. Isolated diagnostic42707 is running with only `-time` added. Every
+first-theorem tactic completed quickly; its first Qed is the observed slow
+boundary. No diagnostic terminal or proof acceptance is claimed yet.
+`full_port_complete=false`.
 
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.
 The canonical Pool proof-body repair51671305 was attempted in70628 and timed

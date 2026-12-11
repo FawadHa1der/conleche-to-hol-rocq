@@ -14,7 +14,7 @@ Continue the existing checkout and `complete-upstream-port` branch. Do not reset
 to the original starting commit. The exact Linux toolchain is installed and
 tested; reusable install/start configuration is saved as draft5, unpublished.
 The user authorizes periodic coherent commits and pushes without force-pushing.
-Latest failure-metadata checkpoint: `05499e1d`.
+Latest archive checkpoint: `684bbf1f`; reviewed timing source: `cf2a563f`.
 
 The repaired694 replay, session70628, finished exit1 at module690,
 `AguaLArenaPoolCopy0`. It reached689 markers:577 original-certificate reuses
@@ -30,15 +30,22 @@ Root rehashed1584 bounded metadata/source files, adopted146 shared retained
 copies after native-byte comparison, and retained one failed Pool source copy.
 Neither metadata review hashed the failed tree's object payloads. Its stat-only
 census is12411 files,718 directories including root,99063667 file bytes.
-Whole V6 generation archive/readback and acceptance remain pending.
+Whole V6 preservation is accepted by root03328d58 and peerd7c29b65. Archive
+4ff6cd1d contains13343 members in47944859 bytes; manifest1647641b binds full
+worker readback, unchanged inventories, gzip CRC/EOF and tar padding. Actual
+archive20696 exited0. Root and peer separately rehashed its compressed bytes;
+neither independently decoded payloads. Rootactual563ecd8e verified3153 inputs.
 
-Next finish the reviewed generation6 preservation worker and fresh serial
-admission, archive the whole failed generation, verify full readback, and obtain
-independent/root acceptance for retained bytes. Then inspect retained Pool aux
-metadata and run the isolated timing diagnostic using existing linux_job.py
-with only `coqc -time` added. Keep300s/4GiB/7GiB limits and the shared proof lock.
-Diagnostic inputs and outputs grant no proof credit. The timing proposal is
-source-only until preservation and the exact isolated copied context are bound.
+Current diagnostic42707 is running `coqc -time` under unchanged300s/4GiB/7GiB
+limits in an isolated copy. Copy69448 verified587 source/object files against the
+accepted archive; manifesta23a7713 and root588-input handoff are retained under
+pool-copy0-v6-timing-root-controls-v1. Timing source peer cd15e561 passed285 checks;
+root2883a2d2 cleared the existing runner and copy helper. The last observed timing
+line is Chars3177-3239 (line64), with every first-theorem tactic completed quickly.
+First Qed atline65 is the current slow boundary; wait for the actual terminal
+before claiming a timeout. Diagnostic results grant no proof credit. Preserve
+its complete start/polls/terminal and outputs. Source agents are investigating a
+statement-preserving proof-body repair; canonical Pool5167 is unchanged.
 
 The previous failed V5 generation is preserved: archive6080e94c has13289 members
 and44407803 bytes, with final root disposition91fe0ac2. Its actual archive

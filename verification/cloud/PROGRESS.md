@@ -4,14 +4,14 @@ This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 `../CLOUD_HANDOFF.json`; those historical handoff records and accepted
 checkpoints remain unchanged. **`full_port_complete=false`.**
 
-Latest pushed checkpoint05499e1d preserves independently/root-reviewed failure
-metadata for repaired694 replay70628. It reached689 markers (577 reused,
-112 freshly compiled) before PoolCopy0 hit300 seconds;115 receipts and complete
-terminal returns are retained. No new endpoint or recursive kernel audit passed.
-Root dispositiond73d4192 rehashed1584 bounded inputs and adopted147 retained
-copies. Whole-generation archive/readback is being prepared, followed by an
-isolated unchanged-limit timing diagnostic. Previous capture/boundary/writer
-checks passed for70628; consumed gate231228 cannot admit another run.
+Latest archive checkpoint684bbf1f preserves all V6 failed-generation bytes:
+47944859-byte archive4ff6cd1d,13343 members, full worker readback and matching
+inventories. Final root03328d58 and independent peerd7c29b65 accept preservation
+only; no new endpoint or recursive kernel audit passed. Timing/copy source285
+checks and root review2883a2d2 are pushed incf2a563f. Diagnostic42707 now runs
+with unchanged limits on587 verified copied files. Its first theorem's tactics
+all completed quickly, leaving first Qed as the observed slow boundary. Actual
+terminal remains pending. Canonical Pool5167 is unchanged and unaccepted.
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Coherent progress is committed and pushed periodically;
