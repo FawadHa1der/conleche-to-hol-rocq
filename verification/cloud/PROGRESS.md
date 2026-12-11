@@ -2481,3 +2481,12 @@ preserving failed drafts and the root tool-envelope read failure before its
 successful correction. Concrete capture request issuer, boundary/writer controls,
 actual capture/acceptance, fresh absence scan and the new proof replay remain
 pending. No new compiler/kernel endpoint is accepted; full_port_complete=false.
+
+The concrete capture issuer90a6 and confirmer7bd9 are placed in the new
+root-launch-v10 directory as two source files only. Root source reviewc4d8e53d
+rehashed35 source/metadata pins and independently reproduced all six literal
+issuer retargets;162 independent checks passed. The resource gate, late root
+review hash argument and all remaining source bytes are unchanged. Every actual
+poll and auxiliary file must later remain within the32-child directory limit.
+No request or capture was issued. Separate initial SC+H phase admission remains
+under review; later U/K/R and all proof gates remain closed.
