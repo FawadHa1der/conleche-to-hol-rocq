@@ -1,0 +1,1 @@
+Independent final Driver V5 source/template review. Read finite source and metadata only. Verify final reconstruction, count consumers, existing algorithm conservation and completed writer source closure. Do not run the driver, source entrypoints, process scans, physical payload reads or preparation/guard/compiler jobs. full_port_complete=false.

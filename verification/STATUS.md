@@ -6,6 +6,11 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+DriverV5 source49685c24 is independently cleared147614f9 and root-cleared
+bf893f0c (195 finite pins; complete65 writer/132 context). Concrete capsule
+issuer/confirmer review remains active; no actual boundary driver or compiler
+run has started. Independent retained scan peerdbd57d1c passed575 checks.
+
 Final finite selection is cleared by peer239edb4b and root060c5e08:13,200
 physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
 groups and59 controls. Root independently reconstructed the selected union and

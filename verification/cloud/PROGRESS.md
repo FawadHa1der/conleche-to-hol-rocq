@@ -48,6 +48,11 @@ scan; absence64dd4eec is retained. Independent final boundary, gate issuance
 and the full694 replay remain pending. No ordinary proof/audit/archive job
 has run since46293.
 
+DriverV5 source49685c24 is independently cleared147614f9 and root-cleared
+bf893f0c (195 finite pins; complete65 writer/132 context). Concrete capsule
+issuer/confirmer review remains active; no actual boundary driver or compiler
+run has started. Independent retained scan peerdbd57d1c passed575 checks.
+
 ## Capacity and setup
 
 The initial machine measurement found approximately 32 GiB available host RAM,

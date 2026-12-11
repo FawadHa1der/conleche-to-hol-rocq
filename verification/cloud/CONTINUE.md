@@ -10,11 +10,13 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
-Next: finish independent/root source review of DriverV5 source49685c24,
-then the directly adapted V7 capsule issuer and confirmer. The issuer now has
-actual scan root8a637279 and awaits only the driver root-source hash. Driver
-source is frozen at evidence/persistent-string-promotion-final-boundary-review-source-v5
-(manifest8c83cd29,freeze17920614). Do not run the writer until actual independent
+Next: finish concrete source review of the directly adapted V7 capsule issuer
+and confirmer, then issue the root capsule and run the independent boundary
+driver. DriverV5 source49685c24 is cleared by peer147614f9/rootbf893f0c; root
+rehashed195 finite source/metadata pins, including the complete65-entry writer
+map and132-entry required context. Its source freeze remains manifest8c83cd29/
+freeze17920614. All capsule-helper anchors are now real, including driver root
+bf893f0c and actual scan root8a637279. Do not run the writer until actual independent
 boundary acceptance. Writer issuer source is root-cleared60dea0de; post source
 is root-cleared8f859a02. Once the writer issues a gate, preserve the unchanged
 120-second gate freshness through post acceptance and V12 guard dispatch.
