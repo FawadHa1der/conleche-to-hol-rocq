@@ -2072,3 +2072,10 @@ proof origin, recursive audit or full-port completion. full_port_complete=false.
 Cloud restarted after this archive; root rehashed archive/transcript/rootactual
 unchanged after startup. Prior agents were lost; successor reviewers continue
 from retained files. No proof/archive job was active during the restart.
+
+V5 independent actual review87799efd sealed clear (88 checks,65 finite pins);
+root preservation disposition91fe0ac2 accepts complete failed73700 byte
+preservation by actual64642. Root actual18a9 and independent review each hashed
+archive6080e94c; neither claims independent decoding. Archive checkpointe65dd3c4
+is pushed. CanonicalPoolCopy0 remains31b until this disposition is pushed.
+Proof acceptance and full_port_complete remain false.

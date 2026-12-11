@@ -10,6 +10,13 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+V5 preservation is accepted for byte retention only: independent87799efd and
+root disposition91fe0ac2 bind failed73700 to successfularchive64642. Archive
+checkpointe65dd3c4 is pushed. The independent reviewer rehashed the archive and
+passed88 checks; no independent decode or proof-origin acceptance is claimed.
+All poll timestamp omissions remain disclosed. Canonical repair promotion is
+next, followed by V11 source review and fresh V6 admission. full_port_complete=false.
+
 Actual V5 archive64642 exited0:13,289 members/44,407,803 bytes, archive6080e94c.
 Root actual18a9ef78 verified all2,550 runner inputs,120 resource samples,
 matching complete inventories and archive digest. The reviewed worker performed
