@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/helper-representation-integration-v1')\ns=(h/'build-helper-v2.py').read_text()\nold=\"    need(not hasattr(inputs,'_v13_representation_provider'),'one helper-owned provider per retained physical input owner')\"\nnew=\"    need(not hasattr(inputs,'_v13_representation_factory_started'),'one helper factory attempt per retained physical input owner')\\n    inputs._v13_representation_factory_started=True\"\nassert s.count(old)==1;s=s.replace(old,new)\nwith (h/'build-helper-v3.py').open('x')as f:f.write(s)\nt=(h/'check-integration-v3.py').read_text().replace(\"H/'build-helper-v2.py'\",\"H/'build-helper-v3.py'\").replace(\"H/'pure-interface-checks-v2.json'\",\"H/'pure-interface-checks-v3.json'\")\nt=t.replace(\"hasattr(inputs,'_v13_representation_provider')\",\"hasattr(inputs,'_v13_representation_factory_started')\")\nold=\"    check('existing provider branch validates exact physical map',\";assert t.count(old)==1\nt=t.replace(old,\"    check('factory marks attempt before compiling provider',new['new_representation_provider'].index('inputs._v13_representation_factory_started=True')<new['new_representation_provider'].index('exec(compile(source'))\\n\"+old)\nwith (h/'check-integration-v4.py').open('x')as f:f.write(t)\nprint({'generator':hashlib.sha256(s.encode()).hexdigest(),'checks_source':hashlib.sha256(t.encode()).hexdigest()})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "8a456e",
+    "wall_time_seconds": 0.000037126,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "{'generator': '85736d6c5c4073d8cbb15d158b192b6ab040302cc07caf3b861a7dbd9ca4e6d7', 'checks_source': 'aaa2493bbbdfe519c1e5f42dd547e15bcd44cbc83c3c6887bfc323364c10ac00'}\n"
+  }
+}

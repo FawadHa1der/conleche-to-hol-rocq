@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\np=Path('verification/cloud/evidence/hol-remaining100-completed-audit-post-capture-binding-v1/capture-plan.json');v=json.loads(p.read_bytes());print(json.dumps({k:(list(x)[:8]if type(x)is dict else type(x).__name__)for k,x in v.items()},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "tool_result": {
+    "chunk_id": "ade529",
+    "wall_time_seconds": 0.000037009,
+    "exit_code": 0,
+    "original_token_count": 394,
+    "output": "{\"capsule\": [\"expected_outer_argv\", \"refs\", \"schema\"], \"capture_directory\": \"str\", \"expected_membership\": [\"/workspace/.proof-native/hol-remaining100-completed-audit-jobs-v3\", \"/workspace/.proof-native/hol-remaining100-completed-audit-jobs-v3/20261210T170811-4787ebc0c0cd4e8096106dee285dd783\", \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/hol-remaining100-completed-audit-actual-v3\"], \"full_port_complete\": \"bool\", \"input_refs\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\", \"/workspace/.proof-native/cloud-bootstrap/hol-remaining100-v3.log\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/admission.json\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/command.log\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/final-memory.json\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/receipt.json\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/request.json\", \"/workspace/.proof-native/hol-completed-audit-failure-preservation-jobs-v1/20261210T154116-d8c0b8b115da4629b9f46a6419734f65/samples.jsonl\"], \"issuer\": \"str\", \"proof_acceptance\": \"bool\", \"recorded_utc\": \"str\", \"schema\": \"str\", \"scope\": \"str\", \"source_review\": [\"path\", \"sha256\"]}\n"
+  }
+}

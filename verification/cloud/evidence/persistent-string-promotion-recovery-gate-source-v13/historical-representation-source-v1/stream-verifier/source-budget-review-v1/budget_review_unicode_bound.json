@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json,math\nlimit=32*2**20;count=3214\nn=math.floor((limit/count-72)/6)-6\npath='/'+chr(0x1f600)*n+'/0000';sha='0'*64\nestimated=6*len(path)+len(sha)+8\none=json.dumps({path:sha},sort_keys=True,separators=(',',':'),allow_nan=False).encode()\nper_entry=len(one)-2\nfull_bytes=2+count*per_entry+(count-1)\nprint(json.dumps({'tiny_one_entry_only_constructed':True,'target_fixed_source_map_count':count,'astral_codepoints_per_path':n,'path_character_count':len(path),'estimator_bytes_per_entry':estimated,'aggregate_estimator':count*estimated,'aggregate_estimator_limit':limit,'actual_one_entry_json_bytes':len(one),'analytical_full_map_canonical_bytes':full_bytes,'analytical_simultaneous_canonical_text_and_bytes_lower_bound':2*full_bytes,'operation_work_limit':48*2**20,'full_map_not_constructed':True},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "8ed7f3",
+    "wall_time_seconds": 0.000033356,
+    "exit_code": 0,
+    "original_token_count": 122,
+    "output": "{\"actual_one_entry_json_bytes\": 20741, \"aggregate_estimator\": 33554160, \"aggregate_estimator_limit\": 33554432, \"analytical_full_map_canonical_bytes\": 66658361, \"analytical_simultaneous_canonical_text_and_bytes_lower_bound\": 133316722, \"astral_codepoints_per_path\": 1722, \"estimator_bytes_per_entry\": 10440, \"full_map_not_constructed\": true, \"operation_work_limit\": 50331648, \"path_character_count\": 1728, \"target_fixed_source_map_count\": 3214, \"tiny_one_entry_only_constructed\": true}\n"
+  }
+}

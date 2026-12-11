@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft04.py /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider-draft04-fixtures.json",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2000
+  },
+  "tool_result": {
+    "chunk_id": "be5eae",
+    "wall_time_seconds": 0.000043229,
+    "exit_code": 1,
+    "original_token_count": 475,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py\", line 142, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py\", line 62, in main\n    allmaps(f);check('fixed tiny validator receives real bytes',replay(f)['checked']is True)\n    ^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py\", line 59, in allmaps\n    if f['owner']._phase in spec['required_phases']:hol(f,tag)\n                                                    ^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py\", line 50, in hol\n    scope=openscope(f,tag);view=scope.represented_refs\n          ^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/test-provider-v3.py\", line 48, in openscope\n    return f['provider'].open_whole_map(tag,wholeref(f,tag),wholemap(f,tag))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<owned-provider-source>\", line 294, in open_whole_map\n  File \"<owned-provider-source>\", line 136, in _begin\n  File \"<owned-provider-source>\", line 134, in _idle\n  File \"<owned-provider-source>\", line 132, in _ready\n  File \"<owned-provider-source>\", line 21, in _need\nValueError: shared operation owner permanently poisoned\n"
+  }
+}

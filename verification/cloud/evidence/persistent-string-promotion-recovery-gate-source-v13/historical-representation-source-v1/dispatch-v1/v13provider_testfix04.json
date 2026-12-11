@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1');s=(H/'test-provider-v3.py').read_text();old=\"reject('HOL closed scope rejects',lambda:scope.file(f['whole_path'],sha(f['whole'])))\";assert s.count(old)==1;s=s.replace(old,\"reject('HOL closed scope rejects',lambda:scope.represented_refs)\")\nwith (H/'test-provider-v4.py').open('x')as out:out.write(s)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 500
+  },
+  "tool_result": {
+    "chunk_id": "7d40f9",
+    "wall_time_seconds": 0.000029887,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

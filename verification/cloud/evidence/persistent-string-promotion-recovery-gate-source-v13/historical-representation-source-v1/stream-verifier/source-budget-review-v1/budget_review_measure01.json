@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,sys,hashlib\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1');policy=json.loads((H/'fixed-policy-v2.json').read_bytes())\ndef measure(v):\n seen=set();stack=[v];total=0;idbytes=0;max_actual=0;max_guard=0\n while stack:\n  x=stack.pop();i=id(x)\n  if i in seen:continue\n  seen.add(i);idbytes+=sys.getsizeof(i);total+=sys.getsizeof(x)-(len(x)if type(x)is bytes else0)\n  if type(x)is dict:stack.extend(x.keys());stack.extend(x.values())\n  elif type(x)in(list,tuple,set,frozenset):stack.extend(x)\n  max_actual=max(max_actual,total+sys.getsizeof(seen)+idbytes+sys.getsizeof(stack));max_guard=max(max_guard,total+2*(sys.getsizeof(seen)+sys.getsizeof(stack)))\n return {'objects_bytes':total,'measurement_allocated_identity_integer_bytes':idbytes,'measurement_actual_live_lower_peak':max_actual,'reported_guard_max':max_guard,'objects':len(seen)}\nprint('policy objects',measure(policy))\np=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-failure-v7/inventory-before.json');b=p.read_bytes();inv=json.loads(b);print('inventory',len(b),measure(inv))\nfor tag,spec in policy['G7']['map_contexts'].items():\n ref=spec['source_record'];p=Path(ref['path'])\n if str(p).startswith('/workspace/.proof-native/persistent-string-promotion-generation7-preservation-jobs-v1/'):\n  p=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation7-preservation-actual-v1/retained-attempt/receipt.json')\n assert str(p).startswith('/workspace/conleche-to-hol-rocq/verification/cloud/')and p.stat().st_size<=16*2**20\n b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==ref['sha256'];v=json.loads(b);print(tag,'recordbytes',len(b),'parsed',measure(v),'source_field',spec['source_field'])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2200
+  },
+  "tool_result": {
+    "chunk_id": "5acb17",
+    "wall_time_seconds": 0.00003676,
+    "exit_code": 1,
+    "original_token_count": 67,
+    "output": "  File \"<stdin>\", line 9\n    seen.add(i);idbytes+=sys.getsizeof(i);total+=sys.getsizeof(x)-(len(x)if type(x)is bytes else0)\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expected 'else' after 'if' expression\n"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "sed -n '1,55p' verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/stream-verifier/stream_verifier.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "tool_result": {
+    "chunk_id": "036153",
+    "wall_time_seconds": 0.000035761,
+    "exit_code": 0,
+    "original_token_count": 467,
+    "output": "\"\"\"Pure bounded verification of one authenticated gzip/PAX-tar byte string.\n\nNo filesystem, extraction, process, network, or member-content cache API exists\nhere. The inventory is caller-owned authenticated metadata. This module returns\nmetadata only, and only after complete gzip/trailer/tar/member verification.\n\"\"\"\nimport hashlib\nimport re\nimport zlib\n\nCOMPRESSED_BLOCK = 65536\nDECOMPRESSED_BLOCK = 1048576\nMAX_PAX_BYTES = 65536\nMAX_NAME_BYTES = 4096\nMAX_MEMBERS = 16384\nMAX_LEAF_BYTES = 256 * 2**20\nTRANSIENT_PAYLOAD_RESERVE = 4 * 2**20\nPOLICY_KEYS = frozenset(('archive_sha256', 'archive_bytes', 'expected_inventory_members',\n                         'regular_bytes', 'exact_end_padding', 'max_uncompressed_bytes'))\n\n\ndef _need(value, message):\n    if not value:\n        raise ValueError(message)\n\n\ndef _integer(value, message, lower=0, upper=None):\n    _need(type(value) is int and value >= lower and (upper is None or value <= upper), message)\n    return value\n\n\ndef _digest(value):\n    _need(type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None, 'closed SHA256')\n    return value\n\n\ndef _name(value):\n    _need(type(value) is str and 0 < len(value.encode('utf-8')) <= MAX_NAME_BYTES, 'bounded member name')\n    _need(not value.startswith('/') and not value.endswith('/') and\n          all(part not in ('', '.', '..') for part in value.split('/')) and\n          all(ord(c) >= 32 and ord(c) != 127 for c in value), 'canonical relative member name')\n    return value\n\n\nclass _GzipReader:\n    \"\"\"At most one new 1MiB output block and one caller-borrowed old block.\"\"\"\n    def __init__(self, raw, maximum):\n        self.raw = memoryview(raw)\n        self.maximum = maximum\n        self.decoder = zlib.decompressobj(31)\n        self.offset = 0\n        self.pending = b''\n        self.block = b''\n        self.cursor = 0\n        self.produced = 0\n"
+  }
+}

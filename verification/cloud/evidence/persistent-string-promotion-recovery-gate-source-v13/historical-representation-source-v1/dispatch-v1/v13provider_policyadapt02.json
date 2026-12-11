@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1')\ns=(H/'build-policy.py').read_text().replace(\"'expected_regular_bytes':165896578\",\"'regular_bytes':165896578\")\nanchor=\" policy={'schema'\";assert s.count(anchor)==1\naddition=\"\"\" capsule_ref={'path':str(E/'hol-remaining100-completed-audit-post-capture-actual-v1/post-inputs.json'),'sha256':'10606ed8a632e6ac9159040b5cc6dc43c2d13303f1033aa15f11c159e552b052'}\n capsule=doc(capsule_ref);observation_ref=capsule['refs']['root_evidence_observation'];observation=doc(observation_ref)\n captured={**observation['input_refs'],observation_ref['path']:observation_ref['sha256']}\n failed_whole=str(E/'hol-completed-audit-failure-preserved-v1/whole-failed-audit-generation.tar.gz')\n assert captured[failed_whole]=='3e62f0f380a44b589d97eaeda668bc93a43680ea64d670eb77d7d5ddd169aa05'\n\"\"\"\ns=s.replace(anchor,addition+anchor)\na=\"'arbitrary_callback_permitted':False},\";b=\"'arbitrary_callback_permitted':False,'capsule_ref':capsule_ref,'capsule_canonical_sha256':hashlib.sha256(canon(capsule)).hexdigest(),'logical_captured_map_canonical_sha256':hashlib.sha256(canon(captured)).hexdigest(),'logical_captured_map_count':len(captured),'root_observation':observation_ref},\";assert s.count(a)==1;s=s.replace(a,b)\ns=s.replace(\"H/'fixed-policy.pending.json'\",\"H/'fixed-policy.pending-v2.json'\").replace(\"H/'policy-derivation.json'\",\"H/'policy-derivation-v2.json'\")\nwith(H/'build-policy-v2.py').open('x')as f:f.write(s)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "bbfd0c",
+    "wall_time_seconds": 0.000043097,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

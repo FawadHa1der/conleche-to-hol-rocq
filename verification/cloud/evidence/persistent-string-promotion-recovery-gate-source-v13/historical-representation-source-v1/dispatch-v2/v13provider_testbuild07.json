@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1');s=(H/'test-provider-v6.py').read_text();needle=\" report={'schema':'promotion_v13_provider_closed_scope_tiny_fixtures_v1'\";assert s.count(needle)==1;s=s.replace(needle,\"\"\" f=make();g7(f);reject('duplicate completed G7 tag refused before new scope',lambda:f['provider'].open_g7_map(f['tag'],f['record'],f['map']));check('duplicate G7 poisons retained phase',f['owner']._poisoned and len(f['owner']._phases['guard.validate']['maps'])==1)\n f=make();reports=[f['provider'].assert_same_physical_map(f['pins'],f['buffers'])for _ in range(4)];check('identity return graphs finitely retained',all(a is b for a,b in zip(reports,f['owner']._identity_exports)))\n reject('fifth identity metadata export refused',lambda:f['provider'].assert_same_physical_map(f['pins'],f['buffers']))\n check('local verifier class methods retained in permanent index',any(type(value).__name__=='function'for value in f['provider']._namespace_index['_retained_local_class_members']))\n\"\"\"+needle)\nwith (H/'test-provider-v7.py').open('x')as out:out.write(s)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 500
+  },
+  "tool_result": {
+    "chunk_id": "1348fa",
+    "wall_time_seconds": 0.000043069,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

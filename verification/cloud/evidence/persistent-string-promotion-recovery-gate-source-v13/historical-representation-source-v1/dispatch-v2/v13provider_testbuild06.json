@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1');s=(H/'test-provider-v5.py').read_text()\ndef rep(a,b):\n global s\n assert s.count(a)==1,a[:80];s=s.replace(a,b)\nrep(\"policy['provider_budget']['max_metadata_result_bytes']=65536\", \"policy['provider_budget']['max_metadata_result_bytes']=131072\\n policy['provider_budget']['max_accounting_exports']=128\\n policy['provider_budget']['max_accounting_export_owned_bytes']=8192\")\nrep(\"policy['required_physical_base']=dict(pins)\", \"cp=put('/owned/capture-plan.json',encoded({'input_refs':{anchor['path']:anchor['sha256'],whole_path:sha(whole)}}))\\n cr=put('/owned/capture-plan-review.json',b'{}')\\n captured[cp['path']]=cp['sha256'];captured[cr['path']]=cr['sha256']\\n policy['fixed_post_replay']['capture_plan']=cp;policy['fixed_post_replay']['capture_plan_review']=cr\\n policy['fixed_post_replay']['logical_captured_map_count']=len(captured);policy['fixed_post_replay']['logical_captured_map_canonical_sha256']=sha(canon(captured))\\n policy['required_physical_base']=dict(pins)\")\nneedle=\" report={'schema':'promotion_v13_provider_closed_scope_tiny_fixtures_v1'\";assert s.count(needle)==1\nextra=\"\"\" for kind in ('G7','HOL','fixed-post'):\n  f=make();calls=[];original=ns['_canon']\n  def observed(value):calls.append(value);return original(value)\n  if kind=='G7':mapping=dict(f['map']);mapping['/owned/foreign-\\\\U0001f600']=mapping.pop('/owned/anchor.bin');call=lambda:f['provider'].open_g7_map(f['tag'],f['record'],mapping)\n  elif kind=='HOL':tag='helper.bundle_checks.guard_validate_peer';mapping=wholemap(f,tag);mapping['/owned/foreign-\\\\U0001f600']=mapping.pop('/owned/anchor.bin');call=lambda:f['provider'].open_whole_map(tag,wholeref(f,tag),mapping)\n  else:mapping=dict(f['captured']);mapping['/owned/foreign-\\\\U0001f600']=mapping.pop('/owned/anchor.bin');call=lambda:f['provider'].fixed_post_replay(f['capsule'],f['physical_captured'],mapping)\n  ns['_canon']=observed\n  try:reject('foreign map refused before encoding '+kind,call);check('no canonical encoder reached '+kind,calls==[])\n  finally:ns['_canon']=original\n f=make();records=[f['owner'].accounting()for _ in range(128)];check('finite accounting outputs permanently retained',len(f['owner']._accounting_exports)==128 and all(a is b for a,b in zip(records,f['owner']._accounting_exports)))\n reject('129th accounting output rejected',f['owner'].accounting)\n\"\"\"\ns=s.replace(needle,extra+needle)\nwith (H/'test-provider-v6.py').open('x')as out:out.write(s)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1000
+  },
+  "tool_result": {
+    "chunk_id": "5e5ce5",
+    "wall_time_seconds": 0.000042427,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

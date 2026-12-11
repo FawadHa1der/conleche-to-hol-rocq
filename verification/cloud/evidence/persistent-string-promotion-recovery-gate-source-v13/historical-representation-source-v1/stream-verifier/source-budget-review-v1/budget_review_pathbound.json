@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast\np=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/provider.draft04.py');s=p.read_text()\nfor n in ast.parse(s).body:\n if isinstance(n,ast.FunctionDef)and n.name in('_path','_canon'):print(ast.get_source_segment(s,n))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "417f2a",
+    "wall_time_seconds": 0.000048298,
+    "exit_code": 0,
+    "original_token_count": 85,
+    "output": "def _canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()\ndef _path(value):\n    _need(type(value)is str and 0<len(value)<=4096 and value.startswith('/')and\n          str(PurePosixPath(value))==value and '..'not in PurePosixPath(value).parts,'canonical bounded absolute path')\n    return value\n"
+  }
+}

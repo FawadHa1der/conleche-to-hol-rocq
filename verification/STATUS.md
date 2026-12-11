@@ -58,18 +58,24 @@ bring the required history to13 jobs/704 leaders/68 controls, retaining the
 original null-session job. This is recorded history, not a fresh absence scan.
 
 The completed13-job prefix is independently reviewed (9b1a2ed6) and frozen
-(ca3a3e78 history;4bd2207b vectors). Fresh V8 execution is held by the unchanged
-evidence-input budget:16,384 paths/2GiB aggregate/256MiB per leaf. The stat-only
-required union already has16,806 paths/2136821349B; adding frozen route evidence
-reaches16,841 paths/2152386868B,457 paths and4903220B over the limits, before
-remaining launch/capture controls. This is an internal capture-design gap, not a
-new compiler failure. V13 component peers7eaf51b7/660123da clear only migration
-and historical routes. Held checkpoint4044c01d grants no combined source or
-execution authority; no final V13 guard/outer/launcher or MAT8 has been generated.
-Do not increase caps or omit checks. Continue reviewed lossless historical
-representations, including exact whole-archive/portable-part equivalence, with
-all current694 and original583 proof-origin reads preserved. No archive-backed
-provider is implemented or accepted yet. The goal remains active.
+(ca3a3e78 history;4bd2207b vectors). Fresh V8 execution still requires complete
+admission under the unchanged caps:16,384 paths/2GiB aggregate/256MiB per leaf.
+The prior full union exceeded those limits. A historical-evidence provider is
+now implemented and independently source-reviewed: providerb55630fa/policyde41922a
+passed123 peer checks, and helpere9c73419 passed32 concrete/49 fictional checks.
+It preserves seven exact G7 map scopes, two explicit HOL map authorities and
+the unchanged fixed historical post replay; current694/original583 reads remain
+physical. Source clearance does not claim an actual archive decode or proof.
+
+Root component checkpointa9bea4a6 rehashed268 source/metadata files/41286645B,
+including137 historical authoring files. Targeted compact metadata serialization
+passed566 independent checks/92 fictional fixtures; it changes only seven selected
+save calls. Phase analysis retains a15311-file/1857824235B proposed base and an
+89791485B nominal allowance before all final additions and external buffer copies.
+The complete physical closure, all temporary allocations and integrated downstream
+sources remain pending. No caps were raised; hard Python heap/RSS bounds and actual
+physical feasibility are not claimed. Combined V13/MAT8 review remains separate.
+The goal remains active; no new compiler or kernel acceptance.
 
 
 A pure preparation-reuse fragment now passes13 author and14 independent

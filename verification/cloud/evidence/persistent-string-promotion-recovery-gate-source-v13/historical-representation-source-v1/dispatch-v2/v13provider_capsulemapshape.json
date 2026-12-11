@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\np=Path('verification/cloud/evidence/hol-remaining100-completed-audit-post-capture-actual-v1/post-inputs.json');v=json.loads(p.read_bytes());print(json.dumps({k:(list(x)if type(x)is dict else type(x).__name__)for k,x in v.items()},sort_keys=True))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500
+  },
+  "tool_result": {
+    "chunk_id": "ecb6da",
+    "wall_time_seconds": 0.000032717,
+    "exit_code": 0,
+    "original_token_count": 120,
+    "output": "{\"expected_outer_argv\": \"list\", \"refs\": [\"activation\", \"auditor\", \"auditor_admission\", \"auditor_report\", \"binder\", \"concrete\", \"guard\", \"guard_source_review\", \"launch_start\", \"linux_job_receipt\", \"outer_launcher\", \"outer_loader\", \"outer_outcome\", \"outer_source_review\", \"producer_ledger\", \"producer_plan\", \"producer_result\", \"recipe\", \"recovery_certificate\", \"resource_helper\", \"root_evidence_observation\", \"runner_start\", \"source_contract\", \"tool_collection\"], \"schema\": \"str\"}\n"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "sed -n '48,74p' verification/cloud/evidence/persistent-string-promotion-generation7-preservation-source-v1/worker.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "2bedf7",
+    "wall_time_seconds": 0.000036807,
+    "exit_code": 0,
+    "original_token_count": 303,
+    "output": "\n\ndef row(path):\n    need(path.is_absolute() and path.resolve(strict=True) == path, 'noncanonical input')\n    s = path.lstat()\n    kind = 'file' if stat.S_ISREG(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else None\n    need(kind is not None and (kind != 'file' or s.st_nlink == 1), 'special/aliased input')\n    need(path.suffix != '.env', 'environment files excluded')\n    answer = {'path': str(path), 'kind': kind, **{k: getattr(s, 'st_' + k) for k in\n        ('mode', 'uid', 'gid', 'dev', 'ino', 'nlink', 'size', 'mtime_ns', 'ctime_ns')}}\n    if kind == 'file':\n        answer['sha256'] = sha(path)\n    end = path.lstat()\n    need(all(getattr(end, 'st_' + k) == answer[k] for k in\n         ('mode', 'uid', 'gid', 'dev', 'ino', 'nlink', 'size', 'mtime_ns', 'ctime_ns')),\n         'input changed during hash')\n    return answer\n\n\ndef inventory(controls):\n    paths = {'generation': BUILD}\n    for path in sorted(BUILD.rglob('*')):\n        paths['generation/' + str(path.relative_to(BUILD))] = path\n    for path in sorted(controls):\n        if not path.is_relative_to(BUILD):\n            paths['controls/' + str(path).lstrip('/')] = path\n    return {name: row(path) for name, path in paths.items()}\n"
+  }
+}

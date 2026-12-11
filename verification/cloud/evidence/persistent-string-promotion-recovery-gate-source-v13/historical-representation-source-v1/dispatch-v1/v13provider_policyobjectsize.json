@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,sys\np=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy.json');d=json.loads(p.read_bytes());seen=set();todo=[d];total=0\nwhile todo:\n v=todo.pop();i=id(v)\n if i in seen:continue\n seen.add(i);total+=sys.getsizeof(v)\n if type(v)is dict:todo.extend(v.keys());todo.extend(v.values())\n elif type(v)is list:todo.extend(v)\nprint('policy_deep_size',total,'objects',len(seen))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "f40ffd",
+    "wall_time_seconds": 0.000047526,
+    "exit_code": 0,
+    "original_token_count": 10,
+    "output": "policy_deep_size 6191192 objects 43888\n"
+  }
+}

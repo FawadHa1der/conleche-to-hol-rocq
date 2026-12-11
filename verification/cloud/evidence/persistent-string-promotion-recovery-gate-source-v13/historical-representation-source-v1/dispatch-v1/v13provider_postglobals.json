@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "sed -n '1,42p' verification/cloud/evidence/hol-remaining100-completed-audit-post-source-v2/validate-retained-terminal.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2200
+  },
+  "tool_result": {
+    "chunk_id": "6f0adc",
+    "wall_time_seconds": 0.000035468,
+    "exit_code": 0,
+    "original_token_count": 649,
+    "output": "\"\"\"Pure retained-byte validator proposal; actual execution is root-owned. No filesystem/process/tool operations or acceptance.\n\nInputs are root-captured bytes and descriptors, not observations made here.\nIndependent root capture, actual-review, and fresh absence remain mandatory.\n\"\"\"\nimport ast\nimport base64\nimport datetime\nimport hashlib\nimport json\nimport math\nfrom pathlib import PurePosixPath as Path\nimport re\nimport shlex\n\nROOT = '/workspace/conleche-to-hol-rocq'\nCLOUD = ROOT + '/verification/cloud'\nAUDITOR_SHA = '20689f1ac7506fbc8303c5910b103dd73315da8946b51ef9cfd882e8378d5c69'\nPRODUCER_SHA = '1852e383b43603108164c4af5525afd8f4b6d0d233d0e562cec87645f4a9f011'\nPLAN_SHA = 'ded34f2e5ebca4530f85a2d726be09531d1e3fe101abc5571d471c9652037ca1'\nCONTRACT_SHA = '87d4a7cbf637a23906d736ba707cf55305c0e8618833dd1b57b63eec0f8c1abf'\nRESOURCE_SHA = 'b114c248e6b30c1b3f8c266684eee692cc1cc1e3e5493b8762dc1308329bd18a'\nRECIPE_SHA = '629332842e186ddaf4fd8f42878548f6e8ee55b94a97df2273356722f646862b'\nGUARD_SHA = '78662532b88691c4624dbd4f79e421cf3078fb819d2d102100dd5e5a4738d902'\nOUTER_SHA = 'ba1c9b98c24761f58095ef3352baa0c56aafd6ed4775ba6a7c811da2edefcdec'\nLOADER_SHA = '38e5ddead97859c7c8b71c066e31a796307d248861032c13934fcb3ec30d83ae'\nSCOPE = 'Fresh mathematical prefix242 plus 100 unchanged selected sources; not historical registry446, stage2, or full port acceptance.'\nSNAPSHOT_SCOPE = 'Finite before/after content, identity and inventory observations; not atomic against concurrent write-and-restore.'\nREPORT_KEYS = '''status full_port_complete port_proof_acceptance historical_registry446_or_stage2_acceptance\n scope new_source_count prospective_math_prefix_replayed new_command_count exact_closed_exports state_counts\n new_definitions_observed registry_counts prior242_audit_lines_sha256 prior242_audit_line_count result_sha256\n ledger_sha256 producer_sha256 reviewer_sha256 plan_sha256 prior_chain selected_toolchain_frame_sha256\n selected_toolchain_installation_inventory_sha256 new_resource_samples terminal_observations all_new_receipt_hashes\n maximum_sampled_group_rss_bytes minimum_effective_headroom_bytes runtime_seconds runtime_scope source_scope'''.split()\nREF_KEYS = '''recipe binder guard auditor resource_helper producer_plan source_contract concrete activation\n recovery_certificate producer_result producer_ledger tool_collection outer_outcome launch_start runner_start\n outer_launcher outer_loader outer_source_review guard_source_review linux_job_receipt auditor_admission\n auditor_report root_evidence_observation'''.split()\n\n\ndef require(value, message):\n    if not value:\n"
+  }
+}

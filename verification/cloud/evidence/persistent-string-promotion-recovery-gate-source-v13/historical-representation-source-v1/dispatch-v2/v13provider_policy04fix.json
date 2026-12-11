@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nH=Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1');s=(H/'build-policy-v4.py').read_text();old=\"mapping=json.loads(raw)['input_refs'];obs=policy['fixed_post_replay']['root_observation'];assert obs['path']not in mapping;mapping[obs['path']]=obs['sha256']\";new=\"mapping=json.loads(raw)['input_refs'];mapping[str(cp)]='4785b329cbdad33a4a4799bbb4ae3dbda1da650a8b2c74481661fea561343b42'\\nreview={'path':str(cp.parent/'root-capture-plan-review.json'),'sha256':'d2be890595737e827aeddc1894ab405a9c67ab687f2b91f473dc9aef5c765eee'}\\nmapping[review['path']]=review['sha256'];policy['fixed_post_replay']['capture_plan_review']=review\\nobs=policy['fixed_post_replay']['root_observation'];assert obs['path']not in mapping;mapping[obs['path']]=obs['sha256']\";assert s.count(old)==1;s=s.replace(old,new)\nwith (H/'build-policy-v4b.py').open('x')as out:out.write(s)\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 500
+  },
+  "tool_result": {
+    "chunk_id": "eb8ec9",
+    "wall_time_seconds": 0.000033314,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

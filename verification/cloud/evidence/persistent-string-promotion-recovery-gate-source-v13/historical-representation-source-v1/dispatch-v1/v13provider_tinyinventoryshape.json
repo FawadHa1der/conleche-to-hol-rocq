@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "rg -n \"inventory|expected\\[|set\\(row|row\\[\" verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/stream-verifier/stream_verifier.py | tail -n 25",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1600
+  },
+  "tool_result": {
+    "chunk_id": "01d483",
+    "wall_time_seconds": 0.000170097,
+    "exit_code": 0,
+    "original_token_count": 549,
+    "output": "4:here. The inventory is caller-owned authenticated metadata. This module returns\n18:POLICY_KEYS = frozenset(('archive_sha256', 'archive_bytes', 'expected_inventory_members',\n210:def verify_archive(archive_bytes, expected_inventory, policy):\n213:    The caller separately owns/authenticates inventory bytes and reserves its\n221:    count = _integer(policy['expected_inventory_members'], 'finite member bound', 1, MAX_MEMBERS)\n226:    _need(type(expected_inventory) is dict and len(expected_inventory) == count, 'complete fixed inventory size')\n228:    for number, (name, row) in enumerate(expected_inventory.items()):\n230:        _need(type(row) is dict and row.get('kind') in ('file', 'directory'), 'regular/directory inventory only')\n231:        mode = _integer(row['mode'], 'inventory mode', 0, 0o177777)\n232:        _integer(row['uid'], 'inventory uid', 0, 2**32 - 1); _integer(row['gid'], 'inventory gid', 0, 2**32 - 1)\n233:        _need(type(row['mtime_ns']) is int and abs(row['mtime_ns']) < 2**80, 'primitive bounded inventory nanoseconds')\n234:        if row['kind'] == 'file':\n235:            _need(mode & 0o170000 == 0o100000, 'regular inventory mode')\n236:            expected_regular += _integer(row['size'], 'inventory leaf size', 0, MAX_LEAF_BYTES)\n237:            _digest(row['sha256']); expected_file_count += 1\n239:            _need(mode & 0o170000 == 0o040000, 'directory inventory mode')\n275:        expected = expected_inventory[name]\n279:        _need((header['mode'], uid, gid) == (expected['mode'] & 0o7777, expected['uid'], expected['gid']),\n281:        _need(_mtime_ns(pax['mtime']) == expected['mtime_ns'], 'archive nanosecond mtime differs')\n282:        if expected['kind'] == 'file':\n283:            _need(header['type'] in (b'0', b'\\0') and not full_name.endswith('/') and size == expected['size'],\n285:            _need(reader.hash_member(size) == expected['sha256'], 'complete member SHA256 differs')\n293:          'complete inventory membership and file-byte closure')\n298:            'inventory_members_verified': seen_count, 'regular_files_verified': file_count,\n304:            'maximum_pax_payload_bytes': maximum_pax, 'inventory_index_entries': len(index),\n"
+  }
+}
