@@ -16,8 +16,13 @@ hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
 pass, and full production preparation returned. Root acceptancea2634904 verified
 full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
 retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
-Fresh absence, independent final boundary, gate issuance and the full694 replay
-remain pending. No ordinary proof/audit/archive job has run since46293.
+Independent capture metadata reviewaf0c1dfe passed; root validated all53
+retained review/source/metadata hashes without rereading the physical payloads.
+Fresh scanac1724 then passed at05:49:37UTC for585 worker groups and59 control
+PIDs. Root8a637279 verified its complete synchronous terminalc09abb2b and raw
+scan; absence64dd4eec is retained. Independent final boundary, gate issuance
+and the full694 replay remain pending. No ordinary proof/audit/archive job
+has run since46293.
 
 The current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after
 689 markers (577 original-certificate reuses,112 fresh compiles). The unchanged

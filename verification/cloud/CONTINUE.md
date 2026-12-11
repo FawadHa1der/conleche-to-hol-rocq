@@ -10,6 +10,16 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
+Next: finish independent/root source review of DriverV5 source49685c24,
+then the directly adapted V7 capsule issuer and confirmer. The issuer now has
+actual scan root8a637279 and awaits only the driver root-source hash. Driver
+source is frozen at evidence/persistent-string-promotion-final-boundary-review-source-v5
+(manifest8c83cd29,freeze17920614). Do not run the writer until actual independent
+boundary acceptance. Writer issuer source is root-cleared60dea0de; post source
+is root-cleared8f859a02. Once the writer issues a gate, preserve the unchanged
+120-second gate freshness through post acceptance and V12 guard dispatch.
+Root alone issues actual jobs; pause all other commands during scans/captures.
+
 Final finite selection is cleared by peer239edb4b and root060c5e08:13,200
 physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
 groups and59 controls. Root independently reconstructed the selected union and
@@ -20,8 +30,13 @@ hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
 pass, and full production preparation returned. Root acceptancea2634904 verified
 full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
 retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
-Fresh absence, independent final boundary, gate issuance and the full694 replay
-remain pending. No ordinary proof/audit/archive job has run since46293.
+Independent capture metadata reviewaf0c1dfe passed; root validated all53
+retained review/source/metadata hashes without rereading the physical payloads.
+Fresh scanac1724 then passed at05:49:37UTC for585 worker groups and59 control
+PIDs. Root8a637279 verified its complete synchronous terminalc09abb2b and raw
+scan; absence64dd4eec is retained. Independent final boundary, gate issuance
+and the full694 replay remain pending. No ordinary proof/audit/archive job
+has run since46293.
 
 Continue the existing checkout and `complete-upstream-port` branch. Do not reset
 to the original starting commit. The exact Linux toolchain is installed and
@@ -94,8 +109,8 @@ modules. Historical Pool31b/5167 and Loop5bad views remain intact. The corrected
 The metadata-entry ceiling is16384; the total byte cap remains2GiB. Final MAT7
 source42847931 is cleared by root054d1342/peeraee31fc0; collectorV6 source39ac2985
 is cleared by root898cc35d/peer277dff35. Final selection13200/root060c and
-physical capture15924/roota263 are accepted for preparation. Actual absence,
-independent boundary and writer admission are still pending. Capture source
+physical capture15924/roota263 are accepted for preparation. Actual absenceac1724 is
+accepted by root8a637279; independent boundary and writer admission are pending. Capture source
 ffc406b3 is cleared by peer098b9849/root0027b415; its25 runtime definitions remain
 unchanged. Count design/capture components are pushed inbe2afd4f; selection and
 writer source in152d3fc9; post source in07d67bd5. No new compiler or audit run

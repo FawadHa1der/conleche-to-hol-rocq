@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,stat,datetime\nR=Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';P='persistent-string-promotion-'\np=C/(P+'boundary-preparation-independent-actual-review-v7.json');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='af0c1dfefbf22d5f396efdf7e5a8bffffbcde180be162d887ecc5447bd8dfbf6';peer=json.loads(b)\nassert peer['actual_capture_metadata_review_passed']is True and peer['blocking_findings']==[]and peer['proof_acceptance']is peer['full_port_complete']is False\nchecked={str(p):hashlib.sha256(b).hexdigest()}\nfor name,h in peer['checked_files'].items():\n q=Path(name);s=q.lstat();assert q.is_relative_to(C)and q.resolve()==q and stat.S_ISREG(s.st_mode)and s.st_nlink==1\n cap=32*2**20 if q==E/(P+'boundary-preparation-v9/input-inventory.json')else 16*2**20\n assert s.st_size<=cap;raw=q.read_bytes();assert hashlib.sha256(raw).hexdigest()==h;checked[name]=h\nout=E/(P+'boundary-preparation-root-launch-v9/independent-metadata-review-validation.json');record={'schema':'capture_v9_root_peer_metadata_validation_v1','issuer':'root','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'independent_review':{'path':str(p),'sha256':checked[str(p)]},'checked_files':checked,'independent_actual_metadata_review_passed':True,'new_physical_payload_reread':False,'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False};raw=(json.dumps(record,indent=2,sort_keys=True)+'\\n').encode();out.open('xb').write(raw);print(json.dumps({'path':str(out),'sha256':hashlib.sha256(raw).hexdigest(),'checked_files':len(checked)}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500,
+    "yield_time_ms": 1000
+  },
+  "result": {
+    "chunk_id": "586ff5",
+    "wall_time_seconds": 0.099621585,
+    "exit_code": 0,
+    "original_token_count": 70,
+    "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-root-launch-v9/independent-metadata-review-validation.json\", \"sha256\": \"7e8ae8e96e9583e7494355db725e60c950e35a1128640abb4270390bf2d49885\", \"checked_files\": 53}\n"
+  }
+}
