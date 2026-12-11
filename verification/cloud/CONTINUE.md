@@ -10,176 +10,75 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
-WriterV5 and post/issuerV8 now have independent and root source clearances.
-Writer root767ba2be physically checked88 source/metadata files and passed the
-unchanged writer source_review predicate using the exact final record. Post
-root15b933ea and issuer rootfcd6b0b5 checked138 files each, reproduced all four
-concrete files, and preserved all26 post and3 issuer definitions. The120-second
-gate clock, resource limits, MAT7 and V12 proof route remain unchanged. Independent
-refusal reviewc1220052 confirms the old root and peer map omissions; the failed
-attempt is retained. DriverV6 source is now cleared by peer7f3913f7 and root19c052d5.
-Root physically checked298 files, including all15 directly derived implementation
-pins and251 context pins. The exact old issued record rejects, and the exact new
-root record passes the unchanged actual source_clearance function. Actual boundaryV8
-remains pending a confirmer-only correction: the larger complete physical journal
-needs an exact-path128MiB metadata allowance; all other metadata retain64MiB and
-proof/payload limits remain unchanged. No new compiler or gate has run;
-full_port_complete=false.
+The actual V7 Rocq replay, session48634, finished exit1 at module693,
+`AguaLArenaNameStringPromotionPreparation`. It reached692 markers:577 original
+partial-certificate reuses and115 fresh compiles. PoolCopy0 source809b and its
+Facts/StringQuery dependents compiled. The next compiler reported an unbalanced
+intro pattern at line121, characters99-100. Receipt2d85ff82 records0.64289233s,
+455593984B peak sampled group RSS and27858124800B minimum headroom. This was a
+syntax failure within the unchanged limits. There are118 receipts (117 success,
+one failure); no whole-target recursive kernel audit or new endpoint acceptance.
+`full_port_complete=false`.
 
-Boundary attempt638ed7 refused before output creation and full input capture.
-The runtime source_clearance predicate correctly rejected rootbf893f0c because
-its195-entry checked map omitted exactly three required BOOTSTRAP_SOURCES:
-portable worker7168d600, HOL guard78662532 and linux_job d6b55ade. All15 runtime
-implementation pins were already present in capsuleef9d2e65; this is a source
-review coverage gap, not a changed payload. Root refusal dispositionf7d1b81f
-retains the exact synchronous exit1/full11 and stdout; no boundary OUT, gate
-or compiler was created. The old root review must not admit a retry.
+The exact five-return full11 terminal is retained at
+`evidence/persistent-string-promotion-gate-materialization-root-launch-v8/guard-tool-terminal-collection.json`
+(SHA643ff19e). Independent failure reviewf7f0fe04 and root metadata disposition
+e7b5515c agree on the boundary. Root adopted147 peer copies after byte comparison
+and retained the failed source separately. Whole failed V7 preservation remains
+pending; neither failed objects nor the syntax candidate are accepted reuse origins.
+The failed tree stat census is12441 files/721 directories/97433822 file bytes.
 
-A fresh immutable retry is being prepared: DriverV6/capsuleV8/boundaryOUTV8,
-WriterV5/postV8 and direct companion helpers. MAT7/bindingsV7, accepted capture
-a2634904, recorded absence8a637279, V12 guard/outer and proof requirements stay
-unchanged. The exact old root map must fail, and the corrected final map must
-pass the unchanged actual source_clearance function before a new dispatch.
-No ordinary proof/audit/archive job has run since46293; full_port_complete=false.
+All preceding launch steps passed: independent boundary56240 (13576 inputs,
+1997588551B per pass, rootc016ea1f), writer34705 (13577 inputs,2000152517B per
+pass), and post18108 (rootc2ba4594). The exact gateb3378934 was dispatched and
+must not be reused. DriverV6 root19c052d5 covers all15 implementation pins and
+251 context pins; the actual old record rejects and the exact new record passes
+the unchanged source_clearance predicate. Companions root7d2072ab preserve proof
+and payload limits; only the exact current physical journal allows128MiB.
+That106489530B journal is retained losslessly as4903614B gzip4f606629, with full
+readback verified against72e602e6. After cloning, run
+`python3 verification/cloud/evidence/persistent-string-promotion-final-boundary-v8-report-portable-v1/restore.py`
+before reviewing its raw-file references. This preserves metadata only.
 
-Root alone issues actual jobs; pause all other commands during scans/captures.
+Source-only candidatece2fa82a adds one missing closing bracket at byte6334,
+line121; every other byte, statement, definition and import remains unchanged.
+Independent51-check reviewcfa62f8b and root81d3d0c9 clear this exact source delta.
+It is uncompiled and unpromoted. Canonical and failed source remaina7debe5c.
+Next finish the reviewed whole V7 preservation, verify the complete history
+extension, then prepare a fresh reviewed replay with the candidate and unchanged
+proof limits. The new proof job brings the proposed history to12 jobs/703leaders/
+64controls; this source derivation is not a fresh absence scan. Include any later
+preservation/diagnostic jobs before future admission. Keep the original null job.
 
-Final finite selection is cleared by peer239edb4b and root060c5e08:13,200
-physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
-groups and59 controls. Root independently reconstructed the selected union and
-checked1,083 bounded metadata/source pins. WriterV4 source0084dae0 is cleared
-by peer2caafaca/root77fa577f; its two reserved slots and16,384 count cap retain
-the256MiB leaf and2GiB total byte limits. Capture15924 subsequently passed: both complete
-hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
-pass, and full production preparation returned. Root acceptancea2634904 verified
-full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
-retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
-Independent capture metadata reviewaf0c1dfe passed; root validated all53
-retained review/source/metadata hashes without rereading the physical payloads.
-Fresh scanac1724 then passed at05:49:37UTC for585 worker groups and59 control
-PIDs. Root8a637279 verified its complete synchronous terminalc09abb2b and raw
-scan; absence64dd4eec is retained. Independent final boundary, gate issuance
-and the full694 replay remain pending. No ordinary proof/audit/archive job
-has run since46293.
+Root terminal-only checker output8a3058e8 was written during a brief executor
+transport disconnect. Its tool terminal was not observed and is not invented.
+Readback7f4a85 rehashed all839 declared files after reconnect without rerunning
+the checker. The proof48634 terminal itself was fully retained before disconnect.
+The richer root metadata reviewe7b5515c separately completed with actual069f42exit0.
 
-Continue the existing checkout and `complete-upstream-port` branch. Do not reset
-to the original starting commit. The exact Linux toolchain is installed and
-tested; reusable install/start configuration is saved as draft5, unpublished.
-The user authorizes periodic coherent commits and pushes without force-pushing.
-Latest promoted-source checkpoint: `ce6eb800`; archive checkpoint: `684bbf1f`.
+Continue this checkout and `complete-upstream-port`; do not reset to the original
+starting commit. Exact Linux toolchains are installed/tested and reusable
+install/start configuration is saved as draft5, unpublished. The user authorizes
+periodic coherent commits and pushes without force-pushing. Root owns Git and all
+actual proof/audit/archive/capture/scan jobs; one actual job at a time. Pause other
+agents' commands/writes during captures and scans. Never overwrite frozen evidence.
 
-The repaired694 replay, session70628, finished exit1 at module690,
-`AguaLArenaPoolCopy0`. It reached689 markers:577 original-certificate reuses
-and112 fresh compiles. Loop9b and Memory compiled. Receipt7514f8ee records
-300.14434465199884 seconds, compiler exit-15,854339584 bytes peak sampled group
-RSS and28004646912 bytes minimum headroom. The command log is empty. Failed
-resultd1efcdb6 has status `not_passed` and115 receipts. No new endpoint or
-recursive kernel audit is accepted; `full_port_complete=false`.
+The last source mutation promoted Pool809b after isolated46293 passed2.693s;
+its first/second Qeds completed0.011s/0.007s, both exports closed. Root184ca4ed
+verified all694 current sources. Historical failed V6/70628 and diagnostic42707
+remain preserved. V6 archive4ff6cd1d/root03328d58 is accepted for preservation
+only. The new V7 failure does not invalidate that evidence or accept a694 endpoint.
+The899 packet remains inert until a successful694 endpoint and independent audit;
+its577 reusable origins remain the original583 certificate, never failed V7.
 
-The full timed terminal collectione4be7f06 is preserved. Independent failure
-review7023185d and root metadata dispositiond73d4192 agree on the exact boundary.
-Root rehashed1584 bounded metadata/source files, adopted146 shared retained
-copies after native-byte comparison, and retained one failed Pool source copy.
-Neither metadata review hashed the failed tree's object payloads. Its stat-only
-census is12411 files,718 directories including root,99063667 file bytes.
-Whole V6 preservation is accepted by root03328d58 and peerd7c29b65. Archive
-4ff6cd1d contains13343 members in47944859 bytes; manifest1647641b binds full
-worker readback, unchanged inventories, gzip CRC/EOF and tar padding. Actual
-archive20696 exited0. Root and peer separately rehashed its compressed bytes;
-neither independently decoded payloads. Rootactual563ecd8e verified3153 inputs.
-
-Diagnostic42707 finished exit1 at the unchanged300-second limit. Receipt7394d85f
-records300.1148986480039 seconds, compiler exit-15,908070912 bytes peak sampled
-RSS and31585312768 bytes minimum headroom. Its34 reported commands total1.996
-seconds; the last is Chars3177-3239 atline64. The following `Qed.` occupies
-bytes3240-3244 atline65 and never reported completion. This identifies the first
-Qed checking/finalization boundary, not its internal algorithmic cause.
-No .vo was produced; .glob and .aux are empty. Full timed terminal collection
-9eee0a03 and root actual review5f9fc370 retain the result. Root rehashed all588
-inputs after the run; copied, canonical and failed-generation source bytes are
-unchanged. Copy69448 used587 accepted archive inputs, manifesta23a7713.
-
-Proof-body candidate809b35b5 passed isolated compile46293 in2.692760077996354
-seconds under the same limits. First Qed completed in0.011s, second in0.007s;
-both original exports report Closed under the global context. Receipt45971252,
-full terminalaad1c1d6 and root actual5054e57b are retained. Root rehashed all588
-inputs and retained the23850-byte .vo,31382-byte .glob and490-byte .aux. Candidate
-source peer72444137 preserves both statements, imports, models and entire second
-proof; four generic opaque cuts replace only the first proof body. Checkpoint
-80dfb5bf is pushed. Independent actual review b4823568 passed 7,001 checks.
-Root promotion 184ca4ed installed exact809b under the shared lock and physically
-verified all694 V7 source pins (3,010,306 bytes). Retained before.v, the failed V6
-source and earlier diagnostic context remain unchanged. V7 plan1931ac41 and
-pinsfef512b2 still require577 original reuses and117 fresh compiles. Next perform
-the full694 replay and recursive audit with unchanged proof resource limits.
-Diagnostic objects are never reusable proof origins or a whole694 accepted endpoint.
-
-V7 endpoint readiness is source-only: projectiond061e652 and template354ff3b3
-reuse unchanged read-only auditor35c61965. Its56 source checks passed; freeze
-c368421e binds seven files. Actual terminal/result/identity/request anchors remain
-null. This preparation neither invokes an auditor nor accepts any proof result.
-
-Complete history must include both direct linux_job diagnostics:42707 failed
-with worker140062/controls140055,140057,140058,140059;46293 passed with worker
-142476/controls142469,142471,142472,142473. Raw live ancestries and full actual
-returns are retained. Do not invent outer launch envelopes. The resulting
-completed prefix is11jobs/585leaders/59controls before any later jobs; no current
-absence or future compiler admission is implied. V7 source plan is frozen and
-V12 guard/outer source is cleared by root275c1fe9 and peerff016ad8. Root physically
-rehashed984 source/metadata files, including all834 plan inputs and694 current
-modules. Historical Pool31b/5167 and Loop5bad views remain intact. The corrected
-42707 route explicitly requires root5f9 and its four raw evidence files. Helper
-552cabb6 and migration520c1f0b preserve the original proof/origin/resource rules.
-The metadata-entry ceiling is16384; the total byte cap remains2GiB. Final MAT7
-source42847931 is cleared by root054d1342/peeraee31fc0; collectorV6 source39ac2985
-is cleared by root898cc35d/peer277dff35. Final selection13200/root060c and
-physical capture15924/roota263 are accepted for preparation. Actual absenceac1724 is
-accepted by root8a637279; independent boundary and writer admission are pending. Capture source
-ffc406b3 is cleared by peer098b9849/root0027b415; its25 runtime definitions remain
-unchanged. Count design/capture components are pushed inbe2afd4f; selection and
-writer source in152d3fc9; post source in07d67bd5. No new compiler or audit run
-has started.
-
-The previous failed V5 generation is preserved: archive6080e94c has13289 members
-and44407803 bytes, with final root disposition91fe0ac2. Its actual archive
-session64642 has two historical poll wrappers without local timestamps; retain
-the exact narrowly bound64642 adapter and strict-validator refusalc840e4.
-Do not fabricate missing timestamps or generalize that exception.
-
-The current Pool proof-body source is809b35b5; statements, model definitions,
-imports and remaining proof text are unchanged. Its isolated compile passed,
-but full replay acceptance remains pending. Loop source remains9b8dff6f.
-The next899 source packet is inert: it requires a successful
-694 endpoint and final audit first, and still uses only the original583 partial
-certificate for577 reusable objects, requiring322 fresh compiles.
-
-For70628, physical capture51307/rootb0855bf1, fresh absence143067/root69bbd749,
-independent physical boundary64157/root906d5e68, writer50136 and post27666/
-root151c2ff3 all passed. Gate231228 is consumed and must never be reused.
-V11 guard582ff6cf, outerf9cf4cf0 and materializerad1f2a7f remain source-cleared.
-These completed controls do not admit another proof run. All further admission
-must include the newly failed job in the complete process history and perform
-a fresh scan. Existing seven-job historyf4ff4659 has467 leaders/42 controls;
-the failed70628 adds115 leaders and five recorded task controls for582/47.
-Keep the genuine null-session historical job and all prior jobs unchanged.
-
-Use fresh exclusive helper paths. A previous helper collision was caught by
-capture39652; originalf339b4b5 bytes were restored and colliding580877dc bytes
-retained separately. Never overwrite frozen evidence. Pause other agents'
-filesystem writes during physical captures and other tool commands during
-fresh process scans. Preserve full actual start/poll/terminal returns, including
-local poll-wrapper times, and keep one proof/audit/HOL/archive job at a time.
-
-Accepted broader scope remains unchanged: fresh Linux HOL mathematical prefix342
-(rootff36862d, commit507b2381); main Rocq4440 cumulative checked targets with3299
-in the last full recursive audit; con-agua5684 cumulative checked targets with
-2181 in the last generic x64 recursive audit. Historical actual-x64 checks cover
-eight kernels and22 bounded properties, not the full compiler/loader/ISA/
-hardware-checker chain. Historical HOL446 remains distinct from Linux342.
-Definition-level correspondences, native compiler refinement, remaining HOL
-stages and final recursive audits remain open. Counts are not overall completion
-percentages. Consult CLOUD_HANDOFF.json, STATUS.md, RESULTS.json, PROGRESS.md and
-the named immutable evidence for the full remaining scope.
+Broader accepted scope is unchanged: fresh Linux HOL342 mathematical files with
+516 closed exports; historical HOL446 distinct. Main Rocq4440 cumulative targets,
+3299 last full recursive audit; con-agua5684 cumulative targets,2181 last generic
+x64 recursive audit. Actual-x64 history covers8 kernels/22 bounded properties,
+not the full compiler/loader/ISA/hardware-checker chain. Definition correspondences,
+remaining HOL stages, native refinement and final recursive audits remain open.
+Counts are not overall completion percentages. Consult CLOUD_HANDOFF.json,
+STATUS.md, RESULTS.json, PROGRESS.md and the named immutable evidence.
 
 ## Checkout and first actions
 

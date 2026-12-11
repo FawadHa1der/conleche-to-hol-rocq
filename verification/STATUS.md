@@ -6,37 +6,53 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-WriterV5 and post/issuerV8 now have independent and root source clearances.
-Writer root767ba2be physically checked88 source/metadata files and passed the
-unchanged writer source_review predicate using the exact final record. Post
-root15b933ea and issuer rootfcd6b0b5 checked138 files each, reproduced all four
-concrete files, and preserved all26 post and3 issuer definitions. The120-second
-gate clock, resource limits, MAT7 and V12 proof route remain unchanged. Independent
-refusal reviewc1220052 confirms the old root and peer map omissions; the failed
-attempt is retained. DriverV6 source is now cleared by peer7f3913f7 and root19c052d5.
-Root physically checked298 files, including all15 directly derived implementation
-pins and251 context pins. The exact old issued record rejects, and the exact new
-root record passes the unchanged actual source_clearance function. Actual boundaryV8
-remains pending a confirmer-only correction: the larger complete physical journal
-needs an exact-path128MiB metadata allowance; all other metadata retain64MiB and
-proof/payload limits remain unchanged. No new compiler or gate has run;
-full_port_complete=false.
+The actual V7 Rocq replay, session48634, finished exit1 at module693,
+`AguaLArenaNameStringPromotionPreparation`. It reached692 markers:577 original
+partial-certificate reuses and115 fresh compiles. PoolCopy0 source809b and its
+Facts/StringQuery dependents compiled. The next compiler reported an unbalanced
+intro pattern at line121, characters99-100. Receipt2d85ff82 records0.64289233s,
+455593984B peak sampled group RSS and27858124800B minimum headroom. This was a
+syntax failure within the unchanged limits. There are118 receipts (117 success,
+one failure); no whole-target recursive kernel audit or new endpoint acceptance.
+`full_port_complete=false`.
 
-Boundary attempt638ed7 refused before output creation and full input capture.
-The runtime source_clearance predicate correctly rejected rootbf893f0c because
-its195-entry checked map omitted exactly three required BOOTSTRAP_SOURCES:
-portable worker7168d600, HOL guard78662532 and linux_job d6b55ade. All15 runtime
-implementation pins were already present in capsuleef9d2e65; this is a source
-review coverage gap, not a changed payload. Root refusal dispositionf7d1b81f
-retains the exact synchronous exit1/full11 and stdout; no boundary OUT, gate
-or compiler was created. The old root review must not admit a retry.
+The exact five-return full11 terminal is retained at
+`evidence/persistent-string-promotion-gate-materialization-root-launch-v8/guard-tool-terminal-collection.json`
+(SHA643ff19e). Independent failure reviewf7f0fe04 and root metadata disposition
+e7b5515c agree on the boundary. Root adopted147 peer copies after byte comparison
+and retained the failed source separately. Whole failed V7 preservation remains
+pending; neither failed objects nor the syntax candidate are accepted reuse origins.
+The failed tree stat census is12441 files/721 directories/97433822 file bytes.
 
-A fresh immutable retry is being prepared: DriverV6/capsuleV8/boundaryOUTV8,
-WriterV5/postV8 and direct companion helpers. MAT7/bindingsV7, accepted capture
-a2634904, recorded absence8a637279, V12 guard/outer and proof requirements stay
-unchanged. The exact old root map must fail, and the corrected final map must
-pass the unchanged actual source_clearance function before a new dispatch.
-No ordinary proof/audit/archive job has run since46293; full_port_complete=false.
+All preceding launch steps passed: independent boundary56240 (13576 inputs,
+1997588551B per pass, rootc016ea1f), writer34705 (13577 inputs,2000152517B per
+pass), and post18108 (rootc2ba4594). The exact gateb3378934 was dispatched and
+must not be reused. DriverV6 root19c052d5 covers all15 implementation pins and
+251 context pins; the actual old record rejects and the exact new record passes
+the unchanged source_clearance predicate. Companions root7d2072ab preserve proof
+and payload limits; only the exact current physical journal allows128MiB.
+That106489530B journal is retained losslessly as4903614B gzip4f606629, with full
+readback verified against72e602e6. After cloning, run
+`python3 verification/cloud/evidence/persistent-string-promotion-final-boundary-v8-report-portable-v1/restore.py`
+before reviewing its raw-file references. This preserves metadata only.
+
+Source-only candidatece2fa82a adds one missing closing bracket at byte6334,
+line121; every other byte, statement, definition and import remains unchanged.
+Independent51-check reviewcfa62f8b and root81d3d0c9 clear this exact source delta.
+It is uncompiled and unpromoted. Canonical and failed source remaina7debe5c.
+Next finish the reviewed whole V7 preservation, verify the complete history
+extension, then prepare a fresh reviewed replay with the candidate and unchanged
+proof limits. The new proof job brings the proposed history to12 jobs/703leaders/
+64controls; this source derivation is not a fresh absence scan. Include any later
+preservation/diagnostic jobs before future admission. Keep the original null job.
+
+Root terminal-only checker output8a3058e8 was written during a brief executor
+transport disconnect. Its tool terminal was not observed and is not invented.
+Readback7f4a85 rehashed all839 declared files after reconnect without rerunning
+the checker. The proof48634 terminal itself was fully retained before disconnect.
+The richer root metadata reviewe7b5515c separately completed with actual069f42exit0.
+
+## Earlier retained checkpoints
 
 Independent retained scan peerdbd57d1c passed575 checks; its observed scan
 record remains unchanged.

@@ -4,6 +4,54 @@ This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 `../CLOUD_HANDOFF.json`; those historical handoff records and accepted
 checkpoints remain unchanged. **`full_port_complete=false`.**
 
+The actual V7 Rocq replay, session48634, finished exit1 at module693,
+`AguaLArenaNameStringPromotionPreparation`. It reached692 markers:577 original
+partial-certificate reuses and115 fresh compiles. PoolCopy0 source809b and its
+Facts/StringQuery dependents compiled. The next compiler reported an unbalanced
+intro pattern at line121, characters99-100. Receipt2d85ff82 records0.64289233s,
+455593984B peak sampled group RSS and27858124800B minimum headroom. This was a
+syntax failure within the unchanged limits. There are118 receipts (117 success,
+one failure); no whole-target recursive kernel audit or new endpoint acceptance.
+`full_port_complete=false`.
+
+The exact five-return full11 terminal is retained at
+`evidence/persistent-string-promotion-gate-materialization-root-launch-v8/guard-tool-terminal-collection.json`
+(SHA643ff19e). Independent failure reviewf7f0fe04 and root metadata disposition
+e7b5515c agree on the boundary. Root adopted147 peer copies after byte comparison
+and retained the failed source separately. Whole failed V7 preservation remains
+pending; neither failed objects nor the syntax candidate are accepted reuse origins.
+The failed tree stat census is12441 files/721 directories/97433822 file bytes.
+
+All preceding launch steps passed: independent boundary56240 (13576 inputs,
+1997588551B per pass, rootc016ea1f), writer34705 (13577 inputs,2000152517B per
+pass), and post18108 (rootc2ba4594). The exact gateb3378934 was dispatched and
+must not be reused. DriverV6 root19c052d5 covers all15 implementation pins and
+251 context pins; the actual old record rejects and the exact new record passes
+the unchanged source_clearance predicate. Companions root7d2072ab preserve proof
+and payload limits; only the exact current physical journal allows128MiB.
+That106489530B journal is retained losslessly as4903614B gzip4f606629, with full
+readback verified against72e602e6. After cloning, run
+`python3 verification/cloud/evidence/persistent-string-promotion-final-boundary-v8-report-portable-v1/restore.py`
+before reviewing its raw-file references. This preserves metadata only.
+
+Source-only candidatece2fa82a adds one missing closing bracket at byte6334,
+line121; every other byte, statement, definition and import remains unchanged.
+Independent51-check reviewcfa62f8b and root81d3d0c9 clear this exact source delta.
+It is uncompiled and unpromoted. Canonical and failed source remaina7debe5c.
+Next finish the reviewed whole V7 preservation, verify the complete history
+extension, then prepare a fresh reviewed replay with the candidate and unchanged
+proof limits. The new proof job brings the proposed history to12 jobs/703leaders/
+64controls; this source derivation is not a fresh absence scan. Include any later
+preservation/diagnostic jobs before future admission. Keep the original null job.
+
+Root terminal-only checker output8a3058e8 was written during a brief executor
+transport disconnect. Its tool terminal was not observed and is not invented.
+Readback7f4a85 rehashed all839 declared files after reconnect without rerunning
+the checker. The proof48634 terminal itself was fully retained before disconnect.
+The richer root metadata reviewe7b5515c separately completed with actual069f42exit0.
+
+## Earlier retained checkpoints
+
 WriterV5 and post/issuerV8 now have independent and root source clearances.
 Writer root767ba2be physically checked88 source/metadata files and passed the
 unchanged writer source_review predicate using the exact final record. Post
