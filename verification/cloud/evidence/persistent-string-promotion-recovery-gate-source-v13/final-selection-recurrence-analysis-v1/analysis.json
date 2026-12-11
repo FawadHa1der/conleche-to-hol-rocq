@@ -1,0 +1,509 @@
+{
+  "allocation_conditions": [
+    "Physical count/byte equations are necessary, not a complete simultaneous-memory proof.",
+    "Capture read_leaf retains chunks then joins, so its first-pass peak includes one extra largest physical leaf; second pass streams1MiB.",
+    "Inventory/journal/declared-map/preparation/capsule/report sizes depend on final concrete maps and encoders; the earlier96MiB planning allowance is not a bound.",
+    "Provider16MiB persistent+48MiB work+one132759064-byte whole requires full physical plus caller phase accounting under2GiB.",
+    "Root prepared-context reference overhead up to1179744B remains a separate caller obligation.",
+    "No new census, stat, native payload read, archive decode, production entrypoint, or actual runtime action was performed."
+  ],
+  "candidate_binding_assembled": false,
+  "checked_source_metadata": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v7/materialize_boundary.py": "428479310665bb196248277517a1f689094603b645132fd2056188c3db226f2d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py": "ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/assemble-v4.py": "f627d9807d6f5d5ba37e2a0a1ed630f7113cbe955b65b8b5d470f84246eefceb",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/configuration.final.json": "d20f5afce72ec3fea5511b45514dfa1bc11a8119a515d366442b557ebce3ac39",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py": "23384f1a1c7d68d1c478902d432be0b4e0c73d9b8d530f3542fa262dfdb10f68",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py": "de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation7-completed-history-prefix-v1/history.json": "ca3a3e78aeed9f9671a38960ca34c1e8c4f5455c1eb7a43d1dfe0dde36fc32e5",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation7-completed-history-prefix-v1/partial-admission-status.json": "a09557ab1491be8109bddd6e02db73a66fba39f2241800faa73a78a2a1b943e5",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation7-completed-history-prefix-v1/vectors.json": "4bd2207bab32d35e28e47b6a5f96233cf98148705deeaf7a2a6f6fb4d7055525",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/routes/hol-parts-combined-design-v1/physical-map-projection.json": "74f49a50491b19dde1225deaa7186c5b36a70dd6e2cff69feb4690bf00cafc3a"
+  },
+  "cycle_exclusions": {
+    "S_W": [
+      "writer request",
+      "writer issuance",
+      "gate",
+      "boundary root actual acceptance"
+    ],
+    "U": [
+      "capsule K",
+      "boundary report R",
+      "gate",
+      "all future boundary OUT children"
+    ],
+    "notes": "Some explicitly checked bootstrap/root attestations remain outside the capture map; their bytes and parsed graphs still belong to caller phase memory accounting."
+  },
+  "equations": [
+    {
+      "bytes": "weight(S_C+H)=weight(S_C)+len(encode(H)); leaf<=256MiB; total<=2GiB",
+      "count": "|S_C| <= 16383; |S_C+H| = |S_C|+1 <=16384",
+      "existing_history_rule": "later expanded replays require identical existing H bytes/hash and do not add another slot",
+      "map": "prepared.complete_input_refs = S_C disjoint_union {H}",
+      "phase": "capture and pure preparation",
+      "source": "selection.merge; capture.full_prepare; materializer.Memory.add_history"
+    },
+    {
+      "bytes": "weight(U)=weight(S_C)+len(encode(H))+weight(A minus (S_C+H)); actual serialized/control sizes required",
+      "count": "U must reserve both K and R: |U|<=16382",
+      "map": "U = conflict_checked_union(S_C,{H},A)",
+      "pending": "exact finite A is issuer/source-review dependent, not arbitrary recursive ledger closure",
+      "phase": "boundary capsule closure",
+      "source": "driver.capsule_pins plus writer.derive_final_map"
+    },
+    {
+      "bytes": "weight(S_B)=weight(U)+len(encode(K)); driver requires weight(S_B)+len(encode(R))<=2GiB",
+      "count": "|S_B|=|U|+1 <16384; one report slot remains",
+      "map": "S_B = U disjoint_union {K}; report.checked_files == S_B",
+      "phase": "boundary independent capture",
+      "source": "driver.capsule_pins; driver.main; writer.derive_final_map"
+    },
+    {
+      "bytes": "weight(S_W)=weight(U)+len(encode(K))+len(encode(R)); writer full physical preflight enforces2GiB",
+      "count": "|S_W|=|U|+2<=16384",
+      "map": "S_W = S_B disjoint_union {R}; gate.input_refs == S_W",
+      "phase": "writer and gate",
+      "source": "writer.derive_final_map; writer.preflight; writer.main"
+    }
+  ],
+  "execution_authorization": false,
+  "explicit_pending_descriptors": [
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "final V13 source plan"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "V13 combined independent source review"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "V13 root source review"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "final MAT8 source"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "MAT8 independent source review"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "MAT8 root source review"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor capture source and root/peer clearance"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor capture template contract and issuer"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor actual capture request result journals terminal and acceptance"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor absence source activation terminal and root acceptance"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor boundary driver source root/peer template capsule issuer"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor boundary actual report terminal and root acceptance"
+    },
+    {
+      "descriptor": null,
+      "reason": "successor source/root/peer/contract/issuer descriptor not supplied or finalized for this planning record",
+      "role": "successor writer/post sources root/peer templates contracts issuers"
+    }
+  ],
+  "final_physical_feasibility_established": false,
+  "full_port_complete": false,
+  "function_anchors": {
+    "capture8": {
+      "full_prepare": {
+        "end_line": 151,
+        "line": 136,
+        "source_sha256": "5081a6be890541da34f6bd933e590c54c9e9c3136ad49c293c82063e76fc73a9"
+      },
+      "main": {
+        "end_line": 218,
+        "line": 153,
+        "source_sha256": "11fa97d236a633a6c16bdd07c74e97d81a0d109098c0622fcc6469572ace48bc"
+      },
+      "preflight": {
+        "end_line": 134,
+        "line": 123,
+        "source_sha256": "9e7317edfd828696f0f5e51a5d8e1b73ad271e87bc66fe29fe3c2acba1f1423c"
+      },
+      "read_leaf": {
+        "end_line": 103,
+        "line": 79,
+        "source_sha256": "fcd4eb89df6001d9175e71d93e60d801d4a2adc07681435af473ef1552e2a09b"
+      }
+    },
+    "driver6": {
+      "boundary_record": {
+        "end_line": 273,
+        "line": 261,
+        "source_sha256": "f6b46672d69697bd242011a4673efe7d8224679dcf7bcea4b2ee30ab94eb29a2"
+      },
+      "capsule_pins": {
+        "end_line": 109,
+        "line": 92,
+        "source_sha256": "82a0abdab5377a05233e204e03864d27a3e9fc372390918515c874d2faadad82"
+      },
+      "main": {
+        "end_line": 324,
+        "line": 275,
+        "source_sha256": "90cb31781de5df6c9bda0335b3666c35ce9d0725c248c798c8d69ba2b3bd9dc9"
+      },
+      "replay_preparation": {
+        "end_line": 229,
+        "line": 216,
+        "source_sha256": "4081b7853811d0b43265fc6990b1fc7050d255fcf0973115cfa6a3918b554de5"
+      },
+      "source_clearance": {
+        "end_line": 117,
+        "line": 111,
+        "source_sha256": "e865b3312648bf9b637ff9ac22b8cf623191359fd668b05e8b24dfcc361dde46"
+      },
+      "verify_preparation": {
+        "end_line": 214,
+        "line": 163,
+        "source_sha256": "107ed85fc6dd336c1affd8f682974e23c99fcd6b112633bcb1efcc7728da4413"
+      }
+    },
+    "materializer7": {
+      "Memory": {
+        "end_line": 95,
+        "line": 63,
+        "source_sha256": "9bf7de85fcb53d4952925890f73727d4d476e20471be0722a6a293b2ad467192"
+      },
+      "materialize": {
+        "end_line": 639,
+        "line": 614,
+        "source_sha256": "4bfce5e379121d73e5b0be9958947932059d812bd4f34cc3a41ce934904a792a"
+      },
+      "prepare": {
+        "end_line": 612,
+        "line": 567,
+        "source_sha256": "fa38004bb05e7867fd3a97c4085f2332ede29f147d6e0ff39cfb09297fa26daa"
+      }
+    },
+    "selection_assembler": {
+      "build": {
+        "end_line": 205,
+        "line": 146,
+        "source_sha256": "c2968d13d203d7536c161891a7541df6b0a9052de76767a1d4e170d61162b6d8"
+      },
+      "census": {
+        "end_line": 102,
+        "line": 94,
+        "source_sha256": "9716ce2f387e951f41707b6004fb97dfd327fcb6e568a2f0e25367d8eda9faba"
+      },
+      "derive_history": {
+        "end_line": 131,
+        "line": 114,
+        "source_sha256": "61147f209356855ee0307ec30fd100b399c5500a413d168b4e44e0b5f5086faa"
+      },
+      "descriptors_in": {
+        "end_line": 109,
+        "line": 103,
+        "source_sha256": "7850c0c7723c0256f99b581bdccfcc6d49270931fe76d3f6a0aa97eec7a0f757"
+      },
+      "merge": {
+        "end_line": 93,
+        "line": 84,
+        "source_sha256": "de62d9c1bf8e94c9663e2c5533c0a4eba752c7597e216a65522c040eb7a8f910"
+      }
+    },
+    "writer5": {
+      "compare_prepared": {
+        "end_line": 208,
+        "line": 201,
+        "source_sha256": "983bedcaebc2119cdc603779b94ba9d8be0004dbeb961a7b297492e370411bbf"
+      },
+      "derive_final_map": {
+        "end_line": 157,
+        "line": 143,
+        "source_sha256": "57bdd96770609403bb3ee396ff3c6672f506eda8381fa3747b7e3549ae5e7a05"
+      },
+      "main": {
+        "end_line": 278,
+        "line": 210,
+        "source_sha256": "1501783f245c7529791fd1631b3da04badc558881068b11eb87c78253e5ad71b"
+      },
+      "preflight": {
+        "end_line": 192,
+        "line": 186,
+        "source_sha256": "9928bb796ee7800e6e63dc8b8189a39d9249e2e4c90e7f2961700dc4a8a14936"
+      }
+    }
+  },
+  "future_history": {
+    "controls": 68,
+    "earlier_baseline_leaders": 234,
+    "jobs": 13,
+    "leaders": 704,
+    "listed_receipts": 470,
+    "root_generated_history_pending": true,
+    "root_output_directory_as_supplied": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v10",
+    "source_prefix": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation7-completed-history-prefix-v1/history.json",
+      "sha256": "ca3a3e78aeed9f9671a38960ca34c1e8c4f5455c1eb7a43d1dfe0dde36fc32e5"
+    },
+    "source_prefix_is_not_runtime_complete": true
+  },
+  "new_base": {
+    "current_694_and_original583_remain_physical": true,
+    "current_stat_or_payload_hash_observation": false,
+    "historical_stat_bytes": 1857824235,
+    "logical_G7_digest_obligations": 1528,
+    "logical_HOL_whole_obligations": 2,
+    "logical_obligations_pruned": false,
+    "physical_file_count": 15311,
+    "projection": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/routes/hol-parts-combined-design-v1/physical-map-projection.json",
+      "sha256": "74f49a50491b19dde1225deaa7186c5b36a70dd6e2cff69feb4690bf00cafc3a"
+    }
+  },
+  "notation": {
+    "A": "finite explicitly selected capture/scan/source/root/control closure extending S_C plus H; conflicts reject",
+    "H": "exact generated history descriptor and encoded history bytes",
+    "K": "exact issued boundary capsule descriptor",
+    "R": "exact successful independent boundary report descriptor",
+    "S_B": "boundary independent capture/check map = U plus K",
+    "S_C": "root-selected physical capture input map; no generated history yet",
+    "S_W": "writer/final gate input map = U plus K plus R",
+    "U": "future boundary capsule input_refs before capsule self-addition",
+    "weight": "sum of actual byte lengths over unique physical paths; same-path hash conflicts reject"
+  },
+  "proof_acceptance": false,
+  "provider_decode_executed": false,
+  "required_control_classes": [
+    "selection source/configuration/projection authority and concrete root/peer selection review",
+    "V13 plan/guard/outer/helper/migration and complete reviewed source clearances",
+    "exact final MAT source and root/peer clearances",
+    "selected provider/verifier/policy and independent/root clearances",
+    "exact current13-job history/vector/status and accepted preservation/promotion authority",
+    "capture source/templates/contracts/issuer/root/peer plus actual request/outcome/collection/acceptance",
+    "capture inventory, both journals, declared/checked maps, source arguments, metadata observations, H and preparation result",
+    "scan source/activation/actual collection/outcome/raw absence and accepted root disposition",
+    "boundary driver/source/template/issuer/root/peer/full required bootstrap/control closure",
+    "writer/post source/templates/contracts/root/peer and exact materializer bindings"
+  ],
+  "required_source_changes_before_selection_use": [
+    "Replace old BASE7719 and fixed11-job/PREFIX/promotion constants with explicitly reviewed15311 projection and13-job context; preserve all logical declarations and exact representational authorities.",
+    "Keep source/current/origin obligations physical; use only closed1528 G7 digest witnesses and exact two HOL whole representations.",
+    "Version preparation result and downstream exact field validators for deterministic logical witnesses versus stage-specific physical accounting. Old driver/writer field-by-field equality except complete_input_refs is insufficient.",
+    "Writer/MAT must reuse one prepared Memory/owner/provider context; inherited Writer5 prepares then calls MAT7.materialize which prepares again.",
+    "Retain one history slot and two capsule/report slots. No cap widening, deletion of logical obligations, or recursive ingestion of authoring ledgers."
+  ],
+  "schema": "promotion_v13_final_selection_recurrence_source_analysis_v1",
+  "scope": "held V10 selection planning; exact inherited Capture8/Driver6/Writer5 recurrence only",
+  "selected_payload_contents_read": false,
+  "selected_payload_stat_performed": false,
+  "selection_baseline": {
+    "closed_configuration_fields": [
+      "history_completeness_basis",
+      "map_sources",
+      "materializer",
+      "materializer_peer_review",
+      "materializer_root_review",
+      "packet_metadata",
+      "schema",
+      "source_plan",
+      "v12_peer_review",
+      "v12_root_review"
+    ],
+    "configuration": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/configuration.final.json",
+      "sha256": "d20f5afce72ec3fea5511b45514dfa1bc11a8119a515d366442b557ebce3ac39"
+    },
+    "existing_projection_pair_count": 5,
+    "existing_static_control_count": 59,
+    "existing_static_job_count": 11,
+    "existing_static_leader_count": 585,
+    "explicit_review_roles": [
+      "materializer_peer_review",
+      "materializer_root_review",
+      "v12_peer_review",
+      "v12_root_review"
+    ],
+    "map_source_count": 18,
+    "map_sources": [
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v6/root-one-shot-gate.json",
+          "sha256": "231228151122baf6fb4792453233ea91e90af2917bc48cb0940e5fc95496cc6d"
+        },
+        "field": "input_refs"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-v6-failure-root-metadata-disposition-v1.json",
+          "sha256": "d73d4192bf085996e2a7603ac35bc06857aff9b5b3d211620fc50724f60cab37"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-generation6-failure-independent-review-v1.json",
+          "sha256": "7023185dda80b88bb0ac2329645bb268f95b8552956466c6cec52c7398861370"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-generation6-preservation-root-source-review-v1.json",
+          "sha256": "2fdd390351b860e35b6fcb18d60b4d067cec0199f0689e95ac4ebf684d12c813"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-generation6-preservation-independent-source-review-v1.json",
+          "sha256": "6a533671b624a4287781e84ec79969e2cca897282e38d5131a78b8bf7af30a8d"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-generation6-preservation-root-actual-review-v1.json",
+          "sha256": "563ecd8e55fd038c4b3a535178bfd225ee84935c0b84e14fc14518a9e7fed92c"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-generation6-preservation-independent-actual-review-v1.json",
+          "sha256": "d7c29b653d67285e6e2a54a31b660f00629198b5d4b063b44f265eb0fdeb85d2"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-timing-diagnostic-root-source-review-v1.json",
+          "sha256": "2883a2d2d03d92f9f5ebd2ef3f85e51d55c9668ab99554651f83cc4c79c277a0"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-timing-diagnostic-independent-source-review-v1.json",
+          "sha256": "cd15e5610747e00b22d77e5536d74d7ba1e2985ea28762e7b574f9e8c3a9ea1d"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-timing-root-actual-review-v1.json",
+          "sha256": "5f9fc370f6770b7e22296a9ff27b6189327a85e765a3fa7d2efe51122298ca0e"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-qed-factor-independent-source-review-v1.json",
+          "sha256": "72444137afe0918a8494a447b86617465fb61d616fc31ab9c644581241a2e006"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-qed-factor-root-source-and-copy-review-v1.json",
+          "sha256": "8fae2b2eeb97c82e7dc1aa49a315b445cf7f425439b087a557b9a54b0b0344cc"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-qed-factor-root-actual-review-v1.json",
+          "sha256": "5054e57b7d5f890694327a2a89c922dbcf8df4189f5d3f6123c666e93a852b2c"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-qed-factor-independent-actual-review-v1.json",
+          "sha256": "b4823568dc038677f0fb303ced9558955bcb86c1ce8b798e6684093f24d6a114"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/pool-copy0-v6-qed-factor-canonical-source-promotion-v1.json",
+          "sha256": "184ca4eda933c46441de52faee8fa8bf6e6d9a522ab1543ee1b47fa328188f79"
+        },
+        "field": "checked_files"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-timing-diagnostic-actual-v1/20261211T041115-cdeeb65229554cd7b25dcffd209623e2/receipt.json",
+          "sha256": "7394d85f24acdefbed3025fa5fa153dfdbc6de8eed4b10989d7a7157b3a79834"
+        },
+        "field": "inputs"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/receipt.json",
+          "sha256": "45971252036f7b16b0a9c9a66a34e4124339fce56f3d455bfc6011ae2cfbdd6f"
+        },
+        "field": "inputs"
+      },
+      {
+        "descriptor": {
+          "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/pool-copy0-v6-qed-factor-diagnostic-actual-v1/20261211T042526-8bf992fbc4804cb88c17560d2691b173/receipt.json",
+          "sha256": "45971252036f7b16b0a9c9a66a34e4124339fce56f3d455bfc6011ae2cfbdd6f"
+        },
+        "field": "outputs"
+      }
+    ],
+    "packet_metadata_count": 673,
+    "preserved_preliminary_packet_count": 502,
+    "schema": "persistent_string_promotion_selection_v9_configuration_v1",
+    "unmodified_assembler_suitable_for_new_projection": false
+  },
+  "source_descriptors": {
+    "capture8": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/prepare.py",
+      "sha256": "ffc406b39946977a52a1b3e370bee871b35c5074d588979a54d1e683b3a73f15"
+    },
+    "driver6": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v6/review.py",
+      "sha256": "23384f1a1c7d68d1c478902d432be0b4e0c73d9b8d530f3542fa262dfdb10f68"
+    },
+    "materializer7": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v7/materialize_boundary.py",
+      "sha256": "428479310665bb196248277517a1f689094603b645132fd2056188c3db226f2d"
+    },
+    "selection_assembler": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/assemble-v4.py",
+      "sha256": "f627d9807d6f5d5ba37e2a0a1ed630f7113cbe955b65b8b5d470f84246eefceb"
+    },
+    "writer5": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v5/materialize.py",
+      "sha256": "de5a060168f8a68851948289f20daa191035bfb0f0da35daae5a2301f67eae77"
+    }
+  },
+  "successor_source_generated": false
+}

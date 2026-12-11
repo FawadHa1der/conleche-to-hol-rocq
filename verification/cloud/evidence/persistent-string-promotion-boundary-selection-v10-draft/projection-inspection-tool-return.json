@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json,hashlib\nh=pathlib.Path('verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/routes/hol-parts-combined-design-v1/physical-map-projection.json')\nwith h.open('rb')as f:r=f.read(16*2**20+1)\nassert len(r)<=16*2**20\nv=json.loads(r);print('projection_sha256',hashlib.sha256(r).hexdigest(),'bytes',len(r),'keys',list(v)[:30])\nfor k,x in v.items():\n if type(x)is not dict and type(x)is not list:print(k,x)\n elif type(x)is dict:print(k,'dict',len(x),'first_keys',list(x)[:6])\n else:print(k,'list',len(x))\nprint('newV10sourcepath_exists',pathlib.Path('verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft').exists())\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "5fc0b5",
+    "wall_time_seconds": 0.000054838,
+    "exit_code": 0,
+    "original_token_count": 342,
+    "output": "projection_sha256 74f49a50491b19dde1225deaa7186c5b36a70dd6e2cff69feb4690bf00cafc3a bytes 2888357 keys ['base_census', 'design_only', 'execution_authorization', 'full_port_complete', 'logical_G7_digest_obligations', 'logical_HOL_whole_obligations', 'logical_obligations_pruned', 'physical_file_count', 'physical_input_refs', 'proof_acceptance', 'schema', 'source_or_runtime_activation', 'stat_bytes']\nbase_census dict 2 first_keys ['path', 'sha256']\ndesign_only True\nexecution_authorization False\nfull_port_complete False\nlogical_G7_digest_obligations dict 3 first_keys ['bytes', 'path', 'sha256']\nlogical_HOL_whole_obligations list 2\nlogical_obligations_pruned False\nphysical_file_count 15311\nphysical_input_refs dict 15311 first_keys ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12', '/workspace/.proof-native/cloud-bootstrap/hol-remaining100-v3.log', '/workspace/.proof-native/cloud-bootstrap/main-prefix1713-prepare-v1.log', '/workspace/.proof-native/cloud-bootstrap/native-conagua-default-v1.log', '/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v1.log', '/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v3.log']\nproof_acceptance False\nschema promotion_v13_two_HOL_and_G7_physical_projection_design_v1\nsource_or_runtime_activation False\nstat_bytes 1857824235\nnewV10sourcepath_exists False\n"
+  }
+}

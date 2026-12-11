@@ -2416,3 +2416,19 @@ rehashes48 new packet files and49 existing dependencies. Actual public request,
 current native closure, staging and all39 jobs remain unperformed; the runtime
 adapter stays closed. No additional HOL proof is accepted.
 
+
+## 2026-12-11: held V13 source adapters reviewed
+
+The held V13 adapters now have independent and root source clearance:
+collectorV7 (24 independent checks), the three-role preparation/boundary/writer
+transformer (180), selection planner03 (212), and metadata preparation/writer-post
+transformers (536). Root checkpoint16af953f rehashed258 source/metadata files,
+10663473 bytes, preserving failed drafts and actual tool returns. These are
+held source transforms: no concrete initial selection, provider execution,
+preparation, fresh absence scan, gate or compiler run is accepted. The acyclic
+role contract keeps concrete capture source out of its own initial input map;
+explicit later control additions and all retained-read/serializer allocations
+must be counted. Root authored the planner; its independent implementation
+review is separate. The root metadata review's mistyped hash and failed check
+remain preserved; the corrected check passed. Complete stage-budget admission
+and the final control adapters remain pending; full_port_complete=false.

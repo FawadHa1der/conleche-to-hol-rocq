@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/assembler-source-v1/planner.draft01.py');ns={'__name__':'_owned_planner_parser_probe'};exec(compile(p.read_bytes(),str(p),'exec'),ns)\nx=ns['_json'](b'{\"x\":1e999}')\nprint({'overflow_float_accepted':x['x']==float('inf'),'scope':'parser-only owned bytes; no selection derived'})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 900
+  },
+  "tool_result": {
+    "chunk_id": "42354e",
+    "wall_time_seconds": 0.00004603,
+    "exit_code": 0,
+    "original_token_count": 23,
+    "output": "{'overflow_float_accepted': True, 'scope': 'parser-only owned bytes; no selection derived'}\n"
+  }
+}

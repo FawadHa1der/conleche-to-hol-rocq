@@ -2358,3 +2358,19 @@ The next nine-target source queue adds full typed name interning/nested AM lifti
 The name-interner/full-invariant batch5629 and full list-interner batch5632 are now independently kernel accepted. All twelve new targets have frozen statements and no additional unsafe assumptions; all eighteen compiler attempts (twelve final successes, six ordinary failures) and the separate precompiler sandbox error are preserved. No resource guards were lowered. Root independently rehashed5632 pairs across20 stores and5713 evidence files after the final audit. Five full level-interner drafts remain uncompiled. The thirteen dynamic HOL drafts have passed source review, with abstract diagnostic tags and completed-run scope explicitly distinguished from original diagnostic-string and native scheduler correspondence. See `logs/x64-typed-ls-intern-wf-local-checkpoint.json`.
 
 The five level-interner targets now extend the accepted source boundary to5637; all passed their first compile attempt after a reviewed proof-only tactic grouping fix. Root post-audit rehashed5637 pairs/21 stores/5747 evidence files. Full physical name/level interner transport is next. The string representation audit additionally identifies exact upstream saved-top lifetime and persistent 40-bit offset conditions not established by NamePoolBounded alone; those are explicit remaining obligations. HOL restoration helperv2 closes a missing-CRC parser omission before use; no proof execution is claimed.
+
+## 2026-12-11: held V13 source adapters reviewed
+
+The held V13 adapters now have independent and root source clearance:
+collectorV7 (24 independent checks), the three-role preparation/boundary/writer
+transformer (180), selection planner03 (212), and metadata preparation/writer-post
+transformers (536). Root checkpoint16af953f rehashed258 source/metadata files,
+10663473 bytes, preserving failed drafts and actual tool returns. These are
+held source transforms: no concrete initial selection, provider execution,
+preparation, fresh absence scan, gate or compiler run is accepted. The acyclic
+role contract keeps concrete capture source out of its own initial input map;
+explicit later control additions and all retained-read/serializer allocations
+must be counted. Root authored the planner; its independent implementation
+review is separate. The root metadata review's mistyped hash and failed check
+remain preserved; the corrected check passed. Complete stage-budget admission
+and the final control adapters remain pending; full_port_complete=false.

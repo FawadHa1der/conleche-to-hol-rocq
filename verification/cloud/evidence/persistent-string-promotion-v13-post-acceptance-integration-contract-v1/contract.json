@@ -1,0 +1,185 @@
+{
+  "actual_acceptance_created": false,
+  "allocation_obligation": "Summary source/policy namespace and bounded metadata/size maps add explicit metadata allocations; this source contract proves neither final complete-map feasibility nor process RSS. No cap is increased.",
+  "author_task": "/root/hol_next_execution_review",
+  "baselines": {
+    "current_base_fragment": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-post-source-v8/current_base.py",
+      "sha256": "768cba84ccec3d95317ccc03767e732dda4eea4df47338b71af16c9ec884e401"
+    },
+    "post_request_builder": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-launch-v8/build-post-request.py",
+      "sha256": "4c382f468db688b771f8a9943fb73efa71143b5874d1db255f4f69a1ef5871ee"
+    },
+    "post_source_factory": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-post-source-v8/build-source.py",
+      "sha256": "df0481aa9fbf5a6068659390511bc8b52e663de4f2a5cbd281b5b1c69314ae88"
+    },
+    "post_template": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-launch-v8/post-command-template.json",
+      "sha256": "6193ac29c3abfe9eb8fd57f1e614d993a2d8ce0d171bddc77b7bcde46d0f9178"
+    },
+    "preparation_builder": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/acceptance/build-acceptance.py",
+      "sha256": "8ed381df590bb48a89bb15c78cd444356d0f573c29a7f9e7a4016c85f510288a"
+    },
+    "preparation_confirmer": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v8/acceptance/confirm-preparation.candidate.py",
+      "sha256": "893755baaf13201d03f4cf7f902e4bb3447304683a4ebe7625507cd2ba08a494"
+    },
+    "preparation_independent_actual_consumer": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-independent-actual-v7/review-v2.py",
+      "sha256": "b69a8a1748987488118a82d26dd1a2a346e9c45a0c130ce4775d5f0182682718"
+    },
+    "preparation_issuer": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-root-launch-v9/issue-request.py",
+      "sha256": "5bc926feb64d76445a38d0082517018ef13667e0954d19d78ef9580e2f17be34"
+    },
+    "writer_issuer": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-launch-v8/issue-request.py",
+      "sha256": "b01901d4e6791041e1fea723b04e97f1707d3cad026f66358b2c5e2654af036e"
+    },
+    "writer_post": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-root-launch-v8/review-writer.py",
+      "sha256": "33b6796d7771e5747cf3486bcc0d6de2deeac353d5d5525d1027e03c2b506cde"
+    }
+  },
+  "censuses": {
+    "capture_physical_passes": {
+      "bytes": "P",
+      "count": "N",
+      "pins": "binding.input_refs",
+      "sizes": "same SHA-bound inventory object joined with every row of both complete journals"
+    },
+    "original_in_writer": {
+      "pins": "M0 = original.complete_input_refs = binding.input_refs plus exact history",
+      "sizes": "subset of the same full writer inventory; every original pin/hash must match W"
+    },
+    "original_preparation_provider": {
+      "bytes": "P+len(authenticated pretty history_raw)",
+      "count": "N+1",
+      "pins": "M0 = N pins plus exactly generated history descriptor",
+      "sizes": "original inventory sizes plus the same SHA-bound history_raw length"
+    },
+    "writer_physical_and_provider": {
+      "bytes": "sum(authenticated writer inventory[p].identity.size for p in W)",
+      "count": "len(W)",
+      "pins": "W = exact derive_final_map(capsule, report, required controls)",
+      "sizes": "complete writer inventory after both journals"
+    }
+  },
+  "compact_serialization": {
+    "boundary_allowlist": [
+      "physical-capture.json"
+    ],
+    "capture_writer_allowlist": [
+      "input-inventory.json",
+      "declared-input-refs.json",
+      "checked-input-refs.json"
+    ],
+    "consumer_rule": "Use exact source-generated descriptors and parsed-map equality; deterministic compact declared and checked maps remain byte equal. No pretty comparison is weakened.",
+    "unchanged": [
+      "global pretty encoders",
+      "preparation-result.json",
+      "post-disposition-history.json",
+      "gate bytes",
+      "journals",
+      "outcomes",
+      "terminal stdout concatenation",
+      "exclusive writes and fsync"
+    ]
+  },
+  "contract_direction_accepted_by_root_in_thread": true,
+  "core_changes": {
+    "current_base": [
+      "Bind exact V13 migration b62997ab33ec7ed605cad3a560cb333ec1b6e4e6e6c0c6688e4acdcbfd46f3ed.",
+      "Select the one v10_current_plan function and specialize only its one recipe.schema equality from V5 to V8, matching frozen current recipe5c01f09e.",
+      "Preserve resource equality, driver pin, original partial-certificate pin,577 reuse/117 fresh equations and historical plan overlay."
+    ],
+    "preparation_confirmer": [
+      "Add historical_representation to exact 15-field result and select V13 preparation schema only.",
+      "Retarget frozen completed13 history: twelve positive sessions,704 leaders,68 controls; genuine null job remains in full history. N/P are explicit pending selected census.",
+      "Strengthen exactly three existing metadata parses: inventory, generated history, preparation result, each directly bound to its fixed outcome file path and SHA. Retain the same authenticated raw history for len and pretty comparisons.",
+      "After complete old journal/history/map/vector checks, validate_summary in prepare-only mode on M0 with independently authenticated per-path sizes.",
+      "Preserve all existing metadata-file hashes, journals, selected-history relations, terminal protocol, flags, chronology, pretty history/result bytes, N/P reporting and exact24-field actual acceptance V2."
+    ],
+    "writer_post": [
+      "Keep Metadata reader, source pinning, inventory_and_journals and every existing terminal, source, history, resource, chronology and exact gate predicate.",
+      "Load only exact bounded summary implementation and policy metadata through existing authenticated reader. Require both descriptors in the physical pin map; never fake full buffers or call provider.",
+      "Validate original prepare-only summary on M0 and authenticated inventory subset. Require M0 exact binding+history map and all its hashes retained in W.",
+      "Validate materialized.checked_boundary.historical_representation in prepare+validate mode on W and complete authenticated writer sizes. Only then include that validated value in expected_boundary; every other expected field remains exact.",
+      "Keep exact14-field V8 materialized result, exact26-field gate and both120-second issuance freshness checks. No issuance-time reset."
+    ]
+  },
+  "cycle_order": [
+    "Freeze generic summary, compact, integration and core consumer builder/fragments plus reviews.",
+    "Select initial physical pins containing source/policy/control inputs; exclude a final source or review embedding this same binding digest.",
+    "Generate exact capture and preparation-confirmer candidates from the frozen binding/templates/census; review exact generated sources before operations.",
+    "Root alone performs and accepts preparation; later boundary closure adds generated source/review/control evidence and accepted preparation metadata.",
+    "Root alone closes capsule/boundary request/review/report stage. Capsule/report/request/issuance/gate self-references stay out of their own input maps as existing protocols require.",
+    "Generate writer and root post against final reviewed source templates; actual acceptance and terminal descriptors fill only their already reviewed late slots. Issuer/capsule adapters remain a later scoped task."
+  ],
+  "execution_authorization": false,
+  "finite_limits_preserved": [
+    "16384 physical leaves",
+    "256MiB each leaf",
+    "2GiB physical input total",
+    "capture reserves generated-history slot",
+    "writer issuer reserves two capsule/report slots",
+    "root post64MiB per metadata file and256MiB metadata total",
+    "provider fixed nominal P+16MiB+48MiB+132759064<=2GiB",
+    "existing11GiB headroom and4GiB disk checks",
+    "existing120-second gate freshness and all chronology"
+  ],
+  "full_port_complete": false,
+  "implementation_emitted_by_this_contract": false,
+  "pending_parameters": [
+    "Concrete capture/writer sources and templates after three-role integration source clearance",
+    "Initial physical binding descriptor and actual selected N/P census",
+    "Selected history descriptor tied to that binding",
+    "Preparation acceptance contract with fresh paths but same24-field V2",
+    "Fresh output/review/helper paths not supplied by root path proposal",
+    "Final source root/peer reviews and full implementation/control closure",
+    "Actual preparation/capsule/boundary acceptances, collections, requests and terminal hashes remain unissued"
+  ],
+  "policy": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/historical-representation-source-v1/fixed-policy-v4.json",
+    "sha256": "de41922a25350051238bf6a196da734f0f357e28d9cc8497442f0bb1d24b4d43"
+  },
+  "proof_acceptance": false,
+  "provider_or_payload_operation_performed": false,
+  "required_fictional_checks": [
+    "N/P unchanged while prepare-only census includes authenticated history",
+    "writer original M0 versus complete W per-path sizes",
+    "malformed logical witness and accounting rejected by fixed public summary API using clearly fictional small controlled policy fixtures for helper tests",
+    "unknown summary/preparation/nested boundary fields are not dropped",
+    "changed later inventory/history/preparation bytes refused despite earlier simulated hash success",
+    "compact maps parsed identically; history/result/journal/outcome bytes remain exact",
+    "current-base schema specialization preserves every other function node",
+    "missing pending descriptors refuse held generation"
+  ],
+  "retroactive_claim": "These strengthened reads are a source-level requirement for new census authority, not an observed mutation of prior accepted evidence.",
+  "root_path_proposal": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-root-path-proposal-v1/paths.json",
+    "sha256": "bd36b9ea0041cd2ceedac014f20bec0a0d1c0337fd6606e57f6b4eb1ccc58f86"
+  },
+  "schema": "promotion_v13_post_acceptance_integration_contract_v1",
+  "scope": "Held source successor specification for original preparation root confirmer and writer root post. No runtime acceptance, payload verification, provider replay or final binding is established.",
+  "summary_root_review": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-historical-representation-summary-root-source-review-v1.json",
+    "sha256": "f7fb73d7aaa96a0d03bf0e573c30d61a9351056920b987908644799b2be15fa3"
+  },
+  "summary_source": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-historical-representation-summary-source-v1/summary_contract.py",
+    "sha256": "016d30d8b3769ffb3e23ef0d97faa4b4f91880ac1a1aa70bbd5a6944fae68277"
+  },
+  "three_role_integration_freeze": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/freeze.json",
+    "sha256": "d54990aaf9794992bbe5b229c524d16d1c66e7baddf36d442be04568a2a15fab"
+  },
+  "three_role_integration_independent_clearance_in_this_contract": false,
+  "three_role_integration_manifest": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-downstream-summary-integration-source-v1/manifest.json",
+    "sha256": "0849ef7b18637951a6e363c7144622d3a381aabc8f2683ec5bb13fc8179d518c"
+  }
+}

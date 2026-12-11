@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json,hashlib\nc=pathlib.Path('verification/cloud')\nfor n in ('persistent-string-promotion-targeted-compact-metadata-root-source-review-v1.json','persistent-string-promotion-final-absence-root-source-review-v7.json'):\n with(c/n).open('rb')as f:r=f.read(16*2**20+1)\n assert len(r)<=16*2**20;x=json.loads(r);print(n,hashlib.sha256(r).hexdigest(),{k:v for k,v in x.items()if k.endswith('passed')or k in ('schema','blocking_findings','proof_acceptance','full_port_complete','compiler_launch_authorized')})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "94a353",
+    "wall_time_seconds": 0.000049513,
+    "exit_code": 0,
+    "original_token_count": 177,
+    "output": "persistent-string-promotion-targeted-compact-metadata-root-source-review-v1.json 7ac7a529b4bf76a1dc02585c4c90773cd8650ac8cbc0d720f9a5f04b76b33428 {'blocking_findings': [], 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_targeted_compact_metadata_root_source_review_v1', 'source_review_passed': True}\npersistent-string-promotion-final-absence-root-source-review-v7.json 884ee5e3fa2e814905e6a311bf7737c69e52049b74da6772ab8ce02cfaa1fd68 {'blocking_findings': [], 'compiler_launch_authorized': False, 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_final_absence_root_source_review_v7', 'source_review_passed': True}\n"
+  }
+}

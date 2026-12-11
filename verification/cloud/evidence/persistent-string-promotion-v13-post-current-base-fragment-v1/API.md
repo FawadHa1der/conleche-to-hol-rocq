@@ -1,0 +1,13 @@
+# Held V13/V8 current-plan fragment
+
+`current_base(read, mat, plan, historical)` preserves the old post consumer interface. Its embedding supplies the existing `ast`, `E`, `need`, `ref` and `same` names. The metadata reader must authenticate `read.raw(descriptor)` and `read.doc(descriptor)` exactly; the fragment does not create a reader or open a path itself.
+
+The source is derived from `current_base.py` SHA `768cba84…` by four exact text substitutions: the V13 migration path/hash and labels, and the V8 target recipe-schema label. Its source-selection and comparison-shape predicates remain byte-identical. It accepts exactly one top-level `v10_current_plan` definition from migration SHA `b62997ab…`, finds exactly one V5 schema constant, and requires that constant to be the sole comparator in `recipe['schema'] == constant`. It replaces only that selected AST constant with the V8 schema. Every other selected-function AST node is unchanged.
+
+The selected function preserves the existing resource-contract equality, producer hash, original partial-certificate hash, 577 reuse and 117 fresh equations. It creates a shallow copy of the historical plan, updates exactly the seven current recipe/command/request/destination fields, and preserves predecessor evidence. The original diagnostic text inside the selected function remains unchanged, including its historical V5 label.
+
+The current V8 recipe `persistent-string-promotion-launch-candidate-v8.json` SHA `5c01f09e…` is frozen source context. As in the baseline, runtime recipe selection remains `read.doc(plan['current_recipe'])`, followed by equality of `plan['recipe']` and `plan['current_recipe']`. The surrounding post source must authenticate its current plan and that recipe descriptor; this fragment does not introduce a different descriptor predicate.
+
+Eighteen author tests passed in observed tool `f7699e`, exit 0. Success tests compile only the selected pure function from the exact pinned migration with tiny fictional reader/recipe data. Mutation tests cover descriptor mismatch, old schema rejection, all producer/resource/origin equations, missing/duplicate definitions and schema literals, wrong comparison structure, and nonexecution of unrelated module code. Mutated source strings are explicitly fictional structural-guard fixtures; their authenticity is not claimed. Neither the migration module nor a post/acceptance entrypoint is imported or executed.
+
+This packet is source-only. Independent review and concrete post consumer integration remain pending. It authorizes no preparation, process scan, archive/native payload access, runtime action, proof acceptance or full-port completion.

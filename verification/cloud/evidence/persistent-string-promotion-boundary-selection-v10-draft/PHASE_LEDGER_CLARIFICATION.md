@@ -1,0 +1,12 @@
+# Additive clarification of the existing ledgers
+
+This note clarifies the frozen CONTRACT.md; it does not replace or alter it and introduces no new limit.
+
+1. **Physical input ledger.** Each stage has at most 16,384 selected leaves, each at most 256 MiB, whose retained raw byte lengths sum to at most 2 GiB. Count reserves and the exact S_C/H/U/K/R set equations still apply.
+2. **Shared provider ledger.** The reviewed provider separately enforces its exact charged model `P + I + W + D ≤ 2 GiB`, with the named 16 MiB persistent-index and 48 MiB operation reservations and the one permitted derived whole. This is the provider's reviewed accounting contract, not a statement that the entire Python process heap is capped at 2 GiB.
+3. **External live raw-byte phase ledger.** Capture chunk joins, bootstrap raw-source/policy copies, retained raw metadata and serialization byte buffers outside the provider must be identified at their actual live phases. Their aliasing, lifetimes, measured sizes and the applicable existing phase inequalities must be checked explicitly. They cannot be assumed free merely because they are absent from the provider's physical map. They also must not be silently assigned to a different ledger or an invented new limit.
+4. **Python heap and process RSS ledger.** Parsed JSON graphs, reference tuples, class/function namespaces and serializer object allocations outside the provider require the separate measured or bounded heap/RSS treatment of the existing phase audit. The prepared-context construction peak of 1,179,744 bytes belongs here unless an exact reviewed phase formula explicitly accounts for it elsewhere. These objects contribute to actual process-group RSS under the selected role's unchanged RSS, reserve and time policies. This contract does not create a new hard whole-Python-heap ceiling of 2 GiB.
+
+The nominal provider bound `P ≤ 1,947,615,720` is only its necessary raw/provider accounting condition. It is neither final stage feasibility nor a bound on total process RSS. In particular, a boundary bootstrap that retains raw policy bytes and a parsed policy graph, then loads the captured policy and a new namespace, must record those separate live copies/objects. Final source-specific phase measurements and actual resource enforcement remain required.
+
+The existing independent phase audit is authoritative context for this distinction. No physical census, payload capture, provider execution, runtime admission or proof acceptance is established by this clarification.

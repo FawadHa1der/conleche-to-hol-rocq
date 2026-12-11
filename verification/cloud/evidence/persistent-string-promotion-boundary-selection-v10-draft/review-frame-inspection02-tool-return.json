@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json\nc=pathlib.Path('verification/cloud')\nfor n in ('persistent-string-promotion-recovery-root-source-review-v13.json','persistent-string-promotion-recovery-independent-source-review-v13.json','persistent-string-promotion-boundary-builder-root-source-review-v8.json','persistent-string-promotion-boundary-builder-independent-source-review-v8.json','persistent-string-promotion-boundary-prepared-context-root-source-review-v2.json','persistent-string-promotion-historical-representation-summary-root-source-review-v1.json'):\n with(c/n).open('rb')as f:r=f.read(16*2**20+1)\n assert len(r)<=16*2**20;x=json.loads(r);print(n,{k:v for k,v in x.items()if k.endswith('passed')or k in ('schema','blocking_findings','proof_acceptance','full_port_complete')})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 2500
+  },
+  "tool_result": {
+    "chunk_id": "90a61d",
+    "wall_time_seconds": 0.000046409,
+    "exit_code": 0,
+    "original_token_count": 412,
+    "output": "persistent-string-promotion-recovery-root-source-review-v13.json {'blocking_findings': [], 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_recovery_root_source_review_v13', 'source_review_passed': True}\npersistent-string-promotion-recovery-independent-source-review-v13.json {'blocking_findings': [], 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_recovery_independent_source_review_v13', 'source_review_passed': True}\npersistent-string-promotion-boundary-builder-root-source-review-v8.json {'blocking_findings': [], 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_boundary_builder_root_source_review_v8', 'source_review_passed': True}\npersistent-string-promotion-boundary-builder-independent-source-review-v8.json {'blocking_findings': [], 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'persistent_string_promotion_boundary_builder_independent_source_review_v8', 'source_review_passed': True}\npersistent-string-promotion-boundary-prepared-context-root-source-review-v2.json {'blocking_findings': [], 'fragment_contract_review_passed': True, 'full_port_complete': False, 'proof_acceptance': False, 'schema': 'promotion_prepared_context_root_source_review_v2'}\npersistent-string-promotion-historical-representation-summary-root-source-review-v1.json {'blocking_findings': [], 'full_port_complete': False, 'integrated_source_review_passed': False, 'proof_acceptance': False, 'schema': 'promotion_v13_historical_representation_summary_root_source_review_v1', 'source_review_passed': True}\n"
+  }
+}

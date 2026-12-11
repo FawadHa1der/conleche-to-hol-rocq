@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nh=Path('verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/assembler-independent-v1');s=(h/'check.py').read_text();old=\"not any(isinstance(n,(ast.Expr,ast.If)) for n in tree.body)\";new=\"not any(isinstance(n,ast.If) or (isinstance(n,ast.Expr) and not (isinstance(n.value,ast.Constant) and type(n.value.value)is str)) for n in tree.body)\";assert s.count(old)==1;s=s.replace(old,new)\nwith(h/'check-v2.py').open('x')as f:f.write(s)\nprint(hashlib.sha256(s.encode()).hexdigest())\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 600
+  },
+  "tool_result": {
+    "chunk_id": "9955d1",
+    "wall_time_seconds": 0.000040738,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "d40f82296dbc509c5d68984a5780ea8e93c2a8bece62afc90539f7f22d40791b\n"
+  }
+}
