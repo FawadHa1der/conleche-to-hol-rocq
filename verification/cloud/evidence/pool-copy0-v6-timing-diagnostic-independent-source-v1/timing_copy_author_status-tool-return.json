@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport pathlib,json\nH=pathlib.Path('verification/cloud/evidence/pool-copy0-v6-timing-copy-source-v1');print([(p.name,p.stat().st_size)for p in H.iterdir()if p.is_file()]);p=H/'source-checks.json'\nif p.exists():\n j=json.loads(p.read_text());print('sourcechecks',[(k,len(v)if isinstance(v,(list,dict))else v)for k,v in j.items()])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1300
+  },
+  "tool_result": {
+    "chunk_id": "fd3a84",
+    "wall_time_seconds": 0.000049467,
+    "exit_code": 0,
+    "original_token_count": 133,
+    "output": "[('source-checks.json', 4472), ('copy-inputs.py', 14018), ('test-source.py', 8319), ('PARAMETERS.pending.json', 351)]\nsourcechecks [('actual_copy_created', False), ('check_count', 67), ('checked_files', 3), ('checks', 67), ('checks_passed', True), ('compiler_or_runner_executed', False), ('fictional_data_only_for_acceptance_fixtures', True), ('full_port_complete', False), ('native_payloads_read', False), ('proof_acceptance', False), ('schema', 'pool_copy0_v6_timing_copy_source_checks_v1'), ('source', 2), ('source_only', True)]\n"
+  }
+}

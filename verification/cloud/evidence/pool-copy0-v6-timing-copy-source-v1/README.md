@@ -1,0 +1,15 @@
+# PoolCopy0 V6 diagnostic copy source
+
+Final helper: `copy-inputs-v3.py`. This helper only creates an isolated input copy. It never starts `linux_job`, a compiler, an archive reader, or a proof audit.
+
+Before execution, root must create a new reviewed parameter file from `PARAMETERS.pending.json`, replacing all six null descriptors with the actual accepted generation6 final root disposition, independent actual review, root actual review, archive manifest, and before/after inventories. The final and peer records keep their historical exact13-field interfaces. The helper validates their joins, including peer checked_files to rootactual/archive/inventories and rootactual checked_files to the exact peer preservation collection. Pending or mismatching records fail before any native input read or destination creation.
+
+Root must authenticate the final helper and parameter bytes, then invoke the selected Python with `-I -B`, the helper path, parameter path, and exact parameter SHA256. Use only the existing runtime environment; active Python/Rocq/OCaml/loader overrides are rejected. The source does not itself grant compiler or runtime authorization.
+
+The exact pinned V6 dependency plan independently yields586 transitive .vo files. Alongside unchanged PoolCopy0 source51671305 this produces587 copied inputs, each requiring its accepted archive inventory hash, size, and complete recorded native identity. Original identity is checked before/open/after copying and at the final boundary. Copies use exclusive opens, digest/size verification, fsync, and stable re-reading. The final reread also compares the saved destination identity before and after, preventing same-byte replacement from making that identity stale. The new directory is exclusive. Target .vo/.vos/.vok/.glob/.aux files are omitted. JSON rejects duplicate keys, NaN/Infinity, and finite-token exponent overflow.
+
+The accepted archive digest is recorded from the validated root/peer/readback chain. The copy helper does not rehash or decode the archive itself. It copies unchanged native files only after they match the accepted inventory. No diagnostic output is a reusable proof origin or acceptance evidence.
+
+After copy completion, root must authenticate `diagnostic-input-manifest.json` and the exact587 current copied path/hash mappings at the command boundary. The existing proposal uses linux_job with588 inputs including this manifest, unchanged300s/4GiB/7GiB limits and the shared lock, adding only compiler `-time`. Compare its actual receipt input hashes to the copy manifest before interpreting timing output. Do not reuse diagnostic objects for proof credit. No new supervisor is introduced.
+
+Source-only validation used AST-isolated helper definitions and fictional acceptance/inventory records. Final82 checks passed. No helper main, native payload read, actual copy, compiler, runner, process scan, archive decode, or proof audit was executed by this packet. Prior source versions/check returns remain additive evidence.
