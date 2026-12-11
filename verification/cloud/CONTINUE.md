@@ -10,7 +10,8 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
-Continue the existing checkout and branch. Latest pushed checkpoint is `b0264f71`.
+Continue the existing checkout and branch. Reviewed V11 components were pushed
+in `703f0db4`; consult Git for subsequent checkpoints.
 The exact Linux toolchain is installed and tested; reusable configuration was saved
 as draft5. Do not reset the checkout to the original starting commit or discard
 historical failed generations. The user authorizes periodic commits and pushes to
@@ -56,9 +57,16 @@ new jobs are failed73700 and successful64642. Source assembly `ccf0a212...`,
 independent source review `7b0f7e7f...` and root clearance `eb4410b8...` are
 retained. This history is not a fresh process-absence observation or compiler gate.
 
-Current work is the V11 source successor and V6 replay admission. Frozen draft02
-migration/helper components are `acd8f18f...` and `df8bb6ce...`; combined guard,
-outer launcher and materializer source review is still pending. The successor
+V11 guard/outer source is now independently/root cleared: peer `46e4fafe...`
+and root `2715da49...` (160 independent checks,893 root pins, all694 current
+sources hashed). The guard is `582ff6cf...`, outer `f9cf4cf0...`, migration
+`acd8f18f...` and helper `df8bb6ce...`. V6 materializer `ad1f2a7f...` is cleared
+by peer `dfe21ca8...` and root `e36f17b3...`; only its two review-hash literals
+changed from the reviewed draft. No full preparation, scan, boundary, gate or
+compiler run has occurred for V6. Current work is the final finite selection
+and capture/writer/acceptance source successors.
+
+The successor
 must preserve all V10 migration definitions, apply only the exact historical
 Pool31b-to-before substitution around the V10/V5 verifier, and validate current
 V6 sources through the physical reader. The existing inner Loop historical view
@@ -67,8 +75,8 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next finish and independently/root review the combined V11 source and finite
-selection. Then perform fresh physical capture, process absence, independent
+Next finish and independently/root review the finite selection and capture
+companions. Then perform fresh physical capture, process absence, independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
 a later binding timestamp than root history4e6; do not assume their hashes match.

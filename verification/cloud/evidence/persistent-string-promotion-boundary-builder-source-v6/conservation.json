@@ -1,0 +1,96 @@
+{
+  "actual_gate_issued": false,
+  "all_28_other_definitions_byte_identical": true,
+  "all_31_definition_names_conserved": true,
+  "baseline": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v5/materialize_boundary.py",
+    "sha256": "43efb916bc0ecc66a704a8bf9ad2314df7a9eb0a8577308126f287f6c0e87037"
+  },
+  "candidate": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v6/materialize_boundary.draft.py",
+    "sha256": "2c476048b5e84120214aa21608492c830ac6825fdab7fee5c2eafd1c473033ac"
+  },
+  "changed_assignments": [
+    "OUTPUT",
+    "SOURCES"
+  ],
+  "changed_functions": [
+    "prepare",
+    "retained_pure_functions",
+    "source_closure"
+  ],
+  "changed_source_descriptors": [
+    "guard",
+    "helper",
+    "outer",
+    "plan",
+    "source_migration",
+    "source_peer",
+    "source_root"
+  ],
+  "checked_source_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/launch-persistent-string-promotion-actual-v11.py": "f9cf4cf01a45b497a28a1de88deb114c8fd54e7895e44c3c75fe40c8ad266152",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v5/materialize_boundary.py": "43efb916bc0ecc66a704a8bf9ad2314df7a9eb0a8577308126f287f6c0e87037",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v10/source_migration.py": "54e6e9cfcd1ad403185e9bf238d5f5e919f1e5712b513945e311672dce9aecd5",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v11/recovery_operational_v11.py": "df8bb6ce5aeab71a49c9ce675f7655a7e1bf6d791cb016cecddc7298585d56b1",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v11/source_migration.py": "acd8f18fc7a561196bc0b4eec6b6198732d0200230f62afc998695c94ff7417f",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/run-persistent-string-promotion-guard-v11.py": "582ff6cf0e2640a768235bcdf5d9d195dd2ade43137f37b171c7c50737aa58ea",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-launcher-candidate-v11.json": "5dc538339ccb3f91b84a94fb17ddae280ca55b84555ed380a1988944ac71176e"
+  },
+  "compiler_launch_authorized": false,
+  "exact_replacements": {
+    " base,_=legacy['v10_verify_current_recipe'](snapshot,plan,base,provenance)": " base,_=legacy['v11_verify_current_recipe'](snapshot,plan,base,loop_provenance,pool_provenance)",
+    " guard['v7_bind_base_source_closure'](guard['V10HistoricalSourceView'](memory,'bound',provenance))": " # Only the original V7 base closure uses both historical old-source views.\n guard['v7_bind_base_source_closure'](guard['V10HistoricalSourceView'](\n     guard['V11PoolHistoricalSourceView'](memory,'bound',pool_provenance),'bound',loop_provenance))",
+    " provenance=legacy['v10_provenance'](memory,{'jobs':binding['post_disposition_jobs']})\n root=source_closure(memory,plan,guard,provenance)": " loop_provenance=legacy['v10_provenance'](memory,{'jobs':binding['post_disposition_jobs']})\n pool_provenance=legacy['v11_pool_provenance'](memory,{'jobs':binding['post_disposition_jobs']})\n root=source_closure(memory,plan,guard,loop_provenance,pool_provenance)",
+    "'<pinned V10 historical/current source migration>'": "'<pinned V11 historical/current source migration>'",
+    "'exact V10 embedded migration source differs'": "'exact V11 embedded migration source differs'",
+    "OUTPUT = E+'/persistent-string-promotion-boundary-bindings-v5'": "OUTPUT = E+'/persistent-string-promotion-boundary-bindings-v6'",
+    "def prepare(binding,buffers):\n": "def prepare(binding,buffers):\n # The inert source must reject before constructing Memory until both review pins are finalized.\n for key in ('source_root','source_peer'):descriptor(ref(key))\n",
+    "def source_closure(memory,plan,guard,provenance):": "def source_closure(memory,plan,guard,loop_provenance,pool_provenance):",
+    "plan['schema']=='persistent_string_promotion_recovery_source_plan_v10'": "plan['schema']=='persistent_string_promotion_recovery_source_plan_v11'",
+    "root['schema']=='persistent_string_promotion_recovery_root_source_review_v10'": "root['schema']=='persistent_string_promotion_recovery_root_source_review_v11'"
+  },
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "full_shared_migration_AST_equal_in_guard_outer_and_standalone": true,
+  "history_materialization": "Existing binding recorded_utc and OUTPUT/post-disposition-history.json construction unchanged except OUTPUT=v6; root-issued historical support descriptor is not reused as generated history.",
+  "original_V10_migration_prefix_byte_identical": true,
+  "proof_acceptance": false,
+  "review_descriptors_remaining_null": [
+    "source_root",
+    "source_peer"
+  ],
+  "runtime_prepare_performed": false,
+  "schema": "promotion_boundary_materializer_v6_source_conservation_v1",
+  "source_review_finalization": "Only two None SHA literals in SOURCES may be replaced with exact independently/root-reviewed V11 source review digests. No change to any function or other assignment.",
+  "unchanged_definitions": [
+    "Memory",
+    "RetainedSnapshot",
+    "archive_bytes",
+    "bind_audit_outputs",
+    "descriptor",
+    "digest",
+    "encode",
+    "exact",
+    "false",
+    "materialize",
+    "modules",
+    "portable_collection",
+    "portable_decoder_job",
+    "portable_outer_pure",
+    "portable_pure",
+    "portable_report_relation",
+    "portable_runner_terminal",
+    "portable_source_reviews",
+    "positive",
+    "precommand_failure",
+    "precommand_failure_contract",
+    "prepared_snapshot",
+    "preserved_archive_job",
+    "ref",
+    "require",
+    "runner_policy",
+    "strict_json",
+    "utc"
+  ]
+}
