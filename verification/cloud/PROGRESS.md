@@ -2000,3 +2000,16 @@ strictly reparses the raw report and accepts20 metadata pins in cfb1dc98:
 351 historical groups and33 controls absent, no members/errors/disappeared.
 Independent boundary, writer/guard, repaired694 compilation and kernel audit
 remain pending. No proof or full-port completion is claimed.
+
+### 2026-12-10: Accept actual independent recovery boundary
+
+Driver source119cc32f passed95 independent checks (peer22770531); root2293062c
+rehashes143 source/control files including the complete74-entry writer context.
+Checkpointad3f8c35 and capsule9b5a9043 were pushed before actual79214. All other
+writers acknowledged quiescence. Actual start79b187/terminal3161c3 exited0:
+4609 inputs/1468917786 bytes per pass, both independent physical reads and
+final identities, full production preparation and actual preparation/scan
+terminals passed. Rootefa15b verifies full collectionea3574be, both complete
+physical journals and exact19-field reporte2128f09. Root acceptance9c90240a
+permits the separate writer authorization; no gate or compiler has run yet.
+Full port remains false.

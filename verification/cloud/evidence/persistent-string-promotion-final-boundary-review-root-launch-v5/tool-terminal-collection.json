@@ -1,0 +1,57 @@
+{
+  "schema": "persistent_string_promotion_final_boundary_review_actual_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-11T00:32:20.006Z",
+  "session_id": 79214,
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 79214,
+    "chars": "",
+    "yield_time_ms": 30000,
+    "max_output_tokens": 12000
+  },
+  "tool_result": {
+    "chunk_id": "3161c3",
+    "wall_time_seconds": 22.834034192,
+    "exit_code": 0,
+    "original_token_count": 514,
+    "output": "{\"actual_preparation_and_scan_terminals_verified\":true,\"capsule\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-final-boundary-review-root-capsule-v5.json\",\"sha256\":\"9b5a90436c41ff34d2ffb0d46981bf209e5f42afb342e6fda829eccaa4fecf82\"},\"command_child_spawned\":false,\"compiler_launch_authorized\":false,\"error\":null,\"files\":{\"independent_review\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/independent-final-boundary-review.json\",\"sha256\":\"e2128f0937e5fc250f79395dd096b58b8e2d7c0db98762713f4e2bfeb524b14b\"},\"physical_capture\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/physical-capture.json\",\"sha256\":\"ce3fdaa453ab1fbfb9f60cb4ba621b823e2e68dd46c2a16f4f7eeab6ccb8e197\"},\"resources\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/resources.json\",\"sha256\":\"7962e033ebabd30d5531dd0220344755389eb3859612d3f65e48e7fbf0c4a074\"},\"review_result\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/review-result.json\",\"sha256\":\"7b68dd4099f346421730fc2afcca2822667a992ec3bdca2d38363723d720de3d\"}},\"finished_utc\":\"2026-12-11T00:32:08.909325+00:00\",\"full_port_complete\":false,\"full_production_prepare_replayed\":true,\"gate_issued\":false,\"headroom_admitted_for_review_only\":true,\"proof_acceptance\":false,\"reviewer\":\"v8_materializer_peer\",\"schema\":\"persistent_string_promotion_final_boundary_review_outcome_v1\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v3/review.py\",\"sha256\":\"119cc32ffd653b94b94ee329caedcff01f34f5e2eedff4514a690d9e45a84177\"},\"started_utc\":\"2026-12-11T00:31:40.553524+00:00\",\"status\":\"complete_independent_boundary_review_passed_not_compiler_or_proof_acceptance\",\"traceback\":null,\"two_complete_independent_reads\":true}\n"
+  },
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v3/review.py 119cc32ffd653b94b94ee329caedcff01f34f5e2eedff4514a690d9e45a84177 119cc32ffd653b94b94ee329caedcff01f34f5e2eedff4514a690d9e45a84177 9b5a90436c41ff34d2ffb0d46981bf209e5f42afb342e6fda829eccaa4fecf82",
+      "max_output_tokens": 12000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "79b187",
+      "wall_time_seconds": 1.001643907,
+      "session_id": 79214,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 79214,
+        "chars": "",
+        "yield_time_ms": 30000,
+        "max_output_tokens": 12000
+      },
+      "tool_result": {
+        "chunk_id": "3161c3",
+        "wall_time_seconds": 22.834034192,
+        "exit_code": 0,
+        "original_token_count": 514,
+        "output": "{\"actual_preparation_and_scan_terminals_verified\":true,\"capsule\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-final-boundary-review-root-capsule-v5.json\",\"sha256\":\"9b5a90436c41ff34d2ffb0d46981bf209e5f42afb342e6fda829eccaa4fecf82\"},\"command_child_spawned\":false,\"compiler_launch_authorized\":false,\"error\":null,\"files\":{\"independent_review\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/independent-final-boundary-review.json\",\"sha256\":\"e2128f0937e5fc250f79395dd096b58b8e2d7c0db98762713f4e2bfeb524b14b\"},\"physical_capture\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/physical-capture.json\",\"sha256\":\"ce3fdaa453ab1fbfb9f60cb4ba621b823e2e68dd46c2a16f4f7eeab6ccb8e197\"},\"resources\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/resources.json\",\"sha256\":\"7962e033ebabd30d5531dd0220344755389eb3859612d3f65e48e7fbf0c4a074\"},\"review_result\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-v5/review-result.json\",\"sha256\":\"7b68dd4099f346421730fc2afcca2822667a992ec3bdca2d38363723d720de3d\"}},\"finished_utc\":\"2026-12-11T00:32:08.909325+00:00\",\"full_port_complete\":false,\"full_production_prepare_replayed\":true,\"gate_issued\":false,\"headroom_admitted_for_review_only\":true,\"proof_acceptance\":false,\"reviewer\":\"v8_materializer_peer\",\"schema\":\"persistent_string_promotion_final_boundary_review_outcome_v1\",\"source\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-boundary-review-source-v3/review.py\",\"sha256\":\"119cc32ffd653b94b94ee329caedcff01f34f5e2eedff4514a690d9e45a84177\"},\"started_utc\":\"2026-12-11T00:31:40.553524+00:00\",\"status\":\"complete_independent_boundary_review_passed_not_compiler_or_proof_acceptance\",\"traceback\":null,\"two_complete_independent_reads\":true}\n"
+      },
+      "recorded_utc": "2026-12-11T00:32:09.116Z"
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
