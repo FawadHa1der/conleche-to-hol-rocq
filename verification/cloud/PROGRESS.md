@@ -2365,3 +2365,15 @@ No successful result or recursive kernel audit exists. Full timed tool collectio
 e4be7f06 is preserved. Whole-generation archive/readback is next, followed by
 an isolated unchanged-limit coqc -time diagnostic; no diagnostic has run.
 The attempted proof-body repair5167 did not clear the cap. full_port_complete=false.
+
+## 2026-12-11 — reviewed HOL execution sources retained
+
+The next HOL execution source chain is now independently reviewed: metadata
+readerV2 bf6ce200/helper227d4633, context binderV3 683c90c0 and generation
+clockV3 34d278ee. Reader49 author/18 peer, binder18 author/27 peer and clock4
+successor/3 peer source checks passed. Root source checkpointd80d01ee rehashed
+106 packet files and13 existing dependencies, with no native payload reads.
+The full39-job execution, actual initial context/native origins, runtime capture
+and final audits remain unperformed. This adds no accepted HOL endpoint.
+
+Current runtime remains32GiB cgroup RAM with about30GiB headroom and23GiB free disk. Rocq V8 remains held pending lossless evidence-provider integration and exact fixed-cap admission. The original proof counts and full_port_complete=false are unchanged.
