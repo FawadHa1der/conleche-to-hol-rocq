@@ -1,0 +1,1 @@
+Independent diagnosis of boundary V7 source-clearance refusal. Read only frozen source and retained metadata. Compare exact runtime SELF/SOURCES/BOOTSTRAP requirements to source review maps. Do not invoke driver/prepare/capture/compiler, read binary payloads, or mutate original reviews/capsule/terminal evidence. full_port_complete=false.

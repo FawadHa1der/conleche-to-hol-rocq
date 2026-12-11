@@ -4,6 +4,16 @@ This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 `../CLOUD_HANDOFF.json`; those historical handoff records and accepted
 checkpoints remain unchanged. **`full_port_complete=false`.**
 
+WriterV5 and post/issuerV8 now have independent and root source clearances.
+Writer root767ba2be physically checked88 source/metadata files and passed the
+unchanged writer source_review predicate using the exact final record. Post
+root15b933ea and issuer rootfcd6b0b5 checked138 files each, reproduced all four
+concrete files, and preserved all26 post and3 issuer definitions. The120-second
+gate clock, resource limits, MAT7 and V12 proof route remain unchanged. Independent
+refusal reviewc1220052 confirms the old root and peer map omissions; the failed
+attempt is retained. DriverV6 final source review and actual boundaryV8 remain
+pending. No new compiler or gate has run; full_port_complete=false.
+
 Latest archive checkpoint684bbf1f preserves all V6 failed-generation bytes:
 47944859-byte archive4ff6cd1d,13343 members, full worker readback and matching
 inventories. Final root03328d58 and independent peerd7c29b65 accept preservation

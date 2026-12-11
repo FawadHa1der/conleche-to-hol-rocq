@@ -6,6 +6,16 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+WriterV5 and post/issuerV8 now have independent and root source clearances.
+Writer root767ba2be physically checked88 source/metadata files and passed the
+unchanged writer source_review predicate using the exact final record. Post
+root15b933ea and issuer rootfcd6b0b5 checked138 files each, reproduced all four
+concrete files, and preserved all26 post and3 issuer definitions. The120-second
+gate clock, resource limits, MAT7 and V12 proof route remain unchanged. Independent
+refusal reviewc1220052 confirms the old root and peer map omissions; the failed
+attempt is retained. DriverV6 final source review and actual boundaryV8 remain
+pending. No new compiler or gate has run; full_port_complete=false.
+
 Boundary attempt638ed7 refused before output creation and full input capture.
 The runtime source_clearance predicate correctly rejected rootbf893f0c because
 its195-entry checked map omitted exactly three required BOOTSTRAP_SOURCES:
