@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nimport json,hashlib\nfrom pathlib import Path\np=Path('verification/cloud/evidence/persistent-string-promotion-gate-writer-v4-handoff-supplemental-v1/observations.json');b=p.read_bytes();d=json.loads(b);print('supplemental',hashlib.sha256(b).hexdigest());print({k:({'count':len(v)} if isinstance(v,(dict,list)) else v)for k,v in d.items()})\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1800
+  },
+  "tool_result": {
+    "chunk_id": "51aa2b",
+    "wall_time_seconds": 0.00003323,
+    "exit_code": 0,
+    "original_token_count": 158,
+    "output": "supplemental feedcd7394961c798b0dcdc27095d780004bd25a44004be980c2362e78d61ea6\n{'exact_tool_calls': {'count': 3}, 'execution_authorization': False, 'findings': {'count': 11}, 'full_port_complete': False, 'proof_acceptance': False, 'reviewer': '/root/gen5_actual_peer_resume/writer_v3_handoff_peer', 'schema': 'writer_v4_supplemental_handoff_source_observations_v1', 'scope': 'Narrow static source/template/metadata comparison. The parent owns the final writer V4 source-clearance envelope. No whole production module, runtime entrypoint, payload map, process or compiler operation was invoked.', 'source_clearance_issued': False}\n"
+  }
+}

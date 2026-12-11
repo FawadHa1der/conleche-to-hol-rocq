@@ -1,0 +1,1 @@
+Independent writer V4 source and template review. No runtime entrypoint, capture, preparation, compiler, process scan, or physical proof payload read is authorized here. Frozen predecessor and author files are read-only. This review does not grant runtime admission or proof acceptance; full_port_complete remains false.

@@ -1,0 +1,137 @@
+{
+  "checked_source_metadata_files": {
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/assemble-v3.py": {
+      "bytes": 19478,
+      "sha256": "99318a63be6856bca365e4594be3e0b042a06e3a1284187ad8caa449cd4a475a"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/assemble-v4.py": {
+      "bytes": 20545,
+      "sha256": "f627d9807d6f5d5ba37e2a0a1ed630f7113cbe955b65b8b5d470f84246eefceb"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/source-checks-v2.json": {
+      "bytes": 34754,
+      "sha256": "d8fc22886f9715aeba585df9049f6483132b66a0c473232d9762943852d669bb"
+    }
+  },
+  "execution_authorization": false,
+  "final_binding_review_passed": false,
+  "final_envelope_issued": false,
+  "full_port_complete": false,
+  "packet_frozen": false,
+  "preliminary_reconstruction": {
+    "applied_unique_projection_pairs": 1,
+    "checked_bounded_source_metadata_files": 623,
+    "controls": 59,
+    "extra_reconstructed_names": [
+      "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/assemble-v2.py"
+    ],
+    "jobs": 11,
+    "leaders": 585,
+    "missing_preliminary_names": [],
+    "new_receipt_metadata": 118,
+    "null_preserved": true,
+    "old7jobs_exact": true,
+    "original_prefix_nonroot_incomplete": true,
+    "physical_source_or_payload_stat_or_read_performed": false,
+    "preliminary_declared_count": 13022,
+    "preliminary_declared_size_sum": 1910837833,
+    "preliminary_total": 1910837833,
+    "projection_pair_count": 5,
+    "seed_union_count": 13023,
+    "shared599_excluded": true
+  },
+  "prior_findings_resolved": [
+    "Require explicit zero-offset UTC and peer <= bound root <= binding, with V12 root <= materializer root.",
+    "Authenticate the exact stable final configuration path/SHA, include it in selected pins and metadata ledger, and record it in finite closure."
+  ],
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-11T05:18:43.348732+00:00",
+  "retained_exact_tool_returns": {
+    "preliminary-reconstruction-tool-return.json": {
+      "bytes": 873,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/independent-review/preliminary-reconstruction-tool-return.json",
+      "sha256": "8ffa5f945db0b1cc40535e3ef4b2ec647699bb74b691ecdefee88b283d3f2504"
+    },
+    "v4-delta-inspection-tool-return.json": {
+      "bytes": 9189,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/independent-review/v4-delta-inspection-tool-return.json",
+      "sha256": "2be553a8c98bdfed172d733f576c5534380ac301364b1f0a9c8a3ac431eba9f5"
+    },
+    "v4-independent-check-tool-return.json": {
+      "bytes": 2633,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v9-draft/independent-review/v4-independent-check-tool-return.json",
+      "sha256": "725181c96e0971222e408d8e23d219c968c4b9d332f75323cb8bd75535965d44"
+    }
+  },
+  "schema": "persistent_string_promotion_selection_v9_independent_source_preflight_v1",
+  "scope": "Bounded source/JSON metadata, static AST conservation, and fictional pure chronology checks only. No final binding review, census, selected-payload stat/read, runtime preparation, process scan, or proof execution.",
+  "source_findings": [],
+  "source_preflight_passed": true,
+  "stage": "source_preflight_pending_concrete_final_binding",
+  "tool_return_files": {
+    "preliminary-reconstruction-tool-return.json": {
+      "chunk_id": "1461b7",
+      "exit_code": 0
+    },
+    "v4-delta-inspection-tool-return.json": {
+      "chunk_id": "56a4b4",
+      "exit_code": 0
+    },
+    "v4-independent-check-tool-return.json": {
+      "chunk_id": "72a927",
+      "exit_code": 0
+    }
+  },
+  "usable_as_origin": false,
+  "v4_narrow_checks": {
+    "check_count": 25,
+    "checks": [
+      "exact source hashes",
+      "16 existing definitions byte-identical",
+      "only build/main changed",
+      "only two chronology definitions added",
+      "all non-definition AST identical",
+      "equivalent explicit zero-offset UTC accepted",
+      "reject non-explicit UTC 2026-12-11T01:00:00",
+      "reject non-explicit UTC 2026-12-11T01:00:00-00:00",
+      "reject non-explicit UTC 2026-12-11T01:00:00+01:00",
+      "reject non-explicit UTC 2026-12-11T01:00:00-01:00",
+      "reject non-explicit UTC 2026-12-11T01:00:00z",
+      "reject non-explicit UTC None",
+      "reject non-explicit UTC 1",
+      "ordered peer/root/binding chronology accepted",
+      "reject inverted v12_peer_review",
+      "reject inverted materializer_peer_review",
+      "reject inverted v12_root_review",
+      "reject inverted materializer_root_review",
+      "reject binding before root",
+      "equal instants accepted",
+      "exact final configuration path checked",
+      "configuration bytes authenticated through bounded metadata reader before downstream joins",
+      "configuration selected explicitly",
+      "configuration descriptor recorded in finite closure",
+      "main supplies digest of exact stable raw configuration"
+    ],
+    "metadata_reader_source": "class Metadata:\n def __init__(self):self.checked={}\n def read(self,value):\n  original,h=descriptor(value);p=Path(project(original,h))\n  need(p.is_relative_to(R)or(p.is_relative_to(Path('/workspace/.proof-native'))and p.suffix=='.json'),'bounded source/metadata domain')\n  need(p.suffix in ('.json','.py','.md','.txt','.diff','.v','.sh'),'bounded source/metadata suffix')\n  b=p.lstat();need(stat.S_ISREG(b.st_mode)and b.st_nlink==1 and b.st_size<=MAX_METADATA and p.resolve()==p,'bounded canonical metadata leaf')\n  raw=p.read_bytes();need(identity(b)==identity(p.lstat())and sha(raw)==h,'stable metadata identity/hash '+str(p))\n  row={'sha256':h,'bytes':len(raw)};need(str(p)not in self.checked or self.checked[str(p)]==row,'stable repeated metadata read');self.checked[str(p)]=row\n  return raw\n def doc(self,value):return strict(self.read(value))",
+    "scope": "AST/source and fictional pure chronology only; no main/build/census invoked; no files written",
+    "source_sha256": "f627d9807d6f5d5ba37e2a0a1ed630f7113cbe955b65b8b5d470f84246eefceb",
+    "unchanged_definitions": [
+      "need",
+      "sha",
+      "encode",
+      "strict",
+      "same",
+      "descriptor",
+      "ref",
+      "identity",
+      "project",
+      "Metadata",
+      "merge",
+      "census",
+      "descriptors_in",
+      "root_review",
+      "derive_history",
+      "save"
+    ]
+  }
+}

@@ -10,6 +10,15 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
+Final finite selection is cleared by peer239edb4b and root060c5e08:13,200
+physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
+groups and59 controls. Root independently reconstructed the selected union and
+checked1,083 bounded metadata/source pins. WriterV4 source0084dae0 is cleared
+by peer2caafaca/root77fa577f; its two reserved slots and16,384 count cap retain
+the256MiB leaf and2GiB total byte limits. These are source/metadata clearances;
+physical capture, fresh absence, boundary review, gate issuance and full694
+replay remain pending. No ordinary proof/audit/archive job has run since46293.
+
 Continue the existing checkout and `complete-upstream-port` branch. Do not reset
 to the original starting commit. The exact Linux toolchain is installed and
 tested; reusable install/start configuration is saved as draft5, unpublished.
