@@ -16,13 +16,15 @@ archive6080e94c, accepted for retained bytes by root91fe0ac2. The independently/
 root-reviewed PoolCopy0 proof-body repair51671305 is now canonical under
 promotion4dec58d1 and remains uncompiled. All694 current sources match V6 pins.
 V11 guard/outer source is cleared by peer46e4fafe/root2715da49, and finalized
-V6 materializer source by peerdfe21ca8/roote36f17b3. Fresh V6 physical preparation,
-process absence, independent boundary review, dispatch and recursive kernel audit
-remain pending. Accepted endpoint counts remain unchanged; `full_port_complete=false`.
+V6 materializer source by peerdfe21ca8/roote36f17b3. Actual capture51307
+completed with exit0: two full reads and final identity checks passed over7719
+inputs/1666193488 bytes. Root acceptanceb0855bf1 verified the complete terminal
+and journals. Fresh process absence, independent boundary review, dispatch and
+recursive kernel audit remain pending. Accepted endpoint counts remain unchanged; `full_port_complete=false`.
 A subsequent input capture (session39652) refused a changed helper-file census
 before reading payloads. Root restored the exact historical helper and retained
-the failed attempt; fresh reviewed capture remains pending. This was a preparation
-failure and changes no mathematical endpoint.
+the failed attempt; the additive retry capture above subsequently passed. This
+preparation failure changes no mathematical endpoint.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the

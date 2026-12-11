@@ -99,7 +99,13 @@ review and capsule must bind all three applicability records explicitly.
 Capture source V7/attempt V8 is cleared: source61d251bc, peere72ef1f3
 (110checks) and root491593ab (actual0a204f,80pins). Acceptance helperfcc76bb7
 and issuer3b7e7a71 are included. All25 capture definitions remain unchanged.
-Actual retry capture is next; its request remains unissued at this checkpoint.
+Actual retry capture51307 completed exit0 (terminal3564f5). Both full physical
+passes and final identity checks passed over7719 inputs/1666193488 bytes. Root
+acceptanceb0855bf1 (actualad5fc6) checked the complete11-field collection, both
+journals, prepared result2ddfd640 and historyf4ff4659. The root acceptance helper
+checked metadata and journals; it did not independently reread the payloads.
+Independent boundary review, fresh process absence and compiler admission remain
+pending. No proof acceptance is implied.
 
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
@@ -110,8 +116,7 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next perform the cleared retry physical capture under complete writer quiescence.
-Finish the physical boundary driver source
+The retry physical capture is accepted. Finish the physical boundary driver source
 review before process absence and independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have

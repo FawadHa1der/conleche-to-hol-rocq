@@ -5,7 +5,8 @@ This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 checkpoints remain unchanged. **`full_port_complete=false`.**
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
-`complete-upstream-port`. Local progress commits have not been pushed.
+`complete-upstream-port`. Coherent progress is committed and pushed periodically;
+consult the branch history for the latest published checkpoint.
 
 ## Capacity and setup
 
@@ -2179,3 +2180,12 @@ attempt/rootlaunchV8 uses selection901088/b31,7719inputs/1666193488bytes,
 MAT6/bindings6 and eventual acceptance6. Exact author dispatches, independent
 issuer-metadata path refusal and corrected checker are retained. No actual
 retry request or capture yet. full_port_complete=false.
+
+Actual retry capture51307 completed exit0 (start2fcedf, polls ca046d/3564f5).
+All7719 inputs/1666193488 bytes passed two complete physical reads and final
+identity checks. Full start/poll timestamps and terminal collection are retained.
+Root actual acceptanceb0855bf1 passedad5fc6 exit0 with27 metadata pins, checking
+complete tool chronology, both journals, prepared2ddfd640 and historyf4ff4659.
+This metadata acceptance helper did not independently reread payloads. No fresh
+process absence, independent boundary acceptance, gate or proof run yet. All
+mathematical endpoints remain unchanged; full_port_complete=false.
