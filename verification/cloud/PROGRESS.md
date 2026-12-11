@@ -22,8 +22,8 @@ audit are still required; V12 admission/source preparation is active.
 V12 source clearance now passed: peerff016ad8 and root275c1fe9 bind guard0e19b366,
 outer1aee4d3e, helper552cabb6 and migration520c1f0b. Root checked984 files and all694
 current source pins. MAT7 source42847931/root054d1342 and collectorV6 source39ac2985/
-root898cc35d are also cleared. Final selection and writer source are cleared; capture/absence/boundary/writer
-execution steps remain pending. Source-only count/capture components are pushed inbe2afd4f;
+root898cc35d are also cleared. Final selection and writer source are cleared; absence/boundary/writer execution
+steps remain pending after accepted capture15924. Source-only count/capture components are pushed inbe2afd4f;
 no actual new proof run is claimed.
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
@@ -35,9 +35,13 @@ physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
 groups and59 controls. Root independently reconstructed the selected union and
 checked1,083 bounded metadata/source pins. WriterV4 source0084dae0 is cleared
 by peer2caafaca/root77fa577f; its two reserved slots and16,384 count cap retain
-the256MiB leaf and2GiB total byte limits. These are source/metadata clearances;
-physical capture, fresh absence, boundary review, gate issuance and full694
-replay remain pending. No ordinary proof/audit/archive job has run since46293.
+the256MiB leaf and2GiB total byte limits. Capture15924 subsequently passed: both complete
+hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
+pass, and full production preparation returned. Root acceptancea2634904 verified
+full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
+retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
+Fresh absence, independent final boundary, gate issuance and the full694 replay
+remain pending. No ordinary proof/audit/archive job has run since46293.
 
 ## Capacity and setup
 

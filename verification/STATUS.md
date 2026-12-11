@@ -11,9 +11,13 @@ physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
 groups and59 controls. Root independently reconstructed the selected union and
 checked1,083 bounded metadata/source pins. WriterV4 source0084dae0 is cleared
 by peer2caafaca/root77fa577f; its two reserved slots and16,384 count cap retain
-the256MiB leaf and2GiB total byte limits. These are source/metadata clearances;
-physical capture, fresh absence, boundary review, gate issuance and full694
-replay remain pending. No ordinary proof/audit/archive job has run since46293.
+the256MiB leaf and2GiB total byte limits. Capture15924 subsequently passed: both complete
+hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
+pass, and full production preparation returned. Root acceptancea2634904 verified
+full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
+retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
+Fresh absence, independent final boundary, gate issuance and the full694 replay
+remain pending. No ordinary proof/audit/archive job has run since46293.
 
 The current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after
 689 markers (577 original-certificate reuses,112 fresh compiles). The unchanged
@@ -38,8 +42,8 @@ audit remain pending; no whole-port proof acceptance is claimed.
 The next V12 guard/launcher source is cleared by independent reviewff016ad8 and
 root275c1fe9. Root rehashed984 source/metadata files and all694 current sources.
 The complete eleven-job history is required. MAT7 and collectorV6 source are
-also cleared (root054d1342/root898cc35d). Final selection is source-cleared; physical capture and
-fresh serial admission remain pending; no new proof run has started.
+also cleared (root054d1342/root898cc35d). Final selection and physical preparation are accepted;
+fresh serial admission remains pending; no new proof run has started.
 
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.
 The earlier Pool proof-body repair51671305 was attempted in70628 and timed

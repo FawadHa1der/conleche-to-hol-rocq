@@ -1,0 +1,1 @@
+Independent final Capture V8 and companion acceptance source review. Only finite source and review metadata may be read. No actual capture, preparation, physical input hashing, process scan, compiler, runtime entrypoint or source mutation is authorized. Frozen predecessor and author files remain unchanged. full_port_complete=false.

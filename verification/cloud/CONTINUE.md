@@ -15,9 +15,13 @@ physical leaf declarations,1,930,776,005 stat bytes, eleven jobs,585 worker
 groups and59 controls. Root independently reconstructed the selected union and
 checked1,083 bounded metadata/source pins. WriterV4 source0084dae0 is cleared
 by peer2caafaca/root77fa577f; its two reserved slots and16,384 count cap retain
-the256MiB leaf and2GiB total byte limits. These are source/metadata clearances;
-physical capture, fresh absence, boundary review, gate issuance and full694
-replay remain pending. No ordinary proof/audit/archive job has run since46293.
+the256MiB leaf and2GiB total byte limits. Capture15924 subsequently passed: both complete
+hash reads and final identity checks cover13,200 inputs/1,930,776,005 bytes per
+pass, and full production preparation returned. Root acceptancea2634904 verified
+full timed terminalec8b06e8 and both journals; prepared17c55c76/historya7e86a94
+retain11 jobs/585 leaders/59 controls. This is preparation acceptance only.
+Fresh absence, independent final boundary, gate issuance and the full694 replay
+remain pending. No ordinary proof/audit/archive job has run since46293.
 
 Continue the existing checkout and `complete-upstream-port` branch. Do not reset
 to the original starting commit. The exact Linux toolchain is installed and
@@ -89,11 +93,13 @@ modules. Historical Pool31b/5167 and Loop5bad views remain intact. The corrected
 552cabb6 and migration520c1f0b preserve the original proof/origin/resource rules.
 The metadata-entry ceiling is16384; the total byte cap remains2GiB. Final MAT7
 source42847931 is cleared by root054d1342/peeraee31fc0; collectorV6 source39ac2985
-is cleared by root898cc35d/peer277dff35. Final selection, physical capture, actual
-absence, boundary and writer admission are still pending.
-The preliminary selection census is13022 files/1910837833 stat-only bytes; it is
-not a final selection or physical capture. Count design/capture components are
-pushed inbe2afd4f. No new compiler or audit run has started.
+is cleared by root898cc35d/peer277dff35. Final selection13200/root060c and
+physical capture15924/roota263 are accepted for preparation. Actual absence,
+independent boundary and writer admission are still pending. Capture source
+ffc406b3 is cleared by peer098b9849/root0027b415; its25 runtime definitions remain
+unchanged. Count design/capture components are pushed inbe2afd4f; selection and
+writer source in152d3fc9; post source in07d67bd5. No new compiler or audit run
+has started.
 
 The previous failed V5 generation is preserved: archive6080e94c has13289 members
 and44407803 bytes, with final root disposition91fe0ac2. Its actual archive
