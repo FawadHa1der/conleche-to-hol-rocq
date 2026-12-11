@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,stat,datetime\nR=Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';P='persistent-string-promotion-';checked={}\ndef read(p,h):\n p=Path(p);s=p.lstat();assert p.is_relative_to(C)and p.resolve()==p and stat.S_ISREG(s.st_mode)and s.st_nlink==1 and s.st_size<=16*2**20\n b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==h;checked[str(p)]=h;return json.loads(b)if p.suffix=='.json'else b\npeerpath=E/(P+'final-absence-independent-actual-v7/review.json');peer=read(peerpath,'dbd57d1ca0f0a84f23279c6aa80c35bf1bf9a6a4236adc6c92dc27a6dc92cc82');assert peer['retained_metadata_review_passed']is True and peer['blocking_findings']==[]\nfor p,h in peer['checked_files'].items():read(p,h)\nfor p,h in [(E/(P+'final-absence-independent-actual-v7/manifest.json'),'2740543176792c629885410f35fb30c1a6f86a65a2a8a9b7ef11280e0e07ee2b'),(E/(P+'final-absence-independent-actual-v7/freeze.json'),'e4dfc5b24e8720fa7dbc2eda16c266183b09a42cbb377757c82fe62c88b0ca0d')]:read(p,h)\nready=read(E/(P+'v7-serial-chain-readiness-v1/readiness.json'),'f977e75fb3124ceb933f2ac958caa5094727869d277770769358c807d61c35eb')\nm=read(E/(P+'v7-serial-chain-readiness-v1/manifest.json'),'bb512309acc35b5897cc3a7acb19bbcb0ef8ca13ce501472bcafd7247ba04725')\nfor p,h in m['files'].items():read(p,h)\nread(E/(P+'v7-serial-chain-readiness-v1/freeze.json'),'8b3ab2fb3a58b05b387bf32d003f27a5798983ab7e3b7082f1b7515183ce863b')\nassert peer['proof_acceptance']is peer['full_port_complete']is ready['proof_acceptance']is ready['full_port_complete']is False\np=E/(P+'final-absence-root-launch-v7/peer-and-readiness-validation.json');d={'schema':'scan_v7_root_peer_and_readiness_metadata_validation_v1','issuer':'root','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checked_files':checked,'retained_scan_peer_passed':True,'new_scan_performed':False,'actual_boundary_or_writer_or_guard_executed':False,'proof_acceptance':False,'full_port_complete':False};b=(json.dumps(d,sort_keys=True,indent=2)+'\\n').encode();p.open('xb').write(b);print(json.dumps({'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'checked_files':len(checked)}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1500,
+    "yield_time_ms": 1000
+  },
+  "result": {
+    "chunk_id": "9bf886",
+    "wall_time_seconds": 0.000057109,
+    "exit_code": 0,
+    "original_token_count": 66,
+    "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-root-launch-v7/peer-and-readiness-validation.json\", \"sha256\": \"d70a0dce4c5747cb247cbb18d7a93e627b27e88a47179c039a3dfaae63f197ec\", \"checked_files\": 45}\n"
+  }
+}
