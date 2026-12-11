@@ -2212,3 +2212,13 @@ retained. Latest observed log:689 markers,577 original-certificate reuses and
 112 fresh compiles. Repaired PoolCopy0 is next; no new accepted endpoint or
 recursive audit yet. Source-only next899/auditor preparation may continue;
 canonical and frozen proof inputs must remain unchanged. full_port_complete=false.
+
+Actual70628 completed exit1 (8aa122): PoolCopy0 module690 again reached the
+unchanged300-second cap after689 markers/577 accepted-origin reuses/112 fresh
+compiles. Receipt7514f8ee records300.144344652 seconds, exit-15,854339584 bytes
+peak sampled group RSS and28004646912 bytes minimum headroom; its log is empty.
+The not_passed partial-extension-result d1efcdb6 retains115 command receipts.
+No successful result or recursive kernel audit exists. Full timed tool collection
+e4be7f06 is preserved. Whole-generation archive/readback is next, followed by
+an isolated unchanged-limit coqc -time diagnostic; no diagnostic has run.
+The attempted proof-body repair5167 did not clear the cap. full_port_complete=false.

@@ -10,12 +10,16 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-11)
 
-Current actual repaired694 replay: session70628 is running. Latest observed
-log has689 markers (577 original-certificate reuses,112 fresh compiles); the
-PoolCopy0 repair and final recursive audit are not yet accepted. Physical
-boundary64157/root906d5e and writer50136/post27666/root151c2ff3 passed; gate231228
-was dispatched to the reviewed V11 guard. Preserve this active job and collect
-its exact terminal before any new proof job or accepted-endpoint claim.
+Current actual repaired694 replay70628 finished exit1 (8aa122). It reached689
+markers (577 original-certificate reuses,112 fresh compiles), then PoolCopy0
+again hit300 seconds. Receipt7514f8ee records300.144344652 seconds, exit-15,
+854339584 bytes peak sampled group RSS and28004646912 bytes minimum headroom.
+The command log is empty; not_passed partial resultd1efcdb6 retains115 receipts.
+No new endpoint or recursive audit is accepted. Complete timed terminal
+collectione4be7f06 is preserved. Archive/read back the whole failed V6 generation
+before an isolated unchanged-limit timing diagnostic. Physical boundary64157/
+root906d5e and writer50136/post27666/root151c2ff3 passed for this attempt; gate
+231228 is consumed and must not be reused.
 
 Continue the existing checkout and branch. Reviewed V11 components were pushed
 in `703f0db4`; consult Git for subsequent checkpoints.

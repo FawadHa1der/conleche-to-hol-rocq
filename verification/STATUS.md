@@ -6,8 +6,12 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-Current repaired694 Cloud replay70628 is running; the latest observed log has
-689 module markers. No new endpoint or recursive kernel audit is accepted yet.
+Current repaired694 Cloud replay70628 failed at PoolCopy0 module690 after689
+markers (577 original-certificate reuses,112 fresh compiles). The300-second cap
+stopped it again; peak sampled RSS was854339584 bytes, with28004646912 bytes
+minimum headroom. Complete actual terminale4be7f06 and not_passed partial result
+are retained. Whole-generation preservation and isolated timing diagnostics are
+pending. No new endpoint or recursive kernel audit is accepted.
 
 The previous completed 694-module Rocq recovery terminated with exit1 in session73700
 at689/694 markers (577 reused from the original accepted partial certificate,
