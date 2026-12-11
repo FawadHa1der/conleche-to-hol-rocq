@@ -2013,3 +2013,20 @@ terminals passed. Rootefa15b verifies full collectionea3574be, both complete
 physical journals and exact19-field reporte2128f09. Root acceptance9c90240a
 permits the separate writer authorization; no gate or compiler has run yet.
 Full port remains false.
+
+### 2026-12-10: Preserve V5 tail timeout after successful Loop repair compile
+
+Helper checkpointab207956 was pushed. Writer8005/start67e370/terminal3055b7
+passed both4610-file/1469806954-byte reads and unchanged full preparation and
+materialization. Root post2197/ca2db0 accepted exact journals/results/gate in
+593ab932 and dispatched gate63bd44c6 through the reviewed V10 guard within120s.
+Actual guard73700/start553b84 collected19 polls and terminalb0f3c5 exit1.
+The batch reached689/694:577 reused accepted partial certificates and112 fresh
+compiles. Repaired AguaLArenaPoolCopy0Loop688 and Memory689 compiled. Module690,
+AguaLArenaPoolCopy0.v, was stopped by linux_job at300.103984 seconds, exit-15:
+peak sampled group RSS888356864B, minimum headroom28788727808B,2892 samples.
+The failed command log is empty, so no exact tactic timing is claimed.
+Root e0303b validates complete guard dispatch/returns,115 receipts and132
+retained metadata files in dispositione4b58431. No recursive kernel audit ran;
+the failed generation is not reusable or accepted. Whole-generation archival
+and source-only narrow reduction repair are next. Completion remains false.

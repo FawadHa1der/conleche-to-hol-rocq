@@ -1,0 +1,91 @@
+{
+  "schema": "persistent_string_promotion_gate_materialization_actual_tool_terminal_collection_v1",
+  "recorded_utc": "2026-12-11T00:40:29.775Z",
+  "session_id": 8005,
+  "tool": "write_stdin",
+  "arguments": {
+    "session_id": 8005,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 16000
+  },
+  "tool_result": {
+    "chunk_id": "3055b7",
+    "wall_time_seconds": 1.644611293,
+    "exit_code": 0,
+    "original_token_count": 973,
+    "output": "{\"actual_boundary_tool_terminal_independently_verified_by_writer\":false,\"actual_guard_invoked\":false,\"captured_input_bytes\":1469806954,\"captured_input_count\":4610,\"compiler_launch_authorized\":false,\"declared_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/declared-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"error\":null,\"failure_observation\":null,\"files\":{\"checked_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/checked-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"declared_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/declared-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"first-pass.jsonl\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/first-pass.jsonl\",\"sha256\":\"c2de5feec2bb177a0408028da551a95a03a4b5f45e5307ed94fe6daf7c9bae88\"},\"gate\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v5/root-one-shot-gate.json\",\"sha256\":\"63bd44c6076c7c7eb1bd6c34f2bde24fd34be806370c9ca7e6c1fe47517dfba5\"},\"inventory\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/input-inventory.json\",\"sha256\":\"45a70538ab32a7f6247663bd0fe5dbc4632478fe3f4b0df58499a084eb86beb2\"},\"issuance\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/issuance.json\",\"sha256\":\"27e7aee2832e816bc09b585692989eb0ad9004a1c237c9a81e7f03c8c9879313\"},\"materialization_result\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/materialization-result.json\",\"sha256\":\"a06f61b8dea267178de92b9d29452ceee15dc3cac585692716afb5bac3c38ec3\"},\"metadata_capture\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/metadata-capture.json\",\"sha256\":\"2830390e3ae0f092db67de32ac8a93b6f4bd656961017df0d2bd2fe4d0becaf8\"},\"second-pass.jsonl\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/second-pass.jsonl\",\"sha256\":\"c2de5feec2bb177a0408028da551a95a03a4b5f45e5307ed94fe6daf7c9bae88\"},\"source_arguments\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/source-arguments.json\",\"sha256\":\"ab0d87e560c8ede98b22bf8a0a08e7df3d2b4eecee52bb12cc5ff61b58c0004a\"}},\"final_identity_check_count\":4610,\"finished_utc\":\"2026-12-11T00:40:17.961739+00:00\",\"fixed_outputs_complete\":true,\"full_port_complete\":false,\"full_production_materialize_returned\":true,\"full_production_prepare_returned\":true,\"gate_written\":true,\"history_rewritten\":false,\"proof_acceptance\":false,\"root_request\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-gate-materialization-root-request-v5.json\",\"sha256\":\"c09d5b1677a36b84ab93bef5c0b2f8bd742275863f1a99b94d174dab8d3ec434\"},\"root_terminal_attestations_bound\":true,\"schema\":\"persistent_string_promotion_gate_materialization_outcome_v1\",\"second_full_read_count\":4610,\"source_arguments\":[\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v2/materialize.py\",\"952e2ccb6da2e62ec218c7ede3e1a439d05260996c68d94828cc438c1e05639e\",\"c09d5b1677a36b84ab93bef5c0b2f8bd742275863f1a99b94d174dab8d3ec434\"],\"started_utc\":\"2026-12-11T00:39:29.654664+00:00\",\"traceback\":null}\n"
+  },
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -c 'import hashlib,os,stat,sys\nfrom pathlib import Path\ndef need(v,m):\n    if not v:raise RuntimeError(m)\ndef identity(s):return tuple(getattr(s,\"st_\"+k)for k in (\"mode\",\"uid\",\"gid\",\"dev\",\"ino\",\"nlink\",\"size\",\"mtime_ns\",\"ctime_ns\"))\ndef bound(raw,digest,retain=True):\n    need(type(raw)is str and type(digest)is str and len(digest)==64 and all(c in \"0123456789abcdef\"for c in digest),\"source identity\")\n    p=Path(raw);need(p.is_absolute()and str(p)==raw and \"..\"not in p.parts and all(x!=\".env\"and not x.endswith(\".env\")for x in p.parts),\"canonical non-env path\")\n    for a in reversed(p.parents):\n        s=a.lstat();need(stat.S_ISDIR(s.st_mode)and not stat.S_ISLNK(s.st_mode)and a.resolve(strict=True)==a,\"canonical real ancestor\")\n    before=p.lstat();need(stat.S_ISREG(before.st_mode)and before.st_nlink==1 and p.resolve(strict=True)==p,\"single-link regular source\")\n    h=hashlib.sha256();chunks=[]\n    with p.open(\"rb\")as stream:\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source identity\")\n        while chunk:=stream.read(1048576):\n            h.update(chunk)\n            if retain:chunks.append(chunk)\n        need(identity(os.fstat(stream.fileno()))==identity(before),\"opened source changed\")\n    need(identity(p.lstat())==identity(before)and p.resolve(strict=True)==p and h.hexdigest()==digest,\"source path/hash changed\")\n    return b\"\".join(chunks)\nneed(sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_user_site and sys.flags.optimize==0 and sys.dont_write_bytecode,\"isolated unoptimized Python -I -B\")\nfor name,value in os.environ.items():\n    need(not value or not(name in (\"PYTHONPATH\",\"PYTHONHOME\",\"PYTHONSTARTUP\",\"PYTHONOPTIMIZE\",\"COQPATH\",\"ROCQPATH\",\"OCAMLPARAM\",\"OCAMLRUNPARAM\",\"GLIBC_TUNABLES\")or name.startswith((\"LD_\",\"DYLD_\"))),\"active override \"+name)\nneed(str(Path(sys.executable).resolve(strict=True))==\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"selected interpreter\")\nbound(\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7\",False)\nneed(len(sys.argv)>=3,\"exact source path/hash arguments\")\np,h=sys.argv[1:3];source=bound(p,h);sys.argv=[p,*sys.argv[3:]]\nexec(compile(source,p,\"exec\",dont_inherit=True,optimize=0),{\"__name__\":\"__main__\",\"__file__\":p,\"__package__\":None,\"__spec__\":None})\n' /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v2/materialize.py 952e2ccb6da2e62ec218c7ede3e1a439d05260996c68d94828cc438c1e05639e 952e2ccb6da2e62ec218c7ede3e1a439d05260996c68d94828cc438c1e05639e c09d5b1677a36b84ab93bef5c0b2f8bd742275863f1a99b94d174dab8d3ec434",
+      "max_output_tokens": 16000,
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000
+    },
+    "tool_result": {
+      "chunk_id": "67e370",
+      "wall_time_seconds": 1.001716321,
+      "session_id": 8005,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "collections": [
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 8005,
+        "chars": "",
+        "yield_time_ms": 30000,
+        "max_output_tokens": 16000
+      },
+      "tool_result": {
+        "chunk_id": "76a404",
+        "wall_time_seconds": 30.000673736,
+        "session_id": 8005,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "recorded_utc": "2026-12-11T00:40:04.118Z"
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 8005,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 16000
+      },
+      "tool_result": {
+        "chunk_id": "ee3fe2",
+        "wall_time_seconds": 5.000628701,
+        "session_id": 8005,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "recorded_utc": "2026-12-11T00:40:12.908Z"
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 8005,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 16000
+      },
+      "tool_result": {
+        "chunk_id": "3055b7",
+        "wall_time_seconds": 1.644611293,
+        "exit_code": 0,
+        "original_token_count": 973,
+        "output": "{\"actual_boundary_tool_terminal_independently_verified_by_writer\":false,\"actual_guard_invoked\":false,\"captured_input_bytes\":1469806954,\"captured_input_count\":4610,\"compiler_launch_authorized\":false,\"declared_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/declared-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"error\":null,\"failure_observation\":null,\"files\":{\"checked_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/checked-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"declared_input_refs\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/declared-input-refs.json\",\"sha256\":\"a4ba280a9cc951d09b0ec7666fdbe06a6200a029d4548d338b31c2fdf630ef9f\"},\"first-pass.jsonl\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/first-pass.jsonl\",\"sha256\":\"c2de5feec2bb177a0408028da551a95a03a4b5f45e5307ed94fe6daf7c9bae88\"},\"gate\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-bindings-v5/root-one-shot-gate.json\",\"sha256\":\"63bd44c6076c7c7eb1bd6c34f2bde24fd34be806370c9ca7e6c1fe47517dfba5\"},\"inventory\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/input-inventory.json\",\"sha256\":\"45a70538ab32a7f6247663bd0fe5dbc4632478fe3f4b0df58499a084eb86beb2\"},\"issuance\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/issuance.json\",\"sha256\":\"27e7aee2832e816bc09b585692989eb0ad9004a1c237c9a81e7f03c8c9879313\"},\"materialization_result\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/materialization-result.json\",\"sha256\":\"a06f61b8dea267178de92b9d29452ceee15dc3cac585692716afb5bac3c38ec3\"},\"metadata_capture\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/metadata-capture.json\",\"sha256\":\"2830390e3ae0f092db67de32ac8a93b6f4bd656961017df0d2bd2fe4d0becaf8\"},\"second-pass.jsonl\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/second-pass.jsonl\",\"sha256\":\"c2de5feec2bb177a0408028da551a95a03a4b5f45e5307ed94fe6daf7c9bae88\"},\"source_arguments\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-v5/source-arguments.json\",\"sha256\":\"ab0d87e560c8ede98b22bf8a0a08e7df3d2b4eecee52bb12cc5ff61b58c0004a\"}},\"final_identity_check_count\":4610,\"finished_utc\":\"2026-12-11T00:40:17.961739+00:00\",\"fixed_outputs_complete\":true,\"full_port_complete\":false,\"full_production_materialize_returned\":true,\"full_production_prepare_returned\":true,\"gate_written\":true,\"history_rewritten\":false,\"proof_acceptance\":false,\"root_request\":{\"path\":\"/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-gate-materialization-root-request-v5.json\",\"sha256\":\"c09d5b1677a36b84ab93bef5c0b2f8bd742275863f1a99b94d174dab8d3ec434\"},\"root_terminal_attestations_bound\":true,\"schema\":\"persistent_string_promotion_gate_materialization_outcome_v1\",\"second_full_read_count\":4610,\"source_arguments\":[\"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v2/materialize.py\",\"952e2ccb6da2e62ec218c7ede3e1a439d05260996c68d94828cc438c1e05639e\",\"c09d5b1677a36b84ab93bef5c0b2f8bd742275863f1a99b94d174dab8d3ec434\"],\"started_utc\":\"2026-12-11T00:39:29.654664+00:00\",\"traceback\":null}\n"
+      },
+      "recorded_utc": "2026-12-11T00:40:18.116Z"
+    }
+  ],
+  "direct_tool_terminal_collected": true,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

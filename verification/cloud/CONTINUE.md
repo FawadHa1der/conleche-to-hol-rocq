@@ -10,6 +10,16 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+Latest actual proof result: session73700 exited1 after689/694 markers
+(577 reused +112 fresh). The repaired Loop688 and Memory689 compiled. Module690,
+AguaLArenaPoolCopy0.v, was stopped at300.104 seconds; peak sampled RSS888356864
+bytes and minimum headroom28788727808 bytes. Its log has no tactic location.
+No recursive kernel audit ran. Root failuree4b58431 retains132 metadata files
+and all115 command receipts; whole-generation archival is next. Source-only
+controlled-reduction repair is being prepared without changing canonical or
+failed build bytes. Do not reuse the consumed gate63bd44c6 or failed artifacts
+as accepted origins. full_port_complete=false.
+
 Latest recovery: actual capture71406 exited0 with both complete4406-file /
 1447178310-byte reads, all final identities and unchanged full preparation.
 Root acceptance3361ae19 binds bindings-v5/resultc7bbfc09/history8f963766.
