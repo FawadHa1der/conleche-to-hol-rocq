@@ -36,16 +36,24 @@ worker readback, unchanged inventories, gzip CRC/EOF and tar padding. Actual
 archive20696 exited0. Root and peer separately rehashed its compressed bytes;
 neither independently decoded payloads. Rootactual563ecd8e verified3153 inputs.
 
-Current diagnostic42707 is running `coqc -time` under unchanged300s/4GiB/7GiB
-limits in an isolated copy. Copy69448 verified587 source/object files against the
-accepted archive; manifesta23a7713 and root588-input handoff are retained under
-pool-copy0-v6-timing-root-controls-v1. Timing source peer cd15e561 passed285 checks;
-root2883a2d2 cleared the existing runner and copy helper. The last observed timing
-line is Chars3177-3239 (line64), with every first-theorem tactic completed quickly.
-First Qed atline65 is the current slow boundary; wait for the actual terminal
-before claiming a timeout. Diagnostic results grant no proof credit. Preserve
-its complete start/polls/terminal and outputs. Source agents are investigating a
-statement-preserving proof-body repair; canonical Pool5167 is unchanged.
+Diagnostic42707 finished exit1 at the unchanged300-second limit. Receipt7394d85f
+records300.1148986480039 seconds, compiler exit-15,908070912 bytes peak sampled
+RSS and31585312768 bytes minimum headroom. Its34 reported commands total1.996
+seconds; the last is Chars3177-3239 atline64. The following `Qed.` occupies
+bytes3240-3244 atline65 and never reported completion. This identifies the first
+Qed checking/finalization boundary, not its internal algorithmic cause.
+No .vo was produced; .glob and .aux are empty. Full timed terminal collection
+9eee0a03 and root actual review5f9fc370 retain the result. Root rehashed all588
+inputs after the run; copied, canonical and failed-generation source bytes are
+unchanged. Copy69448 used587 accepted archive inputs, manifesta23a7713.
+
+Source agents are preparing a proof-body decomposition with smaller helper
+lemmas for an isolated same-limit candidate test. Canonical Pool5167 remains
+unchanged and unaccepted. Keep all definitions, theorem statements, kernel checks
+and original577-only reuse constraints. Complete history must include the direct
+linux_job diagnostic protocol and its recorded worker140062/controls140055,
+140057,140058,140059. Its live raw ancestry is retained; do not invent an outer
+launch envelope. No current absence is implied by historical observations.
 
 The previous failed V5 generation is preserved: archive6080e94c has13289 members
 and44407803 bytes, with final root disposition91fe0ac2. Its actual archive

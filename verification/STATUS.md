@@ -14,9 +14,11 @@ is accepted. Full terminale4be7f06 and failed partial resultd1efcdb6 are retaine
 Independent failure review7023185d and root metadata dispositiond73d4192 passed;
 checkpoint05499e1d is pushed. Whole V6 archive4ff6cd1d (13343 members,47944859
 bytes) is accepted for preservation by root03328d58/peerd7c29b65 and pushed
-in684bbf1f. Isolated diagnostic42707 is running with only `-time` added. Every
-first-theorem tactic completed quickly; its first Qed is the observed slow
-boundary. No diagnostic terminal or proof acceptance is claimed yet.
+in684bbf1f. Isolated diagnostic42707 also hit300 seconds, after34 reported
+commands totaling1.996 seconds. Timing stops immediately before the first Qed
+atline65; root actual review5f9fc370 verifies that boundary and all588 unchanged
+inputs. No object was produced. A proof-body decomposition is being prepared
+for an isolated same-limit candidate test; no proof acceptance is claimed.
 `full_port_complete=false`.
 
 The earlier V5 failure is fully preserved by archive6080e94c/root91fe0ac2.

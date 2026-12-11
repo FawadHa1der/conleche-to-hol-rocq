@@ -8,10 +8,11 @@ Latest archive checkpoint684bbf1f preserves all V6 failed-generation bytes:
 47944859-byte archive4ff6cd1d,13343 members, full worker readback and matching
 inventories. Final root03328d58 and independent peerd7c29b65 accept preservation
 only; no new endpoint or recursive kernel audit passed. Timing/copy source285
-checks and root review2883a2d2 are pushed incf2a563f. Diagnostic42707 now runs
-with unchanged limits on587 verified copied files. Its first theorem's tactics
-all completed quickly, leaving first Qed as the observed slow boundary. Actual
-terminal remains pending. Canonical Pool5167 is unchanged and unaccepted.
+checks and root review2883a2d2 are pushed incf2a563f. Diagnostic42707 hit300s
+after34 commands totaling1.996 seconds, immediately before first Qed atline65.
+Root actual5f9fc370 verifies full terminal9eee0a03 and all588 unchanged inputs.
+No object was produced. Canonical Pool5167 remains unchanged and unaccepted;
+a proof-body decomposition is being prepared for an isolated same-limit test.
 
 The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Coherent progress is committed and pushed periodically;
