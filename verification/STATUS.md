@@ -6,18 +6,19 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
-The reviewed actual694 Rocq recovery terminated with exit1 in session35992
-after687/694 markers (577 reused partial certificates,110 fresh compiles).
-AguaLArenaPoolCopy0Loop failed at line87 with "Not convertible"; no recursive
-kernel audit ran. The full independent boundary and one-shot gate materialization
-passed, but this failed build adds no accepted mathematical endpoint. Complete
-actual returns and the whole failed generation are retained in the verified
-44,581,916-byte archive (root a70c1c8b, pushed commit618691cc). The independently/
-root-reviewed proof-body-only repair is applied to canonical source and remains
-uncompiled. All694 current sources match the V5 plan. V10 launch source is
-independently/root cleared (df2e67d1/6b2d6676); the fresh V5 physical boundary,
-dispatch and kernel audit remain pending. Existing endpoint counts remain
-unchanged; `full_port_complete=false`.
+The latest actual 694-module Rocq recovery terminated with exit1 in session73700
+at689/694 markers (577 reused from the original accepted partial certificate,
+112 fresh compiles). The earlier Loop repair and following Memory module
+compiled; AguaLArenaPoolCopy0 hit the unchanged300-second wall-time cap.
+No recursive kernel audit ran and this failed batch adds no accepted endpoint.
+Complete actual returns and the whole failed V5 generation are preserved in
+archive6080e94c, accepted for retained bytes by root91fe0ac2. The independently/
+root-reviewed PoolCopy0 proof-body repair51671305 is now canonical under
+promotion4dec58d1 and remains uncompiled. All694 current sources match V6 pins.
+V11 guard/outer source is cleared by peer46e4fafe/root2715da49, and finalized
+V6 materializer source by peerdfe21ca8/roote36f17b3. Fresh V6 physical preparation,
+process absence, independent boundary review, dispatch and recursive kernel audit
+remain pending. Accepted endpoint counts remain unchanged; `full_port_complete=false`.
 
 Cloud Linux HOL replay, 2026-12-10: **342 mathematical source files accepted**
 within the fresh replay scope. The independent completed auditor checked the

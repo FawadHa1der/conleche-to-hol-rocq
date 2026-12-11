@@ -2114,3 +2114,17 @@ selection currently7557leaves/1,638,233,028stat bytes beforefinalMATreview
 closure, withinunchangedcaps. Capture/writer/rootacceptance successors are
 source-only work. Historical earlier-generation admissions remain in their
 nested records; currentV6admission flags arefalse. full_port_complete=false.
+
+Selection V7 binding e1a168fd is independently/root cleared by b4b87e83 and
+e0de3830 (root actual b6186b exit0). It retains 7,570 declared inputs and
+1,638,318,523 stat-only bytes, seven jobs/467 leaders/42 controls, unchanged
+limits and the original 4,406-input historical projection. Root rehashed739
+bounded metadata/source files and reconstructed the original18,841,250-byte
+diagnostic digest b3c195 from15 bounded origin parts; it did not open the
+oversized original or hash selected proof payloads. The peer's earlier over-cap
+metadata probe and helper failures remain explicit. Writer V3 source9847b8bd
+passed170 independent checks (peer5bf9d695); root8ade21c4 passed92ae12 exit0
+with46pins, all32 definitions unchanged and only14 generation assignments.
+Capture and later boundary/scan/post helpers remain source work. No V6 actual
+preparation, gate or compiler run; no new mathematical acceptance.
+full_port_complete=false.

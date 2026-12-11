@@ -8,7 +8,7 @@ Keep `full_port_complete=false` until every fidelity obligation and final kernel
 audit is closed. A cloud setup, source review, compilation, module count, or
 successful configured replay is not end-to-end completion.
 
-## Current Cloud checkpoint (2026-12-10)
+## Current Cloud checkpoint (2026-12-11)
 
 Continue the existing checkout and branch. Reviewed V11 components were pushed
 in `703f0db4`; consult Git for subsequent checkpoints.
@@ -63,8 +63,14 @@ sources hashed). The guard is `582ff6cf...`, outer `f9cf4cf0...`, migration
 `acd8f18f...` and helper `df8bb6ce...`. V6 materializer `ad1f2a7f...` is cleared
 by peer `dfe21ca8...` and root `e36f17b3...`; only its two review-hash literals
 changed from the reviewed draft. No full preparation, scan, boundary, gate or
-compiler run has occurred for V6. Current work is the final finite selection
-and capture/writer/acceptance source successors.
+compiler run has occurred for V6. The finite selection is cleared by peer
+`b4b87e83...` and root `e0de3830...`: binding `e1a168fd...` selects 7,570 files
+with 1,638,318,523 stat-only bytes and the complete seven-job history. Root
+checked 739 bounded metadata/source files. Fifteen bounded origin parts reconstruct
+the oversized original diagnostic hash; root did not reread that original file.
+Writer V3 `9847b8bd...` is cleared by peer `5bf9d695...` and root `8ade21c4...`;
+all 32 definitions remain unchanged. Capture, scan, physical boundary and
+post-writer source successors are being finalized.
 
 The successor
 must preserve all V10 migration definitions, apply only the exact historical
@@ -75,8 +81,8 @@ receipt-15 exception, exact five/four observed control sets for73700/64642, and
 separate completed preservation/promotion pins from future runtime admission.
 The V6 recipe's eleven null anchors remain historical source-only assertions.
 
-Next finish and independently/root review the finite selection and capture
-companions. Then perform fresh physical capture, process absence, independent
+Next finish and independently/root review the capture, scan, physical boundary
+and post-writer source companions. Then perform fresh physical capture, process absence, independent
 physical boundary review, one-shot materialization/guard dispatch, the repaired
 694-module compile and recursive kernel audit. The new prepared history may have
 a later binding timestamp than root history4e6; do not assume their hashes match.
