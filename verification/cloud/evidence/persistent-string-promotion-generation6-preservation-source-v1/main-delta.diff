@@ -1,0 +1,48 @@
+--- worker-generation5-main
++++ worker-generation6-main
+@@ -11,14 +11,14 @@
+     require(len(argv)==9 and argv[-1] is None and argv[-2]==outcome['root_gate_path'],'independent reviewed guard template')
+     argv[-1]=outcome['root_gate_sha256'];require(PINS[Path(argv[-2])]==argv[-1],'exact issued gate')
+     validate_failed_collection(collection,argv,outcome)
+-    require(collection['session_id']==73700 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['553b84', '984e11', 'e6968e', '2869e3', 'caf272', 'b973e1', 'e3f27c', 'ce38a1', 'd85c22', '6e8529', 'cc03ef', '29e5a5', '3e57c1', '8642d8', '30a9ee', '136ccb', '29ac59', '65f5d9', '9d0631', 'b0f3c5'],'complete fixed actual tool returns')
++    require(collection['session_id']==70628 and [x['tool_result']['chunk_id'] for x in [collection['start'],*collection['collections']]]==['fcfa63', '56550b', '3783ba', 'f9ae8f', 'a367fe', '53318d', '8aa122'],'complete fixed actual tool returns')
+     need(result['status']=='not_passed' and receipt['status']=='resource_stopped' and receipt['exit_code']==-15,'wrong terminal generation')
+     prior=read(OUTER/'preflight.json');absence=prior['prior_group_scan'];history=read(HISTORY)
+-    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==351,'retained prior scan differs; not fresh absence')
++    need(not absence['members'] and not absence['errors'] and not absence['disappeared'] and len(absence['groups'])==467,'retained prior scan differs; not fresh absence')
+     need(history['prior_leaders']==prior['root_scheduling_gate']['leaders'] and history['prior_controls']==prior['root_scheduling_gate']['required_absent_pids'],'history prior boundary differs')
+-    need(len(history['leaders'])==466 and len(history['required_absent_pids'])==38 and history['new_controls']==[105111,105113,105114,105115,105205],'fixed complete derived history scope')
++    need(len(history['leaders'])==582 and len(history['required_absent_pids'])==47 and history['new_controls']==[132226, 132228, 132229, 132230, 132233],'fixed complete derived history scope')
+     need(len(result['commands'])==115 and result['commands'][-1]['label']=='compile_AguaLArenaPoolCopy0','complete failed command inventory')
+-    need(receipt['failure']=='RuntimeError: wall time cap' and receipt['elapsed_seconds']==300.10398433799855 and receipt['policy']['timeout_seconds']==300 and receipt['policy']['rss_cap_bytes']==4*2**30 and receipt['policy']['reserve_bytes']==7*2**30 and receipt['stop_action']==[{'pid':105627,'signal':15,'start_ticks':3927349}] and sha(FAILED.parent/'command.log')=='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','unexpected supervised wall-time failure')
++    need(receipt['failure']=='RuntimeError: wall time cap' and receipt['elapsed_seconds']==300.14434465199884 and receipt['policy']['timeout_seconds']==300 and receipt['policy']['rss_cap_bytes']==4*2**30 and receipt['policy']['reserve_bytes']==7*2**30 and receipt['stop_action']==[{'pid': 132797, 'signal': 15, 'start_ticks': 4915789}] and sha(FAILED.parent/'command.log')=='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','unexpected supervised wall-time failure')
+     observed_leaders=[]
+     controls = set(PINS) | set(OUTER.glob('*.json')) | {Path(__file__).absolute()}
+     for item in result['commands']:
+@@ -38,7 +38,7 @@
+          sum(x['kind'] == 'reused_partial_certificate' for x in markers) == 577, 'marker boundary differs')
+     before = inventory(controls)
+     generation=[v for k,v in before.items() if k=='generation' or k.startswith('generation/')]
+-    need(sum(v['kind']=='file' for v in generation)==12411 and sum(v['kind']=='directory' for v in generation)==718 and sum(v['size'] for v in generation if v['kind']=='file')==99085223,'complete failed generation census')
++    need(sum(v['kind']=='file' for v in generation)==12411 and sum(v['kind']=='directory' for v in generation)==718 and sum(v['size'] for v in generation if v['kind']=='file')==99063667,'complete failed generation census')
+     need(not DEST.exists() and not DEST.is_symlink() and DEST.parent.resolve() == DEST.parent, 'destination not fresh')
+     DEST.mkdir()
+     save(DEST / 'inventory-before.json', before)
+@@ -84,7 +84,7 @@
+     after = inventory(controls)
+     need(after == before and sha(archive) == archive_sha, 'preservation inputs/archive changed')
+     save(DEST / 'inventory-after.json', after)
+-    report = {'schema': 'persistent_string_promotion_failed_generation_preservation_v5',
++    report = {'schema': 'persistent_string_promotion_failed_generation_preservation_v6',
+         'recorded_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         'status': 'failed_generation_bytes_metadata_and_complete_archive_readback_preserved_before_repair',
+         'archive': {'path': str(archive), 'sha256': archive_sha, 'bytes': archive.stat().st_size},
+@@ -92,7 +92,7 @@
+         'inventory_after_sha256': sha(DEST / 'inventory-after.json'),
+         'pins': {str(p): h for p, h in PINS.items()}, 'members': len(seen),
+         'single_gzip_envelope_crc_size_eof_checked': True, 'tar_end_zero_padding_bytes': padding,
+-        'outer_session': 73700, 'outer_exit_code': 1, 'successful_markers': 689,
++        'outer_session': 70628, 'outer_exit_code': 1, 'successful_markers': 689,
+         'original_partial_reuse': 577, 'fresh_compiles': 112,
+         'failure': 'compile690 AguaLArenaPoolCopy0.v: supervised300s wall-time cap; command exit-15, no diagnostic source line',
+         'source_before_sha256': PINS[SOURCE], 'retained_history': {'path':str(HISTORY),'sha256':PINS[HISTORY]}, 'fresh_absence_claimed_by_worker':False, 'originals_unchanged': True,

@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 -B - <<'PY'\nimport pathlib,json,hashlib\nH=pathlib.Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation6-preservation-source-v1');E=H.parent;C=E.parent\np=json.loads((H/'PARAMETERS.pending.json').read_bytes())\ndef ref(path,digest):return {'path':str(path),'sha256':digest}\np['root_failure_disposition']=ref(C/'persistent-string-promotion-v6-failure-root-metadata-disposition-v1.json','d73d4192bf085996e2a7603ac35bc06857aff9b5b3d211620fc50724f60cab37')\np['complete_history']=ref(E/'persistent-string-promotion-generation6-preservation-metadata-v1/history.json','73f6559974fd324808a39b9f75dd4e75b4dfb28eb815b9b6eab8c33eed70831a')\nO=E/'persistent-string-promotion-generation6-failure-independent-v1'\np['failure_peer_results']=ref(O/'results.json','d8ff2d567d1a7bd901ccb61c26c65284c3aa71fcbc1ab4b879cc769dc2559ebc')\np['generation_census']=ref(O/'generation-stat-census.json','5d9abed6cba7f33ff48296704eab335ca2d67f94038f06228ecc09da05c4d966')\np['marker_metadata']=ref(O/'marker-copy-metadata.json','a6363050af045baa728985275c86baab775208def087937d033a4c9deff03084')\np['declared_command_metadata']=ref(O/'receipt-metadata.json','3602383bc7721b259da62c1399feee220661f0729cb69c2d157fa0a95e7d4b09')\np['derive_source']=ref(H/'derive-source.py','18daf64a1f004d337dcc332c33652e4410c598cc944ec9b76131b7c96aff53e4')\np['scope']='Resolved immutable source inputs only. No runtime payload maps dereferenced; no preservation job or current absence is authorized.'\nb=(json.dumps(p,indent=2,sort_keys=True,allow_nan=False)+'\\n').encode();target=H/'PARAMETERS.resolved.json'\nwith target.open('xb')as stream:stream.write(b)\nprint(json.dumps({'path':str(target),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 10000,
+    "max_output_tokens": 1200
+  },
+  "tool_result": {
+    "chunk_id": "030a98",
+    "wall_time_seconds": 0.000037543,
+    "exit_code": 0,
+    "original_token_count": 86,
+    "output": "{\"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation6-preservation-source-v1/PARAMETERS.resolved.json\", \"sha256\": \"d89ad8f07f64b99a7ad56a5661200a79667313382ea11db1ae73e005b00d46cb\", \"bytes\": 4395, \"execution_authorization\": false, \"proof_acceptance\": false, \"full_port_complete\": false}\n"
+  }
+}
