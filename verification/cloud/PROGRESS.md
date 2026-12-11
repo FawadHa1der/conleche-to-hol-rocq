@@ -11,8 +11,14 @@ root15b933ea and issuer rootfcd6b0b5 checked138 files each, reproduced all four
 concrete files, and preserved all26 post and3 issuer definitions. The120-second
 gate clock, resource limits, MAT7 and V12 proof route remain unchanged. Independent
 refusal reviewc1220052 confirms the old root and peer map omissions; the failed
-attempt is retained. DriverV6 final source review and actual boundaryV8 remain
-pending. No new compiler or gate has run; full_port_complete=false.
+attempt is retained. DriverV6 source is now cleared by peer7f3913f7 and root19c052d5.
+Root physically checked298 files, including all15 directly derived implementation
+pins and251 context pins. The exact old issued record rejects, and the exact new
+root record passes the unchanged actual source_clearance function. Actual boundaryV8
+remains pending a confirmer-only correction: the larger complete physical journal
+needs an exact-path128MiB metadata allowance; all other metadata retain64MiB and
+proof/payload limits remain unchanged. No new compiler or gate has run;
+full_port_complete=false.
 
 Latest archive checkpoint684bbf1f preserves all V6 failed-generation bytes:
 47944859-byte archive4ff6cd1d,13343 members, full worker readback and matching
