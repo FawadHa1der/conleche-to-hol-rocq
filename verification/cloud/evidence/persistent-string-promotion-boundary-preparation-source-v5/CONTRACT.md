@@ -1,0 +1,13 @@
+# Physical capture source V5
+
+This source-only retry selects the same reviewed final V5 materializer43efb916 and root clearance da66045b. It preserves the failed actual capture43674 and all earlier source, template and builder failures. The root attributed that capture's safe refusal to changes in the evidence directory's link count while source directories were created. The selected leaf itself remained unchanged. No ancestor or leaf identity predicate is relaxed.
+
+Only eight assignments differ from source9e3ba4df: SELF, ATTEMPT, REQUEST, RUNNER_REVIEW, BINDING, BINDING_SHA, EXPECTED_FILES and EXPECTED_BYTES. All24 functions plus CaptureFailure, imports and remaining module AST stay identical. Fresh capture attempt/request/root-launch paths use V6; source/root review use V5. The still-unused bindings-v5 result/history, materializer/source reviews, proof generation, and intended actual acceptance-v5 remain unchanged. Binding selection-v6 and its finite count/byte declarations are externally supplied; source generation does not read selected input contents.
+
+Historical diagnostics mentioning materializer V3 or earlier counts remain unchanged. Those messages do not override the exact selected V5 source/review hashes or the current declared census.
+
+The builder retains the corrected UTF-8 AST byte-span replacement and unique assignment-value assertions. The command derives from the corrected template0702, never rejected8ebf. It explicitly requires the exact nine arguments with source path at5, duplicated source SHA at6/7 and only the root request SHA null at8. The request path remains a metadata field. No actual loader or main runs during source argument tests.
+
+All existing8192-file/256MiB-leaf/2GiB-total bounds, checked source bootstrap, input preflight, canonical single-link identities and ancestors, retained first pass, independent streamed reread, final identity checks, protected failures and exclusive outputs remain unchanged. Full pure prepare is called once by production with the unchanged7-tuple/14-field contract. Source fixtures use only disposable fictional leaves and mocks; empty-binding refusal is not full preparation acceptance. No actual process, resource, archive, proof or compiler work is authorized here.
+
+Acceptance contract V6 changes only the tool collection path from contract V5; the actual acceptance record path, result/history, schema,24 fields, scope flags and chronology remain unchanged. The next physical capture must run while all shared-workspace writers are paused. This source packet and inert templates retain execution authorization, proof acceptance and full port completion as false.

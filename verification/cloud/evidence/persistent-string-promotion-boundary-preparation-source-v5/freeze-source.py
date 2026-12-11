@@ -1,0 +1,22 @@
+"""Seal finite source controls without opening actual binding or payload bytes."""
+import hashlib,json
+from pathlib import Path
+R=Path('/workspace/conleche-to-hol-rocq');C=R/'verification/cloud';E=C/'evidence';H=E/'persistent-string-promotion-boundary-preparation-source-v5';OLD=E/'persistent-string-promotion-boundary-preparation-source-v4';FIX=E/'persistent-string-promotion-boundary-preparation-template-correction-v4'
+def put(p,v):
+ b=(json.dumps(v,indent=2,sort_keys=True,allow_nan=False)+'\n').encode()
+ with p.open('xb')as f:f.write(b)
+ return {'path':str(p),'sha256':hashlib.sha256(b).hexdigest()}
+names='CONTRACT.md build-v5.py builder-adaptation.json prepare.py command-template.json root-request-template.json terminal-collection-contract.json conservation.json source-generation.json build.stdout.json build.stderr.txt build-tool-collection.json prepare-fixtures.py prepare-fixtures.stdout.json prepare-fixtures.stderr.txt prepare-fixtures-tool-collection.json test-fictional.py fixture-adaptation.json routing-results.json fictional-results-final.json fictional.stdout.json fictional.stderr.txt fictional-tool-collection.json freeze-source.py'.split()
+paths=[H/n for n in names]+[OLD/n for n in ('prepare.py','root-request-template.json','terminal-collection-contract.json','test-fictional.py','manifest.json','freeze.json')]+[FIX/n for n in ('command-template.json','correction.json','manifest.json','freeze.json')]+[
+ E/'persistent-string-promotion-boundary-builder-source-v5/materialize_boundary.py',C/'persistent-string-promotion-boundary-builder-root-source-review-v5.json',C/'persistent-string-promotion-boundary-builder-independent-source-review-v5.json',E/'persistent-string-promotion-boundary-preparation-acceptance-contract-v5.json',E/'persistent-string-promotion-boundary-preparation-acceptance-contract-v6.json',E/'persistent-string-promotion-boundary-preparation-source-clarification-v1.json']
+assert len(paths)==len(set(paths));pins={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in paths}
+g=json.loads((H/'source-generation.json').read_bytes());c=json.loads((H/'conservation.json').read_bytes());t=json.loads((H/'fictional-results-final.json').read_bytes());routing=json.loads((H/'routing-results.json').read_bytes())
+assert t['total']==45 and t['actual_binding_read']is False and t['actual_full_preparation_accepted']is False and routing['total']==8
+assert len(c['changed_assignments'])==8 and len(c['unchanged_functions_and_class'])==25 and c['all_other_module_AST_unchanged']is True
+for k in ('source','command_template','terminal_contract','root_request_template'):
+ ref=g[k];assert pins[ref['path']]==ref['sha256']
+assert g['binding']['path']==str(E/'persistent-string-promotion-boundary-selection-v6/boundary-bindings.draft.json')and 0<g['expected_input_count']<=8192 and 0<g['expected_input_bytes']<=2*2**30
+manifest=put(H/'manifest.json',{'schema':'persistent_string_promotion_boundary_preparation_source_manifest_v5','checked_files':pins,'externally_declared_binding':g['binding'],'declared_input_count':g['expected_input_count'],'declared_input_bytes':g['expected_input_bytes'],'actual_binding_or_payload_read':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+freeze=put(H/'freeze.json',{'schema':'persistent_string_promotion_boundary_preparation_source_freeze_v5','manifest':manifest,'source':g['source'],'eight_assignments_changed':True,'all_twenty_five_definitions_and_other_AST_unchanged':True,'author_fictional_checks':45,'exact_loader_main_routing_checks':8,'actual_prepare_or_capture_executed':False,'execution_authorization':False,'proof_acceptance':False,'full_port_complete':False})
+candidate=put(C/'persistent-string-promotion-boundary-preparation-source-candidate-v5.json',{'schema':'persistent_string_promotion_boundary_preparation_source_candidate_v5','status':'source_frozen_pending_independent_and_root_clearance','source':g['source'],'manifest':manifest,'freeze':freeze,'command_template':g['command_template'],'terminal_contract':g['terminal_contract'],'root_request_template':g['root_request_template'],'binding':g['binding'],'expected_input_count':g['expected_input_count'],'expected_input_bytes':g['expected_input_bytes'],'ready':False,'execution_authorization':False,'compiler_launch_authorized':False,'proof_acceptance':False,'full_port_complete':False})
+print(json.dumps({'candidate':candidate,'manifest':manifest,'freeze':freeze,'source':g['source'],'source_control_files':len(pins)},sort_keys=True))

@@ -10,6 +10,17 @@ successful configured replay is not end-to-end completion.
 
 ## Current Cloud checkpoint (2026-12-10)
 
+Latest recovery: actual capture71406 exited0 with both complete4406-file /
+1447178310-byte reads, all final identities and unchanged full preparation.
+Root acceptance3361ae19 binds bindings-v5/resultc7bbfc09/history8f963766.
+Fresh absence35b2de then exited0 synchronously:351 groups/33 controls absent,
+no errors/disappeared/members; rootcfb1dc98 accepts its complete terminal and
+strict raw projection. CollectorV4 and writerV2 are source-cleared. DriverV3
+is frozen and under independent review. Next: independent actual physical
+boundary, one-shot writer/guard, repaired694 compile and recursive audit.
+All other writers must pause during each physical read. No new proof acceptance;
+full_port_complete=false. Historical consumed gates below must not be reused.
+
 The actual694 recovery in session35992 terminated with exit1 after687/694
 markers:577 reused partial certificates and110 fresh compiles. Module688,
 AguaLArenaPoolCopy0Loop, failed at line87 with "Not convertible". No recursive

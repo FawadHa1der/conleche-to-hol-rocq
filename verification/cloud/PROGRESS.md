@@ -1986,3 +1986,17 @@ Root had allowed those concurrent writes and now requires all writers to pause
 for physical capture. No check is weakened, ordinary history remains351/33,
 no compiler ran, and bindings-v5 was never created. A fresh attempt-v6 will
 retain this failed generation and use a new finite selection. Full port false.
+
+### 2026-12-10: Accept quiet capture retry and fresh absence
+
+All non-root writers paused. Fresh capture71406/start ebc868/terminal883e3c
+exited0 after4406 files/1447178310 bytes in each of two passes, all final
+identities and full production preparation. Root4f9ecf verifies complete
+start/four-poll/terminal collection and both journals; acceptance3361ae19
+records preparation only. Failed43674 remains retained without weakened
+checks. Selection6dda92ac retains every old4282 pin and124 new failure controls.
+Fresh absence35b2de exited0 synchronously after request95a5ffee. Root e62988
+strictly reparses the raw report and accepts20 metadata pins in cfb1dc98:
+351 historical groups and33 controls absent, no members/errors/disappeared.
+Independent boundary, writer/guard, repaired694 compilation and kernel audit
+remain pending. No proof or full-port completion is claimed.

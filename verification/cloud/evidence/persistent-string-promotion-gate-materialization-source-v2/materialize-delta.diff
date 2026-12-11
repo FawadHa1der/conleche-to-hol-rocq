@@ -1,0 +1,38 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v1/materialize.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-gate-materialization-source-v2/materialize.py
+@@ -2,23 +2,23 @@
+ import datetime,hashlib,json,math,os,re,stat,sys,traceback
+ from pathlib import Path
+ ROOT=Path('/workspace/conleche-to-hol-rocq');C=ROOT/'verification/cloud';E=C/'evidence'
+-SELF=E/'persistent-string-promotion-gate-materialization-source-v1/materialize.py'
+-ATTEMPT=E/'persistent-string-promotion-gate-materialization-v1'
+-REQUEST=C/'persistent-string-promotion-gate-materialization-root-request-v1.json'
+-ROOT_REVIEW=C/'persistent-string-promotion-gate-materialization-root-source-review-v1.json'
+-CAPSULE=C/'persistent-string-promotion-final-boundary-review-root-capsule-v2.json'
+-REPORT=E/'persistent-string-promotion-final-boundary-review-v1/independent-final-boundary-review.json'
+-PREPARATION_ACCEPTANCE=C/'persistent-string-promotion-boundary-preparation-root-actual-acceptance-v2.json'
+-BOUNDARY_ACCEPTANCE=C/'persistent-string-promotion-final-boundary-review-root-actual-acceptance-v1.json'
+-BOUNDARY_COLLECTION=E/'persistent-string-promotion-final-boundary-review-root-launch-v1/tool-terminal-collection.json'
+-DEST=E/'persistent-string-promotion-boundary-bindings-v9'
++SELF=E/'persistent-string-promotion-gate-materialization-source-v2/materialize.py'
++ATTEMPT=E/'persistent-string-promotion-gate-materialization-v5'
++REQUEST=C/'persistent-string-promotion-gate-materialization-root-request-v5.json'
++ROOT_REVIEW=C/'persistent-string-promotion-gate-materialization-root-source-review-v2.json'
++CAPSULE=C/'persistent-string-promotion-final-boundary-review-root-capsule-v5.json'
++REPORT=E/'persistent-string-promotion-final-boundary-review-v5/independent-final-boundary-review.json'
++PREPARATION_ACCEPTANCE=C/'persistent-string-promotion-boundary-preparation-root-actual-acceptance-v5.json'
++BOUNDARY_ACCEPTANCE=C/'persistent-string-promotion-final-boundary-review-root-actual-acceptance-v5.json'
++BOUNDARY_COLLECTION=E/'persistent-string-promotion-final-boundary-review-root-launch-v5/tool-terminal-collection.json'
++DEST=E/'persistent-string-promotion-boundary-bindings-v5'
+ HISTORY=DEST/'post-disposition-history.json';GATE=DEST/'root-one-shot-gate.json'
+ PYTHON='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'
+ PYTHON_SHA='fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'
+ MAX_FILES=8192;MAX_LEAF=256*2**20;MAX_TOTAL=2*2**30
+ IDENTITY_KEYS=('mode','uid','gid','dev','ino','nlink','size','mtime_ns','ctime_ns')
+-MATERIALIZER=Path('/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v4/materialize_boundary.py');MATERIALIZER_SHA='b8613cf43381e69ba0f5823055a0fdcdca0e9d2831ac9e7a1fd205c6c032bcd5'
+-MATERIALIZER_REVIEW=Path('/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-boundary-builder-root-source-review-v4.json');MATERIALIZER_REVIEW_SHA='d657df551550ef62c3e70bd04081f4b465ae93f7394028297e53042bd76f3fec'
++MATERIALIZER=E/'persistent-string-promotion-boundary-builder-source-v5/materialize_boundary.py';MATERIALIZER_SHA='43efb916bc0ecc66a704a8bf9ad2314df7a9eb0a8577308126f287f6c0e87037'
++MATERIALIZER_REVIEW=C/'persistent-string-promotion-boundary-builder-root-source-review-v5.json';MATERIALIZER_REVIEW_SHA='da66045b9ed8f9f6bfdba74a6b1875a5cac07ae8e55d6a8ac99caf88105aed72'
+ def need(value,message):
+     if not value:raise ValueError(message)
+ 

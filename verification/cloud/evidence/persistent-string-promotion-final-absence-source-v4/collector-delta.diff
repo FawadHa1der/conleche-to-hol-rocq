@@ -1,0 +1,43 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v3/collector.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-final-absence-source-v4/collector.py
+@@ -11,16 +11,16 @@
+ import traceback
+ 
+ ROOT=Path('/workspace/conleche-to-hol-rocq');C=ROOT/'verification/cloud';E=C/'evidence'
+-SELF=E/'persistent-string-promotion-final-absence-source-v3/collector.py'
+-OUT=E/'persistent-string-promotion-final-absence-v2'
+-ACTIVATION=C/'persistent-string-promotion-final-absence-root-disposition-v3.json'
+-ROOT_REVIEW=C/'persistent-string-promotion-final-absence-root-source-review-v3.json'
+-PREPARED=E/'persistent-string-promotion-boundary-bindings-v9/preparation-result.json'
+-HISTORY=E/'persistent-string-promotion-boundary-bindings-v9/post-disposition-history.json'
++SELF=E/'persistent-string-promotion-final-absence-source-v4/collector.py'
++OUT=E/'persistent-string-promotion-final-absence-v5'
++ACTIVATION=C/'persistent-string-promotion-final-absence-root-disposition-v5.json'
++ROOT_REVIEW=C/'persistent-string-promotion-final-absence-root-source-review-v4.json'
++PREPARED=E/'persistent-string-promotion-boundary-bindings-v5/preparation-result.json'
++HISTORY=E/'persistent-string-promotion-boundary-bindings-v5/post-disposition-history.json'
+ OUTER=E/'hol-remaining100-success-portable-outer-source-v2/launcher.py'
+ OUTER_SHA='cb31fb0263a0e8b24e2d5c65227a7de9fbbfea5a42636210b41889c73c829780'
+-RECOVERY=E/'persistent-string-promotion-recovery-gate-source-v9/recovery_operational_v9.py'
+-RECOVERY_SHA='bf174f0efc624744185db32f75a1abc375f6d8d6386eec45a5123e1ed75a4204'
++RECOVERY=E/'persistent-string-promotion-recovery-gate-source-v10/recovery_operational_v10.py'
++RECOVERY_SHA='424a4e0f78b1c93a16caa74087af226ab4819a2df175763dfd1c9c3ff2ff3685'
+ LEGACY=E/'launch-persistent-string-promotion-actual-v6.py'
+ LEGACY_SHA='15c8c5b4d9881ca6c3dbc00edd88b71ef993608a48a97ad8e7101fb19a6afc42'
+ SOURCE_PINS={str(OUTER):OUTER_SHA,str(RECOVERY):RECOVERY_SHA,str(LEGACY):LEGACY_SHA,
+@@ -69,12 +69,12 @@
+     need(value['schema']=='persistent_string_promotion_v8_boundary_preparation_v1','preparation schema')
+     for key in ('physical_identity_or_current_absence_observed','gate_issued','compiler_launch_authorized','proof_acceptance','full_port_complete'):
+         need(value[key]is False,'preparation authority '+key)
+-    need(recovery['same'](value['post_disposition_sessions'],[72360,87689]),'complete accepted archive/decoder session list')
++    need(recovery['same'](value['post_disposition_sessions'],[35992,46479,72360,87689]),'complete accepted archive/decoder session list')
+     leaders=value['leaders'];pids=value['required_absent_pids']
+-    need(type(leaders)is list and len(leaders)==236,'complete prepared leader vector')
++    need(type(leaders)is list and len(leaders)==351,'complete prepared leader vector')
+     legacy['exact_leaders'](leaders,leaders)
+     need(len({x['pgrp']for x in leaders})==len(leaders),'canonical unique prepared groups')
+-    need(type(pids)is list and len(pids)==20 and all(type(p)is int and p>0 for p in pids)
++    need(type(pids)is list and len(pids)==33 and all(type(p)is int and p>0 for p in pids)
+          and pids==sorted(set(pids)),'complete prepared control PID vector')
+     recovery['utc'](value['latest_history_utc'])
+     history_ref=recovery['ref'](value['history_ref']);need(history_ref['path']==str(HISTORY),'fixed prepared history path')
