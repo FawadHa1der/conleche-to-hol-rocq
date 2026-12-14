@@ -1,5 +1,15 @@
 # Cloud continuation progress
 
+2026-12-14 checkpoint `ae05e154`: actual retry selection has 15,721 inputs /
+1,879,160,269 bytes, retaining all 15,714 previous pins and adding exactly seven
+files (48,800 bytes). Binding `77419c40` / companion `856f935f` passed 129
+independent metadata checks. Six held capture files are generated (47,757 bytes,
+source `78f0b3b4`); runtime capture remains unexecuted. Fresh advisory widths give
+54,458,086 bytes for five capture records under those observed widths. Initial
+admission still needs the issuer; final U/K/R and all execution/audit gates remain
+open. Root rehashed 322 source/metadata files / 33,806,941 bytes. No new proof
+endpoint; `full_port_complete=false`.
+
 2026-12-14 source checkpoint `daad0f69`: the retry's exact three static outputs
 are placed and independently/root reviewed (`29c5589c` / `bbdcf3ca`), with new
 source-only role contract `26835a71`. The recipe retains all 15,714 old inputs

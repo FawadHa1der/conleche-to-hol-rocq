@@ -1,0 +1,102 @@
+{
+  "blocking_findings": [],
+  "checked_source_metadata": {
+    "capture_source": {
+      "bytes": 21066,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-source-v9/prepare.py",
+      "sha256": "925277ef910d02dfdeb7f1d8ebb01ad23ad807d52c6aea8c870a91a926e8bbd8"
+    },
+    "derive": {
+      "bytes": 17956,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-initial-capture-phase-source-v1/derive-v4.py",
+      "sha256": "d03013eaa420040ca7a3a35fcb31d9e105144eb27e0bcb9b49678eb3a3c6f968"
+    },
+    "failure_disposition": {
+      "bytes": 7572,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/persistent-string-promotion-boundary-preparation-root-failure-disposition-v10.json",
+      "sha256": "8ee3db16d8464bf33d58224944bf93017bf777f51079f303bcbe162f1893f7c4"
+    },
+    "failure_inputs": {
+      "bytes": 8805,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-initial-capture-failure-metadata-source-v1/INPUTS.json",
+      "sha256": "1c59012d30c89c4378b044d3b3f4d108e968e5b4eebd631d49e69cfb8be0255e"
+    },
+    "history_projection_source": {
+      "bytes": 8998,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-history-preparation-size-source-v1/derive-history.py",
+      "sha256": "cd0630b735137f349af0a580a36912a03e3b8be0a893725b0a0502dc5664b908"
+    },
+    "ledger": {
+      "bytes": 24409,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-initial-capture-phase-source-v1/ledger-v4.json",
+      "sha256": "717c0678f90d4fed68a96f90e01dc1f439de283b608761c489968e5f36d9a4b7"
+    },
+    "materializer_source": {
+      "bytes": 62250,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-builder-source-v8/materialize_boundary.py",
+      "sha256": "5e57cfd017a212e448e2d70c8f790d5b974ad71d410ffb977aa7699554cd3e71"
+    },
+    "old_projection_review": {
+      "bytes": 1600,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-history-preparation-size-source-v1/final-review.json",
+      "sha256": "b321c48077c5b8e64149e2be1d7efb26161c75831123648c02568a0cfd50d20f"
+    },
+    "old_serializer": {
+      "bytes": 1094,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-advisory-identity-width-observation-v1/serializer-lengths.json",
+      "sha256": "3b031fd6a178fdd0eb0dbf556d898bab2ebd0f2f0db9b7ba506fa9c16419dc8f"
+    },
+    "result_projection_source": {
+      "bytes": 10791,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-history-preparation-size-source-v1/size-preparation.py",
+      "sha256": "3bcc7da62aa759fc2cfe1a284b2ecd2f8bcaad1f87e810f5d9d4844c1f7f1a8c"
+    },
+    "role_contract": {
+      "bytes": 11302,
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-selection-v10-draft/role-static-contract-v1/contract-v2.json",
+      "sha256": "f337ea7bede08bcaa53c15ec032db92eec0334870c32424a19554b4cac72a83e"
+    }
+  },
+  "conditional_structural_formulas": [
+    "B + 3*inventory_length",
+    "first_pass_peak + B + 3*J (loose whole-journal upper bound for a single successful row)",
+    "(P+I+W+D) + B + Cref + H + 3*max(Q, encoded_binding_length)",
+    "(P+I+W+D) + B + Cref + H + Q + 2*1MiB + 3*J",
+    "(P+I+W+D) + B + Cref + H + Q + max(full_journal_lengths)",
+    "(P+I+W+D) + B + Cref + H + Q + 3*pinmap_length"
+  ],
+  "conditionally_unchanged": "I=16MiB, W=48MiB, D=132759064 and provider caps only under identical provider/policy; 2MiB streaming transition only under same 1MiB read loop and lifetimes; 3x serialized payload allowance only under same serializer/lifetime analysis. Duplicate H and Q remain external raw allocations. Poison/traceback retention cannot be assumed released.",
+  "current_absence_or_resources_observed": false,
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "hard_heap_or_RSS_bound_proved": false,
+  "historical_failed_widths_only": {
+    "checked": 2883764,
+    "declared": 2883764,
+    "first_journal": 16328537,
+    "inventory": 16003938,
+    "request": 1510
+  },
+  "historical_observation_scope": "Authenticated failure INPUTS and root failure disposition metadata only. The actual inventory, journal and selected physical payloads were not reread. Matching old projections describes that failed first pass; it is not a new width, identity, resource, absence, or success observation.",
+  "new_census_or_stat_performed": false,
+  "new_request_or_operational_artifacts_issued": false,
+  "phase_separation": "Initial successful physical domain remains SC disjoint-union H only if retry source preserves exact concrete role predicates. Later U/K/R remain separate mandatory counted obligations; this note supplies no final fit or launch admission.",
+  "proof_acceptance": false,
+  "provider_prepare_or_consumers_executed": false,
+  "recompute_dependencies": {
+    "B": "len(new bootstrap capture source)+len(new binding raw)+len(selected MAT source)+new maximum canonical request length. Request bound depends on exact new template/path strings, two NULL substitutions, issuer serialization, SHA width and UTC string maximum. Fixed-width hashes alone do not preserve template/source/binding lengths.",
+    "Cref": "Old 1179744 is the cap-based prepared-context reference construction allowance, not measured heap. Carry only if its source/representation proof and role-contract count cap remain valid for retry; otherwise rederive.",
+    "H": "MAT history dictionary uses schema, issuer, FALSE and binding recorded_utc, auditor_bundle.root_disposition, post_disposition_jobs, all_known_control_pids. SC additions alone do not enter history. Identical values and encoder preserve H bytes/hash; same encoded widths can preserve length alone. The generated H destination path affects result history_ref/complete_input_refs, not the history dictionary itself.",
+    "J": "Reencode exact successful compact JSONL row shape for every new path and identity. Include bytes_observed, expected/observed 64-character hashes, completion/error values, and every repeated ancestor map. Successful pass lengths agree only when the enforced identities and source row schema agree; use appropriate journal maximum if they differ. Historical failure output and traceback are not bounded by successful J.",
+    "N_SC_and_P_SC": "Use exact new selection and fresh source census. Recheck one disjoint H slot, per-leaf cap, count cap, and P=P_SC+H. Recompute every provider sum and margin; no old numeric margin transfers.",
+    "Q_result": "Rebuild exact successful result encoding from history/ref, new complete_input_refs, leaders, required_absent_pids, latest_history_utc, post_disposition_sessions, archive_representation, false flags and exact prepare-only historical_representation summary. Recheck policy witness, export counters and accounting N/P decimal widths. A new binding/hash/path does not by itself justify reusing old Q. Recheck Q >= encoded binding length before using 3*Q to cover both sequential MAT seal serializations; otherwise use 3*max(Q, encoded binding length).",
+    "first_pass_peak": "max_i(sum_{j<i} size_j + 2*size_i) over lexicographically sorted new paths; changed path insertion/order and changed sizes both matter.",
+    "inventory": "Reencode the exact new successful compact inventory shape using fresh path/ancestor strings and decimal widths for leaf mode,uid,gid,dev,ino,nlink,size,mtime_ns,ctime_ns and each ancestor mode,dev,ino,nlink. Repeated path and ancestor objects are serialized repeatedly.",
+    "other_metadata": "Recompute exact source/root/template sizes and source-arguments/metadata-capture/output shape allowances as their paths and source change. Parsed objects, namespace/reference/container heap, serializer object overhead and arbitrary failure traces remain separate, with no hard whole-process bound.",
+    "pinmap": "Exact compact sorted JSON map of new input_refs plus newline. Path escaping/length and count matter; valid SHA values all have the same 64-character width. Successful declared and checked maps agree only after complete first pass."
+  },
+  "retry_concrete_numbers_issued": false,
+  "schema": "promotion_v13_initial_capture_retry_dependency_peer_note_v1",
+  "selected_payload_reread": false,
+  "source_dependency_review_passed": true
+}

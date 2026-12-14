@@ -1,0 +1,7 @@
+# Held actual capture-packet inputs
+
+`parameters.json` contains the complete source-only parameter object for the already placed capture-packet builder `7b40531d5445c4c939c22c758629506cfa33a8642daa57c6db42ce89bcc7e4b3`. `metadata.json` names the exact 45 immutable buffers (18,019,184 bytes) required by its source reader graph. All hashes were checked using bounded metadata reads. Source/metadata leaves can also occur in the selected physical map; this packet does not read nonmetadata proof payloads, perform a selected-map capture/stat census, or establish physical identity/current absence.
+
+The finite graph comprises fifteen component descriptors, six baselines, sixteen observation/history support inputs, the actual binding and companion, the actual binder root review, and five materializer/summary dependency controls. No arbitrary nested descriptors are traversed. The builder itself supplies four newly derived held source/control buffers to core2, along with the already supplied binding and companion; no future hash is invented in this packet.
+
+The source builder was not called while preparing this packet. Root must authenticate and clear the concrete builder before invoking `build_packet(parameters, authenticated_metadata)`, compare its actual checked map with the declared map, and review/place its six held outputs separately. The capture request, issuer, actual capture, preparation, acceptance, and later phase admission remain separate unperformed actions. All execution/proof/full-port flags remain false.

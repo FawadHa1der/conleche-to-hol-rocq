@@ -6,6 +6,12 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+2026-12-14 retry checkpoint `ae05e154`: the fresh source/stat inventory passes
+with 15,721 inputs / 1,879,160,269 bytes and preserves every prior input. The new
+binding/companion passed 129 independent checks; six held capture sources are
+generated. Actual retry capture, compiler and kernel acceptance remain pending.
+The module 693 syntax fix remains uncompiled. `full_port_complete=false`.
+
 2026-12-14: retry source checkpoint `daad0f69` places and reviews the new
 planner/configuration/proposal (`29c5589c` independent, `bbdcf3ca` root). The
 reviewed recipe retains all 15,714 old inputs and adds the previously omitted

@@ -1,0 +1,3 @@
+# Preserved test label clarification
+
+The frozen staged02/staged03 test label `all12 named old/current maps closed` is stale descriptive text. Its expression iterates every row in the new configuration's `explicit_source_map_closures`, which contains ten rows: the original eight plus the two preserved 74/78 predecessor planner maps. The independent fixture reconstruction and selected validator additionally merge all four current review maps. Thus the implemented finite recipe is ten named fixed maps plus four current review maps, not twelve total maps. No source behavior, checked map, test predicate, or test count changes. The original test scripts and reports remain intact.
