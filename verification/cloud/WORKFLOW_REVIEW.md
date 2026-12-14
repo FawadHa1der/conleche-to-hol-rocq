@@ -118,6 +118,35 @@ independent review can proceed while the serial runner is occupied.
 Another independent replay of the same inputs solely to confirm a status
 update would add time without increasing coverage.
 
+## Full checker and instruction coverage
+
+The [reader audit](evidence/x64-anonymous-v1/README.md) checked all 612
+modules and reaches the first anonymous interner after at most 375,574
+scalar steps on the matching path. The [source trials](evidence/agua-loaded-anonymous-v1/README.md)
+continue through the persistent miss and four checked writes. The new
+source files still need recursive checking.
+
+A further development cost would be writing a separate entry-to-callee
+proof for every one of the 1,819 functions. The existing generated
+checker_driver_execution theorem already handles the entire static
+program under a Host. To reuse it for the loaded program, the missing
+links are a byte layout and decoder, a proof that fetching from the current
+physical memory preserves that execution, and a full check against the
+actual artifact. Shorter traces remain useful for exercising those links
+or deriving concrete behavior. Repeating the entire entry argument for
+each one does not increase general coverage.
+
+The [layout comparison](evidence/x64-whole-layout-v1/README.md) aligned
+226,191 directives with 1,132,694 bytes. Each of the 453 parsed chunks
+can use the corresponding slice of the width and text tables. The
+[compatibility check](evidence/loaded-driver-planning-v1/origin-check.json)
+found matching compiler receipts and files for the earlier 54-module
+assembly closure and both later dependency closures. Each individual
+reuse must still match the current source and dependency objects. A
+decoder test in isolation cannot establish instruction subset fidelity,
+the load address and separation assumptions, or the runtime bridge to
+the upstream checker result.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
@@ -132,7 +161,6 @@ HOL stage 2 passed its 146 export checks and independent registration review.
 exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 records the 1,353 pending entries in the recursive promise plan.
 The actual x64 unified run covers eight kernels and 22 bounded properties.
-The checked matching path now reaches ca_f_intern_reserved_pins with the
-three presize groups executed. The complete checker machine theorem
-remains open. These partial and overlapping counts cannot establish an
+The checked matching path reaches ca_f_intern_nanon after both initial
+ROM tags. The complete checker machine theorem remains open. These partial and overlapping counts cannot establish an
 overall completion percentage or a finish date.

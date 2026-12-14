@@ -41,7 +41,11 @@ The earlier theorem covers short and mismatched pins up to ca_error.
 The [reader extension](evidence/x64-anonymous-v1/README.md) reaches
 intern_nanon after the first two ROM tags under the stronger bound
 b + 2,437,594 below 2^64. Its [byte inspections](evidence/x64-rom-names-artifact-v1/README.md)
-cover the three additional loaded regions. The bodies of intern_nanon
+cover the three additional loaded regions. The [first insertion trials](evidence/agua-loaded-anonymous-v1/README.md)
+cover the source miss and four writes, pending recursive checking.
+The [whole-image comparison](evidence/x64-whole-layout-v1/README.md)
+aligns 206,894 instructions with the PIE. Its results require separate
+formal decoding and execution proofs. The native bodies of intern_nanon
 and ca_error, the rest of check_a, loader and hardware correspondence
 remain open.
 
@@ -63,8 +67,9 @@ limit. A revised case split retains a needed equation. Nine exact
 propositions now pass in isolation. So do the [six cache read
 proofs](evidence/hol-cached-reads-trials-v1/README.md) and [eight bulk
 traversal proofs](evidence/hol-cached-bulk-trials-v1/README.md).
-The [set library trial](evidence/hol-sets-trials-v1/README.md) provides
-prerequisites beyond row 110. Retry 65–110 with the reviewed 2,400-second
+The [set library trial](evidence/hol-sets-trials-v1/README.md) and
+[isolated registration audit](evidence/hol-set-audit-trials-v1/README.md)
+cover prerequisites beyond row 110. Retry 65–110 with the reviewed 2,400-second
 live limit. Combined registry and proof checks remain open.
 
 The 1,019-module reset and guard build reached
