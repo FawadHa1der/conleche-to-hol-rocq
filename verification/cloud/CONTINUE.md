@@ -9,23 +9,28 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Three further recursive checks passed. The closures overlap.
+Five further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
 | [x64 guard and mode write](evidence/x64-driver-mode-v2/README.md) | 13 | Through the 17th scalar step, before setup |
 | [Allocating name slice](evidence/agua-name-slice-v3/README.md) | 202 | Tier-zero words, explicit code bindings |
 | [Generated checker bindings](evidence/agua-checker-strings-slices-v1/README.md) | 800 | Typed persistent slice execution and conditional string promotion |
+| [Driver to ABI setup](evidence/x64-driver-abi-v1/README.md) | 195 | Conditional continuation from the mode write through a matching Host |
+| [Setup guard bytes](evidence/x64-setup-guard-v1/README.md) | 196 | 24 scalar steps to the first descriptor store |
 
 The first [stage 2 HOL replay](evidence/hol-linux-stage2-single-v1/README.md)
 reproduced the 342-module baseline exactly. All 36 source compiles, the link
 and object inspection passed. Proof search failed in Source_refinement_inference
 before the first new unit finished. All 146 new exports remain pending.
-Repair the proof, replay stage 2 and review the actual changes before stage 3.
+The [revised replay](evidence/hol-linux-stage2-single-v2/launch-tool-return.json)
+uses explicit refinement rules for the same theorem statements. Check its
+terminal status and review the actual state changes before stage 3.
 
-The next Rocq work covers worker shutdown and cleanup, the generated
-recursive name-promotion and reset bindings, the remaining slice guards,
-and the x64 setup connection. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
+The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
+stopped in the vacate proof after 715 compiles and verified reuses.
+Continue the reset repairs, worker shutdown check and byte-backed setup
+stores. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
 incremental runner verifies original compiler receipts and dependency objects
 before reuse and requires a new full kernel audit for a checked result.

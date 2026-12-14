@@ -28,8 +28,10 @@ PLAN = CLOUD / 'evidence/hol-dynamic-stage2-linux-supervisor-source-v1/source-pl
 CONTRACT = CLOUD / 'evidence/hol-dynamic-stage2-linux-source-design-v1/exact-audit-contract.json'
 ACCEPTANCE = CLOUD / 'hol-linux-math-prefix342-root-acceptance-v1.json'
 BOOT_SOURCE = CLOUD / 'hol_stage2_single.ml'
+INFERENCE = CLOUD / 'source_refinement_inference.ml'
 RUNNER_SHA = 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6'
 PINS = {
+    INFERENCE: '1ea04bb526de5427667110b8c5d5bb855b43f7b07366b3769266aa2765490d61',
     ACCEPTANCE: 'ff36862d820420ef2c448b325638b73f0e8d1809bb941b702ec783c7163f4f5b',
     PLAN: 'af1ace8227409969ffffe85b9dd3db4c156cdaf989937499ba21bc7e3bc240af',
     BOOT_SOURCE: 'e770fb38a5d3730f2d6ff129f8f86caa272308e8ecebc9be946b65577f54db3f',
@@ -107,6 +109,17 @@ def prepare(build):
             path = ROOT / row['preserved_source']
             pins[path] = row['preserved_source_sha256']
             sources[unit] = checked_bytes(path, pins[path])
+    # Preserve the historical inputs and audit contract. Only the proof
+    # tactics for the failed refinement unit change in this Linux replay.
+    unit = 'Source_refinement_inference'
+    original = sources[unit]
+    revised = checked_bytes(INFERENCE, pins[INFERENCE])
+    quotes = lambda src: re.findall(rb'`[^`]*`', src)
+    table = b'let source_refinement_inference_theorems='
+    require(len(quotes(original)) == 5 and quotes(original) == quotes(revised)
+            and original[original.index(table):] == revised[revised.index(table):],
+            'changed inference terms or export table')
+    sources[unit] = revised
     prior, state, prefix = origin(pins)
     old = prior['commands'][103]['command']
     dirs = list(dict.fromkeys(str(Path(x).parent) for x in old if x.endswith('.cmo')))
