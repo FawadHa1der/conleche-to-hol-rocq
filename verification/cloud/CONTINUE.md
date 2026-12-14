@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Fifteen further recursive checks passed. The closures overlap.
+Sixteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -28,6 +28,7 @@ Fifteen further recursive checks passed. The closures overlap.
 | [Mode 3 through presize_tables](evidence/x64-intern-entry-v1/README.md) | 597 | 375,415–375,511 steps to intern_reserved_pins for matching pins |
 | [Promotion, reset and slice guards](evidence/agua-checker-reset-guards-v12/README.md) | 1,019 | Successful promotion and reset readiness assumed, actual reset execution derived |
 | [Mode 3 through the first two ROM tags](evidence/x64-anonymous-v1/README.md) | 612 | 375,478–375,574 steps to intern_nanon for matching pins |
+| [All checker instruction chunks](evidence/x64-checked-layout-v1/README.md) | 281 | All 453 blocks checked at their linked addresses with local target maps |
 
 The matching-pin theorem starts from a physical ABI call with loaded,
 separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
@@ -44,10 +45,12 @@ b + 2,437,594 below 2^64. Its [byte inspections](evidence/x64-rom-names-artifact
 cover the three additional loaded regions. The [first insertion trials](evidence/agua-loaded-anonymous-v1/README.md)
 cover the source miss and four writes, pending recursive checking.
 The [whole-image comparison](evidence/x64-whole-layout-v1/README.md)
-aligns 206,894 instructions with the PIE. Its results require separate
-formal decoding and execution proofs. The native bodies of intern_nanon
-and ca_error, the rest of check_a, loader and hardware correspondence
-remain open.
+aligns 206,894 instructions with the PIE. The [recursive decoder audit](evidence/x64-checked-layout-v1/README.md)
+checked all 453 chunks separately. The [literal comparison](evidence/x64-elf-metadata-v1/README.md)
+matched the 1,132,694 text bytes and three metadata slices with the ELF.
+The [global link](evidence/x64-link-segments-v1/README.md), relocation,
+driver execution and hardware correspondence still require checking.
+The separate matching trace stops before the body of intern_nanon.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
