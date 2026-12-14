@@ -1,0 +1,8 @@
+sourceargs=doc(A/'source-arguments.json');metadata=doc(A/'metadata-capture.json');check('source arguments exact',same(sourceargs['argv'],outcome['source_arguments'])and sourceargs['source']==request['source']and sourceargs['proof_acceptance']is False and sourceargs['full_port_complete']is False)
+expected_meta=[request['source'],ref(requestpath),request['runner_root_source_review'],request['materializer_root_source_review'],request['binding'],request['materializer']]
+check('exact six bootstrap metadata observations',len(metadata)==6 and [r['path']for r in metadata]==[v['path']for v in expected_meta])
+for row,d in zip(metadata,expected_meta):
+ check('bootstrap retained complete row',set(row)==ROW and row['completed']is True and row['error']is None and row['expected_sha256']==row['observed_sha256']==d['sha256']and type(row['bytes_observed'])is int and row['bytes_observed']==len(read(d['path'],d['sha256'])),d['path'])
+ inventory_row(row['path'],{k:row[k]for k in ['path','expected_sha256','identity','ancestors']},d['sha256']);check('bootstrap observed byte size',row['bytes_observed']==row['identity']['size'])
+boot=sourceargs['bootstrap_source_observation'];check('initial source bootstrap exact leaf',set(boot)==ROW and boot['path']==request['source']['path']and boot['expected_sha256']==boot['observed_sha256']==request['source']['sha256']and boot['completed']is True and boot['error']is None and type(boot['bytes_observed'])is int and boot['bytes_observed']==len(read(H/'prepare.py'))and same(boot['identity'],metadata[0]['identity']))
+# Bootstrap ancestor link counts may legitimately change when the owned attempt directory is created; no equality to later ancestors is invented.

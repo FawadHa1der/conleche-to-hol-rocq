@@ -215,6 +215,49 @@ remaining HOL stages, native refinement and final recursive audits remain open.
 Counts are not overall completion percentages. Consult CLOUD_HANDOFF.json,
 STATUS.md, RESULTS.json, PROGRESS.md and the named immutable evidence.
 
+## Latest actual capture: 2026-12-14
+
+The actual initial V13 preparation capture ran on2026-12-14 as session47763
+and finished exit1. It completed the first15714-file/1879111469-byte full hash
+pass, then MAT.prepare refused a required input absent from its selected map:
+name-string-preparation-v7-syntax-candidate-v1/freeze.json, SHA f8f4e89b,
+937 bytes. The file exists with the expected hash; this is a selection omission.
+No second pass or final identity checks ran; no history or preparation result
+was written. No compiler or kernel job ran. The original failed capture/request/source
+records remain immutable; do not rerun or overwrite generationv10.
+
+The exact two-return full11 collection7ab74629 retains start6ec702 and terminal
+254d17. Independently source-reviewed failure validator4c449c03 ran as48934,
+exit0 (b329f3/77e928), checking25 fixed metadata files, every first-pass row,
+request/resources/quiescence, the exact traceback and four absent output paths.
+Root failure disposition8ee3db16 accepts failure evidence only; it accepts no
+whole physical snapshot or full preparation. Provider/initial phase admission
+was separate from later U/K/R: unchanged initial provider accounting2079121690B
+left68361958B. The reviewed ledger separately charges streaming two-block
+transitions, row serialization and context references, and claims no hard Python
+heap/RSS bound or continuous capture watchdog.
+
+Four scoped static scans found2988 exact selections among2989 required refs,
+with only the937-byte freeze missing and no conflicts. This is not an exhaustive
+proof of all dynamic legacy/provider readers. The reviewed retry path plan
+preserves every15714 old input, adds the required freeze and all new static
+control obligations, and requires a new census. Keep unused boundary-bindings-v10
+so MAT8 and collector7 remain unchanged; use fresh selectionD11, capturev11,
+sourcev10, root-reviewv10, launchv11, requestv11 and acceptance-contractv11.
+The absent actual-acceptance-v8 path and other downstream paths can remain.
+No retry source generation or runtime admission has occurred.
+
+Staged writer/boundary wrapper02 passed1319 independent checks/40 rejection
+cases, preserving251 ancestral controls and original required pins. It remains
+uninstantiated. Pure future-success metadata verifier02 passed599 author/653
+independent checks; its draft01 metadata-shadowing bug is preserved and repaired.
+That verifier was not invoked on this failure and still needs its filesystem
+reader. Root checkpoint9ca2ce28 rehashed390 metadata/source files,80266710 bytes,
+covering actual failure evidence and separately scoped source progress. The13-job
+ordinary proof/audit/archive history is unchanged. Current promotion replay
+remains692/694, syntax fix ce2fa82a uncompiled; all broader correspondence and
+final audits remain open. full_port_complete=false; the goal remains active.
+
 ## Checkout and first actions
 
 Repository: https://github.com/FawadHa1der/conleche-to-hol-rocq
