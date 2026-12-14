@@ -15,18 +15,18 @@ Module AguaLArenaNamePromotionControl.
 Definition pnAbortGuard c := Ite c(Stop(Const(W 0)))Skip.
 Definition pnCountGuard base := Compare Ule(Ld64 1(Binary BAdd(Const base)(Var 3)))(Var 4).
 Definition pnAnonBody := Seq(pnAbortGuard(pnCountGuard(W 34)))
- (Seq(Call[8]"pi_nanon"[])(Return[Var 8])).
+ (Seq(Call[8%nat]"pi_nanon"[])(Return[Var 8])).
 Definition pnStringBody := Seq(pnAbortGuard(pnCountGuard(W 36)))
  (Seq(Assign 5 pnArmStringParent)
  (Seq(Assign 6 pnArmStringOffset)
  (Seq(Assign 7 pnArmStringLength)
- (Seq(Call[5]"promote_n"[Var 0;Var 5])
- (Seq(Call[8]"pi_nstr"[Var 5;Var 6;Var 7])(Return[Var 8])))))).
+ (Seq(Call[5%nat]"promote_n"[Var 0;Var 5])
+ (Seq(Call[8%nat]"pi_nstr"[Var 5;Var 6;Var 7])(Return[Var 8])))))).
 Definition pnNumberBody := Seq(pnAbortGuard(pnCountGuard(W 38)))
  (Seq(Assign 5 pnArmNumberParent)
  (Seq(Assign 6 pnArmNumberValue)
- (Seq(Call[5]"promote_n"[Var 0;Var 5])
- (Seq(Call[8]"pi_nnum"[Var 5;Var 6])(Return[Var 8]))))).
+ (Seq(Call[5%nat]"promote_n"[Var 0;Var 5])
+ (Seq(Call[8%nat]"pi_nnum"[Var 5;Var 6])(Return[Var 8]))))).
 Definition pnArmBody := Seq(Assign 2 pnArmTagRead)
  (Seq(Assign 3 pnArmTierRead)
  (Seq(Assign 4 pnArmIndexRead)
@@ -39,12 +39,12 @@ Definition exactPnArm := FunDecl 2 9 pnArmBody.
 
 Definition pnMemoValueExpr := Ld64 146
  (Binary BAdd(Binary BMul(Var 3)(Const(W 4)))(Const(W 3))).
-Definition pnOuterTail := Seq(Call[5]"pn_arm"[Binary BSub(Var 0)(Const(W 1));Var 1])
- (Seq(Call[2;3;4]"pn_find"[Var 1;Const(W 0)])
- (Seq(Call[6]"pn_put"[Var 1;Const(W 0);Var 5;Var 2;Var 3])(Return[Var 5]))).
+Definition pnOuterTail := Seq(Call[5%nat]"pn_arm"[Binary BSub(Var 0)(Const(W 1));Var 1])
+ (Seq(Call[2%nat;3%nat;4%nat]"pn_find"[Var 1;Const(W 0)])
+ (Seq(Call[6%nat]"pn_put"[Var 1;Const(W 0);Var 5;Var 2;Var 3])(Return[Var 5]))).
 Definition pnOuterBody := Seq(pnAbortGuard(Compare Eq(Var 0)(Const(W 0))))
  (Seq(Ite(Compare Eq(handleTierExpr(Var 1))(Const(W 0)))(Return[Var 1])Skip)
- (Seq(Call[2;3;4]"pn_find"[Var 1;Const(W 0)])
+ (Seq(Call[2%nat;3%nat;4%nat]"pn_find"[Var 1;Const(W 0)])
  (Seq(Ite(Compare Ne(Var 2)(Const(W 0)))(Return[pnMemoValueExpr])Skip)pnOuterTail))).
 Definition exactPromoteN := FunDecl 2 7 pnOuterBody.
 
@@ -89,7 +89,7 @@ Proof.
 Qed.
 
 Theorem pn_call_assigned_probe p fuel before returned middle after :
- PNCall p fuel "pn_find"[locals before 1;W 0][2;3;4]before returned middle after ->
+ PNCall p fuel "pn_find"[locals before 1;W 0][2%nat;3%nat;4%nat]before returned middle after ->
  locals after 2=hd(W 0)returned /\
  locals after 3=hd(W 0)(tl returned) /\
  locals after 4=hd(W 0)(tl(tl returned)).

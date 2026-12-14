@@ -54,18 +54,22 @@ repaired a lost lookup equation in row 75. The 26 selected proofs and
 53 arithmetic sites passed. The [third run](cloud/evidence/hol-linux-knot-65-110-v3/README.md)
 replayed the prefix and reached row 69 before the 1,200-second wall
 limit. A revised case split retains a needed equation. Nine exact
-propositions now pass in isolation. Retry the
-combined run with its reviewed 2,400-second live limit. Exact registry
-and proof checks remain open.
+propositions now pass in isolation. So do the [six cache read
+proofs](cloud/evidence/hol-cached-reads-trials-v1/README.md) and [eight bulk
+traversal proofs](cloud/evidence/hol-cached-bulk-trials-v1/README.md).
+The [set library trial](cloud/evidence/hol-sets-trials-v1/README.md) provides
+prerequisites beyond row 110. Retry 65–110 with the reviewed 2,400-second
+live limit. Combined registry and proof checks remain open.
 
 The 1,019-module reset and guard build reached
 [843](cloud/evidence/agua-checker-reset-guards-v6/README.md),
 [880](cloud/evidence/agua-checker-reset-guards-v7/README.md),
 [887](cloud/evidence/agua-checker-reset-guards-v8/README.md),
-[898](cloud/evidence/agua-checker-reset-guards-v9/README.md) and
-[964 modules](cloud/evidence/agua-checker-reset-guards-v10/README.md).
-The memo put invocation compiled. A reserved binder in the next file
-was renamed and the repaired promotion proof compiled in isolation.
+[898](cloud/evidence/agua-checker-reset-guards-v9/README.md),
+[964](cloud/evidence/agua-checker-reset-guards-v10/README.md) and
+[965 modules](cloud/evidence/agua-checker-reset-guards-v11/README.md).
+Twelve files now compile in isolation through the actual recursive
+promotion proof and its corollaries. The full closure needs a new run.
 The [worker shutdown build](cloud/evidence/main-stop-cleanup-v4/README.md)
 reached 1,723 of 1,738, including the repaired caller routing proof.
 Retry the explicit task-table type in the refined worker foundation.

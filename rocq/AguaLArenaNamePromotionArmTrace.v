@@ -15,8 +15,8 @@ Local Opaque U W add sub mul eqb ld64 invoke.
 Definition PNAnonPath p fuel s value final : Prop :=
  evalC(pnCountGuard(W 34))s=Ok false /\
  exists returned middle,
- PNCall p fuel "pi_nanon"[][8]s returned middle(setLocs middle[8]returned) /\
- value=locals(setLocs middle[8]returned)8 /\ final=setLocs middle[8]returned.
+ PNCall p fuel "pi_nanon"[][8%nat]s returned middle(setLocs middle[8%nat]returned) /\
+ value=locals(setLocs middle[8%nat]returned)8 /\ final=setLocs middle[8%nat]returned.
 
 Definition PNStringPath p fuel s value final : Prop :=
  evalC(pnCountGuard(W 36))s=Ok false /\
@@ -25,11 +25,11 @@ Definition PNStringPath p fuel s value final : Prop :=
  evalE pnArmStringOffset(setLoc s 5 parent)=Ok offset /\
  evalE pnArmStringLength(setLoc(setLoc s 5 parent)6 offset)=Ok length /\
  let saved:=setLoc(setLoc(setLoc s 5 parent)6 offset)7 length in
- let promoted:=setLocs childMiddle[5]childValues in
- let interned:=setLocs internMiddle[8]internValues in
- PNCall p fuel "promote_n"[locals saved 0;locals saved 5][5]saved childValues childMiddle promoted /\
+ let promoted:=setLocs childMiddle[5%nat]childValues in
+ let interned:=setLocs internMiddle[8%nat]internValues in
+ PNCall p fuel "promote_n"[locals saved 0;locals saved 5][5%nat]saved childValues childMiddle promoted /\
  PNCall p fuel "pi_nstr"[locals promoted 5;locals promoted 6;locals promoted 7]
-  [8]promoted internValues internMiddle interned /\
+  [8%nat]promoted internValues internMiddle interned /\
  value=locals interned 8 /\ final=interned.
 
 Definition PNNumberPath p fuel s value final : Prop :=
@@ -38,11 +38,11 @@ Definition PNNumberPath p fuel s value final : Prop :=
  evalE pnArmNumberParent s=Ok parent /\
  evalE pnArmNumberValue(setLoc s 5 parent)=Ok number /\
  let saved:=setLoc(setLoc s 5 parent)6 number in
- let promoted:=setLocs childMiddle[5]childValues in
- let interned:=setLocs internMiddle[8]internValues in
- PNCall p fuel "promote_n"[locals saved 0;locals saved 5][5]saved childValues childMiddle promoted /\
+ let promoted:=setLocs childMiddle[5%nat]childValues in
+ let interned:=setLocs internMiddle[8%nat]internValues in
+ PNCall p fuel "promote_n"[locals saved 0;locals saved 5][5%nat]saved childValues childMiddle promoted /\
  PNCall p fuel "pi_nnum"[locals promoted 5;locals promoted 6]
-  [8]promoted internValues internMiddle interned /\
+  [8%nat]promoted internValues internMiddle interned /\
  value=locals interned 8 /\ final=interned.
 
 Definition PNArmPath p fuel s value final : Prop :=
@@ -67,7 +67,7 @@ Proof.
  destruct(invoke p(exec p fuel)"pi_nanon"[]s)as[[returned middle]|error]eqn:Call;
  cbn[bind];[|discriminate].
  intro Run;injection Run as Signal State;subst signal final.
- exists(locals(setLocs middle[8]returned)8);split;[reflexivity|split;[exact Count|]].
+ exists(locals(setLocs middle[8%nat]returned)8);split;[reflexivity|split;[exact Count|]].
  exists returned,middle;split;[apply pn_call_observation;exact Call|split;reflexivity].
 Qed.
 
@@ -86,11 +86,11 @@ Proof.
  cbn[evalArgs evalE bind].
  destruct(invoke p(exec p fuel)"promote_n"[locals saved 0;locals saved 5]saved)
   as[[childValues childMiddle]|error]eqn:Child;cbn[bind];[|discriminate].
- set(promoted:=setLocs childMiddle[5]childValues).
+ set(promoted:=setLocs childMiddle[5%nat]childValues).
  destruct(invoke p(exec p fuel)"pi_nstr"[locals promoted 5;locals promoted 6;locals promoted 7]promoted)
   as[[internValues internMiddle]|error]eqn:Intern;cbn[bind];[|discriminate].
  intro Run;injection Run as Signal State;subst signal final.
- exists(locals(setLocs internMiddle[8]internValues)8);split;[reflexivity|split;[exact Count|]].
+ exists(locals(setLocs internMiddle[8%nat]internValues)8);split;[reflexivity|split;[exact Count|]].
  exists parent,offset,length,childValues,childMiddle,internValues,internMiddle.
  split;[exact Parent|split;[exact Offset|split;[exact Length|]]];cbn zeta.
  split;[apply pn_call_observation;exact Child|].
@@ -110,11 +110,11 @@ Proof.
  cbn[evalArgs evalE bind].
  destruct(invoke p(exec p fuel)"promote_n"[locals saved 0;locals saved 5]saved)
   as[[childValues childMiddle]|error]eqn:Child;cbn[bind];[|discriminate].
- set(promoted:=setLocs childMiddle[5]childValues).
+ set(promoted:=setLocs childMiddle[5%nat]childValues).
  destruct(invoke p(exec p fuel)"pi_nnum"[locals promoted 5;locals promoted 6]promoted)
   as[[internValues internMiddle]|error]eqn:Intern;cbn[bind];[|discriminate].
  intro Run;injection Run as Signal State;subst signal final.
- exists(locals(setLocs internMiddle[8]internValues)8);split;[reflexivity|split;[exact Count|]].
+ exists(locals(setLocs internMiddle[8%nat]internValues)8);split;[reflexivity|split;[exact Count|]].
  exists parent,number,childValues,childMiddle,internValues,internMiddle.
  split;[exact Parent|split;[exact Number|]];cbn zeta.
  split;[apply pn_call_observation;exact Child|].
@@ -136,16 +136,8 @@ Proof.
  destruct wide;cbn[step bind];[cbn[evalE bind];discriminate|].
  destruct(evalC pnArmClosedGuard ready)as[closed|error]eqn:Closed;cbn[bind];[|discriminate].
  destruct closed;cbn[step bind];[cbn[evalE bind];discriminate|].
- change((if eqb tag(W 0) then
-  bind(step p(exec p fuel)pnAnonBody ready)(fun out=>let '(r,t):=out in
-   match r with Normal=>step p(exec p fuel)
-    (Seq(Ite(Compare Eq(Var 2)(Const(W 1)))pnStringBody Skip)
-     (Seq(Ite(Compare Eq(Var 2)(Const(W 2)))pnNumberBody Skip)(Stop(Const(W 0)))))t
-   |_=>Ok(r,t)end)
-  else step p(exec p fuel)
-   (Seq(Ite(Compare Eq(Var 2)(Const(W 1)))pnStringBody Skip)
-    (Seq(Ite(Compare Eq(Var 2)(Const(W 2)))pnNumberBody Skip)(Stop(Const(W 0)))))ready)
-  =Ok(signal,final) -> _).
+ assert (ReadTag : locals ready 2%nat = tag) by reflexivity.
+ cbn[step evalC evalE evalCmp bind];rewrite ReadTag.
  destruct(eqb tag(W 0))eqn:Anon.
  - destruct(step p(exec p fuel)pnAnonBody ready)as[[r t]|error]eqn:Run;cbn[bind];[|discriminate].
    destruct(pn_anon_body_step p fuel ready r t Run)as[value[Signal Path]];subst r.
@@ -153,22 +145,22 @@ Proof.
    exists value;split;[reflexivity|exists tag,tier,index].
    split;[exact Tag|split;[exact Tier|split;[exact Index|]]];cbn zeta.
    split;[exact Width|split;[exact Closed|left;split;assumption]].
- - cbn[step evalC evalE evalCmp bind];change((if eqb tag(W 1) then _ else _)=_ -> _).
+ - cbn[step evalC evalE evalCmp bind];try rewrite ReadTag.
    destruct(eqb tag(W 1))eqn:Str.
    + destruct(step p(exec p fuel)pnStringBody ready)as[[r t]|error]eqn:Run;cbn[bind];[|discriminate].
      destruct(pn_string_body_step p fuel ready r t Run)as[value[Signal Path]];subst r.
      intro End;injection End as Signal State;subst signal final.
      exists value;split;[reflexivity|exists tag,tier,index].
      split;[exact Tag|split;[exact Tier|split;[exact Index|]]];cbn zeta.
-     split;[exact Width|split;[exact Closed|right;left;repeat split;assumption]].
-   + cbn[step evalC evalE evalCmp bind];change((if eqb tag(W 2) then _ else _)=_ -> _).
+     split;[exact Width|split;[exact Closed|right;left;exact(conj Anon (conj Str Path))]].
+   + cbn[step evalC evalE evalCmp bind];try rewrite ReadTag.
      destruct(eqb tag(W 2))eqn:Num;[|cbn[step evalE bind];discriminate].
      destruct(step p(exec p fuel)pnNumberBody ready)as[[r t]|error]eqn:Run;cbn[bind];[|discriminate].
      destruct(pn_number_body_step p fuel ready r t Run)as[value[Signal Path]];subst r.
      intro End;injection End as Signal State;subst signal final.
      exists value;split;[reflexivity|exists tag,tier,index].
      split;[exact Tag|split;[exact Tier|split;[exact Index|]]];cbn zeta.
-     split;[exact Width|split;[exact Closed|right;right;repeat split;assumption]].
+     split;[exact Width|split;[exact Closed|right;right;exact(conj Anon (conj Str (conj Num Path)))]].
 Qed.
 
 Theorem pn_arm_finite_decomposition p fuel state f h values final :

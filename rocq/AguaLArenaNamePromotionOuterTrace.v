@@ -15,13 +15,13 @@ Local Opaque U W add sub mul eqb ld64 invoke.
 
 Definition PNOuterMiss p fuel s value final : Prop :=
  exists armValues armMiddle probeValues probeMiddle putValues putMiddle,
- let armed:=setLocs armMiddle[5]armValues in
- let probed:=setLocs probeMiddle[2;3;4]probeValues in
- let put:=setLocs putMiddle[6]putValues in
- PNCall p fuel "pn_arm"[sub(locals s 0)(W 1);locals s 1][5]s armValues armMiddle armed /\
- PNCall p fuel "pn_find"[locals armed 1;W 0][2;3;4]armed probeValues probeMiddle probed /\
+ let armed:=setLocs armMiddle[5%nat]armValues in
+ let probed:=setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues in
+ let put:=setLocs putMiddle[6%nat]putValues in
+ PNCall p fuel "pn_arm"[sub(locals s 0)(W 1);locals s 1][5%nat]s armValues armMiddle armed /\
+ PNCall p fuel "pn_find"[locals armed 1;W 0][2%nat;3%nat;4%nat]armed probeValues probeMiddle probed /\
  PNCall p fuel "pn_put"[locals probed 1;W 0;locals probed 5;locals probed 2;locals probed 3]
-  [6]probed putValues putMiddle put /\
+  [6%nat]probed putValues putMiddle put /\
  PNPutPath p fuel probed(locals probed 1)(locals probed 5)(locals probed 2)(locals probed 3)
   putValues putMiddle /\
  value=locals put 5 /\ final=put.
@@ -31,8 +31,8 @@ Definition PNOuterPath p fuel s value final : Prop :=
  ((eqb(handleTierWord(locals s 1))(W 0)=true /\ value=locals s 1 /\ final=s) \/
   (eqb(handleTierWord(locals s 1))(W 0)=false /\
    exists foundValues foundMiddle,
-   let found:=setLocs foundMiddle[2;3;4]foundValues in
-   PNCall p fuel "pn_find"[locals s 1;W 0][2;3;4]s foundValues foundMiddle found /\
+   let found:=setLocs foundMiddle[2%nat;3%nat;4%nat]foundValues in
+   PNCall p fuel "pn_find"[locals s 1;W 0][2%nat;3%nat;4%nat]s foundValues foundMiddle found /\
    ((eqb(locals found 2)(W 0)=false /\ evalE pnMemoValueExpr found=Ok value /\ final=found) \/
     (eqb(locals found 2)(W 0)=true /\ PNOuterMiss p fuel found value final)))).
 
@@ -42,18 +42,18 @@ Theorem pn_outer_miss_step p fuel s signal final :
  exists value,signal=Returned[value] /\ PNOuterMiss p fuel s value final.
 Proof.
  intro PutLookup.
- unfold pnOuterTail;cbn[step evalArgs evalE bind].
+ unfold pnOuterTail;cbn[step evalArgs evalE evalBin bind].
  destruct(invoke p(exec p fuel)"pn_arm"[sub(locals s 0)(W 1);locals s 1]s)
   as[[armValues armMiddle]|error]eqn:Arm;cbn[bind];[|discriminate].
- set(armed:=setLocs armMiddle[5]armValues).
+ set(armed:=setLocs armMiddle[5%nat]armValues).
  destruct(invoke p(exec p fuel)"pn_find"[locals armed 1;W 0]armed)
   as[[probeValues probeMiddle]|error]eqn:Probe;cbn[bind];[|discriminate].
- set(probed:=setLocs probeMiddle[2;3;4]probeValues).
+ set(probed:=setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues).
  destruct(invoke p(exec p fuel)"pn_put"
   [locals probed 1;W 0;locals probed 5;locals probed 2;locals probed 3]probed)
   as[[putValues putMiddle]|error]eqn:Put;cbn[bind];[|discriminate].
  intro Run;injection Run as Signal State;subst signal final.
- exists(locals(setLocs putMiddle[6]putValues)5);split;[reflexivity|].
+ exists(locals(setLocs putMiddle[6%nat]putValues)5);split;[reflexivity|].
  exists armValues,armMiddle,probeValues,probeMiddle,putValues,putMiddle;cbn zeta.
  split;[apply pn_call_observation;exact Arm|].
  split;[apply pn_call_observation;exact Probe|].
@@ -62,7 +62,7 @@ Proof.
   (locals probed 5)(locals probed 2)(locals probed 3)putValues putMiddle PutLookup Put))|split;reflexivity].
 Qed.
 
-Local Opaque pnOuterTail.
+Local Opaque pnOuterTail pnMemoValueExpr.
 Theorem pn_outer_body_step p fuel s signal final :
  lookup p "pn_put"=Some AguaCheckerSourceFn1311 ->
  step p(exec p fuel)pnOuterBody s=Ok(signal,final) ->
@@ -70,14 +70,15 @@ Theorem pn_outer_body_step p fuel s signal final :
 Proof.
  intro PutLookup.
  unfold pnOuterBody,pnAbortGuard;cbn[step evalC evalE evalCmp evalArgs bind handleTierExpr].
- fold(handleTierWord(locals s 1)).
  destruct(eqb(locals s 0)(W 0))eqn:Fuel;cbn[step evalE bind];[discriminate|].
+ cbn[step evalC evalE evalCmp evalArgs bind handleTierExpr].
+ fold(handleTierWord(locals s 1)).
  destruct(eqb(handleTierWord(locals s 1))(W 0))eqn:Tier;cbn[step evalArgs evalE bind].
  - intro Run;injection Run as Signal State;subst signal final.
    exists(locals s 1);split;[reflexivity|split;[exact Fuel|left;repeat split;assumption||reflexivity]].
  - destruct(invoke p(exec p fuel)"pn_find"[locals s 1;W 0]s)
-    as[[foundValues foundMiddle]|error]eqn:Find;cbn[bind];[|discriminate].
-   set(found:=setLocs foundMiddle[2;3;4]foundValues).
+    as[[foundValues foundMiddle]|error]eqn:Find;cbn[step evalC evalE evalCmp bind];[|discriminate].
+   set(found:=setLocs foundMiddle[2%nat;3%nat;4%nat]foundValues).
    destruct(eqb(locals found 2)(W 0))eqn:Hit;cbn[negb step evalArgs evalE bind].
    + intro Run;destruct(pn_outer_miss_step p fuel found signal final PutLookup Run)as[value[Signal Path]].
      exists value;split;[exact Signal|split;[exact Fuel|right;split;[exact Tier|]]].
@@ -101,14 +102,14 @@ Proof.
  intros[armValues[armMiddle[probeValues[probeMiddle[putValues[putMiddle
   [Arm[Probe[Put[Cases[Value Final]]]]]]]]]]].
  subst final;rewrite Value.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Put ltac:(cbn;tauto))as PutFuel.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Put ltac:(cbn;tauto))as PutHandle.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 5 Put ltac:(cbn;tauto))as PutResult.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Probe ltac:(cbn;tauto))as ProbeFuel.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Probe ltac:(cbn;tauto))as ProbeHandle.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 5 Probe ltac:(cbn;tauto))as ProbeResult.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Arm ltac:(cbn;tauto))as ArmFuel.
- pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Arm ltac:(cbn;tauto))as ArmHandle.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Put ltac:(cbn;intuition discriminate))as PutFuel.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Put ltac:(cbn;intuition discriminate))as PutHandle.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 5 Put ltac:(cbn;intuition discriminate))as PutResult.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Probe ltac:(cbn;intuition discriminate))as ProbeFuel.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Probe ltac:(cbn;intuition discriminate))as ProbeHandle.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 5 Probe ltac:(cbn;intuition discriminate))as ProbeResult.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 0 Arm ltac:(cbn;intuition discriminate))as ArmFuel.
+ pose proof(pn_call_saved_local _ _ _ _ _ _ _ _ _ 1 Arm ltac:(cbn;intuition discriminate))as ArmHandle.
  split;[rewrite PutFuel,ProbeFuel;exact ArmFuel|].
  split;[rewrite PutHandle,ProbeHandle;exact ArmHandle|].
  exists armValues,armMiddle;split;[exact(proj1 Arm)|].

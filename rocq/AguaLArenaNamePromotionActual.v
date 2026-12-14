@@ -96,7 +96,7 @@ Proof.
        destruct(pn_find_actual p fuel start h foundValues foundMiddle memo FindLookup Physical FindRun)
        as[Middle[slot[steps[Miss|Hit]]]].
        -- destruct Miss as[Shape Miss];subst foundMiddle foundValues.
-          set(found:=setLocs start[2;3;4][W 0;slot;steps]);fold found in Cases.
+          set(found:=setLocs start[2%nat;3%nat;4%nat][W 0;slot;steps]);fold found in Cases.
           destruct Cases as[[Impossible[Read Last]]|[Zero MissPath]].
           ++ unfold found in Impossible;cbn[setLocs setLoc locals Nat.eqb]in Impossible.
              rewrite eqb_refl in Impossible;discriminate.
@@ -112,11 +112,11 @@ Proof.
               as ArmValues.
              pose proof(pn_actual_physical hashes st rank h found armValues armMiddle armMemo result after armRank ArmPost)
               as ArmMemory.
-             set(armed:=setLocs armMiddle[5]armValues).
+             set(armed:=setLocs armMiddle[5%nat]armValues).
              change(invoke p(exec p fuel)"pn_find"[encode h;W 0]armed=Ok(probeValues,probeMiddle))in ProbeRun.
              change(invoke p(exec p fuel)"pn_put"
               [encode h;W 0;hd(W 0)armValues;hd(W 0)probeValues;hd(W 0)(tl probeValues)]
-              (setLocs probeMiddle[2;3;4]probeValues)=Ok(putValues,putMiddle))in PutRun.
+              (setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues)=Ok(putValues,putMiddle))in PutRun.
              assert(Head:hd(W 0)armValues=encode result)by(rewrite ArmValues;reflexivity).
              rewrite Head in PutRun.
              assert(ArmedMemory:PNPhysical(heap state)after armMemo(heap armed)).
@@ -135,10 +135,10 @@ Proof.
              as[afterRank Post].
              exists(namePromotionMemoBind armMemo h result),result,after,afterRank;split;assumption.
        -- destruct Hit as[Shape[result[Hit Encoded]]];subst foundMiddle foundValues.
-          set(found:=setLocs start[2;3;4][W 1;slot;steps]);fold found in Cases.
+          set(found:=setLocs start[2%nat;3%nat;4%nat][W 1;slot;steps]);fold found in Cases.
           destruct Cases as[[Nonzero[Read Last]]|[Impossible MissPath]].
           ++ pose proof(pn_memo_value_expr_read found value Read)as Value.
-             change(value=memoValue namePromotionMemoSchema(heap state)slot)in Value.
+             change(value=memoValue namePromotionMemoSchema(heap start)slot)in Value.
              rewrite Encoded in Value.
              assert(Computed:nPromoteChecked hashes(Z.to_nat(U f))memo st h=Some(memo,result,st)).
              { rewrite NatPredecessor,n_promote_succ_arm,ScratchCase,Hit;reflexivity. }
@@ -150,6 +150,7 @@ Proof.
               Initial Live Computed Returned Locals Memory)as[afterRank Post].
              exists memo,result,st,afterRank;split;assumption.
           ++ unfold found in Impossible;cbn[setLocs setLoc locals Nat.eqb]in Impossible.
+             change(eqb(W 1)(W 0)=true)in Impossible.
              destruct pn_distinct_name_tags as[Z1[Z2[O0 Rest]]];rewrite O0 in Impossible;discriminate.
    + intros hashes p growth st rank memo h f state values final Code Initial Live Run.
      pose proof Initial as[WF Fits Strings Stores Slices Pool Physical Sound].
@@ -203,7 +204,7 @@ Proof.
         as ChildMemory.
        destruct(pn_actual_semantic hashes st rank parent saved childValues childMiddle middleMemo promoted middle middleRank ChildPost)
         as[MiddleWF MiddleExtension MiddleFits MiddleStrings MiddleSound PromotedLive PromotedPersistent ParentMeaning].
-       set(promotedState:=setLocs childMiddle[5]childValues).
+       set(promotedState:=setLocs childMiddle[5%nat]childValues).
        assert(PromotedContext:PNContext hashes middle middleRank middleMemo(heap promotedState)).
        { unfold promotedState;rewrite pn_heap_set_locs;exact MiddleContext. }
        assert(QueryAfter:StringQuery(heap promotedState)offset length payload).
@@ -253,7 +254,7 @@ Proof.
         as ChildMemory.
        destruct(pn_actual_semantic hashes st rank parent saved childValues childMiddle middleMemo promoted middle middleRank ChildPost)
         as[MiddleWF MiddleExtension MiddleFits MiddleStrings MiddleSound PromotedLive PromotedPersistent ParentMeaning].
-       set(promotedState:=setLocs childMiddle[5]childValues).
+       set(promotedState:=setLocs childMiddle[5%nat]childValues).
        assert(PromotedContext:PNContext hashes middle middleRank middleMemo(heap promotedState)).
        { unfold promotedState;rewrite pn_heap_set_locs;exact MiddleContext. }
        assert(ChildHead:hd(W 0)childValues=encode promoted)by(rewrite ChildValues;reflexivity).

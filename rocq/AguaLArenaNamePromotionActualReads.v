@@ -83,18 +83,18 @@ Theorem pn_put_after_assigned_probe p findFuel putFuel state (key result:handle 
  invoke p(exec p findFuel)"pn_find"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->
  invoke p(exec p putFuel)"pn_put"
   [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]
-  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->
+  (setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues)=Ok(values,final) ->
  exists found slot steps,
  probeValues=[found;slot;steps] /\ (found=W 0 \/ found=W 1) /\ probeMiddle=state /\
- memoFindModel namePromotionMemoSchema(heap(setLocs probeMiddle[2;3;4]probeValues))
+ memoFindModel namePromotionMemoSchema(heap(setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues))
   (encode key)(W 0)=[found;slot;steps] /\
- values=[W 0] /\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\
+ values=[W 0] /\ locals final=locals(setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues) /\
  NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\
  NameMemoPutEffect(heap state)key result found slot(heap final) /\
  NameMemoWriteFrame(heap state)(heap final).
 Proof.
  intros FindLookup PutLookup Physical FindRun PutRun.
- destruct(pn_find_assignment_model p findFuel state key probeValues probeMiddle[2;3;4]FindLookup FindRun)
+ destruct(pn_find_assignment_model p findFuel state key probeValues probeMiddle[2%nat;3%nat;4%nat]FindLookup FindRun)
  as[Middle[Heap Model]].
  destruct Model as[Model Nonempty].
  assert(Shape:exists found slot steps,probeValues=[found;slot;steps] /\ (found=W 0 \/ found=W 1)).
@@ -104,9 +104,9 @@ Proof.
    - exists(W 1),slot,steps;split;[exact(proj1 Hit)|right;reflexivity]. }
  destruct Shape as[found[slot[steps[Shape Flag]]]];subst probeValues.
  cbn[hd tl]in PutRun.
- assert(AfterProbe:NamePromotionMemoPhysical(heap(setLocs probeMiddle[2;3;4][found;slot;steps]))memo).
+ assert(AfterProbe:NamePromotionMemoPhysical(heap(setLocs probeMiddle[2%nat;3%nat;4%nat][found;slot;steps]))memo).
  { rewrite Heap;exact Physical. }
- destruct(pn_put_actual p putFuel(setLocs probeMiddle[2;3;4][found;slot;steps])key result
+ destruct(pn_put_actual p putFuel(setLocs probeMiddle[2%nat;3%nat;4%nat][found;slot;steps])key result
   found slot steps values final memo PutLookup AfterProbe Model PutRun)
  as[Values[Locals[After[Effect Frame]]]].
  rewrite Heap in Effect,Frame.

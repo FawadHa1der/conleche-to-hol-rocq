@@ -2,7 +2,7 @@
     representation. The exact typed branch, saved query and numeric roundtrip
     are conclusions. No recursive endpoint or successor frame is assumed. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
-From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
+From ConLeche Require Import X64Words AguaL AguaLArenaNameRecProjection AguaLArenaMemory AguaLArenaHandle
  AguaLArenaHandleFields AguaLArenaLevelColumnCode AguaLArenaNameGraph
  AguaLArenaNameStores AguaLArenaNameStringSlices AguaLTypedNameStringQuery
  AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameRank
@@ -10,7 +10,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
  AguaLArenaNamePromotionReaderExpr AguaLArenaNamePromotionControl
  AguaLArenaNamePromotionArmTrace AguaLArenaNamePromotionSavedCalls
  AguaLArenaNamePromotionActualReads.
-Import ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaHandle
+Import ListNotations X64Words AguaL AguaLArenaNameRecProjection AguaLArenaMemory AguaLArenaHandle
  AguaLArenaHandleFields AguaLArenaLevelColumnCode AguaLArenaNameGraph
  AguaLArenaNameStores AguaLArenaNameStringSlices AguaLTypedNameStringQuery
  AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameRank
@@ -57,12 +57,14 @@ Proof.
  exists ready.
  destruct(pn_arm_ready_fields state tag(handleTierWord(encode h))(handleIndexWord(encode h)))
  as[Heap[Fuel[SameHandle[ReadyTier ReadyIndex]]]].
- split;[exact Heap|split;[exact Fuel|split;[rewrite SameHandle;exact Handle|]]].
+ split;[exact Heap|split;[exact Fuel|split;[exact(eq_trans SameHandle Handle)|]]].
  split;[exact ReadyTier|split;[exact ReadyIndex|rewrite View]].
  destruct pn_distinct_name_tags as[Z1[Z2[O0[O2[T0 T1]]]]].
  destruct node as[|parent payload|parent number];
-  cbn[nNodeWords nameNodeTag]in TagValue;subst tag;unfold ready in *;
-  rewrite ?eqb_refl,?Z1,?Z2,?O0,?O2,?T0,?T1 in Branches;tauto.
+  cbn[nNodeWords nameNodeTag]in TagValue;clear Tag;unfold ready in *;subst tag;
+  rewrite ?eqb_refl,?Z1,?Z2,?O0,?O2,?T0,?T1 in Branches;
+  destruct Branches as [[A Path]|[[A [B Path]]|[A [B [C Path]]]]];
+  first [discriminate A|discriminate B|discriminate C|exact Path].
 Qed.
 
 Theorem pn_string_typed_calls p fuel st h parent payload state value final :
@@ -72,11 +74,11 @@ Theorem pn_string_typed_calls p fuel st h parent payload state value final :
  PNStringPath p fuel state value final ->
  exists offset length childValues childMiddle internValues internMiddle,
  let saved:=setLoc(setLoc(setLoc state 5(encode parent))6 offset)7 length in
- let promoted:=setLocs childMiddle[5]childValues in
+ let promoted:=setLocs childMiddle[5%nat]childValues in
  StringQuery(heap state)offset length payload /\
  invoke p(exec p fuel)"promote_n"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\
  invoke p(exec p fuel)"pi_nstr"[hd(W 0)childValues;offset;length]promoted=Ok(internValues,internMiddle) /\
- value=hd(W 0)internValues /\ final=setLocs internMiddle[8]internValues.
+ value=hd(W 0)internValues /\ final=setLocs internMiddle[8%nat]internValues.
 Proof.
  intros Stores Strings Slices View Tier Index Path.
  destruct(pn_string_saved_calls p fuel state value final Path)
@@ -97,11 +99,11 @@ Theorem pn_number_typed_calls p fuel st h parent number state value final :
  PNNumberPath p fuel state value final ->
  exists num childValues childMiddle internValues internMiddle,
  let saved:=setLoc(setLoc state 5(encode parent))6 num in
- let promoted:=setLocs childMiddle[5]childValues in
+ let promoted:=setLocs childMiddle[5%nat]childValues in
  num=W(Z.of_nat number) /\ Z.to_nat(U num)=number /\
  invoke p(exec p fuel)"promote_n"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\
  invoke p(exec p fuel)"pi_nnum"[hd(W 0)childValues;num]promoted=Ok(internValues,internMiddle) /\
- value=hd(W 0)internValues /\ final=setLocs internMiddle[8]internValues.
+ value=hd(W 0)internValues /\ final=setLocs internMiddle[8%nat]internValues.
 Proof.
  intros Stores Fits View Tier Index Path.
  destruct(pn_number_saved_calls p fuel state value final Path)

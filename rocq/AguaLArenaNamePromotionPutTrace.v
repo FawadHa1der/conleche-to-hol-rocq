@@ -52,15 +52,15 @@ Proof.
   (fun out=>let '(r,t):=out in match r with
    |Normal=>step p(exec p rest)pnPutValueTail t|_=>Ok(r,t)end)=Ok(signal,last))in Body.
  destruct(eqb found(W 0))eqn:Found;cbn[bind]in Body.
- - left;split;[exact Found|].
+ - left;split;[reflexivity|].
    destruct(step p(exec p rest)pnPutFreshBody(State(heap state)(localsInit[key;W 0;value;found;slot])))
     as[[freshSignal fresh]|error]eqn:Fresh;cbn[bind]in Body;[|discriminate].
-   exists freshSignal,fresh;split;[exact Fresh|].
+   exists freshSignal,fresh;split;[reflexivity|].
    destruct freshSignal as[| |returned].
    + left;split;[reflexivity|exact Body].
-   + right;injection Body as Signal State;split;[discriminate|split;assumption].
-   + right;injection Body as Signal State;split;[discriminate|split;assumption].
- - right;split;[exact Found|exact Body].
+   + right;injection Body as Signal State;subst signal last;split;[discriminate|split;reflexivity].
+   + right;injection Body as Signal State;subst signal last;split;[discriminate|split;reflexivity].
+ - right;split;[reflexivity|exact Body].
 Qed.
 
 End AguaLArenaNamePromotionPutTrace.

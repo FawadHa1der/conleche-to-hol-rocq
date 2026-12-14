@@ -45,7 +45,7 @@ Proof. repeat split;reflexivity. Qed.
 
 Theorem pn_arm_literal_tag_table : AguaCheckerSourceData0000=arenaTagTable.
 Proof. reflexivity. Qed.
-Local Opaque U W add mul eqb ld64.
+Local Opaque U W add mul eqb.
 Lemma pn_arm_checked_read m a i value : ld64 m a i=Ok value -> readWord m a i=value.
 Proof.
  unfold ld64,readWord,getD;destruct(getZ(words m a)(U i));cbn[checked].
@@ -53,13 +53,15 @@ Proof.
  - discriminate.
 Qed.
 
+Local Opaque ld64.
 Theorem pn_arm_handle_expr_reads s g : evalE pnArmTagRead s=Ok g ->
  g=handleTagWord arenaTagTable(locals s 1) /\
  evalE pnArmTierRead s=Ok(handleTierWord(locals s 1)) /\
  evalE pnArmIndexRead s=Ok(handleIndexWord(locals s 1)).
 Proof.
  cbn[pnArmTagRead handleTagExpr evalE bind];rewrite pn_arm_literal_tag_table.
- change(ldc arenaTagTable(handleTagSelector(locals s 1))=Ok g -> _).
+ intro Lookup. change(ldc arenaTagTable(handleTagSelector(locals s 1))=Ok g) in Lookup.
+ revert Lookup.
  unfold ldc,handleTagWord,getD;destruct(getZ arenaTagTable(U(handleTagSelector(locals s 1))));
  cbn[checked mapResult bind];[|discriminate].
  intro Read;injection Read as Eq;subst g;split;[reflexivity|split;reflexivity].
@@ -70,7 +72,7 @@ Theorem pn_arm_width_guard s h : locals s 1=encode(h:handle NameKind) ->
 Proof.
  intro Handle;cbn[pnArmWidthGuard evalC evalE evalCmp bind];rewrite Handle.
  rewrite(word_constant_value 4294967295)by(unfold wordModulus;lia).
- rewrite(proj2(Z.ltb_ge _ _)ltac:(pose proof(encoded_handle_fit NameKind h);unfold hmodulus in *;lia)).
+ rewrite(proj2(Z.ltb_ge 4294967295 (U(encode h)))ltac:(pose proof(encoded_handle_fit NameKind h);unfold hmodulus in *;lia)).
  reflexivity.
 Qed.
 

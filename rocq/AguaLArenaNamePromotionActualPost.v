@@ -3,7 +3,7 @@
     it is not an additional premise of actual promote_n/pn_arm correctness.
     The assigned-probe lemma derives the write frame from actual calls. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
+From ConLeche Require Import X64Words AguaL AguaLCoreGrowth AguaLArenaMemory AguaLArenaHandle
  AguaLArenaNameStores AguaLArenaNameStringSlices AguaLArenaPool AguaLArenaPoolGrow0
  AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameRank
  AguaLArenaTypedNamePromotionWF AguaLArenaTypedNamePersistentOps
@@ -14,7 +14,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
  AguaLArenaTypedNamePromotionExtension AguaLArenaTypedNamePromotionChecked
  AguaLArenaTypedNamePromotionSuccess AguaLArenaTypedNamePromotionArm
  AguaLArenaNamePromotionActualContext AguaCheckerSourcePart040.
-Import ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaHandle
+Import ListNotations X64Words AguaL AguaLCoreGrowth AguaLArenaMemory AguaLArenaHandle
  AguaLArenaNameStores AguaLArenaNameStringSlices AguaLArenaPool AguaLArenaPoolGrow0
  AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameRank
  AguaLArenaTypedNamePromotionWF AguaLArenaTypedNamePersistentOps
@@ -133,8 +133,8 @@ Theorem pn_assigned_put_physical before st memo p findFuel putFuel state
  invoke p(exec p findFuel)"pn_find"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->
  invoke p(exec p putFuel)"pn_put"
   [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]
-  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->
- values=[W 0] /\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\
+  (setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues)=Ok(values,final) ->
+ values=[W 0] /\ locals final=locals(setLocs probeMiddle[2%nat;3%nat;4%nat]probeValues) /\
  PNPhysical before st(namePromotionMemoBind memo key result)(heap final).
 Proof.
  intros FindLookup PutLookup[Stores Slices Pool Physical Keep Flag]FindRun PutRun.
