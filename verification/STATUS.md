@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Eleven further recursive checks passed. The closures overlap.
+Twelve further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -24,14 +24,16 @@ Eleven further recursive checks passed. The closures overlap.
 | [Mode 3 to ca_f_check_a](cloud/evidence/x64-mode-entry-v1/README.md) | 405 | 10,957 steps and matching generated check_a argument, before the callee body |
 | [Mode 3 to ca_f_cap_check](cloud/evidence/checker-loaded-capacity-v2/README.md) | 538 | 10,966 steps, physical length reads and all 186 source capacity guards |
 | [Mode 3 through cap_check](cloud/evidence/x64-cap-body-v1/README.md) | 548 | 11,934 steps, zero result, preserved memory and return to check_a |
+| [Mode 3 through pin comparison](cloud/evidence/x64-pin-loop-v1/README.md) | 561 | 375,322 steps to presize_tables on a match and both pin error paths to ca_error |
 
-The combined x64 result uses seven scalar decoders, a physical ABI call,
+The combined x64 result uses eight scalar decoders, a physical ABI call,
 loaded code and memory separation. The load bias b must be nonnegative
-with b + 1,844,449 below 2^64. The checker dispatch, check_a and cap_check
-lookups use the actual 1,819-function inlined program. Both the source call
-and the 968-step successful native body return zero on the initialized
-mode-3 ABI heap. The remaining check_a execution, loader, hardware and
-failure paths are open.
+with b + 2,382,393 below 2^64. The theorem pairs the 21,375-byte pin loop
+with the actual 1,819-function inlined interpreter, including short buffers,
+a first mismatch at any index, matching prefixes with arbitrary suffixes,
+and source fuel exhaustion. The next native instruction is at presize_tables
+or ca_error. Execution of those functions, the rest of check_a, the loader
+and hardware correspondence remain open.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
