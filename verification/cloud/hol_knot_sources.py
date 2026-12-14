@@ -252,6 +252,76 @@ SOURCE_EDITS = {
   ASM_MESON_TAC[SOURCE_CACHED_SPINE_ARGUMENT;SOURCE_CACHED_BIND_RUN;
     SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN]);;''', 1),
         ]),
+    'Source_refinement_equality': (
+        'f607946bf6fbae9200bf43facf14c6797045ee72001039f8c6c011decf3e714e',
+        [
+            (br'''  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  STRUCT_CASES_TAC(ISPEC `a:kexpr`(cases "kexpr")) THEN
+  STRUCT_CASES_TAC(ISPEC `b:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN
+  (* Only string literals and applications of nullary constants need
+     nested patterns. Never split an arbitrary application argument. *)
+  REPEAT((fun ((_,w) as g) ->
+    let tm=find_term(fun t -> let h,args=strip_comb t in
+      is_const h && fst(dest_const h)="_MATCH" && length args=2)w in
+    let subject=hd(snd(strip_comb tm)) in
+    let vars=frees subject in
+    let v,ct=
+      try find(fun v -> type_of v=`:kliteral`)vars,cases "kliteral" with Failure _ ->
+      try find(fun v -> type_of v=`:klevel list`)vars,list_CASES with Failure _ ->
+      let app=find_term(fun t -> let h,args=strip_comb t in
+        is_const h && fst(dest_const h)="EApp" && length args=2 && is_var(hd args))subject in
+      hd(snd(strip_comb app)),cases "kexpr" in
+    STRUCT_CASES_TAC(ISPEC v ct)g) THEN ASM_REWRITE_TAC[]) THEN''',
+             br'''  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN''', 1),
+        ]),
+    'Source_spine_chained_inference': (
+        '7bec63e34dd71f3ccefd5d9cce9e8ed27669b116aedde4ba47bab2e211e4cbfa',
+        [
+            (br'''  DISCH_THEN(X_CHOOSE_THEN `fuel:num` STRIP_ASSUME_TAC) THEN
+  REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+  ASM_REWRITE_TAC[SOURCE_CHAINED_INFER_STEP;SOURCE_BIND_INR]);;''',
+             br'''  REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_CHAINED_INFER_STEP;SOURCE_BIND_SUCCESS] THEN
+  MESON_TAC[SOURCE_BIND_INR]);;''', 1),
+            (br'''  TRY((fun ((asl,w)as g)->
+   let pred t=try let f,args=strip_comb t in fst(dest_const f)="_MATCH" && length args=2 with _->false in
+   let th=find(fun th->can(find_term pred)(concl th))(map snd asl) in
+   let scrutinee=hd(snd(strip_comb(find_term pred(concl th)))) in
+   STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g) THEN
+   RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";SOURCE_BIND_SUCCESS]) THEN
+   REPEAT(FIRST_X_ASSUM(CHOOSE_THEN STRIP_ASSUME_TAC))) THEN
+  TRY(FIRST_ASSUM CONTR_TAC) THEN
+  (fun ((asl,w)as g)->
+   let rest th=let head,args=strip_comb(lhs(concl th)) in
+     if fst(dest_const head)="source_bulkSpine" && length args=7
+     then List.nth args 5,List.nth args 6 else failwith "spine tail" in
+   let ty,vs=tryfind rest (map snd asl) in
+   MAP_EVERY EXISTS_TAC [ty;vs;list_mk_comb(`source_instantiateList`,[vs;ty;`0`])]g) THEN
+  ASM_REWRITE_TAC[SOURCE_INSTANTIATE_LIST_PI;SOURCE_INSTANTIATE_LIST_SINGLE;
+    SOURCE_INSTANTIATE_LIST_CONS] THEN
+  MATCH_MP_TAC SOURCE_CHAINED_STEP_FROM_PARTS THEN
+  FIRST_ASSUM(fun th ->
+    let unit = MATCH_MP SOURCE_SPINE_ARGUMENT_UNIT th in
+    EXISTS_TAC (rand(lhs(concl th))) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN CONJ_TAC THENL
+      [FIRST[EXISTS_TAC `fuel:num` THEN FIRST_ASSUM ACCEPT_TAC;
+             EXISTS_TAC `2` THEN MATCH_ACCEPT_TAC SOURCE_WHNF_PI_AT_TWO];
+       EXISTS_TAC `fuel:num` THEN ACCEPT_TAC (REWRITE_RULE[unit]th)]));;''',
+             br'''  TRY
+   (SUBGOAL_THEN `!dom body.source_fuelRuns
+     (\f.source_call_whnf(source_gradeCalls full mode f)env d(EForall dom body))(EForall dom body)`
+     ASSUME_TAC THENL [REWRITE_TAC[SOURCE_FUEL_RUNS] THEN MESON_TAC[SOURCE_WHNF_PI_AT_TWO];ALL_TAC] THEN
+    ASM_MESON_TAC[SOURCE_CHAINED_STEP_FROM_PARTS;SOURCE_SPINE_ARGUMENT_UNIT;
+     SOURCE_INSTANTIATE_LIST_PI;SOURCE_INSTANTIATE_LIST_CONS;ONE;SOURCE_FUEL_RUNS]) THEN
+  (fun ((asl,w)as g)->
+   let pred t=try let f,args=strip_comb t in fst(dest_const f)="_MATCH" && length args=2 with _->false in
+   let th=find(fun th->can(find_term pred)(concl th))(map snd asl) in
+   let scrutinee=hd(snd(strip_comb(find_term pred(concl th)))) in
+   STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g) THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";SOURCE_BIND_SUCCESS]) THEN
+  ASM_MESON_TAC[SOURCE_CHAINED_STEP_FROM_PARTS;SOURCE_SPINE_ARGUMENT_UNIT;
+   SOURCE_INSTANTIATE_LIST_SINGLE;SOURCE_FUEL_RUNS]);;''', 1),
+        ]),
     'Source_indexed_worker_twins': (
         'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
         [
@@ -267,8 +337,10 @@ SOURCE_EDITS = {
             (b'`(d+1)-1-d=0`', b'`d+1-1-d=0`', 1),
         ]),
     'Source_bulk_instantiation': (
-        'd16f96c30ef6c792e47ad0ffeadf14aa43397cda6a2e358bc1e34cf2a2cb83e7',
+        'b0019e161565354ac97eacb792e728c10fd15f2ed85dc8ac511afd32832924ae',
         [
+            (br'''FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[RIGHT_IMP_FORALL_THM]) THEN''',
+             br'''FIRST_X_ASSUM MATCH_MP_TAC THEN''', 1),
             (b'`(SUC d+j)-d=SUC j`', b'`SUC d+j-d=SUC j`', 2),
             (b'`(SUC d+j)-SUC d=j`', b'`SUC d+j-SUC d=j`', 2),
             (b'`d<(SUC d+j)-LENGTH(vs:kexpr list)`', b'`d<SUC d+j-LENGTH(vs:kexpr list)`', 1),

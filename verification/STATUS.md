@@ -80,8 +80,12 @@ passed row 69 and was stopped manually during a costly search in row 70.
 The five selected memo-lane proofs, four row 73 proofs and both
 [row 88 cache updates](cloud/evidence/hol-memo-updates-trials-v1/README.md)
 passed in isolation. The [leaf and spine trials](cloud/evidence/hol-leaf-spine-trials-v1/README.md)
-also passed after the lookup, unfolding and spine changes. Retry 65–110
-with the revised scripts. Combined registry and proof checks remain open.
+also passed after the lookup, unfolding and spine changes.
+The [fuel tests](cloud/evidence/hol-knot-fuel-trials-v1/README.md)
+passed all four selected statements. The [chained inference test](cloud/evidence/hol-chained-spine-trials-v1/README.md)
+passed 99 statements through spine decomposition, including the repairs
+for rows 84, 103 and 105. Test the cached and binder loops next. The
+combined replay and registry check of 65–110 remain open.
 
 The 1,019-module reset and guard build reached
 [843](cloud/evidence/agua-checker-reset-guards-v6/README.md),

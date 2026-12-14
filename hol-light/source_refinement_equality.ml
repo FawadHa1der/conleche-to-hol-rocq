@@ -68,7 +68,24 @@ let SOURCE_DEFEQ_PROJ_PAIR_REFINES = prove
 let SOURCE_DEFEQ_STUCK_REFINES = prove
  (`!mode env left right d a b. source_callsRefines env left right ==>
    source_resultRefines(source_defeqStuck mode left env d a b)(source_defeqStuck mode right env d a b)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  STRUCT_CASES_TAC(ISPEC `a:kexpr`(cases "kexpr")) THEN
+  STRUCT_CASES_TAC(ISPEC `b:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN
+  (* Only string literals and applications of nullary constants need
+     nested patterns. Never split an arbitrary application argument. *)
+  REPEAT((fun ((_,w) as g) ->
+    let tm=find_term(fun t -> let h,args=strip_comb t in
+      is_const h && fst(dest_const h)="_MATCH" && length args=2)w in
+    let subject=hd(snd(strip_comb tm)) in
+    let vars=frees subject in
+    let v,ct=
+      try find(fun v -> type_of v=`:kliteral`)vars,cases "kliteral" with Failure _ ->
+      try find(fun v -> type_of v=`:klevel list`)vars,list_CASES with Failure _ ->
+      let app=find_term(fun t -> let h,args=strip_comb t in
+        is_const h && fst(dest_const h)="EApp" && length args=2 && is_var(hd args))subject in
+      hd(snd(strip_comb app)),cases "kexpr" in
+    STRUCT_CASES_TAC(ISPEC v ct)g) THEN ASM_REWRITE_TAC[]) THEN
   source_refinement_tac[SOURCE_STUCK_IRREL_REFINES;SOURCE_DEFEQ_LIST_REFINES;SOURCE_ETA_CERT_REFINES]);;
 let SOURCE_DEFEQ_BODY_REFINES = prove
  (`!mode env left right d a b. source_callsRefines env left right ==>

@@ -112,8 +112,9 @@ let SOURCE_CHAINED_STEP_FROM_PARTS = prove
     `\fuel.source_spineArgumentCheck full(source_gradeCalls full mode fuel)env d a dom`;
     `EForall dom body`;`T`]SOURCE_FUEL_RUNS_COMMON) THEN
   ASM_REWRITE_TAC[SOURCE_GRADE_WHNF_FUEL_MONOTONE;SOURCE_SPINE_ARGUMENT_FUEL_MONOTONE] THEN
-  REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_CHAINED_INFER_STEP;SOURCE_BIND_SUCCESS] THEN
-  MESON_TAC[SOURCE_BIND_INR]);;
+  DISCH_THEN(X_CHOOSE_THEN `fuel:num` STRIP_ASSUME_TAC) THEN
+  REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+  ASM_REWRITE_TAC[SOURCE_CHAINED_INFER_STEP;SOURCE_BIND_INR]);;
 let SOURCE_CHAINED_APPLICATION_RUN = prove
  (`!full mode env d f a ty value.
    source_fuelRuns(\fuel.source_call_infer(source_gradeCalls full mode fuel)env d f)ty /\
@@ -139,20 +140,30 @@ let SOURCE_BULK_SPINE_UNCONS = prove
   REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases "kexpr")) THEN
   REWRITE_TAC[SOURCE_BULK_SPINE;GSYM SOURCE_SPINE_ARGUMENT_CHECK;SOURCE_BIND_SUCCESS] THEN
   REPEAT STRIP_TAC THEN
-  TRY
-   (SUBGOAL_THEN `!dom body.source_fuelRuns
-     (\f.source_call_whnf(source_gradeCalls full mode f)env d(EForall dom body))(EForall dom body)`
-     ASSUME_TAC THENL [REWRITE_TAC[SOURCE_FUEL_RUNS] THEN MESON_TAC[SOURCE_WHNF_PI_AT_TWO];ALL_TAC] THEN
-    ASM_MESON_TAC[SOURCE_CHAINED_STEP_FROM_PARTS;SOURCE_SPINE_ARGUMENT_UNIT;
-     SOURCE_INSTANTIATE_LIST_PI;SOURCE_INSTANTIATE_LIST_CONS;ONE;SOURCE_FUEL_RUNS]) THEN
-  (fun ((asl,w)as g)->
+  TRY((fun ((asl,w)as g)->
    let pred t=try let f,args=strip_comb t in fst(dest_const f)="_MATCH" && length args=2 with _->false in
    let th=find(fun th->can(find_term pred)(concl th))(map snd asl) in
    let scrutinee=hd(snd(strip_comb(find_term pred(concl th)))) in
-   STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g) THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";SOURCE_BIND_SUCCESS]) THEN
-  ASM_MESON_TAC[SOURCE_CHAINED_STEP_FROM_PARTS;SOURCE_SPINE_ARGUMENT_UNIT;
-   SOURCE_INSTANTIATE_LIST_SINGLE;SOURCE_FUEL_RUNS]);;
+   STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g) THEN
+   RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";SOURCE_BIND_SUCCESS]) THEN
+   REPEAT(FIRST_X_ASSUM(CHOOSE_THEN STRIP_ASSUME_TAC))) THEN
+  TRY(FIRST_ASSUM CONTR_TAC) THEN
+  (fun ((asl,w)as g)->
+   let rest th=let head,args=strip_comb(lhs(concl th)) in
+     if fst(dest_const head)="source_bulkSpine" && length args=7
+     then List.nth args 5,List.nth args 6 else failwith "spine tail" in
+   let ty,vs=tryfind rest (map snd asl) in
+   MAP_EVERY EXISTS_TAC [ty;vs;list_mk_comb(`source_instantiateList`,[vs;ty;`0`])]g) THEN
+  ASM_REWRITE_TAC[SOURCE_INSTANTIATE_LIST_PI;SOURCE_INSTANTIATE_LIST_SINGLE;
+    SOURCE_INSTANTIATE_LIST_CONS] THEN
+  MATCH_MP_TAC SOURCE_CHAINED_STEP_FROM_PARTS THEN
+  FIRST_ASSUM(fun th ->
+    let unit = MATCH_MP SOURCE_SPINE_ARGUMENT_UNIT th in
+    EXISTS_TAC (rand(lhs(concl th))) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN CONJ_TAC THENL
+      [FIRST[EXISTS_TAC `fuel:num` THEN FIRST_ASSUM ACCEPT_TAC;
+             EXISTS_TAC `2` THEN MATCH_ACCEPT_TAC SOURCE_WHNF_PI_AT_TWO];
+       EXISTS_TAC `fuel:num` THEN ACCEPT_TAC (REWRITE_RULE[unit]th)]));;
 let SOURCE_BULK_SPINE_ORIGINAL_CHAINED_RUN = prove
  (`!args full mode env d f ty acc value.
    source_fuelRuns(\fuel.source_call_infer(source_gradeCalls full mode fuel)env d f)
