@@ -163,7 +163,7 @@ def main():
           f'Trial repair: {repair}', flush=True)
     if not args.execute:
         return
-    directory = root / 'hol-knot-tail-diagnostics'
+    directory = root / ('hol-knot-fuel-diagnostics' if args.case == 'fuel' else 'hol-knot-tail-diagnostics')
     directory.mkdir(exist_ok=True)
     build = Path(tempfile.mkdtemp(dir=directory))
     print(build, flush=True)
