@@ -5,7 +5,7 @@ open Source_syntax;;
 let SOURCE_ABSTRACT_RANGE = new_recursive_definition expr_RECURSION
  `(!d k c i. source_abstractRange d k c(EBVar i)=EBVar i) /\
   (!d k c i ty. source_abstractRange d k c(EFVar i ty)=
-    if d<=i /\ i<d+k then EBVar(c+(d+k-1-i)) else EFVar i ty) /\
+    if d<=i /\ i<d+k then EBVar(c+((d+k)-1-i)) else EFVar i ty) /\
   (!d k c u. source_abstractRange d k c(ESort u)=ESort u) /\
   (!d k c n us. source_abstractRange d k c(EConst n us)=EConst n us) /\
   (!d k c f a. source_abstractRange d k c(EApp f a)=
@@ -29,7 +29,7 @@ let SOURCE_ABSTRACT_RANGE_SINGLE = prove
   MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT(GEN_TAC ORELSE DISCH_TAC) THEN
   ASM_REWRITE_TAC[SOURCE_ABSTRACT_RANGE;SOURCE_ABSTRACT1;
     ARITH_RULE `d<=i /\ i<d+1 <=> i=d`] THEN
-  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[ARITH_RULE `d+1-1-d=0`;ADD_CLAUSES]));;
+  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[ARITH_RULE `(d+1)-1-d=0`;ADD_CLAUSES]));;
 let SOURCE_ABSTRACT_RANGE_SUCCESSOR = prove
  (`!e d k c. source_abstractRange d(SUC k)c e=
    source_abstractRange d k(SUC c)(source_abstract1(d+k)c e)`,

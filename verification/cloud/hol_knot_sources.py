@@ -17,6 +17,25 @@ PLAN = ROOT / 'verification/logs/hol-native-dynamic-knot-restoration-plan-v1.jso
 PLAN_SHA256 = 'aee92daa2b854e9c0c8f1218bd8cf7ea224ab9422ffe10e081ee3a03b3cdcdf5'
 PINS = {PLAN: PLAN_SHA256}
 
+# The only differences from the two historical source pins are parentheses.
+# Keep the archived hashes intact and check the inverse edit byte for byte.
+# See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
+PARENTHESES = {
+    'Source_abstract_range': (
+        '95bf65328dd25430d5d7ec2077e9a8d1b2f3cb1d328636b1f33eb8b3bc655489',
+        [
+            (b'EBVar(c+((d+k)-1-i))', b'EBVar(c+(d+k-1-i))', 1),
+            (b'`(d+1)-1-d=0`', b'`d+1-1-d=0`', 1),
+        ]),
+    'Source_bulk_instantiation': (
+        'd16f96c30ef6c792e47ad0ffeadf14aa43397cda6a2e358bc1e34cf2a2cb83e7',
+        [
+            (b'`(SUC d+j)-d=SUC j`', b'`SUC d+j-d=SUC j`', 2),
+            (b'`(SUC d+j)-SUC d=j`', b'`SUC d+j-SUC d=j`', 2),
+            (b'`d<(SUC d+j)-LENGTH(vs:kexpr list)`', b'`d<SUC d+j-LENGTH(vs:kexpr list)`', 1),
+        ]),
+}
+
 IDENT = r"[A-Za-z_][A-Za-z_0-9']*"
 LITERAL = re.compile(r'\(\*.*?\*\)|"(?:\\.|[^"\\])*"|\x60[^\x60]*\x60', re.S)
 BINDING = re.compile(r'^(?:let|and)\s+(?:rec\s+)?\(?\s*(' + IDENT +
@@ -216,7 +235,13 @@ def select(first, last, available, inputs=None):
         if unit not in cached:
             require(unit in providers, 'no pinned source provider ' + unit)
             source, digest, opens = providers[unit]
-            clean, plain = source_text(read(source, digest, pins), unit)
+            current, edits = PARENTHESES.get(unit, (digest, []))
+            data = original = read(source, current, pins)
+            for revised, old, count in edits:
+                require(original.count(revised) == count, 'wrong grouping count ' + unit)
+                original = original.replace(revised, old)
+            require(hashlib.sha256(original).hexdigest() == digest, 'wrong historical source ' + unit)
+            clean, plain = source_text(data, unit)
             require(re.findall(r'^open\s+(\w+)\s*;;', plain, re.M) == opens,
                     'recorded open order differs ' + unit)
             cached[unit] = clean, plain, ml_names(plain)
@@ -247,7 +272,9 @@ def select(first, last, available, inputs=None):
         declarations.extend(dec)
         types.extend(ty)
         ordered.append({'order': row['order'], 'unit': unit,
-                        'source': {'path': row['host_source'], 'sha256': row['host_source_sha256']},
+                        'source': {'path': row['host_source'],
+                                   'sha256': pins[str(local(row['host_source']))],
+                                   'historical_sha256': row['host_source_sha256']},
                         'dependencies': deps, 'dependency_units': required,
                         'original_export_arrays': row['export_arrays'],
                         'expected_exports': [r['name'] for r in exp],

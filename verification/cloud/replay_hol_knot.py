@@ -25,10 +25,14 @@ import replay_hol_stage3 as s3
 
 REVIEW = CLOUD / 'evidence/hol-linux-stage3-single-v1/component-review.json'
 TEMPLATE = CLOUD / 'hol_knot_audit.ml.in'
+ARITHMETIC = CLOUD / 'hol_knot_arithmetic.ml'
+ARITH_UNIT = 'Hol_knot_arithmetic'
+ARITH_ROWS = {69, 72, 74, 75, 77, 85, 86, 98, 102, 103, 104, 105, 108, 109, 110}
 PINS = {
     REVIEW: 'bcb59f74f73d4c1aded9492f2327a2a9f1df4293b5b24ca1af9ff98e017a90de',
     TEMPLATE: '8530da97c40168fa2bc4bab7307b615f0d08fe93b8b9b049f93570eb8fc81241',
-    CLOUD / 'hol_knot_sources.py': 'bb6a505badf0ac1f410088cba568201b8b4839964166d640816d67c0ed14e0e4',
+    ARITHMETIC: '5a62be80f0c21cb7a089f8ffbc71edcf0a9ded9a700cc789f98b9521fd4cb20f',
+    CLOUD / 'hol_knot_sources.py': '2c91bca03a4f21c6a047ff3c70c3be5d725e8f6d64de9490a2f3ad2d3dfd99fd',
     CLOUD / 'hol_knot_types.py': '820b9b92b81a2156aa50f10cf9816a997cee7299319b22a77618662ba940411d',
     CLOUD / 'replay_hol_stage3.py': 'b0b9697ebee5a8ad02cb60acbb01bb59d553d95cfc5c3e74ec1d8eadc19d9db7',
     CLOUD / 'check_hol_stage2_delta.py': 'efc99182c9c83a92d7cf11a37e2b3271a9407fda93a05f8b8098e5c4b1704a2c',
@@ -103,11 +107,16 @@ def prepare(build, last):
     files, linked, loaded, log, expected = predecessor(inputs)
     require(prefix == expected, 'wrong original prefix')
     plan = sources.select(65, last, linked + loaded, inputs)
-    units, opens = [], {}
+    # Proof-producing library, loaded separately from the mathematical plan.
+    units, opens = [ARITH_UNIT], {ARITH_UNIT: []}
+    files[ARITH_UNIT.lower() + '.ml'] = checked_bytes(ARITHMETIC, PINS[ARITHMETIC])
     for row in plan['ordered_sources']:
         name, src = row['unit'], row['source']
         files[name.lower() + '.ml'] = checked_bytes(sources.local(src['path']), src['sha256'])
-        opens[name] = plan['interface_plan']['source_visibility_candidates'][name]['candidate_additional_opens']
+        visibility = plan['interface_plan']['source_visibility_candidates'][name]
+        opens[name] = list(visibility['candidate_additional_opens'])
+        if row['order'] in ARITH_ROWS:
+            opens[name].append(ARITH_UNIT)
         units.append(name)
     units.extend([AUDITOR, TERMINAL])
     require(not set(units).intersection(linked + loaded) and len(set(units)) == len(units),
@@ -241,16 +250,16 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', type=Path, required=True)
-    parser.add_argument('--last', type=int, default=111)
+    parser.add_argument('--last', type=int, default=110)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
     sys.setrecursionlimit(10000)
     build = args.build.absolute()
     require(build == build.resolve() and not build.exists(), 'choose a new unaliased build directory')
-    require(65 <= args.last <= 111, 'outside reviewed registration range')
+    require(65 <= args.last <= 110, 'outside reviewed registration range')
     (plan, jobs, files, inputs, aliases, search, linked, loaded, units,
      prior_log, prefix) = prepare(build, args.last)
-    print(f'Validated {len(units)-2} sources, {len(plan["expected_exact_exports"])} exports, '
+    print(f'Validated {len(plan["ordered_sources"])} sources, {len(plan["expected_exact_exports"])} exports, '
           f'{len(plan["expected_exact_declaration_bindings"])} declarations, '
           f'{len(plan["expected_type_bindings"])} types and {len(jobs)} commands.', flush=True)
     if not args.execute:
