@@ -1,5 +1,15 @@
 # Continue the full port in Codex Cloud
 
+The retry failure metadata is now validated: root disposition `0956aba6`
+was produced by validator session 40853 (start `a847cf`, terminal `fe4aa5`, exit 0).
+The bounded check authenticated 34 metadata files / 41,697,320 bytes, every
+first-pass row and the exact original/fresh-wrapper joins. Independent review
+`22675e0a` passed 75 receipt/disposition checks; it did not repeat the 34-leaf
+journal validation. Failed capture 85836 remains exit 1 with 15,721 inputs /
+1,879,160,269 bytes captured and zero second/final passes. This accepts failure
+evidence only. No successful preparation, current physical identity, absence,
+gate, compiler or kernel acceptance is established. `full_port_complete=false`.
+
 The held history-validation repair `ce4f8d19` now has independent review
 `e734e294` and root source clearance `90fabf58` (32 authenticated metadata pins).
 It changes only `V13_G7_ANCHORS['source_root']` to the existing `root_source`
@@ -20,8 +30,8 @@ the saved outcome. The original whole-second clock wrappers remain unchanged.
 Reviewed adapter `689a59a9` (root `97511577`) ran successfully (`232f6f`, exit0)
 and constructed fresh wrappers `37231ef9`, with provenance `efcdabe5`. Their
 UTCs record this new construction, not the original call-return instants; every
-original tool argument/result/session/order is conserved. Independent failure
-metadata acceptance remains pending. This is preserved failure evidence, not
+original tool argument/result/session/order is conserved. Root failure metadata verification and independent finite receipt review
+now pass, as recorded above. This is preserved failure evidence, not
 preparation acceptance. The 13 ordinary jobs remain unchanged.
 
 Issuer source root `20d0a340` and initial-stage admission `14065fb0` preceded the
