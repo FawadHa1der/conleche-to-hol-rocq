@@ -6,6 +6,10 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+Concrete retry capture source review now passes (`71263820` independent,
+`be96850c` root). This authorizes no proof or kernel acceptance. Request issuance,
+stage admission and actual retry capture remain pending.
+
 2026-12-14 retry checkpoint `ae05e154`: the fresh source/stat inventory passes
 with 15,721 inputs / 1,879,160,269 bytes and preserves every prior input. The new
 binding/companion passed 129 independent checks; six held capture sources are

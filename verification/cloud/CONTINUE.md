@@ -1,5 +1,11 @@
 # Continue the full port in Codex Cloud
 
+The concrete retry capture packet now has independent clearance `71263820`
+(401 rederivation checks plus 151 static checks) and root clearance `be96850c`.
+Its runtime source map remains exactly ten pins; separate binding/history and
+later U obligations are retained. Issuer review, initial admission and actual
+retry capture are still pending. No compiler/kernel endpoint changed.
+
 Latest retry checkpoint (2026-12-14), `ae05e154`: actual source/stat observation
 `141fc8` passed with 15,721 inputs / 1,879,160,269 bytes. Root `cd947d91` and the
 independent metadata review retain all 15,714 prior pairs and exactly seven new

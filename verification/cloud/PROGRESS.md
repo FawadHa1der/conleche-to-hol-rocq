@@ -1,5 +1,10 @@
 # Cloud continuation progress
 
+Concrete retry capture sources are now cleared by peer `71263820` and root
+`be96850c`; all six files rederive exactly. The runtime source map is ten pins,
+with offline audit evidence and binding/history obligations separately bound.
+Issuer/admission and actual capture remain pending; `full_port_complete=false`.
+
 2026-12-14 checkpoint `ae05e154`: actual retry selection has 15,721 inputs /
 1,879,160,269 bytes, retaining all 15,714 previous pins and adding exactly seven
 files (48,800 bytes). Binding `77419c40` / companion `856f935f` passed 129
