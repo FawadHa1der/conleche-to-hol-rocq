@@ -93,10 +93,10 @@ After the promotion repairs the [twelfth run](cloud/evidence/agua-checker-reset-
 passed the recursive audit. The generated promote_n and pn_arm proofs
 assume successful invocation. Reset execution follows from readiness.
 Establishing those premises for reachable heaps remains open.
-The [worker shutdown build](cloud/evidence/main-stop-cleanup-v6/README.md)
-reached 1,726 of 1,738. The [next attempt](cloud/evidence/main-stop-cleanup-v7/README.md)
-passed the observer rewrite and stopped at initialization. Retry the
-queue-count, main-actor and wait-resume changes together.
+The [worker shutdown build](cloud/evidence/main-stop-cleanup-v8/README.md)
+reached 1,732 of 1,738. The first shutdown suffix exceeded the compiler
+RSS cap. A trial with fewer nested aliases passed within the same limit.
+Run the four revised modules together with wait-resume and recurrent stop.
 The worker audit remains open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)

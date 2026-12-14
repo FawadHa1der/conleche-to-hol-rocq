@@ -147,6 +147,24 @@ decoder test in isolation cannot establish instruction subset fidelity,
 the load address and separation assumptions, or the runtime bridge to
 the upstream checker result.
 
+## Worker trials and integrated audits
+
+A failed attempt at worker initialization took 84.78 seconds in a single
+compiler process after 1,726 earlier objects were reused. A [bounded
+Rocq session](evidence/main-stop-cleanup-v7/README.md) tested multiple
+edits against one set of loaded imports. It exposed a second projection
+error before another full run. Its memory rose to the 12 GiB sampling
+limit. Use a shared session only for small related groups during diagnosis.
+For independent builds retain the ordinary compiler and recursive checker.
+
+The integrated [ELF plan](evidence/agua-loaded-elf-driver-v2/README.md)
+combines all 453 code blocks and the 1,819-function driver. Checking the
+local blocks alone took more than 42 minutes. Applying the same one-hour
+timeout to the much larger combined kernel check risks losing the whole
+run. The [integrated profile](AGUA_ELF_AUDIT.md) changes the ceiling for
+that kernel command. Its serial lock, reserve, pin checks, input checks
+and assumption requirements are unchanged.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

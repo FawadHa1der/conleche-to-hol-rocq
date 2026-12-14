@@ -14,13 +14,8 @@ From ConLeche Require Import SourceParallelWorkerRefinedFoundation
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopSuffix.
-Module R:=SourceParallelWorkerRefinedFoundation.
-Module W:=SourceParallelWorkerClaimMachine.
-Module C:=SourceParallelCallerMachine.
-Module MQ:=SourceParallelRefinedMainQueueInvariant.
-Module S:=SourceParallelRefinedStopInvariant.
-Module SW:=SourceParallelRefinedStopWorkerFrames.
-Module NT:=SourceParallelRefinedNotificationTransport.
+(* Reuse the existing aliases R, W, C and S without exporting nested copies. *)
+Import SourceParallelRefinedNotificationTransport.
 Module M:=SourceSchedulerMutex.
 Module P:=SourceTypedRefProtocol.
 Module H:=SourceTypedRefHistory.
@@ -43,15 +38,15 @@ Definition queue s:=R.queue(view s).
 Definition mutex s:=R.mutex(view s).
 Definition stopped s raw next:=lift s(R.common_changed(view s)(W.stopped(common s)raw))next.
 Definition mutexed s raw next:=lift s(R.common_changed(view s)(R.mutex_common(view s)raw))next.
-Definition notified s:=lift s(NT.wake_all_state(view s))Next.
-Definition mode phase:=match phase with LockPending=>MQ.AcquiringMain|Unlock=>MQ.HeldMain|_=>MQ.FreeMain end.
+Definition notified s:=lift s(SourceParallelRefinedNotificationTransport.wake_all_state(view s))Next.
+Definition mode phase:=match phase with LockPending=>SourceParallelRefinedMainQueueInvariant.AcquiringMain|Unlock=>SourceParallelRefinedMainQueueInvariant.HeldMain|_=>SourceParallelRefinedMainQueueInvariant.FreeMain end.
 Definition MainStop s:=match pc s with
  |SetPending=>P.threads(ref s)0=P.WaitingSwap true
  |_=>Get.Available bool unit 0(ref s)end.
 Definition StopValue s:=(exists value,P.Good value(ref s)) /\
  (pc s<>SetBegin->pc s<>SetPending->P.Good true(ref s)).
 Definition Valid hash base gate ds jobs s:=
- MQ.Valid(mode(pc s))hash base gate ds jobs(view s) /\ SW.Workers(view s) /\ MainStop s /\ StopValue s.
+ SourceParallelRefinedMainQueueInvariant.Valid(mode(pc s))hash base gate ds jobs(view s) /\ SourceParallelRefinedStopWorkerFrames.Workers(view s) /\ MainStop s /\ StopValue s.
 
 Lemma view_lift s out next:view(lift s out next)=out.
 Proof. destruct out;reflexivity. Qed.
@@ -61,7 +56,7 @@ Lemma stopped_view s raw next:view(stopped s raw next)=R.common_changed(view s)(
 Proof. apply view_lift. Qed.
 Lemma mutexed_view s raw next:view(mutexed s raw next)=R.common_changed(view s)(R.mutex_common(view s)raw).
 Proof. apply view_lift. Qed.
-Lemma notified_view s:view(notified s)=NT.wake_all_state(view s).
+Lemma notified_view s:view(notified s)=SourceParallelRefinedNotificationTransport.wake_all_state(view s).
 Proof. apply view_lift. Qed.
 Lemma stopped_ref s raw next:ref(stopped s raw next)=raw.
 Proof. reflexivity. Qed.

@@ -18,17 +18,10 @@ From ConLeche Require Import Syntax SourceDeferredBase
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopSuffixInvariant.
+(* Reuse G, S, R, W, C without exporting nested copies. *)
+Import SourceParallelRefinedNotificationTransport.
 Module SS:=SourceParallelWorkerStopSuffix.
-Module MQ:=SourceParallelRefinedMainQueueInvariant.
-Module SW:=SourceParallelRefinedStopWorkerFrames.
-Module NT:=SourceParallelRefinedNotificationTransport.
-Module G:=SourceParallelRefinedQueueCountInvariant.
-Module RC:=SourceParallelRefinedQueueCore.
-Module S:=SourceParallelRefinedStopInvariant.
-Module R:=SourceParallelWorkerRefinedFoundation.
-Module W:=SourceParallelWorkerClaimMachine.
 Module HE:=SourceParallelHeldEntryRuntime.
-Module C:=SourceParallelCallerMachine.
 Module E:=SourceParallelWorkerWaitEntryPhases.
 Module Q:=SourceSchedulerQueueActorState.
 Module X:=SourceSchedulerQueueActorExecution.
@@ -43,15 +36,15 @@ Module Get:=SourceTypedRefGetCall.
 Definition Packet:=R.Packet.
 
 Lemma stopped_queue mode hash base gate ds jobs before raw:
- MQ.Valid mode hash base gate ds jobs before->
+ SourceParallelRefinedMainQueueInvariant.Valid mode hash base gate ds jobs before->
  (forall observer,observer<>0->P.threads raw observer=P.threads(R.ref before)observer)->
- MQ.Valid mode hash base gate ds jobs(R.common_changed before(W.stopped(R.common before)raw)).
+ SourceParallelRefinedMainQueueInvariant.Valid mode hash base gate ds jobs(R.common_changed before(W.stopped(R.common before)raw)).
 Proof.
  intros[Absent[Core[Workers[Returned Phase]]]]Frame.
  split;[exact Absent|split].
- - eapply RC.queue_frame;[reflexivity|exact Core].
+ - eapply SourceParallelRefinedQueueCore.queue_frame;[reflexivity|exact Core].
  - split.
-   + intros observer Nonzero;eapply G.task_frame;[reflexivity| |exact(Workers observer Nonzero)].
+   + intros observer Nonzero;eapply G.task_frame with (before:=before);[reflexivity| |exact(Workers observer Nonzero)].
      apply G.queue_frame;[reflexivity|exact(Frame observer Nonzero)].
    + split;[exact Returned|destruct mode;exact Phase].
 Qed.
@@ -59,18 +52,18 @@ Qed.
 (** This is a proof helper, not an execution rule. Each closed main case
     below derives its actual guard, every other-thread frame, and new fit. *)
 Lemma main_mutex beforemode aftermode hash base gate ds jobs before operation mutex:
- MQ.Valid beforemode hash base gate ds jobs before->
+ SourceParallelRefinedMainQueueInvariant.Valid beforemode hash base gate ds jobs before->
  IA.Allowed operation(X.raw Packet(R.queue before))->IA.run operation 0(R.mutex before)=Some mutex->
  (forall observer,observer<>0->M.threads mutex observer=M.threads(R.mutex before)observer)->
- MQ.PhaseFit aftermode(R.common_changed before(R.mutex_common before mutex))->
- MQ.Valid aftermode hash base gate ds jobs(R.common_changed before(R.mutex_common before mutex)).
+ SourceParallelRefinedMainQueueInvariant.PhaseFit aftermode(R.common_changed before(R.mutex_common before mutex))->
+ SourceParallelRefinedMainQueueInvariant.Valid aftermode hash base gate ds jobs(R.common_changed before(R.mutex_common before mutex)).
 Proof.
  intros[Absent[Core[Workers[[answer Returned]Phase]]]]Allowed Actual Other NewPhase.
  split;[exact Absent|split].
- - eapply RC.idle with(operation:=operation)(actor:=0)(answer:=answer);
+ - eapply SourceParallelRefinedQueueCore.idle with(operation:=operation)(actor:=0)(answer:=answer);
    [exact Core|exact Returned|exact Allowed|exact Actual|reflexivity].
  - split.
-   + intros observer Nonzero;eapply G.task_frame;[reflexivity| |exact(Workers observer Nonzero)].
+   + intros observer Nonzero;eapply G.task_frame with (before:=before);[reflexivity| |exact(Workers observer Nonzero)].
      eapply G.mutex_frame;[reflexivity|exact(Other observer Nonzero)|reflexivity].
    + split;[exists answer;exact Returned|exact NewPhase].
 Qed.
@@ -80,7 +73,7 @@ Proof. unfold SS.MainStop;destruct(SS.pc s);intros Before Different;try exact Be
 Lemma stop_written s:SS.StopValue s->SS.pc s<>SS.SetBegin->SS.pc s<>SS.SetPending->P.Good true(SS.ref s).
 Proof. intros[Good Written];exact Written. Qed.
 Lemma lift_valid hash base gate ds jobs s out next:
- MQ.Valid(SS.mode next)hash base gate ds jobs out->SW.Workers out->
+ SourceParallelRefinedMainQueueInvariant.Valid(SS.mode next)hash base gate ds jobs out->SourceParallelRefinedStopWorkerFrames.Workers out->
  (match next with SS.SetPending=>P.threads(R.ref out)0=P.WaitingSwap true|_=>Get.Available bool unit 0(R.ref out)end)->
  (exists value,P.Good value(R.ref out))->
  (next<>SS.SetBegin->next<>SS.SetPending->P.Good true(R.ref out))->
@@ -93,13 +86,13 @@ Proof.
 Qed.
 
 Theorem old_queue_projection hash base gate ds jobs s:
- SS.Valid hash base gate ds jobs s->SS.mode(SS.pc s)=MQ.FreeMain->G.Invariant hash base gate ds jobs(SS.view s).
-Proof. intros[Queue Rest]Free;rewrite Free in Queue;apply MQ.free_projection;exact Queue. Qed.
+ SS.Valid hash base gate ds jobs s->SS.mode(SS.pc s)=SourceParallelRefinedMainQueueInvariant.FreeMain->G.Invariant hash base gate ds jobs(SS.view s).
+Proof. intros[Queue Rest]Free;rewrite Free in Queue;apply SourceParallelRefinedMainQueueInvariant.free_projection;exact Queue. Qed.
 Theorem old_stop_projection hash base gate ds jobs s:
  SS.Valid hash base gate ds jobs s->SS.pc s<>SS.SetPending->S.Invariant(SS.view s).
 Proof.
  intros[Queue[Workers[Main Value]]]NotPending observer;destruct(Nat.eq_dec observer 0)as[Same|Different].
- - subst observer;unfold S.busy;rewrite(MQ.absent _ _ _ _ _ _ _ Queue).
+ - subst observer;unfold S.busy;rewrite(SourceParallelRefinedMainQueueInvariant.absent _ _ _ _ _ _ _ Queue).
    exact(stop_available s Main NotPending).
  - exact(Workers observer Different).
 Qed.
@@ -110,13 +103,13 @@ Theorem worker_preserved hash base gate ds jobs s actor out:
 Proof.
  intros Actual Nonzero[Queue[Workers[Main[[value Good]Written]]]].
  apply lift_valid.
- - eapply MQ.worker_one;[exact Actual|exact Nonzero|exact Queue].
- - eapply SW.worker_classified;[exact Actual|exact Nonzero|exact Workers].
- - pose proof(SW.worker_main_thread _ _ _ Actual Nonzero)as Frame.
+ - eapply SourceParallelRefinedMainQueueInvariant.worker_one;[exact Actual|exact Nonzero|exact Queue].
+ - eapply SourceParallelRefinedStopWorkerFrames.worker_classified;[exact Actual|exact Nonzero|exact Workers].
+ - pose proof(SourceParallelRefinedStopWorkerFrames.worker_main_thread _ _ _ Actual Nonzero)as Frame.
    unfold SS.MainStop in Main;unfold SS.ref in Main.
    destruct(SS.pc s);unfold Get.Available in *;rewrite Frame;exact Main.
- - exists value;eapply SW.worker_good;[exact Actual|exact Good].
- - intros NotBegin NotPending;eapply SW.worker_good;[exact Actual|exact(Written NotBegin NotPending)].
+ - exists value;eapply SourceParallelRefinedStopWorkerFrames.worker_good;[exact Actual|exact Good].
+ - intros NotBegin NotPending;eapply SourceParallelRefinedStopWorkerFrames.worker_good;[exact Actual|exact(Written NotBegin NotPending)].
 Qed.
 
 Theorem invoke_preserved hash base gate ds jobs s raw:
@@ -127,7 +120,7 @@ Proof.
  unfold SS.stopped;apply lift_valid.
  - apply stopped_queue;[rewrite At in Queue;exact Queue|].
    intros observer Nonzero;eapply SourceTypedRefThreadFrames.invoke_other;[exact Invoke|exact Nonzero].
- - eapply SW.main_invoke;[exact Invoke|exact Workers].
+ - eapply SourceParallelRefinedStopWorkerFrames.main_invoke;[exact Invoke|exact Workers].
  - change(P.threads raw 0=P.WaitingSwap true).
    rewrite(SourceTypedRefThreadFrames.invoke_owner bool unit(SS.ref s)0(H.Swap true)raw Invoke);reflexivity.
  - exists value;eapply H.invoke_valid;[exact Good|exact Invoke].
@@ -139,10 +132,10 @@ Theorem blocked_preserved hash base gate ds jobs s raw:
 Proof.
  intros At Tick[Queue[Workers[Main[[value Good]Written]]]].
  unfold SS.MainStop in Main;rewrite At in Main.
- destruct(SW.swap_blocked(SS.ref s)raw Main Tick)as[Empty Same].
+ destruct(SourceParallelRefinedStopWorkerFrames.swap_blocked(SS.ref s)raw Main Tick)as[Empty Same].
  unfold SS.stopped;apply lift_valid.
  - apply stopped_queue;[rewrite At in Queue;exact Queue|intros;rewrite Same;reflexivity].
- - eapply SW.main_tick;[exact Tick|exact Workers].
+ - eapply SourceParallelRefinedStopWorkerFrames.main_tick;[exact Tick|exact Workers].
  - change(P.threads raw 0=P.WaitingSwap true);rewrite Same;exact Main.
  - exists value;change(P.Good value raw);rewrite Same;exact Good.
  - intros NotBegin NotPending;exfalso;apply NotPending;reflexivity.
@@ -153,12 +146,12 @@ Theorem exchange_preserved hash base gate ds jobs s raw old:
 Proof.
  intros At Tick[Queue[Workers[Main[[value Good]Written]]]].
  unfold SS.MainStop in Main;rewrite At in Main.
- pose proof(SW.swap_written(SS.ref s)raw old Main Tick)as[Cell Reply].
- pose proof(SW.swap_good value(SS.ref s)raw old Good Tick)as After.
+ pose proof(SourceParallelRefinedStopWorkerFrames.swap_written(SS.ref s)raw old Main Tick)as[Cell Reply].
+ pose proof(SourceParallelRefinedStopWorkerFrames.swap_good value(SS.ref s)raw old Good Tick)as After.
  unfold SS.stopped;apply lift_valid.
  - apply stopped_queue;[rewrite At in Queue;exact Queue|].
    intros observer Nonzero;eapply SourceTypedRefThreadFrames.tick_other;[exact Tick|exact Nonzero].
- - eapply SW.main_tick;[exact Tick|exact Workers].
+ - eapply SourceParallelRefinedStopWorkerFrames.main_tick;[exact Tick|exact Workers].
  - right;exists(inl old);exact Reply.
  - exists true;exact After.
  - intros;exact After.
@@ -172,13 +165,13 @@ Proof.
  pose proof(stop_available s Main ltac:(rewrite At;discriminate))as Available.
  pose proof(stop_written s Value ltac:(rewrite At;discriminate)ltac:(rewrite At;discriminate))as Good.
  unfold SS.mutexed;apply lift_valid.
- - eapply main_mutex with(beforemode:=MQ.FreeMain)(operation:=IA.Request).
+ - eapply main_mutex with(beforemode:=SourceParallelRefinedMainQueueInvariant.FreeMain)(operation:=IA.Request).
    + rewrite At in Queue;exact Queue.
    + exact I.
    + exact Request.
    + intros observer Nonzero;exact(MFC.requested(SS.mutex s)0 mutex Request observer Nonzero).
    + exact(proj2(MF.requested 0(SS.mutex s)mutex Request)).
- - apply SW.common_frame;[reflexivity|exact Workers].
+ - apply SourceParallelRefinedStopWorkerFrames.common_frame;[reflexivity|exact Workers].
  - exact Available.
  - exists true;exact Good.
  - intros;exact Good.
@@ -191,13 +184,13 @@ Proof.
  pose proof(stop_available s Main ltac:(rewrite At;discriminate))as Available.
  pose proof(stop_written s Value ltac:(rewrite At;discriminate)ltac:(rewrite At;discriminate))as Good.
  unfold SS.mutexed;apply lift_valid.
- - eapply main_mutex with(beforemode:=MQ.AcquiringMain)(operation:=IA.Acquire).
+ - eapply main_mutex with(beforemode:=SourceParallelRefinedMainQueueInvariant.AcquiringMain)(operation:=IA.Acquire).
    + rewrite At in Queue;exact Queue.
    + exact I.
    + exact Acquire.
    + intros observer Nonzero;exact(MFC.acquired(SS.mutex s)0 mutex Acquire observer Nonzero).
-   + eapply G.acquired_protected;[exact(proj1(MQ.core _ _ _ _ _ _ _ Queue))|exact Acquire|reflexivity].
- - apply SW.common_frame;[reflexivity|exact Workers].
+   + eapply G.acquired_protected;[exact(proj1(SourceParallelRefinedMainQueueInvariant.core _ _ _ _ _ _ _ Queue))|exact Acquire|reflexivity].
+ - apply SourceParallelRefinedStopWorkerFrames.common_frame;[reflexivity|exact Workers].
  - exact Available.
  - exists true;exact Good.
  - intros;exact Good.
@@ -209,16 +202,16 @@ Proof.
  intros At UnlockCall[Queue[Workers[Main Value]]].
  pose proof(stop_available s Main ltac:(rewrite At;discriminate))as Available.
  pose proof(stop_written s Value ltac:(rewrite At;discriminate)ltac:(rewrite At;discriminate))as Good.
- pose proof(MQ.phase _ _ _ _ _ _ _ Queue)as Protected;rewrite At in Protected.
+ pose proof(SourceParallelRefinedMainQueueInvariant.phase _ _ _ _ _ _ _ Queue)as Protected;rewrite At in Protected.
  change(G.Protected(SS.view s)0)in Protected.
  unfold SS.mutexed;apply lift_valid.
- - eapply main_mutex with(beforemode:=MQ.HeldMain)(operation:=IA.Release).
+ - eapply main_mutex with(beforemode:=SourceParallelRefinedMainQueueInvariant.HeldMain)(operation:=IA.Release).
    + rewrite At in Queue;exact Queue.
    + exact(proj1(proj2 Protected)).
    + exact UnlockCall.
    + intros observer Nonzero;exact(MFC.unlocked(SS.mutex s)0 mutex UnlockCall observer Nonzero).
    + right;exact(proj2(MF.unlocked 0(SS.mutex s)mutex UnlockCall)).
- - apply SW.common_frame;[reflexivity|exact Workers].
+ - apply SourceParallelRefinedStopWorkerFrames.common_frame;[reflexivity|exact Workers].
  - exact Available.
  - exists true;exact Good.
  - intros;exact Good.
@@ -229,14 +222,14 @@ Proof.
  intros At Before;pose proof Before as[Queue[Workers[Main Value]]].
  pose proof(old_queue_projection hash base gate ds jobs s Before ltac:(rewrite At;reflexivity))as OldQueue.
  pose proof(old_stop_projection hash base gate ds jobs s Before ltac:(rewrite At;discriminate))as OldStop.
- pose proof(NT.wake_all_invariant hash base gate ds jobs(SS.view s)OldQueue)as AfterQueue.
- pose proof(proj2(NT.stop_fit_transport(SS.view s)OldStop))as AfterStop.
+ pose proof(SourceParallelRefinedNotificationTransport.wake_all_invariant hash base gate ds jobs(SS.view s)OldQueue)as AfterQueue.
+ pose proof(proj2(SourceParallelRefinedNotificationTransport.stop_fit_transport(SS.view s)OldStop))as AfterStop.
  pose proof(stop_available s Main ltac:(rewrite At;discriminate))as Available.
  pose proof(stop_written s Value ltac:(rewrite At;discriminate)ltac:(rewrite At;discriminate))as Good.
  unfold SS.notified;apply lift_valid.
- - apply MQ.embedded_free;[exact AfterQueue|].
-   change(option_map NT.wake_task(R.tasks(SS.view s)0)=None).
-   rewrite(MQ.absent _ _ _ _ _ _ _ Queue);reflexivity.
+ - apply SourceParallelRefinedMainQueueInvariant.embedded_free;[exact AfterQueue|].
+   change(option_map SourceParallelRefinedNotificationTransport.wake_task(R.tasks(SS.view s)0)=None).
+   rewrite(SourceParallelRefinedMainQueueInvariant.absent _ _ _ _ _ _ _ Queue);reflexivity.
  - intros observer Nonzero;exact(AfterStop observer).
  - exact Available.
  - exists true;exact Good.
@@ -254,7 +247,7 @@ Theorem notify_pointwise hash base gate ds jobs s:
  M.owner(SS.mutex(SS.notified s))=M.owner(SS.mutex s).
 Proof.
  intros At Before;pose proof(old_queue_projection hash base gate ds jobs s Before ltac:(rewrite At;reflexivity))as Old.
- destruct(NT.wake_all_tasks hash base gate ds jobs(SS.view s)Old)as[Selected[Awake[Physical[Tasks Owner]]]].
+ destruct(SourceParallelRefinedNotificationTransport.wake_all_tasks hash base gate ds jobs(SS.view s)Old)as[Selected[Awake[Physical[Tasks Owner]]]].
  split;[apply SS.notify_all;exact At|split;[exact Selected|split;[exact Awake|split;assumption]]].
 Qed.
 
@@ -281,7 +274,7 @@ Theorem entry_fit hash base gate ds jobs old cleanup caller:
  (exists value,P.Good value(R.ref old))->SS.Valid hash base gate ds jobs(SS.at_set_begin old cleanup caller).
 Proof.
  intros Queue Stop Absent Good;unfold SS.Valid;rewrite SS.initial_view;split.
- - apply MQ.embedded_free;assumption.
+ - apply SourceParallelRefinedMainQueueInvariant.embedded_free;assumption.
  - split;[intros observer Nonzero;exact(Stop observer)|split].
    + change(Get.Available bool unit 0(R.ref old));pose proof(Stop 0)as Main.
      unfold S.busy in Main;rewrite Absent in Main;exact Main.
@@ -324,7 +317,7 @@ Lemma idle_caller s operation mutex:SS.Valid hash base gate ds jobs s->
  IA.Allowed operation(X.raw Packet(SS.queue s))->IA.run operation 0(SS.mutex s)=Some mutex->
  C.Step W.Value mode fuel pins ds hash parts base gate jobs(SS.common s)(R.mutex_common(SS.view s)mutex).
 Proof.
- intros[Queue Rest]Allowed Actual;destruct(MQ.returned _ _ _ _ _ _ _ Queue)as[answer At].
+ intros[Queue Rest]Allowed Actual;destruct(SourceParallelRefinedMainQueueInvariant.returned _ _ _ _ _ _ _ Queue)as[answer At].
  exact(R.idle_caller mode fuel pins ds hash parts base gate jobs(SS.view s)0 operation answer mutex At Allowed Actual).
 Qed.
 Theorem extended_or_local before actor after:SS.Step before actor after->SS.Valid hash base gate ds jobs before->
@@ -340,7 +333,7 @@ Proof.
  - right;apply HE.primitive;eapply idle_caller with(operation:=IA.Request);[exact Before|exact I|exact Request].
  - right;apply HE.primitive;eapply idle_caller with(operation:=IA.Acquire);[exact Before|exact I|exact Acquire].
  - right;apply HE.primitive;eapply idle_caller with(operation:=IA.Release);[exact Before| |exact UnlockCall].
-   pose proof(MQ.phase _ _ _ _ _ _ _(proj1 Before))as Protected;rewrite At in Protected.
+   pose proof(SourceParallelRefinedMainQueueInvariant.phase _ _ _ _ _ _ _(proj1 Before))as Protected;rewrite At in Protected.
    exact(proj1(proj2 Protected)).
  - right;apply HE.primitive;eapply idle_caller with(operation:=IA.NotifyAll);[exact Before|exact I|reflexivity].
  - exact(R.extended_or_local mode fuel pins ds hash parts base gate jobs _ _ _ Actual).

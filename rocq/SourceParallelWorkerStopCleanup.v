@@ -14,7 +14,8 @@ From ConLeche Require Import Syntax SourceDeferredBase
  SourceParallelWorkerStopSuffix SourceParallelWorkerStopSuffixInvariant
  SourceParallelWorkerStopNoMiss SourceParallelWorkerRefinedFoundation
  SourceParallelWorkerClaimMachine SourceParallelRefinedMainQueueInvariant
- SourceParallelRefinedStopInvariant SourceSchedulerMutex SourceTypedRefProtocol
+ SourceParallelRefinedStopInvariant SourceParallelRefinedNotificationTransport
+ SourceSchedulerMutex SourceTypedRefProtocol
  SourceTypedRefGetCall SourceTypedRefAwait SourceParallelRuntimeCleanupState
  SourceParallelRuntimeCleanupTrace SourceParallelRuntimeCleanupWalk
  SourceDeferredPromiseLookup SourcePromiseProtocol SourcePromiseSlots
@@ -23,13 +24,11 @@ From ConLeche Require Import Syntax SourceDeferredBase
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopCleanup.
+(* Reuse R, W, S without exporting nested copies. *)
+Import SourceParallelRefinedNotificationTransport.
 Module SS:=SourceParallelWorkerStopSuffix.
 Module SI:=SourceParallelWorkerStopSuffixInvariant.
 Module NM:=SourceParallelWorkerStopNoMiss.
-Module R:=SourceParallelWorkerRefinedFoundation.
-Module W:=SourceParallelWorkerClaimMachine.
-Module MQ:=SourceParallelRefinedMainQueueInvariant.
-Module S:=SourceParallelRefinedStopInvariant.
 Module M:=SourceSchedulerMutex.
 Module P:=SourceTypedRefProtocol.
 Module G:=SourceTypedRefGetCall.
@@ -118,7 +117,7 @@ Proof.
  - destruct Good as [actor [Own _]].
    pose proof (SI.old_stop_projection hash base gate ds jobs s Valid
      ltac:(rewrite At;discriminate)) as Invariant.
-   destruct (holder s actor Invariant (MQ.absent _ _ _ _ _ _ _ (proj1 Valid)) Own)
+   destruct (holder s actor Invariant (SourceParallelRefinedMainQueueInvariant.absent _ _ _ _ _ _ _ (proj1 Valid)) Own)
       as [t [flag [Different [Task [Pending Held]]]]].
    destruct flag.
    + exists [actor],(released s actor). split; [repeat constructor|split].

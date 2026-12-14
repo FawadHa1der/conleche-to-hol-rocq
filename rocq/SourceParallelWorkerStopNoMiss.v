@@ -15,13 +15,10 @@ From ConLeche Require Import Syntax SourceDeferredBase
  SourceTypedRefReplyEvent.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopNoMiss.
+(* Reuse R, W, G without exporting nested copies. *)
+Import SourceParallelRefinedNotificationTransport.
 Module SS:=SourceParallelWorkerStopSuffix.
 Module SI:=SourceParallelWorkerStopSuffixInvariant.
-Module R:=SourceParallelWorkerRefinedFoundation.
-Module W:=SourceParallelWorkerClaimMachine.
-Module MQ:=SourceParallelRefinedMainQueueInvariant.
-Module G:=SourceParallelRefinedQueueCountInvariant.
-Module NT:=SourceParallelRefinedNotificationTransport.
 Module M:=SourceSchedulerMutex.
 Module P:=SourceTypedRefProtocol.
 Module H:=SourceTypedRefHistory.
@@ -50,18 +47,18 @@ Proof. intros Before At. rewrite <- At. apply Before. Qed.
 (** A stale false reply is allowed for an unrelated, earlier invocation.
     Only an outstanding locked read or the count path can lead to wait. *)
 Lemma main_held hash base gate ds jobs s :
- MQ.Valid MQ.HeldMain hash base gate ds jobs s -> Safe false s.
+ SourceParallelRefinedMainQueueInvariant.Valid SourceParallelRefinedMainQueueInvariant.HeldMain hash base gate ds jobs s -> Safe false s.
 Proof.
  intros Queue actor.
  destruct (Nat.eq_dec actor 0) as [->|Nonzero].
- - rewrite (MQ.absent _ _ _ _ _ _ _ Queue). exact I.
+ - rewrite (SourceParallelRefinedMainQueueInvariant.absent _ _ _ _ _ _ _ Queue). exact I.
  - destruct (R.tasks s actor) as [[birth pc]|] eqn:At; [|exact I].
-   pose proof (G.task_at _ _ _ At (MQ.workers _ _ _ _ _ _ _ Queue actor Nonzero)) as Fit.
+   pose proof (G.task_at _ _ _ At (SourceParallelRefinedMainQueueInvariant.workers _ _ _ _ _ _ _ Queue actor Nonzero)) as Fit.
    destruct pc as [old|timing low high idle]; [exact I|].
    assert (NoOwner : G.Protected s actor -> False).
    { intro Held. apply Nonzero.
-     exact (MQ.held_unique _ _ _ _ _ _ _ actor 0 Queue Held
-       (MQ.phase _ _ _ _ _ _ _ Queue)). }
+     exact (SourceParallelRefinedMainQueueInvariant.held_unique _ _ _ _ _ _ _ actor 0 Queue Held
+       (SourceParallelRefinedMainQueueInvariant.phase _ _ _ _ _ _ _ Queue)). }
    destruct idle; try exact I; try reflexivity.
    + exfalso. apply NoOwner. exact (proj2 Fit).
    + exfalso. apply NoOwner. exact (proj1 (proj2 Fit)).
@@ -136,11 +133,11 @@ Proof.
    apply Before.
 Qed.
 
-Lemma notify s : Safe false s -> Safe true (NT.wake_all_state s).
+Lemma notify s : Safe false s -> Safe true (SourceParallelRefinedNotificationTransport.wake_all_state s).
 Proof.
  intros Before actor. specialize (Before actor).
  change (permitted true (P.threads (R.ref s) actor)
-           (option_map NT.wake_task (R.tasks s actor))).
+           (option_map SourceParallelRefinedNotificationTransport.wake_task (R.tasks s actor))).
  destruct (R.tasks s actor) as [[birth [old|timing low high idle]]|] eqn:At; try exact I.
  try rewrite At in Before.
  destruct idle; try exact I; exact Before.
@@ -220,7 +217,7 @@ Proof.
            ltac:(rewrite Done;discriminate) ltac:(rewrite Done;discriminate)).
  - split; [|exact Awake].
    intros actor Asleep.
-   destruct (NT.task_sleeping _ actor (proj2 Queue actor) Asleep)
+   destruct (SourceParallelRefinedNotificationTransport.task_sleeping _ actor (proj2 Queue actor) Asleep)
      as [birth [timing [low [high At]]]].
    exact (Awake _ _ _ _ _ At).
 Qed.
