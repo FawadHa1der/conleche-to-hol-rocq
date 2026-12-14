@@ -1,0 +1,11 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-recovery-gate-source-v13/recovery_operational_v13.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-g7-anchor-key-repair-source-v1/recovery_operational_v13.candidate.py
+@@ -2193,7 +2193,7 @@
+     need(same(review['launcher'],V13_G7_ANCHORS['launcher']) and same(review['worker'],V13_G7_ANCHORS['worker']) and
+          same(peer['worker'],V13_G7_ANCHORS['worker']) and same(peer['recipe'],V13_G7_ANCHORS['recipe']),
+          'generation7 reviewed worker/recipe bindings')
+-    for record,tag,source_ref in ((review,'archive87576.source_root_checked',V13_G7_ANCHORS['source_root']),
++    for record,tag,source_ref in ((review,'archive87576.source_root_checked',V13_G7_ANCHORS['root_source']),
+                                   (peer,'archive87576.source_peer_checked',V13_G7_ANCHORS['source_peer'])):
+         for name in ('launcher','template','recipe','worker'):
+             value=V13_G7_ANCHORS[name]

@@ -1,5 +1,14 @@
 # Continue the full port in Codex Cloud
 
+The held history-validation repair `ce4f8d19` now has independent review
+`e734e294` and root source clearance `90fabf58` (32 authenticated metadata pins).
+It changes only `V13_G7_ANCHORS['source_root']` to the existing `root_source`
+key at line 2196; the validation tag and every other source byte are unchanged.
+The bounded regression checks both complete-map handoffs; it does not execute
+the provider or establish preparation success. Canonical files remain unchanged.
+A coherent new helper/plan/outer/guard/MAT dependency generation and fresh
+capture controls are required before another capture. `full_port_complete=false`.
+
 2026-12-14 actual retry capture: session 85836 exited 1 (`6441dd`, `29201f`,
 `f02e9f`) after reading all 15,721 inputs / 1,879,160,269 bytes. History validation
 failed at `recovery_operational_v13.py:2196` with `KeyError: 'source_root'`.
