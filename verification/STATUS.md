@@ -30,9 +30,11 @@ The first [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v1/README.
 reproduced the 342-module baseline before proof search failed.
 The [second replay](cloud/evidence/hol-linux-stage2-single-v2/README.md)
 proved the four inference statements before the next unit, Source_cached_control,
-failed. The [third replay](cloud/evidence/hol-linux-stage2-single-v3/launch-tool-return.json)
-keeps the original declarations and theorem statements. Review its terminal
-outcome and actual state changes before stage 3. All 146 exports remain pending.
+failed. The [third replay](cloud/evidence/hol-linux-stage2-single-v3/README.md)
+loaded all 31 mathematical units, then stopped at export 12 of 146.
+The [fourth replay](cloud/evidence/hol-linux-stage2-single-v4/launch-tool-return.json)
+records and checks reversible parser-generated type variable renamings.
+Review all exports and the actual registration changes before stage 3.
 
 The [1,019-module reset and guard attempt](cloud/evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.

@@ -16,6 +16,7 @@ import time
 import traceback
 
 import hol_evidence
+from hol_stage2_fresh_types import check_fresh_types
 from hol_stage2_linux_audit_v1 import audit_log, contract_from_bytes, require
 from hol_stage2_linux_runtime_contract_v1 import state_from_log
 from hol_stage2_linux_source_v1 import BOOTSTRAP, CONTROLS, recipe
@@ -30,7 +31,10 @@ ACCEPTANCE = CLOUD / 'hol-linux-math-prefix342-root-acceptance-v1.json'
 BOOT_SOURCE = CLOUD / 'hol_stage2_single.ml'
 INFERENCE = CLOUD / 'source_refinement_inference.ml'
 RUNNER_SHA = 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6'
+FRESH_TYPES = CLOUD / 'hol_stage2_fresh_types.ml'
 PINS = {
+    FRESH_TYPES: '94a287014593c3d05f36caa8cfcbc7ee8129feadce823c0b4aa4a6db73e7400d',
+    CLOUD / 'hol_stage2_fresh_types.py': 'e33c48590dbdcb56f92946425796e91f0233dcfb554383c700f8ab28914f681b',
     CLOUD / 'source_cached_control.ml': 'c70eacd5e7bccad0cb727be36e1c8653cadff882fd5cc5d297d94f38b73bacda',
     CLOUD / 'source_cached_level_operation.ml': '97946df29a31096505fc6fd88c8cd56c63d4c12929176617a49551fc33318b28',
     INFERENCE: '1ea04bb526de5427667110b8c5d5bb855b43f7b07366b3769266aa2765490d61',
@@ -130,6 +134,20 @@ def prepare(build):
                 and original[original.index(table):] == revised[revised.index(table):],
                 'changed terms or export table: ' + unit)
         sources[unit] = revised
+    # Keep the original quote tables and all comparison, closure and state checks.
+    # Only the fresh parse may be renamed. Log the untouched parse for cross-checking.
+    audit_unit = 'Native_dynamic_restore_stage2_export_audit'
+    buf = sources[audit_unit]
+    compare = b'    let expected = fresh_type_expected name expected (concl th) in\n'
+    for marker, addition in [
+        (b'let encode = Native_dynamic_restore_stage2_prestate.encode\n',
+         checked_bytes(FRESH_TYPES, pins[FRESH_TYPES])),
+        (b'    let expected = parse_term quoted in\n', compare),
+        (b'    let expected = if close then list_mk_forall (frees parsed,parsed) else parsed in\n', compare),
+    ]:
+        require(buf.count(marker) == 1, 'unexpected export audit layout')
+        buf = buf.replace(marker, marker + addition)
+    sources[audit_unit] = buf
     prior, state, prefix = origin(pins)
     old = prior['commands'][103]['command']
     dirs = list(dict.fromkeys(str(Path(x).parent) for x in old if x.endswith('.cmo')))
@@ -215,7 +233,9 @@ def audit_replay(log, linked, state, prefix, contract):
     final = state_from_log(text, 'POSTAUDIT')
     require(final is not None and text.splitlines()[-1].startswith('CLOUD_STAGE2_STATE_END\tPOSTAUDIT\t'),
             'missing final complete state')
-    return audit_log(text, contract, state, final)
+    report = audit_log(text, contract, state, final)
+    report['generated_type_variable_renamings'] = check_fresh_types(text, final, report)
+    return report
 
 
 def main():

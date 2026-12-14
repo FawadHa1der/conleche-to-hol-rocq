@@ -1,8 +1,8 @@
 # Workflow review — 2026-12-14
 
-The V13/V14 historical-object recovery route is paused. The next Rocq action
-is an independent fresh build of the pinned 694-module closure, using
-`rocq_fresh_v2.py` and the existing bounded serial `linux_job.py` runner.
+The V13/V14 historical-object recovery route is paused. The independent
+fresh build of the pinned 694-module closure passed using `rocq_fresh_v2.py`
+and the bounded serial `linux_job.py` runner.
 The full project goal is unchanged and `full_port_complete=false`.
 
 ## Process changes
@@ -57,12 +57,28 @@ Read-only feasibility checks found all 694 sources matching the V8 source pins:
 The three external generated sources and installed toolchain paths are present.
 These observations do not claim compilation or kernel success.
 
-## Remaining work
+## What the new route changed
 
-The previous promotion attempt has 692/694 compiler markers: 577 certificate
-reuses and 115 fresh compilations. Module 693 failed; its syntax repair is still
-uncompiled. Module 694 and the full recursive audit remain pending. The fresh
-route intentionally recompiles all 694 rather than inheriting those objects.
+The old 692/694 promotion attempt remains a failed historical run. The
+independent build compiled all 694 and passed the recursive check. Subsequent
+runs verify the original compiler receipt, source, toolchain and dependency
+objects before reusing any module in a fresh directory. The 242-module
+x64 run compiled only three new modules and checked all 242 recursively.
+
+The 239-module store check took 145.53 seconds in the kernel. After linking
+the driver through entry, the 242-module check took another 137.26 seconds.
+Both results are preserved. For connected changes that are still under
+development, use short bounded compiler diagnostics or the incremental
+driver's compile-only mode. Group their endpoints for one complete recursive
+check before claiming any new checked result. A diagnostic timeout is a
+failed experiment and gives no proof credit. Keep failed sources and logs.
+
+The HOL replay reproduces the mathematical baseline before the new modules.
+The first two runs spent most of their time in that prefix. Review the next
+dependent proof scripts together where there is a specific shared issue.
+Compilation alone cannot expose failures in a dynamically loaded proof.
+
+## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
 inductive/recursor interpretation and installation; complete frontend and
