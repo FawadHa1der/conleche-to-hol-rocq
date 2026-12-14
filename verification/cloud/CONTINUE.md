@@ -2,6 +2,15 @@
 
 ## Current direction — 2026-12-14
 
+Fresh replay is now running in `/workspace/.proof-native/linux-fresh694-v1`
+(actual session 29537), using reviewed driver `437f1a1d`. The first 13 modules
+compiled successfully from source; no final kernel result or new acceptance is
+claimed. [Focused source review](rocq-fresh-v2-review.md) passed; seven policy regression
+tests passed. The launch receipt and live driver log are under
+`verification/cloud/evidence/fresh694-linux-v1/`. Continue by observing this
+existing session and its receipts, not by starting another build concurrently.
+The previous workflow/preservation checkpoint is pushed as `680a8f93`.
+
 The historical-object recovery wrapper chain is paused. We are switching to an
 independent fresh build of all 694 pinned Rocq modules with the existing bounded
 serial runner. The workflow review removes repeated review-of-review layers and
