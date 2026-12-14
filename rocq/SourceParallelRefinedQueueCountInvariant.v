@@ -343,7 +343,8 @@ Proof.
   (held_invariant hash base gate ds jobs s reader phase Before Held)
   (proj1(proj2(proj2 Held)))(proj1(proj2(proj2(proj2 Held))))Tick Observe)
  as[After[Coherent[Reply[Value Control]]]].
- eapply selected_held_after;[reflexivity|exact After|reflexivity|exact Coherent|exact Reply|exact(proj2(proj2(proj2(proj2 Held))))].
+ refine (selected_held_after hash base gate ds jobs _ _ _ _ _ After
+   eq_refl Coherent Reply (proj2(proj2(proj2(proj2 Held))))). reflexivity.
 Qed.
 
 Lemma updated_preserved hash base gate ds jobs s actor task runtime:
@@ -431,15 +432,16 @@ Proof.
    + intros observer Different;apply common_frame;reflexivity.
  - eapply updated_preserved;[exact Actual|exact Before| |].
    + pose proof(task_at s actor _ At(proj2 Before actor))as Old.
-     change(HeldRead _ actor L.ReadyRead);split;[apply IR.selected|split;[exact(proj2 Old)|split;[exact I|split;[exact I|exact(proj1 Entry)]]]].
+     cbn [R.taskPC PCFit IdleFit];split;[apply IR.selected|split;[exact(proj2 Old)|split;[exact I|split;[exact I|exact(proj1 Entry)]]]].
    + intros observer Different;eapply entry_frame;[reflexivity|exact Different|reflexivity].
  - destruct(selected_read hash base gate ds jobs s actor birth timing low high pc Before At)
    as[ReadBefore[Coherent[Retained Stop]]].
    destruct(I.held_read_one Packet hash base gate ds jobs actor _ _ Read ReadBefore Coherent Retained)
    as[ReadAfter[CoherentAfter RetainedAfter]].
    eapply updated_preserved;[exact Actual|exact Before| |].
-   + change(HeldRead _ actor(L.phase Packet out)).
-     eapply selected_held_after;[reflexivity|exact ReadAfter|reflexivity|exact CoherentAfter|exact RetainedAfter|exact Stop].
+   + cbn [R.taskPC PCFit IdleFit].
+     refine (selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
+       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
    + intros observer Different;eapply local_read_frame;[exact Read|exact NotPending|reflexivity|exact Different|reflexivity].
  - destruct(selected_read hash base gate ds jobs s actor birth timing low high L.PendingRead Before At)
    as[ReadBefore[Coherent[Retained Stop]]].
@@ -447,8 +449,9 @@ Proof.
    destruct(I.held_read_one Packet hash base gate ds jobs actor _ _ Read ReadBefore Coherent Retained)
    as[ReadAfter[CoherentAfter RetainedAfter]].
    eapply updated_preserved;[exact Actual|exact Before| |].
-   + change(HeldRead _ actor(L.ResumeRead value)).
-     eapply selected_held_after;[reflexivity|exact ReadAfter|reflexivity|exact CoherentAfter|exact RetainedAfter|exact Stop].
+   + cbn [R.taskPC PCFit IdleFit].
+     refine (selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
+       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
    + intros observer Different;eapply resume_frame;[reflexivity|exact Different|reflexivity].
  - eapply count_preserved;[exact Before|exact Tick|exact Observe].
  - eapply updated_preserved;[exact Actual|exact Before| |].

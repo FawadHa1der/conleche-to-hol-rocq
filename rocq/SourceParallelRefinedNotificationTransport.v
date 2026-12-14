@@ -140,7 +140,7 @@ Proof.
  destruct(task_sleeping s sleeper(proj2 Before sleeper)(proj1(wake_raw(R.mutex s)sleeper mutex Wake)))
  as[birth[timing[low[high At]]]].
  exists birth,timing,low,high;split;[exact At|split].
- - change(wake_one_table(R.tasks s)sleeper sleeper=_);rewrite wake_one_same,At;reflexivity.
+ - change(wake_one_table(R.tasks s)sleeper sleeper=Some(R.task birth(R.Idle timing low high R.Reacquiring)));rewrite wake_one_same,At;reflexivity.
  - split;[exact(wake_owner(R.mutex s)sleeper mutex Wake)|split;[exact(wake_selected(R.mutex s)sleeper mutex Wake)|]].
    intros observer Different;apply wake_one_other;exact Different.
 Qed.
@@ -148,13 +148,13 @@ Qed.
 Lemma all_selected s actor birth timing low high:
  R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))->
  R.tasks(wake_all_state s)actor=Some(R.task birth(R.Idle timing low high R.Reacquiring)).
-Proof. intro At;change(option_map wake_task(R.tasks s actor)=_);rewrite At;reflexivity. Qed.
+Proof. intro At;change(option_map wake_task(R.tasks s actor)=Some(R.task birth(R.Idle timing low high R.Reacquiring)));rewrite At;reflexivity. Qed.
 Lemma all_physical_awake mutex actor:M.threads(M.notify_all mutex)actor<>M.Sleeping.
 Proof. cbn[M.notify_all M.threads];destruct(M.threads mutex actor);discriminate. Qed.
 Lemma all_tasks_awake s actor birth timing low high:
  R.tasks(wake_all_state s)actor<>Some(R.task birth(R.Idle timing low high R.Sleeping)).
 Proof.
- change(option_map wake_task(R.tasks s actor)<>_);destruct(R.tasks s actor)as[[oldbirth pc]|];[|discriminate].
+ change(option_map wake_task(R.tasks s actor)<>Some(R.task birth(R.Idle timing low high R.Sleeping)));destruct(R.tasks s actor)as[[oldbirth pc]|];[|discriminate].
  destruct pc as[old|timing' low' high' idle];[discriminate|];destruct idle;discriminate.
 Qed.
 Theorem wake_all_tasks hash base gate ds jobs s:G.Invariant hash base gate ds jobs s->

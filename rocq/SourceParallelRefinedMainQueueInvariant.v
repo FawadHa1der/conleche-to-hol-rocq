@@ -157,7 +157,7 @@ Proof.
  - apply actor_basic;eapply G.entry_frame;[reflexivity|exact Different|reflexivity].
  - apply actor_basic;eapply G.local_read_frame;[exact Read|exact NotPending|reflexivity|exact Different|reflexivity].
  - apply actor_basic;eapply G.resume_frame;[reflexivity|exact Different|reflexivity].
- - apply G.count_basic_frame;exact Observe.
+ - exact (G.count_basic_frame s 0 raw event next Observe).
  - apply actor_basic;eapply G.mutex_frame;[reflexivity|exact(IA.waiting_other(R.mutex s)actor sleeping Wait 0 Different)|reflexivity].
  - apply actor_basic;apply G.common_frame;reflexivity.
  - apply actor_basic;eapply G.mutex_frame;[reflexivity|exact(MFC.unlocked(R.mutex s)actor released Unlock 0 Different)|reflexivity].
@@ -177,7 +177,8 @@ Proof.
   (held_invariant mode hash base gate ds jobs s reader pc Before Held)
   (proj1(proj2(proj2 Held)))(proj1(proj2(proj2(proj2 Held))))Tick Observe)
  as[After[Coherent[Reply[Value Control]]]].
- eapply G.selected_held_after;[reflexivity|exact After|reflexivity|exact Coherent|exact Reply|exact(proj2(proj2(proj2(proj2 Held))))].
+ refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ After
+   eq_refl Coherent Reply (proj2(proj2(proj2(proj2 Held))))). reflexivity.
 Qed.
 Lemma count_workers mode hash base gate ds jobs s ticker raw event next:
  Valid mode hash base gate ds jobs s->T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->
@@ -247,15 +248,16 @@ Proof.
    + intros observer Different;apply G.common_frame;reflexivity.
  - eapply updated_workers;[exact Before| |].
    + pose proof(G.task_at s actor _ At(workers mode hash base gate ds jobs s Before actor Nonzero))as Old.
-     change(G.HeldRead _ actor L.ReadyRead);split;[apply IR.selected|split;[exact(proj2 Old)|split;[exact I|split;[exact I|exact(proj1 Entry)]]]].
+     cbn [R.taskPC G.PCFit G.IdleFit];split;[apply IR.selected|split;[exact(proj2 Old)|split;[exact I|split;[exact I|exact(proj1 Entry)]]]].
    + intros observer Different;eapply G.entry_frame;[reflexivity|exact Different|reflexivity].
  - destruct(selected_read mode hash base gate ds jobs s actor birth timing low high pc Before Nonzero At)
    as[ReadBefore[Coherent[Retained Stop]]].
    destruct(I.held_read_one Packet hash base gate ds jobs actor _ _ Read ReadBefore Coherent Retained)
    as[ReadAfter[CoherentAfter RetainedAfter]].
    eapply updated_workers;[exact Before| |].
-   + change(G.HeldRead _ actor(L.phase Packet out)).
-     eapply G.selected_held_after;[reflexivity|exact ReadAfter|reflexivity|exact CoherentAfter|exact RetainedAfter|exact Stop].
+   + cbn [R.taskPC G.PCFit G.IdleFit].
+     refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
+       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
    + intros observer Different;eapply G.local_read_frame;[exact Read|exact NotPending|reflexivity|exact Different|reflexivity].
  - destruct(selected_read mode hash base gate ds jobs s actor birth timing low high L.PendingRead Before Nonzero At)
    as[ReadBefore[Coherent[Retained Stop]]].
@@ -263,8 +265,9 @@ Proof.
    destruct(I.held_read_one Packet hash base gate ds jobs actor _ _ Read ReadBefore Coherent Retained)
    as[ReadAfter[CoherentAfter RetainedAfter]].
    eapply updated_workers;[exact Before| |].
-   + change(G.HeldRead _ actor(L.ResumeRead value)).
-     eapply G.selected_held_after;[reflexivity|exact ReadAfter|reflexivity|exact CoherentAfter|exact RetainedAfter|exact Stop].
+   + cbn [R.taskPC G.PCFit G.IdleFit].
+     refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
+       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
    + intros observer Different;eapply G.resume_frame;[reflexivity|exact Different|reflexivity].
  - eapply count_workers;[exact Before|exact Tick|exact Observe].
  - eapply updated_workers;[exact Before| |].

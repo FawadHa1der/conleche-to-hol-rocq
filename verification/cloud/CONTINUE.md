@@ -76,9 +76,9 @@ After the promotion repairs the [twelfth run](evidence/agua-checker-reset-guards
 passed the recursive audit. The generated promote_n and pn_arm proofs
 assume successful invocation. Reset execution follows from readiness.
 Establishing those premises for reachable heaps remains open.
-The [worker shutdown build](evidence/main-stop-cleanup-v4/README.md)
-reached 1,723 of 1,738, including the repaired caller routing proof.
-Retry the explicit task-table type in the refined worker foundation.
+The [worker shutdown build](evidence/main-stop-cleanup-v5/README.md)
+reached 1,725 of 1,738. Both the refined worker foundation and queue core
+compiled. Retry the held-read proof for the two retained phases.
 The worker audit remains open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)

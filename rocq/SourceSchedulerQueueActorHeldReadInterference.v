@@ -260,8 +260,8 @@ Theorem refresh_retained reader q phase ticker raw event next:
  N.observe_count(X.raw Payload q)raw event=Some next->
  Retained reader(L.mkState Payload(X.refresh Payload q next)phase).
 Proof.
- intros Before Tick Observe;destruct phase;cbn[Retained L.phase L.runtime]in Before|-*;try exact I;
- eapply refresh_reply;[exact Tick|exact Observe|exact Before].
+ intros Before Tick Observe;destruct phase;cbn[Retained L.phase L.runtime]in Before|-*;try exact I.
+ all: (eapply refresh_reply;[exact Tick|exact Observe|exact Before]).
 Qed.
 
 Theorem held_read_one hash base gate ds jobs reader before after:

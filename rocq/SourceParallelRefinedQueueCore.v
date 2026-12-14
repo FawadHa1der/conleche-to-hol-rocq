@@ -138,9 +138,11 @@ Proof.
  - eapply queue_frame;[reflexivity|exact Before].
  - destruct(proj1(proj2 Entry))as[previous Returned].
    eapply entry with(actor:=actor)(answer:=previous);[exact Before|exact Returned|reflexivity].
- - eapply physical;[eapply L.actual;exact Read|exact Before].
  - eapply physical;[|exact Before].
-   eapply L.actual;eapply L.resume;[exact Pending|exact Reply].
+   exact (L.actual Packet actor hash base gate ds jobs _ _ Read).
+ - eapply physical;[|exact Before].
+   exact (L.actual Packet actor hash base gate ds jobs _ _
+     (L.resume Packet actor (R.queue s) value Pending Reply)).
  - eapply physical;[eapply X.count_tick;[exact Tick|exact Observe]|exact Before].
  - eapply idle with(operation:=IA.Wait)(actor:=actor)(answer:=Some 0);
    [exact Before|exact Returned|exact Inactive|exact Wait|reflexivity].

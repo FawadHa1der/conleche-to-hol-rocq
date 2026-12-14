@@ -202,7 +202,11 @@ Theorem unlock_rejoins s actor birth timing low high released:
  Some(task birth(Legacy(W.StopBegin timing low high))) /\
  W.workers(legacy_view(updated s actor(task birth(Legacy(W.StopBegin timing low high)))(mutex_common s released)))actor=
  Some(W.task birth(W.StopBegin timing low high)).
-Proof. split;[apply updated_same|apply view_task;apply updated_same]. Qed.
+Proof.
+ split;[apply updated_same|].
+ apply view_task with(t:=task birth(Legacy(W.StopBegin timing low high))).
+ apply updated_same.
+Qed.
 
 Section Resources.
 Variables(ds:list Declaration)(hash:Name->nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)(gate jobs:nat).
