@@ -141,6 +141,117 @@ SOURCE_EDITS = {
   REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option"]) THEN
   ASM_MESON_TAC[PAIR_EQ]);;''', 1),
         ]),
+    'Source_cached_leaf_refinement': (
+        'fe71a3cffcd3dc804e6a9fb73fb8c443fc4e85f59cd1ee5ec79100f8bbc5178c',
+        [
+            (br''',
+  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_INFER_PROJECTION] THEN
+  MP_TAC(ISPEC `getAppFn te` (cases "kexpr")) THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum"] THEN
+  (fun ((asl,w)as g)->
+   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="source_indexedFindProj" with _->false)w in
+   STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th) (ISPEC term(cases "option"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN;
+   SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";
+   SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN ASM_MESON_TAC[]);;''',
+             br''',
+  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_INFER_PROJECTION] THEN
+  MP_TAC(ISPEC `getAppFn te` (cases "kexpr")) THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum"] THEN
+  (fun ((asl,w)as g)->
+   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="source_indexedFindProj" with _->false)w in
+   STRUCT_CASES_TAC(ISPEC term(cases "option"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN;
+   SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";
+   SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN MESON_TAC[]);;''', 1),
+            (br''',
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`fe:source_indexed_env`;`sn:kname`;`i:num`;`pe:kexpr`;`te:kexpr`;
+    `st:source_cached_state`;`value:kexpr`;`next:source_cached_state`] SOURCE_CACHED_PROJECTION_RUN) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  UNDISCH_THEN `cn:kname=sn` SUBST_ALL_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_INFER_PROJECTION;SOURCE_GUARD;SOURCE_BIND_INR]);;''',
+             br''',
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`fe:source_indexed_env`;`sn:kname`;`i:num`;`pe:kexpr`;`te:kexpr`;
+    `st:source_cached_state`;`value:kexpr`;`next:source_cached_state`] SOURCE_CACHED_PROJECTION_RUN) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_INFER_PROJECTION;SOURCE_GUARD;SOURCE_BIND_INR]);;''', 1),
+            (br''',
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  UNDISCH_TAC `source_cachedUnfoldDefinition fe e st=INR(value,next)` THEN
+  REWRITE_TAC[SOURCE_CACHED_UNFOLD_DEFINITION;SOURCE_UNFOLD_DEFINITION;SOURCE_UNFOLD_HEAD] THEN
+  MP_TAC(ISPEC `getAppFn e`(cases "kexpr")) THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_HEAD] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
+  (fun ((asl,w)as g)->
+   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="Env_find" with _->false)w in
+   STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th) (ISPEC term(cases "option"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_FOUND] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
+  (fun ((asl,w)as g)->
+   let ci=find_term(fun t->is_var t && type_of t=`:constant_info`)w in
+   STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC ci(cases "constant_info"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_INFO] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_CACHED_BIND_RUN] THEN
+  REPEAT STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  FIRST_ASSUM(fun read -> MP_TAC(MATCH_MP SOURCE_CACHED_VALUE_AT_CORRECT
+    (CONJ (ASSUME `source_cachedOK mode env st`)
+      (CONJ (ASSUME `!name. source_indexedFind fe name=Env_find env name`) read)))) THEN
+  ASM_REWRITE_TAC[injectivity "option";injectivity "constant_info"] THEN
+  MESON_TAC[]);;''',
+             br''',
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  UNDISCH_TAC `source_cachedUnfoldDefinition fe e st=INR(value,next)` THEN
+  REWRITE_TAC[SOURCE_CACHED_UNFOLD_DEFINITION;SOURCE_UNFOLD_DEFINITION;SOURCE_UNFOLD_HEAD] THEN
+  MP_TAC(ISPEC `getAppFn e`(cases "kexpr")) THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_HEAD] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  (fun ((asl,w)as g)->
+   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="source_indexedFind" with _->false)w in
+   STRUCT_CASES_TAC(ISPEC term(cases "option"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_FOUND] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  (fun ((asl,w)as g)->
+   let ci=find_term(fun t->is_var t && type_of t=`:constant_info`)w in
+   STRUCT_CASES_TAC(ISPEC ci(cases "constant_info"))g) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_INFO] THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_CACHED_BIND_RUN] THEN
+  REPEAT STRIP_TAC THEN
+  ASM_MESON_TAC[SOURCE_CACHED_VALUE_AT_CORRECT;injectivity "option";injectivity "constant_info"]);;''', 1),
+        ]),
+    'Source_cached_spine_simulation': (
+        'ba1fa763765b1a011b89c5aa03a7c91d0e2a40d513ceb508d0139c3ab86785e0',
+        [
+            (br''',
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases "kexpr")) THEN
+  BOOL_CASES_TAC `full:bool` THEN
+  REWRITE_TAC[SOURCE_CACHED_INFER_SPINE;SOURCE_CACHED_SPINE_ARGUMENT;SOURCE_CACHED_BIND_RUN;
+    SOURCE_CACHED_INST_REV_RUN;SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN;
+    distinctness "kexpr";injectivity "kexpr"] THEN
+  REPEAT STRIP_TAC THEN
+  TRY(source_cached_bulk_step_match_tac THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN;
+      SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN])) THEN
+  ASM_MESON_TAC[]);;''',
+             br''',
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_CACHED_INFER_SPINE;SOURCE_CACHED_INST_REV;SOURCE_CACHED_BIND;
+    SOURCE_CACHED_PURE;SOURCE_BIND_INR;FST;SND;distinctness "kexpr";injectivity "kexpr"] THEN
+  REWRITE_TAC[GSYM SOURCE_CACHED_BIND;GSYM SOURCE_CACHED_SPINE_ARGUMENT;SOURCE_CACHED_BIND_RUN] THEN
+  REPEAT STRIP_TAC THEN
+  TRY(ASM_MESON_TAC[SOURCE_CACHED_SPINE_ARGUMENT;SOURCE_CACHED_BIND_RUN;
+    SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN]) THEN
+  source_cached_bulk_step_match_tac THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN]) THEN
+  ASM_MESON_TAC[SOURCE_CACHED_SPINE_ARGUMENT;SOURCE_CACHED_BIND_RUN;
+    SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN]);;''', 1),
+        ]),
     'Source_indexed_worker_twins': (
         'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
         [

@@ -78,8 +78,9 @@ cover prerequisites beyond row 110. The [fourth run](evidence/hol-linux-knot-65-
 passed row 69 and was stopped manually during a costly search in row 70.
 The five selected memo-lane proofs, four row 73 proofs and both
 [row 88 cache updates](evidence/hol-memo-updates-trials-v1/README.md)
-passed in isolation. Retry 65–110 with the revised scripts. Combined
-registry and proof checks remain open.
+passed in isolation. The [leaf and spine trials](evidence/hol-leaf-spine-trials-v1/README.md)
+also passed after the lookup, unfolding and spine changes. Retry 65–110
+with the revised scripts. Combined registry and proof checks remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

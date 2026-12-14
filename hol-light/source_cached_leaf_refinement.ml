@@ -85,11 +85,11 @@ let SOURCE_CACHED_PROJECTION_RUN = prove
   ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum"] THEN
   (fun ((asl,w)as g)->
    let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="source_indexedFindProj" with _->false)w in
-   STRUCT_CASES_TAC(ISPEC term(cases "option"))g) THEN
+   STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th) (ISPEC term(cases "option"))g) THEN
   ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN;
    SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_THROW;distinctness "sum";
-   SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN MESON_TAC[]);;
+   SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_REQUIRE_RUN;SOURCE_CACHED_PURE_RUN] THEN ASM_MESON_TAC[]);;
 let SOURCE_CACHED_PROJECTION_CORRECT = prove
  (`!mode env fe sn i pe te st value next.
    source_cachedOK mode env st /\ (!cn field. source_indexedFindProj fe cn field=Env_findProj env cn field) /\
@@ -99,6 +99,7 @@ let SOURCE_CACHED_PROJECTION_CORRECT = prove
   MP_TAC(ISPECL [`fe:source_indexed_env`;`sn:kname`;`i:num`;`pe:kexpr`;`te:kexpr`;
     `st:source_cached_state`;`value:kexpr`;`next:source_cached_state`] SOURCE_CACHED_PROJECTION_RUN) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  UNDISCH_THEN `cn:kname=sn` SUBST_ALL_TAC THEN
   ASM_REWRITE_TAC[SOURCE_INFER_PROJECTION;SOURCE_GUARD;SOURCE_BIND_INR]);;
 let SOURCE_CACHED_UNFOLD_RUN = prove
  (`!mode env fe e st value next.
@@ -110,20 +111,25 @@ let SOURCE_CACHED_UNFOLD_RUN = prove
   REWRITE_TAC[SOURCE_CACHED_UNFOLD_DEFINITION;SOURCE_UNFOLD_DEFINITION;SOURCE_UNFOLD_HEAD] THEN
   MP_TAC(ISPEC `getAppFn e`(cases "kexpr")) THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_HEAD] THEN
-  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
   (fun ((asl,w)as g)->
-   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="source_indexedFind" with _->false)w in
-   STRUCT_CASES_TAC(ISPEC term(cases "option"))g) THEN
+   let term=find_term(fun t->try let f,_=strip_comb t in fst(dest_const f)="Env_find" with _->false)w in
+   STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th) (ISPEC term(cases "option"))g) THEN
   ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_FOUND] THEN
-  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
   (fun ((asl,w)as g)->
    let ci=find_term(fun t->is_var t && type_of t=`:constant_info`)w in
-   STRUCT_CASES_TAC(ISPEC ci(cases "constant_info"))g) THEN
+   STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC ci(cases "constant_info"))g) THEN
   ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_UNFOLD_INFO] THEN
-  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[]) THEN
+  TRY(STRIP_TAC THEN ASM_REWRITE_TAC[] THEN NO_TAC) THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_PURE_RUN;SOURCE_CACHED_BIND_RUN] THEN
   REPEAT STRIP_TAC THEN
-  ASM_MESON_TAC[SOURCE_CACHED_VALUE_AT_CORRECT;injectivity "option";injectivity "constant_info"]);;
+  ASM_REWRITE_TAC[] THEN
+  FIRST_ASSUM(fun read -> MP_TAC(MATCH_MP SOURCE_CACHED_VALUE_AT_CORRECT
+    (CONJ (ASSUME `source_cachedOK mode env st`)
+      (CONJ (ASSUME `!name. source_indexedFind fe name=Env_find env name`) read)))) THEN
+  ASM_REWRITE_TAC[injectivity "option";injectivity "constant_info"] THEN
+  MESON_TAC[]);;
 let source_cached_leaf_refinement_theorems=[
  "SOURCE_CACHED_INFER_CONST_CORRECT",SOURCE_CACHED_INFER_CONST_CORRECT;
  "SOURCE_CACHED_INFER_FVAR_CORRECT",SOURCE_CACHED_INFER_FVAR_CORRECT;
