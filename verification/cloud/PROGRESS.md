@@ -17,10 +17,11 @@ Three further recursive checks passed. The closures overlap.
 | [Allocating name slice](evidence/agua-name-slice-v3/README.md) | 202 | Tier-zero words, explicit code bindings |
 | [Generated checker bindings](evidence/agua-checker-strings-slices-v1/README.md) | 800 | Typed persistent slice execution and conditional string promotion |
 
-The [stage 2 HOL run](evidence/hol-linux-stage2-single-v1/launch-tool-return.json)
-started in session 24156. All 36 source compiles, the link and object
-inspection passed. Check the existing replay result before continuing with
-stage 3. The expected 146 exports are pending actual replay and review.
+The first [stage 2 HOL replay](evidence/hol-linux-stage2-single-v1/README.md)
+reproduced the 342-module baseline exactly. All 36 source compiles, the link
+and object inspection passed. Proof search failed in Source_refinement_inference
+before the first new unit finished. All 146 new exports remain pending.
+Repair the proof, replay stage 2 and review the actual changes before stage 3.
 
 The next Rocq work covers worker shutdown and cleanup, the generated
 recursive name-promotion and reset bindings, the remaining slice guards,
