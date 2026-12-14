@@ -1,0 +1,49 @@
+{
+  "scope": "ELF and source agreement for the driver entry. Loading and hardware remain open.",
+  "full_port_complete": false,
+  "elf_sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+  "assembly_sha256": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf",
+  "literal_sha256": "ed0500e3f9b4e5d361428de03b06276a344e0ec234a509970e1142ec7237796a",
+  "image_bytes": 140,
+  "ca_start": 1675062,
+  "ca_start_a0": 1500514,
+  "call_offset": 50,
+  "displacement": -174603,
+  "successor_offset": 55,
+  "region_size_threshold": 6253472382992,
+  "scratch_offset": 6253472382976,
+  "assembly": [
+    "ca_start:",
+    "movq $6253472382992, %rax",
+    "cmpq %rax, %r9",
+    "jb ca_drv_decline",
+    "movq $6253472382976, %rax",
+    "addq %r8, %rax",
+    "movq %r15, (%rax)",
+    "popq %r11",
+    "movq %r11, 8(%rax)",
+    "movq %r8, %r15",
+    "movq $6253472382976, %r9",
+    "call ca_start_a0"
+  ],
+  "mode": {
+    "file_offset": 1496418,
+    "bytes": 38,
+    "sha256": "d026266cf9645091923d7447ce2234a732c358f1c6a34ddeff8837d812e1f426",
+    "ca_setup": 1675498,
+    "branch_displacements": [
+      174965,
+      174946
+    ],
+    "dynamic_relocations_inspected": 35,
+    "assembly": [
+      "ca_start_a0:",
+      "movq $6253472382976, %rax",
+      "cmpq %rax, %r9",
+      "jb ca_setup",
+      "movq $3, %rax",
+      "movq %rax, 42976(%r8)",
+      "jmp ca_setup"
+    ]
+  }
+}

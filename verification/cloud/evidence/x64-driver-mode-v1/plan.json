@@ -1,0 +1,154 @@
+{
+  "full_port_complete": false,
+  "module_count": 13,
+  "modules": {
+    "X64": {
+      "imports": [
+        "X64Words"
+      ],
+      "path": "rocq/X64.v",
+      "sha256": "cfa6d0144c13bd811c80d9de331865eec4004e1a5de79e57816ebdf77ad88c2d"
+    },
+    "X64Abi": {
+      "imports": [
+        "X64",
+        "X64Layout",
+        "X64Parse",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64Abi.v",
+      "sha256": "7f12a1a50fe382815df5d8b8058c372b74a8ec7c4ca568d20cb885abcafc339e"
+    },
+    "X64DeclineBytes": {
+      "imports": [
+        "X64",
+        "X64Abi",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64DeclineBytes.v",
+      "sha256": "2561ecbd08e81e07dbec2340d597db168d078917297345e9adbcfd87f0db399e"
+    },
+    "X64DeclineUnified": {
+      "imports": [
+        "X64",
+        "X64Abi",
+        "X64DeclineBytes",
+        "X64Words"
+      ],
+      "path": "rocq/X64DeclineUnified.v",
+      "sha256": "c8bfc30986a75abaafc11d7351b3957cd509a18f79003bf6937655e9fcbecc0d"
+    },
+    "X64DriverEntryBytes": {
+      "imports": [
+        "X64",
+        "X64Abi",
+        "X64DeclineBytes",
+        "X64DeclineUnified",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64DriverEntryBytes.v",
+      "sha256": "64e9c20462bfd86a41a28120ca0cfd04dd970af02395aa7045c9376b9809b686"
+    },
+    "X64DriverEntryCases": {
+      "imports": [
+        "X64",
+        "X64Abi",
+        "X64DeclineBytes",
+        "X64DeclineUnified",
+        "X64DriverEntryBytes",
+        "X64Words"
+      ],
+      "path": "rocq/X64DriverEntryCases.v",
+      "sha256": "c3419c34132fc76cd02e6d785f05c67aed5c5f855f3dca9748369c2411a4faa9"
+    },
+    "X64DriverModeBytes": {
+      "imports": [
+        "X64",
+        "X64Abi",
+        "X64DeclineBytes",
+        "X64DeclineUnified",
+        "X64DriverEntryBytes",
+        "X64Memory",
+        "X64MemoryFrames",
+        "X64Proofs",
+        "X64Words"
+      ],
+      "path": "rocq/X64DriverModeBytes.v",
+      "sha256": "f333828d263fc99d31cb03024eba4cc3b9218d277fd92a077a67614bd98d14c2"
+    },
+    "X64Layout": {
+      "imports": [
+        "X64",
+        "X64Parse",
+        "X64Words"
+      ],
+      "path": "rocq/X64Layout.v",
+      "sha256": "50e2d708e1c7d04577d21acdbf6c879a4c84f3d37208d7412d239e4a108a9ff5"
+    },
+    "X64Memory": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Memory.v",
+      "sha256": "6b8a6b521c1988600ab81c28d5d5353b2acaec7824945876c752587c92f06ced"
+    },
+    "X64MemoryFrames": {
+      "imports": [
+        "X64",
+        "X64Memory",
+        "X64Words"
+      ],
+      "path": "rocq/X64MemoryFrames.v",
+      "sha256": "d5d2e164dd0af4ae55cd695dee328a7f1f5ff63b4708845c94d4383f699797f2"
+    },
+    "X64Parse": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Parse.v",
+      "sha256": "b9050cb51c0aaa8061193e8c5c35092bb1aec1f373f2d2ad112ff0cd691c29a0"
+    },
+    "X64Proofs": {
+      "imports": [
+        "X64",
+        "X64Words"
+      ],
+      "path": "rocq/X64Proofs.v",
+      "sha256": "1085507512a7f9ba83de388e154aa039ee1224517d964f219986a619a351cefd"
+    },
+    "X64Words": {
+      "imports": [],
+      "path": "rocq/X64Words.v",
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d"
+    }
+  },
+  "order": [
+    "X64Words",
+    "X64",
+    "X64Parse",
+    "X64Layout",
+    "X64Proofs",
+    "X64Abi",
+    "X64DeclineBytes",
+    "X64DeclineUnified",
+    "X64Memory",
+    "X64MemoryFrames",
+    "X64DriverEntryBytes",
+    "X64DriverEntryCases",
+    "X64DriverModeBytes"
+  ],
+  "proof_acceptance": false,
+  "schema": 1,
+  "scope": "provisional source dependency analysis; confirm with coqdep",
+  "targets": [
+    "X64DriverEntryCases",
+    "X64DriverModeBytes"
+  ]
+}
