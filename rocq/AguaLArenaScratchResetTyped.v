@@ -26,7 +26,7 @@ Record ScratchResetTypedPost hashes st rank before final : Prop := {
   scratch_typed_slices:NameStringSlices(heap final);
   scratch_typed_persistent:forall h,persistent h=true ->
     nDenote(nDropScratch st)h=nDenote st h;
-  scratch_typed_readback:forall h,persistent h=true ->
+  scratch_typed_readback:forall h : handle NameKind, persistent h=true ->
     denoteMemorySyntaxName(heap final)(Datatypes.S(nNodeCount(nDropScratch st)))(encode h)=
     denoteMemorySyntaxName(heap before)(Datatypes.S(nNodeCount st))(encode h)
 }.

@@ -7,8 +7,8 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory
 Import ListNotations X64Words AguaL AguaLArenaMemory
   AguaLArenaScratchResetCode AguaLArenaScratchResetMemory AguaLArenaScratchResetFrame
   AguaLArenaScratchResetInvoke.
-Open Scope Z_scope.
 Open Scope string_scope.
+Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLArenaScratchResetEpoch.
 Lemma scratch_zero_ctl_read controls m index :

@@ -8,7 +8,7 @@ Import ListNotations X64Words X64CompilerBin AguaL AguaLArenaMemory
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLArenaScratchResetTail.
-Local Opaque U W add sub scratchFinishTop scratchTop.
+Local Opaque U W add sub.
 Lemma scratch_zero_ctl_run p k controls tail s r t :
   step p k(scratchZeroCtl controls tail)s=Ok(r,t) ->
   step p k tail(setHeap s(scratchZeroCtlMemory controls(heap s)))=Ok(r,t).
@@ -43,6 +43,7 @@ Proof.
     now rewrite(scratch_load_value _ _ _ _ Top).
 Qed.
 
+Local Opaque scratchFinishTop.
 Theorem scratch_top_success p k s r t :
   step p k scratchTop s=Ok(r,t) ->
   r=Returned[W 0] /\ heap t=scratchTopMemory(heap s)(locals s 0).
@@ -50,10 +51,10 @@ Proof.
   intro Run;unfold scratchTop in Run.
   cbn[step evalE bind]in Run.
   destruct(ld64(heap s)(tier0 1)(W 0))as[top|error]eqn:Top;
-    cbn[bind step evalC evalE evalCmp setLoc locals heap]in Run;[|discriminate].
+    cbn[bind step evalC evalE evalCmp setLoc locals heap Nat.eqb]in Run;[|discriminate].
   pose proof(scratch_load_value _ _ _ _ Top)as Value.
   destruct(eqb(evalBin BShr top(W 40))(W 0))eqn:Save.
-  - cbn[step evalE bind setLoc heap locals]in Run.
+  - cbn[step evalE bind setLoc heap locals Nat.eqb]in Run.
     destruct(bound(W 0)(words(heap s)(tier0 62)))eqn:Room;
       cbn[bind]in Run;[|discriminate].
     destruct(scratch_finish_top_success p k _ r t Run)as[Signal Memory].
@@ -65,21 +66,25 @@ Proof.
     rewrite Value,Save;exact Memory.
 Qed.
 
+Local Opaque scratchTop scratchCounts.
 Theorem scratch_tail_success p k s r t :
   step p k scratchTail s=Ok(r,t) ->
   r=Returned[W 0] /\ heap t=scratchTailMemory(heap s)(locals s 0).
 Proof.
-  intro Run;unfold scratchTail in Run;cbn[step evalE bind]in Run.
+  unfold scratchTail,scratchTailMemory,scratchMemoryA.
+  generalize scratchCounts as controls; intros controls Run.
+  cbn[step evalE bind]in Run.
   destruct(ld64(heap s)(tier0 1)(W 62))as[base|error]eqn:Base;
-    cbn[bind step evalE evalBin setLoc heap locals]in Run;[|discriminate].
+    cbn[bind step evalE evalBin setLoc heap locals Nat.eqb]in Run;[|discriminate].
   destruct(bound(W 62)(words(heap s)(tier0 1)))eqn:Epoch;
-    cbn[bind step evalE setLoc setHeap heap locals]in Run;[|discriminate].
+    cbn[bind step evalE setLoc setHeap heap locals Nat.eqb]in Run;[|discriminate].
   destruct(bound(W 1)(words(set64(heap s)(tier0 1)(W 62)
     (add base scratchEpochStep))(tier0 1)))eqn:Flag;
     cbn[bind]in Run;[|discriminate].
   apply scratch_zero_ctl_run in Run.
   destruct(scratch_top_success p k _ r t Run)as[Signal Memory].
-  split;[exact Signal|];unfold scratchTailMemory,scratchMemoryA.
+  split;[exact Signal|].
+  cbn[setHeap setLoc locals heap Nat.eqb]in Memory.
   rewrite(scratch_load_value _ _ _ _ Base);exact Memory.
 Qed.
 End AguaLArenaScratchResetTail.

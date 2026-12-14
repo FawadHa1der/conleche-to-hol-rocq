@@ -54,11 +54,11 @@ Proof.
   revert m;induction arrays as[|sa rest IH];intros m Distinct Member;[contradiction|].
   inversion Distinct as[|head tail Outside TailDistinct];subst.
   destruct(Nat.eq_dec selected sa)as[Same|Different].
-  - subst selected;cbn[scratchVacList].
+  - subst selected;rewrite scratch_vac_list_step.
     apply(proj2(proj2(proj2(scratch_vac_list_frame rest(scratchVacMemory sa m))))).
     intros other Other Same;apply(f_equal arr)in Same;cbn[tierA arr]in Same.
     apply Outside;now rewrite Same.
-  - cbn[scratchVacList];rewrite IH by (try exact TailDistinct;destruct Member;congruence).
+  - rewrite scratch_vac_list_step;rewrite IH by (try exact TailDistinct;destruct Member;congruence).
     apply scratch_vac_array_congruent,scratch_vac_other_array;exact Different.
 Qed.
 Lemma scratch_slots_distinct : NoDup scratchSlots.

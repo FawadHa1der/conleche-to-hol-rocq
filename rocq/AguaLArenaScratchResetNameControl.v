@@ -38,7 +38,7 @@ Theorem scratch_reset_name_scratch_count m f c : ResetNameConstructor c ->
   bound(W 62)(words m(tier0 1))=true ->
   count(constructorSchema c)(scratchResetMemory m f)(W 1)=W 0.
 Proof.
-  intros Selected Ctl;destruct Selected as[->|[->|->]];unfold count.
+  intros Selected Ctl;destruct Selected as [ -> | [ -> | -> ] ];unfold count.
   - change(readWord(scratchResetMemory m f)(tier0 1)(W 35)=W 0).
     apply scratch_reset_control_zero;[unfold scratchCounts;repeat(first[left;reflexivity|right])|lia|exact Ctl].
   - change(readWord(scratchResetMemory m f)(tier0 1)(W 37)=W 0).
@@ -52,7 +52,7 @@ Proof.
   intro Ctl;unfold scratchResetMemory,scratchTailMemory.
   rewrite scratch_top_other_control by (vm_compute;discriminate).
   unfold scratchMemoryA;rewrite scratch_zero_ctl_read by
-    (unfold scratchCounts;repeat constructor;vm_compute;discriminate).
+    (apply scratch_counts_apart; vm_compute; reflexivity).
   assert(Room:bound(W 1)(words(set64(scratchPreMemory m)(tier0 1)(W 62)
     (add(readWord(scratchPreMemory m)(tier0 1)(W 62))scratchEpochStep))(tier0 1))=true).
   { unfold bound;rewrite size_set64,scratch_pre_sizes.

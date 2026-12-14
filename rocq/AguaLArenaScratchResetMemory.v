@@ -20,10 +20,18 @@ Definition scratchVacMemory sa m :=
   scratchZeroMemory sa
     (Z.to_nat (U (evalBin BShr (slotCount sa m (W 1)) (W 2))))
     (W 1) (slotStart sa m (W 1)) m.
-Fixpoint scratchVacList arrays m := match arrays with
+(* Keep the fold equations independent of computing a concrete loop count. *)
+Fixpoint scratchFold (vacate : nat -> mem -> mem) arrays m := match arrays with
   | [] => m
-  | sa :: rest => scratchVacList rest (scratchVacMemory sa m)
+  | sa :: rest => scratchFold vacate rest (vacate sa m)
   end.
+Definition scratchVacList := scratchFold scratchVacMemory.
+Lemma scratch_fold_step vacate sa rest m :
+  scratchFold vacate (sa::rest) m=scratchFold vacate rest (vacate sa m).
+Proof. reflexivity. Qed.
+Lemma scratch_vac_list_step sa rest m :
+  scratchVacList (sa::rest) m=scratchVacList rest (scratchVacMemory sa m).
+Proof. exact (scratch_fold_step scratchVacMemory sa rest m). Qed.
 Definition scratchPreMemory m :=
   if U scratchLimit <=? U (readWord m (tier0 1) (W 62)) then
     set64 (scratchVacList scratchSlots m) (tier0 1) (W 62) (W 0)

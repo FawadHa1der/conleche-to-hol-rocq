@@ -39,7 +39,8 @@ Proof.
     assert(Index:poolIndex(poolTop m)=poolTop m).
     { apply U_injective;rewrite pool_index_unsigned;apply Z.mod_small;
         pose proof(U_range(poolTop m));lia. }
-    rewrite Low,Index in Room;split;[exact Room|exact Small].
+    rewrite Low,Index in Room;unfold tierA in Room;rewrite zero_unsigned in Room.
+    split;[exact Room|exact Small].
   - assert(High:1099511627776<=U(poolTop m)).
     { destruct(Z_lt_ge_dec(U(poolTop m))1099511627776)as[Small|Large];[|lia].
       pose proof(proj2(scratch_pool_low_iff(poolTop m))Small)as Contradiction;
@@ -62,7 +63,6 @@ Proof.
   specialize(Persistent eq_refl);destruct Lifetime as[OldLow|[Scratch|Saved]];lia.
 Qed.
 
-Local Opaque scratchFinishTop.
 Lemma scratch_finish_zero_pt0_room p k s r t : locals s 0=W 0 ->
   step p k scratchFinishTop s=Ok(r,t) -> bound(W 0)(words(heap s)(tier0 62))=true.
 Proof.
@@ -71,18 +71,19 @@ Proof.
   cbn[negb step evalE bind]in Run.
   destruct(ld64(heap s)(tier0 62)(W 0))as[top|error]eqn:Read;
     cbn[bind]in Run;[|discriminate].
-  unfold bound;apply Z.ltb_lt;exact(ld64_bound Read).
+  unfold bound;apply Z.ltb_lt;exact(@ld64_bound _ _ _ _ Read).
 Qed.
+Local Opaque scratchFinishTop.
 Theorem scratch_top_zero_pt0_room p k s r t : locals s 0=W 0 ->
   step p k scratchTop s=Ok(r,t) -> bound(W 0)(words(heap s)(tier0 62))=true.
 Proof.
   intros Flag Run;unfold scratchTop in Run;cbn[step evalE bind]in Run.
   destruct(ld64(heap s)(tier0 1)(W 0))as[top|error]eqn:Read;
-    cbn[bind step evalC evalE evalCmp setLoc heap locals]in Run;[|discriminate].
+    cbn[bind step evalC evalE evalCmp setLoc heap locals Nat.eqb]in Run;[|discriminate].
   destruct(eqb(evalBin BShr top(W 40))(W 0))eqn:Save.
-  - cbn[step evalE bind setLoc heap locals]in Run.
+  - cbn[step evalE bind setLoc heap locals Nat.eqb]in Run.
     destruct(bound(W 0)(words(heap s)(tier0 62)))eqn:Room;
-      cbn[bind]in Run;[exact Room|discriminate].
+      cbn[bind]in Run;[reflexivity|discriminate].
   - cbn[step bind]in Run.
     exact(scratch_finish_zero_pt0_room p k(setLoc s 2 top)r t Flag Run).
 Qed.
@@ -137,8 +138,8 @@ Theorem pool_ok_does_not_supply_PT0_room :
 Proof.
   split.
   - apply pool_zero.
-    + unfold PoolSmall,poolWithoutPT0;vm_compute;split;lia.
-    + vm_compute;lia.
+    + unfold PoolSmall,poolWithoutPT0;vm_compute;split;reflexivity.
+    + vm_compute;reflexivity.
     + reflexivity.
   - reflexivity.
 Qed.

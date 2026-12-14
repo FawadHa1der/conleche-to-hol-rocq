@@ -20,7 +20,7 @@ Lemma name_records_outside_reset c : ResetNameConstructor c ->
   recordArray(constructorSchema c)<>62%nat /\
   ~In(recordArray(constructorSchema c))scratchSlots.
 Proof.
-  intros[->|[->|->]];unfold scratchSlots;cbn[constructorSchema recordArray];
+  intros [ -> | [ -> | -> ] ]; unfold scratchSlots; cbn [constructorSchema recordArray In];
     intuition discriminate.
 Qed.
 Theorem scratch_reset_name_record_array m f c tier : ResetNameConstructor c ->
@@ -62,8 +62,8 @@ Theorem scratch_reset_persistent_name_slots m f c : ResetNameConstructor c ->
   words m(tier0(slotArray(constructorSchema c))).
 Proof.
   intro Selected;apply(proj2(proj2(proj2(scratch_reset_frame m f)))).
-  - destruct Selected as[->|[->|->]];discriminate.
-  - destruct Selected as[->|[->|->]];discriminate.
+  - destruct Selected as [ -> | [ -> | -> ] ];discriminate.
+  - destruct Selected as [ -> | [ -> | -> ] ];discriminate.
   - intros sa Member;change(Tiered(slotArray(constructorSchema c))false<>Tiered sa true);discriminate.
 Qed.
 Lemma scratch_reset_other_control m f index :
@@ -84,13 +84,21 @@ Proof.
   all:rewrite read_word_set64_index by exact Epoch.
   all:unfold readWord;rewrite scratch_vac_ctl;reflexivity.
 Qed.
+Lemma scratch_counts_apart index :
+  forallb (fun k => negb (eqb (W k) index)) scratchCounts = true ->
+  Forall (fun k => W k <> index) scratchCounts.
+Proof.
+  intros Tests. apply Forall_forall. intros k Member Same.
+  apply forallb_forall with (x:=k) in Tests; [|exact Member].
+  rewrite Same, eqb_refl in Tests. discriminate.
+Qed.
 Theorem scratch_reset_persistent_name_count m f c : ResetNameConstructor c ->
   count(constructorSchema c)(scratchResetMemory m f)(W 0)=count(constructorSchema c)m(W 0).
 Proof.
   intro Selected;unfold count;rewrite add_zero.
-  destruct Selected as[->|[->|->]];cbn[constructorSchema countAddress];
-    apply scratch_reset_other_control;try(vm_compute;discriminate);
-    unfold scratchCounts;repeat constructor;vm_compute;discriminate.
+  destruct Selected as [ -> | [ -> | -> ] ].
+  all: cbn [constructorSchema countAddress]; apply scratch_reset_other_control;
+    [discriminate|discriminate|discriminate|apply scratch_counts_apart; vm_compute; reflexivity].
 Qed.
 Theorem scratch_reset_string_record m f tier index key :
   NameStringRecord(scratchResetMemory m f)tier index key <-> NameStringRecord m tier index key.

@@ -9,8 +9,8 @@ Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState
   AguaLArenaMemory AguaLArenaSlots AguaLArenaPool AguaLArenaScratchResetCode
   AguaLArenaScratchResetMemory AguaLArenaScratchResetFrame AguaLArenaScratchResetTail
   AguaLArenaScratchResetInvoke AguaLArenaScratchResetEpoch AguaLArenaScratchResetPoolLaws.
-Open Scope Z_scope.
 Open Scope string_scope.
+Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLArenaScratchResetPoolAccess.
 Lemma scratch_pre_sizes m a :
@@ -75,25 +75,27 @@ Proof.
   rewrite zero_unsigned;lia.
 Qed.
 
-Local Opaque U W add sub scratchTop scratchTail.
+Local Opaque U W add sub scratchTop scratchCounts.
 Theorem scratch_tail_zero_pt0_room p k s r t : locals s 0=W 0 ->
   step p k scratchTail s=Ok(r,t) -> bound(W 0)(words(heap s)(tier0 62))=true.
 Proof.
-  intros ParameterZero Run;unfold scratchTail in Run;cbn[step evalE bind]in Run.
+  unfold scratchTail;generalize scratchCounts as controls.
+  intros controls ParameterZero Run;cbn[step evalE bind]in Run.
   destruct(ld64(heap s)(tier0 1)(W 62))as[base|error]eqn:Base;
-    cbn[bind step evalE evalBin setLoc heap locals]in Run;[|discriminate].
+    cbn[bind step evalE evalBin setLoc heap locals Nat.eqb]in Run;[|discriminate].
   destruct(bound(W 62)(words(heap s)(tier0 1)))eqn:Epoch;
-    cbn[bind step evalE setLoc setHeap heap locals]in Run;[|discriminate].
+    cbn[bind step evalE setLoc setHeap heap locals Nat.eqb]in Run;[|discriminate].
   destruct(bound(W 1)(words(set64(heap s)(tier0 1)(W 62)
     (add base scratchEpochStep))(tier0 1)))eqn:Flag;
     cbn[bind]in Run;[|discriminate].
   apply scratch_zero_ctl_run in Run.
-  pose proof(scratch_top_zero_pt0_room p k _ r t
-    ltac:(cbn[setHeap setLoc locals];exact ParameterZero) Run)as Room.
+  apply scratch_top_zero_pt0_room in Run;
+    [rename Run into Room|cbn[setHeap setLoc locals Nat.eqb];exact ParameterZero].
   cbn[setHeap setLoc heap]in Room.
   unfold bound in Room |- *.
-  rewrite(proj1(scratch_zero_ctl_frame scratchCounts _)),!size_set64 in Room;exact Room.
+  rewrite(proj1(scratch_zero_ctl_frame controls _)),!size_set64 in Room;exact Room.
 Qed.
+Local Opaque scratchHead scratchTail.
 Theorem scratch_reset_zero_pt0_room p fuel s values final :
   lookup p "scratch_reset"=Some exactScratchReset ->
   invoke p(exec p fuel)"scratch_reset"[W 0]s=Ok(values,final) ->

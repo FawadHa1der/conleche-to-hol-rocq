@@ -51,7 +51,7 @@ Proof.
  unfold namePromotionMemoWords;destruct(U key<?hmodulus)eqn:Fit;[|discriminate].
  destruct(memo(decode key))as[result|]eqn:Hit;cbn[option_map];[|discriminate].
  intro Same;injection Same as Value;split;[apply Z.ltb_lt;exact Fit|].
- exists result;split;[exact Hit|symmetry;exact Value].
+ exists result;split;[reflexivity|symmetry;exact Value].
 Qed.
 Theorem name_memo_words_empty key : namePromotionMemoWords namePromotionMemoEmpty key=None.
 Proof. unfold namePromotionMemoWords,namePromotionMemoEmpty;destruct(U key<?hmodulus);reflexivity. Qed.

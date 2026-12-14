@@ -5,6 +5,7 @@ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
   AguaLArenaNameStores AguaLArenaNameMemorySyntax AguaLArenaNameStringSlices AguaLArenaPool
   AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameDenotation
+  AguaLArenaTypedNameRank
   AguaLArenaTypedNamePromotionWF AguaLArenaTypedNameStringBytes
   AguaLArenaTypedNamePromotionExtension AguaLArenaTypedNamePromotionChecked
   AguaLArenaTypedNamePromotionSuccess AguaLArenaNamePromotionActualContext
@@ -13,6 +14,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaHandle
 Import ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaHandle
   AguaLArenaNameStores AguaLArenaNameMemorySyntax AguaLArenaNameStringSlices AguaLArenaPool
   AguaLArenaTypedNameLevelStore AguaLArenaTypedNameProjection AguaLArenaTypedNameDenotation
+  AguaLArenaTypedNameRank
   AguaLArenaTypedNamePromotionWF AguaLArenaTypedNameStringBytes
   AguaLArenaTypedNamePromotionExtension AguaLArenaTypedNamePromotionChecked
   AguaLArenaTypedNamePromotionSuccess AguaLArenaNamePromotionActualContext

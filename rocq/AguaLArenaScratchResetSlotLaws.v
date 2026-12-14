@@ -41,7 +41,8 @@ Proof.
   { rewrite add_unsigned,reset_epoch_step_unsigned,Z.mod_small;
       [reflexivity|pose proof(U_range base);unfold wordModulus;lia]. }
   unfold slotDecode;rewrite Raised.
-  rewrite(proj2(Z.leb_le _ _)ltac:(lia));reflexivity.
+  assert (Below : U value <= U base + 4294967296) by lia.
+  rewrite(proj2(Z.leb_le _ _) Below);reflexivity.
 Qed.
 Lemma scratch_slot_base_one m : slotBase m(W 1)=readWord m(tier0 1)(W 62).
 Proof.
@@ -78,7 +79,7 @@ Proof.
     (Z.to_nat(U(evalBin BShr(slotCount(slotArray schema)m(W 1))(W 2))))
     (W 1)(slotStart(slotArray schema)m(W 1))m)as Range.
   unfold slotStart in Range;rewrite Start,Count,Cover in Range.
-  apply Range;[unfold wordModulus;lia|exact Room].
+  apply Range;[unfold wordModulus;lia|lia].
 Qed.
 Theorem name_store_scratch_layout graph m c : NameStores graph m -> ResetNameConstructor c ->
   TierLayout(constructorSchema c)m(W 1).
@@ -88,7 +89,7 @@ Proof.
   destruct Anon as[_[_[_[_[AP AS]]]]].
   destruct Str as[_[_[_[_[SP SS]]]]].
   destruct Num as[_[_[_[_[NP NS]]]]].
-  destruct Selected as[->|[->|->]];assumption.
+  destruct Selected as [ -> | [ -> | -> ] ];assumption.
 Qed.
 Lemma tier_slot_bound_capacity A D k schema eq R hash key m tier tb :
   TierRelation A D k schema eq R hash key m tier tb ->
@@ -107,7 +108,7 @@ Proof.
   destruct Anon as[_[_[_[AS _]]]].
   destruct Str as[_[_[_[SS _]]]].
   destruct Num as[_[_[_[NS _]]]].
-  destruct Selected as[->|[->|->]];intros j Index;
+  destruct Selected as [ -> | [ -> | -> ] ];intros j Index;
     [exact(tier_slot_bound_capacity _ _ _ _ _ _ _ _ _ _ _ AS j Index)|
      exact(tier_slot_bound_capacity _ _ _ _ _ _ _ _ _ _ _ SS j Index)|
      exact(tier_slot_bound_capacity _ _ _ _ _ _ _ _ _ _ _ NS j Index)].

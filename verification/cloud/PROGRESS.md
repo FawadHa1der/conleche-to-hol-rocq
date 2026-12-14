@@ -40,8 +40,12 @@ and 19 declaration bodies matched. Three axioms and 34 rewrites remain
 unchanged. The [recursive promise plan](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 has 1,353 sources beyond this prefix, including 13 target modules.
 
-The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
-stopped in the vacate proof after 715 compiles and verified reuses.
+The 1,019-module reset and guard work reached
+[721](evidence/agua-checker-reset-guards-v3/README.md),
+[722](evidence/agua-checker-reset-guards-v4/README.md) and
+[763 modules](evidence/agua-checker-reset-guards-v5/README.md) across
+successive attempts. The latest failure was a rewritten memo lookup.
+The typed reset passed isolated compiler trials. Its recursive audit is open.
 The [worker run](evidence/main-stop-cleanup-v1/README.md) compiled through
 module 1,714 of 1,738 and stopped on a rewrite. Its
 [retry](evidence/main-stop-cleanup-v2/README.md) stopped at memory admission.

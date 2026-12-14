@@ -45,11 +45,11 @@ Theorem scratch_vac_block p fuel sa s r t :
 Proof.
   intro Run; destruct fuel as [|fuel]; [discriminate|].
   change (step p (exec p fuel) (scratchVacB sa) s=Ok(r,t)) in Run.
-  cbn [scratchVacB step evalE bind setLoc heap locals] in Run.
+  cbn [scratchVacB step evalE bind setLoc heap locals Nat.eqb] in Run.
   destruct (ld64 (heap s) (tierA sa (W 1)) (W 1)) as [offset|error] eqn:Offset;
-    cbn [bind evalBin setLoc heap locals] in Run; [|discriminate].
+    cbn [bind evalBin setLoc heap locals Nat.eqb] in Run; [|discriminate].
   destruct (ld64 (heap s) (tierA sa (W 1)) (W 0)) as [header|error] eqn:Header;
-    cbn [bind evalBin setLoc heap locals] in Run; [|discriminate].
+    cbn [bind evalBin setLoc heap locals Nat.eqb] in Run; [|discriminate].
   set (ready := setLoc (setLoc (setLoc s 0 (W 1)) 7 (add offset (W 2)))
     8 (evalBin BShr (add header (W 8)) (W 2))).
   change (exec p (Datatypes.S fuel) (growZeroLoop sa) ready=Ok(r,t)) in Run.
@@ -77,6 +77,7 @@ Proof.
     rewrite Locals; exact ParamFrame.
 Qed.
 
+Local Opaque scratchVacB scratchVacMemory.
 Theorem scratch_vac_all p fuel arrays s r t :
   step p (exec p fuel) (mapS Datatypes.S (scratchVacS arrays)) s=Ok(r,t) ->
   r=Normal /\ heap t=scratchVacList arrays (heap s) /\ locals t 0=locals s 0.
@@ -86,13 +87,12 @@ Proof.
   - cbn [scratchVacS mapS step] in Run.
     destruct (step p (exec p fuel) (mapS Datatypes.S (scratchVacB sa)) s)
       as [[signal mid]|error] eqn:Block; cbn [bind] in Run; [|discriminate].
-    change (exec p (Datatypes.S fuel) (mapS Datatypes.S (scratchVacB sa)) s=
-      Ok(signal,mid)) in Block.
+    rewrite <- exec_unroll in Block.
     destruct (scratch_shifted_vac_block p (Datatypes.S fuel) sa s signal mid Block)
       as [Signal [Memory ParamFrame]]; subst signal.
     destruct (IH mid r t Run) as [Signal [Tail Frame]].
     split; [exact Signal|]; split.
-    + cbn [scratchVacList]; now rewrite Tail,Memory.
+    + now rewrite scratch_vac_list_step,Tail,Memory.
     + now rewrite Frame,ParamFrame.
 Qed.
 End AguaLArenaScratchResetVacate.
