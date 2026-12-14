@@ -1,0 +1,74 @@
+(* Check named original source bindings after all selected units have run. *)
+open Hol_fast
+
+let encode tm = Native_foundation_export_audit.native_export_hex
+  (Native_foundation_export_audit.native_export_term tm)
+
+(* Reparse a recursion with one free head, as at its original declaration.
+   Check reversibility before using the constant in its place. *)
+let recursive name head quote =
+  if is_hidden head then failwith ("hidden constant " ^ head);
+  let opened = Fun.protect ~finally:(fun () -> unhide_constant head)
+    (fun () -> hide_constant head; parse_term quote) in
+  if is_hidden head then failwith ("still hidden " ^ head);
+  match frees opened with
+  | [v] when fst (dest_var v) = head ->
+      let c = mk_mconst (head,type_of v) in
+      let closed = vsubst [c,v] opened in
+      if frees closed <> [] || not (aconv (subst [v,c] closed) opened)
+      then failwith ("non-reversible binding " ^ name);
+      Printf.printf "KNOT_HEAD\t%s\t%s\t%s\n%!" name head (encode opened);
+      closed
+  | _ -> failwith ("unexpected free head " ^ name)
+
+let generated ty =
+  let s = dest_vartype ty in
+  String.length s > 1 && s.[0] = '?' &&
+  String.for_all (fun c -> c >= '0' && c <= '9') (String.sub s 1 (String.length s - 1))
+
+let check kind name parsed th =
+  let actual = concl th in
+  let expected =
+    if aconv parsed actual then parsed else
+    match List.filter generated (type_vars_in_term parsed),
+          List.filter generated (type_vars_in_term actual) with
+    | [src], [dst] when src <> dst ->
+        let renamed = inst [dst,src] parsed in
+        if not (aconv parsed (inst [src,dst] renamed) && aconv renamed actual)
+        then failwith ("bad fresh type " ^ name);
+        Printf.printf "KNOT_RENAME\t%s\t%s\t%s\t%s\n%!" name
+          (dest_vartype src) (dest_vartype dst) (encode parsed);
+        renamed
+    | _ -> failwith ("unexpected conclusion " ^ name) in
+  if hyp th <> [] || frees actual <> [] || frees expected <> [] || not (aconv expected actual)
+  then failwith ("open or changed conclusion " ^ name);
+  Printf.printf "KNOT_%s\t%s\t%d\t%d\t%s\t%s\n%!" kind name
+    (List.length (hyp th)) (List.length (frees actual)) (encode expected) (encode actual)
+
+let expected_exports = [
+@@EXPECTED@@
+]
+let actual_exports = List.concat [
+@@ARRAYS@@
+]
+let declarations = [
+@@DECLARATIONS@@
+]
+let witnesses = [
+@@WITNESSES@@
+]
+
+let () =
+  if List.map fst actual_exports <> List.map fst expected_exports
+  then failwith "wrong export names or order";
+  List.iter2 (fun (name,th) (_,quote) ->
+    check "EXPORT" name (parse_term quote) th) actual_exports expected_exports;
+  List.iter (fun (name,head,quote,th) ->
+    let expected = if head <> "" then recursive name head quote else
+      let tm = parse_term quote in list_mk_forall (frees tm,tm) in
+    check "DECLARATION" name expected th) declarations;
+  List.iter (fun (name,th) ->
+    if hyp th <> [] || frees (concl th) <> [] then failwith ("open type witness " ^ name);
+    Printf.printf "KNOT_WITNESS\t%s\t%d\t%d\t%s\n%!" name
+      (List.length (hyp th)) (List.length (frees (concl th))) (encode (concl th))) witnesses;
+  print_endline "KNOT_COMPLETE"

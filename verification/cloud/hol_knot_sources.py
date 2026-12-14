@@ -1,0 +1,289 @@
+"""Select a contiguous, source-only part of the frozen HOL knot plan.
+
+The original descriptors give dependencies, not the missing compiler opens.
+Additional opens below are visibility candidates justified by actual ML names
+and recorded provider edges. Only a fresh compile and kernel replay can
+establish that they suffice. This module never loads or runs HOL.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT / 'verification/logs/hol-native-dynamic-knot-restoration-plan-v1.json'
+PLAN_SHA256 = 'aee92daa2b854e9c0c8f1218bd8cf7ea224ab9422ffe10e081ee3a03b3cdcdf5'
+PINS = {PLAN: PLAN_SHA256}
+
+IDENT = r"[A-Za-z_][A-Za-z_0-9']*"
+LITERAL = re.compile(r'\(\*.*?\*\)|"(?:\\.|[^"\\])*"|\x60[^\x60]*\x60', re.S)
+BINDING = re.compile(r'^(?:let|and)\s+(?:rec\s+)?\(?\s*(' + IDENT +
+                     r'(?:\s*,\s*' + IDENT + r')*)', re.M)
+QUOTED = re.compile(r'^let\s+(' + IDENT + r')\s*=\s*'
+                    r'(prove\s*\(|new_definition\b|new_recursive_definition\s+' +
+                    IDENT + r')\s*\x60([^\x60]+)\x60', re.M)
+DATATYPE = re.compile(r'^let\s+(' + IDENT + r')\s*,\s*(' + IDENT +
+                      r')\s*=\s*define_type\s*"([^"\\]+)"\s*;;', re.M)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def local(path):
+    # Retain the old absolute spelling in the plan, never read the old host.
+    relative = path.split('/port/')[-1]
+    require(relative.startswith(('hol-light/', 'verification/logs/')) and
+            '..' not in Path(relative).parts, 'unrecognized source path ' + path)
+    return ROOT / relative
+
+
+def read(path, digest, inputs):
+    data = path.read_bytes()
+    require(hashlib.sha256(data).hexdigest() == digest, f'changed source input {path}')
+    require(inputs.setdefault(str(path), digest) == digest, f'conflicting pin {path}')
+    return data
+
+
+def catalogs(plan, inputs):
+    """Use the pinned provider order plus its addenda and the knot source pins."""
+    providers = {}
+    for pin in plan['source_provider_catalog_pins']:
+        catalog = json.loads(read(local(pin['path']), pin['sha256'], inputs))
+        key = ('ordered_source_providers' if 'ordered_source_providers' in catalog
+               else 'ordered_additional_providers')
+        for entry in catalog[key]:
+            unit = entry['module']
+            require(unit not in providers, 'ambiguous provider ' + unit)
+            providers[unit] = (local(entry['path']), entry['sha256'], entry['opens'])
+    for row in plan['ordered_units']:
+        unit = row['unit']
+        pin = (local(row['host_source']), row['host_source_sha256'],
+               row['dependencies']['current_source_open_order'])
+        require(providers.setdefault(unit, pin) == pin, 'conflicting source or opens ' + unit)
+    return providers
+
+
+def source_text(data, unit):
+    # Keep quotations byte-exact. Mask ML comments and both kinds of literal
+    # when identifying ML dependencies. Unsupported layouts must be reviewed.
+    text = data.decode('utf-8')
+    plain = LITERAL.sub(' ', text)
+    require(not any(k in plain for k in ('(*', '*)', '"', '\x60')),
+            'unrecognized comment or quotation in ' + unit)
+    clean = LITERAL.sub(lambda m: ' ' if m[0].startswith('(*') else m[0], text)
+    return clean, plain
+
+
+def ml_names(plain):
+    return Counter(name for group in BINDING.findall(plain)
+                   for name in re.split(r'\s*,\s*', group))
+
+
+def datatype(unit, induct, recursion, quote):
+    name, sep, rhs = quote.partition('=')
+    name = name.strip()
+    require(sep and re.fullmatch(IDENT, name) and induct == name + '_INDUCT'
+            and recursion == name + '_RECURSION', 'unexpected type binding in ' + unit)
+    constructors = []
+    for tag, part in enumerate(rhs.split('|')):
+        # Only simple nonrecursive sums / products. Preserve field types, including
+        # parentheses around function and product types, for the registration audit.
+        parts = []
+        depth = 0
+        start = 0
+        for i, ch in enumerate(part + ' '):
+            depth += (ch == '(') - (ch == ')')
+            require(depth >= 0, 'unbalanced type ' + name)
+            if ch.isspace() and depth == 0:
+                if i > start:
+                    parts.append(part[start:i])
+                start = i + 1
+        require(depth == 0 and parts and re.fullmatch(r'[A-Z]\w*', parts[0])
+                and not re.search(r'\b' + re.escape(name) + r'\b', part)
+                and all(re.fullmatch(r'\w+|\([\w#()\s>\-+]+\)', s) for s in parts[1:]),
+                'unsupported constructor in ' + name)
+        constructors.append({'name': parts[0], 'tag': tag, 'arity': len(parts) - 1,
+                             'fields': parts[1:]})
+    return {'unit': unit, 'name': name, 'arity': 0, 'quotation': quote,
+            'quotation_sha256': hashlib.sha256(quote.encode()).hexdigest(),
+            'constructors': constructors, 'witnesses': [unit + '.' + x for x in (induct, recursion)]}
+
+
+def bindings(row, source, plain):
+    unit = row['unit']
+    arrays = row['export_arrays']
+    names = ml_names(plain)
+    require(arrays and row['standard_export_array_found'] and
+            {n for n in names if n.endswith('_theorems')} == {a['array'] for a in arrays},
+            'missing or unrecorded export array ' + unit)
+    require(all(count == 1 for count in names.values()), 'shadowed ML binding ' + unit)
+    exported = {}
+    for array in arrays:
+        name = array['array']
+        matches = re.findall(r'^let\s+' + re.escape(name) + r'\s*=\s*\[([^\]]+)\]\s*;;',
+                             source, re.M)
+        require(len(matches) == 1 and array['textual_name_value_identity'],
+                'unknown export layout ' + unit)
+        entries = matches[0].strip().removesuffix(';').split(';')
+        named = array['named_exports']
+        require(len(entries) == len(named) > 0, 'incomplete export array ' + unit)
+        for text, n in zip(entries, named, strict=True):
+            match = re.fullmatch(r'\s*"(' + IDENT + r')"\s*,\s*\1\s*', text)
+            require(n not in exported and match and match[1] == n,
+                    'wrong name/value pair ' + unit + '.' + n)
+            exported[n] = name
+
+    proofs, declarations, types = {}, [], []
+    operations = Counter()
+    for n, form, quote in QUOTED.findall(source):
+        op = re.match(IDENT, form)[0]
+        operations[op] += 1
+        item = {'unit': unit, 'name': unit + '.' + n, 'local_name': n,
+                'quotation': quote, 'quotation_sha256': hashlib.sha256(quote.encode()).hexdigest()}
+        if op == 'prove':
+            require(n in exported and n not in proofs, 'unaccounted proof ' + item['name'])
+            proofs[n] = dict(item, export_array=exported[n])
+        else:
+            head = re.match(r'\s*\(?\s*(?:![^.]+\.\s*)*(source_\w+)\b', quote)
+            require(head, 'unsupported defining equation ' + item['name'])
+            declarations.append(dict(item, kind=op, head=head[1]))
+    for induct, recursion, quote in DATATYPE.findall(source):
+        types.append(datatype(unit, induct, recursion, quote))
+        operations['define_type'] += 1
+    observed = Counter(re.findall(r'\b(?:prove|define|define_type|new_\w+|mk_thm)\b', plain))
+    require(observed == operations and proofs.keys() == exported.keys(),
+            f'unaccounted proof or registration in {unit}: {observed - operations}')
+    return [proofs[n] for n in exported], declarations, types
+
+
+def visibility(row, plain, names):
+    unit = row['unit']
+    deps = row['dependencies']
+    implicit = deps['compiler_implicit_opens']
+    recorded = deps['additional_recorded_compile_opens']
+    visible = set(implicit + recorded + deps['current_source_open_order'] + [unit])
+    edges = set(deps['required_initializers'] + deps['relocation_get_compunits'])
+    symbols = set(re.findall(r"(?<![\w'.])" + IDENT, plain))
+    evidence = []
+    for symbol in sorted(symbols):
+        providers = [u for u in names if symbol in names[u]]
+        if not providers and not symbol.startswith(('SOURCE_', 'source_')):
+            continue  # Non-project HOL / OCaml names are resolved by the compiler.
+        accessible = visible.intersection(providers)
+        require(len(accessible) <= 1, f'ambiguous visible binding {unit}.{symbol}')
+        if not accessible:
+            candidates = edges.intersection(providers)
+            require(len(candidates) == 1, f'no unique recorded provider for {unit}.{symbol}')
+            evidence.append({'binding': symbol, 'provider': next(iter(candidates))})
+    opens = list(dict.fromkeys(recorded + [item['provider'] for item in evidence]))
+    for symbol in symbols:
+        matches = [u for u in visible.union(opens) if symbol in names.get(u, ())]
+        require(len(matches) <= 1, f'conflicting candidate opens for {unit}.{symbol}')
+    return {'candidate_additional_opens': opens, 'bindings': evidence, 'unresolved': [],
+            'recorded_compile_opens': recorded,
+            'status': 'source visibility candidates pending compilation'}
+
+
+def select(first, last, available, inputs=None):
+    """Build a source plan for inclusive 1-based rows after a verified registry.
+
+    The caller supplies the actual prior unit names. Supplying an inputs mapping
+    records all selector, catalog, source, and provider digests for the runner.
+    """
+    pins = {}
+    path = Path(__file__).resolve()
+    pins[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    plan = json.loads(read(PLAN, PLAN_SHA256, pins))
+    rows = plan['ordered_units']
+    order = [r['unit'] for r in rows]
+    require(order == plan['closure']['topological_order'] and len(order) == len(set(order))
+            and [r['order'] for r in rows] == list(range(1, len(rows) + 1)),
+            'inconsistent knot order')
+    require(65 <= first <= last <= len(order), 'invalid or already covered row range')
+    available = list(available)
+    known = set(available)
+    require(len(known) == len(available), 'duplicate prior unit')
+    require(set(order[:first - 1]) <= known and not set(order[first - 1:]) & known,
+            'registry is not the exact preceding knot prefix')
+    providers = catalogs(plan, pins)
+    cached = {}
+
+    def get(unit):
+        if unit not in cached:
+            require(unit in providers, 'no pinned source provider ' + unit)
+            source, digest, opens = providers[unit]
+            clean, plain = source_text(read(source, digest, pins), unit)
+            require(re.findall(r'^open\s+(\w+)\s*;;', plain, re.M) == opens,
+                    'recorded open order differs ' + unit)
+            cached[unit] = clean, plain, ml_names(plain)
+        return cached[unit]
+
+    ordered, candidates, exports, declarations, types = [], {}, [], [], []
+    for row in rows[first - 1:last]:
+        unit = row['unit']
+        deps = row['dependencies']
+        spec = row['compiler_command_spec']
+        required = row['dependency_units']
+        require(set(required) == {u for group in deps.values() for u in group}
+                and required == spec['dependency_interface_units']
+                and deps['additional_recorded_compile_opens'] == spec['additional_opens']
+                and deps['compiler_implicit_opens'] == plan['compile_template']['known_compiler_opens']
+                and spec['source_copy_basename'] == unit.lower() + '.ml',
+                'inconsistent compiler dependencies ' + unit)
+        missing = set(required) - known
+        require(not missing, f'missing prerequisite for {unit}: {sorted(missing)}')
+        names = {u: get(u)[2] for u in required if u != 'Hol_fast' and not u.startswith('Stdlib')}
+        source, plain, local_names = get(unit)
+        names[unit] = local_names
+        require(len(re.findall(r'\bopen\b', plain)) == len(deps['current_source_open_order']),
+                'unrecorded open in ' + unit)
+        candidates[unit] = visibility(row, plain, names)
+        exp, dec, ty = bindings(row, source, plain)
+        exports.extend(exp)
+        declarations.extend(dec)
+        types.extend(ty)
+        ordered.append({'order': row['order'], 'unit': unit,
+                        'source': {'path': row['host_source'], 'sha256': row['host_source_sha256']},
+                        'dependencies': deps, 'dependency_units': required,
+                        'original_export_arrays': row['export_arrays'],
+                        'expected_exports': [r['name'] for r in exp],
+                        'declaration_bindings': [r['name'] for r in dec],
+                        'type_bindings': [r['name'] for r in ty]})
+        known.add(unit)
+    witnesses = [n for ty in types for n in ty['witnesses']]
+    theorem_names = [r['name'] for r in exports + declarations] + witnesses
+    constants = [r['head'] for r in declarations] + [
+        c['name'] for ty in types for c in ty['constructors']]
+    for names in (theorem_names, constants, [r['name'] for r in types]):
+        require(len(set(names)) == len(names), 'repeated binding in selected rows')
+    if inputs is not None:
+        require(all(inputs.get(p, h) == h for p, h in pins.items()), 'conflicting runner input')
+        inputs.update(pins)
+    return {'first': first, 'last': last, 'ordered_sources': ordered,
+            'expected_exact_exports': exports, 'expected_exact_declaration_bindings': declarations,
+            'expected_type_bindings': types, 'expected_type_witnesses': witnesses,
+            'interface_plan': {'source_visibility_candidates': candidates},
+            'inputs': pins, 'proof_acceptance': False, 'full_port_complete': False}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('result', type=Path, help='prior Linux replay result (registry for planning only)')
+    parser.add_argument('first', type=int)
+    parser.add_argument('last', type=int)
+    parser.add_argument('--json', action='store_true', help='print complete source selection')
+    args = parser.parse_args()
+    previous = json.loads(args.result.read_bytes())
+    block = select(args.first, args.last, previous['baseline_units'] + previous['loaded_units'])
+    if args.json:
+        print(json.dumps(block, indent=2))
+    else:
+        print(f"Source-only rows {args.first}–{args.last}, {len(block['ordered_sources'])} units, "
+              f"{len(block['expected_exact_exports'])} exports, "
+              f"{len(block['expected_exact_declaration_bindings'])} declarations, "
+              f"{len(block['expected_type_bindings'])} types.")
+
