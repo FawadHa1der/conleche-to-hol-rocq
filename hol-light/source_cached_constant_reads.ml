@@ -58,8 +58,10 @@ let SOURCE_CACHED_TYPE_AT_READBACK = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   UNDISCH_TAC `source_cachedTypeAt fe interned n us st=INR(value,next)` THEN
   REWRITE_TAC[SOURCE_CACHED_TYPE_AT] THEN
-  STRUCT_CASES_TAC(ISPEC `source_cachedTypes st(n,us)`(cases "option")) THENL
-   [STRUCT_CASES_TAC(ISPEC `source_indexedFind fe n`(cases "option")) THEN
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+    (ISPEC `source_cachedTypes st(n,us)`(cases "option")) THENL
+   [STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+      (ISPEC `source_indexedFind fe n`(cases "option")) THEN
     REWRITE_TAC[SOURCE_FAIL;distinctness "sum";LET_DEF;LET_END_DEF;injectivity "sum";PAIR_EQ] THEN
     ASM_MESON_TAC[];
     REWRITE_TAC[injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[SOURCE_CACHED_OK]]);;
@@ -72,11 +74,13 @@ let SOURCE_CACHED_VALUE_AT_READBACK = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   UNDISCH_TAC `source_cachedValueAt fe interned n us st=INR(value,next)` THEN
   REWRITE_TAC[SOURCE_CACHED_VALUE_AT] THEN
-  STRUCT_CASES_TAC(ISPEC `source_cachedValues st(n,us)`(cases "option")) THENL
-   [DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `ci:constant_info` ASSUME_TAC)
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+    (ISPEC `source_cachedValues st(n,us)`(cases "option")) THENL
+   [DISJ_CASES_THEN2 SUBST1_TAC
+      (X_CHOOSE_THEN `ci:constant_info` (fun th -> ASSUME_TAC th THEN SUBST1_TAC th))
       (ISPEC `source_indexedFind fe n`(cases "option")) THENL
      [ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"];
-      STRUCT_CASES_TAC(ISPEC `ci:constant_info`(cases "constant_info")) THEN
+      STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `ci:constant_info`(cases "constant_info")) THEN
       ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum";LET_DEF;LET_END_DEF;injectivity "sum";PAIR_EQ] THEN
       ASM_MESON_TAC[]];
     REWRITE_TAC[injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[SOURCE_CACHED_OK]]);;
@@ -90,18 +94,21 @@ let SOURCE_CACHED_RULE_AT_READBACK = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   UNDISCH_TAC `source_cachedRuleAt fe internedC internedJ c j us st=INR(value,next)` THEN
   REWRITE_TAC[SOURCE_CACHED_RULE_AT] THEN
-  STRUCT_CASES_TAC(ISPEC `source_cachedRules st(c,j,us)`(cases "option")) THENL
-   [DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `ci:constant_info` ASSUME_TAC)
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+    (ISPEC `source_cachedRules st(c,j,us)`(cases "option")) THENL
+   [DISJ_CASES_THEN2 SUBST1_TAC
+      (X_CHOOSE_THEN `ci:constant_info` (fun th -> ASSUME_TAC th THEN SUBST1_TAC th))
       (ISPEC `source_indexedFind fe c`(cases "option")) THENL
      [ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"];
-      STRUCT_CASES_TAC(ISPEC `ci:constant_info`(cases "constant_info")) THEN
+      STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `ci:constant_info`(cases "constant_info")) THEN
       ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"] THEN
       (fun ((asl,w)as goal)->
        let matches th=let lhs,rhs=dest_eq(concl th) in
         let ci=rand rhs in let head,args=strip_comb ci in
         if fst(dest_const head)="CIRec" then List.nth args 3 else failwith "recursor" in
        let rules=matches(List.find(fun th->can matches th)(List.map snd asl)) in
-       STRUCT_CASES_TAC(ISPEC(mk_comb(mk_comb(`source_findRecRule`,rules),`j:kname`))(cases "option"))goal) THEN
+       STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+         (ISPEC(mk_comb(mk_comb(`source_findRecRule`,rules),`j:kname`))(cases "option"))goal) THEN
       ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum";LET_DEF;LET_END_DEF;injectivity "sum";PAIR_EQ] THEN
       ASM_MESON_TAC[]];
     REWRITE_TAC[injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[SOURCE_CACHED_OK]]);;

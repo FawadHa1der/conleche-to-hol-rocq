@@ -24,7 +24,7 @@ let SOURCE_CACHED_VALUE_AT_STATE = prove
    [DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `ci:constant_info` ASSUME_TAC)
       (ISPEC `source_indexedFind fe n`(cases "option")) THENL
      [ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"];
-      STRUCT_CASES_TAC(ISPEC `ci:constant_info`(cases "constant_info")) THEN
+      STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `ci:constant_info`(cases "constant_info")) THEN
       ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum";LET_DEF;LET_END_DEF;injectivity "sum";PAIR_EQ] THEN MESON_TAC[]];
     REWRITE_TAC[injectivity "sum";PAIR_EQ] THEN MESON_TAC[]]);;
 let SOURCE_CACHED_RULE_AT_STATE = prove
@@ -36,7 +36,7 @@ let SOURCE_CACHED_RULE_AT_STATE = prove
    [DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `ci:constant_info` ASSUME_TAC)
       (ISPEC `source_indexedFind fe c`(cases "option")) THENL
      [ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"];
-      STRUCT_CASES_TAC(ISPEC `ci:constant_info`(cases "constant_info")) THEN
+      STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `ci:constant_info`(cases "constant_info")) THEN
       ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum"] THEN
       (fun ((asl,w)as goal)->
        let matches th=let _,rhs=dest_eq(concl th) in
