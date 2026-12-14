@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Sixteen further recursive checks passed. The closures overlap.
+Seventeen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -29,6 +29,7 @@ Sixteen further recursive checks passed. The closures overlap.
 | [Promotion, reset and slice guards](cloud/evidence/agua-checker-reset-guards-v12/README.md) | 1,019 | Successful promotion and reset readiness assumed, actual reset execution derived |
 | [Mode 3 through the first two ROM tags](cloud/evidence/x64-anonymous-v1/README.md) | 612 | 375,478–375,574 steps to intern_nanon for matching pins |
 | [All checker instruction chunks](cloud/evidence/x64-checked-layout-v1/README.md) | 281 | All 453 blocks checked at their linked addresses with local target maps |
+| [Worker shutdown and cleanup](cloud/evidence/main-stop-cleanup-v9/README.md) | 1,738 | No missed sleepers and conditional cleanup for completed shutdown histories |
 
 The matching-pin theorem starts from a physical ABI call with loaded,
 separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
@@ -93,11 +94,10 @@ After the promotion repairs the [twelfth run](cloud/evidence/agua-checker-reset-
 passed the recursive audit. The generated promote_n and pn_arm proofs
 assume successful invocation. Reset execution follows from readiness.
 Establishing those premises for reachable heaps remains open.
-The [worker shutdown build](cloud/evidence/main-stop-cleanup-v8/README.md)
-reached 1,732 of 1,738. The first shutdown suffix exceeded the compiler
-RSS cap. A trial with fewer nested aliases passed within the same limit.
-Run the four revised modules together with wait-resume and recurrent stop.
-The worker audit remains open.
+The [worker shutdown audit](cloud/evidence/main-stop-cleanup-v9/README.md)
+passed on 1,738 modules after the alias change. For histories reaching
+the end of shutdown it covers no missed sleepers and cleanup. Construct
+the path to shutdown from actual commit and catch, including contention.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
