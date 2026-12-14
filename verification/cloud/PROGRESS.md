@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Seven further recursive checks passed. The closures overlap.
+Eight further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -20,11 +20,13 @@ Seven further recursive checks passed. The closures overlap.
 | [Setup guard bytes](evidence/x64-setup-guard-v1/README.md) | 196 | 24 scalar steps to the first descriptor store |
 | [Checker descriptor writes](evidence/x64-checker-stores-v2/README.md) | 239 | 5,361 actual store groups matched against generated ABI values |
 | [Mode 3 through ca_enter](evidence/x64-checker-entry-v1/README.md) | 242 | 10,928 steps from loaded images to entry, before the checker body |
+| [CALL to ca_f_check](evidence/x64-prologue-v4/README.md) | 399 | 10,943 steps, stack and memory representation at the first checker instruction |
 
-The combined x64 result uses two scalar decoders, a physical ABI call,
-loaded code and memory separation. It reaches the entry PC modulo 2^64.
-An unwrapped target also requires a load bias below 2^64 minus 1,763,474.
-The loader, correspondence with hardware, failure paths and body remain open.
+The combined x64 result uses four scalar decoders, a physical ABI call,
+loaded code and memory separation. The load bias b must be nonnegative
+with b + 1,844,268 below 2^64. The next 14 mode-3 instructions have an
+[ELF comparison](evidence/x64-prologue-v4/mode-bytes.json). The checker body,
+loader, hardware correspondence and remaining failure paths are open.
 
 The first [stage 2 HOL replay](evidence/hol-linux-stage2-single-v1/README.md)
 reproduced the 342-module baseline before proof search failed.
@@ -33,8 +35,10 @@ proved the four inference statements before the next unit, Source_cached_control
 failed. The [third replay](evidence/hol-linux-stage2-single-v3/README.md)
 loaded all 31 mathematical units, then stopped at export 12 of 146.
 The [fourth replay](evidence/hol-linux-stage2-single-v4/README.md) compared
-all 146 exports and 33 declarations, then stopped at SOURCE_H_AT. Recheck
-both polymorphic recursive bindings and all registry changes before stage 3.
+all 146 exports and 33 declarations, then stopped at SOURCE_H_AT. The
+[fifth replay](evidence/hol-linux-stage2-single-v5/launch-tool-return.json)
+restores the original declaration scope for two polymorphic functions.
+Check all bindings and registry changes before stage 3.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
