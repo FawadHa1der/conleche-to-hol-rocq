@@ -37,8 +37,11 @@ guard and first rom_names_to call on the updated heap. See the [presize
 inspection](evidence/x64-presize-artifact-v1/README.md) and [instruction
 and compiler trials](evidence/x64-presize-body-artifact-v1/README.md).
 The earlier theorem covers short and mismatched pins up to ca_error.
-Native execution from both callee entries, the rest of check_a, loader
-and hardware correspondence remain open.
+[Artifact inspections and bounded compiler trials](evidence/x64-rom-names-artifact-v1/README.md)
+extend the matching path through the two initial ROM tags and the call
+to intern_nanon. The reader extension awaits recursive checking.
+Both callee bodies, the rest of check_a, loader and hardware
+correspondence remain open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The

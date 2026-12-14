@@ -1,0 +1,325 @@
+{
+  "scope": "Finite reader prefix comparison. Counts assume sufficient stack and fuel at both calls.",
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "elf_sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+  "assembly_sha256": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf",
+  "staged_sha256": {
+    "checker.prog": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "checker-inlined.prog": "736a6835419b689a99a17dc51cf8c3982a4a91283e772c9a8377b205059a8f12",
+    "checker-table.json": "35e74376e071819b9129c2c5f807c946cc8852732f3157144b7eca8a65a47bda"
+  },
+  "extractor_sha256": "278655824e96129f3ceb07ac9c511ba710add8f21053bb7b6900d70aac9ca1f6",
+  "rocq_source_sha256": "03c4c69aee4b83cd36a0851521e9d1452016dc98db8b1929430ae77590bb38b7",
+  "reader_index": 1456,
+  "reader_sha256": {
+    "checker.prog": "6de67c282a748518689a0871f59ec2618a844f7b0e9509e4593878006e198a1d",
+    "checker-inlined.prog": "f97ecf8c529d3df855c558e1b9236879983efe60d3c558e270539589c2a003e7"
+  },
+  "anon_index": 824,
+  "anon_sha256": "68a22bc80a09211e2018c6ac34b7c6969bb8b6c122a3df5e75b156edd106b82d",
+  "symbols": {
+    "ca_exhausted": 1763538,
+    "ca_error": 1763547,
+    "ca_f_intern_nanon": 2122744,
+    "ca_f_rom_names_to": 2437428,
+    "ca_f_rom_name": 2436475
+  },
+  "labels": {
+    ".Lca_rom_name_0R": 2437423,
+    "ca_f_rom_name": 2436475,
+    ".Lca_rom_name_21E": 2436600,
+    ".Lca_rom_name_21X": 2436600
+  },
+  "load_mapping": {
+    "file_offset": 1493968,
+    "virtual_address": 1498064,
+    "file_size": 1135584,
+    "memory_size": 1135584,
+    "flags": 5
+  },
+  "image_file_offset": 2432379,
+  "image_virtual_start": 2436475,
+  "image_virtual_end_exclusive": 2436623,
+  "image_sha256": "e86462735c179e408a6a69f3ee312a3e29b81a24e94c9ad1ba46685e4d1c5656",
+  "image_bytes": 148,
+  "image_hex": "4889e0492b47084883f8780f8246bbf5ff4883ec7048893c24488b0424493b87d00500000f8336bbf5ff498b4f18480fb60401488944240848837c240800753d4983ee010f820dbbf5ffe82e36fbff488944241048b80000000001000000483b4424100f86f7baf5ff488b3c244883c701488b442410e939030000eb00488b3c244883c7014983ee010f82c8baf5ffe86cffffff",
+  "return_site_hex": "488944241048897c2418",
+  "epilogue_hex": "4883c470c3",
+  "dynamic_relocations_inspected": 35,
+  "dynamic_relocations_in_image": 0,
+  "array": 244,
+  "base_disp": 24,
+  "length_disp": 1488,
+  "pin_bytes": 21375,
+  "pin_sha256": "efb0c7e404dfcb29d665c2b098a625c4488af6f463c9a18a87d9f3cf9d64f869",
+  "pin_rom_disp": 21507,
+  "raw_data_index": 6,
+  "inlined_data_index": 1,
+  "pin_prefix_hex": "010002000000000000004571",
+  "instructions": [
+    {
+      "image_offset": 0,
+      "source_line": 181013,
+      "assembly": "movq %rsp, %rax",
+      "bytes_hex": "4889e0",
+      "next_image_offset": 3
+    },
+    {
+      "image_offset": 3,
+      "source_line": 181014,
+      "assembly": "subq 8(%r15), %rax",
+      "bytes_hex": "492b4708",
+      "next_image_offset": 7
+    },
+    {
+      "image_offset": 7,
+      "source_line": 181015,
+      "assembly": "cmpq $120, %rax",
+      "bytes_hex": "4883f878",
+      "next_image_offset": 11
+    },
+    {
+      "image_offset": 11,
+      "source_line": 181016,
+      "assembly": "jb ca_exhausted",
+      "displacement": -672954,
+      "target_label": "ca_exhausted",
+      "target_virtual_address": 1763538,
+      "bytes_hex": "0f8246bbf5ff",
+      "next_image_offset": 17
+    },
+    {
+      "image_offset": 17,
+      "source_line": 181017,
+      "assembly": "subq $112, %rsp",
+      "bytes_hex": "4883ec70",
+      "next_image_offset": 21
+    },
+    {
+      "image_offset": 21,
+      "source_line": 181018,
+      "assembly": "movq %rdi, (%rsp)",
+      "bytes_hex": "48893c24",
+      "next_image_offset": 25
+    },
+    {
+      "image_offset": 25,
+      "source_line": 181019,
+      "assembly": "movq (%rsp), %rax",
+      "bytes_hex": "488b0424",
+      "next_image_offset": 29
+    },
+    {
+      "image_offset": 29,
+      "source_line": 181020,
+      "assembly": "cmpq 1488(%r15), %rax",
+      "bytes_hex": "493b87d0050000",
+      "next_image_offset": 36
+    },
+    {
+      "image_offset": 36,
+      "source_line": 181021,
+      "assembly": "jae ca_error",
+      "displacement": -672970,
+      "target_label": "ca_error",
+      "target_virtual_address": 1763547,
+      "bytes_hex": "0f8336bbf5ff",
+      "next_image_offset": 42
+    },
+    {
+      "image_offset": 42,
+      "source_line": 181022,
+      "assembly": "movq 24(%r15), %rcx",
+      "bytes_hex": "498b4f18",
+      "next_image_offset": 46
+    },
+    {
+      "image_offset": 46,
+      "source_line": 181023,
+      "assembly": "movzbq (%rcx,%rax,1), %rax",
+      "bytes_hex": "480fb60401",
+      "next_image_offset": 51
+    },
+    {
+      "image_offset": 51,
+      "source_line": 181024,
+      "assembly": "movq %rax, 8(%rsp)",
+      "bytes_hex": "4889442408",
+      "next_image_offset": 56
+    },
+    {
+      "image_offset": 56,
+      "source_line": 181025,
+      "assembly": "cmpq $0, 8(%rsp)",
+      "bytes_hex": "48837c240800",
+      "next_image_offset": 62
+    },
+    {
+      "image_offset": 62,
+      "source_line": 181026,
+      "assembly": "jne .Lca_rom_name_21E",
+      "displacement": 61,
+      "target_label": ".Lca_rom_name_21E",
+      "target_virtual_address": 2436600,
+      "bytes_hex": "753d",
+      "next_image_offset": 64
+    },
+    {
+      "image_offset": 64,
+      "source_line": 181027,
+      "assembly": "subq $1, %r14",
+      "bytes_hex": "4983ee01",
+      "next_image_offset": 68
+    },
+    {
+      "image_offset": 68,
+      "source_line": 181028,
+      "assembly": "jb ca_exhausted",
+      "displacement": -673011,
+      "target_label": "ca_exhausted",
+      "target_virtual_address": 1763538,
+      "bytes_hex": "0f820dbbf5ff",
+      "next_image_offset": 74
+    },
+    {
+      "image_offset": 74,
+      "source_line": 181029,
+      "assembly": "call ca_f_intern_nanon",
+      "displacement": -313810,
+      "target_label": "ca_f_intern_nanon",
+      "target_virtual_address": 2122744,
+      "bytes_hex": "e82e36fbff",
+      "next_image_offset": 79
+    },
+    {
+      "image_offset": 79,
+      "source_line": 181030,
+      "assembly": "movq %rax, 16(%rsp)",
+      "bytes_hex": "4889442410",
+      "next_image_offset": 84
+    },
+    {
+      "image_offset": 84,
+      "source_line": 181031,
+      "assembly": "movq $4294967296, %rax",
+      "bytes_hex": "48b80000000001000000",
+      "next_image_offset": 94
+    },
+    {
+      "image_offset": 94,
+      "source_line": 181032,
+      "assembly": "cmpq 16(%rsp), %rax",
+      "bytes_hex": "483b442410",
+      "next_image_offset": 99
+    },
+    {
+      "image_offset": 99,
+      "source_line": 181033,
+      "assembly": "jbe ca_error",
+      "displacement": -673033,
+      "target_label": "ca_error",
+      "target_virtual_address": 1763547,
+      "bytes_hex": "0f86f7baf5ff",
+      "next_image_offset": 105
+    },
+    {
+      "image_offset": 105,
+      "source_line": 181034,
+      "assembly": "movq (%rsp), %rdi",
+      "bytes_hex": "488b3c24",
+      "next_image_offset": 109
+    },
+    {
+      "image_offset": 109,
+      "source_line": 181035,
+      "assembly": "addq $1, %rdi",
+      "bytes_hex": "4883c701",
+      "next_image_offset": 113
+    },
+    {
+      "image_offset": 113,
+      "source_line": 181036,
+      "assembly": "movq 16(%rsp), %rax",
+      "bytes_hex": "488b442410",
+      "next_image_offset": 118
+    },
+    {
+      "image_offset": 118,
+      "source_line": 181037,
+      "assembly": "jmp .Lca_rom_name_0R",
+      "displacement": 825,
+      "target_label": ".Lca_rom_name_0R",
+      "target_virtual_address": 2437423,
+      "bytes_hex": "e939030000",
+      "next_image_offset": 123
+    },
+    {
+      "image_offset": 123,
+      "source_line": 181038,
+      "assembly": "jmp .Lca_rom_name_21X",
+      "displacement": 0,
+      "target_label": ".Lca_rom_name_21X",
+      "target_virtual_address": 2436600,
+      "bytes_hex": "eb00",
+      "next_image_offset": 125
+    },
+    {
+      "image_offset": 125,
+      "source_line": 181041,
+      "assembly": "movq (%rsp), %rdi",
+      "bytes_hex": "488b3c24",
+      "next_image_offset": 129
+    },
+    {
+      "image_offset": 129,
+      "source_line": 181042,
+      "assembly": "addq $1, %rdi",
+      "bytes_hex": "4883c701",
+      "next_image_offset": 133
+    },
+    {
+      "image_offset": 133,
+      "source_line": 181043,
+      "assembly": "subq $1, %r14",
+      "bytes_hex": "4983ee01",
+      "next_image_offset": 137
+    },
+    {
+      "image_offset": 137,
+      "source_line": 181044,
+      "assembly": "jb ca_exhausted",
+      "displacement": -673080,
+      "target_label": "ca_exhausted",
+      "target_virtual_address": 1763538,
+      "bytes_hex": "0f82c8baf5ff",
+      "next_image_offset": 143
+    },
+    {
+      "image_offset": 143,
+      "source_line": 181045,
+      "assembly": "call ca_f_rom_name",
+      "displacement": -148,
+      "target_label": "ca_f_rom_name",
+      "target_virtual_address": 2436475,
+      "bytes_hex": "e86cffffff",
+      "next_image_offset": 148
+    }
+  ],
+  "first_calls": [
+    {
+      "cursor": 0,
+      "tag": 1,
+      "steps": 19,
+      "target": "ca_f_rom_name",
+      "return_offset": 148
+    },
+    {
+      "cursor": 1,
+      "tag": 0,
+      "steps": 17,
+      "target": "ca_f_intern_nanon",
+      "return_offset": 79
+    }
+  ]
+}
