@@ -76,7 +76,7 @@ def check_relocation(address):
     require(address + 8 <= CHECK or address >= CHECK_A, "relocation overlaps ca_f_check")
 
 
-def check_tables(binary, expected_count):
+def check_tables(binary, expected_count, *, symbols=SYMBOLS, relocation=check_relocation):
     # check_enter already validates the ELF tables and restricts REL/RELA
     # to three eight-byte relocation kinds. Check this new range separately.
     shoff, = struct.unpack_from("<Q", binary, 40)
@@ -92,14 +92,14 @@ def check_tables(binary, expected_count):
             for pos in range(start, start + length, stride):
                 index, _, _, defined, value, _ = struct.unpack_from("<IBBHQQ", binary, pos)
                 name = names[index:names.index(0, index)].decode("ascii")
-                if name in SYMBOLS:
+                if name in symbols:
                     require(0 < defined < shnum and name not in found, "invalid checker symbol")
                     found[name] = value
         if kind in (4, 9):
             for pos in range(start, start + length, stride):
-                check_relocation(struct.unpack_from("<Q", binary, pos)[0])
+                relocation(struct.unpack_from("<Q", binary, pos)[0])
                 count += 1
-    require(found == SYMBOLS, "checker symbol or branch destination moved")
+    require(found == symbols, "checker symbol or branch destination moved")
     require(count == expected_count, "relocation census mismatch")
     return found
 

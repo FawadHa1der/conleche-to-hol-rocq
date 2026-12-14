@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Nine further recursive checks passed. The closures overlap.
+Ten further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -22,12 +22,15 @@ Nine further recursive checks passed. The closures overlap.
 | [Mode 3 through ca_enter](cloud/evidence/x64-checker-entry-v1/README.md) | 242 | 10,928 steps from loaded images to entry, before the checker body |
 | [CALL to ca_f_check](cloud/evidence/x64-prologue-v4/README.md) | 399 | 10,943 steps, stack and memory representation at the first checker instruction |
 | [Mode 3 to ca_f_check_a](cloud/evidence/x64-mode-entry-v1/README.md) | 405 | 10,957 steps and matching generated check_a argument, before the callee body |
+| [Mode 3 to ca_f_cap_check](cloud/evidence/checker-loaded-capacity-v2/README.md) | 538 | 10,966 steps, physical length reads and all 186 source capacity guards |
 
-The combined x64 result uses five scalar decoders, a physical ABI call,
+The combined x64 result uses six scalar decoders, a physical ABI call,
 loaded code and memory separation. The load bias b must be nonnegative
-with b + 1,844,407 below 2^64. The mode-3 proof connects the generated
-dispatcher's invocation to the physical RDI argument. Full program lookup,
-the callee body, loader, hardware and remaining failure paths are open.
+with b + 1,844,449 below 2^64. The checker dispatch, check_a and cap_check
+lookups use the actual 1,819-function inlined program. The source capacity
+call returns zero on the initialized mode-3 ABI heap. The 968 successful
+native instructions inside cap_check, the rest of check_a, loader, hardware
+and remaining failure paths are open.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
