@@ -106,12 +106,11 @@ Definition PresizePlacement b base size sp (image : list byte) :=
   forall i, (i < List.length image)%nat ->
     CodeOutside base size sp (offset (presizePC b) i).
 
-Lemma presize_image b d target base size ip pp sp input pins ready
-    before final initial start returned s image :
+Lemma presize_code_frame b d target base size ip pp sp input pins ready
+    before final initial start returned s :
   AbiCall base size ip pp sp input pins target d -> driverNeed <= Z.of_nat size ->
   ModeSetupEntered checkerTable (abiGlobalOffset checkerTable 8) (W 3)
     (called b d target) ready ->
-  BytesAt (dmem d) (presizePC b) image -> PresizePlacement b base size sp image ->
   let G := abiLayout checkerTable base ip (List.length input) pp (List.length pins) in
   let m := AguaL.setGlobal (initialHeap checkerTable input pins) 8 (W 3) in
   before = setupInput G 0 ready ->
@@ -121,23 +120,19 @@ Lemma presize_image b d target base size ip pp sp input pins ready
   AtCapCheck b G m (machine initial) start ->
   CapReturned (machine start) (afterCapCall b) returned ->
   PresizeEntry b G input pins (machine returned) s ->
-  BytesAt (dmem (machine s)) (presizePC b) image.
+  forall q, CodeOutside base size sp q -> dmem (machine s) q = dmem d q.
 Proof.
-  intros Call Size Mode Image Apart G m Before Entry Dispatch At Cap Return Here i v Cell.
-  assert (I : (i < List.length image)%nat).
-  { apply nth_error_Some. rewrite Cell. discriminate. }
-  pose proof (Apart i I) as Outside.
+  intros Call Size Mode G m Before Entry Dispatch At Cap Return Here q Outside.
   pose proof (body_off_stack d target base size ip pp sp input pins _ Call Size Outside) as Off.
   rewrite (pe_keep _ _ _ _ _ _ Here _ Off),
     (same_memory _ _ (returned_frame _ _ _ Return)).
-  change (dmem (machine start) (offset (presizePC b) i) = Some v).
+  change (dmem (machine start) q = dmem d q).
   rewrite (cap_frame _ _ _ _ _ Cap _ Off).
   destruct (branch_execution b G sp ready m (machine final) initial At)
     as [_ _ _ _ _ _ Mem _ _]. rewrite Mem.
-  rewrite (dispatch_code_frame b d target base size ip pp sp input pins ready
-    AguaCheckerInlinedFn0173 m before final (offset (presizePC b) i) Call Size Mode Before Entry
+  exact (dispatch_code_frame b d target base size ip pp sp input pins ready
+    AguaCheckerInlinedFn0173 m before final q Call Size Mode Before Entry
     (proj1 Dispatch) Outside).
-  exact (Image i v Cell).
 Qed.
 
 Theorem driver_presize_continuation b d target base size ip pp sp input pins extra image
@@ -161,6 +156,7 @@ Theorem driver_presize_continuation b d target base size ip pp sp input pins ext
   let G := abiLayout checkerTable base ip (List.length input) pp (List.length pins) in
   (forall initial returned s, PresizeEntry b G input pins returned s ->
     BytesAt (dmem (machine s)) (presizePC b) image ->
+    (forall q, CodeOutside base size sp q -> dmem (machine s) q = dmem d q) ->
     InternResult input pins initial -> K initial s) ->
   ReachesPresize b d K.
 Proof.
@@ -188,10 +184,15 @@ Proof.
     pose proof (presize_entry_frame b G sp (machine entry) input pins (machine final)
       initial start returned out s (checker_trampoline_layout d target base size ip pp sp
         input pins Call Size) eq_refl AtA Cap Return Outcome Reached) as Here.
+    pose proof (presize_code_frame b d target base size ip pp sp input pins (machine entry)
+      (machine before) final initial start returned s Call Size Ready
+      Setup Entry Dispatch AtA Cap Return Here) as Frame.
     apply (Continue initial (machine returned) s Here).
-    + exact (presize_image b d target base size ip pp sp input pins (machine entry)
-        (machine before) final initial start returned s image Call Size Ready Future Separated
-        Setup Entry Dispatch AtA Cap Return Here).
+    + intros i v Cell.
+      assert (I : (i < List.length image)%nat).
+      { apply nth_error_Some. rewrite Cell. discriminate. }
+      rewrite (Frame _ (Separated i I)). exact (Future i v Cell).
+    + exact Frame.
     + intro k. rewrite Source, presize_continuation. reflexivity.
   - exact (False_rect _ (prefix_agrees pins _ extra j Equal Index Bad)).
 Qed.
@@ -224,7 +225,7 @@ Proof.
   eapply (driver_presize_continuation b d target base size ip pp sp input pins extra
     (map B presizeBytes) _ Call Size Input Pins Enough Code Mode Guard Stores Placement
     Loaded Apart Image Outside CapBytes Place Body FitsBody PinBytes PinPlace Equal Future Separated).
-  intros initial returned s Here Bytes Source. split; [exact Source|].
+  intros initial returned s Here Bytes _ Source. split; [exact Source|].
   exact (first_amount_loaded b _ input pins returned s Here Bytes).
 Qed.
 End X64DriverPresize.

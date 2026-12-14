@@ -1,0 +1,75 @@
+{
+  "scope": "Finite comparison through CALL, before the first intern_reserved_pins fetch.",
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "elf_sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+  "assembly_sha256": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf",
+  "staged_sha256": {
+    "checker.prog": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "checker-inlined.prog": "736a6835419b689a99a17dc51cf8c3982a4a91283e772c9a8377b205059a8f12",
+    "checker-table.json": "35e74376e071819b9129c2c5f807c946cc8852732f3157144b7eca8a65a47bda"
+  },
+  "extractor_sha256": "7d176695dd52ef00e91d560f95ec3e693382b94202bcd0b311754e23b228e2c5",
+  "rocq_source_sha256": "4f1d60d0e5cb8074f9a2537e99f5c084c7bd94864e48465976d79a7c7ea088ef",
+  "caller_index": 174,
+  "callee_index": 830,
+  "callee_sha256": "ea02fd46a19a217ebecb8375389d27c1d4da15ca907ad3a50087b7c4b0489475",
+  "symbols": {
+    "ca_exhausted": 1763538,
+    "ca_f_check_a": 1844407,
+    "ca_f_intern_reserved_pins": 2125256
+  },
+  "load_mapping": {
+    "file_offset": 1493968,
+    "virtual_address": 1498064,
+    "file_size": 1135584,
+    "memory_size": 1135584,
+    "flags": 5
+  },
+  "image_file_offset": 1840530,
+  "image_virtual_start": 1844626,
+  "image_virtual_end_exclusive": 1844646,
+  "image_bytes": 20,
+  "image_hex": "48894424104983ee010f8231c3feffe822480400",
+  "image_sha256": "65e14d90a5cf7f4ac507dcaa935df558ccece2eb5e66fcdc49453bf942b1a6dd",
+  "dynamic_relocations_inspected": 35,
+  "dynamic_relocations_in_image": 0,
+  "instructions": [
+    {
+      "image_offset": 0,
+      "source_line": 49972,
+      "assembly": "movq %rax, 16(%rsp)",
+      "bytes_hex": "4889442410",
+      "next_image_offset": 5
+    },
+    {
+      "image_offset": 5,
+      "source_line": 49973,
+      "assembly": "subq $1, %r14",
+      "bytes_hex": "4983ee01",
+      "next_image_offset": 9
+    },
+    {
+      "image_offset": 9,
+      "source_line": 49974,
+      "assembly": "jb ca_exhausted",
+      "displacement": -81103,
+      "target_label": "ca_exhausted",
+      "target_virtual_address": 1763538,
+      "bytes_hex": "0f8231c3feff",
+      "next_image_offset": 15
+    },
+    {
+      "image_offset": 15,
+      "source_line": 49975,
+      "assembly": "call ca_f_intern_reserved_pins",
+      "displacement": 280610,
+      "target_label": "ca_f_intern_reserved_pins",
+      "target_virtual_address": 2125256,
+      "bytes_hex": "e822480400",
+      "next_image_offset": 20
+    }
+  ],
+  "return_address": 1844646,
+  "return_site_hex": "4889442410"
+}

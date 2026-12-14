@@ -37,8 +37,9 @@ and hardware correspondence remain open.
 
 The [presize inspection and compiler trials](cloud/evidence/x64-presize-artifact-v1/README.md)
 cover the full source call and the first 23 native instructions. These
-trials await a recursive check. Continue the three guarded native updates
-and the return to check_a.
+trials and the [extended compiler run](cloud/evidence/x64-presize-body-artifact-v1/README.md)
+now cover the three native updates, return and four caller instructions
+to intern_reserved_pins. A full recursive check remains pending.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The

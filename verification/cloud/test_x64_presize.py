@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
+from generate_x64_presize_ops import COMMITTED, check_literal, render
 from inspect_x64_presize import (
     END, END_LINE, FIRST_LINE, IMAGE_SHA, PREFIX_SHA, PREFIX_SIZE, PREFIX_STEPS,
     RETURN, RETURN_CODE, SHIFTS, START, STORES, SYMBOLS, TAIL, check, check_relocation,
@@ -54,6 +55,18 @@ class PresizeInspection(unittest.TestCase):
                          [0x1AE8DB] * 3)
         self.assertEqual(branches[-1]["target_virtual_address"], END - 5)
         self.assertEqual(plan.image[-5:].hex(), "4883c428c3")
+
+    def test_whole_function(self):
+        body = COMMITTED.with_name("X64PresizeBodyBytes.v").read_text()
+        check_literal(body, self.plan.image)
+        self.assertEqual(render(self.plan, self.source), COMMITTED.read_bytes())
+        for index in (0, PREFIX_SIZE, len(self.plan.image) - 1):
+            changed = bytearray(self.plan.image)
+            changed[index] ^= 1
+            with self.subTest(index=index), self.assertRaisesRegex(ValueError, "fullPresizeBytes"):
+                check_literal(body, changed)
+        with self.assertRaisesRegex(ValueError, "expected one literal"):
+            check_literal(body + body, self.plan.image)
 
     def test_rocq_prefix(self):
         src = (ASSEMBLY.parents[2] / "rocq/X64PresizeBytes.v").read_text()
