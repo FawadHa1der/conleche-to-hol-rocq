@@ -69,8 +69,11 @@ proofs](cloud/evidence/hol-cached-reads-trials-v1/README.md) and [eight bulk
 traversal proofs](cloud/evidence/hol-cached-bulk-trials-v1/README.md).
 The [set library trial](cloud/evidence/hol-sets-trials-v1/README.md) and
 [isolated registration audit](cloud/evidence/hol-set-audit-trials-v1/README.md)
-cover prerequisites beyond row 110. Retry 65–110 with the reviewed 2,400-second
-live limit. Combined registry and proof checks remain open.
+cover prerequisites beyond row 110. The [fourth run](cloud/evidence/hol-linux-knot-65-110-v4/README.md)
+passed row 69 and was stopped manually during a costly search in row 70.
+The five selected memo-lane proofs and four row 73 proofs passed in
+isolation. Retry 65–110 with the two revised scripts. Combined registry
+and proof checks remain open.
 
 The 1,019-module reset and guard build reached
 [843](cloud/evidence/agua-checker-reset-guards-v6/README.md),

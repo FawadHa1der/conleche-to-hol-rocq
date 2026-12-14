@@ -93,13 +93,27 @@ let SOURCE_CACHED_MODE_LANES = prove
   REPEAT GEN_TAC THEN SPEC_TAC(`memos:source_mode_memos`,`memos:source_mode_memos`) THEN
   MATCH_MP_TAC source_mode_memos_INDUCT THEN REPEAT GEN_TAC THEN
   REWRITE_TAC[SOURCE_CACHED_MODE_OK;SOURCE_MODE_BINARY] THEN EQ_TAC THENL
-   [STRIP_TAC THEN CONJ_TAC THENL
-     [MATCH_MP_TAC source_memo_lane_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
-      REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN
-      REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN ASM_MESON_TAC[];
-      ASM_MESON_TAC[]];
-    STRIP_TAC THEN REPEAT CONJ_TAC THEN
-    ASM_MESON_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE]]);;
+   [DISCH_THEN(fun fields ->
+      let lanes = CONJUNCTS fields in
+      let use_lane i = ACCEPT_TAC(List.nth lanes i) in
+      let ordinary i =
+        REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN use_lane i in
+      CONJ_TAC THENL
+       [MATCH_MP_TAC source_memo_lane_INDUCT THEN REPEAT CONJ_TAC THENL
+         [X_GEN_TAC `flag:bool` THEN BOOL_CASES_TAC `flag:bool` THEN
+          REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN
+          FIRST [use_lane 0;use_lane 1];
+          ordinary 2;ordinary 3;ordinary 4];
+        use_lane 5]);
+    DISCH_THEN(fun fields ->
+      let unary,binary = CONJ_PAIR fields in
+      let use_lane lane =
+        ACCEPT_TAC(REWRITE_RULE[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE]
+          (SPEC lane unary)) in
+      REPEAT CONJ_TAC THENL
+       [use_lane `SourceMemoCore F`;use_lane `SourceMemoCore T`;
+        use_lane `SourceMemoWhnf`;use_lane `SourceMemoInfer`;use_lane `SourceMemoIO`;
+        ACCEPT_TAC binary])]);;
 let SOURCE_CACHED_UNARY_HIT = prove
  (`!lane mode env memos d e value.
    source_cachedModeOK mode env memos /\ source_modeUnary lane memos e=SOME value /\

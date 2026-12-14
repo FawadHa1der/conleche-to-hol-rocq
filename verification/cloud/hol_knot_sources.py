@@ -71,6 +71,47 @@ SOURCE_EDITS = {
             (b'STRUCT_CASES_THEN ASSUME_TAC (ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN',
              b'STRUCT_CASES_TAC(ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN', 1),
         ]),
+    'Source_cached_memo_lanes': (
+        '04efbc86b37485fb5ae87d5e0750e6fc575a889d9e04270caa267e0f22c2d91e',
+        [
+            (b'''   [DISCH_THEN(fun fields ->
+      let lanes = CONJUNCTS fields in
+      let use_lane i = ACCEPT_TAC(List.nth lanes i) in
+      let ordinary i =
+        REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN use_lane i in
+      CONJ_TAC THENL
+       [MATCH_MP_TAC source_memo_lane_INDUCT THEN REPEAT CONJ_TAC THENL
+         [X_GEN_TAC `flag:bool` THEN BOOL_CASES_TAC `flag:bool` THEN
+          REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN
+          FIRST [use_lane 0;use_lane 1];
+          ordinary 2;ordinary 3;ordinary 4];
+        use_lane 5]);
+    DISCH_THEN(fun fields ->
+      let unary,binary = CONJ_PAIR fields in
+      let use_lane lane =
+        ACCEPT_TAC(REWRITE_RULE[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE]
+          (SPEC lane unary)) in
+      REPEAT CONJ_TAC THENL
+       [use_lane `SourceMemoCore F`;use_lane `SourceMemoCore T`;
+        use_lane `SourceMemoWhnf`;use_lane `SourceMemoInfer`;use_lane `SourceMemoIO`;
+        ACCEPT_TAC binary])]);;''',
+             b'''   [STRIP_TAC THEN CONJ_TAC THENL
+     [MATCH_MP_TAC source_memo_lane_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+      REWRITE_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN
+      REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN ASM_MESON_TAC[];
+      ASM_MESON_TAC[]];
+    STRIP_TAC THEN REPEAT CONJ_TAC THEN
+    ASM_MESON_TAC[SOURCE_MODE_UNARY;SOURCE_CACHED_UNARY_PURE]]);;''', 1),
+        ]),
+    'Source_cached_inference_operations': (
+        '32543f2958927562ccb57ddb87c779b96dab60e1e4761f7e75e63140ea016fea',
+        [
+            (b'''STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `middle:kexpr` (cases "kexpr")) THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_THROW;SOURCE_CACHED_PURE_RUN;distinctness "sum"]) THEN
+    ASM_MESON_TAC[]''',
+             b'''MP_TAC(ISPEC `middle:kexpr` (cases "kexpr")) THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[SOURCE_CACHED_THROW;SOURCE_CACHED_PURE_RUN;distinctness "sum"] THEN ASM_MESON_TAC[]''', 1),
+        ]),
     'Source_indexed_worker_twins': (
         'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
         [
