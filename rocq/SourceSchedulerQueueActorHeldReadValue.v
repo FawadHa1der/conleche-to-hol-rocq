@@ -82,7 +82,7 @@ Proof.
    assert(Reference:L.ref V(E.refresh V q out)=raw).
    { exact(SourceDeferredCountAwait.observed_count(E.raw V q)raw event out Observe). }
    rewrite Reference in Returned.
-   rewrite(ValueFrame Before).
+   cbn[L.runtime]in ValueFrame;rewrite(ValueFrame Before).
    destruct(SourceTypedRefReplyEvent.tick nat unit(L.ref V q)caller raw event who answer Tick Returned)
     as[Old|[Read|[written Swap]]].
    + exact(Consistent answer Old).

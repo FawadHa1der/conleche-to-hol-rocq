@@ -145,7 +145,7 @@ Theorem old_prefix s actors out:W.Runs ds hash base gate jobs sharedId noMark s 
  Runs(length actors)(state s OldPrefix)(state out OldPrefix).
 Proof.
  intro Run;induction Run as[s|s actor mid actors out First Rest IH];[constructor|].
- cbn;eapply more;[apply old;exact First|exact IH].
+ cbn;eapply more;[exact(old s actor mid First)|exact IH].
 Qed.
 Theorem stop_ticks raw events out:T.Runs bool unit raw events out->forall s,S.reference s=raw->
  Runs(length events)(state s StopPending)(state(with_stop s out)StopPending).
@@ -242,8 +242,8 @@ Proof.
   as[events[raw[answer[Call[Bound[StopRun[FinalLock Count]]]]]]].
  exists events,raw,answer;split;[exact Call|split;[exact Bound|split]].
  - cbn[Nat.add];eapply more;[eapply enter;exact At|].
-   eapply more;[apply request;exact Request|].
-   eapply more;[apply acquire;exact Acquire|exact StopRun].
+   eapply more;[exact(request s requested Request)|].
+   eapply more;[exact(acquire(with_mutex s requested)acquired Acquire)|exact StopRun].
  - split;assumption.
 Qed.
 End Semantics.

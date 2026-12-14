@@ -231,7 +231,9 @@ Theorem zero_decision_step hash base gate ds jobs s:
  D.Step who(F.state s(F.Reading(L.DoneRead 0)))(D.next who s 0) /\
  Valid hash base gate ds jobs(D.runtime(D.next who s 0))Sleeping.
 Proof.
- intros Before Stop Count;split;[apply D.enabled;assumption|apply zero_decision_resources;exact Before].
+ intros Before Stop Count;split.
+ - eapply D.enabled;[exact Before|exact Stop|exact Count].
+ - apply zero_decision_resources;exact Before.
 Qed.
 
 Section Semantics.
@@ -259,10 +261,9 @@ Theorem caller before event after:Step before event after->
  Valid hash base gate ds jobs(runtime before)(phase before)->
  C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common(runtime before))(W.common(runtime after)).
 Proof.
- intros Run Before;apply C.scheduler;eapply SourcePromiseCallerAmbient.one.
- - eapply actual;[exact Run|exact Before].
- - destruct Run;reflexivity.
- - destruct Run;reflexivity.
+ intros Run Before;pose proof(actual _ _ _ Run Before)as Actual.
+ destruct Run;apply C.scheduler;eapply SourcePromiseCallerAmbient.one.
+ all: first [exact Actual|reflexivity].
 Qed.
 End Semantics.
 End Selected.

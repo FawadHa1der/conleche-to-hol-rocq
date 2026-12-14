@@ -149,7 +149,7 @@ Proof.
  - split;[exact After|split;[exact Current|split]].
    + rewrite Current;exact(V.idle_size Packet who hash base gate ds jobs _ After).
    + split;[exact Good|split;[exact Reply|split]].
-     * apply enabled;[exact After|exact Stop|exact Reply].
+     * eapply enabled;[exact After|exact Stop|exact Reply].
      * apply after_valid;exact After.
 Qed.
 Section Semantics.

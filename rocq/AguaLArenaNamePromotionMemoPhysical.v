@@ -28,6 +28,7 @@ Proof.
    split;[split;[exact Allowed|exact Zero]|].
    exists(encode result);split.
    + change(namePromotionMemoWords memo(memoKey1 namePromotionMemoSchema m j)=Some(encode result)).
+     cbn[namePromotionMemoCodec decodeKey]in Found.
      unfold namePromotionMemoWords;rewrite(proj2(Z.ltb_lt _ _)Fit),Found;reflexivity.
    + split;[exact Reading|apply name_memo_encoded_fit].
  - split;[exact Unique|].

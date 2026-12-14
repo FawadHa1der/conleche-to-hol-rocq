@@ -70,7 +70,9 @@ Theorem promotion_number_after_off_projection hashes st rank m parent num :
  nStoreGraph(nStoreAppend hashes(nReflag st false)(numberQuery parent num)).
 Proof.
  intros WF Fits Stores Cap;unfold numberAfter.
- rewrite(number_selected_fresh_word(nReflag st false)m parent num Stores Cap),decode_encode.
+pose proof(number_selected_fresh_word(nReflag st false)m parent num Stores Cap)as Fresh.
+ cbn[nReflag nScratchOn]in Fresh.
+ rewrite Fresh,decode_encode.
  symmetry;apply promotion_number_off_append_graph.
  exact(promotion_number_entries_fit_p hashes st rank WF Fits).
 Qed.

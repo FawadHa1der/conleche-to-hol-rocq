@@ -3,7 +3,7 @@
     frame; name/pool preservation is a consequence, not a call premise.
     The separate memo-preservation frame never uses walkMemos membership. *)
 From Stdlib Require Import Lists.List ZArith.ZArith.
-From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLArenaMemory AguaLArenaWriteRecord
+From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLBceState AguaLCoreGrowth AguaLArenaMemory AguaLArenaWriteRecord
  AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays AguaLArenaSlots
  AguaLArenaGrowthFrame AguaLArenaProtectedMemory AguaLArenaProtectedObservations
  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameStores
@@ -13,7 +13,7 @@ From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLArenaMemory Agua
  AguaLArenaMemoFreshMemory AguaLArenaMemoGrowModel AguaLArenaMemoRehashModel AguaLArenaMemoRehashFrame
  AguaLArenaProtectedMemos AguaLArenaMemoFrameRelation AguaLArenaStoreReflag
  AguaLArenaNamePromotionMemoCodec AguaLArenaNamePromotionMemoPhysical.
-Import ListNotations X64Words X64CompilerBin AguaL AguaLArenaMemory AguaLArenaWriteRecord
+Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState AguaLCoreGrowth AguaLArenaMemory AguaLArenaWriteRecord
  AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays AguaLArenaSlots
  AguaLArenaGrowthFrame AguaLArenaProtectedMemory AguaLArenaProtectedObservations
  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameStores
@@ -73,13 +73,14 @@ Qed.
 Theorem name_memo_grow_at_frame epoch base count m final moved :
  memoGrowAt namePromotionMemoSchema epoch base count m=Some(final,moved) -> NameMemoWriteFrame m final.
 Proof.
- intro Run;unfold memoGrowAt in Run.
+ unfold memoGrowAt.
  destruct(eqb(mul count(W 2))(W 0));[discriminate|].
- destruct(U(evalBin BShr(len64 m(tier0 146))(W 2))<?U(add(add base count)(mul count(W 2))));[discriminate|].
- destruct(memoRehash 146 epoch(add base count)(mul count(W 2))base(W 0)m)
+ destruct(U(evalBin BShr(len64 m(tier0(memoArray namePromotionMemoSchema)))(W 2))<?
+    U(add(add base count)(mul count(W 2))));[discriminate|].
+ destruct(memoRehash(memoArray namePromotionMemoSchema)epoch(add base count)(mul count(W 2))base(W 0)m)
   as[[middle live]|]eqn:Rehash;[|discriminate].
- injection Run as Memory Count;subst final moved.
- eapply store_frame_trans;[apply name_memo_growth_frame;eapply memo_rehash_frame;exact Rehash|].
+ intro Run;injection Run as Memory Count;subst final moved.
+ eapply store_frame_trans;[apply name_memo_growth_frame;exact(memo_rehash_frame _ _ _ _ _ _ _ _ _ Rehash)|].
  apply name_memo_grow_header_frame.
 Qed.
 
@@ -90,7 +91,7 @@ Proof.
  - apply(frame_sizes _ _ _ _ _ Frame).
  - apply(frame_control _ _ _ _ _ Frame);intro Same;apply(f_equal U)in Same;vm_compute in Same;discriminate.
  - apply(frame_control _ _ _ _ _ Frame);intro Same;apply(f_equal U)in Same;vm_compute in Same;discriminate.
- - intros t Small;destruct(tier_small_cases t Small)as[->|->];unfold count;
+ - intros t Small;destruct(tier_small_cases t Small)as[-> | ->];unfold count;
    destruct c;apply(frame_control _ _ _ _ _ Frame);intro Same;apply(f_equal U)in Same;vm_compute in Same;discriminate.
  - intro t;split;apply(frame_arrays _ _ _ _ _ Frame);
    try(intro Same;apply(f_equal arr)in Same);destruct c;discriminate.

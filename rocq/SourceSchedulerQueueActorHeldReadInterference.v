@@ -117,7 +117,8 @@ Proof.
  intros Good Inactive.
  destruct(Q.shared_valid Payload hash base gate ds jobs q Good)as[Routing[Shared Related]].
  destruct Shared as[Control[Tree[Count[TreeSafe CountSafe]]]].
- unfold SourceDeferredStageCallbacks.count_permit in CountSafe;rewrite Inactive in CountSafe.
+ unfold SourceDeferredStageCallbacks.count_permit in CountSafe.
+ unfold X.raw in Inactive;rewrite Inactive in CountSafe.
  split;[exact CountSafe|exact Count].
 Qed.
 
@@ -188,6 +189,7 @@ Theorem refresh_invariant hash base gate ds jobs reader q phase ticker raw event
  N.observe_count(X.raw Payload q)raw event=Some next->
  L.Invariant Payload reader hash base gate ds jobs(L.mkState Payload(X.refresh Payload q next)phase).
 Proof.
+ unfold L.Invariant;cbn[L.runtime].
  intros[Good[Quiet[Held[NoTxn[At Others]]]]]Tick Observe.
  destruct(X.count_refresh Payload hash base gate ds jobs q ticker raw event next Good Quiet Tick Observe)as[After Ready].
  destruct(refresh_frames q raw event next Observe)as[Locals[[Mutex[Route[Transaction Tree]]]Reference]].

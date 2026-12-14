@@ -137,7 +137,11 @@ Proof.
  - exact Typed.
  - intro Miss.
    destruct(promotion_anon_miss_successor hashes st rank WF Miss)as[MissChecked[Size Count]].
-   rewrite Checked in MissChecked;injection MissChecked as Handle Store.
+   rewrite Checked in MissChecked.
+   assert (Pair : forall (a b : handle NameKind) (x y : NStore),
+     Some (a,x) = Some (b,y) -> a = b /\ x = y).
+   { intros a b x y Same. injection Same as H K. exact (conj H K). }
+   destruct (Pair _ _ _ _ MissChecked) as [Handle Store].
    destruct(promotion_anon_miss_fresh hashes st rank WF Miss)as[Cap[Fresh[Index Encoded]]].
    split;[exact Store|split;[exact Handle|split]].
    + rewrite Handle;exact Index.

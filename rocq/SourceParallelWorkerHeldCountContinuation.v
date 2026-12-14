@@ -127,7 +127,7 @@ Proof.
  intro Run;induction Run as[local|n local middle out First Rest IH];intros s Queue.
  - rewrite<-Queue,queue_same;constructor.
  - eapply more.
-   + apply count;apply read_step.
+   + apply count;eapply read_step with(after:=middle).
      rewrite Queue;destruct local;exact First.
    + rewrite<-(queue_twice s(L.runtime Packet middle)(L.runtime Packet out)).
      apply IH;reflexivity.
@@ -162,12 +162,13 @@ Theorem read_caller before after:ReadStep before after->
  C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common(runtime before))(W.common(runtime after)).
 Proof.
  intro Run;destruct Run as[s pc out Actual];apply C.scheduler.
- eapply SourcePromiseCallerAmbient.one.
+ eapply SourcePromiseCallerAmbient.one with(before:=W.scheduler s)(after:=L.runtime Packet out).
  - apply SourceSchedulerQueueActorAmbientExecution.primitive.
    exact(L.actual Packet who hash base gate ds jobs _ _ Actual).
  - unfold SourceSchedulerQueueActorPacketOrigin.records,
     SourceSchedulerQueueActorCounterTicks.scheduler,SourceSchedulerQueueActorCounterTicks.routing.
-   rewrite(proj1(proj2(L.stable Packet who _ _ Actual)));reflexivity.
+   apply f_equal;apply f_equal.
+   exact(proj1(proj2(L.stable Packet who _ _ Actual))).
  - reflexivity.
 Qed.
 (** End-to-end only for this bounded interval. The actual acquisition

@@ -40,15 +40,15 @@ and 19 declaration bodies matched. Three axioms and 34 rewrites remain
 unchanged. The [recursive promise plan](cloud/evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 has 1,353 sources beyond this prefix, including 13 target modules.
 
-The 1,019-module reset and guard work reached
-[721](cloud/evidence/agua-checker-reset-guards-v3/README.md),
-[722](cloud/evidence/agua-checker-reset-guards-v4/README.md) and
-[763 modules](cloud/evidence/agua-checker-reset-guards-v5/README.md) across
-successive attempts. The latest failure was a rewritten memo lookup.
-The typed reset passed isolated compiler trials. Its recursive audit is open.
-The [worker run](cloud/evidence/main-stop-cleanup-v1/README.md) compiled through
-module 1,714 of 1,738 and stopped on a rewrite. Its
-[retry](cloud/evidence/main-stop-cleanup-v2/README.md) stopped at memory admission.
+The 1,019-module reset and guard build reached
+[843](cloud/evidence/agua-checker-reset-guards-v6/README.md),
+[880](cloud/evidence/agua-checker-reset-guards-v7/README.md),
+[887](cloud/evidence/agua-checker-reset-guards-v8/README.md) and
+[898 modules](cloud/evidence/agua-checker-reset-guards-v9/README.md).
+The memo frame fix passed an isolated compiler check.
+The [worker shutdown build](cloud/evidence/main-stop-cleanup-v3/README.md)
+reached 1,716 of 1,738. Retry the caller routing proof.
+Both recursive audits remain open.
 Continue the reset, shutdown and byte-backed entry proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
