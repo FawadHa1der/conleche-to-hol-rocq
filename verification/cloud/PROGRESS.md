@@ -39,6 +39,9 @@ extended the mathematical prefix from 342 to 373. The
 and 19 declaration bodies matched. Three axioms and 34 rewrites remain
 unchanged. The [recursive promise plan](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 has 1,353 sources beyond this prefix, including 13 target modules.
+The [first attempt](evidence/hol-linux-knot-65-111-v1/README.md) needed
+arithmetic support. The [second](evidence/hol-linux-knot-65-110-v2/README.md)
+compiled 46 sources but was interrupted during live replay.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
