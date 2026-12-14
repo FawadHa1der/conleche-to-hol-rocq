@@ -112,6 +112,35 @@ SOURCE_EDITS = {
              b'''MP_TAC(ISPEC `middle:kexpr` (cases "kexpr")) THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[SOURCE_CACHED_THROW;SOURCE_CACHED_PURE_RUN;distinctness "sum"] THEN ASM_MESON_TAC[]''', 1),
         ]),
+    'Source_cached_memo_updates': (
+        '5f0f24b74840f533d16fab26a211654e64a719dc23d993213952bb72380abaa3',
+        [
+            (b'''DISCH_THEN(fun evidence ->
+    let existing,inserted = CONJ_PAIR evidence in
+    let certify prior =
+      FIRST [ACCEPT_TAC prior;
+             REPEAT GEN_TAC THEN COND_CASES_TAC THEN
+             ASM_REWRITE_TAC[injectivity "option"] THEN
+             ASM_MESON_TAC[prior;inserted]] in
+    REPEAT CONJ_TAC THENL (List.map certify (CONJUNCTS existing))));;''',
+             b'''REPEAT STRIP_TAC THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option"]) THEN
+  ASM_MESON_TAC[]);;''', 1),
+            (b'''DISCH_THEN(fun evidence ->
+    let existing,inserted = CONJ_PAIR evidence in
+    let certify prior =
+      FIRST [ACCEPT_TAC prior;
+             REPEAT GEN_TAC THEN COND_CASES_TAC THEN
+             ASM_REWRITE_TAC[injectivity "option"] THENL
+              [POP_ASSUM(fun th -> MAP_EVERY SUBST1_TAC
+                 (CONJUNCTS (REWRITE_RULE[PAIR_EQ] th))) THEN
+               DISCH_THEN (SUBST1_TAC o SYM) THEN ACCEPT_TAC inserted;
+               MATCH_ACCEPT_TAC prior]] in
+    REPEAT CONJ_TAC THENL (List.map certify (CONJUNCTS existing))));;''',
+             b'''REPEAT STRIP_TAC THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option"]) THEN
+  ASM_MESON_TAC[PAIR_EQ]);;''', 1),
+        ]),
     'Source_indexed_worker_twins': (
         'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
         [

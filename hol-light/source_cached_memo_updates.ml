@@ -20,9 +20,14 @@ let SOURCE_CACHED_MODE_STORE_UNARY_BACKED = prove
   REWRITE_TAC[SOURCE_MODE_STORE_UNARY;SOURCE_CACHED_UNARY_PURE] THEN
   REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
   REWRITE_TAC[SOURCE_CACHED_MODE_OK;SOURCE_MEMO_INSERT] THEN
-  REPEAT STRIP_TAC THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option"]) THEN
-  ASM_MESON_TAC[]);;
+  DISCH_THEN(fun evidence ->
+    let existing,inserted = CONJ_PAIR evidence in
+    let certify prior =
+      FIRST [ACCEPT_TAC prior;
+             REPEAT GEN_TAC THEN COND_CASES_TAC THEN
+             ASM_REWRITE_TAC[injectivity "option"] THEN
+             ASM_MESON_TAC[prior;inserted]] in
+    REPEAT CONJ_TAC THENL (List.map certify (CONJUNCTS existing))));;
 let SOURCE_CACHED_MODE_STORE_BINARY_BACKED = prove
  (`!mode env memos a b value.
    source_cachedModeOK mode env memos /\
@@ -32,9 +37,17 @@ let SOURCE_CACHED_MODE_STORE_BINARY_BACKED = prove
   REPEAT GEN_TAC THEN SPEC_TAC(`memos:source_mode_memos`,`memos:source_mode_memos`) THEN
   MATCH_MP_TAC source_mode_memos_INDUCT THEN REPEAT GEN_TAC THEN
   REWRITE_TAC[SOURCE_MODE_STORE_BINARY;SOURCE_CACHED_MODE_OK;SOURCE_MEMO_INSERT] THEN
-  REPEAT STRIP_TAC THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option"]) THEN
-  ASM_MESON_TAC[PAIR_EQ]);;
+  DISCH_THEN(fun evidence ->
+    let existing,inserted = CONJ_PAIR evidence in
+    let certify prior =
+      FIRST [ACCEPT_TAC prior;
+             REPEAT GEN_TAC THEN COND_CASES_TAC THEN
+             ASM_REWRITE_TAC[injectivity "option"] THENL
+              [POP_ASSUM(fun th -> MAP_EVERY SUBST1_TAC
+                 (CONJUNCTS (REWRITE_RULE[PAIR_EQ] th))) THEN
+               DISCH_THEN (SUBST1_TAC o SYM) THEN ACCEPT_TAC inserted;
+               MATCH_ACCEPT_TAC prior]] in
+    REPEAT CONJ_TAC THENL (List.map certify (CONJUNCTS existing))));;
 let SOURCE_CACHED_MODE_STORE_UNARY_BODY = prove
  (`!lane mode env memos d e value.
    source_envScoped env /\ source_rulesScoped env /\ source_ruleRhsScoped env /\
