@@ -1,0 +1,202 @@
+"""Disposable receipt/object fixtures only; no compiler or kernel is executed."""
+import argparse
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import rocq_incremental as inc
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, sort_keys=True))
+
+
+class IncrementalTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.prefix = self.root / 'prefix'; (self.prefix / 'bin').mkdir(parents=True)
+        self.tools = {name: self.prefix / 'bin' / name for name in ('coqc', 'coqchk', 'coqdep', 'ocamlc')}
+        for name, path in self.tools.items():
+            path.write_text('non-executable test fixture ' + name)
+        self.tool_hashes = {name: inc.sha(path) for name, path in self.tools.items()}
+        self.libraries = {'fixture': 'no installed library is loaded'}
+        self.runtime = inc.runtime_paths(self.prefix)
+        self.origin = self.root / 'origin'; self.origin.mkdir()
+        entries = {}
+        for name, deps in (('A', []), ('B', ['A'])):
+            (self.origin / (name + '.v')).write_text('source fixture ' + name)
+            (self.origin / (name + '.vo')).write_text('object fixture ' + name)
+            entries[name] = {'path': str(self.origin / (name + '.v')),
+                             'sha256': inc.sha(self.origin / (name + '.v')), 'imports': deps}
+        self.plan = {'order': ['A', 'B'], 'modules': entries, 'targets': ['B'], 'module_count': 2}
+        save(self.origin / 'source-plan.json', self.plan)
+        save(self.origin / 'identity.json', {'plan_sha256': inc.sha(self.origin / 'source-plan.json'),
+             'tool_sha256': self.tool_hashes, 'library_sha256': self.libraries, 'runtime': self.runtime})
+        for name, entry in entries.items():
+            source, obj = self.origin / (name + '.v'), self.origin / (name + '.vo')
+            inputs = [source] + [self.origin / (dep + '.vo') for dep in entry['imports']]
+            receipt = self.origin / 'evidence' / name / 'receipt.json'
+            self.make_receipt(receipt, [str(self.tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
+                              self.origin, inputs, [obj], inc.fresh.runner_policy(300, 12 * inc.GIB), '')
+            save(self.origin / 'compiled' / (name + '.json'), {'source_sha256': entry['sha256'],
+                 'object_sha256': inc.sha(obj), 'receipt': str(receipt), 'receipt_sha256': inc.sha(receipt)})
+
+    def make_receipt(self, path, command, cwd, inputs, outputs, policy, log):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (path.parent / 'command.log').write_text(log)
+        value = {'status': 'command_passed_not_proof_accepted', 'exit_code': 0, 'failure': None,
+                 'runner_sha256': inc.HELPERS[str(inc.CLOUD / 'linux_job.py')], 'command': command, 'cwd': str(cwd),
+                 'executable': {'path': str(Path(command[0]).resolve()), 'sha256': inc.sha(command[0])},
+                 'inputs': {str(p.resolve()): inc.sha(p) for p in inputs}, 'policy': policy,
+                 'expected_outputs': [str(p.resolve()) for p in outputs],
+                 'outputs': {str(p.resolve()): inc.sha(p) for p in outputs},
+                 'evidence_files': {'command.log': inc.sha(path.parent / 'command.log')}, **inc.FLAGS}
+        save(path, value)
+        return value
+
+    def origins(self, directory=None):
+        return inc.Origins([directory or self.origin], self.tool_hashes, self.libraries, self.runtime)
+
+    def test_changed_dependency_invalidates_unchanged_dependent(self):
+        origins = self.origins(); entry = self.plan['modules']['B']
+        self.assertIsNotNone(origins.select('B', entry, {'A': inc.sha(self.origin / 'A.vo')}))
+        self.assertIsNone(origins.select('B', entry, {'A': '0' * 64}))
+        self.assertIsNone(origins.select('B', dict(entry, imports=[]), {}))
+        self.assertIsNone(origins.select('B', dict(entry, sha256='0' * 64), {'A': '0' * 64}))
+
+    def test_failed_receipt_and_unmarked_output_are_not_reused(self):
+        marker_path = self.origin / 'compiled/A.json'
+        marker = json.loads(marker_path.read_text()); path = Path(marker['receipt'])
+        receipt = json.loads(path.read_text()); receipt.update(status='failed', exit_code=1)
+        save(path, receipt); marker['receipt_sha256'] = inc.sha(path); save(marker_path, marker)
+        with self.assertRaisesRegex(RuntimeError, 'did not succeed'):
+            self.origins().module(self.origin, 'A')
+        marker_path.unlink()  # A stale .vo alone cannot become a reuse candidate.
+        self.assertIsNone(self.origins().module(self.origin, 'A'))
+
+    def test_corrupted_source_object_or_toolchain_rejected(self):
+        original = (self.origin / 'A.vo').read_bytes()
+        (self.origin / 'A.vo').write_bytes(b'changed object')
+        with self.assertRaisesRegex(RuntimeError, 'changed origin input'):
+            self.origins().module(self.origin, 'A')
+        (self.origin / 'A.vo').write_bytes(original)
+        with self.assertRaisesRegex(RuntimeError, 'toolchain/runtime differs'):
+            inc.Origins([self.origin], self.tool_hashes, {'different': 'library'}, self.runtime)
+
+    def test_partial_copy_follows_original_successful_compiler_receipt(self):
+        copied = self.root / 'copied'; shutil.copytree(self.origin, copied)
+        original = self.origin / 'compiled/B.json'; marker = json.loads(original.read_text())
+        record = {'destination': str(copied / 'B.vo'), 'destination_sha256': marker['object_sha256'],
+                  'module_source_sha256': marker['source_sha256'],
+                  'original_compile_receipt': {k: marker[k] for k in ('receipt', 'receipt_sha256')},
+                  'original_compile_marker': {'path': str(original), 'sha256': inc.sha(original)}}
+        path = copied / 'copies/B.json'; save(path, record)
+        save(copied / 'compiled/B.json', {'kind': 'reused_partial_certificate',
+             'source_sha256': marker['source_sha256'], 'object_sha256': marker['object_sha256'],
+             'copy_receipt': str(path), 'copy_receipt_sha256': inc.sha(path)})
+        result = self.origins(copied).module(copied, 'B')
+        self.assertEqual(result['original_compile_receipt'], record['original_compile_receipt'])
+        self.assertEqual(result['dependencies'], {'A': inc.sha(self.origin / 'A.vo')})
+
+    def test_module_count_and_pin_mismatches_rejected(self):
+        pins = {n: e['sha256'] for n, e in self.plan['modules'].items()}
+        inc.validate_plan(self.plan, pins)
+        for bad in (1, True, 2.0):
+            with self.subTest(count=bad), self.assertRaises(RuntimeError):
+                inc.validate_plan(dict(self.plan, module_count=bad), pins)
+        with self.assertRaises(RuntimeError):
+            inc.validate_plan(self.plan, dict(pins, A='0' * 64))
+
+    def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None, build_name='build'):
+        plan = json.loads(json.dumps(self.plan))
+        if change_a:
+            new = self.root / 'new-A.v'; new.write_text('changed source fixture A')
+            plan['modules']['A'].update(path=str(new), sha256=inc.sha(new))
+        plan_path, pins_path = self.root / 'plan.json', self.root / 'pins.json'
+        save(plan_path, plan); save(pins_path, {n: e['sha256'] for n, e in plan['modules'].items()})
+        args = argparse.Namespace(plan=plan_path, source_pins=pins_path, prefix=self.prefix,
+            source_root=[self.root], build=self.root / build_name, profile='main', compile_only=True)
+        calls = []
+        def job(_dependency_digest, command, cwd, evidence, inputs, outputs, seconds, rss, reserve):
+            calls.append(command)
+            name = Path(command[0]).name
+            if name == 'coqchk':
+                raise AssertionError('compile-only must not invoke the kernel')
+            if command[1:] == ['--version']:
+                log = 'version 9.2.0 compiled with OCaml 5.4.1\n'
+            elif command[1:] == ['-version']:
+                log = '5.4.1\n'
+            elif command[1:] == ['-where']:
+                log = self.runtime['ROCQLIB'] + '\n'
+            elif name == 'coqdep':
+                log = 'A.v B.v\n' if '-sort' in command else 'A.vo: A.v\nB.vo: B.v A.vo\n'
+            else:
+                log = ''
+                for output in outputs:
+                    output.write_text('fixture new object ' + output.stem)
+            attempt = evidence / str(len(calls)); receipt_path = attempt / 'receipt.json'
+            value = self.make_receipt(receipt_path, command, cwd, inputs, outputs,
+                                      inc.fresh.runner_policy(seconds, rss), log)
+            return attempt, value
+        actual_save = inc.exclusive_json
+        def saving(path, value):
+            actual_save(path, value)
+            if tamper_copied_marker and path.name == 'B.json':
+                earlier = path.with_name('A.json')
+                earlier.write_text(earlier.read_text() + ' ')
+        with patch.object(inc.fresh, 'run_with_dependency_identity', side_effect=job), \
+                patch.object(inc.fresh, 'libraries', return_value=self.libraries), \
+                patch.object(inc, 'exclusive_json', side_effect=saving), contextlib.redirect_stdout(io.StringIO()):
+            result = inc.run_build(args, self.tools, self.tool_hashes, self.libraries, self.runtime,
+                                   self.origins(origin_directory))
+        return result, calls
+
+    def test_compile_only_reuses_valid_compiles_without_kernel_credit(self):
+        result, calls = self.fixture_build()
+        self.assertEqual(result['reused_modules'], ['A', 'B'])
+        self.assertEqual(result['compiled_modules'], [])
+        self.assertEqual(result['status'], 'compiled_diagnostic_not_kernel_checked')
+        self.assertFalse(result['recursive_kernel_checked'])
+        self.assertFalse(result['partial_certificate_issued'])
+        self.assertFalse(result['proof_acceptance'])
+        self.assertFalse(any(Path(c[0]).name == 'coqchk' for c in calls))
+
+    def test_changed_source_recompiles_it_and_its_dependent(self):
+        result, calls = self.fixture_build(change_a=True)
+        self.assertEqual(result['compiled_modules'], ['A', 'B'])
+        self.assertEqual(result['reused_modules'], [])
+        self.assertEqual([c[-1] for c in calls if c[1:2] == ['-q']], ['A.v', 'B.v'])
+
+    def test_modified_copied_marker_rejected_before_final_credit(self):
+        with self.assertRaisesRegex(RuntimeError, 'compiled/copied marker changed'):
+            self.fixture_build(tamper_copied_marker=True)
+        result = json.loads((self.root / 'build/result.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['recursive_kernel_checked'])
+
+    def test_live_plan_edits_allow_successive_incremental_copy_reuse(self):
+        first, _ = self.fixture_build(change_a=True)
+        self.assertEqual(first['compiled_modules'], ['A', 'B'])
+        original = self.origins(self.root / 'build').module(self.root / 'build', 'B')['original_compile_receipt']
+        (self.root / 'plan.json').write_text('next external draft')
+        (self.root / 'pins.json').write_text('{}')
+        # Original receipts refer to build-local copies, not the edited live controls.
+        self.assertEqual(self.origins(self.root / 'build').module(self.root / 'build', 'B')['original_compile_receipt'], original)
+        second, _ = self.fixture_build(change_a=True, origin_directory=self.root / 'build', build_name='second')
+        third, _ = self.fixture_build(change_a=True, origin_directory=self.root / 'second', build_name='third')
+        for result in (second, third):
+            self.assertEqual(result['reused_modules'], ['A', 'B'])
+            self.assertEqual(result['compiled_modules'], [])
+        self.assertEqual(self.origins(self.root / 'third').module(self.root / 'third', 'B')['original_compile_receipt'], original)
+
+
+if __name__ == '__main__':
+    unittest.main()
