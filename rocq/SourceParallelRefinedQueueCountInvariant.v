@@ -6,6 +6,7 @@
     notification provider, fairness or completed worker endpoint is claimed. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
 From ConLeche Require Import Syntax SourceDeferredBase SourceParallelInstallBody
+ SourceTreeCore SourceSchedulerQueueActorCountTicks
  SourceParallelWorkerRefinedFoundation SourceParallelRefinedQueueCore
  SourceParallelWorkerClaimMachine SourceParallelWorkerQueueMutexAvailability
  SourceParallelWorkerWaitEntryPhases SourceParallelHeldEntryRuntime
@@ -151,7 +152,7 @@ Theorem locked_ambient hash base gate ds jobs s actor birth timing low high pc:
 Proof.
  intros Before At Kind;pose proof(task_at s actor _ At(proj2 Before actor))as Fit.
  assert(Resources:Returned s actor /\ Protected s actor).
- { destruct Kind as[->|[->|->]];exact Fit. }
+ { destruct Kind as [Equal | [Equal | Equal]]; subst pc; exact Fit. }
  destruct(proj1 Before)as[Good[Quiet[Only Finite]]];split;[exact Good|split;[exact Quiet|split]].
  - eapply active_when_returned_owner;[exact Before|exact(proj2 Resources)|exact(proj1 Resources)].
  - split;assumption.

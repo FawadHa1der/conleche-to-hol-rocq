@@ -59,7 +59,8 @@ Definition legacy_view s:=W.state(common s)(fun actor=>option_map legacy_task(ta
 Definition embedded_task t:=task(W.origin t)(Legacy(W.workerPC t)).
 Definition embed s:=state(W.common s)(fun actor=>option_map embedded_task(W.workers s actor))
  (W.origins s)(W.drainRef s)(W.mainPC s).
-Definition put table actor value:=fun observer=>if observer=?actor then Some value else table observer.
+Definition put (table : nat -> option Task) actor value :=
+ fun observer => if observer =? actor then Some value else table observer.
 Definition updated s actor value runtime:=state runtime(put(tasks s)actor value)(origins s)(drainRef s)(mainPC s).
 Definition common_changed s runtime:=state runtime(tasks s)(origins s)(drainRef s)(mainPC s).
 Definition queue_common s queue:=W.queued(legacy_view s)queue.
@@ -267,12 +268,9 @@ Qed.
 Theorem read_local_caller s actor pc after:L.Step Packet actor(L.mkState Packet(queue s)pc)after->
  C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(queue_common s(L.runtime Packet after)).
 Proof.
- intro Actual;apply C.scheduler;eapply SourcePromiseCallerAmbient.one.
- - apply A.primitive;exact(L.actual Packet actor hash base gate ds jobs _ _ Actual).
- - unfold SourceSchedulerQueueActorPacketOrigin.records,
-    SourceSchedulerQueueActorCounterTicks.scheduler,SourceSchedulerQueueActorCounterTicks.routing.
-   rewrite(proj1(proj2(L.stable Packet actor _ _ Actual)));reflexivity.
- - reflexivity.
+ intro Actual.
+ exact(F.read_caller actor ds hash base gate jobs mode fuel pins parts _ _
+   (F.read_step actor(legacy_view s)pc after Actual)).
 Qed.
 Theorem count_tick_caller s actor raw event next:
  P.tick actor(L.ref Packet(queue s))=Some(raw,event)->

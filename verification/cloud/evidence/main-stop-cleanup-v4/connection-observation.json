@@ -1,0 +1,13 @@
+{
+  "after_reconnect": true,
+  "write_stdin_error": "write_stdin failed: Unknown process id 63723",
+  "command": "date -u; ps -C rocqworker -o pid,ppid,etime,args;ps -ef | grep '[r]ocq_incremental.py --plan verification/cloud/evidence/main-stop-cleanup-v4' |cut -c1-240; tail -3 verification/cloud/evidence/main-stop-cleanup-v4/driver.log",
+  "result": {
+    "chunk_id": "fe8d97",
+    "wall_time_seconds": 0.022887109,
+    "exit_code": 0,
+    "original_token_count": 165,
+    "output": "Mon Dec 14 19:20:10 UTC 2026\n    PID    PPID     ELAPSED COMMAND\n  11043    9454       00:47 /workspace/.proof-native/opam/conleche-linux/lib/rocq-runtime/../rocq-runtime/rocqworker --kind=compile -q -R . ConLeche SourceParallelWorkerRefinedFoundation.v\nagent       9454       1 12 19:14 ?        00:00:45 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u verification/cloud/rocq_incremental.py --plan verification/cloud/evidence/main-stop-cleanup-v4/plan.json \n1721/1738 SourceSchedulerQueueActorHeldReadValue: compiled\n1722/1738 SourceParallelWorkerCountDecision: compiled\n1723/1738 SourceParallelHeldEntryRuntime: compiled\n"
+  },
+  "terminal_exit_observed": false
+}

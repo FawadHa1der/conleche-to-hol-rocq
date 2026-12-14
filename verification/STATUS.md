@@ -62,8 +62,9 @@ The 1,019-module reset and guard build reached
 [964 modules](cloud/evidence/agua-checker-reset-guards-v10/README.md).
 The memo put invocation compiled. A reserved binder in the next file
 was renamed and the repaired promotion proof compiled in isolation.
-The [worker shutdown build](cloud/evidence/main-stop-cleanup-v3/README.md)
-reached 1,716 of 1,738. Retry the caller routing proof.
+The [worker shutdown build](cloud/evidence/main-stop-cleanup-v4/README.md)
+reached 1,723 of 1,738, including the repaired caller routing proof.
+Retry the explicit task-table type in the refined worker foundation.
 Both recursive audits remain open.
 Continue the reset, shutdown and byte-backed entry proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
