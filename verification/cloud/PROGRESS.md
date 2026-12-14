@@ -48,8 +48,10 @@ The [whole-image comparison](evidence/x64-whole-layout-v1/README.md)
 aligns 206,894 instructions with the PIE. The [recursive decoder audit](evidence/x64-checked-layout-v1/README.md)
 checked all 453 chunks separately. The [literal comparison](evidence/x64-elf-metadata-v1/README.md)
 matched the 1,132,694 text bytes and three metadata slices with the ELF.
-The [global link](evidence/x64-link-segments-v1/README.md), relocation,
-driver execution and hardware correspondence still require checking.
+The [569-module link build](evidence/x64-linked-checker-v1/README.md)
+compiled the global index, ca_start address, exact ordered chunks,
+relocation, numeric execution and ELF mapping. Recursive checking of
+those results and integration with the whole driver remain open.
 The separate matching trace stops before the body of intern_nanon.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
