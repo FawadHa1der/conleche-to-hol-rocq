@@ -1,0 +1,56 @@
+(* Tables are rendered from the pinned stage 3 quotations and source arrays. *)
+open Hol_fast
+open Native_dynamic_restore_stage3_prestate
+
+let expected_exports = [
+@@EXPECTED@@
+]
+let actual_exports = List.concat [
+@@ARRAYS@@
+]
+let declarations = [
+@@DECLARATIONS@@
+]
+
+let encode tm = Native_foundation_export_audit.native_export_hex
+  (Native_foundation_export_audit.native_export_term tm)
+
+let check kind name expected th =
+  let actual = concl th in
+  if hyp th <> [] || frees actual <> [] || frees expected <> [] ||
+     not (aconv expected actual)
+  then failwith ("unexpected or open stage 3 theorem " ^ name);
+  Printf.printf "STAGE3_%s\t%s\t%d\t%d\t%s\t%s\n%!" kind name
+    (List.length (hyp th)) (List.length (frees actual)) (encode expected) (encode actual)
+
+let () =
+  if List.map fst actual_exports <> List.map fst expected_exports ||
+     List.length actual_exports <> 129 || List.length declarations <> 19
+  then failwith "wrong stage 3 exports or declarations";
+  List.iter2 (fun (name,th) (_,quoted) ->
+    check "EXPORT" name (parse_term quoted) th) actual_exports expected_exports;
+  List.iter (fun (name,close,quoted,th) ->
+    let tm = parse_term quoted in
+    let expected = if close then list_mk_forall (frees tm,tm) else tm in
+    check "DECLARATION" name expected th) declarations;
+  let same a b = List.length a = List.length b &&
+    List.for_all2 (fun x y -> aconv (concl x) (concl y) && hyp x = hyp y) a b in
+  let rec split n xs = if n = 0 then [],xs else match xs with
+    | [] -> failwith "missing declarations"
+    | h :: t -> let front,tail = split (n - 1) t in h :: front,tail in
+  let delta = List.length (definitions ()) - List.length prior_definitions in
+  if delta < 0 then failwith "lost prior definitions";
+  let added,retained = split delta (definitions ()) in
+  if not (same retained prior_definitions && same (axioms ()) prior_axioms &&
+          same (basic_rewrites ()) prior_rewrites && types () = prior_types) ||
+     not (List.for_all (fun item -> List.mem item (constants ())) prior_constants)
+  then failwith "stage 3 changed prior kernel state";
+  List.iteri (fun i th ->
+    if hyp th <> [] || frees (concl th) <> [] then failwith "open stage 3 definition";
+    Printf.printf "STAGE3_DEFINITION\t%d\t%s\n%!" i (encode (concl th))) added;
+  let introduced = List.filter (fun item -> not (List.mem item prior_constants)) (constants ()) in
+  List.iteri (fun i (name,ty) ->
+    Printf.printf "STAGE3_CONSTANT\t%d\t%s\t%s\n%!" i name
+      (Native_foundation_export_audit.native_export_hex
+        (Native_foundation_export_audit.native_export_type ty))) introduced;
+  Printf.printf "STAGE3_DELTA\t%d\t%d\n%!" delta (List.length introduced)
