@@ -55,8 +55,10 @@ def segment(group, leaves):
 Lemma one{tag} : Segment {TEXT} {pos} {end} [{name}.linkedBlock]
   {name}.labelOffsets [{name}.targetOffsets].
 Proof.
-  refine (segment_one {TEXT} {pos} {end} {name}.linkedBlock
-    {name}.labelOffsets {name}.targetOffsets {name}.bytes_checked_{tag} _ _ _).
+  refine (segment_literal {TEXT} {pos} {end} {name}.linkedBlock
+    {name}.labelOffsets {name}.targetOffsets
+    {name}.targets {name}.startAddress {name}.parsed {name}.rows
+    {name}.bytes_checked_{tag} eq_refl eq_refl _ eq_refl _ _ _).
   all: vm_compute; reflexivity.
 Qed.
 """)
