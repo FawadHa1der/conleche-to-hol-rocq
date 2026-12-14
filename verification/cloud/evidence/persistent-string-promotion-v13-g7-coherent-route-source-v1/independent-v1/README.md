@@ -1,0 +1,13 @@
+# Independent coherent route source review
+
+Selected builder: `../build.draft02.py`, SHA256 `2c29b08ee103b155864c291d13fa9e70602363e50b714e6bbe248c315ae74397`.
+
+`review_builder03.py` passed 51 positive/conservation checks and 121 negative cases against bounded immutable metadata. Actual terminal return: `fd8436`, exit 0; `review.json` SHA256 `c7b8a8bb4a079c954de1f834d65c6335b62c8b63205b4bc084e4e3802c1459f8`. The four parent-held outputs match their exact predicted bytes. All 892 original source pins remain; exactly six explicit leaves are added, without expanding nested checked maps. The outer changes only two assignment values; the guard changes only six; all other bytes outside those values and all function/class bodies remain unchanged. Mutating every returned dictionary/list leaves the selected builder's constants and subsequent output unchanged.
+
+The initial `context-requirements.json` records a finite trace of active source readers. Its phrase “fresh active helper descriptor” for the descriptive context was ambiguous: `modules.recovery` names the proposed V14 helper path, while `source_clearance_context.helper` correctly names the held ce4 candidate actually cleared by root90fab. The final review records this distinction. The held root does not clear future canonical placement or issue a combined runtime review.
+
+The unexecuted `review_builder.py` targeted draft01. The preserved `review_builder02.py` selected draft02, but its run stopped on an unstated assumption that JSON nesting depth 2000 must reject. The actual source specifies byte caps and native decoder recursion handling, not that depth limit. `review_builder03.py` removes only that unsupported negative and records the correction. Both failed tool returns remain intact. No source correction was needed for that test issue.
+
+Only the pure builder ran. Operational helper, outer and guard sources were parsed or compared; their assignment expressions were evaluated with a Path constant and empty builtins. Side-effect audit guards covered pure calls. Generated future-path buffers remained in memory, and all writes stayed in this independent evidence directory. No selected payloads, provider, capture, consumer, proof, issuer or operational source module were executed or inspected through payload reads/stat. All positive metadata provenance came from existing pinned leaves; malformed semantic fixtures remained in memory.
+
+This is source review only. Runtime admission, canonical placement, future combined clearance, proof acceptance and `full_port_complete` remain false or pending. The source manifest seals a finite named set of evidence; its trailing seal tool return is preserved separately to avoid a self-hash cycle.

@@ -1,0 +1,53 @@
+{
+  "all_other_whitespace_check": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "exceptions": {
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/README.md": {
+      "bytes": 2325,
+      "sha256": "5eed454d6f3db70145c437badcfa453a1e15fb722bae68b59eaf772e36030c2e"
+    },
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/checks-tool-return.json": {
+      "bytes": 586,
+      "sha256": "5f1e562faaf72d08d82ca3a68109faf5630b89d2529b9c70084d0ade84271394"
+    },
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/core-source-read-tool-return.json": {
+      "bytes": 27118,
+      "sha256": "1b1b6bc675e7a43752a4c78a31f981195e6bf6033301b4ecd16bf8f1d71fb4fe"
+    },
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/current-membership-tool-return.json": {
+      "bytes": 2405,
+      "sha256": "f28892b09bfcfccbb2e22e0008feed5a920ac3612754771be121576a011a0abb"
+    },
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/held-conservation-tool-return.json": {
+      "bytes": 6214,
+      "sha256": "ce0fbadf316b15bc315ffb69cfc2db311cb305e3acb079a850af4cb8fbea3e28"
+    },
+    "verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/seal-tool-return.json": {
+      "bytes": 614,
+      "sha256": "58894d146dff2566c6bfb0019a195c2d5a6b01a06f7f0a13f6d4a006dd54165b"
+    }
+  },
+  "full_port_complete": false,
+  "original_staging_tool_return": {
+    "arguments": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 - <<'PY'\nimport json,hashlib,subprocess\nfrom pathlib import Path\nR=Path.cwd();D=R/'verification/cloud/evidence/persistent-string-promotion-v13-g7-coherent-route-root-v1'; raw=(D/'checkpoint-inventory.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='481c06f6147e9bf2b0138df1f44f2352eddf0547392d6a8b2c70e295cdc87669'\na=json.loads(raw)\nfor p,v in a['checked_files'].items():\n b=(R/p).read_bytes();assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'],p\npaths=(D/'commit-allowlist.txt').read_text().splitlines();assert len(paths)==len(set(paths))==155\npending=str((D/'staging-whitespace-review.json').relative_to(R));assert pending in paths and not (R/pending).exists()\nassert not subprocess.check_output(['git','diff','--cached','--name-only'])\nselected=[p for p in paths if p!=pending];assert len(selected)==154\nsubprocess.run(['git','add','--',*selected],check=True)\ncheck=subprocess.run(['git','diff','--cached','--check'],capture_output=True,text=True)\nprint(json.dumps({'rehash_count':len(a['checked_files']),'staged_count':len(selected),'check_exit_code':check.returncode,'stdout':check.stdout,'stderr':check.stderr},indent=2))\nPY",
+      "max_output_tokens": 6000,
+      "workdir": "/workspace/conleche-to-hol-rocq"
+    },
+    "result": {
+      "chunk_id": "e1c42b",
+      "exit_code": 0,
+      "original_token_count": 303,
+      "output": "{\n  \"rehash_count\": 177,\n  \"staged_count\": 154,\n  \"check_exit_code\": 2,\n  \"stdout\": \"verification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/README.md:14: new blank line at EOF.\\nverification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/checks-tool-return.json:8: new blank line at EOF.\\nverification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/core-source-read-tool-return.json:8: new blank line at EOF.\\nverification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/current-membership-tool-return.json:8: new blank line at EOF.\\nverification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/held-conservation-tool-return.json:8: new blank line at EOF.\\nverification/cloud/evidence/persistent-string-promotion-v13-combined-map-sufficiency-source-audit-v1/guard-current-source-peer-v1/seal-tool-return.json:8: new blank line at EOF.\\n\",\n  \"stderr\": \"\"\n}\n",
+      "wall_time_seconds": 0.465255122
+    },
+    "tool": "exec_command"
+  },
+  "proof_acceptance": false,
+  "reason": "Preserve exact frozen evidence bytes. Only new blank line at EOF diagnostics are excepted.",
+  "recorded_utc": "2026-12-14T14:35:57.809197+00:00",
+  "schema": "promotion_frozen_source_checkpoint_whitespace_review_v1"
+}

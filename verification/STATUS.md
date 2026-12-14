@@ -6,6 +6,23 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+Four next-route control sources are now physically placed: helper, plan, outer
+and guard, totaling 751,528 bytes (`26ae4b`, exit 0; generation `b9db2f38`). Root
+API review `f8af4044` rederived every held byte; independent concrete review
+`9ced6f60` passed 45 checks and confirmed actual/held/derived equality. The plan
+retains all 892 old explicit inputs and adds the repaired operational helper.
+Five new repair-review artifacts stay separately preserved offline; the next
+selection must retain all 15,721 old pairs and has not yet been generated.
+
+Source audit `6766757f` establishes the new 901-entry combined-map requirement
+for the conserved readers, conditional on resolving its future peer reference.
+All 694 current source pairs remain exact; inherited original 583, base/recipe,
+post/capture/history authorities still have their separate mandatory readers.
+Combined canonical peer/root issuance and MAT9 retargeting remain pending.
+The known next-selection floor is 1,879,911,797 bytes before new combined reviews,
+MAT and controls. Final U/K/R fit and fresh execution admission remain open.
+No capture or proof has run with these new sources; `full_port_complete=false`.
+
 The retry failure metadata is now validated: root disposition `0956aba6`
 was produced by validator session 40853 (start `a847cf`, terminal `fe4aa5`, exit 0).
 The bounded check authenticated 34 metadata files / 41,697,320 bytes, every
