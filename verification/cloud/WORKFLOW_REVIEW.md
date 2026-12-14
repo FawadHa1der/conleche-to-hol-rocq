@@ -92,6 +92,32 @@ The first two runs spent most of their time in that prefix. Review the next
 dependent proof scripts together where there is a specific shared issue.
 Compilation alone cannot expose failures in a dynamically loaded proof.
 
+## Follow-up review after the presize proof
+
+The workflow still spent substantial time repeating development failures
+inside large proof runs. Two changes have helped.
+
+- Single-file compiler trials now cover connected Rocq changes before
+  another build. The [promotion diagnostics](evidence/agua-checker-reset-guards-v11/README.md)
+  preserved 14 compilation failures and a timeout, and ultimately compiled
+  twelve files through the actual pair. One new 1,019-module build then
+  reached the kernel. The short timeout is a development choice. A slow
+  tactic merits inspection before another full run. A timed-out trial
+  cannot invalidate a later, separately authenticated success.
+- Isolated HOL tests use the archived statements and real prerequisite
+  definitions to expose tactic failures before repeating the full prefix.
+  The [constant cache](evidence/hol-cached-reads-trials-v1/README.md) and
+  [bulk traversal](evidence/hol-cached-bulk-trials-v1/README.md) tests now
+  pass all fourteen selected proofs. They still require the combined replay,
+  including its full registry comparison.
+
+The [597-module result](evidence/x64-intern-entry-v1/README.md) took one
+262.71-second kernel audit after grouping the three conditional presize
+updates, return and caller. Source authoring, artifact inspection, and
+independent review can proceed while the serial runner is occupied.
+Another independent replay of the same inputs solely to confirm a status
+update would add time without increasing coverage.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
@@ -105,8 +131,8 @@ HOL stage 2 passed its 146 export checks and independent registration review.
 [Stage 3](evidence/hol-linux-stage3-single-v1/README.md) passed all 129 new
 exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 records the 1,353 pending entries in the recursive promise plan.
-The actual x64 unified run covers eight
-kernels and 22 bounded properties. The newer dispatcher theorem reaches
-ca_f_check_a with the generated argument. The complete checker machine theorem
+The actual x64 unified run covers eight kernels and 22 bounded properties.
+The checked matching path now reaches ca_f_intern_reserved_pins with the
+three presize groups executed. The complete checker machine theorem
 remains open. These partial and overlapping counts cannot establish an
 overall completion percentage or a finish date.

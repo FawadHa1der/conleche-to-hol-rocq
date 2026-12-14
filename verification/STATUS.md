@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Thirteen further recursive checks passed. The closures overlap.
+Fourteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -26,6 +26,7 @@ Thirteen further recursive checks passed. The closures overlap.
 | [Mode 3 through cap_check](cloud/evidence/x64-cap-body-v1/README.md) | 548 | 11,934 steps, zero result, preserved memory and return to check_a |
 | [Mode 3 through pin comparison](cloud/evidence/x64-pin-loop-v1/README.md) | 561 | 375,322 steps to presize_tables on a match and both pin error paths to ca_error |
 | [Mode 3 through presize_tables](cloud/evidence/x64-intern-entry-v1/README.md) | 597 | 375,415–375,511 steps to intern_reserved_pins for matching pins |
+| [Promotion, reset and slice guards](cloud/evidence/agua-checker-reset-guards-v12/README.md) | 1,019 | Successful promotion and reset readiness assumed, actual reset execution derived |
 
 The matching-pin theorem starts from a physical ABI call with loaded,
 separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
@@ -68,13 +69,15 @@ The 1,019-module reset and guard build reached
 [898](cloud/evidence/agua-checker-reset-guards-v9/README.md),
 [964](cloud/evidence/agua-checker-reset-guards-v10/README.md) and
 [965 modules](cloud/evidence/agua-checker-reset-guards-v11/README.md).
-Twelve files now compile in isolation through the actual recursive
-promotion proof and its corollaries. The full closure needs a new run.
+After the promotion repairs the [twelfth run](cloud/evidence/agua-checker-reset-guards-v12/README.md)
+passed the recursive audit. The generated promote_n and pn_arm proofs
+assume successful invocation. Reset execution follows from readiness.
+Establishing those premises for reachable heaps remains open.
 The [worker shutdown build](cloud/evidence/main-stop-cleanup-v4/README.md)
 reached 1,723 of 1,738, including the repaired caller routing proof.
 Retry the explicit task-table type in the refined worker foundation.
-Both recursive audits remain open.
-Continue the reset, shutdown and byte-backed entry proofs. Use one proof job
+The worker audit remains open.
+Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
 incremental runner verifies original compiler receipts and dependency objects
