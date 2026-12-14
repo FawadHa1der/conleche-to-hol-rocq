@@ -1,0 +1,91 @@
+(* Load immediately after Hol_set_before and Hol_knot_sets. The serialized
+   syntax is the structural native_export grammar used by the Linux audits. *)
+open Hol_fast
+
+let atom s = string_of_int (String.length s) ^ ":" ^ s
+let rec encode_type = function
+  | Tyvar s -> "v" ^ atom s
+  | Tyapp (s,args) -> "t" ^ atom s ^ "[" ^ String.concat "" (List.map encode_type args) ^ "]"
+let rec encode_term = function
+  | Var (s,ty) -> "v" ^ atom s ^ encode_type ty
+  | Const (s,ty) -> "c" ^ atom s ^ encode_type ty
+  | Comb (f,x) -> "a(" ^ encode_term f ^ ")(" ^ encode_term x ^ ")"
+  | Abs (x,t) -> "l(" ^ encode_term x ^ ")(" ^ encode_term t ^ ")"
+let hex s =
+  let b = Buffer.create (2 * String.length s) in
+  String.iter (fun c -> Buffer.add_string b (Printf.sprintf "%02x" (Char.code c))) s;
+  Buffer.contents b
+let encode tm = hex (encode_term tm)
+
+let emit phase (ax,defs,rw,tys,cs) =
+  let term kind i th =
+    Printf.printf "HSET_STATE\t%s\tTERM\t%s\t%d\t%d\t%d\t%s\n"
+      phase kind i (List.length (hyp th)) (List.length (frees (concl th))) (encode (concl th)) in
+  List.iteri (term "AXIOM") ax;
+  List.iteri (term "DEFINITION") defs;
+  List.iteri (term "REWRITE") rw;
+  List.iteri (fun i (n,k) -> Printf.printf "HSET_STATE\t%s\tTYPE\t%d\t%s\t%d\n"
+    phase i (hex n) k) tys;
+  List.iteri (fun i (n,t) -> Printf.printf "HSET_STATE\t%s\tCONSTANT\t%d\t%s\t%s\n"
+    phase i (hex n) (hex (encode_type t))) cs;
+  Printf.printf "HSET_STATE_END\t%s\t%d\t%d\t%d\t%d\t%d\n%!"
+    phase (List.length ax) (List.length defs) (List.length rw)
+    (List.length tys) (List.length cs)
+
+let check kind name expected th =
+  let actual = concl th in
+  if hyp th <> [] || frees actual <> [] || frees expected <> [] || not (aconv expected actual)
+  then failwith ("open or changed set conclusion " ^ name);
+  Printf.printf "HSET_%s\t%s\t0\t0\t%s\t%s\n%!" kind name (encode expected) (encode actual)
+
+let close tm = list_mk_forall (frees tm,tm)
+
+(* recursion.ml generalizes free parameters separately in each clause, then
+   SPECL reopens them in the theorem exposed by new_recursive_definition. *)
+let finrec name quote th =
+  let head = "FINREC" in
+  if is_hidden head then failwith "hidden FINREC";
+  let opened = Fun.protect ~finally:(fun () -> unhide_constant head)
+    (fun () -> hide_constant head; parse_term quote) in
+  let c = mk_const (head,[]) in
+  let v = mk_var (head,type_of c) in
+  let raw = vsubst [c,v] opened in
+  if is_hidden head || hyp th <> [] || List.length (frees opened) <> 6 ||
+     List.length (frees (concl th)) <> 5 || not (aconv raw (concl th)) ||
+     not (aconv opened (subst [v,c] raw))
+  then failwith "unexpected open FINREC clauses";
+  Printf.printf "HSET_FINREC\t%s\t0\t5\t%s\t%s\n%!" name (encode opened) (encode (concl th));
+  let expected = list_mk_conj (map close (conjuncts raw)) in
+  check "DECLARATION" name expected (end_itlist CONJ (map GEN_ALL (CONJUNCTS th)))
+
+let exports = [
+@@EXPORTS@@
+]
+let declarations = [
+@@DECLARATIONS@@
+]
+let witnesses = [
+@@WITNESSES@@
+]
+let infix_delta = [
+@@INFIXES@@
+]
+
+let () =
+  Printf.printf "\nHSET_BEGIN\n%!";
+  emit "BEFORE" Hol_set_before.state;
+  let prior = Hol_set_before.operators in
+  let old,added = List.partition (fun (n,_) -> List.mem_assoc n prior) (infixes ()) in
+  if old <> prior || List.sort compare added <> List.sort compare infix_delta ||
+     type_abbrevs () <> Hol_set_before.abbrevs
+  then failwith "unexpected set parser change";
+  List.iter (fun (n,(k,a)) -> Printf.printf "HSET_INFIX\t%s\t%d\t%s\n%!" n k a) added;
+  List.iter (fun (name,quote,th) -> check "EXPORT" name (parse_term quote) th) exports;
+  List.iter (fun (name,quote,th) ->
+    if name = "Hol_knot_sets.FINREC" then finrec name quote th
+    else check "DECLARATION" name (close (parse_term quote)) th) declarations;
+  List.iter (fun (name,th) ->
+    if hyp th <> [] || frees (concl th) <> [] then failwith ("open set witness " ^ name);
+    Printf.printf "HSET_WITNESS\t%s\t0\t0\t%s\n%!" name (encode (concl th))) witnesses;
+  emit "AFTER" (axioms (),definitions (),basic_rewrites (),types (),constants ());
+  print_endline "HSET_END"
