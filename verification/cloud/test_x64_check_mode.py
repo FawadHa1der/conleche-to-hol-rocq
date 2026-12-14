@@ -1,5 +1,6 @@
 """Local dispatcher checks. Set X64_CHECKER_ELF to also verify the pinned binary."""
 import os
+import re
 from pathlib import Path
 import unittest
 
@@ -41,6 +42,21 @@ class CheckModeInspection(unittest.TestCase):
                          [(11, False, -80747, 0x1AE8D2), (29, True, 25, 0x1C2464),
                           (64, False, 25, 0x1C2487), (77, False, -80813, 0x1AE8D2),
                           (87, True, 50, 0x1C24B7)])
+
+    def test_rocq_literal_ranges(self):
+        # Reuse the independently fixed ELF image from this test, including
+        # its skipped blocks. Do not infer branch targets from the literals.
+        src = (ASSEMBLY.parents[2] / "rocq/X64CheckModeBytes.v").read_text()
+        for name, begin, end in [("checkHeadBytes", 0, 31), ("checkThreeBytes", 56, 89)]:
+            matches = re.findall(
+                rf"^Definition {name} : list Z := \[([0-9;\s]+)\]\.$", src, re.M)
+            self.assertEqual(len(matches), 1)
+            self.assertEqual(bytes(map(int, matches[0].split(";"))), IMAGE[begin:end])
+        self.assertIn("Definition checkAPC b := W (b + 1844407).", src.splitlines())
+        self.assertEqual(CHECK_A, 1844407)
+        self.assertEqual(CHECK, 1844268)
+        self.assertIn("  BytesAt m (checkPC b) (map B checkHeadBytes) /\\", src.splitlines())
+        self.assertIn("  BytesAt m (checkModePC b 56) (map B checkThreeBytes).", src.splitlines())
 
     def test_reject_every_altered_byte_including_skipped_blocks(self):
         for i in range(len(IMAGE)):

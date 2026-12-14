@@ -104,6 +104,6 @@ and final integrated audits. See [remaining obligations](../STATUS.md#remaining-
 HOL stage 2 passed its 146 export checks and independent registration review.
 Stage 3 has 129 pending exports. The actual x64 unified run covers eight
 kernels and 22 bounded properties. The newer dispatcher theorem reaches
-the first ca_f_check instruction. The complete checker machine theorem
+ca_f_check_a with the generated argument. The complete checker machine theorem
 remains open. These partial and overlapping counts cannot establish an
 overall completion percentage or a finish date.

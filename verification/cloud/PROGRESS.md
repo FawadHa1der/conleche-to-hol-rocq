@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Eight further recursive checks passed. The closures overlap.
+Nine further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -21,19 +21,21 @@ Eight further recursive checks passed. The closures overlap.
 | [Checker descriptor writes](evidence/x64-checker-stores-v2/README.md) | 239 | 5,361 actual store groups matched against generated ABI values |
 | [Mode 3 through ca_enter](evidence/x64-checker-entry-v1/README.md) | 242 | 10,928 steps from loaded images to entry, before the checker body |
 | [CALL to ca_f_check](evidence/x64-prologue-v4/README.md) | 399 | 10,943 steps, stack and memory representation at the first checker instruction |
+| [Mode 3 to ca_f_check_a](evidence/x64-mode-entry-v1/README.md) | 405 | 10,957 steps and matching generated check_a argument, before the callee body |
 
-The combined x64 result uses four scalar decoders, a physical ABI call,
+The combined x64 result uses five scalar decoders, a physical ABI call,
 loaded code and memory separation. The load bias b must be nonnegative
-with b + 1,844,268 below 2^64. The next 14 mode-3 instructions have an
-[ELF comparison](evidence/x64-prologue-v4/mode-bytes.json). The checker body,
-loader, hardware correspondence and remaining failure paths are open.
+with b + 1,844,407 below 2^64. The mode-3 proof connects the generated
+dispatcher's invocation to the physical RDI argument. Full program lookup,
+the callee body, loader, hardware and remaining failure paths are open.
 
 The [reviewed stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extends the accepted mathematical source prefix from 342 to 373. It checked
 146 closed exports, 37 declarations and 46 registration witnesses. Review
 accounted for 48 new definitions, 54 constants and three type operators.
-The previous four failed runs remain in the evidence tree. Stage 3 contains
-32 further sources, 129 exports and 19 declarations, all pending.
+The previous four failed runs remain in the evidence tree. The
+[stage 3 run](evidence/hol-linux-stage3-single-v1/launch-tool-return.json)
+targets 32 further sources, 129 exports and 19 declarations, all pending.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
