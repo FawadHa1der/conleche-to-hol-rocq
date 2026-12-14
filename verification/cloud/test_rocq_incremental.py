@@ -115,7 +115,8 @@ class IncrementalTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             inc.validate_plan(self.plan, dict(pins, A='0' * 64))
 
-    def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None, build_name='build'):
+    def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None,
+                      build_name='build', profile='main', kernel_log=None):
         plan = json.loads(json.dumps(self.plan))
         if change_a:
             new = self.root / 'new-A.v'; new.write_text('changed source fixture A')
@@ -123,21 +124,28 @@ class IncrementalTests(unittest.TestCase):
         plan_path, pins_path = self.root / 'plan.json', self.root / 'pins.json'
         save(plan_path, plan); save(pins_path, {n: e['sha256'] for n, e in plan['modules'].items()})
         args = argparse.Namespace(plan=plan_path, source_pins=pins_path, prefix=self.prefix,
-            source_root=[self.root], build=self.root / build_name, profile='main', compile_only=True)
+            source_root=[self.root], build=self.root / build_name, profile=profile, compile_only=kernel_log is None)
         calls = []
         def job(_dependency_digest, command, cwd, evidence, inputs, outputs, seconds, rss, reserve):
             calls.append(command)
             name = Path(command[0]).name
             if name == 'coqchk':
-                raise AssertionError('compile-only must not invoke the kernel')
-            if command[1:] == ['--version']:
+                if kernel_log is None:
+                    raise AssertionError('compile-only must not invoke the kernel')
+                self.assertEqual(reserve, 7 * inc.GIB)
+                log = kernel_log
+            elif command[1:] == ['--version']:
                 log = 'version 9.2.0 compiled with OCaml 5.4.1\n'
             elif command[1:] == ['-version']:
                 log = '5.4.1\n'
             elif command[1:] == ['-where']:
                 log = self.runtime['ROCQLIB'] + '\n'
             elif name == 'coqdep':
-                log = 'A.v B.v\n' if '-sort' in command else 'A.vo: A.v\nB.vo: B.v A.vo\n'
+                if '-sort' in command:
+                    log = ' '.join(n + '.v' for n in plan['order']) + '\n'
+                else:
+                    log = ''.join(f'{n}.vo: {n}.v' + ''.join(f' {d}.vo' for d in row['imports']) + '\n'
+                                  for n, row in plan['modules'].items())
             else:
                 log = ''
                 for output in outputs:
@@ -158,6 +166,66 @@ class IncrementalTests(unittest.TestCase):
             result = inc.run_build(args, self.tools, self.tool_hashes, self.libraries, self.runtime,
                                    self.origins(origin_directory))
         return result, calls
+
+    def add_elf_target(self):
+        name = 'AguaLELFChecker'
+        source = self.root / (name + '.v')
+        source.write_text('fixture for the single ELF target')
+        self.plan['order'].append(name)
+        self.plan['module_count'] += 1
+        self.plan['modules'][name] = {'path': str(source), 'sha256': inc.sha(source), 'imports': ['B']}
+        self.plan['targets'] = [name]
+
+    def test_elf_profile_is_limited_to_one_target(self):
+        with self.assertRaisesRegex(RuntimeError, 'AguaLELFChecker'):
+            self.fixture_build(profile='agua-elf')
+        self.add_elf_target()
+        self.plan['targets'].append('B')
+        with self.assertRaisesRegex(RuntimeError, 'AguaLELFChecker'):
+            self.fixture_build(profile='agua-elf')
+        self.assertFalse((self.root / 'build').exists())
+
+    def test_elf_profile_preserves_compiler_limits_and_existing_profiles(self):
+        self.assertEqual(inc.policies('agua'), inc.fresh.runner_policy(3600, 4 * inc.GIB))
+        self.assertEqual(inc.policies('main'), inc.fresh.runner_policy(3600, 16 * inc.GIB))
+        self.assertEqual(inc.policies('main', 'A', '0' * 64), inc.fresh.runner_policy(300, 12 * inc.GIB))
+        exception = inc.fresh.EXCEPTION
+        cases = [('A', '0' * 64), (exception['module'], exception['source_sha256']),
+                 (exception['module'], '0' * 64), *inc.fresh.LINUX_PENDING_SOURCE_PINS.items()]
+        for name, digest in cases:
+            with self.subTest(module=name, digest=digest):
+                self.assertEqual(inc.policies('agua-elf', name, digest), inc.policies('agua', name, digest))
+
+    def test_elf_kernel_receipt_and_identity_agree(self):
+        self.add_elf_target()
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        baseline = inc.fresh.resource_contract()
+        result, calls = self.fixture_build(profile='agua-elf', kernel_log=log)
+        self.assertEqual(result['reused_modules'], ['A', 'B'])
+        self.assertEqual(result['compiled_modules'], ['AguaLELFChecker'])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        self.assertEqual(calls[-1], [str(self.tools['coqchk']), '-silent', '-o', '-R', '.', 'ConLeche',
+                                     'ConLeche.AguaLELFChecker'])
+        identity = json.loads((self.root / 'build/identity.json').read_text())
+        self.assertEqual(identity['profile'], 'agua-elf')
+        expected = inc.fresh.runner_policy(10800, 8 * inc.GIB)
+        contract = identity['resource_contract']
+        self.assertEqual(contract['kernel'], expected)
+        self.assertEqual(contract['compile']['recursive_kernel_policy'], expected)
+        self.assertEqual(contract['compile']['fixed_arguments'],
+                         dict(baseline['fixed_arguments'], audit_seconds=10800, audit_rss_gib=8))
+        receipt = json.loads(Path(result['kernel_receipt']['receipt']).read_text())
+        self.assertEqual(receipt['policy'], expected)
+        self.assertEqual(inc.fresh.resource_contract(), baseline)
+
+    def test_elf_profile_still_rejects_unsafe_summary(self):
+        self.add_elf_target()
+        with self.assertRaisesRegex(RuntimeError, 'assumption category'):
+            self.fixture_build(profile='agua-elf', kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        result = json.loads((self.root / 'build/result.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['recursive_kernel_checked'])
 
     def test_compile_only_reuses_valid_compiles_without_kernel_credit(self):
         result, calls = self.fixture_build()

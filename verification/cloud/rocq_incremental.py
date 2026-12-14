@@ -36,7 +36,22 @@ def runtime_paths(prefix):
 def policies(profile, name=None, digest=None):
     if name is not None:
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
+    if profile == 'agua-elf':
+        return fresh.runner_policy(10800, 8 * GIB)
     return fresh.runner_policy(3600, (16 if profile == 'main' else 4) * GIB)
+
+
+def resource_contract(profile):
+    kernel = policies(profile)
+    compiler = fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.resource_contract()
+    if profile == 'agua-elf':
+        # The inherited compiler description also records the audit limits.
+        # Update the build-local copy so it agrees with the kernel receipt.
+        compiler['schema'] = 'rocq_incremental_agua_elf_profile_v1'
+        compiler['fixed_arguments'].update(audit_seconds=kernel['timeout_seconds'],
+                                           audit_rss_gib=kernel['rss_cap_bytes'] // GIB)
+        compiler['recursive_kernel_policy'] = kernel
+    return {'compile': compiler, 'kernel': kernel}
 
 
 def validate_plan(plan, pins):
@@ -212,6 +227,8 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                      str(pins_path): hashlib.sha256(pins_bytes).hexdigest()}
     plan, pins = json.loads(plan_bytes), json.loads(pins_bytes)
     order, entries, targets = validate_plan(plan, pins)
+    if args.profile == 'agua-elf':
+        need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
     allowed = [fresh.ROOT.resolve(), *[p.resolve(strict=True) for p in args.source_root]]
     sources = {name: (fresh.ROOT / entries[name]['path']).resolve(strict=True) for name in order}
     for name, source in sources.items():
@@ -242,8 +259,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 'tool_sha256': tool_hashes, 'library_sha256': library_hashes, 'runtime': runtime,
                 'helpers': HELPERS, 'helper_snapshots': helper_snapshots,
                 'profile': args.profile, 'compile_only': args.compile_only,
-                'resource_contract': {'compile': fresh.runner_policy(300, 12 * GIB) if args.profile == 'main'
-                                      else fresh.resource_contract(), 'kernel': policies(args.profile)},
+                'resource_contract': resource_contract(args.profile),
                 'origins': [{'path': str(p), 'identity_sha256': origins.hash(p / 'identity.json')}
                             for p in origins.directories], **FLAGS}
     exclusive_json(build / 'identity.json', identity)
@@ -360,7 +376,7 @@ def main():
     parser.add_argument('--source-pins', type=Path)
     parser.add_argument('--source-root', type=Path, action='append', default=[])
     parser.add_argument('--build', type=Path)
-    parser.add_argument('--profile', choices=('main', 'agua'))
+    parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf'))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()
