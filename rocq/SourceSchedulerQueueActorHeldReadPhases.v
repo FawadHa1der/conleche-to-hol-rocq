@@ -191,7 +191,7 @@ Proof.
  - exact(SourceSchedulerQueueActorIdleRead.valid V who q hash base gate ds jobs Good).
  - split;[exact(SourceSchedulerQueueActorIdleRead.quiet V who q answer At Quiet)|split;[exact Hold|split;[exact Idle|split]]].
    + exact(SourceSchedulerQueueActorIdleRead.selected V who q).
-   + intros observer Different Active;unfold CP.Valid.
+   + intros observer Different Active;unfold CP.Valid;cbn[enter runtime] in Active|-*.
      rewrite SourceSchedulerQueueActorIdleRead.other by exact Different.
      apply Protocol;rewrite SourceSchedulerQueueActorIdleRead.other_local in Active by exact Different;exact Active.
 Qed.

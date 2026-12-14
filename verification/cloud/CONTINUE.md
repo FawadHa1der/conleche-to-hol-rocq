@@ -38,8 +38,11 @@ Review all exports and the actual registration changes before stage 3.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
-Continue the reset repairs, worker shutdown check and byte-backed entry
-body. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
+The [worker run](evidence/main-stop-cleanup-v1/README.md) compiled through
+module 1,714 of 1,738 and stopped on a rewrite. Its
+[retry](evidence/main-stop-cleanup-v2/README.md) stopped at memory admission.
+Continue the reset, shutdown and byte-backed entry proofs. Use one proof job
+at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
 incremental runner verifies original compiler receipts and dependency objects
 before reuse and requires a new full kernel audit for a checked result.
