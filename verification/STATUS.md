@@ -9,9 +9,22 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Continue with the generated checker bindings for name promotion and reset,
-the allocating EREC slice proof, worker shutdown, HOL stages 2 and 3, and the
-actual x64 driver. Use one proof job at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
+Three further recursive checks passed. The closures overlap.
+
+| Checked result | Modules | Remaining boundary |
+| --- | ---: | --- |
+| [x64 guard and mode write](cloud/evidence/x64-driver-mode-v2/README.md) | 13 | Through the 17th scalar step, before setup |
+| [Allocating name slice](cloud/evidence/agua-name-slice-v3/README.md) | 202 | Tier-zero words, explicit code bindings |
+| [Generated checker bindings](cloud/evidence/agua-checker-strings-slices-v1/README.md) | 800 | Typed persistent slice execution and conditional string promotion |
+
+The [stage 2 HOL run](cloud/evidence/hol-linux-stage2-single-v1/launch-tool-return.json)
+started in session 24156. All 36 source compiles, the link and object
+inspection passed. Check the existing replay result before continuing with
+stage 3. The expected 146 exports are pending actual replay and review.
+
+The next Rocq work covers worker shutdown and cleanup, the generated
+recursive name-promotion and reset bindings, the remaining slice guards,
+and the x64 setup connection. Use one proof job at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
 incremental runner verifies original compiler receipts and dependency objects
 before reuse and requires a new full kernel audit for a checked result.
