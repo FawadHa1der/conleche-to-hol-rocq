@@ -2,32 +2,21 @@
 
 ## Current direction — 2026-12-14
 
-Fresh replay is now running in `/workspace/.proof-native/linux-fresh694-v1`
-(actual session 29537), using reviewed driver `437f1a1d`. The first 13 modules
-compiled successfully from source; no final kernel result or new acceptance is
-claimed. [Focused source review](rocq-fresh-v2-review.md) passed; seven policy regression
-tests passed. The launch receipt and live driver log are under
-`verification/cloud/evidence/fresh694-linux-v1/`. Continue by observing this
-existing session and its receipts, not by starting another build concurrently.
-The previous workflow/preservation checkpoint is pushed as `680a8f93`.
+**The full port remains incomplete.** The independent Linux rebuild passed
+all 694 fresh compiles and recursive Rocq checking of the eight targets and
+their complete dependency closure. The [kernel summary](evidence/fresh694-linux-v1/kernel-summary.txt)
+has four empty assumption categories. See the [result and scope](evidence/fresh694-linux-v1/README.md).
+The earlier 692-module attempt and paused recovery route retain their original
+status. No historical project objects entered the fresh build.
 
-The historical-object recovery wrapper chain is paused. We are switching to an
-independent fresh build of all 694 pinned Rocq modules with the existing bounded
-serial runner. The workflow review removes repeated review-of-review layers and
-mandatory live historical captures from this new route; source fidelity,
-resource monitoring, actual receipts and complete recursive kernel/assumption
-checks remain required. See [the workflow decision](WORKFLOW_REVIEW.md).
+Continue with the generated checker bindings for name promotion and reset,
+the allocating EREC slice proof, worker shutdown, HOL stages 2 and 3, and the
+actual x64 driver. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
+explains which historical checks apply to the old recovery route. The Linux
+incremental runner verifies original compiler receipts and dependency objects
+before reuse and requires a new full kernel audit for a checked result.
 
-The prior attempt reached 692/694 compiler markers (577 certificate reuses and
-115 fresh compilations), not final kernel acceptance. The module-693 repair,
-module 694 and full audit remain pending. The new route recompiles all 694.
-Overall semantic, HOL and actual x64 integration work remains substantial.
-`full_port_complete=false`.
-
-The latest pushed checkpoint before this decision is `85ae86fe`. Subsequent
-finite source work is preserved: MAT9 issuance review `e3ecadbb` passed, and
-D12 static placement `fc3f2f` wrote three source files (33,494 bytes). No D12
-driver, capture, gate or proof ran; the remaining wrapper agents are paused.
+## Earlier recovery work
 
 The records below describe the paused recovery route at their original scope.
 Its operational prerequisites apply only if that route is resumed; they do not
