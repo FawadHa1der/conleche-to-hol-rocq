@@ -43,6 +43,9 @@ has 1,353 sources beyond this prefix, including 13 target modules.
 The [first attempt](evidence/hol-linux-knot-65-111-v1/README.md) needed
 arithmetic support. The [second](evidence/hol-linux-knot-65-110-v2/README.md)
 compiled 46 sources but was interrupted during live replay.
+[Isolated trials](evidence/hol-worker-trials-v1/README.md) found and
+repaired a lost lookup equation in row 75. The 26 selected proofs and
+53 arithmetic sites passed. Full replay and exact registry checks remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

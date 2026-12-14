@@ -17,10 +17,18 @@ PLAN = ROOT / 'verification/logs/hol-native-dynamic-knot-restoration-plan-v1.jso
 PLAN_SHA256 = 'aee92daa2b854e9c0c8f1218bd8cf7ea224ab9422ffe10e081ee3a03b3cdcdf5'
 PINS = {PLAN: PLAN_SHA256}
 
-# The only differences from the two historical source pins are parentheses.
+# Two arithmetic grouping repairs and a proof-script repair for worker twins.
 # Keep the archived hashes intact and check the inverse edit byte for byte.
 # See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
-PARENTHESES = {
+SOURCE_EDITS = {
+    'Source_indexed_worker_twins': (
+        'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
+        [
+            (b"  DISJ_CASES_THEN2 SUBST1_TAC (X_CHOOSE_THEN `a:num#constant_info` ASSUME_TAC)\n    (ISPEC `source_indexedMap fe n` (cases \"option\")) THEN ASM_REWRITE_TAC[] THEN",
+             b"  STRUCT_CASES_TAC(ISPEC `source_indexedMap fe n`(cases \"option\")) THEN ASM_REWRITE_TAC[] THEN", 1),
+            (b"  CONJ_TAC THEN GEN_TAC THEN\n  DISJ_CASES_THEN2 SUBST1_TAC (X_CHOOSE_THEN `a:num#num#num` SUBST1_TAC)\n    (ISPEC `B(n:kname):(num#num#num)option` (cases \"option\")) THEN",
+             b"  CONJ_TAC THEN GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `B(n:kname):(num#num#num)option`(cases \"option\")) THEN", 1),
+        ]),
     'Source_abstract_range': (
         '95bf65328dd25430d5d7ec2077e9a8d1b2f3cb1d328636b1f33eb8b3bc655489',
         [
@@ -235,10 +243,10 @@ def select(first, last, available, inputs=None):
         if unit not in cached:
             require(unit in providers, 'no pinned source provider ' + unit)
             source, digest, opens = providers[unit]
-            current, edits = PARENTHESES.get(unit, (digest, []))
+            current, edits = SOURCE_EDITS.get(unit, (digest, []))
             data = original = read(source, current, pins)
             for revised, old, count in edits:
-                require(original.count(revised) == count, 'wrong grouping count ' + unit)
+                require(original.count(revised) == count, 'wrong inverse edit count ' + unit)
                 original = original.replace(revised, old)
             require(hashlib.sha256(original).hexdigest() == digest, 'wrong historical source ' + unit)
             clean, plain = source_text(data, unit)

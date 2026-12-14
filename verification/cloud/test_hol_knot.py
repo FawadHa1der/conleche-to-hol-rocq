@@ -35,7 +35,7 @@ class Knot(unittest.TestCase):
         for row in self.rows[64:110]:
             unit = row['unit']
             data = original = sources.local(row['host_source']).read_bytes()
-            for current, old, _ in sources.PARENTHESES.get(unit, (None, []))[1]:
+            for current, old, _ in sources.SOURCE_EDITS.get(unit, (None, []))[1]:
                 original = original.replace(current, old)
             self.assertEqual(hashlib.sha256(original).hexdigest(), row['host_source_sha256'])
             exports, decl, types = sources.bindings(row, *sources.source_text(data, unit))
@@ -56,10 +56,17 @@ class Knot(unittest.TestCase):
 
     def test_wrong_parenthesis_reversal(self):
         unit = 'Source_abstract_range'
-        digest, edits = sources.PARENTHESES[unit]
-        with patch.dict(sources.PARENTHESES, {unit: (digest, edits[1:])}):
+        digest, edits = sources.SOURCE_EDITS[unit]
+        with patch.dict(sources.SOURCE_EDITS, {unit: (digest, edits[1:])}):
             with self.assertRaisesRegex(ValueError, 'wrong historical source'):
                 sources.select(65, 72, self.prior)
+
+    def test_incomplete_worker_proof_reversal(self):
+        unit = 'Source_indexed_worker_twins'
+        digest, edits = sources.SOURCE_EDITS[unit]
+        with patch.dict(sources.SOURCE_EDITS, {unit: (digest, edits[1:])}):
+            with self.assertRaisesRegex(ValueError, 'wrong historical source'):
+                sources.select(65, 75, self.prior)
 
     def test_incomplete_prefix(self):
         with self.assertRaisesRegex(ValueError, 'exact preceding knot prefix'):
