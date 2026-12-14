@@ -28,3 +28,24 @@ python3 -B verification/cloud/checker_elf_metadata.py --elf "$X64_CHECKER_ELF"
 The extractor compares the checked-in literals by default. Use
 `--output` with a new filename for a separate copy. These checks do
 not run the binary or prove loader behavior. `full_port_complete=false`.
+
+## Independent literal comparison
+
+The [readback](literal-comparison.json) parsed all 226,191 literal rows
+in the 46 grouped sources and compared the bytes and directive widths.
+It also read the three metadata lists directly from the Rocq file.
+It used neither the disassembler nor the generator. All 1,134,630
+bytes matched at the four file offsets used by the mapping proof.
+The other 1,577,074 file bytes are outside those four slices.
+
+The first development comparison rejected a wrapped metadata row
+because it split the list at an indented continuation. The parser now
+requires the start of another map expression. The [four tests](content-tests.log)
+include wrapped literals, noncanonical bytes, incorrect grouping,
+overlong instructions and mutations at both ends of every slice.
+
+```sh
+export X64_CHECKER_GROUPS=/workspace/.proof-native/checker-byte-groups-v1
+python3 -B verification/cloud/check_checker_elf_content.py --elf "$X64_CHECKER_ELF" --groups "$X64_CHECKER_GROUPS"
+python3 -B verification/cloud/test_checker_elf_content.py -v
+```
