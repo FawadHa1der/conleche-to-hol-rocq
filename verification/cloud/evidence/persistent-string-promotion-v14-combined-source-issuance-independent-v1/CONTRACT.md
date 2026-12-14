@@ -1,0 +1,11 @@
+# Pending finite canonical issuance audit
+
+This source package is pending actual independently supplied canonical peer/root descriptors. `REPORT_TEMPLATE.json` is explicitly not an actual review. The audit must not be invoked until root supplies those descriptors; no canonical output is written by this script.
+
+`review.draft01.py` accepts one explicit parameter file under this directory, with exactly `schema`, `canonical_peer`, and `canonical_root`. The schema is `promotion_v14_combined_issuance_observed_inputs_v1`; each descriptor is exactly `{path,sha256}` with its fixed canonical V14 path and actual lowercase SHA-256. No placeholder hash or inferred placement timestamp is accepted.
+
+The finite audit authenticates the preserved held84dd/inventory899f/source receipt966888/seals, actual two canonical JSON files, the actual V14 guard and plan, old MAT8 source, map audit and current module declaration metadata. It never follows the 900-map leaves or imports operational source. It requires exact held-peer bytes, closed12 peer, closed10 semanticV13 root at its V14 path, exact900/901 union, root-to-peer descriptor equality, false authority flags, source-review UTC ordering, all694 declared source obligations, and exact conserved consumer body hashes. The root intentionally has no `runtime_admission` field; adding one fails its closed schema.
+
+The retained inventory is an authenticated prior bounded source-byte observation. It does not establish fresh SC closure, current identity, or process absence. MAT8 still selects V13 descriptors; this audit only establishes compatibility of its conserved `source_closure` predicate with a future correctly reviewed V14 retarget. MAT9 source finalization and actual runtime admission remain separate. Full historical and final-boundary source maps, old378 extras, and every old15721 physical selection pair remain required.
+
+Root issuance receipts/generation records are not guessed. If supplied, their actual schemas can be reviewed separately before this audit is finalized; the initial script makes no receipt-semantics claim. Peer UTC denotes source-review construction, root UTC source clearance, not placement or tool-return instants. No UTC is invented for the inventory or source audit return.

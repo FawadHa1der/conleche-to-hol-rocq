@@ -1,0 +1,9 @@
+# Selected finite issuance audit
+
+`review.draft02.py` is the selected source, pending its independent static review and actual bounded invocation. It retains the exact initial parameter interface, and additionally binds the actual root issuance generation and complete original tool receipt supplied by root. `parameters.json` records root's independently observed canonical descriptors: peer84dd (138,114 bytes) and root016f (133,101 bytes). Their expected hashes are not inferred from the receipt being checked.
+
+The selected audit checks canonical bytes against those descriptors, the exact held peer, closed root10/peer12 schemas, exact900/901 checked maps, strict UTC source-review ordering, canonical guard selectors and conserved guard/MAT8 predicate bodies, prior inventory/actual966888 joins, all694 current source obligations, and the actual995d40 issuance envelope/arguments/stdout/generation joins. It reads only a finite set of source and metadata files with a 16 MiB read cap. It does not rescan the900 source leaves or all52 metadata files recorded by root, execute operational source, or write canonical records.
+
+The generation's52 metadata claims are checked for shape, total bytes, and consistency where this finite audit independently reads the same files; they are not presented as a new52-file rehash. Source inventory966888 is a preserved source-byte observation, not a new SC capture or identity/absence claim. MAT8 still selects V13 in its actual constant table. Only its conserved predicate is relevant here; MAT9 finalization and source review remain separate.
+
+The initial `CONTRACT.md`, `REPORT_TEMPLATE.json`, and uninvoked draft01 remain preserved. The actual final `review.json` can be created only by a successful selected audit after the real canonical descriptors are supplied. Its runtime, execution, proof, and full-port flags remain false.

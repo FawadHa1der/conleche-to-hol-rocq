@@ -1,21 +1,33 @@
 # Continue the full port in Codex Cloud
 
-Four next-route control sources are now physically placed: helper, plan, outer
-and guard, totaling 751,528 bytes (`26ae4b`, exit 0; generation `b9db2f38`). Root
-API review `f8af4044` rederived every held byte; independent concrete review
-`9ced6f60` passed 45 checks and confirmed actual/held/derived equality. The plan
-retains all 892 old explicit inputs and adds the repaired operational helper.
-Five new repair-review artifacts stay separately preserved offline; the next
-selection must retain all 15,721 old pairs and has not yet been generated.
+The coherent recovery sources and closure audit are pushed at `c971ec66`.
+Root has now issued canonical combined peer `84dd7a0a` (900 pins / 138,114 bytes)
+and root `016f45ba` (901 pins / 133,101 bytes), actual `995d40`, exit 0.
+Generation `a88af820` retains the exact issuance; independent review `dd1faa1c`
+passed 403 checks of canonical bytes, closed schemas, maps, receipt joins and
+source-review chronology. The earlier source inventory authenticated all 694
+current source pairs; neither this finite review nor root issuance repeats that
+900-file scan or establishes current physical capture/absence authority.
 
-Source audit `6766757f` establishes the new 901-entry combined-map requirement
-for the conserved readers, conditional on resolving its future peer reference.
-All 694 current source pairs remain exact; inherited original 583, base/recipe,
-post/capture/history authorities still have their separate mandatory readers.
-Combined canonical peer/root issuance and MAT9 retargeting remain pending.
-The known next-selection floor is 1,879,911,797 bytes before new combined reviews,
-MAT and controls. Final U/K/R fit and fresh execution admission remain open.
-No capture or proof has run with these new sources; `full_port_complete=false`.
+Root API clearance `f35b6f35` then rederived MAT9 from ten actual metadata
+buffers / 1,330,052 bytes. The selected builder had independent 45-check /
+168-rejection source review. Actual placement `692c56`, exit 0, wrote exactly
+62,250 source bytes, SHA `3f5ca42a` (generation `5c459d66`). Only the six
+helper/plan/outer/guard/source-root/source-peer descriptors changed; every other
+MAT8 source byte remains unchanged. MAT9 has not been executed. Its independent
+concrete placement review and canonical source clearance remain pending.
+
+The four earlier helper/plan/outer/guard files total 751,528 bytes (`26ae4b`;
+independent concrete review `9ced6f60`, 45 checks). Their plan retains all 892 old
+explicit inputs and adds the repaired helper. The conserved-reader map audit
+`6766757f` preserves separate original 583, base/recipe, post/capture/history
+obligations. Five new repair-review artifacts remain offline provenance.
+The next selection must retain all 15,721 old pairs and has not been generated.
+Its known source subtotal is 1,880,245,262 bytes, including the four files, actual
+combined review bytes and MAT9, before new MAT reviews and selection/other
+controls. This is not a final U/K/R bound or admission. No capture or proof has
+run with these sources; final fit and execution admission remain open.
+Proof endpoints are unchanged and `full_port_complete=false`.
 
 The retry failure metadata is now validated: root disposition `0956aba6`
 was produced by validator session 40853 (start `a847cf`, terminal `fe4aa5`, exit 0).
