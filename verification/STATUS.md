@@ -1,5 +1,29 @@
 # Port completion status
 
+## Current direction — 2026-12-14
+
+The historical-object recovery wrapper chain is paused. We are switching to an
+independent fresh build of all 694 pinned Rocq modules with the existing bounded
+serial runner. The workflow review removes repeated review-of-review layers and
+mandatory live historical captures from this new route; source fidelity,
+resource monitoring, actual receipts and complete recursive kernel/assumption
+checks remain required. See [the workflow decision](cloud/WORKFLOW_REVIEW.md).
+
+The prior attempt reached 692/694 compiler markers (577 certificate reuses and
+115 fresh compilations), not final kernel acceptance. The module-693 repair,
+module 694 and full audit remain pending. The new route recompiles all 694.
+Overall semantic, HOL and actual x64 integration work remains substantial.
+`full_port_complete=false`.
+
+The latest pushed checkpoint before this decision is `85ae86fe`. Subsequent
+finite source work is preserved: MAT9 issuance review `e3ecadbb` passed, and
+D12 static placement `fc3f2f` wrote three source files (33,494 bytes). No D12
+driver, capture, gate or proof ran; the remaining wrapper agents are paused.
+
+The records below describe the paused recovery route at their original scope.
+Its operational prerequisites apply only if that route is resumed; they do not
+override the independent fresh-build decision above.
+
 **Incomplete. Do not use this repository as an end-to-end consistency certificate.**
 
 This file distinguishes newly checked work from the still-unresolved audit findings. It is a work record, not a proof or a completeness claim. The original findings are preserved in [the audit](../audit/REPORT.md); its evidence concerns the original revision recorded in [UPSTREAM.lock.json](../UPSTREAM.lock.json).
@@ -20,8 +44,20 @@ buffers / 1,330,052 bytes. The selected builder had independent 45-check /
 168-rejection source review. Actual placement `692c56`, exit 0, wrote exactly
 62,250 source bytes, SHA `3f5ca42a` (generation `5c459d66`). Only the six
 helper/plan/outer/guard/source-root/source-peer descriptors changed; every other
-MAT8 source byte remains unchanged. MAT9 has not been executed. Its independent
-concrete placement review and canonical source clearance remain pending.
+MAT8 source byte remains unchanged. MAT9 has not been executed. Concrete peer
+`2a13f37f` passed 54 checks; map peer `4b764253` passed 21 checks, and the held
+peer record passed 69 checks / 17 negative cases (`6dc290f3`). Root independently
+authenticated 35 source/metadata files / 7,532,255 bytes (`79fa73`), including
+all 28 direct source leaves and the retained old review-map membership.
+
+Canonical MAT9 peer `87f814af` (28 pins / 8,728 bytes) and root `ad3dc387`
+(29 pins / 7,643 bytes) are now issued by root (`d5e000`, exit 0). Generation
+`9c57028a` and the complete tool return preserve this source-only issuance;
+53 source/metadata files / 7,676,463 bytes were authenticated. The new direct
+maps do not replace the complete old 28/30 review maps or nested combined901
+and historical obligations. Finite independent actual-issuance review `e3ecadbb` passed 84 checks and
+43 negative cases;
+no current selection, capture, final U/K/R fit or runtime admission is claimed.
 
 The four earlier helper/plan/outer/guard files total 751,528 bytes (`26ae4b`;
 independent concrete review `9ced6f60`, 45 checks). Their plan retains all 892 old
@@ -29,8 +65,8 @@ explicit inputs and adds the repaired helper. The conserved-reader map audit
 `6766757f` preserves separate original 583, base/recipe, post/capture/history
 obligations. Five new repair-review artifacts remain offline provenance.
 The next selection must retain all 15,721 old pairs and has not been generated.
-Its known source subtotal is 1,880,245,262 bytes, including the four files, actual
-combined review bytes and MAT9, before new MAT reviews and selection/other
+Its known source subtotal is 1,880,261,633 bytes, including the four files, actual
+combined review bytes, MAT9 and its two actual reviews, before selection/other
 controls. This is not a final U/K/R bound or admission. No capture or proof has
 run with these sources; final fit and execution admission remain open.
 Proof endpoints are unchanged and `full_port_complete=false`.

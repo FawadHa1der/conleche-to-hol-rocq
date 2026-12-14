@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,ast\nO=Path('verification/cloud/evidence/persistent-string-promotion-v13-d12-selection-builder-source-v1')\nb=json.loads((O/'baseline-inputs.json').read_bytes());p=O/'build.draft01.py';raw=p.read_text();raw=raw.replace('FIXED = None  # Replaced by the author with exact baseline metadata descriptors.','FIXED = '+repr(b['fixed']));raw=raw.replace('ACTIVE = None  # Replaced by the author with the four already observed descriptors.','ACTIVE = '+repr(b['active_known']));ast.parse(raw);p.write_text(raw)\nq=json.loads((O/'parameters.pending.json').read_bytes());q.pop('selected_paths');q['root_path_choice']={'path':'/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-d12-path-choice-root-v1/selection.json','sha256':'3d8ee4174e33dcb3a1884f21f30921a69f25f9f5ab90f7944ba84105bc5eab3c'}\nwith (O/'parameters.pending-v2.json').open('x')as f:f.write(json.dumps(q,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({'source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'source_bytes':len(p.read_bytes()),'parameters':'parameters.pending-v2.json','unresolved':['materializer_root','materializer_peer','materializer_root_map_count','materializer_peer_map_count','planner_source_root','planner_source_peer'],'canonical_outputs_written':False}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1400
+  },
+  "result": {
+    "chunk_id": "d4a482",
+    "wall_time_seconds": 0.000035878,
+    "exit_code": 0,
+    "original_token_count": 89,
+    "output": "{\"source_sha256\": \"2573d8ee142748baf9f367aea65b5306f4beec0444eca70cfb318431eb3d5764\", \"source_bytes\": 21326, \"parameters\": \"parameters.pending-v2.json\", \"unresolved\": [\"materializer_root\", \"materializer_peer\", \"materializer_root_map_count\", \"materializer_peer_map_count\", \"planner_source_root\", \"planner_source_peer\"], \"canonical_outputs_written\": false}\n"
+  }
+}

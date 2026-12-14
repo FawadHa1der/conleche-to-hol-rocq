@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nR=Path('/workspace/conleche-to-hol-rocq');E=R/'verification/cloud/evidence';O=E/'persistent-string-promotion-v13-d12-selection-builder-source-v1';P=E/'persistent-string-promotion-v13-d12-selection-plan-source-v1';D=E/'persistent-string-promotion-boundary-selection-v11-draft'\np=json.loads((P/'selection-plan-v1.json').read_bytes());m=p['checked_source_metadata']; fixed={}\nfor name,path in {'old_template':D/'configuration.pending.json','old_resolved':D/'source-resolution-observation-v1/configuration.resolved.json','old_declaration':D/'source-resolution-observation-v1/declaration.json','old_planner':D/'assembler-source-v1/planner.draft04.py','old_driver':D/'selection-resolution-source-v1/resolve.draft04.py'}.items():\n ref={'path':str(path),'sha256':m[str(path)]['sha256']};assert hashlib.sha256(path.read_bytes()).hexdigest()==ref['sha256'];fixed[name]=ref\nfixed['old_proposal']=json.loads(Path(fixed['old_template']['path']).read_bytes())['known_source_anchors']['root_paths_proposal']\nassert hashlib.sha256(Path(fixed['old_proposal']['path']).read_bytes()).hexdigest()==fixed['old_proposal']['sha256']\nactive=dict(p['active_role_parameters']);active['materializer']=json.loads((P/'actual-MAT9-source-addendum-v1.json').read_bytes())['materializer'];active.pop('materializer_root');active.pop('materializer_peer')\ndef emit(name,d):\n with (O/name).open('x') as f:f.write(json.dumps(d,sort_keys=True,indent=2)+'\\n')\nemit('baseline-inputs.json',{'schema':'promotion_v13_D12_builder_offline_baseline_inputs_v1','fixed':fixed,'active_known':active,'runtime_selection_authority':False})\nemit('parameters.pending.json',{'schema':'promotion_v13_D12_selection_builder_parameters_v1','materializer_root':None,'materializer_peer':None,'materializer_root_map_count':None,'materializer_peer_map_count':None,'selected_paths':None,'planner_source_root':None,'planner_source_peer':None,'full_port_complete':False,'execution_authorization':False,'proof_acceptance':False})\nprint(json.dumps({'files':['baseline-inputs.json','parameters.pending.json'],'actualMATreviewrefs':None}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1200
+  },
+  "result": {
+    "chunk_id": "ae38dc",
+    "wall_time_seconds": 0.000034314,
+    "exit_code": 0,
+    "original_token_count": 23,
+    "output": "{\"files\": [\"baseline-inputs.json\", \"parameters.pending.json\"], \"actualMATreviewrefs\": null}\n"
+  }
+}

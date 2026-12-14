@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime\nR=Path.cwd();E=R/'verification/cloud/evidence';D=E/'persistent-string-promotion-v13-d12-path-choice-root-v1';p=D/'selection.json';b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='3d8ee4174e33dcb3a1884f21f30921a69f25f9f5ab90f7944ba84105bc5eab3c'\nf=E/'persistent-string-promotion-v13-g7-anchor-key-repair-source-v1/follow-on-plan.json';fb=f.read_bytes();assert hashlib.sha256(fb).hexdigest()=='dcc5262aeb80d46cee4e1cf81cf5d948516aec27dbfec4643b022d8f55d88b26';future=json.loads(fb)['proposed_paths']\na={'schema':'promotion_v13_D12_root_capture_companion_path_choice_v1','issuer':'root','recorded_utc':datetime.datetime.now(datetime.UTC).isoformat(timespec='microseconds'),'source_only_path_choice':True,'five_role_path_choice':{'path':str(p),'sha256':hashlib.sha256(b).hexdigest()},'frozen_follow_on_plan':{'path':str(f),'sha256':hashlib.sha256(fb).hexdigest()},'ROOT_LAUNCH':future['capture_launch'],'ACCEPTANCE_CONTRACT':future['capture_contract'],'canonical_control_or_contract_written':False,'path_absence_or_reservation_observed':False,'execution_authorization':False,'runtime_admission':False,'proof_acceptance':False,'full_port_complete':False}\nr=(json.dumps(a,sort_keys=True,indent=2)+'\\n').encode();out=D/'companion-selection.json'\nwith out.open('xb') as stream:stream.write(r)\nprint(json.dumps({'path':str(out),'sha256':hashlib.sha256(r).hexdigest(),'bytes':len(r),'ROOT_LAUNCH':a['ROOT_LAUNCH'],'ACCEPTANCE_CONTRACT':a['ACCEPTANCE_CONTRACT'],'full_port_complete':False},sort_keys=True))\nPY",
+    "max_output_tokens": 1800,
+    "workdir": "/workspace/conleche-to-hol-rocq"
+  },
+  "result": {
+    "chunk_id": "06408a",
+    "exit_code": 0,
+    "original_token_count": 146,
+    "output": "{\"ACCEPTANCE_CONTRACT\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-acceptance-contract-v12.json\", \"ROOT_LAUNCH\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-boundary-preparation-root-launch-v12\", \"bytes\": 1253, \"full_port_complete\": false, \"path\": \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-v13-d12-path-choice-root-v1/companion-selection.json\", \"sha256\": \"9fa93370cd6d592eb036031ff14fe8eef9d9b349e71a28b195d4553cc9da2ab0\"}\n",
+    "wall_time_seconds": 4.8973e-05
+  },
+  "tool": "exec_command"
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,ast\nO=Path('verification/cloud/evidence/persistent-string-promotion-v13-d12-selection-builder-source-v1');p=O/'build.draft01.py';raw=p.read_text();assert hashlib.sha256(p.read_bytes()).hexdigest()=='2573d8ee142748baf9f367aea65b5306f4beec0444eca70cfb318431eb3d5764'\na=\"need(type(p) is str and p.startswith(R + '/') and str(PurePosixPath(p)) == p and '..' not in PurePosixPath(p).parts and '\\\\x00' not in p and '\\\\\\\\' not in p, 'canonical project source path')\"\nb=\"need(type(p) is str and 1 < len(p) <= 4096 and p.startswith('/') and str(PurePosixPath(p)) == p and '..' not in PurePosixPath(p).parts and '\\\\x00' not in p and '\\\\\\\\' not in p, 'canonical absolute source path')\"\nassert raw.count(a)==1;raw=raw.replace(a,b);ast.parse(raw)\nwith (O/'build.draft02.py').open('x')as f:f.write(raw)\nprint(json.dumps({'selected_source_sha256':hashlib.sha256(raw.encode()).hexdigest(),'bytes':len(raw.encode()),'preserved_draft01':True,'fix':'Conserve canonical absolute checked-map paths; actual combined maps include three reviewed /workspace/.proof-native/linux-generated leaves outside repository. No map leaves read.'}))\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "max_output_tokens": 1300
+  },
+  "result": {
+    "chunk_id": "2177f7",
+    "wall_time_seconds": 0.000038076,
+    "exit_code": 0,
+    "original_token_count": 82,
+    "output": "{\"selected_source_sha256\": \"dcbf4c1b7745f5a9baf950a05b8d73696afe5a7b6130f51e5552d2976919d9da\", \"bytes\": 21346, \"preserved_draft01\": true, \"fix\": \"Conserve canonical absolute checked-map paths; actual combined maps include three reviewed /workspace/.proof-native/linux-generated leaves outside repository. No map leaves read.\"}\n"
+  }
+}
