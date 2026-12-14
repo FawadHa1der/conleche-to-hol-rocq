@@ -78,13 +78,14 @@ let SOURCE_BULK_PIS_LEAF_RUN = prove
    source_bulkPisLeaf r env d t k fvs stack=INR value <=>
    ?bt v. source_call_infer r env(d+k)(source_instantiateList fvs t 0)=INR bt /\
     source_call_whnf r env(d+k)bt=INR(ESort v) /\ value=ESort(source_bulkPisRebuild stack v)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_SUCCESS] THEN
-  EQ_TAC THENL
-   [DISCH_THEN(X_CHOOSE_THEN `bt:kexpr` (CONJUNCTS_THEN2 ASSUME_TAC
+  REPEAT GEN_TAC THEN EQ_TAC THENL
+   [REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_SUCCESS] THEN
+    DISCH_THEN(X_CHOOSE_THEN `bt:kexpr` (CONJUNCTS_THEN2 ASSUME_TAC
      (X_CHOOSE_THEN `w:kexpr` STRIP_ASSUME_TAC))) THEN
-    MP_TAC(ISPEC `w:kexpr`(cases "kexpr")) THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum";injectivity "sum"] THEN ASM_MESON_TAC[];
-    MESON_TAC[SOURCE_BIND_INR]]);;
+    STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `w:kexpr`(cases "kexpr")) THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";injectivity "sum"]) THEN
+    ASM_MESON_TAC[];
+    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_INR]]);;
 let source_cached_bulk_mirrors_theorems=[
  "SOURCE_BULK_LAMS_LEAF_RUN",SOURCE_BULK_LAMS_LEAF_RUN;
  "SOURCE_BULK_PIS_LEAF_RUN",SOURCE_BULK_PIS_LEAF_RUN];;

@@ -17,7 +17,7 @@ PLAN = ROOT / 'verification/logs/hol-native-dynamic-knot-restoration-plan-v1.jso
 PLAN_SHA256 = 'aee92daa2b854e9c0c8f1218bd8cf7ea224ab9422ffe10e081ee3a03b3cdcdf5'
 PINS = {PLAN: PLAN_SHA256}
 
-# Two arithmetic grouping repairs and proof repairs for cached depth, worker twins and cached reads.
+# Two arithmetic grouping repairs and proof repairs for cached execution and worker twins.
 # Keep the archived hashes intact and check the inverse edit byte for byte.
 # See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
 SOURCE_EDITS = {
@@ -40,6 +40,30 @@ SOURCE_EDITS = {
         [
             (b'STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `ci:constant_info`',
              b'STRUCT_CASES_TAC(ISPEC `ci:constant_info`', 2),
+        ]),
+    'Source_cached_bulk_leaf_simulation': (
+        '2723e9bf3e77189d1fcd819107ffa259e05b7c43caa8be42deafaffd7e48df33',
+        [
+            (b'ASM_REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND;SOURCE_CACHED_INST_REV;\n     SOURCE_CACHED_PURE;SOURCE_BIND_INR;FST;SND;SOURCE_CACHED_PIS_OUT_EXACT]]);;',
+             b'ASM_REWRITE_TAC[SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_PIS_OUT_EXACT;\n     SOURCE_CACHED_PURE_RUN;injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[]]);;', 1),
+            (b'REPEAT GEN_TAC THEN EQ_TAC THENL\n   [REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND_RUN;\n     SOURCE_CACHED_INST_REV_RUN] THEN REPEAT STRIP_TAC THEN',
+             b'REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND_RUN;\n   SOURCE_CACHED_INST_REV_RUN] THEN EQ_TAC THENL\n   [REPEAT STRIP_TAC THEN', 1),
+            (b'STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g',
+             b'STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g', 1),
+        ]),
+    'Source_cached_bulk_step_joins': (
+        'cc993c4ca5161a2550e718b631470785880c64155cbb4da07fc491f51427a6e3',
+        [
+            (b'STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g',
+             b'STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g', 1),
+        ]),
+    'Source_cached_bulk_mirrors': (
+        '6352f94ab3ece6dff4b3b2c8283059919a148b63ace77767e53d0d54d5db177d',
+        [
+            (b'STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `w:kexpr`(cases "kexpr")) THEN\n    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum";injectivity "sum"]) THEN\n    ASM_MESON_TAC[];\n    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_INR]]);;',
+             b'MP_TAC(ISPEC `w:kexpr`(cases "kexpr")) THEN STRIP_TAC THEN\n    ASM_REWRITE_TAC[SOURCE_FAIL;distinctness "sum";injectivity "sum"] THEN ASM_MESON_TAC[];\n    MESON_TAC[SOURCE_BIND_INR]]);;', 1),
+            (b'REPEAT GEN_TAC THEN EQ_TAC THENL\n   [REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_SUCCESS] THEN\n    DISCH_THEN',
+             b'REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_BULK_PIS_LEAF;SOURCE_BIND_SUCCESS] THEN\n  EQ_TAC THENL\n   [DISCH_THEN', 1),
         ]),
     'Source_cached_key_depth': (
         'db732568df1e63a611ee14bd7edc6e26b7dda563bc31b618561fd2e0aadf257a',

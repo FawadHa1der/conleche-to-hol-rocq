@@ -37,20 +37,20 @@ let SOURCE_CACHED_PIS_LEAF_RUN = prove
     source_cachedCallInfer r(d+k)(source_instantiateList(REVERSE fvs)t 0)st=INR(bt,interim) /\
     source_cachedCallWhnf r(d+k)bt interim=INR(ESort v,next) /\
     value=ESort(source_bulkPisRebuild stack v)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND_RUN;
-   SOURCE_CACHED_INST_REV_RUN] THEN EQ_TAC THENL
-   [REPEAT STRIP_TAC THEN
+  REPEAT GEN_TAC THEN EQ_TAC THENL
+   [REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND_RUN;
+     SOURCE_CACHED_INST_REV_RUN] THEN REPEAT STRIP_TAC THEN
     (fun ((asl,w)as g)->
      let is_match t=try let f,args=strip_comb t in fst(dest_const f)="_MATCH" && length args=2 with _->false in
      let clause=find(fun th->can(find_term is_match)(concl th))(map snd asl) in
      let scrutinee=hd(snd(strip_comb(find_term is_match(concl clause)))) in
-     STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g) THEN
+     STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g) THEN
     RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_THROW;distinctness "sum";SOURCE_CACHED_BIND_RUN;
      SOURCE_CACHED_PIS_OUT_EXACT;SOURCE_CACHED_PURE_RUN;injectivity "sum";PAIR_EQ]) THEN
     ASM_MESON_TAC[];
     REPEAT STRIP_TAC THEN
-    ASM_REWRITE_TAC[SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_PIS_OUT_EXACT;
-     SOURCE_CACHED_PURE_RUN;injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[]]);;
+    ASM_REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND;SOURCE_CACHED_INST_REV;
+     SOURCE_CACHED_PURE;SOURCE_BIND_INR;FST;SND;SOURCE_CACHED_PIS_OUT_EXACT]]);;
 let SOURCE_CACHED_WHNF_RUN_LOCAL = prove
  (`!mode env r d e st value next.
    source_cachedCallsSim mode env r(source_pureKnot mode) /\ source_cachedOK mode env st /\

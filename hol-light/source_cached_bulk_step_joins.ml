@@ -79,7 +79,7 @@ let source_cached_bulk_step_match_tac : tactic = fun (asl,w as g)->
  let predicate tm=try let f,args=strip_comb tm in fst(dest_const f)="_MATCH" && length args=2 with _->false in
  let th=find(fun th->can(find_term predicate)(concl th))(map snd asl) in
  let scrutinee=hd(snd(strip_comb(find_term predicate(concl th)))) in
- STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g;;
+ STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g;;
 let SOURCE_CACHED_LAMS_STEP_TRACE = prove
  (`!peel r d ty body k fvs stack st value next.
    source_cachedInferLams(SUC peel)r d(ELam ty body)k fvs stack st=INR(value,next) ==>
