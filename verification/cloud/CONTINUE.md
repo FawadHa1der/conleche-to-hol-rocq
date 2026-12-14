@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twelve further recursive checks passed. The closures overlap.
+Thirteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -25,21 +25,19 @@ Twelve further recursive checks passed. The closures overlap.
 | [Mode 3 to ca_f_cap_check](evidence/checker-loaded-capacity-v2/README.md) | 538 | 10,966 steps, physical length reads and all 186 source capacity guards |
 | [Mode 3 through cap_check](evidence/x64-cap-body-v1/README.md) | 548 | 11,934 steps, zero result, preserved memory and return to check_a |
 | [Mode 3 through pin comparison](evidence/x64-pin-loop-v1/README.md) | 561 | 375,322 steps to presize_tables on a match and both pin error paths to ca_error |
+| [Mode 3 through presize_tables](evidence/x64-intern-entry-v1/README.md) | 597 | 375,415–375,511 steps to intern_reserved_pins for matching pins |
 
-The combined x64 result uses eight scalar decoders, a physical ABI call,
-loaded code and memory separation. The load bias b must be nonnegative
-with b + 2,382,393 below 2^64. The theorem pairs the 21,375-byte pin loop
-with the actual 1,819-function inlined interpreter, including short buffers,
-a first mismatch at any index, matching prefixes with arbitrary suffixes,
-and source fuel exhaustion. The next native instruction is at presize_tables
-or ca_error. Execution of those functions, the rest of check_a, the loader
+The matching-pin theorem starts from a physical ABI call with loaded,
+separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
+It covers the 21,375-byte comparison with arbitrary suffixes, all three
+conditional updates, the return and the next CALL. The 1,819-function
+source interpreter retains fuel exhaustion and continues with the vector
+guard and first rom_names_to call on the updated heap. See the [presize
+inspection](evidence/x64-presize-artifact-v1/README.md) and [instruction
+and compiler trials](evidence/x64-presize-body-artifact-v1/README.md).
+The earlier theorem covers short and mismatched pins up to ca_error.
+Native execution from both callee entries, the rest of check_a, loader
 and hardware correspondence remain open.
-
-The [presize inspection and compiler trials](evidence/x64-presize-artifact-v1/README.md)
-cover the full source call and the first 23 native instructions. These
-trials and the [extended compiler run](evidence/x64-presize-body-artifact-v1/README.md)
-now cover the three native updates, return and four caller instructions
-to intern_reserved_pins. A full recursive check remains pending.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
