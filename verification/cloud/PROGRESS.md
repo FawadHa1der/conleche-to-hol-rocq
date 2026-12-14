@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Five further recursive checks passed. The closures overlap.
+Seven further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -18,19 +18,26 @@ Five further recursive checks passed. The closures overlap.
 | [Generated checker bindings](evidence/agua-checker-strings-slices-v1/README.md) | 800 | Typed persistent slice execution and conditional string promotion |
 | [Driver to ABI setup](evidence/x64-driver-abi-v1/README.md) | 195 | Conditional continuation from the mode write through a matching Host |
 | [Setup guard bytes](evidence/x64-setup-guard-v1/README.md) | 196 | 24 scalar steps to the first descriptor store |
+| [Checker descriptor writes](evidence/x64-checker-stores-v2/README.md) | 239 | 5,361 actual store groups matched against generated ABI values |
+| [Mode 3 through ca_enter](evidence/x64-checker-entry-v1/README.md) | 242 | 10,928 steps from loaded images to entry, before the checker body |
+
+The combined x64 result uses two scalar decoders, a physical ABI call,
+loaded code and memory separation. It reaches the entry PC modulo 2^64.
+An unwrapped target also requires a load bias below 2^64 minus 1,763,474.
+The loader, correspondence with hardware, failure paths and body remain open.
 
 The first [stage 2 HOL replay](evidence/hol-linux-stage2-single-v1/README.md)
-reproduced the 342-module baseline exactly. All 36 source compiles, the link
-and object inspection passed. Proof search failed in Source_refinement_inference
-before the first new unit finished. All 146 new exports remain pending.
-The [revised replay](evidence/hol-linux-stage2-single-v2/launch-tool-return.json)
-uses explicit refinement rules for the same theorem statements. Check its
-terminal status and review the actual state changes before stage 3.
+reproduced the 342-module baseline before proof search failed.
+The [second replay](evidence/hol-linux-stage2-single-v2/README.md)
+proved the four inference statements before the next unit, Source_cached_control,
+failed. The [third replay](evidence/hol-linux-stage2-single-v3/launch-tool-return.json)
+keeps the original declarations and theorem statements. Review its terminal
+outcome and actual state changes before stage 3. All 146 exports remain pending.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
-Continue the reset repairs, worker shutdown check and byte-backed setup
-stores. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
+Continue the reset repairs, worker shutdown check and byte-backed entry
+body. Use one proof job at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
 incremental runner verifies original compiler receipts and dependency objects
 before reuse and requires a new full kernel audit for a checked result.

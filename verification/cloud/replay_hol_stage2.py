@@ -31,6 +31,8 @@ BOOT_SOURCE = CLOUD / 'hol_stage2_single.ml'
 INFERENCE = CLOUD / 'source_refinement_inference.ml'
 RUNNER_SHA = 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6'
 PINS = {
+    CLOUD / 'source_cached_control.ml': 'c70eacd5e7bccad0cb727be36e1c8653cadff882fd5cc5d297d94f38b73bacda',
+    CLOUD / 'source_cached_level_operation.ml': '97946df29a31096505fc6fd88c8cd56c63d4c12929176617a49551fc33318b28',
     INFERENCE: '1ea04bb526de5427667110b8c5d5bb855b43f7b07366b3769266aa2765490d61',
     ACCEPTANCE: 'ff36862d820420ef2c448b325638b73f0e8d1809bb941b702ec783c7163f4f5b',
     PLAN: 'af1ace8227409969ffffe85b9dd3db4c156cdaf989937499ba21bc7e3bc240af',
@@ -109,17 +111,25 @@ def prepare(build):
             path = ROOT / row['preserved_source']
             pins[path] = row['preserved_source_sha256']
             sources[unit] = checked_bytes(path, pins[path])
-    # Preserve the historical inputs and audit contract. Only the proof
-    # tactics for the failed refinement unit change in this Linux replay.
-    unit = 'Source_refinement_inference'
-    original = sources[unit]
-    revised = checked_bytes(INFERENCE, pins[INFERENCE])
-    quotes = lambda src: re.findall(rb'`[^`]*`', src)
-    table = b'let source_refinement_inference_theorems='
-    require(len(quotes(original)) == 5 and quotes(original) == quotes(revised)
-            and original[original.index(table):] == revised[revised.index(table):],
-            'changed inference terms or export table')
-    sources[unit] = revised
+    # Authenticate both versions. Preserve all theorem statements,
+    # declarations, order and export tables. The one removed quotation
+    # was a tactic selecting a polymorphic subterm by a hardcoded type.
+    for unit, total in [('Source_refinement_inference', 5), ('Source_cached_control', 25),
+                        ('Source_cached_level_operation', 23)]:
+        original = sources[unit]
+        path = CLOUD / (unit.lower() + '.ml')
+        revised = checked_bytes(path, pins[path])
+        table = ('let ' + unit.lower() + '_theorems=').encode()
+        terms = re.findall(rb'`[^`]*`', original)
+        require(len(terms) == total, 'wrong original quotation count: ' + unit)
+        if unit == 'Source_cached_control':
+            require(terms.pop() == b'`body(SND(source_cachedEnterEager(source_eagerMode mode)st))'
+                                   b':source_error+(A#source_cached_state)`',
+                    'unexpected cached-control case tactic')
+        require(terms == re.findall(rb'`[^`]*`', revised)
+                and original[original.index(table):] == revised[revised.index(table):],
+                'changed terms or export table: ' + unit)
+        sources[unit] = revised
     prior, state, prefix = origin(pins)
     old = prior['commands'][103]['command']
     dirs = list(dict.fromkeys(str(Path(x).parent) for x in old if x.endswith('.cmo')))
