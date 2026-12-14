@@ -73,6 +73,20 @@ driver's compile-only mode. Group their endpoints for one complete recursive
 check before claiming any new checked result. A diagnostic timeout is a
 failed experiment and gives no proof credit. Keep failed sources and logs.
 
+The [399-module dispatch run](evidence/x64-prologue-v4/README.md) applied
+this approach. The first two builds isolated failures at modules 338 and
+392. Local trials exposed an opaque definition, a byte-index conversion,
+scope ambiguity and an expensive CALL postcondition conversion. The final
+build authenticated 391 earlier compiles, compiled eight modules and spent
+157.57 seconds on a single complete recursive check. No intermediate kernel
+check was needed for the entry prologue or the CALL proofs in isolation.
+
+For the Main worker build a separate issue was measured headroom. Inactive
+file cache counts toward the cgroup's memory.current. Read-only cache advice
+on task-owned inactive files allowed the next live measurement to reflect
+reclaimed memory. Never count estimated reclamation, exceed a resource
+policy or discard compiler evidence to gain admission.
+
 The HOL replay reproduces the mathematical baseline before the new modules.
 The first two runs spent most of their time in that prefix. Review the next
 dependent proof scripts together where there is a specific shared issue.
@@ -87,8 +101,9 @@ behavior; allocating ConAgua guards, installation, folds and fuel; the full
 compiler/ABI/ISA/encoded-artifact execution chain; definition-level capstones
 and final integrated audits. See [remaining obligations](../STATUS.md#remaining-obligations).
 
-Prepared HOL stage 2 and stage 3 work expects 146 and 129 exports respectively;
-those are pending replay scopes, not the entire remaining HOL development.
-The actual x64 unified run covers eight kernels and 22 bounded properties, not
-the complete checker machine theorem. There is no defensible overall completion
-percentage or finish date from these component counts.
+HOL stage 2 passed its 146 export checks and independent registration review.
+Stage 3 has 129 pending exports. The actual x64 unified run covers eight
+kernels and 22 bounded properties. The newer dispatcher theorem reaches
+the first ca_f_check instruction. The complete checker machine theorem
+remains open. These partial and overlapping counts cannot establish an
+overall completion percentage or a finish date.

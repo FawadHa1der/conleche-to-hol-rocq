@@ -28,17 +28,12 @@ with b + 1,844,268 below 2^64. The next 14 mode-3 instructions have an
 [ELF comparison](evidence/x64-prologue-v4/mode-bytes.json). The checker body,
 loader, hardware correspondence and remaining failure paths are open.
 
-The first [stage 2 HOL replay](evidence/hol-linux-stage2-single-v1/README.md)
-reproduced the 342-module baseline before proof search failed.
-The [second replay](evidence/hol-linux-stage2-single-v2/README.md)
-proved the four inference statements before the next unit, Source_cached_control,
-failed. The [third replay](evidence/hol-linux-stage2-single-v3/README.md)
-loaded all 31 mathematical units, then stopped at export 12 of 146.
-The [fourth replay](evidence/hol-linux-stage2-single-v4/README.md) compared
-all 146 exports and 33 declarations, then stopped at SOURCE_H_AT. The
-[fifth replay](evidence/hol-linux-stage2-single-v5/launch-tool-return.json)
-restores the original declaration scope for two polymorphic functions.
-Check all bindings and registry changes before stage 3.
+The [reviewed stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
+extends the accepted mathematical source prefix from 342 to 373. It checked
+146 closed exports, 37 declarations and 46 registration witnesses. Review
+accounted for 48 new definitions, 54 constants and three type operators.
+The previous four failed runs remain in the evidence tree. Stage 3 contains
+32 further sources, 129 exports and 19 declarations, all pending.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
