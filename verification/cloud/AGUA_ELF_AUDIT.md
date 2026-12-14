@@ -2,8 +2,8 @@
 
 Select `--profile agua-elf` in [rocq_incremental.py](rocq_incremental.py)
 when the plan has exactly one target, `AguaLELFChecker`. The
-[integrated plan](evidence/agua-loaded-elf-driver-v2/plan.json) has
-1,328 modules. Its recursive check includes the byte decoder, linked
+[integrated plan](evidence/agua-loaded-elf-driver-v3/plan.json) has
+1,329 modules. Its recursive check includes the byte decoder, linked
 image, compiler and source driver.
 
 The [281-module decoder audit](evidence/x64-checked-layout-v1/README.md)
