@@ -47,9 +47,11 @@ compiled 46 sources but was interrupted during live replay.
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
 [880](evidence/agua-checker-reset-guards-v7/README.md),
-[887](evidence/agua-checker-reset-guards-v8/README.md) and
-[898 modules](evidence/agua-checker-reset-guards-v9/README.md).
-The memo frame fix passed an isolated compiler check.
+[887](evidence/agua-checker-reset-guards-v8/README.md),
+[898](evidence/agua-checker-reset-guards-v9/README.md) and
+[964 modules](evidence/agua-checker-reset-guards-v10/README.md).
+The memo put invocation compiled. A reserved binder in the next file
+was renamed and the repaired promotion proof compiled in isolation.
 The [worker shutdown build](evidence/main-stop-cleanup-v3/README.md)
 reached 1,716 of 1,738. Retry the caller routing proof.
 Both recursive audits remain open.

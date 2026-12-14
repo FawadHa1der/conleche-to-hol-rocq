@@ -124,9 +124,9 @@ Theorem pn_put_actual p fuel state key result found slot steps values final memo
 Proof.
  intros Lookup Physical Probe Run;rewrite <-pn_put_literal in Lookup.
  pose proof(name_memo_physical_to_front(heap state)memo Physical)as Sparse.
- destruct(name_memo_model_cases(heap state)key)as[Empty|[at[distance[Miss|Hit]]]].
+ destruct(name_memo_model_cases(heap state)key)as[Empty|[whereFound[distance[Miss|Hit]]]].
  - rewrite Probe in Empty;discriminate.
- - rewrite Probe in Miss;injection Miss as Flag Slot Steps;subst found at distance.
+ - rewrite Probe in Miss;injection Miss as Flag Slot Steps;subst found whereFound distance.
    destruct(front_memo_put_fresh_invoke p fuel "pn_put" namePromotionMemoSchema state(encode key)(encode result)
     slot steps values final(namePromotionMemoWords memo)Lookup ltac:(discriminate)Sparse
     (name_memo_key_allowed key)(name_memo_encoded_fit result)Probe Run)
@@ -136,7 +136,7 @@ Proof.
    split;[exact Values|split;[exact Locals|split]].
    + apply name_memo_physical_bind_from_front;exact After.
    + split;[exact Effect|eapply name_memo_put_effect_frame;exact Effect].
- - rewrite Probe in Hit;injection Hit as Flag Slot Steps;subst found at distance.
+ - rewrite Probe in Hit;injection Hit as Flag Slot Steps;subst found whereFound distance.
    destruct(front_sparse_put_hit p fuel "pn_put" namePromotionMemoSchema(memoGrowBlock namePromotionMemoSchema)
     state(encode key)(encode result)slot steps values final(namePromotionMemoWords memo)
     Lookup ltac:(discriminate)Sparse(name_memo_key_allowed key)(name_memo_encoded_fit result)Probe Run)
