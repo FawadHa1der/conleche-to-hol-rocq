@@ -102,7 +102,10 @@ compiler/ABI/ISA/encoded-artifact execution chain; definition-level capstones
 and final integrated audits. See [remaining obligations](../STATUS.md#remaining-obligations).
 
 HOL stage 2 passed its 146 export checks and independent registration review.
-Stage 3 has 129 pending exports. The actual x64 unified run covers eight
+[Stage 3](evidence/hol-linux-stage3-single-v1/README.md) passed all 129 new
+exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
+records the 1,353 pending entries in the recursive promise plan.
+The actual x64 unified run covers eight
 kernels and 22 bounded properties. The newer dispatcher theorem reaches
 ca_f_check_a with the generated argument. The complete checker machine theorem
 remains open. These partial and overlapping counts cannot establish an

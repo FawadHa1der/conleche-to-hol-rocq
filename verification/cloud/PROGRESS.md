@@ -29,13 +29,13 @@ with b + 1,844,407 below 2^64. The mode-3 proof connects the generated
 dispatcher's invocation to the physical RDI argument. Full program lookup,
 the callee body, loader, hardware and remaining failure paths are open.
 
-The [reviewed stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
-extends the accepted mathematical source prefix from 342 to 373. It checked
-146 closed exports, 37 declarations and 46 registration witnesses. Review
-accounted for 48 new definitions, 54 constants and three type operators.
-The previous four failed runs remain in the evidence tree. The
-[stage 3 run](evidence/hol-linux-stage3-single-v1/launch-tool-return.json)
-targets 32 further sources, 129 exports and 19 declarations, all pending.
+The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
+extended the mathematical prefix from 342 to 373. The
+[stage 3 review](evidence/hol-linux-stage3-single-v1/README.md) accepts
+32 further sources, bringing the prefix to 405. All 129 new exports
+and 19 declaration bodies matched. Three axioms and 34 rewrites remain
+unchanged. The [recursive promise plan](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
+has 1,353 sources beyond this prefix, including 13 target modules.
 
 The [1,019-module reset and guard attempt](evidence/agua-checker-reset-guards-v2/README.md)
 stopped in the vacate proof after 715 compiles and verified reuses.
