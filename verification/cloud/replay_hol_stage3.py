@@ -27,7 +27,7 @@ TEMPLATE = CLOUD / 'hol_stage3_audit.ml.in'
 PINS = {
     PLAN: '8c878e88f9215a5817c930673a861a21d22c02d10fbb64083ef5378f9b6136ae',
     TEMPLATE: '7d22575b97dcd4ece414579e6ed3001c18b68747eedd4414646f5315da4a6631',
-    CLOUD / 'replay_hol_stage2.py': '2a62ebe9a9b39a7317f4b541477c65e156adc8b67bc1c59cbaaafd1d271b6b92',
+    CLOUD / 'replay_hol_stage2.py': '7f7256b799b4c0319e8c2f4580bc757daf33e16eea359b38d13766ce71b31af3',
 }
 PRESTATE = b"""open Hol_fast
 let prior_axioms = axioms ()

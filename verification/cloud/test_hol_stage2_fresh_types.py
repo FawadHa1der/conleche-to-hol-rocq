@@ -31,6 +31,20 @@ class GeneratedTypes(unittest.TestCase):
             with self.subTest(old=old, new=new), self.assertRaises(ValueError):
                 fresh.rename(self.tree, old, new)
 
+    def test_bind_single_shared_head(self):
+        v = ('free', 'f', self.ty)
+        c = ('c', 'f', self.ty)
+        def bind(tree, schema=('var', '?81')):
+            return fresh.bind_head(tree, 'f', schema, self.src, self.dst)
+        self.assertEqual(bind((v, v, v)), (c, c, c))
+        for bad in [(v, v), (v, v, v, c), (v, v, ('free', 'g', self.ty)),
+                    (v, v, ('free', 'f', ('var', '?24')))]:
+            with self.assertRaises(ValueError):
+                bind(bad)
+        with self.assertRaises(ValueError):
+            bind((v, v, v), ('con', 'num', ()))
+
+    @patch.object(fresh, 'RECURSIVE', {})
     def test_missing_duplicate_and_mismatched_evidence(self):
         names = sorted(fresh.ELIGIBLE)
         report = {'exports': [dict(name=n, expected={'hex': 'expect'}, actual={'hex': 'thm'})

@@ -33,8 +33,8 @@ INFERENCE = CLOUD / 'source_refinement_inference.ml'
 RUNNER_SHA = 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6'
 FRESH_TYPES = CLOUD / 'hol_stage2_fresh_types.ml'
 PINS = {
-    FRESH_TYPES: '94a287014593c3d05f36caa8cfcbc7ee8129feadce823c0b4aa4a6db73e7400d',
-    CLOUD / 'hol_stage2_fresh_types.py': 'e33c48590dbdcb56f92946425796e91f0233dcfb554383c700f8ab28914f681b',
+    FRESH_TYPES: '65a4fc8163e4613e01ef8010ca730e30eb8eb1a841b7b570f49373a55008e336',
+    CLOUD / 'hol_stage2_fresh_types.py': '27119ef79e51424cca2fe823d5a3d31d1a1762929d683d352aea0aafb2d6c309',
     CLOUD / 'source_cached_control.ml': 'c70eacd5e7bccad0cb727be36e1c8653cadff882fd5cc5d297d94f38b73bacda',
     CLOUD / 'source_cached_level_operation.ml': '97946df29a31096505fc6fd88c8cd56c63d4c12929176617a49551fc33318b28',
     INFERENCE: '1ea04bb526de5427667110b8c5d5bb855b43f7b07366b3769266aa2765490d61',
@@ -147,7 +147,9 @@ def prepare(build):
     ]:
         require(buf.count(marker) == 1, 'unexpected export audit layout')
         buf = buf.replace(marker, marker + addition)
-    sources[audit_unit] = buf
+    parsed = b'    let parsed = parse_term quoted in\n'
+    require(buf.count(parsed) == 1, 'unexpected declaration parser')
+    sources[audit_unit] = buf.replace(parsed, b'    let parsed = parse_declaration name quoted in\n')
     prior, state, prefix = origin(pins)
     old = prior['commands'][103]['command']
     dirs = list(dict.fromkeys(str(Path(x).parent) for x in old if x.endswith('.cmo')))

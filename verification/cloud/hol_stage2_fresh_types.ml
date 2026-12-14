@@ -28,3 +28,28 @@ let fresh_type_expected name parsed actual =
         name (dest_vartype src) (dest_vartype dst) (encode parsed);
       renamed
   | _ -> failwith ("unexpected type-variable set " ^ name)
+
+(* A recursive definition is originally parsed with one free head. Parsing
+   the same text after registration gives different occurrences independent
+   polymorphic instances. Reconstruct its declaration scope, with the same
+   variable shared between the clauses. Always restore the parser, even on
+   failure. No kernel type, constant or theorem is changed here. *)
+let parse_declaration name quoted =
+  let recursive_heads = [
+    "Source_hoist_walk.SOURCE_H_AT", "source_hAt";
+    "Source_hoist_walk.SOURCE_H_MARK", "source_hMark"] in
+  if not (List.mem_assoc name recursive_heads) then parse_term quoted else
+  let head = List.assoc name recursive_heads in
+  if is_hidden head then failwith ("head already hidden " ^ name);
+  let raw = Fun.protect ~finally:(fun () -> unhide_constant head)
+    (fun () -> hide_constant head; parse_term quoted) in
+  if is_hidden head then failwith ("parser not restored " ^ name);
+  match frees raw with
+  | [v] when fst (dest_var v) = head ->
+      let c = mk_mconst (head,type_of v) in
+      let closed = vsubst [c,v] raw in
+      if frees closed <> [] || not (aconv (subst [v,c] closed) raw)
+      then failwith ("invalid recursive binding " ^ name);
+      Printf.printf "CLOUD_HOL_RECURSIVE_BIND\t%s\t%s\t%s\n%!" name head (encode raw);
+      closed
+  | _ -> failwith ("unexpected recursive declaration scope " ^ name)
