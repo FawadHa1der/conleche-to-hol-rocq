@@ -1,0 +1,17 @@
+# Additional finite preparation closure audit
+
+This packet supplements the immutable `boundary-current-recipe-closure-diagnosis-v1/finite-proposal.json` (`a45284f77452ec91712e5493a6d96f304dea801993b832ce046f3b5d32d93f03`). It does not replace that report or change the failed binding (`7c89eb72c6d14d871fa3756b2d83594adf2ba1f0fa33ee58b042acfafe47721f`).
+
+`audit.py` authenticates the pinned V13 helper source and explicit metadata. Its constrained AST literal evaluator reads assignments without loading or invoking the helper. The successful actual return is preserved in `history-audit-tool-return.json`.
+
+`history-physical-audit.json` inventories 3,621 distinct required physical references: 1,720 from seven exact G7 policy map contexts; 1,891 additional references from the two direct diagnostic routes (42707 and 46293); and ten additional failed-control/prefix references. All 3,621 path/digest pairs already occur in the failed SC selection. Missing and conflicting maps are empty. These group counts are incremental within this report; they are not counts disjoint from earlier audits or the child report.
+
+Only the exact policy-selected G7 map members remain logical. Physical remainders use the four explicit historical old-source redirects in the helper. Redirect selection does not discharge the corresponding delegated provenance predicates. The audit adds no whole HOL archive as a physical reference and performs no general recursive descriptor expansion.
+
+The independent archive helper report, `independent-v1/archive-internals-closure.json`, separately inventories 209 physical references demanded by `preserved_archive_job` and `portable_decoder_job`. All are already selected. The successful whole HOL archive remains a logical provider obligation; the three physical parts remain selected physical inputs. This count overlaps other reports and is not added arithmetically to 3,621.
+
+`remaining-calls.json` records exact lexical callsites from eight pinned sources, following same-file direct-name calls from stated seeds (156 function definitions). Dynamic namespace calls, method calls and reader argument values are not evaluated. The first inventory source and its failed actual return are preserved: its resolver confused the bare `descriptor` function with `Memory.descriptor`. `remaining-calls-v2.py` gives an exact bare-name definition precedence, then successfully produced the inventory. No audited consumer was invoked in either attempt.
+
+Unresolved obligations include legacy predecessor/recipe internals, semantic observed-input closure, V11/V12 static provenance bodies, nondiagnostic preservation templates/receipts, G7 semantic input unions, and provider-mediated post-validator/guard whole-map predicates. The call inventory identifies the exact source locations; it does not assert all listed functions were unexamined by every prior audit. Runtime preparation may still fail closed on an omitted dependency or failed predicate.
+
+No selected archive, archive part, native proof payload or source-proof payload was read or statted in this task. Reads were fixed source code and explicitly pinned metadata. No provider, preparation function, runtime consumer, proof job or physical capture ran. No binding, failed capture record or frozen prior report was changed. This packet grants no runtime admission or proof acceptance, and `full_port_complete` remains false.

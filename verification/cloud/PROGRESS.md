@@ -1,5 +1,14 @@
 # Cloud continuation progress
 
+2026-12-14 source checkpoint `daad0f69`: the retry's exact three static outputs
+are placed and independently/root reviewed (`29c5589c` / `bbdcf3ca`), with new
+source-only role contract `26835a71`. The recipe retains all 15,714 old inputs
+and adds the missing freeze; actual new count and bytes are still pending.
+Supplemental finite closure audit `1e7b57b9` found all 3,827 checked physical
+references already selected. This is not exhaustive runtime closure or capture
+acceptance. Root rehashed 123 source/metadata files / 21,082,893 bytes. The module
+693 fix remains uncompiled, and `full_port_complete=false`.
+
 This is the current Cloud continuation record. Read it after `CONTINUE.md` and
 `../CLOUD_HANDOFF.json`; those historical handoff records and accepted
 checkpoints remain unchanged. **`full_port_complete=false`.**

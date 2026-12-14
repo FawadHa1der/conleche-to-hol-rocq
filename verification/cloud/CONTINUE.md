@@ -1,5 +1,19 @@
 # Continue the full port in Codex Cloud
 
+Latest source checkpoint (2026-12-14): retry static checkpoint `daad0f69`
+preserves 123 source/metadata files (21,082,893 bytes). The exact three new
+planner/configuration/proposal files were placed by root (`307902`, exit0),
+independently reviewed (`29c5589c`) and root-cleared (`bbdcf3ca`). Their review
+maps each contain exactly those three files; offline audit metadata is separately
+bound. New role contract `26835a71` retains the original caps and distinguishes
+initial capture admission from later U/K/R admission. The reviewed recipe retains
+all 15,714 failed-capture inputs and adds the missing 937-byte freeze. The actual
+new selection/count/bytes, driver, binding and capture remain pending. Supplemental
+finite source audit `1e7b57b9` checks 3,827 distinct physical references, all already
+selected; it does not prove exhaustive dynamic closure. The failed capture and
+13-job proof/audit/archive history remain unchanged. No new proof endpoint;
+`full_port_complete=false`.
+
 The user requested moving this ongoing work to Codex Cloud, with the same goal:
 complete a faithful end-to-end port of the pinned con-leche and con-agua in Rocq
 and HOL Light, including the actual upstream x64 execution chain. The user

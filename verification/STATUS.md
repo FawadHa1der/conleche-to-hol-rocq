@@ -6,6 +6,14 @@ This file distinguishes newly checked work from the still-unresolved audit findi
 
 ## Current checked endpoints
 
+2026-12-14: retry source checkpoint `daad0f69` places and reviews the new
+planner/configuration/proposal (`29c5589c` independent, `bbdcf3ca` root). The
+reviewed recipe retains all 15,714 old inputs and adds the previously omitted
+freeze. New input counts, binding and actual capture are pending. A separate
+finite audit found all 3,827 checked references already selected; it does not
+establish exhaustive runtime closure. No compiler/kernel endpoint changed.
+`full_port_complete=false`.
+
 The actual V7 Rocq replay, session48634, finished exit1 at module693,
 `AguaLArenaNameStringPromotionPreparation`. It reached692 markers:577 original
 partial-certificate reuses and115 fresh compiles. PoolCopy0 source809b and its
