@@ -1,0 +1,15 @@
+# Independent retry success-verifier retarget inventory
+
+This is a finite source/metadata plan, not a generated verifier or actual verification result. The old verifier fd55952c, manifest46fb626d, freeze df817eaa, and final review64bc1aaf were reauthenticated. The original frozen packet remains unchanged.
+
+Retarget only A/L/H/S, the 13 changing FIXED key/digest pairs, the listed repeated path literals, six N literals, two N+1 literals, six P literals, and three diagnostic census labels. Root explicitly approved exactly one schema-key literal change: `sourcepeer['proposed_runtime_checked_files']` becomes `sourcepeer['checked_files']`, matching actual frozen peer71263820. No fallback or schema guessing is allowed. These are 28 non-FIXED literal replacements and 26 FIXED key/digest replacements once all real pins exist, for 54 total. D remains bindings-v10. All other AST structure and source bytes should remain identical.
+
+FIXED retains 18 entries: five unchanged, ten current retargets reauthenticated, two expected but unobserved dispatched source copies, and one unresolved issuer-root path/hash. The confirmer's expected digest comes from the actual candidate. The issuer's expected digest5cac0fe8 is a root-provided held candidate, not observed placement. Neither future dispatch path was probed. A new verifier cannot yet be finalized with a complete actual FIXED map.
+
+The six future anchor paths are fixed; all six actual SHA256 values are pending. Four observed byte lengths are also pending: inventory, first journal, second journal, and preparation result. No session, poll count, chunk, exit, UTC, H digest, or result is forecast. The actual acceptance map remains exactly27+q; the full metadata domain remains the fixed union,37+q with distinct issuer-root path. Preserve q<=26 as a necessary condition only: the separate32-child launch budget still counts every real auxiliary file. Preserve16MiB ordinary leaves and four exact observed exceptions capped at32MiB.
+
+Full11 capture/confirmer predicates, the existing single default-json stdout specialization, closed24 acceptance, closed15 preparation, exact journal inventory/identity/hash checks, history13/704/68, resource11GiB/4GiB requirements, strict finite domain, and all false-authority fields remain unchanged. The verifier must not recursively follow maps or captured payload paths.
+
+The filesystem reader remains unimplemented, as the old final review explicitly states. Retargeting the pure verifier does not create that reader. Actual retained metadata collection, bounded identity-checked reading, complete real anchors and source reviews, and subsequent actual verification are still required.
+
+Initial script `analyze.py` failed at tool7c0def because it used `manifest.checked_files`; this frozen manifest uses `files`. The original script and actual failure return are preserved. `analyze-v2.py` changes only those three lookups and adds the failure disclosure. It passed at actual tool489388. Neither attempt executed a verifier, consumer, provider, reader, or future runtime command.

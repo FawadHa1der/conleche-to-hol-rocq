@@ -1,5 +1,29 @@
 # Continue the full port in Codex Cloud
 
+2026-12-14 actual retry capture: session 85836 exited 1 (`6441dd`, `29201f`,
+`f02e9f`) after reading all 15,721 inputs / 1,879,160,269 bytes. History validation
+failed at `recovery_operational_v13.py:2196` with `KeyError: 'source_root'`.
+No second pass or final identity checks ran; no history/preparation output,
+fresh absence scan, gate, compiler or kernel acceptance was produced. The exact
+original full11 collection is `e05b8675`, outcome `d4fb6317`. Preservation
+inventory `0b1641fe` rehashes 20 files / 38,199,290 bytes and confirms stdout equals
+the saved outcome. The original whole-second clock wrappers remain unchanged.
+Reviewed adapter `689a59a9` (root `97511577`) ran successfully (`232f6f`, exit0)
+and constructed fresh wrappers `37231ef9`, with provenance `efcdabe5`. Their
+UTCs record this new construction, not the original call-return instants; every
+original tool argument/result/session/order is conserved. Independent failure
+metadata acceptance remains pending. This is preserved failure evidence, not
+preparation acceptance. The 13 ordinary jobs remain unchanged.
+
+Issuer source root `20d0a340` and initial-stage admission `14065fb0` preceded the
+actual capture. Request `deb5e4bc` passed unchanged 11 GiB headroom / 4 GiB disk
+floors. Its fresh observation recorded 34,743,250,944 B host available RAM,
+34,359,738,368 B cgroup limit, 30,227,312,640 B cgroup headroom and 24,469,131,264 B
+free disk. Admission covered only initial SC+H; final U/K/R admission remains
+open. All proof endpoints are unchanged and `full_port_complete=false`.
+
+Historical source checkpoint before this retry:
+
 The concrete retry capture packet now has independent clearance `71263820`
 (401 rederivation checks plus 151 static checks) and root clearance `be96850c`.
 Its runtime source map remains exactly ten pins; separate binding/history and

@@ -1,0 +1,11 @@
+# Independent retry verifier source review
+
+Candidate `verifier.draft01.py` SHA256 `7026722e6c47ad1639bd3d84c267680e97f88fec19c237502f6a88addafa9a97` passed 349 checks and 92 semantic rejection cases. Actual check tool70fdb0 exited zero. The complete `verify` function was never called; no reader, runtime capture, consumer, provider, issuer, or future output was executed or probed.
+
+The candidate makes exactly the 54 planned literal replacements against frozen verifierfd55952c. Every other AST node and source byte is unchanged. Five FIXED entries remain identical; all13 retargeted entries match their actual required pins, and all18 current fixed files were reauthenticated. The former pending issuer, confirmer placement, and issuer-root pin are now real observed source metadata. The one source-peer key change is exactly `proposed_runtime_checked_files` to `checked_files`; no schema fallback is present.
+
+Guarded tests exercise only descriptor, parameter, acceptance-domain, and metadata-domain helpers. They cover q=0 through26, exact27+q acceptance and37+q metadata cardinalities, the six anchor paths, four observed-size paths, inclusive32MiB limits, malformed or missing fields, false-authority typing, foreign/noncanonical paths, digest shape, and invalid poll/size bounds. There were no forbidden I/O/process/clock/execution attempts and zero calls to `verify`. The helper hash/length fixtures are explicitly fictional and confer no actual evidence.
+
+Full11 capture/confirmer checks, the existing single default-json stdout specialization, closed24 acceptance, closed15 preparation, strict inventory/journal/identity/hash predicates, history13/704/68, resource constraints, and false-authority fields remain unchanged by literal conservation. The six actual anchor hashes and four observed lengths remain future requirements. Their values were not fabricated or forecast.
+
+The filesystem reader remains unimplemented. Retargeting and testing this pure source does not implement the reader or perform successful retained-metadata verification. The original source failures and separate inspection-harness failures remain preserved in their existing packets. No positive runtime authority, proof acceptance, or full-port completion is issued here.
