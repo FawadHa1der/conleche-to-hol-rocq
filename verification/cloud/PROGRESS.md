@@ -52,7 +52,12 @@ arithmetic support. The [second](evidence/hol-linux-knot-65-110-v2/README.md)
 compiled 46 sources but was interrupted during live replay.
 [Isolated trials](evidence/hol-worker-trials-v1/README.md) found and
 repaired a lost lookup equation in row 75. The 26 selected proofs and
-53 arithmetic sites passed. Full replay and exact registry checks remain open.
+53 arithmetic sites passed. The [third run](evidence/hol-linux-knot-65-110-v3/README.md)
+replayed the prefix and reached row 69 before the 1,200-second wall
+limit. A revised case split retains a needed equation. Nine exact
+propositions now pass in isolation. Retry the
+combined run with its reviewed 2,400-second live limit. Exact registry
+and proof checks remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

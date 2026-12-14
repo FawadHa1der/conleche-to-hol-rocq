@@ -17,10 +17,16 @@ PLAN = ROOT / 'verification/logs/hol-native-dynamic-knot-restoration-plan-v1.jso
 PLAN_SHA256 = 'aee92daa2b854e9c0c8f1218bd8cf7ea224ab9422ffe10e081ee3a03b3cdcdf5'
 PINS = {PLAN: PLAN_SHA256}
 
-# Two arithmetic grouping repairs and a proof-script repair for worker twins.
+# Two arithmetic grouping repairs and proof repairs for cached depth and worker twins.
 # Keep the archived hashes intact and check the inverse edit byte for byte.
 # See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
 SOURCE_EDITS = {
+    'Source_cached_key_depth': (
+        'db732568df1e63a611ee14bd7edc6e26b7dda563bc31b618561fd2e0aadf257a',
+        [
+            (b'STRUCT_CASES_THEN ASSUME_TAC (ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN',
+             b'STRUCT_CASES_TAC(ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN', 1),
+        ]),
     'Source_indexed_worker_twins': (
         'e23f9fd463fd67bc2afbd95762488cdd01535a9cc0b2b84ed1c3d020708efccf',
         [

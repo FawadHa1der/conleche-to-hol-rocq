@@ -29,7 +29,7 @@ let SOURCE_CACHED_UNARY_DEPTH_SUC = prove
   SUBGOAL_THEN `(f:num->kexpr->source_error+kexpr)(SUC d)e=
     source_depthMap(source_depthShift d)(f d e)` SUBST1_TAC THENL
    [ASM_MESON_TAC[SOURCE_UNARY_SHIFT;LE_REFL];ALL_TAC] THEN
-  STRUCT_CASES_TAC(ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN
+  STRUCT_CASES_THEN ASSUME_TAC (ISPEC `(f:num->kexpr->source_error+kexpr)d e`(cases "sum")) THEN
   ASM_REWRITE_TAC[SOURCE_DEPTH_MAP;injectivity "sum"] THEN
   ASM_MESON_TAC[SOURCE_UNARY_FRAMES;SOURCE_CACHED_KEY_SHIFT_SELF]);;
 let SOURCE_CACHED_BINARY_DEPTH_SUC = prove

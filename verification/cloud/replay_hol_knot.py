@@ -32,7 +32,7 @@ PINS = {
     REVIEW: 'bcb59f74f73d4c1aded9492f2327a2a9f1df4293b5b24ca1af9ff98e017a90de',
     TEMPLATE: '8530da97c40168fa2bc4bab7307b615f0d08fe93b8b9b049f93570eb8fc81241',
     ARITHMETIC: '5a62be80f0c21cb7a089f8ffbc71edcf0a9ded9a700cc789f98b9521fd4cb20f',
-    CLOUD / 'hol_knot_sources.py': '5cbf3616fcc458af205eeb7c131bdcc779c0134afc6ccd5024ee19e0fd805c88',
+    CLOUD / 'hol_knot_sources.py': 'e6b8c47b2f8df48a367be8152b9a10904cb35ee214ce982f6debd578536c04ce',
     CLOUD / 'hol_knot_types.py': '820b9b92b81a2156aa50f10cf9816a997cee7299319b22a77618662ba940411d',
     CLOUD / 'replay_hol_stage3.py': 'b0b9697ebee5a8ad02cb60acbb01bb59d553d95cfc5c3e74ec1d8eadc19d9db7',
     CLOUD / 'check_hol_stage2_delta.py': 'efc99182c9c83a92d7cf11a37e2b3271a9407fda93a05f8b8098e5c4b1704a2c',
@@ -128,7 +128,14 @@ def prepare(build, last):
     files[s2.BOOTSTRAP.lower() + '.ml'] += continuation.replace(
         '@@LOADS@@', ';'.join(map(json.dumps, units))).encode()
     s2.check_search(search - {build}, aliases, inputs)
-    return (plan, s3.commands(build, jobs, units, opens), files, inputs, aliases, search,
+    combined = s3.commands(build, jobs, units, opens)
+    if last == 110:
+        # The 405-source predecessor and this extension execute in one
+        # process. The third attempt reached row 69 at the stage 2 limit.
+        require(len(combined) == 53 and combined[-1]['label'] == 'ocamlrun'
+                and combined[-1]['seconds'] == 1200, 'changed combined replay schedule')
+        combined[-1] = {**combined[-1], 'seconds': 2400}
+    return (plan, combined, files, inputs, aliases, search,
             linked, loaded, units, log, prefix)
 
 

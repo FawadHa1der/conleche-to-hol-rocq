@@ -146,6 +146,19 @@ def diagnose(root, trace, pins, helper, trial, through_worker_twins=False):
         metadata.update(isolated_rows=[72, 74, 75], source_ranges=WORKER_SLICES,
                         trial_sha256=pins[str(build / 'diagnose.ml')])
     exclusive_json(build / 'trial.json', metadata)
+    lines = run_trial(root, build, pins, ['hol_knot_arithmetic', 'diagnose'])
+    if not lines or lines[-1] != 'ARITHMETIC_END' or sum(s.startswith('SITE ') for s in lines) != 53:
+        raise SystemExit('incomplete arithmetic trace')
+    if through_worker_twins:
+        for section, count in [('ABSTRACT RANGE', 3), ('INDEXED ENV', 8), ('INDEXED WORKER TWINS', 15)]:
+            if sum(s.startswith(f'[SOURCE {section} VERIFIED] ') for s in lines) != count:
+                raise SystemExit('incomplete isolated trace for ' + section)
+        print('Rows 72, 74 and 75 ran in isolation.')
+    print('All 53 sites passed this diagnostic. Full project replay remains required.')
+
+
+def run_trial(root, build, pins, units):
+    """Compile and run a bounded diagnostic against the same prepared HOL core."""
     core = root / 'hol-linux-core-build-v3'
     prefix = root / 'opam/conleche-linux'
     lib = prefix / 'lib'
@@ -157,8 +170,8 @@ def diagnose(root, trace, pins, helper, trial, through_worker_twins=False):
     compile_link = [f'{prefix}/bin/ocamlc', '-g', '-w', '-a', '-I', f'{lib}/ocaml',
                     '-I', f'{lib}/ocaml/unix', '-I', f'{lib}/zarith', '-I', str(core), '-pp', pp,
                     'unix.cma', 'zarith.cma', 'bignum.cmo', 'hol_loader.cmo', 'hol_fast.cmo',
-                    'hol_knot_arithmetic.ml', 'diagnose.ml', '-o', 'diagnose.byte']
-    outputs = [build / (unit + ext) for unit in ('hol_knot_arithmetic', 'diagnose')
+                    *(name + '.ml' for name in units), '-o', 'diagnose.byte']
+    outputs = [build / (unit + ext) for unit in units
                for ext in ('.cmi', '.cmo')] + [build / 'diagnose.byte']
     execute = [f'{prefix}/bin/ocamlrun', '-b', str(build / 'diagnose.byte')]
     for command, products in ((compile_link, outputs), (execute, [])):
@@ -169,14 +182,7 @@ def diagnose(root, trace, pins, helper, trial, through_worker_twins=False):
             raise SystemExit(result['failure'] or 'diagnostic input changed')
         pins.update(result['outputs'])
     lines = (attempt / 'command.log').read_text().splitlines()
-    if not lines or lines[-1] != 'ARITHMETIC_END' or sum(s.startswith('SITE ') for s in lines) != 53:
-        raise SystemExit('incomplete arithmetic trace')
-    if through_worker_twins:
-        for section, count in [('ABSTRACT RANGE', 3), ('INDEXED ENV', 8), ('INDEXED WORKER TWINS', 15)]:
-            if sum(s.startswith(f'[SOURCE {section} VERIFIED] ') for s in lines) != count:
-                raise SystemExit('incomplete isolated trace for ' + section)
-        print('Rows 72, 74 and 75 ran in isolation.')
-    print('All 53 sites passed this diagnostic. Full project replay remains required.')
+    return lines
 
 
 def main():
