@@ -18,7 +18,7 @@ Theorem decoded_driver start xs image base size ip pp sp input pins target origi
   AbiImageApart image base size ip (List.length input) pp (List.length pins) sp ->
   AbiCall base size ip pp sp input pins target original ->
   LoadedEventually (sizedLabels start xs) (checkerDecode (sizedExecutable start xs))
-    (PhysicalReturn image base ip pp sp input pins original target)
+    (PhysicalReturn image base size ip pp sp input pins original target)
     (State original (sizedLabels start xs "ca_start"%string)).
 Proof.
   intros Layout Code Decoded Loaded Apart Call.

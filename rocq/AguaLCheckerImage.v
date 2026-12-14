@@ -46,7 +46,7 @@ Theorem checker_execution bias base size ip pp sp input pins target original :
   LoadedEventually (sizedLabels (1500476 + bias) checkerProgram)
     (checkerDecode (sizedExecutable (1500476 + bias) checkerProgram))
     (PhysicalReturn (textImage (1500476 + bias) checkerText)
-      base ip pp sp input pins original target)
+      base size ip pp sp input pins original target)
     (State original (W (1675062 + bias))).
 Proof.
   intros Low High Present Apart Call.

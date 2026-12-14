@@ -32,7 +32,7 @@ Theorem image_driver start blocks base size ip pp sp input pins target original 
   AbiCall base size ip pp sp input pins target original ->
   let program := sizedProgram blocks in
   LoadedEventually (sizedLabels start program) (checkerDecode (sizedExecutable start program))
-    (PhysicalReturn (textImage start (imageBytes blocks)) base ip pp sp input pins original target)
+    (PhysicalReturn (textImage start (imageBytes blocks)) base size ip pp sp input pins original target)
     (State original (sizedLabels start program "ca_start"%string)).
 Proof.
   intros [Chunks [t [Index Valid]] Low High] Present Apart Call.
@@ -45,9 +45,9 @@ Proof.
     (text_loaded _ _ _ Present) (text_apart _ _ _ _ _ _ _ _ _ Apart) Call).
 Qed.
 
-Corollary image_return_preserves_text start blocks base ip pp sp input pins original target s :
+Corollary image_return_preserves_text start blocks base size ip pp sp input pins original target s :
   LinkedChecker start blocks ->
-  PhysicalReturn (textImage start (imageBytes blocks)) base ip pp sp input pins original target s ->
+  PhysicalReturn (textImage start (imageBytes blocks)) base size ip pp sp input pins original target s ->
   BytesAt (dmem (machine s)) (W start) (imageBytes blocks).
 Proof.
   intros [_ _ Low High] [Loaded _]. exact (text_retained _ _ _ Low High Loaded).
@@ -65,7 +65,7 @@ Theorem relocated_driver start blocks bias base size ip pp sp input pins target 
   LoadedEventually (sizedLabels (start + bias) program)
     (checkerDecode (sizedExecutable (start + bias) program))
     (PhysicalReturn (textImage (start + bias) (imageBytes blocks))
-      base ip pp sp input pins original target)
+      base size ip pp sp input pins original target)
     (State original (sizedLabels (start + bias) program "ca_start"%string)).
 Proof.
   intros [Chunks [t [Index Valid]] Low High] ShiftLow ShiftHigh Present Apart Call.

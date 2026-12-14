@@ -13,8 +13,8 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLNumericChecker.
 
-Definition CheckerReturn bias base ip pp sp input pins original target s :=
-  PhysicalReturn (textImage (1500476 + bias) checkerText) base ip pp sp input pins original target s /\
+Definition CheckerReturn bias base size ip pp sp input pins original target s :=
+  PhysicalReturn (textImage (1500476 + bias) checkerText) base size ip pp sp input pins original target s /\
   BytesAt (dmem (machine s)) (W (1500476 + bias)) checkerText /\
   SourceVerdict input pins (machine s).
 
@@ -24,7 +24,7 @@ Theorem checker_terminates bias base size ip pp sp input pins target original :
   TextApart (1500476 + bias) (List.length checkerText)
     base size ip (List.length input) pp (List.length pins) sp ->
   AbiCall base size ip pp sp input pins target original ->
-  Terminates numericExecute (CheckerReturn bias base ip pp sp input pins original target)
+  Terminates numericExecute (CheckerReturn bias base size ip pp sp input pins original target)
     (State original (W (1675062 + bias))).
 Proof.
   intros Low High Text Apart Call.
@@ -46,7 +46,7 @@ Theorem checker_finite_execution bias base size ip pp sp input pins target origi
   exists bound, forall bits, exists steps final rest,
     (steps <= bound)%nat /\
     drive numericExecute steps (State original (W (1675062 + bias))) bits = Some (final,rest) /\
-    CheckerReturn bias base ip pp sp input pins original target final.
+    CheckerReturn bias base size ip pp sp input pins original target final.
 Proof.
   intros Low High Text Apart Call.
   exact (terminates_execution _ _ _
