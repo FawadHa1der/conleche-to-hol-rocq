@@ -179,7 +179,7 @@ Proof.
  set(out:=E.with_mutex locked(M.leave(B.mutex locked)who M.Released)).
  assert(Last:Step(state locked WaitReturned)NC.Unlocked(state out StopAgain))by(apply unlock;exact Unlock).
  exists out;split;[eapply more;[exact First|eapply more;[exact Last|constructor]]|split].
- - eapply preserved;[exact Last|exact Locked].
+ - exact(preserved hash base gate ds jobs _ _ _ Last Locked).
  - split;[repeat split;reflexivity|split;[reflexivity|split;[reflexivity|]]].
    change(M.replace(M.threads(B.mutex locked))who M.Released who=M.Released);apply M.same.
 Qed.

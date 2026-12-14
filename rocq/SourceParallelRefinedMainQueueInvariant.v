@@ -97,7 +97,9 @@ Proof.
  intros observer Different Active.
  destruct(local_cases mode hash base gate ds jobs s observer Before)
  as[[answer ReturnedLocal]|[Ordinary|[other Read]]].
- - rewrite ReturnedLocal in Active;contradiction.
+ - cbn[L.runtime]in Active.
+   change(Q.actors Packet(R.queue s)observer=Q.Ready(G.DP.Return answer))in ReturnedLocal.
+   rewrite ReturnedLocal in Active;contradiction.
  - exact Ordinary.
  - assert(Equal:observer=actor).
    { eapply held_unique;[exact Before|exact(proj1(proj2 Read))|split;[exact Held|split;assumption]]. }
@@ -178,7 +180,9 @@ Proof.
   (proj1(proj2(proj2 Held)))(proj1(proj2(proj2(proj2 Held))))Tick Observe)
  as[After[Coherent[Reply[Value Control]]]].
  refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ After
-   eq_refl Coherent Reply (proj2(proj2(proj2(proj2 Held))))). reflexivity.
+   eq_refl Coherent Reply _).
+ - reflexivity.
+ - exact(proj2(proj2(proj2(proj2 Held)))).
 Qed.
 Lemma count_workers mode hash base gate ds jobs s ticker raw event next:
  Valid mode hash base gate ds jobs s->T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->
@@ -187,7 +191,7 @@ Lemma count_workers mode hash base gate ds jobs s ticker raw event next:
  G.TaskFit(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))observer.
 Proof.
  intros Before Tick Observe observer Nonzero.
- eapply G.task_transport;[reflexivity|exact(G.count_basic_frame s observer raw event next Observe)| |exact(workers mode hash base gate ds jobs s Before observer Nonzero)].
+ eapply G.task_transport with (before:=s);[reflexivity|exact(G.count_basic_frame s observer raw event next Observe)| |exact(workers mode hash base gate ds jobs s Before observer Nonzero)].
  intros pc Read;eapply count_held_after;[exact Before|exact Read|exact Tick|exact Observe].
 Qed.
 Lemma updated_workers mode hash base gate ds jobs s actor task runtime:
@@ -241,7 +245,7 @@ Proof.
      destruct task as[birth pc];cbn[R.taskPC]in Pending,Own|-*;destruct pc as[old|timing low high idle].
      * destruct old;cbn[R.StopPending]in Pending;try contradiction;exact Own.
      * destruct idle;cbn[R.StopPending]in Pending;try contradiction;exact Own.
-   + eapply G.task_frame;[reflexivity| |exact(workers mode hash base gate ds jobs s Before observer OtherMain)].
+   + eapply G.task_frame with (before:=s);[reflexivity| |exact(workers mode hash base gate ds jobs s Before observer OtherMain)].
      apply G.queue_frame;[reflexivity|exact(SourceTypedRefThreadFrames.tick_other bool unit(R.ref s)actor raw event Tick observer Different)].
  - eapply updated_workers;[exact Before| |].
    + exact(G.task_at s actor _ At(workers mode hash base gate ds jobs s Before actor Nonzero)).
@@ -257,7 +261,7 @@ Proof.
    eapply updated_workers;[exact Before| |].
    + cbn [R.taskPC G.PCFit G.IdleFit].
      refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
-       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
+       eq_refl CoherentAfter RetainedAfter _); [reflexivity|exact Stop].
    + intros observer Different;eapply G.local_read_frame;[exact Read|exact NotPending|reflexivity|exact Different|reflexivity].
  - destruct(selected_read mode hash base gate ds jobs s actor birth timing low high L.PendingRead Before Nonzero At)
    as[ReadBefore[Coherent[Retained Stop]]].
@@ -267,7 +271,7 @@ Proof.
    eapply updated_workers;[exact Before| |].
    + cbn [R.taskPC G.PCFit G.IdleFit].
      refine (G.selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
-       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
+       eq_refl CoherentAfter RetainedAfter _); [reflexivity|exact Stop].
    + intros observer Different;eapply G.resume_frame;[reflexivity|exact Different|reflexivity].
  - eapply count_workers;[exact Before|exact Tick|exact Observe].
  - eapply updated_workers;[exact Before| |].

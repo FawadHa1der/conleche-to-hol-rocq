@@ -119,7 +119,7 @@ Proof.
  destruct Protect as[Held[Active NoTxn]].
  split;[exact(proj1 CoreNow)|split;[exact(proj1(proj2 CoreNow))|split;[exact Held|split;[exact NoTxn|split;[exact At|]]]]].
  intros observer Different Busy;destruct(local_cases s observer(All observer))as[[answer ReturnedLocal]|[Ordinary|[other Read]]].
- - rewrite ReturnedLocal in Busy;contradiction.
+ - cbn[L.runtime]in Busy;rewrite ReturnedLocal in Busy;contradiction.
  - exact Ordinary.
  - assert(Equal:observer=actor).
    { eapply held_unique;[split;[exact CoreNow|exact All]|exact(proj1(proj2 Read))|split;[exact Held|split;assumption]]. }
@@ -344,7 +344,9 @@ Proof.
   (proj1(proj2(proj2 Held)))(proj1(proj2(proj2(proj2 Held))))Tick Observe)
  as[After[Coherent[Reply[Value Control]]]].
  refine (selected_held_after hash base gate ds jobs _ _ _ _ _ After
-   eq_refl Coherent Reply (proj2(proj2(proj2(proj2 Held))))). reflexivity.
+   eq_refl Coherent Reply _).
+ - reflexivity.
+ - exact(proj2(proj2(proj2(proj2 Held)))).
 Qed.
 
 Lemma updated_preserved hash base gate ds jobs s actor task runtime:
@@ -377,7 +379,7 @@ Lemma count_preserved hash base gate ds jobs s ticker raw event next:
 Proof.
  intros Before Tick Observe;split.
  - eapply RC.physical;[eapply X.count_tick;[exact Tick|exact Observe]|exact(proj1 Before)].
- - intro observer;eapply task_transport;[reflexivity|exact(count_basic_frame s observer raw event next Observe)| |exact(proj2 Before observer)].
+ - intro observer;eapply task_transport with (before:=s);[reflexivity|exact(count_basic_frame s observer raw event next Observe)| |exact(proj2 Before observer)].
    intros phase Read;eapply count_held_after;[exact Before|exact Read|exact Tick|exact Observe].
 Qed.
 
@@ -425,7 +427,7 @@ Proof.
        destruct task as[birth pc];cbn[R.taskPC]in Pending,Own|-*;destruct pc as[old|timing low high idle].
        -- destruct old;cbn[R.StopPending]in Pending;try contradiction;exact Own.
        -- destruct idle;cbn[R.StopPending]in Pending;try contradiction;exact Own.
-     * eapply task_frame;[reflexivity| |exact(proj2 Before observer)].
+     * eapply task_frame with (before:=s);[reflexivity| |exact(proj2 Before observer)].
        apply queue_frame;[reflexivity|exact(SourceTypedRefThreadFrames.tick_other bool unit(R.ref s)actor raw event Tick observer Different)].
  - eapply updated_preserved;[exact Actual|exact Before| |].
    + exact(task_at s actor _ At(proj2 Before actor)).
@@ -441,7 +443,7 @@ Proof.
    eapply updated_preserved;[exact Actual|exact Before| |].
    + cbn [R.taskPC PCFit IdleFit].
      refine (selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
-       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
+       eq_refl CoherentAfter RetainedAfter _); [reflexivity|exact Stop].
    + intros observer Different;eapply local_read_frame;[exact Read|exact NotPending|reflexivity|exact Different|reflexivity].
  - destruct(selected_read hash base gate ds jobs s actor birth timing low high L.PendingRead Before At)
    as[ReadBefore[Coherent[Retained Stop]]].
@@ -451,7 +453,7 @@ Proof.
    eapply updated_preserved;[exact Actual|exact Before| |].
    + cbn [R.taskPC PCFit IdleFit].
      refine (selected_held_after hash base gate ds jobs _ _ _ _ _ ReadAfter
-       eq_refl CoherentAfter RetainedAfter Stop). reflexivity.
+       eq_refl CoherentAfter RetainedAfter _); [reflexivity|exact Stop].
    + intros observer Different;eapply resume_frame;[reflexivity|exact Different|reflexivity].
  - eapply count_preserved;[exact Before|exact Tick|exact Observe].
  - eapply updated_preserved;[exact Actual|exact Before| |].
@@ -503,8 +505,8 @@ Proof.
    + cbn[option_map R.embedded_task R.taskPC W.workerPC];destruct pc;
      try solve[split;
       [apply Locals;unfold B.busy;rewrite At;reflexivity|
-       destruct(Locals actor ltac:(unfold B.busy;rewrite At;reflexivity))as[answer Done];
-       exact(CP.returned Packet actor(W.scheduler old)answer(Protocol actor)Done)]].
+       destruct(Locals actor ltac:(unfold B.busy;rewrite At;reflexivity))as[reply Done];
+       exact(CP.returned Packet actor(W.scheduler old)reply(Protocol actor)Done)]].
      exact(Protocol actor).
    + cbn[option_map];split.
      * apply Locals;unfold B.busy;rewrite At;reflexivity.
