@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Fourteen further recursive checks passed. The closures overlap.
+Fifteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -27,6 +27,7 @@ Fourteen further recursive checks passed. The closures overlap.
 | [Mode 3 through pin comparison](evidence/x64-pin-loop-v1/README.md) | 561 | 375,322 steps to presize_tables on a match and both pin error paths to ca_error |
 | [Mode 3 through presize_tables](evidence/x64-intern-entry-v1/README.md) | 597 | 375,415–375,511 steps to intern_reserved_pins for matching pins |
 | [Promotion, reset and slice guards](evidence/agua-checker-reset-guards-v12/README.md) | 1,019 | Successful promotion and reset readiness assumed, actual reset execution derived |
+| [Mode 3 through the first two ROM tags](evidence/x64-anonymous-v1/README.md) | 612 | 375,478–375,574 steps to intern_nanon for matching pins |
 
 The matching-pin theorem starts from a physical ABI call with loaded,
 separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
@@ -37,11 +38,12 @@ guard and first rom_names_to call on the updated heap. See the [presize
 inspection](evidence/x64-presize-artifact-v1/README.md) and [instruction
 and compiler trials](evidence/x64-presize-body-artifact-v1/README.md).
 The earlier theorem covers short and mismatched pins up to ca_error.
-[Artifact inspections and bounded compiler trials](evidence/x64-rom-names-artifact-v1/README.md)
-extend the matching path through the two initial ROM tags and the call
-to intern_nanon. The reader extension awaits recursive checking.
-Both callee bodies, the rest of check_a, loader and hardware
-correspondence remain open.
+The [reader extension](evidence/x64-anonymous-v1/README.md) reaches
+intern_nanon after the first two ROM tags under the stronger bound
+b + 2,437,594 below 2^64. Its [byte inspections](evidence/x64-rom-names-artifact-v1/README.md)
+cover the three additional loaded regions. The bodies of intern_nanon
+and ca_error, the rest of check_a, loader and hardware correspondence
+remain open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
