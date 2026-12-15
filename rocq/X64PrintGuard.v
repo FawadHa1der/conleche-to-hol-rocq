@@ -202,6 +202,11 @@ Proof.
     change (Z.of_nat 19) with 19; lia.
 Qed.
 
+(** A change of register leaves memory untouched. Keep the store,
+    instruction offsets and 64-bit arithmetic abstract while composing
+    the five steps. *)
+Local Opaque W U sub add store offset numericExecute choose.
+
 Theorem print_guard bias sp d bits :
   0 <= bias -> 2642696 + bias <= Z.of_nat sp ->
   Z.of_nat (sp+384) < wordModulus ->
@@ -229,6 +234,12 @@ Proof.
   set (y := logic x (orWord (regs x RAX) (regs x RSI)) (skip bits 0%nat)).
   pose proof (saved_step _ d bits Push Read) as Start.
   pose proof (immediate_step _ (saved d) bits Immediate) as Const.
+  (* The code is already split into the five concrete instructions.
+     State the memory projection at each step before specializing it,
+     so conversion never traverses the preceding arithmetic or store. *)
+  change (BytesAt (dmem a) (offset (offset (printPC bias) 1) 10) xorFirst) in First.
+  change (BytesAt (dmem x) (offset (offset (offset (printPC bias) 1) 10) 3) orSecond) in Second.
+  change (BytesAt (dmem y) (offset (offset (offset (offset (printPC bias) 1) 10) 3) 3) ifZero) in Branch.
   pose proof (xor_step _ a bits First) as Mix.
   pose proof (or_step _ x (skip bits) Second) as Compare.
   pose proof (branch_step _ y (skip (skip bits)) Branch) as Last.
@@ -245,6 +256,7 @@ Proof.
   - split; [reflexivity|]. split; [reflexivity|exact (saved_address sp d Stack)].
 Qed.
 
+Local Transparent W U sub add store offset numericExecute choose.
 Theorem selects_accept bias x y :
   destination bias x y = W (1499863 + bias) <-> y = W 0 /\ x = acceptWord.
 Proof.

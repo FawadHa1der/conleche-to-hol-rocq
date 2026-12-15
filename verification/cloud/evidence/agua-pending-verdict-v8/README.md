@@ -20,3 +20,20 @@ in `vernac/assumptions.ml`. A closed report covers every listed name.
 A nonempty report requires investigation by root. The recursive check
 of every target remains mandatory. No kernel or correspondence credit
 is claimed. `full_port_complete=false`.
+
+## Compiler result
+
+The [origin check](check-origins.log) verified 2,009 successes across
+23,956 files. There were 1,998 copies and 11 new successes, including
+the pending driver paths, the protected image and the return through
+X64MainTail (0.93 seconds). AguaLELFTailImage failed at line 116 on
+the name Bool.orb. The [operator stop](timed-stop.json) targeted only
+X64PrintGuard after 58.62 seconds. The last completed proof command
+followed immediate_step, before applying xor_step. The compiler exited
+with signal 15, so the driver stopped on an unexpected compiler failure.
+No timeout or source error was assigned to this interrupted module.
+The last two modules were unattempted.
+
+The [build](build.tar.gz) and [new outputs](new-compiler-outputs.tar.gz)
+have separate checksums. The [retry](../agua-pending-verdict-v9/README.md)
+uses orb and constrains reduction in the guard proof.

@@ -113,7 +113,7 @@ Proof.
       rewrite Nat2Z.id. cbv zeta.
       rewrite (proj2 (Nat.ltb_ge (sp+336+i) (base+size)) ltac:(lia)),
         (proj2 (Nat.ltb_ge (sp+336+i) (sp+8)) ltac:(lia)).
-      rewrite !Bool.andb_false_r. cbn [Bool.orb dmem framed setMem].
+      rewrite !Bool.andb_false_r. cbn [orb dmem framed setMem].
       apply buffer_byte; [lia|exact At].
     + intros j J Eq. rewrite address_offset in Eq. apply (f_equal U) in Eq.
       rewrite !address_value in Eq by lia. lia.
