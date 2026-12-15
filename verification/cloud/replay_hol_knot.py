@@ -14,6 +14,7 @@ import time
 import traceback
 
 import hol_evidence
+import hol_restore
 import hol_knot_sources as sources
 from hol_knot_audit import check_delta
 import hol_stage2_linux_audit_v1 as terms
@@ -29,10 +30,11 @@ ARITHMETIC = CLOUD / 'hol_knot_arithmetic.ml'
 ARITH_UNIT = 'Hol_knot_arithmetic'
 ARITH_ROWS = {69, 72, 74, 75, 77, 85, 86, 98, 102, 103, 104, 105, 108, 109, 110}
 PINS = {
+    CLOUD / 'hol_restore.py': '96bfc7b263d294a70758a402c3e398dfba35e77c1ee0d38af8d6f8f2d9d8c182',
     REVIEW: 'bcb59f74f73d4c1aded9492f2327a2a9f1df4293b5b24ca1af9ff98e017a90de',
     TEMPLATE: '8530da97c40168fa2bc4bab7307b615f0d08fe93b8b9b049f93570eb8fc81241',
     ARITHMETIC: '5a62be80f0c21cb7a089f8ffbc71edcf0a9ded9a700cc789f98b9521fd4cb20f',
-    CLOUD / 'hol_knot_sources.py': '1d1a3813bdae090b6406085733048af90ab661c8af5404e739cd5c3cf49a66c4',
+    CLOUD / 'hol_knot_sources.py': '54cebf3ba88a87af48cd7b37a7f6f6dea8234ff2e29c155ec5e6cc54dc84e7d9',
     CLOUD / 'hol_knot_types.py': '820b9b92b81a2156aa50f10cf9816a997cee7299319b22a77618662ba940411d',
     CLOUD / 'replay_hol_stage3.py': 'b0b9697ebee5a8ad02cb60acbb01bb59d553d95cfc5c3e74ec1d8eadc19d9db7',
     CLOUD / 'check_hol_stage2_delta.py': 'efc99182c9c83a92d7cf11a37e2b3271a9407fda93a05f8b8098e5c4b1704a2c',
@@ -99,7 +101,7 @@ def predecessor(inputs):
 
 
 def prepare(build, last):
-    jobs, _, inputs, aliases, search, _, prefix, _ = s2.prepare(build)
+    jobs, _, inputs, aliases, search, _, prefix, _ = hol_restore.prepare(build)
     for path, digest in PINS.items():
         require(sha(path) == digest, 'changed input ' + str(path))
         inputs[str(path)] = digest

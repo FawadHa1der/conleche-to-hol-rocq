@@ -69,12 +69,14 @@ let SOURCE_CACHED_LAMS_LEAF_FROM_RECURSIVE_CALLS = prove
    source_cachedOK mode env next /\
    source_fuelRuns(\fuel.source_bulkLamsLeaf(source_pureKnot mode fuel)env d t k(REVERSE fvs)stack)value`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_LAMS_LEAF_RUN] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `source_cachedOK mode env next /\
-    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
-     (source_instantiateList(REVERSE fvs)t 0))bt` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL];
-    ASM_REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LEAF_RUN] THEN
-    ASM_MESON_TAC[SOURCE_FUEL_RUNS]]);;
+  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `source_instantiateList(REVERSE fvs)t 0`;`st:source_cached_state`;`bt:kexpr`;
+    `next:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LEAF_RUN] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 (K ALL_TAC) (X_CHOOSE_TAC `fuel:num`))) THEN
+  ASM_REWRITE_TAC[] THEN MAP_EVERY EXISTS_TAC [`fuel:num`;`bt:kexpr`] THEN
+  ASM_REWRITE_TAC[]);;
 let SOURCE_BULK_PIS_LEAF_WITNESS = prove
  (`!mode env d t k fvs stack bt v.
    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
@@ -103,14 +105,16 @@ let SOURCE_CACHED_PIS_LEAF_FROM_RECURSIVE_CALLS = prove
    source_cachedOK mode env next /\
    source_fuelRuns(\fuel.source_bulkPisLeaf(source_pureKnot mode fuel)env d t k(REVERSE fvs)stack)value`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_PIS_LEAF_RUN] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `source_cachedOK mode env interim /\ source_frame(d+k)bt /\
-    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
-     (source_instantiateList(REVERSE fvs)t 0))bt` STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL];ALL_TAC] THEN
-  SUBGOAL_THEN `source_cachedOK mode env next /\
-    source_fuelRuns(\fuel.source_call_whnf(source_pureKnot mode fuel)env(d+k)bt)(ESort v)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_CACHED_WHNF_RUN_LOCAL];ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_BULK_PIS_LEAF_WITNESS]);;
+  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `source_instantiateList(REVERSE fvs)t 0`;`st:source_cached_state`;`bt:kexpr`;
+    `interim:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `bt:kexpr`;`interim:source_cached_state`;`ESort v`;`next:source_cached_state`]
+    SOURCE_CACHED_WHNF_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC SOURCE_BULK_PIS_LEAF_WITNESS THEN EXISTS_TAC `bt:kexpr` THEN
+  ASM_REWRITE_TAC[]);;
 let source_cached_bulk_leaf_simulation_theorems=[
  "SOURCE_CACHED_LAMS_OUT_EXACT",SOURCE_CACHED_LAMS_OUT_EXACT;
  "SOURCE_CACHED_PIS_OUT_EXACT",SOURCE_CACHED_PIS_OUT_EXACT;

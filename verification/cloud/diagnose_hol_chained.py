@@ -51,6 +51,14 @@ SPINE = {
     'Source_spine_chained_inference': [(21, 40), (46, 56), (63, 67), (78, 82),
                                       (92, 116), (131, 155)],
 }
+# Exercise the full application induction as well as the uncons lemma.
+APPLICATION = {
+    'Source_inference': [(141, 143)],
+    'Source_declaration_checks': [(89, 92)],
+    'Source_cached_bulk_mirrors': [(51, 69)],
+    'Source_cached_bulk_mirror_fuel': [(33, 38)],
+    'Source_spine_chained_inference': [(21, 165)],
+}
 BINDERS = {
     'Source_cached_memo_lanes': [(15, 16), (41, 45)],
     'Source_knot_fuel_monotone': [(34, 40)],
@@ -58,6 +66,18 @@ BINDERS = {
     'Source_abstract_range': [(5, 22), (33, 39)],
     'Source_cached_bulk_mirrors': [(10, 50), (70, 88)],
     'Source_cached_bulk_step_joins': [(14, 25), (78, 82)],
+}
+# All five local call proofs in row 95, including the sort and defeq paths.
+CALLS = {
+    'Source_syntax': [(107, 108)],
+    'Source_inference': [(139, 139)],
+    'Source_lambda': [(123, 126)],
+    'Source_fuel_run_composition': [(12, 13)],
+    'Source_cached_memo_lanes': [(15, 16), (41, 45)],
+    'Source_cached_calls': [(8, 27), (31, 54)],
+    'Source_cached_inference_operations': [(20, 28), (49, 59)],
+    'Source_cached_effect_simulation': [(12, 27)],
+    'Source_cached_call_composition': [(14, 51)],
 }
 CACHED = {
     'Con_leche': [(385, 388)],
@@ -79,14 +99,20 @@ CACHED = {
 }
 CHAINED = {'Source_binder_chained_inference': [(21, 132)]}
 CASES = {
+    'calls': [reads.STATE, reads.INVARIANT, CALLS],
     'inst': [INST_TYPES, INST],
+    'application': [reads.STATE, reads.INVARIANT, INST, KNOT, APPLICATION],
     'spine': [reads.STATE, reads.INVARIANT, INST, KNOT, SPINE],
     'cached': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CACHED],
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'calls': ['SOURCE_CACHED_INFER_CALL_SIM', 'SOURCE_CACHED_SORT_CALL_SIM',
+              'SOURCE_CACHED_DEFEQ_ARG_SIM', 'SOURCE_CACHED_INFER_RUN_LOCAL',
+              'SOURCE_CACHED_SORT_RUN_LOCAL'],
     'inst': ['SOURCE_INSTANTIATE_LIST_CONS', 'SOURCE_INSTANTIATE_LIST_SINGLE',
              'SOURCE_REVERSED_ACCUMULATOR_PUSH'],
+    'application': ['SOURCE_BULK_SPINE_ORIGINAL_CHAINED_RUN'],
     'spine': ['SOURCE_BULK_SPINE_UNCONS'],
     'cached': ['SOURCE_CACHED_LAMS_LOOP_FROM_RECURSIVE_CALLS', 'SOURCE_CACHED_PIS_LOOP_FROM_RECURSIVE_CALLS'],
     'binder': ['SOURCE_BULK_LAMS_ORIGINAL_LEAF_RUN', 'SOURCE_BULK_PIS_ORIGINAL_LEAF_RUN'],
@@ -118,76 +144,16 @@ let chained_check name parsed th =
 # Keep archived line numbers for slicing. The initial entries in each
 # inverse list restore exactly the proof bodies tested here. Row 103's
 # earlier arithmetic fixes remain in force for both variants.
-REVISED = {'Source_bulk_instantiation': 1, 'Source_refinement_equality': 1,
-           'Source_spine_chained_inference': 2}
-
-# The induction hypothesis is quantified over the *next* stack, context
-# and state. Specialize it with the arguments of the observed recursive
-# call before congruence or first-order search. Only the recursive call
-# has a variable as its peel count in the successor branch.
-SPECIALIZE = r"""(fun ((asl,w)as g)->
-    let step th=let head,args=strip_comb(lhs(concl th)) in
-      if fst(dest_const head)="@call" && length args=8 && is_var(hd args)
-      then args else failwith "recursive loop" in
-    let args=tryfind step (map snd asl) in
-    FIRST_X_ASSUM(MP_TAC o SPECL [`mode:source_mode`;`env:kenv`;@record;
-      `d:num`;List.nth args 3;List.nth args 4;List.nth args 5;List.nth args 6;
-      @result])g)"""
-CACHED_STEP = r"""  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `t:kexpr`(cases "kexpr")) THEN
-  (fun g -> if can (source_cached_bulk_raw_constructor "@ctor") g then
-   (FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_CACHED_@kind_STEP_TRACE) THEN
-    DISCH_THEN(X_CHOOSE_THEN `tty:kexpr`(X_CHOOSE_THEN `u:klevel`
-      (X_CHOOSE_THEN `s1:source_cached_state`(X_CHOOSE_THEN `s2:source_cached_state` STRIP_ASSUME_TAC)))) THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_BULK_@singular_OPEN_FRAME) THEN
-    DISCH_THEN STRIP_ASSUME_TAC THEN
-    SUBGOAL_THEN `source_cachedOK mode env s1 /\ source_frame(d+k)tty` STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL];ALL_TAC] THEN
-    SUBGOAL_THEN `source_cachedOK mode env s2` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SOURCE_CACHED_WHNF_RUN_LOCAL];ALL_TAC] THEN
-    @specialize THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES]) THEN
-    ASM_REWRITE_TAC[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES] THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_BULK_@kind_STEP_JOIN THEN
-    MAP_EVERY EXISTS_TAC [`tty:kexpr`;`u:klevel`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL;SOURCE_CACHED_WHNF_RUN_LOCAL])g
-   else
-    (RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_INFER_@kind]) THEN
-     ASM_REWRITE_TAC[SOURCE_BULK_@kind_LOOP] THEN
-     ASM_MESON_TAC[SOURCE_CACHED_@kind_LEAF_FROM_RECURSIVE_CALLS])g));;"""
-BINDER_STEP = r"""  (fun g -> if can source_cached_bulk_step_match_tac g then
-   (source_cached_bulk_step_match_tac THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum"]) THEN
-    TRY(FIRST_ASSUM CONTR_TAC) THEN
-    @specialize THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN STRIP_ASSUME_TAC THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_INSTANTIATE_LIST_CONS;ADD_CLAUSES;@rebuild]) THEN
-    ASM_REWRITE_TAC[SOURCE_INSTANTIATE_LIST_@singular] THEN
-    ASM_MESON_TAC[SOURCE_KNOT_@singular_CHAINED_RUN;@sort SOURCE_FUEL_RUNS])g
-   else ASM_MESON_TAC[SOURCE_BULK_@kind_LEAF_RUN;SOURCE_FUEL_RUNS]g));;"""
-
-
-def repaired(proof, case, name):
-    lam = '_LAMS_' in name
-    if case == 'cached':
-        anchor = '  REPEAT GEN_TAC THEN STRIP_TAC THEN STRUCT_CASES_TAC'
-        step = SPECIALIZE.replace('@call', 'source_cachedInferLams' if lam else 'source_cachedInferPis')
-        step = step.replace('@record', '`r:source_cached_calls`')
-        step = step.replace('@result', '`s2:source_cached_state`;`value:kexpr`;`next:source_cached_state`')
-        tail = CACHED_STEP.replace('@ctor', 'ELam' if lam else 'EForall')
-    elif case == 'binder':
-        anchor = '  TRY(ASM_MESON_TAC['
-        step = SPECIALIZE.replace('@call', 'source_bulkLamsLoop' if lam else 'source_bulkPisLoop')
-        step = step.replace('@record', '`fuel:num`').replace('@result', '`value:kexpr`')
-        tail = BINDER_STEP.replace('@sort', '' if lam else 'SOURCE_WHNF_SORT_AT_TWO;')
-        tail = tail.replace('@rebuild', 'SOURCE_LAMS_REBUILD_CHAINED_STEP' if lam else 'SOURCE_BULK_PIS_REBUILD')
-    else:
-        raise ValueError('no trial repair for ' + case)
-    tail = tail.replace('@specialize', step).replace('@kind', 'LAMS' if lam else 'PIS')
-    tail = tail.replace('@singular', 'LAM' if lam else 'PI')
-    if proof.count(anchor) != 1 or '@' in tail:
-        raise ValueError('unexpected tactic site in ' + name)
-    return proof[:proof.index(anchor)] + tail
+REVISED = {
+    'Source_bulk_instantiation': 1,
+    'Source_refinement_equality': 1,
+    'Source_spine_chained_inference': 3,
+    'Source_binder_chained_inference': 3,
+    'Source_cached_call_composition': 3,
+    'Source_cached_bulk_leaf_simulation': 2,
+    'Source_cached_bulk_step_joins': 2,
+    'Source_cached_bulk_loop_simulation': 2,
+}
 
 
 def trial(plan, pins, case, trace, repair):
@@ -210,7 +176,7 @@ def trial(plan, pins, case, trace, repair):
             if hashlib.sha256(original).hexdigest() != digest:
                 raise ValueError('wrong provider source for ' + unit)
             selected = edits[:REVISED.get(unit, 0)]
-            for revised, old, count in selected:
+            for revised, old, _ in selected:
                 data = data.replace(revised, old)
             if unit == 'Source_refinement_inference':
                 # Use the tactics of the checked stage 2 prefix, keeping each quotation.
@@ -235,14 +201,13 @@ def trial(plan, pins, case, trace, repair):
                     cursor = chunk.index(';;', match.end()) + 2
                     proof = chunk[match.start():cursor]
                     if repair:
-                        for revised, old, count in selected:
+                        for revised, old, _ in selected:
                             if old.decode() in proof:
-                                if proof.count(old.decode()) != count:
+                                # A shared tactic can occur in two different proofs.
+                                if proof.count(old.decode()) != 1:
                                     raise ValueError('unexpected tactic count for ' + name)
                                 prefix = 'PRINT_GOAL_TAC THEN ' if trace and name == 'SOURCE_INSTANTIATE_LIST_CONS_BOUND' else ''
                                 proof = proof.replace(old.decode(), prefix + revised.decode())
-                        if case in ('cached', 'binder') and name in TARGETS[case]:
-                            proof = repaired(proof, case, name)
                     line = start + chunk.count('\n', 0, match.start())
                     if trace:
                         parts.append(f'let () = print_endline "SOURCE {path.name}:{line}";;')

@@ -48,7 +48,7 @@ LEAF = {
 }
 SPINE = {
     'Source_cached_inference_loops': [(9, 32)],
-    'Source_cached_bulk_step_joins': [(78, 82)],
+    'Source_cached_bulk_step_joins': [(80, 84)],
     'Source_cached_spine_simulation': [(28, 32), (81, 101)],
 }
 FUEL = {

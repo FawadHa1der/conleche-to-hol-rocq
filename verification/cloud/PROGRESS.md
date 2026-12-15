@@ -90,8 +90,11 @@ also passed after the lookup, unfolding and spine changes.
 The [fuel tests](evidence/hol-knot-fuel-trials-v1/README.md)
 passed all four selected statements. The [chained inference test](evidence/hol-chained-spine-trials-v1/README.md)
 passed 99 statements through spine decomposition, including the repairs
-for rows 84, 103 and 105. Test the cached and binder loops next. The
-combined replay and registry check of 65–110 remain open.
+for rows 84, 103 and 105. The [application, binder and cached trials](evidence/hol-chained-application-trials-v1/README.md)
+passed 108, 103 and 137 statements in isolation. The [call simulations](evidence/hol-chained-calls-trials-v1/README.md)
+passed ten, including all five row 95 proofs. Prerequisites overlap.
+The combined 65–110 preflight passed on the rebuilt switch. Replay and
+registration checking remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

@@ -26,8 +26,15 @@ let SOURCE_CACHED_SORT_CALL_SIM = prove
   FIRST_X_ASSUM(MP_TAC o SPECL [`SourceMemoWhnf`;`d:num`;`e:kexpr`]) THEN
   ASM_REWRITE_TAC[SOURCE_CACHED_UNARY_CALL;SOURCE_CACHED_UNARY_PURE;
     SOURCE_CACHED_RESULT_SIM;SOURCE_CACHED_ENSURE_SORT_RUN] THEN
-  REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_ENSURE_SORT;SOURCE_BIND_SUCCESS] THEN
-  MESON_TAC[SOURCE_BIND_INR]);;
+  DISCH_THEN(fun sim ->
+    MAP_EVERY X_GEN_TAC [`st:source_cached_state`;`value:klevel`;`next:source_cached_state`] THEN
+    STRIP_TAC THEN MP_TAC(SPECL [`st:source_cached_state`;`ESort value`;`next:source_cached_state`] sim)) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN
+  REWRITE_TAC[SOURCE_FUEL_RUNS] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 (K ALL_TAC) (X_CHOOSE_TAC `fuel:num`))) THEN
+  ASM_REWRITE_TAC[] THEN EXISTS_TAC `fuel:num` THEN
+  ASM_REWRITE_TAC[SOURCE_ENSURE_SORT;SOURCE_BIND_INR]);;
 let SOURCE_CACHED_DEFEQ_ARG_SIM = prove
  (`!mode env r family d a ta ty. source_cachedCallsSim mode env r family /\
    source_frame d ta /\ source_frame d ty ==>
@@ -41,14 +48,24 @@ let SOURCE_CACHED_INFER_RUN_LOCAL = prove
    source_frame d e /\ source_cachedCallInfer r d e st=INR(value,next) ==>
    source_cachedOK mode env next /\ source_frame d value /\
    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env d e)value`,
-  MESON_TAC[SOURCE_CACHED_INFER_CALL_SIM;SOURCE_CACHED_RESULT_SIM]);;
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+    `source_pureKnot mode`;`d:num`;`e:kexpr`] SOURCE_CACHED_INFER_CALL_SIM) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_RESULT_SIM] THEN
+  DISCH_THEN(MP_TAC o SPECL [`st:source_cached_state`;`value:kexpr`;
+    `next:source_cached_state`]) THEN ASM_REWRITE_TAC[]);;
 let SOURCE_CACHED_SORT_RUN_LOCAL = prove
  (`!mode env r d e st value next.
    source_cachedCallsSim mode env r(source_pureKnot mode) /\ source_cachedOK mode env st /\
    source_frame d e /\ source_cachedEnsureSort r d e st=INR(value,next) ==>
    source_cachedOK mode env next /\
    source_fuelRuns(\fuel.source_ensureSort(source_pureKnot mode fuel)env d e)value`,
-  MESON_TAC[SOURCE_CACHED_SORT_CALL_SIM;SOURCE_CACHED_RESULT_SIM]);;
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+    `source_pureKnot mode`;`d:num`;`e:kexpr`] SOURCE_CACHED_SORT_CALL_SIM) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_RESULT_SIM] THEN
+  DISCH_THEN(MP_TAC o SPECL [`st:source_cached_state`;`value:klevel`;
+    `next:source_cached_state`]) THEN ASM_REWRITE_TAC[]);;
 let source_cached_call_composition_theorems=[
  "SOURCE_CACHED_INFER_CALL_SIM",SOURCE_CACHED_INFER_CALL_SIM;
  "SOURCE_CACHED_SORT_CALL_SIM",SOURCE_CACHED_SORT_CALL_SIM;

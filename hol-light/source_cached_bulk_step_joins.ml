@@ -48,8 +48,9 @@ let SOURCE_BULK_LAMS_STEP_JOIN = prove
     MP_TAC(SPECL[`SourceMemoWhnf`;`mode:source_mode`;`env:kenv`;`d+k:num`;`tty:kexpr`]
       SOURCE_KNOT_UNARY_FAMILY_MONOTONE) THEN
     REWRITE_TAC[SOURCE_CACHED_UNARY_PURE] THEN MESON_TAC[];
-    REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS] THEN
-    MESON_TAC[SOURCE_BIND_INR]]);;
+    DISCH_THEN(X_CHOOSE_THEN `fuel:num` (STRIP_ASSUME_TAC o REWRITE_RULE[])) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_LAMS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_INR]]);;
 let SOURCE_BULK_PIS_STEP_JOIN = prove
  (`!mode env peel d ty body k fvs stack tty u value.
    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
@@ -73,8 +74,9 @@ let SOURCE_BULK_PIS_STEP_JOIN = prove
     MP_TAC(SPECL[`SourceMemoWhnf`;`mode:source_mode`;`env:kenv`;`d+k:num`;`tty:kexpr`]
       SOURCE_KNOT_UNARY_FAMILY_MONOTONE) THEN
     REWRITE_TAC[SOURCE_CACHED_UNARY_PURE] THEN MESON_TAC[];
-    REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_PIS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS] THEN
-    MESON_TAC[SOURCE_BIND_INR]]);;
+    DISCH_THEN(X_CHOOSE_THEN `fuel:num` (STRIP_ASSUME_TAC o REWRITE_RULE[])) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_PIS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_INR]]);;
 let source_cached_bulk_step_match_tac : tactic = fun (asl,w as g)->
  let predicate tm=try let f,args=strip_comb tm in fst(dest_const f)="_MATCH" && length args=2 with _->false in
  let th=find(fun th->can(find_term predicate)(concl th))(map snd asl) in

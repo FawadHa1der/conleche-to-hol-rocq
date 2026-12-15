@@ -21,6 +21,189 @@ PINS = {PLAN: PLAN_SHA256}
 # Keep the archived hashes intact and check the inverse edit byte for byte.
 # See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
 SOURCE_EDITS = {
+    'Source_cached_bulk_loop_simulation': (
+        'e26d28ec24e5e656a73951e9bbf7e0ed9c0c041687cdb661b3a81bc63dd4476d',
+        [
+            (br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `t:kexpr`(cases "kexpr")) THEN
+  (fun g -> if can (source_cached_bulk_raw_constructor "ELam") g then
+   (FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_CACHED_LAMS_STEP_TRACE) THEN
+    DISCH_THEN(X_CHOOSE_THEN `tty:kexpr`(X_CHOOSE_THEN `u:klevel`
+      (X_CHOOSE_THEN `s1:source_cached_state`(X_CHOOSE_THEN `s2:source_cached_state` STRIP_ASSUME_TAC)))) THEN
+    FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_BULK_LAM_OPEN_FRAME) THEN
+    DISCH_THEN STRIP_ASSUME_TAC THEN
+    MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+      `source_instantiateList(REVERSE fvs)a0 0`;`st:source_cached_state`;`tty:kexpr`;
+      `s1:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+    MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+      `tty:kexpr`;`s1:source_cached_state`;`ESort u`;`s2:source_cached_state`]
+      SOURCE_CACHED_WHNF_RUN_LOCAL) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+    (fun ((asl,w)as g)->
+    let step th=let head,args=strip_comb(lhs(concl th)) in
+      if fst(dest_const head)="source_cachedInferLams" && length args=8 && is_var(hd args)
+      then args else failwith "recursive loop" in
+    let args=tryfind step (map snd asl) in
+    FIRST_X_ASSUM(MP_TAC o SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+      `d:num`;List.nth args 3;List.nth args 4;List.nth args 5;List.nth args 6;
+      `s2:source_cached_state`;`value:kexpr`;`next:source_cached_state`])g) THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES]) THEN
+    ASM_REWRITE_TAC[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES] THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_BULK_LAMS_STEP_JOIN THEN
+    MAP_EVERY EXISTS_TAC [`tty:kexpr`;`u:klevel`] THEN
+    ASM_REWRITE_TAC[])g
+   else
+    (RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_INFER_LAMS]) THEN
+     ASM_REWRITE_TAC[SOURCE_BULK_LAMS_LOOP] THEN
+     MATCH_MP_TAC SOURCE_CACHED_LAMS_LEAF_FROM_RECURSIVE_CALLS THEN
+     MAP_EVERY EXISTS_TAC [`r:source_cached_calls`;`st:source_cached_state`] THEN
+     ASM_REWRITE_TAC[])g));;''',
+             br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN STRUCT_CASES_TAC(ISPEC `t:kexpr`(cases "kexpr")) THEN
+  FIRST
+   [source_cached_bulk_raw_constructor "ELam" THEN
+    ASM_MESON_TAC[SOURCE_CACHED_LAMS_STEP_TRACE;SOURCE_CACHED_INFER_RUN_LOCAL;
+     SOURCE_CACHED_WHNF_RUN_LOCAL;SOURCE_BULK_LAM_OPEN_FRAME;SOURCE_BULK_LAMS_STEP_JOIN;
+     REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES];
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_INFER_LAMS]) THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_LAMS_LOOP] THEN
+    ASM_MESON_TAC[SOURCE_CACHED_LAMS_LEAF_FROM_RECURSIVE_CALLS]]);;''', 1),
+            (br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC `t:kexpr`(cases "kexpr")) THEN
+  (fun g -> if can (source_cached_bulk_raw_constructor "EForall") g then
+   (FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_CACHED_PIS_STEP_TRACE) THEN
+    DISCH_THEN(X_CHOOSE_THEN `tty:kexpr`(X_CHOOSE_THEN `u:klevel`
+      (X_CHOOSE_THEN `s1:source_cached_state`(X_CHOOSE_THEN `s2:source_cached_state` STRIP_ASSUME_TAC)))) THEN
+    FIRST_ASSUM(MP_TAC o MATCH_MP SOURCE_BULK_PI_OPEN_FRAME) THEN
+    DISCH_THEN STRIP_ASSUME_TAC THEN
+    MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+      `source_instantiateList(REVERSE fvs)a0 0`;`st:source_cached_state`;`tty:kexpr`;
+      `s1:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+    MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+      `tty:kexpr`;`s1:source_cached_state`;`ESort u`;`s2:source_cached_state`]
+      SOURCE_CACHED_WHNF_RUN_LOCAL) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+    (fun ((asl,w)as g)->
+    let step th=let head,args=strip_comb(lhs(concl th)) in
+      if fst(dest_const head)="source_cachedInferPis" && length args=8 && is_var(hd args)
+      then args else failwith "recursive loop" in
+    let args=tryfind step (map snd asl) in
+    FIRST_X_ASSUM(MP_TAC o SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+      `d:num`;List.nth args 3;List.nth args 4;List.nth args 5;List.nth args 6;
+      `s2:source_cached_state`;`value:kexpr`;`next:source_cached_state`])g) THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES]) THEN
+    ASM_REWRITE_TAC[REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES] THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_BULK_PIS_STEP_JOIN THEN
+    MAP_EVERY EXISTS_TAC [`tty:kexpr`;`u:klevel`] THEN
+    ASM_REWRITE_TAC[])g
+   else
+    (RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_INFER_PIS]) THEN
+     ASM_REWRITE_TAC[SOURCE_BULK_PIS_LOOP] THEN
+     MATCH_MP_TAC SOURCE_CACHED_PIS_LEAF_FROM_RECURSIVE_CALLS THEN
+     MAP_EVERY EXISTS_TAC [`r:source_cached_calls`;`st:source_cached_state`] THEN
+     ASM_REWRITE_TAC[])g));;''',
+             br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN STRUCT_CASES_TAC(ISPEC `t:kexpr`(cases "kexpr")) THEN
+  FIRST
+   [source_cached_bulk_raw_constructor "EForall" THEN
+    ASM_MESON_TAC[SOURCE_CACHED_PIS_STEP_TRACE;SOURCE_CACHED_INFER_RUN_LOCAL;
+     SOURCE_CACHED_WHNF_RUN_LOCAL;SOURCE_BULK_PI_OPEN_FRAME;SOURCE_BULK_PIS_STEP_JOIN;
+     REVERSE_APPEND;REVERSE;APPEND;ADD_CLAUSES];
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_CACHED_INFER_PIS]) THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_PIS_LOOP] THEN
+    ASM_MESON_TAC[SOURCE_CACHED_PIS_LEAF_FROM_RECURSIVE_CALLS]]);;''', 1),
+        ]),
+    'Source_cached_call_composition': (
+        '8e7100f174234d1891343ffd0d95f5192f6bab4db49dcfb1c9deb24f04a2edb9',
+        [
+            (br'''  DISCH_THEN(fun sim ->
+    MAP_EVERY X_GEN_TAC [`st:source_cached_state`;`value:klevel`;`next:source_cached_state`] THEN
+    STRIP_TAC THEN MP_TAC(SPECL [`st:source_cached_state`;`ESort value`;`next:source_cached_state`] sim)) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN
+  REWRITE_TAC[SOURCE_FUEL_RUNS] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 (K ALL_TAC) (X_CHOOSE_TAC `fuel:num`))) THEN
+  ASM_REWRITE_TAC[] THEN EXISTS_TAC `fuel:num` THEN
+  ASM_REWRITE_TAC[SOURCE_ENSURE_SORT;SOURCE_BIND_INR]);;''',
+             br'''  REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_ENSURE_SORT;SOURCE_BIND_SUCCESS] THEN
+  MESON_TAC[SOURCE_BIND_INR]);;''', 1),
+            (br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+    `source_pureKnot mode`;`d:num`;`e:kexpr`] SOURCE_CACHED_SORT_CALL_SIM) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_RESULT_SIM] THEN
+  DISCH_THEN(MP_TAC o SPECL [`st:source_cached_state`;`value:klevel`;
+    `next:source_cached_state`]) THEN ASM_REWRITE_TAC[]);;''',
+             br'''  MESON_TAC[SOURCE_CACHED_SORT_CALL_SIM;SOURCE_CACHED_RESULT_SIM]);;''', 1),
+            (br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;
+    `source_pureKnot mode`;`d:num`;`e:kexpr`] SOURCE_CACHED_INFER_CALL_SIM) THEN
+  ASM_REWRITE_TAC[SOURCE_CACHED_RESULT_SIM] THEN
+  DISCH_THEN(MP_TAC o SPECL [`st:source_cached_state`;`value:kexpr`;
+    `next:source_cached_state`]) THEN ASM_REWRITE_TAC[]);;''',
+             br'''  MESON_TAC[SOURCE_CACHED_INFER_CALL_SIM;SOURCE_CACHED_RESULT_SIM]);;''', 1),
+        ]),
+    'Source_binder_chained_inference': (
+        'ea332733ed5e00514b02015a4864ff9ddcbff209a98b0c07ee8d4099ed6d7978',
+        [
+            (br'''    DISCH_THEN(X_CHOOSE_THEN `fuel:num` (STRIP_ASSUME_TAC o REWRITE_RULE[])) THEN''',
+             br'''    DISCH_THEN(X_CHOOSE_THEN `fuel:num` STRIP_ASSUME_TAC) THEN''', 2),
+            (br'''  (fun g -> if can source_cached_bulk_step_match_tac g then
+   (source_cached_bulk_step_match_tac THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum"]) THEN
+    TRY(FIRST_ASSUM CONTR_TAC) THEN
+    (fun ((asl,w)as g)->
+    let step th=let head,args=strip_comb(lhs(concl th)) in
+      if fst(dest_const head)="source_bulkLamsLoop" && length args=8 && is_var(hd args)
+      then args else failwith "recursive loop" in
+    let args=tryfind step (map snd asl) in
+    FIRST_X_ASSUM(MP_TAC o SPECL [`mode:source_mode`;`env:kenv`;`fuel:num`;
+      `d:num`;List.nth args 4;List.nth args 5;List.nth args 6;List.nth args 7;
+      `value:kexpr`])g) THEN
+    ASM_REWRITE_TAC[] THEN DISCH_THEN STRIP_ASSUME_TAC THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_INSTANTIATE_LIST_CONS;ADD_CLAUSES;SOURCE_LAMS_REBUILD_CHAINED_STEP]) THEN
+    ASM_REWRITE_TAC[SOURCE_INSTANTIATE_LIST_LAM] THEN
+    EXISTS_TAC `EForall (source_instantiateList fvs a0 0)
+      (source_abstract1 (d+k) 0 bt)` THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_KNOT_LAM_CHAINED_RUN THEN
+    MAP_EVERY EXISTS_TAC [`x:kexpr`;`a:klevel`] THEN
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[SOURCE_FUEL_RUNS] THEN
+    CONJ_TAC THEN EXISTS_TAC `fuel:num` THEN ASM_REWRITE_TAC[])g
+   else ASM_MESON_TAC[SOURCE_BULK_LAMS_LEAF_RUN;SOURCE_FUEL_RUNS]g));;''',
+             br'''  TRY(ASM_MESON_TAC[SOURCE_BULK_LAMS_LEAF_RUN;SOURCE_FUEL_RUNS]) THEN
+  source_cached_bulk_step_match_tac THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum"]) THEN
+  ASM_MESON_TAC[SOURCE_KNOT_LAM_CHAINED_RUN;SOURCE_LAMS_REBUILD_CHAINED_STEP;
+   SOURCE_INSTANTIATE_LIST_LAM;SOURCE_INSTANTIATE_LIST_CONS;ONE;ADD_CLAUSES;SOURCE_FUEL_RUNS]);;''', 1),
+            (br'''  (fun g -> if can source_cached_bulk_step_match_tac g then
+   (source_cached_bulk_step_match_tac THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum"]) THEN
+    TRY(FIRST_ASSUM CONTR_TAC) THEN
+    (fun ((asl,w)as g)->
+    let step th=let head,args=strip_comb(lhs(concl th)) in
+      if fst(dest_const head)="source_bulkPisLoop" && length args=8 && is_var(hd args)
+      then args else failwith "recursive loop" in
+    let args=tryfind step (map snd asl) in
+    FIRST_X_ASSUM(MP_TAC o SPECL [`mode:source_mode`;`env:kenv`;`fuel:num`;
+      `d:num`;List.nth args 4;List.nth args 5;List.nth args 6;List.nth args 7;
+      `value:kexpr`])g) THEN
+    ASM_REWRITE_TAC[] THEN DISCH_THEN STRIP_ASSUME_TAC THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_INSTANTIATE_LIST_CONS;ADD_CLAUSES;SOURCE_BULK_PIS_REBUILD]) THEN
+    ASM_REWRITE_TAC[SOURCE_INSTANTIATE_LIST_PI] THEN
+    MAP_EVERY EXISTS_TAC [`ESort(LIMax a v)`;`LIMax a v`] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC SOURCE_KNOT_PI_CHAINED_RUN THEN
+      MAP_EVERY EXISTS_TAC [`x:kexpr`;`bt:kexpr`] THEN
+      ASM_REWRITE_TAC[] THEN REWRITE_TAC[SOURCE_FUEL_RUNS] THEN
+      CONJ_TAC THEN EXISTS_TAC `fuel:num` THEN ASM_REWRITE_TAC[];
+      REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `2` THEN
+      MATCH_ACCEPT_TAC SOURCE_WHNF_SORT_AT_TWO])g
+   else ASM_MESON_TAC[SOURCE_BULK_PIS_LEAF_RUN;SOURCE_FUEL_RUNS]g));;''',
+             br'''  TRY(ASM_MESON_TAC[SOURCE_BULK_PIS_LEAF_RUN;SOURCE_FUEL_RUNS]) THEN
+  source_cached_bulk_step_match_tac THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[SOURCE_FAIL;distinctness "sum"]) THEN
+  ASM_MESON_TAC[SOURCE_KNOT_PI_CHAINED_RUN;SOURCE_WHNF_SORT_AT_TWO;SOURCE_BULK_PIS_REBUILD;
+   SOURCE_INSTANTIATE_LIST_PI;SOURCE_INSTANTIATE_LIST_CONS;ONE;ADD_CLAUSES;SOURCE_FUEL_RUNS]);;''', 1),
+        ]),
     'Source_cached_constant_reads': (
         '0fbfb20785d15a6801d2325e058a7834a989d44d7747001de6f100d86cb77939',
         [
@@ -42,8 +225,40 @@ SOURCE_EDITS = {
              b'STRUCT_CASES_TAC(ISPEC `ci:constant_info`', 2),
         ]),
     'Source_cached_bulk_leaf_simulation': (
-        '2723e9bf3e77189d1fcd819107ffa259e05b7c43caa8be42deafaffd7e48df33',
+        'a4ae0098812e277283e51d17bb9e69ef855aa8f96b48a98a7b0f232683d90d1e',
         [
+            (br'''  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `source_instantiateList(REVERSE fvs)t 0`;`st:source_cached_state`;`bt:kexpr`;
+    `next:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LEAF_RUN] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 (K ALL_TAC) (X_CHOOSE_TAC `fuel:num`))) THEN
+  ASM_REWRITE_TAC[] THEN MAP_EVERY EXISTS_TAC [`fuel:num`;`bt:kexpr`] THEN
+  ASM_REWRITE_TAC[]);;''',
+             br'''  SUBGOAL_THEN `source_cachedOK mode env next /\
+    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
+     (source_instantiateList(REVERSE fvs)t 0))bt` STRIP_ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL];
+    ASM_REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LEAF_RUN] THEN
+    ASM_MESON_TAC[SOURCE_FUEL_RUNS]]);;''', 1),
+            (br'''  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `source_instantiateList(REVERSE fvs)t 0`;`st:source_cached_state`;`bt:kexpr`;
+    `interim:source_cached_state`] SOURCE_CACHED_INFER_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  MP_TAC(SPECL [`mode:source_mode`;`env:kenv`;`r:source_cached_calls`;`d+k:num`;
+    `bt:kexpr`;`interim:source_cached_state`;`ESort v`;`next:source_cached_state`]
+    SOURCE_CACHED_WHNF_RUN_LOCAL) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC SOURCE_BULK_PIS_LEAF_WITNESS THEN EXISTS_TAC `bt:kexpr` THEN
+  ASM_REWRITE_TAC[]);;''',
+             br'''  SUBGOAL_THEN `source_cachedOK mode env interim /\ source_frame(d+k)bt /\
+    source_fuelRuns(\fuel.source_call_infer(source_pureKnot mode fuel)env(d+k)
+     (source_instantiateList(REVERSE fvs)t 0))bt` STRIP_ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_CACHED_INFER_RUN_LOCAL];ALL_TAC] THEN
+  SUBGOAL_THEN `source_cachedOK mode env next /\
+    source_fuelRuns(\fuel.source_call_whnf(source_pureKnot mode fuel)env(d+k)bt)(ESort v)`
+    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_CACHED_WHNF_RUN_LOCAL];ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_BULK_PIS_LEAF_WITNESS]);;''', 1),
             (b'ASM_REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND;SOURCE_CACHED_INST_REV;\n     SOURCE_CACHED_PURE;SOURCE_BIND_INR;FST;SND;SOURCE_CACHED_PIS_OUT_EXACT]]);;',
              b'ASM_REWRITE_TAC[SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_PIS_OUT_EXACT;\n     SOURCE_CACHED_PURE_RUN;injectivity "sum";PAIR_EQ] THEN ASM_MESON_TAC[]]);;', 1),
             (b'REPEAT GEN_TAC THEN EQ_TAC THENL\n   [REWRITE_TAC[SOURCE_CACHED_INFER_PIS_LEAF;SOURCE_CACHED_BIND_RUN;\n     SOURCE_CACHED_INST_REV_RUN] THEN REPEAT STRIP_TAC THEN',
@@ -52,8 +267,18 @@ SOURCE_EDITS = {
              b'STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g', 1),
         ]),
     'Source_cached_bulk_step_joins': (
-        'cc993c4ca5161a2550e718b631470785880c64155cbb4da07fc491f51427a6e3',
+        'e2e2e43924d0ffc914226baf12e583906f5bba5e9d757ad39cc3d24dccf57c73',
         [
+            (br'''    DISCH_THEN(X_CHOOSE_THEN `fuel:num` (STRIP_ASSUME_TAC o REWRITE_RULE[])) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_LAMS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_INR]]);;''',
+             br'''    REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_LAMS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS] THEN
+    MESON_TAC[SOURCE_BIND_INR]]);;''', 1),
+            (br'''    DISCH_THEN(X_CHOOSE_THEN `fuel:num` (STRIP_ASSUME_TAC o REWRITE_RULE[])) THEN
+    REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+    ASM_REWRITE_TAC[SOURCE_BULK_PIS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_INR]]);;''',
+             br'''    REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BULK_PIS_LOOP;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS] THEN
+    MESON_TAC[SOURCE_BIND_INR]]);;''', 1),
             (b'STRUCT_CASES_THEN SUBST_ALL_TAC (ISPEC scrutinee(cases "kexpr"))g',
              b'STRUCT_CASES_TAC(ISPEC scrutinee(cases "kexpr"))g', 1),
         ]),
@@ -276,8 +501,23 @@ SOURCE_EDITS = {
              br'''  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN''', 1),
         ]),
     'Source_spine_chained_inference': (
-        '7bec63e34dd71f3ccefd5d9cce9e8ed27669b116aedde4ba47bab2e211e4cbfa',
+        '89da68d733d0407e856855af29eed7c1957fe7d33a10832a4e9753d464d75369',
         [
+            (br'''    FIRST_X_ASSUM(MP_TAC o REWRITE_RULE[SOURCE_FUEL_RUNS]) THEN
+    DISCH_THEN(X_CHOOSE_THEN `fuel:num`
+      (MP_TAC o MATCH_MP SOURCE_BULK_SPINE_UNCONS)) THEN
+    DISCH_THEN(X_CHOOSE_THEN `nextTy:kexpr`
+      (X_CHOOSE_THEN `nextAcc:kexpr list`
+        (X_CHOOSE_THEN `middle:kexpr`
+          (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 SUBST_ALL_TAC ASSUME_TAC))))) THEN
+    FIRST_X_ASSUM MATCH_MP_TAC THEN
+    MAP_EVERY EXISTS_TAC [`nextTy:kexpr`;`nextAcc:kexpr list`] THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC SOURCE_CHAINED_APPLICATION_RUN THEN
+      EXISTS_TAC `source_instantiateList acc ty 0` THEN ASM_REWRITE_TAC[];
+      REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
+      FIRST_ASSUM ACCEPT_TAC]]);;''',
+             br'''    ASM_MESON_TAC[SOURCE_BULK_SPINE_UNCONS;SOURCE_CHAINED_APPLICATION_RUN;SOURCE_FUEL_RUNS]]);;''', 1),
             (br'''  DISCH_THEN(X_CHOOSE_THEN `fuel:num` STRIP_ASSUME_TAC) THEN
   REWRITE_TAC[SOURCE_FUEL_RUNS] THEN EXISTS_TAC `fuel:num` THEN
   ASM_REWRITE_TAC[SOURCE_CHAINED_INFER_STEP;SOURCE_BIND_INR]);;''',
