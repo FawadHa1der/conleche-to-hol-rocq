@@ -57,3 +57,28 @@ matched authenticated Linux origins. See the [first](compiled-0001-0900.json)
 and [second](compiled-0901-1167.json) archive manifests. The complete
 [generator logs](generator-logs.tar.gz) are independent of the compiler
 batches. The original driver was still running at this checkpoint.
+
+Through [position 1,200](through-1200.log), 504 modules compiled and
+696 matched earlier Linux compiles. The [third archive](compiled-1168-1200.json)
+ends at AguaCheckerCodeBatch021. The [recovery trial](../origin-continuation-v1/README.md)
+checked the archived prefix in the order reported by coqdep.
+
+## Image and runner tests
+
+The [fixture run](fixture-tests.log) skipped one executable comparison.
+Decompressing [the archived checker](../native-toolchain-v1/validation-v2/upstream-checker.gz)
+gave 2,711,704 bytes with SHA-256
+`1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6`.
+Both the archived manifest and the pinned comparison script give that
+digest. The checker file served as data. The [layout run](full-layout-tests.log)
+passed all 36 tests. The [wider suite](all-image-tests.log) then passed
+132 tests including those 36. Neither run skipped a test. With the files
+from input reconstruction in place, run from `verification/cloud`.
+
+```sh
+base=/workspace/.proof-native
+export X64_CHECKER_ELF="$base/recovery/archived-checker-v2.elf"
+export X64_CHECKER_GROUPS="$base/checker-byte-groups-v1"
+export X64_CHECKER_LAYOUT="$base/x64-whole-layout-v1"
+python3 -B -m unittest -v test_rocq_incremental.py test_checker_*.py test_x64_*.py
+```

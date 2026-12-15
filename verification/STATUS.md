@@ -60,6 +60,11 @@ compiled the global index, ca_start address, exact ordered chunks,
 relocation, numeric execution and ELF mapping. Recursive checking of
 those results and integration with the whole driver remain open.
 The separate matching trace stops before the body of intern_nanon.
+The [combined driver build](cloud/evidence/agua-loaded-elf-driver-v4/README.md)
+has archived the first 1,200 of 1,333 module results. It tests the
+link to the sequential checker calls and their final heap. No recursive
+kernel credit follows from compiling those modules. The [recovery tests](cloud/evidence/origin-continuation-v1/README.md)
+cover this prefix and the new Main compiles on a fresh restore.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
@@ -111,7 +116,10 @@ The [worker shutdown audit](cloud/evidence/main-stop-cleanup-v9/README.md)
 passed on 1,738 modules. It covers no missed sleepers and cleanup.
 The 1,743-module extension retains actual acquisition calls and reaches
 shutdown on successful quiet and exceptional paths under explicit
-premises. Construct the initial schedules and handle other mutex owners.
+premises. The [first reachable failure](cloud/evidence/main-stop-reachable-v1/README.md)
+compiled from initialization through a report failure while Main runs
+before the workers. Kernel checking remains pending. Next, construct a
+successful installation schedule and handle other mutex owners.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux

@@ -120,6 +120,106 @@ class TestRestore(unittest.TestCase):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
 
+    def batch(self, start, item, *, extra=None, **changes):
+        folder = self.root / r.DRIVER
+        folder.mkdir(exist_ok=True)
+        name = f'compiled-{start:04d}-{start:04d}'
+        marker = dict(module=item, kind='compiled', receipt=str(r.BASE / r.DRIVER / 'evidence/receipt.json'),
+                      full_port_complete=False, proof_acceptance=False)
+        entries = [(f'compiled/{item}.json', json.dumps(marker).encode()), (item + '.vo', b'object')]
+        if extra:
+            entries.append((extra, b'bad'))
+        paths, sha = self.archive([(r.DRIVER + '/' + p, b) for p,b in entries])
+        archive = paths[0].rename(folder / (name + '.tar.gz'))
+        row = dict(build=str(r.BASE / r.DRIVER), start=start, end=start, last=item,
+                   file=archive.name, files=len(entries), sha256=sha, plan_sha256='plan',
+                   recursive_kernel_checked=False, proof_acceptance=False, full_port_complete=False,
+                   new_compiles=1, reused=0)
+        (folder / (name + '.json')).write_text(json.dumps(row | changes))
+        return archive
+
+    def batches(self):
+        with patch.object(r, 'EV', self.root), patch.object(r, 'driver_order', return_value=(['B','A','C'], 'plan')):
+            return r.restore_batches(self.stage)
+
+    def test_contiguous_prefix(self):
+        self.batch(1, 'B')
+        self.batch(2, 'A')
+        self.assertEqual(self.batches(), ['B', 'A'])
+
+    def test_batch_gap(self):
+        self.batch(1, 'B')
+        self.batch(3, 'C')
+        with self.assertRaisesRegex(ValueError, 'discontinuous'):
+            self.batches()
+
+    def test_batch_without_manifest(self):
+        self.batch(1, 'B').with_suffix('').with_suffix('.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'unpaired'):
+            self.batches()
+
+    def test_batch_extra_marker(self):
+        self.batch(1, 'B', extra='compiled/A.json')
+        with self.assertRaisesRegex(ValueError, 'wrong compiler markers'):
+            self.batches()
+
+    def test_batch_wrong_position(self):
+        self.batch(1, 'A', last='B')
+        with self.assertRaisesRegex(ValueError, 'wrong compiler markers'):
+            self.batches()
+
+    def test_batch_wrong_object(self):
+        self.batch(1, 'B', extra='A.vo')
+        with self.assertRaisesRegex(ValueError, 'wrong compiler markers'):
+            self.batches()
+
+    def test_batch_bad_counts(self):
+        self.batch(1, 'B', new_compiles=0, reused=1)
+        with self.assertRaisesRegex(ValueError, 'wrong compiler batch counts'):
+            self.batches()
+
+    def test_batch_bad_plan(self):
+        self.batch(1, 'B', plan_sha256='other')
+        with self.assertRaisesRegex(ValueError, 'metadata differs'):
+            self.batches()
+
+    def test_batch_different_bytes(self):
+        self.batch(1, 'B').write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            self.batches()
+
+    def test_batch_false_credit(self):
+        self.batch(1, 'B', recursive_kernel_checked=True)
+        with self.assertRaisesRegex(ValueError, 'invalid'):
+            self.batches()
+
+    def test_coqdep_order_is_bound_to_index_receipt_and_log(self):
+        folder = self.stage / r.DRIVER
+        folder.mkdir()
+        original = r.BASE / r.DRIVER
+        def save(file, obj):
+            p = folder / file
+            p.write_text(json.dumps(obj))
+            return r.sha(p)
+        plan = save('source-plan.json', dict(order=['A','B'], modules={'B':dict(imports=[]),'A':dict(imports=['B'])}))
+        log = folder / 'command.log'
+        log.write_bytes(b'B.v A.v\n')
+        ref = save('receipt.json', dict(cwd=str(original), status='command_passed_not_proof_accepted',
+                   command=['coqdep','-sort','-R','.','ConLeche','A.v','B.v'], exit_code=0,
+                   inputs={str(original / 'source-plan.json'):plan}, evidence_files={'command.log':r.sha(log)}))
+        index = save('coqdep.json', dict(order=['B','A'],receipt=str(original / 'receipt.json'),receipt_sha256=ref))
+        with patch.object(r, 'COQDEP_SHA', index):
+            self.assertEqual(r.driver_order(folder), (['B','A'], plan))
+            log.write_bytes(b'A.v B.v\n')
+            with self.assertRaisesRegex(ValueError, 'coqdep log differs'):
+                r.driver_order(folder)
+            (folder / 'receipt.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'receipt.json'):
+                r.driver_order(folder)
+            (folder / 'coqdep.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'coqdep index'):
+                r.driver_order(folder)
+
 
 if __name__ == '__main__':
     unittest.main()

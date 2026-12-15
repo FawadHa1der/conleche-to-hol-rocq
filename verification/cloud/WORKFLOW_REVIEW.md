@@ -165,6 +165,32 @@ run. The [integrated profile](AGUA_ELF_AUDIT.md) changes the ceiling for
 that kernel command. Its serial lock, reserve, pin checks, input checks
 and assumption requirements are unchanged.
 
+## Review of recurring costs — 2026-12-15
+
+The three most useful changes address work repeated after each local
+failure or machine replacement.
+
+* Reconstruct Linux compiles from saved receipts. The [temporary
+  reconstruction](evidence/origin-continuation-v1/README.md) located
+  all 1,744 modules of the first reachable worker path and the first
+  1,200 integrated ELF results. A new build checks the live toolchain,
+  sources and direct dependency objects again. This also lets us save
+  closed batches during long builds without copying a running command.
+* Test exact HOL propositions with their dependencies before a combined
+  replay. Replacing general search with explicit witnesses reduced the
+  same [108-statement run](evidence/hol-chained-application-trials-v1/README.md)
+  from 85.90 to 21.78 seconds. Acceptance still requires integrated
+  replay and review of definitions, exports and registration.
+* Group adjacent changes before recursive checking. For example, the
+  [worker audit](evidence/main-stop-acquired-v4/README.md) took about
+  588 seconds for 1,743 modules. Keep that cost for a connected result.
+  While a proof runs under the shared serial lock, prepare the next
+  independent proofs and inspect saved results.
+
+No extra review layers are needed for an ordinary checkpoint. The serial
+proof limit, fixed inputs, complete failure records, and final recursive
+audits remain part of the project's verification requirements.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

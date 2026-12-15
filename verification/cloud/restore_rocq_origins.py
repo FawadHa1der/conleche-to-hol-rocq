@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Recover selected Rocq compiler inputs from 4eb8e4144. No code from archives runs.
+"""Recover selected Rocq compiler inputs from 4eb8e4144 and optional follow-ups.
 
 The default trial checks a private temporary reconstruction and retains nothing.
 --restore publishes only to absent origin paths for rocq_incremental --check-origins.
-This script does not verify the compiler or accept a proof.
+No archived code runs. This script does not verify the compiler or accept a proof.
 """
 import argparse
 import hashlib
@@ -25,6 +25,10 @@ TARGETS = {'main': ['main-stop-cleanup-v9'],
 CATALOG = {'main': '546c89dec689008be77ec7bbc3cc1950c104bcb77676cb6df7f89f3f2c8f9255',
            'agua': '1a8fd0a55a9e0387a413bd2a350aaf2c6b4d98141450ff267ae659c752acbe4e'}
 MAIN = [f'main-stop-cleanup-v{i}' for i in range(1, 10)]
+MORE_MAIN = ['main-stop-acquired-v1', 'main-stop-acquired-v4', 'main-stop-reachable-v1']
+MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2'
+DRIVER = 'agua-loaded-elf-driver-v4'
+COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
 AGUA = ([f'agua-checker-reset-guards-v{i}' for i in range(2, 13)] +
         """fresh694-linux-v1 agua-name-slice-v2 agua-name-slice-v3 agua-checker-strings-slices-v1
         x64-driver-mode-v1 x64-driver-mode-v2 x64-driver-abi-v1 x64-setup-guard-v1
@@ -52,8 +56,18 @@ def standard(group):
     files = [name + '/build.tar.gz' for name in (MAIN if group == 'main' else AGUA)]
     if group == 'main':
         files += [MAIN[i-1] + '/new-compiler-outputs.tar.gz' for i in (1, 3, 4, 5, 6, 8, 9)]
+    yield from catalog(files, CATALOG[group])
+
+
+def continuation_main():
+    files = [name + '/build.tar.gz' for name in MORE_MAIN]
+    files += [name + '/new-compiler-outputs.tar.gz' for name in MORE_MAIN[::2]]
+    yield from catalog(files, MORE_CATALOG)
+
+
+def catalog(files, fingerprint):
     files = {k: (EV / (k + '.sha256')).read_text().split()[0] for k in sorted(files)}
-    check(digest(''.join(f'{k} {v}\n' for k, v in files.items()).encode()) == CATALOG[group],
+    check(digest(''.join(f'{k} {v}\n' for k, v in files.items()).encode()) == fingerprint,
           'archive digest catalog mismatch')
     for key, expected in files.items():
         name = key.split('/')[0]
@@ -92,7 +106,7 @@ def relative(name):
     return p
 
 
-def unpack(stage, name, member_root, paths, expected):
+def unpack(stage, name, member_root, paths, expected, members=None):
     # Read the same immutable bytes we hash. Never use tar paths for a build name.
     data = b''.join(p.read_bytes() for p in paths)
     check(digest(data) == expected, paths)
@@ -104,6 +118,9 @@ def unpack(stage, name, member_root, paths, expected):
             if m.isdir() and m.name in ('.', './'):
                 continue
             path = relative(m.name.removeprefix('./'))
+            if members is not None:
+                check(m.isfile() and path.parts[0] == member_root, m.name)
+                members.append(path.relative_to(member_root))
             if m.isdir() or (member_root and path.parts[0] != member_root):
                 continue
             tail = path.parts[1:] if member_root else path.parts
@@ -117,6 +134,83 @@ def unpack(stage, name, member_root, paths, expected):
             count += 1
     check(count, 'no matching regular archive members: ' + str(paths))
     print('verified', name, expected, count, flush=True)
+
+
+def driver_order(folder):
+    # The pinned coqdep index binds both the actual order and its -sort receipt.
+    # The plan order is an input to -sort and differs from its output.
+    raw = (folder / 'coqdep.json').read_bytes()
+    check(digest(raw) == COQDEP_SHA, 'different coqdep index')
+    dep = json.loads(raw)
+
+    def local(path):
+        return folder / relative(str(Path(path).relative_to(BASE / DRIVER)))
+
+    receipt = local(dep['receipt'])
+    raw = receipt.read_bytes()
+    check(digest(raw) == dep['receipt_sha256'], receipt)
+    run = json.loads(raw)
+    check(run['cwd'] == str(BASE / DRIVER) and run['command'][1:5] == ['-sort', '-R', '.', 'ConLeche']
+          and run['status'] == 'command_passed_not_proof_accepted' and run['exit_code'] == 0, receipt)
+    for path, expected in run['inputs'].items():
+        check(sha(local(path)) == expected, path)
+    log = (receipt.parent / 'command.log').read_bytes()
+    order = dep['order']
+    check(digest(log) == run['evidence_files']['command.log']
+          and log.decode().split() == [m + '.v' for m in order], 'coqdep log differs')
+    plan = run['inputs'][str(BASE / DRIVER / 'source-plan.json')]
+    modules = json.loads((folder / 'source-plan.json').read_bytes())['modules']
+    check(len(order) == len(modules) and set(order) == set(modules), 'invalid coqdep permutation')
+    seen = set()
+    for name in order:
+        check(set(modules[name]['imports']) <= seen, 'invalid dependency order: ' + name)
+        seen.add(name)
+    return order, plan
+
+
+def restore_batches(stage):
+    directory = EV / DRIVER
+    manifests = sorted(directory.glob('compiled-*.json'))
+    check(manifests and {m.with_suffix('.tar.gz') for m in manifests}
+          == set(directory.glob('compiled-*.tar.gz')), 'unpaired or absent compiler batches')
+    end = 0
+    folder = stage / DRIVER
+    for path in manifests:
+        data = json.loads(path.read_bytes())
+        start, end_expected = end + 1, data['end']
+        check(all(type(data[k]) is int for k in ('start', 'end', 'new_compiles', 'reused', 'files'))
+              and data['start'] == start <= end_expected and data['build'] == str(BASE / DRIVER)
+              and path.stem == f'compiled-{start:04d}-{end_expected:04d}'
+              and data['file'] == path.stem + '.tar.gz'
+              and all(data[k] is False for k in ('recursive_kernel_checked', 'proof_acceptance', 'full_port_complete')),
+              'invalid or discontinuous compiler batch: ' + path.name)
+        members = []
+        unpack(stage, DRIVER, DRIVER, [path.with_suffix('.tar.gz')], data['sha256'], members)
+        if start == 1:
+            order, plan = driver_order(folder)
+        end = end_expected
+        check(end <= len(order) and data['last'] == order[end-1] and data['plan_sha256'] == plan
+              and data['files'] == len(members), 'compiler batch metadata differs: ' + path.name)
+        batch = order[start-1:end]
+        check({p for p in members if p.parts[0] == 'compiled'} == {Path('compiled', n + '.json') for n in batch}
+              and {p for p in members if p.suffix == '.vo'} == {Path(n + '.vo') for n in batch},
+              'wrong compiler markers or objects: ' + path.name)
+        compiled = 0
+        for name in batch:
+            marker = json.loads((folder / 'compiled' / (name + '.json')).read_bytes())
+            own = 'receipt' in marker
+            ref = marker if own else marker['original_compile_receipt']
+            check(marker['module'] == name and marker['proof_acceptance'] is False
+                  and marker['full_port_complete'] is False
+                  and own != ('original_compile_receipt' in marker)
+                  and own == Path(ref['receipt']).is_relative_to(BASE / DRIVER)
+                  and marker['kind'] == ('compiled' if own else 'reused_successful_linux_compile'),
+                  'invalid marker: ' + name)
+            compiled += own
+        check(data['new_compiles'] == compiled and data['reused'] == len(batch) - compiled,
+              'wrong compiler batch counts: ' + path.name)
+    print(DRIVER, end, 'of', len(order), 'in authenticated coqdep order', flush=True)
+    return order[:end]
 
 
 def x64_evidence(stage):
@@ -136,7 +230,7 @@ def x64_evidence(stage):
             dst.write(data)
 
 
-def verify_inputs(stage, targets, snapshot=None):
+def verify_inputs(stage, targets, snapshot=None, prefix=None):
     # Only .v and .vo can be missing from an archive. For an omitted file
     # use an exact-name, exact-hash data copy. Never synthesize controls.
     store, seen = {}, {}
@@ -170,7 +264,9 @@ def verify_inputs(stage, targets, snapshot=None):
     for name in targets:
         folder = stage / name
         plan = json.loads((folder / 'source-plan.json').read_bytes())['modules']
-        for module, row in plan.items():
+        modules = prefix if name == DRIVER and prefix is not None else list(plan)
+        for module in modules:
+            row = plan[module]
             check(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', module), module)
             marker = json.loads((folder / 'compiled' / (module + '.json')).read_bytes())
             check(row['sha256'] == marker['source_sha256'], module)
@@ -189,7 +285,7 @@ def verify_inputs(stage, targets, snapshot=None):
                     require(path, expected)
             for filename, expected in receipt['evidence_files'].items():
                 require(Path(ref['receipt']).parent / relative(filename), expected)
-        print(name, len(plan), 'compiler receipt inputs located', flush=True)
+        print(name, len(modules), 'compiler receipt inputs located', flush=True)
     print(copies, 'exact data copies,', len(seen), 'checked files')
 
 
@@ -198,6 +294,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('group', choices=TARGETS)
     parser.add_argument('--restore', action='store_true')
+    parser.add_argument('--continuation', action='store_true',
+                        help='also recover the acquisition and reachability origins or the archived Agua prefix')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
@@ -207,9 +305,16 @@ def main():
         print('Prechecking staged controls. --check-origins still requires original paths.')
     check(BASE.resolve(strict=True) == BASE and EV.resolve(strict=True) == EV, 'non-canonical roots')
     specs = [*standard(args.group), *special(args.group)]
+    targets = TARGETS[args.group].copy()
+    if args.continuation and args.group == 'main':
+        specs.extend(continuation_main())
+        targets.extend(MORE_MAIN)
     names = {name for name, _, _, _ in specs}
     if args.group == 'agua':
         names.add('linux-x64artifact-v1')
+        if args.continuation:
+            names.add(DRIVER)
+            targets.append(DRIVER)
     if args.restore:
         for name in names:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
@@ -219,8 +324,9 @@ def main():
             unpack(stage, *spec)
         if args.group == 'agua':
             x64_evidence(stage)
+        prefix = restore_batches(stage) if DRIVER in targets else None
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
-        verify_inputs(stage, TARGETS[args.group], snapshot)
+        verify_inputs(stage, targets, snapshot, prefix)
         if args.restore:
             for name in sorted(names):
                 destination = BASE / name
@@ -230,7 +336,7 @@ def main():
     print('Restored' if args.restore else 'Trial passed', 'without proof acceptance.')
     print('Supporting directories may be partial. Only use the following explicit origins.')
     print('Check separately with rocq_incremental.py --check-origins --prefix',
-          BASE / 'opam/conleche-linux', ' '.join('--origin ' + str(BASE / n) for n in TARGETS[args.group]))
+          BASE / 'opam/conleche-linux', ' '.join('--origin ' + str(BASE / n) for n in targets))
 
 
 if __name__ == '__main__':
