@@ -1,0 +1,59 @@
+# Loaded checker execution and phase observations
+
+The [plan](plan.json) has 1,333 modules, 18,311 imports and a single
+target, AguaLELFChecker. It retains every source and import from the
+[previous plan](../agua-loaded-elf-driver-v3/README.md) except for that
+target. Four added modules cover mode dispatch, the source call, phase
+observations and the final heap relation. The byte-list ABI layout, load
+bias, space condition, caller's return address and arbitrary choice streams
+are unchanged.
+
+The new statements retain the same bounded numerical execution and
+CheckerReturn witness. On success, the final machine memory must represent
+the heap returned by the last staged phase. The other branches retain
+resource exit and the exact non-fuel error code. A return from the staged
+program still needs a separate refinement to the high-level checker and
+the upstream runtime. This plan makes no claim about an actual Linux
+loader or hardware.
+
+## Input reconstruction
+
+No compiler outputs from the previous machine's interrupted v3 attempt
+were available here. After [cold recovery](../linux-cold-rebuild-v1/README.md),
+all 779 pinned generators completed and recovered all 1,128 expected
+source digests. The byte generator prepared 46 groups covering 453 chunks,
+and the linked segment generator used the 1,132,694 text bytes. All 1,329
+source digests in the v3 plan matched before extending the target. See
+[reconstruction](generation.log), [generator receipts](generation.json),
+[groups](groups.json) and [segments](segments.json).
+
+```sh
+base=/workspace/.proof-native
+python3 -B verification/cloud/recover_conagua_sources.py --receipt "$base/recovery/conagua-generated.json"
+python3 -B verification/cloud/checker_byte_groups.py --output "$base/checker-byte-groups-v1"
+python3 -B verification/cloud/checker_link_segments.py --output "$base/checker-link-segments-v3"
+```
+
+Use fresh output paths for source generation. The four original generated
+snapshots take precedence over the byte-identical regenerated copies.
+The [launch](launch-tool-return.json) uses the [integrated profile](../../AGUA_ELF_AUDIT.md)
+in compile-only mode. The built-in dependency ordering and adjacency checks
+preceded compilation.
+
+## Completed compiler batches
+
+The archive names use one-based inclusive positions in the actual coqdep
+order. The first archive also holds all selected sources, build controls,
+dependency reports and initial probes. Each batch includes the completed
+markers and objects, plus the corresponding new compiler receipts, outputs
+and logs. Files were checked after archiving. The original compiler
+origins remain necessary for rechecking copied modules.
+
+These are partial compiler records. A complete build, recursive audit
+and correspondence review remain open. `full_port_complete=false`.
+
+Through [position 1,167](through-1167.log), 472 modules compiled and 695
+matched authenticated Linux origins. See the [first](compiled-0001-0900.json)
+and [second](compiled-0901-1167.json) archive manifests. The complete
+[generator logs](generator-logs.tar.gz) are independent of the compiler
+batches. The original driver was still running at this checkpoint.

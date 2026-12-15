@@ -5,7 +5,7 @@
 From Stdlib Require Import Lists.List ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent
   X64ExecutionBound X64NumericExecution AguaLAbiCall AguaLCheckerImage
-  AguaLNumericChecker AguaLCheckerABIResult
+  AguaLNumericChecker AguaLCheckerABIResult AguaLDriverPhases AguaLDriverPhaseHeap
   AguaLBufferCall X64CheckerSetup AguaLAbiLayout AguaCheckerTable.
 Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent X64ExecutionBound
   X64NumericExecution AguaLAbiCall AguaLCheckerImage AguaLNumericChecker AguaLCheckerABIResult AguaLBufferCall.
@@ -118,7 +118,57 @@ Proof.
     ltac:(unfold wordModulus; lia) Apart Call).
 Qed.
 
+(** Use the same execution witness for the two original L calls,
+    including the first call's high-bit dispatch and heap handoff. *)
+Theorem bytes_phase_outcomes other value input pins target d :
+  Z.of_nat (List.length input) + Z.of_nat (List.length pins) <= 64110976827376 ->
+  let initial := mapped (checkerFileBytes other checkerText) 4194304 value
+    (prepared input pins target d) in
+  exists bound, forall bits, exists steps final rest,
+    (steps <= bound)%nat /\
+    drive numericExecute steps (State initial (W (1675062 + 4194304))) bits = Some (final,rest) /\
+    CheckerReturn 4194304 heapBase heapSize inputBase (pinBase input) stackPointer
+      input pins initial target final /\
+    DriverOutcome initial target input pins final /\
+    AguaLDriverPhases.PhaseObservation input pins (machine final).
+Proof.
+  intro Space.
+  destruct (bytes_driver_outcome other value input pins target d Space) as [bound Run].
+  exists bound. intro bits.
+  destruct (Run bits) as (steps & final & rest & Limit & Exec & Return & Outcome).
+  exists steps,final,rest. split; [exact Limit|]. split; [exact Exec|].
+  split; [exact Return|]. split; [exact Outcome|].
+  exact (AguaLDriverPhases.phase_observation _ _ _ _ _ _ _ _ _ _ _ Return).
+Qed.
+
+(** On status zero the heap of the final L phase is represented in
+    physical memory at return. The other cases retain the resource
+    exit and the original non-fuel error with its exact code. *)
+Theorem bytes_phase_heap other value input pins target d :
+  Z.of_nat (List.length input) + Z.of_nat (List.length pins) <= 64110976827376 ->
+  let initial := mapped (checkerFileBytes other checkerText) 4194304 value
+    (prepared input pins target d) in
+  exists bound, forall bits, exists steps final rest,
+    (steps <= bound)%nat /\
+    drive numericExecute steps (State initial (W (1675062 + 4194304))) bits = Some (final,rest) /\
+    CheckerReturn 4194304 heapBase heapSize inputBase (pinBase input) stackPointer
+      input pins initial target final /\
+    DriverOutcome initial target input pins final /\
+    AguaLDriverPhases.PhaseObservation input pins (machine final) /\
+    AguaLDriverPhaseHeap.Reply heapBase inputBase (pinBase input) input pins (machine final).
+Proof.
+  intro Space.
+  destruct (bytes_phase_outcomes other value input pins target d Space) as [bound Run].
+  exists bound. intro bits.
+  destruct (Run bits) as (steps & final & rest & Limit & Exec & Return & Outcome & Phase).
+  exists steps,final,rest. split; [exact Limit|]. split; [exact Exec|].
+  split; [exact Return|]. split; [exact Outcome|]. split; [exact Phase|].
+  exact (AguaLDriverPhaseHeap.checker_reply _ _ _ _ _ _ _ _ _ _ _ Return).
+Qed.
+
 End AguaLELFChecker.
+Print Assumptions AguaLELFChecker.bytes_phase_heap.
+Print Assumptions AguaLELFChecker.bytes_phase_outcomes.
 Print Assumptions AguaLELFChecker.bytes_driver_outcome.
 Print Assumptions AguaLELFChecker.elf_driver_outcome.
 Print Assumptions AguaLELFChecker.checker_slices_execution.
