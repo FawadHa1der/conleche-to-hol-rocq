@@ -1,6 +1,6 @@
 # Cloud continuation progress
 
-## Current direction — 2026-12-14
+## Current direction — 2026-12-15
 
 **The full port remains incomplete.** The independent Linux rebuild passed
 all 694 fresh compiles and recursive Rocq checking of the eight targets and
@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Seventeen further recursive checks passed. The closures overlap.
+Eighteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -30,6 +30,12 @@ Seventeen further recursive checks passed. The closures overlap.
 | [Mode 3 through the first two ROM tags](evidence/x64-anonymous-v1/README.md) | 612 | 375,478–375,574 steps to intern_nanon for matching pins |
 | [All checker instruction chunks](evidence/x64-checked-layout-v1/README.md) | 281 | All 453 blocks checked at their linked addresses with local target maps |
 | [Worker shutdown and cleanup](evidence/main-stop-cleanup-v9/README.md) | 1,738 | No missed sleepers and conditional cleanup for completed shutdown histories |
+| [Worker shutdown after acquisition](evidence/main-stop-acquired-v4/README.md) | 1,743 | Completed commit loop, uncontended scheduler, conditional normal and exceptional paths |
+
+The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
+all 9,733 pinned tool files, recovered four compiler origins and restored
+the archived HOL and layout inputs. It preserves the initial Topkg
+annotations and the exact commands used to reproduce them.
 
 The matching-pin theorem starts from a physical ABI call with loaded,
 separated code and nonnegative load bias b with b + 2,383,197 below 2^64.
@@ -99,9 +105,10 @@ passed the recursive audit. The generated promote_n and pn_arm proofs
 assume successful invocation. Reset execution follows from readiness.
 Establishing those premises for reachable heaps remains open.
 The [worker shutdown audit](evidence/main-stop-cleanup-v9/README.md)
-passed on 1,738 modules after the alias change. For histories reaching
-the end of shutdown it covers no missed sleepers and cleanup. Construct
-the path to shutdown from actual commit and catch, including contention.
+passed on 1,738 modules. It covers no missed sleepers and cleanup.
+The 1,743-module extension retains actual acquisition calls and reaches
+shutdown on successful quiet and exceptional paths under explicit
+premises. Construct the initial schedules and handle other mutex owners.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
