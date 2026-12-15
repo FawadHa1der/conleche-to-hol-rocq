@@ -249,7 +249,34 @@ def inspect_origins(origins):
     return {'origins': rows, 'hashed_files': len(origins.hashes), 'proof_job_run': False, **FLAGS}
 
 
+class SourceError(Exception):
+    """A recorded coqc diagnostic with no object."""
+
+
+def verify_source_error(attempt, receipt, command, build, inputs, obj, tool_hash):
+    """The runner skips its normal output and input checks on nonzero exit."""
+    need(json.loads((attempt / 'receipt.json').read_bytes()) == receipt, 'failed compiler receipt changed')
+    need(receipt['exit_code'] == 1 and receipt['failure'] == 'RuntimeError: nonzero command exit'
+         and receipt['command'] == command and receipt['cwd'] == str(build)
+         and receipt['runner_sha256'] == HELPERS[str(CLOUD / 'linux_job.py')]
+         and all(receipt[k] is False for k in FLAGS), 'unexpected compiler failure')
+    tool = Path(command[0]).resolve(strict=True)
+    need(receipt['executable'] == {'path': str(tool), 'sha256': tool_hash}
+         and sha(tool) == tool_hash and receipt['inputs'] == {str(p.resolve()): sha(p) for p in inputs},
+         'failed compiler inputs or executable changed')
+    need(receipt['expected_outputs'] == [str(obj)] and not receipt.get('outputs')
+         and not obj.exists() and not obj.is_symlink(), 'unexpected output from failed compile')
+    for name, digest in receipt['evidence_files'].items():
+        need(Path(name).name == name and sha(attempt / name) == digest, 'compiler diagnostic changed')
+    log = (attempt / 'command.log').read_bytes()
+    need('command.log' in receipt['evidence_files'] and
+         re.search(rb'^File "(?:\./)?' + re.escape(command[-1].encode()) + rb'", line \d+', log, re.M)
+         and re.search(rb'^Error:', log, re.M), 'missing source diagnostic')
+
+
 def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
+    keep_going = args.keep_going
+    need(not keep_going or args.compile_only, '--keep-going requires --compile-only')
     plan_path, pins_path = args.plan.resolve(strict=True), args.source_pins.resolve(strict=True)
     plan_bytes, pins_bytes = plan_path.read_bytes(), pins_path.read_bytes()
     parsed_hashes = {str(plan_path): hashlib.sha256(plan_bytes).hexdigest(),
@@ -286,7 +313,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 'plan_sha256': parsed_hashes[str(plan_path)], 'source_pins_sha256': parsed_hashes[str(pins_path)],
                 'tool_sha256': tool_hashes, 'library_sha256': library_hashes, 'runtime': runtime,
                 'helpers': HELPERS, 'helper_snapshots': helper_snapshots,
-                'profile': args.profile, 'compile_only': args.compile_only,
+                'profile': args.profile, 'compile_only': args.compile_only, 'keep_going': keep_going,
                 'resource_contract': resource_contract(args.profile),
                 'origins': [{'path': str(p), 'identity_sha256': origins.hash(p / 'identity.json')}
                             for p in origins.directories], **FLAGS}
@@ -298,7 +325,8 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
     watched = {**HELPERS, **parsed_hashes, **controls}
     result = {'schema': 'rocq_incremental_linux_result_v1', 'status': 'failed', 'compile_only': args.compile_only,
               'recursive_kernel_checked': False, 'partial_certificate_issued': False,
-              'reused_modules': [], 'compiled_modules': [], 'commands': [], **FLAGS}
+              'reused_modules': [], 'compiled_modules': [], 'commands': [],
+              'failed_modules': {}, 'blocked_modules': {}, **FLAGS}
     objects, markers = {}, {}
     def guard():
         for path, digest in watched.items():
@@ -312,6 +340,10 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         ref = {'receipt': str(attempt / 'receipt.json'), 'receipt_sha256': sha(attempt / 'receipt.json')}
         result['commands'].append(ref)
         fresh.verify_policy(receipt, policy)
+        if keep_going and receipt['status'] == 'command_failed' and command[0] == str(tools['coqc']) and outputs:
+            guard()
+            verify_source_error(attempt, receipt, command, build, inputs, outputs[0], tool_hashes['coqc'])
+            raise SourceError(ref)
         need(receipt['status'] == 'command_passed_not_proof_accepted', 'command failed: ' + str(attempt))
         fresh.checked_receipt(ref, command, build, inputs, outputs, tool_hashes[Path(command[0]).name])
         guard()
@@ -336,6 +368,13 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         exclusive_json(build / 'dependency-adjacency.json', {'imports': adjacency, **ref})
         for index, name in enumerate(sorted_order):
             entry = entries[name]; source, obj = build / (name + '.v'), build / (name + '.vo')
+            missing = [dep for dep in entry['imports'] if dep not in objects]
+            if missing:
+                need(keep_going and all(dep in result['failed_modules'] or dep in result['blocked_modules']
+                                        for dep in missing), 'missing dependency without a recorded failure')
+                result['blocked_modules'][name] = missing
+                print(f'{index + 1}/{len(order)} {name}: blocked by {", ".join(missing)}', flush=True)
+                continue
             dependencies = {dep: objects[dep] for dep in entry['imports']}
             candidate = origins.select(name, entry, dependencies)
             marker = {'module': name, 'source_sha256': pins[name],
@@ -350,8 +389,13 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 result['reused_modules'].append(name)
             else:
                 policy = policies(args.profile, name, pins[name])
-                _, ref = execute([str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
-                                 [source] + [build / (dep + '.vo') for dep in entry['imports']], [obj], policy)
+                try:
+                    _, ref = execute([str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
+                                     [source] + [build / (dep + '.vo') for dep in entry['imports']], [obj], policy)
+                except SourceError as error:
+                    result['failed_modules'][name] = error.args[0]
+                    print(f'{index + 1}/{len(order)} {name}: failed {error.args[0]["receipt"]}', flush=True)
+                    continue
                 marker.update(kind='compiled', object_sha256=sha(obj), resource_policy=policy, **ref)
                 result['compiled_modules'].append(name)
             objects[name] = marker['object_sha256']
@@ -360,7 +404,9 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
             markers[name] = sha(marker_path)
             print(f'{index + 1}/{len(order)} {name}: {marker["kind"]}', flush=True)
         # Recheck current compilation/copy closure before any kernel entry.
-        for name in order:
+        need(len(markers) + len(result['failed_modules']) + len(result['blocked_modules']) == len(order),
+             'incomplete module accounting')
+        for name in markers:
             need(sha(build / 'compiled' / (name + '.json')) == markers[name], 'compiled/copied marker changed: ' + name)
             need(sha(build / (name + '.v')) == pins[name] and sha(build / (name + '.vo')) == objects[name],
                  'staged source/object changed: ' + name)
@@ -373,6 +419,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         # Only a kernel command separates the pre-audit and final validation.
         # Compile-only builds still undergo the full final checks below.
         if not args.compile_only:
+            need(len(markers) == len(order), 'incomplete build before kernel')
             origins.recheck(); guard()
             need(fresh.libraries(args.prefix.resolve()) == library_hashes, 'toolchain/library changed')
             inputs = [build / (name + suffix) for name in order for suffix in ('.v', '.vo')]
@@ -388,6 +435,8 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         need(all(sha(path) == pins[name] for name, path in sources.items()), 'selected source changed during build')
         need(all(sha(build / 'compiled' / (name + '.json')) == digest for name, digest in markers.items()),
              'compiled/copied marker changed during final validation')
+        need(not result['failed_modules'],
+             f"{len(result['failed_modules'])} source errors, {len(result['blocked_modules'])} blocked modules")
         if args.compile_only:
             result['status'] = 'compiled_diagnostic_not_kernel_checked'
         else:
@@ -412,8 +461,12 @@ def main():
     parser.add_argument('--build', type=Path)
     parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', 'agua-verdict'))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
+    parser.add_argument('--keep-going', action='store_true',
+                        help='With --compile-only, finish independent modules after source errors and exit nonzero')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()
+    if args.keep_going and (args.check_origins or not args.compile_only):
+        parser.error('--keep-going is only for --compile-only builds')
     if not args.check_origins and any(getattr(args, name) is None for name in ('plan', 'source_pins', 'build', 'profile')):
         parser.error('building requires --plan, --source-pins, --build and --profile')
     for name in ('COQPATH', 'ROCQPATH', 'OCAMLPARAM', 'OCAMLRUNPARAM'):

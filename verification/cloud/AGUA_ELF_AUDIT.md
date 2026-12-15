@@ -100,3 +100,22 @@ the runner record kernel success. Compile-only builds perform the same
 final checks and skip the adjacent duplicate scan reserved for entry
 to the kernel. Neither mode establishes correspondence.
 `full_port_complete=false`.
+
+## Continue independent diagnostic compiles
+
+For a large proof development run, combine `--compile-only` with
+`--keep-going`. The runner still uses the verified coqdep order and
+executes one compiler at a time. When coqc exits 1 with a source
+location and error message in the selected file, the runner checks
+the receipt, executable, inputs and log and requires the object to
+be absent. It records the failure and skips dependents transitively.
+Unrelated modules can still produce ordinary compiler receipts for a
+future build in a fresh directory.
+
+Read `failed_modules` in `result.json` for the receipt of each error
+and `blocked_modules` for each skipped module's immediate missing
+imports. The overall command fails if any module failed. A resource
+stop, refused admission, bad receipt or unidentified error still
+stops execution immediately. The option cannot run a kernel audit
+or issue a partial certificate. Without it, the first failure ends
+the build as before.

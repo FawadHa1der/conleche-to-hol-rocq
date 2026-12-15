@@ -116,7 +116,8 @@ class IncrementalTests(unittest.TestCase):
             inc.validate_plan(self.plan, dict(pins, A='0' * 64))
 
     def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None,
-                      build_name='build', profile='main', kernel_log=None, library_scans=None):
+                      build_name='build', profile='main', kernel_log=None, library_scans=None,
+                      keep_going=False, fail_a=None):
         plan = json.loads(json.dumps(self.plan))
         if change_a:
             new = self.root / 'new-A.v'; new.write_text('changed source fixture A')
@@ -124,7 +125,8 @@ class IncrementalTests(unittest.TestCase):
         plan_path, pins_path = self.root / 'plan.json', self.root / 'pins.json'
         save(plan_path, plan); save(pins_path, {n: e['sha256'] for n, e in plan['modules'].items()})
         args = argparse.Namespace(plan=plan_path, source_pins=pins_path, prefix=self.prefix,
-            source_root=[self.root], build=self.root / build_name, profile=profile, compile_only=kernel_log is None)
+            source_root=[self.root], build=self.root / build_name, profile=profile, compile_only=kernel_log is None,
+            keep_going=keep_going)
         calls = []
         def job(_dependency_digest, command, cwd, evidence, inputs, outputs, seconds, rss, reserve):
             calls.append(command)
@@ -146,13 +148,28 @@ class IncrementalTests(unittest.TestCase):
                 else:
                     log = ''.join(f'{n}.vo: {n}.v' + ''.join(f' {d}.vo' for d in row['imports']) + '\n'
                                   for n, row in plan['modules'].items())
+            elif fail_a and command[-1] == 'A.v':
+                log = 'File "./A.v", line 42, characters 0-5:\nError: No primitive equality found.\n'
+                if fail_a == 'no_location':
+                    log = 'unexpected failure'
             else:
                 log = ''
                 for output in outputs:
                     output.write_text('fixture new object ' + output.stem)
             attempt = evidence / str(len(calls)); receipt_path = attempt / 'receipt.json'
-            value = self.make_receipt(receipt_path, command, cwd, inputs, outputs,
+            failed = fail_a and command[-1] == 'A.v'
+            value = self.make_receipt(receipt_path, command, cwd, inputs, [] if failed else outputs,
                                       inc.fresh.runner_policy(seconds, rss), log)
+            if failed:
+                value.update(status='command_failed', exit_code=1, failure='RuntimeError: nonzero command exit',
+                             expected_outputs=[str(outputs[0])])
+                if fail_a == 'tampered':
+                    inputs[0].write_text('changed')
+                if fail_a == 'object':
+                    outputs[0].write_text('partial object')
+                if fail_a == 'resource_stopped':
+                    value.update(status=fail_a, exit_code=-15)
+                save(receipt_path, value)
             return attempt, value
         actual_save = inc.exclusive_json
         def saving(path, value):
@@ -166,6 +183,48 @@ class IncrementalTests(unittest.TestCase):
             result = inc.run_build(args, self.tools, self.tool_hashes, self.libraries, self.runtime,
                                    self.origins(origin_directory))
         return result, calls
+
+    def add_independent_branch(self):
+        for name, imports in [('C', []), ('D', ['B', 'C'])]:
+            source = self.root / (name + '.v')
+            source.write_text('new source ' + name)
+            self.plan['order'].append(name)
+            self.plan['module_count'] += 1
+            self.plan['modules'][name] = dict(path=str(source), sha256=inc.sha(source), imports=imports)
+        self.plan['targets'] = ['D']
+
+    def test_keep_going_runs_only_independent_work_and_still_fails(self):
+        self.add_independent_branch()
+        with self.assertRaisesRegex(RuntimeError, '1 source errors, 2 blocked modules'):
+            self.fixture_build(change_a=True, keep_going=True, fail_a='source')
+        b = self.root / 'build'
+        result = json.loads((b / 'result.json').read_bytes())
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['failed_modules'], {'A': result['commands'][-2]})
+        self.assertEqual(result['blocked_modules'], {'B': ['A'], 'D': ['B']})
+        self.assertEqual(result['compiled_modules'], ['C'])
+        self.assertFalse(result['recursive_kernel_checked'] or result['proof_acceptance'] or result['full_port_complete'])
+        self.assertEqual(list((b / 'compiled').iterdir()), [b / 'compiled/C.json'])
+        retry, _ = self.fixture_build(change_a=True, origin_directory=b, build_name='retry')
+        self.assertEqual(retry['reused_modules'], ['C'])
+        self.assertEqual(retry['compiled_modules'], ['A', 'B', 'D'])
+
+    def test_keep_going_rejects_kernel_and_default_stops_on_source_error(self):
+        self.add_independent_branch()
+        with self.assertRaisesRegex(RuntimeError, 'requires --compile-only'):
+            self.fixture_build(keep_going=True, kernel_log='no kernel')
+        with self.assertRaisesRegex(RuntimeError, 'command failed'):
+            self.fixture_build(change_a=True, fail_a='source')
+        self.assertFalse((self.root / 'build/C.vo').exists())
+
+    def test_keep_going_halts_on_unknown_failure_or_bad_evidence(self):
+        self.add_independent_branch()
+        for kind, message in [('resource_stopped', 'command failed'), ('tampered', 'inputs or executable'),
+                              ('no_location', 'missing source diagnostic'), ('object', 'unexpected output')]:
+            with self.subTest(kind=kind):
+                with self.assertRaisesRegex(RuntimeError, message):
+                    self.fixture_build(change_a=True, keep_going=True, fail_a=kind, build_name=kind)
+                self.assertFalse((self.root / kind / 'C.vo').exists())
 
     def add_elf_target(self):
         name = 'AguaLELFChecker'
