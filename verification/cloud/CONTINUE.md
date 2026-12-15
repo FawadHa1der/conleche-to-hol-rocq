@@ -67,12 +67,18 @@ Two attempts at the verdict theorem reached the five-minute limit.
 The [general reply proof](evidence/agua-loaded-elf-driver-v6/README.md)
 then compiled in 3.16 seconds. All 1,333 [compiler records](evidence/agua-loaded-elf-driver-v6/check-origins.log)
 passed inspection. The [recursive check](evidence/agua-loaded-elf-driver-v7/README.md)
-covers that same plan and is pending.
-The [promotion proof](evidence/agua-pending-promoted-v2/README.md)
-addresses the actual pointer queued by the installation branch, under
-explicit handle and pool requirements. The [installation plan](evidence/agua-elf-installation-v2/README.md)
+was interrupted after at least 4,700 seconds. Its 46,242 saved samples
+and all 2,673 requested inputs were checked after reconnection. The
+kernel receipt and final result are absent. Reuse the compiler receipts
+and keep the full recursive audit open.
+The [source error plan](evidence/agua-source-aborts-v1/README.md)
+checks literal aborts, reason codes and the upstream no-verdict set.
+The [pending proof plan](evidence/agua-pending-verdict-v2/README.md)
+includes all 1,333 original module pins and adds failure attribution
+and preservation of queued records during promotion. The broader
+[installation plan](evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
-execution witness. Both plans use the new verdict proof.
+execution witness. The full checker correspondence remains open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
