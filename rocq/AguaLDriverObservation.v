@@ -71,7 +71,8 @@ Proof.
     + rewrite Status. exact (proj1 driver_status_distinct).
     + exact (checker_driver_acceptance_observation _ _ _ _ _ _ _ _ _ Return Status Accept).
   - intros [Active Accepted].
-    apply source_acceptance_result in Accepted as (vs & m & Run & Head).
+    destruct (proj1 (source_acceptance_result input pins) Accepted)
+      as (vs & m & Run & Head).
     destruct Reply as [Decline|[[Status (ws & u & Result & Word)]|[_ [e [Error _]]]]].
     + contradiction.
     + rewrite Run in Result. injection Result as Same _. subst ws.

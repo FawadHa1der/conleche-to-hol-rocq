@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/.proof-native/recovery/elf-trial.py", line 3, in <module>
+    import rocq_incremental as runner
+  File "/workspace/.proof-native/recovery/rocq_incremental.py", line 16, in <module>
+    import rocq_fresh_v2 as fresh
+  File "/workspace/.proof-native/recovery/rocq_fresh_v2.py", line 21, in <module>
+    DEPENDENCY_HELPER_SHA256 = sha(DEPENDENCY_HELPER)
+                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.proof-native/recovery/linux_job.py", line 29, in sha
+    with Path(path).open('rb') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/.proof-native/recovery/rocq_dependencies.py'

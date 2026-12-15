@@ -104,3 +104,33 @@ It covers inlining batches 023 through 055 and the structural identity
 proof for unchanged leaves. The [record plan](../agua-pending-pool-v1/README.md)
 and [installation plan](../agua-elf-installation-v1/README.md) use the same
 ELF sources. Their extra proofs are pending.
+
+## Stop in the source verdict proof
+
+The [seventh archive](compiled-1305-1323.json) includes inlining
+batch 056 and the whole inlining round, compiler link, loaded driver,
+image and driver outcome. [Compiler review](closure-review.log) covers
+627 new and 696 reused results, including 1,819 function inlining
+equations. The [driver](driver.log) stopped on AguaLDriverObservation
+after 300.17 seconds at 3,285,405,696 bytes of sampled peak group RSS.
+This was the wall time limit. No marker was issued for that module.
+The following nine modules were never reached. The [final archive](completion.tar.gz)
+contains the result, unsuccessful command, memory samples and partial
+files. See the [process return](terminal-tool-return.json).
+
+[Origin verification](check-origins.log) authenticated 14,072 files
+with 1,323 successful modules. [Temporary reconstruction](restore-dry.log)
+checked 24,740 files, including all seven batches and the original
+compile dependencies. These checks neither ran a kernel audit nor
+upgraded any result to proof acceptance.
+
+A [timed diagnostic](time-trial.tar.gz) used the exact original module
+and the 1,323 compiler objects above. Its last completed command was
+`intros [Active Accepted]` at byte offsets 3660–3685. The next command
+was `apply source_acceptance_result in Accepted as (vs & m & Run & Head)`.
+No subsequent command finished within 120 seconds. The result preceded
+both trailing assumption queries. [Trial 1](elf-observation-time-v1.log)
+failed to import the local Python helper before any compiler invocation.
+[Trial 2](elf-observation-time-v2.log) used the repository helper path.
+The [revision](../agua-loaded-elf-driver-v5/README.md) replaces just
+the timed tactic with the fully instantiated forward direction.
