@@ -74,9 +74,11 @@ kernel receipt and final result are absent. Reuse the compiler receipts
 and keep the full recursive audit open.
 The [source error audit](cloud/evidence/agua-source-aborts-v2/README.md)
 checked all abort sites and the 1,520-function no-verdict set.
-The [pending proof plan](cloud/evidence/agua-pending-verdict-v4/README.md)
-includes all 1,333 original module pins, the failing group reads and
-a proposed connection to the exit status of print_verdict. The broader
+The [pending source build](cloud/evidence/agua-source-pending-v4/README.md)
+compiled all 1,040 modules and the [main CALL build](cloud/evidence/x64-main-call-v2/README.md)
+compiled 423, including the embedded ELF pin layout. Both still need
+recursive checking. Refresh the [pending proof plan](cloud/evidence/agua-pending-verdict-v4/README.md)
+for the changed records before checking the combined verdict. The broader
 [installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
 execution witness. The full checker correspondence remains open.

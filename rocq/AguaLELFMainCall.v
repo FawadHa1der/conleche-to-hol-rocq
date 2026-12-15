@@ -112,7 +112,7 @@ Proof.
     + exact (embedded_call f text bias value (putBuffer ip input (blank base size sp (dmem d)))
         FileOK Code Low High).
     + rewrite Slot. apply load_owned. intros i I. rewrite address_offset. apply Caller. lia.
-  - rewrite Store. apply (frame_text _ _ _ _ _ Low ltac:(lia) Top Size).
+  - rewrite Store. apply (frame_text sp (returnPC bias) (dmem before) bias text Low ltac:(lia) Top Size).
     exact (installed_text f text bias value (putBuffer ip input (blank base size sp (dmem d)))
       FileOK Size Low High).
   - intros x At. unfold AbiAddress in At. rewrite address_value by lia. lia.

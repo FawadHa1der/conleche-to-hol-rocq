@@ -79,18 +79,16 @@ Proof.
     nth_error (active m) (Z.to_nat (U pointer) + i) =
     Some (readWord m (tier0 136) (add pointer (W (Z.of_nat i))))).
   { intros i I. apply field; lia. }
-  (* Match the record positions before unfolding the option decoders. *)
-  pose proof (Here 1%nat ltac:(lia)) as ReadName.
-  pose proof (Here 2%nat ltac:(lia)) as ReadBase.
-  pose proof (Here 3%nat ltac:(lia)) as ReadCount.
-  pose proof (Here 4%nat ltac:(lia)) as ReadType.
-  pose proof (Here 5%nat ltac:(lia)) as ReadValue.
-  cbn [Z.of_nat] in ReadName, ReadBase, ReadCount, ReadType, ReadValue.
-  rewrite Name in ReadName. rewrite Off in ReadBase. rewrite Cnt in ReadCount.
-  rewrite Ty in ReadType. rewrite Val in ReadValue.
+  (* Transport each word along its field equality before decoding.
+     Conversion identifies the computed Z.of_nat offsets. *)
+  pose proof (eq_trans (Here 1%nat ltac:(lia)) (f_equal (@Some word) Name)) as Read1.
+  pose proof (eq_trans (Here 2%nat ltac:(lia)) (f_equal (@Some word) Off)) as Read2.
+  pose proof (eq_trans (Here 3%nat ltac:(lia)) (f_equal (@Some word) Cnt)) as Read3.
+  pose proof (eq_trans (Here 4%nat ltac:(lia)) (f_equal (@Some word) Ty)) as Read4.
+  pose proof (eq_trans (Here 5%nat ltac:(lia)) (f_equal (@Some word) Val)) as Read5.
   unfold decCV, hlist, natAt, handleAt, headerAt, valueAt.
   repeat rewrite <- Nat.add_assoc. cbn [Nat.add].
-  rewrite ReadName, ReadBase, ReadCount, ReadType, ReadValue. cbn [option_map].
+  rewrite Read1, Read2, Read3, Read4, Read5. cbn [option_map].
   rewrite Slice. repeat rewrite (proj2 (Z.ltb_lt _ _) (mask_fit _)). split; reflexivity.
 Qed.
 

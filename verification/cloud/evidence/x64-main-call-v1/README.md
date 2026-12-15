@@ -27,3 +27,13 @@ earlier file model. The caller registers are still prepared just before
 the CALL. The inspection gives no execution proof of the preceding
 instructions, the later print routine or any external I/O.
 `full_port_complete=false`.
+
+## Diagnostic run
+
+The [compiler review](diagnostics.json) and [origin check](check-origins.log)
+cover 420 copies and the new X64ELFMainCall proof. The arithmetic tactic
+in AguaLELFMainCall lacked the concrete stack position at line 115.
+AguaLELFMainImage was blocked. The [build](build.tar.gz) and
+[new object](new-compiler-outputs.tar.gz) have SHA-256 sidecars.
+The [retry](../x64-main-call-v2/README.md) supplies all arguments to
+the text preservation lemma.
