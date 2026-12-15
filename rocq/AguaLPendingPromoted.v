@@ -1,10 +1,10 @@
 (** The branch in CheckerL.lean stores the promoted group's pointer,
     the current fold index and the old visibility. Identify the group
-    at enqueue time. Transport through promote_new still needs a frame
-    on its actual heap, and Fits requires bounds on the promoted words. *)
+    at enqueue time and preserve the live prefix through promote_new.
+    Fits still requires bounds on the promoted words. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL AguaLArenaHandle AguaLErecAllocMeaning
-  AguaLEnvRec AguaLEnvRecReadback AguaLEnvPromoteVg AguaLPendingDecode
+  AguaLEnvRec AguaLEnvRecReadback AguaLEnvPromoteVg AguaLEnvPromoteNew AguaLPendingDecode
   AguaLPendingReads AguaLPendingSome AguaLPendingSomeFrame AguaCheckerSourceProgram.
 Import ListNotations X64Words AguaL AguaLArenaHandle AguaLErecAllocMeaning
   AguaLEnvRec AguaLEnvPromoteVg AguaLPendingDecode AguaLPendingSome.
@@ -36,11 +36,11 @@ Theorem some_promoted fuel i v next nt g s values t old queue :
     erecP (heap copyStart) = erecP (heap promoted) /\
     erecP (heap t) = erecP (heap copied) /\
     ArrExt (erecP (heap s)) (erecP (heap promoted)) /\
+    ArrExt (erecP (heap copyStart)) (erecP (heap copied)) /\
     (Fits c x ws ->
       decVG (erecP (heap copyStart)) (Z.to_nat (U (hd (W 0) ptrs))) = Some (group old c x ws) /\
-      (ArrExt (erecP (heap copyStart)) (erecP (heap copied)) ->
-       PendR (heap t) (queue ++ [Pending (group old c x ws) (Z.to_nat (U i)) (Z.to_nat (U v))])%list /\
-       decVG (erecP (heap t)) (Z.to_nat (U (hd (W 0) ptrs))) = Some (group old c x ws))).
+      PendR (heap t) (queue ++ [Pending (group old c x ws) (Z.to_nat (U i)) (Z.to_nat (U v))])%list /\
+      decVG (erecP (heap t)) (Z.to_nat (U (hd (W 0) ptrs))) = Some (group old c x ws)).
 Proof.
   intros Small Related Input Call.
   destruct (AguaLPendingSomeFrame.some_call _ _ _ _ _ _ _ _ _ Call)
@@ -55,8 +55,10 @@ Proof.
   split; [exact Fuel|]. split; [exact Promote|]. split; [exact Words|].
   split; [exact Last|]. split; [exact Copy|]. split; [exact Frame|].
   split; [exact Final|]. split; [rewrite <- Start; exact Grow|].
+  pose proof (AguaLEnvPromoteNew.promote_new _ _ _ _ _ _ _ _ Last Copy) as More.
+  split; [exact More|].
   intro Fit. specialize (Decode Fit). split; [rewrite Frame; exact Decode|].
-  intro More. split.
+  split.
   - exact (Append queue (group old c x ws) Related Grow Decode More).
   - rewrite Final. eapply decVG_ext; [exact More|]. rewrite Frame. exact Decode.
 Qed.
