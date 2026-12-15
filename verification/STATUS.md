@@ -125,8 +125,10 @@ passed 226 statements through both inference bodies. Prerequisites
 overlap. The [combined replay](cloud/evidence/hol-linux-knot-65-110-v5/README.md)
 passed the memo lanes and stopped at row 76 in Source_split_view.
 The [split and indexed reader trial](cloud/evidence/hol-chained-split-trials-v1/README.md)
-then passed all 26 selected statements through row 78. Combined replay
-and registration checking remain open.
+then passed all 26 selected statements through row 78. The next
+[combined replay](cloud/evidence/hol-linux-knot-65-110-v6/README.md)
+passed through row 85 and stopped at Source_fuel_run_composition
+with an unsolved goal. Registration checking remains open.
 
 The 1,019-module reset and guard build reached
 [843](cloud/evidence/agua-checker-reset-guards-v6/README.md),
