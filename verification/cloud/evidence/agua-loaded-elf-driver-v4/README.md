@@ -97,3 +97,10 @@ first 23 inlining batches. Through [module 1,270](through-1270.log)
 574 modules compiled and 696 matched earlier receipts. The [extended
 dispatch plan](../agua-pending-checks-v1/README.md) strengthens the
 counter bound and tracks individual pending calls.
+
+The [sixth archive](compiled-1271-1304.json) reaches
+[position 1,304](through-1304.log) with 608 new compiles and 696 reused.
+It covers inlining batches 023 through 055 and the structural identity
+proof for unchanged leaves. The [record plan](../agua-pending-pool-v1/README.md)
+and [installation plan](../agua-elf-installation-v1/README.md) use the same
+ELF sources. Their extra proofs are pending.

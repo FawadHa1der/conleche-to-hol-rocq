@@ -61,12 +61,17 @@ relocation, numeric execution and ELF mapping. Recursive checking of
 those results and integration with the whole driver remain open.
 The separate matching trace stops before the body of intern_nanon.
 The [combined driver build](evidence/agua-loaded-elf-driver-v4/README.md)
-has archived the first 1,270 of 1,333 module results, including all
-57 code batches and the linked artifact. The [pending check plan](evidence/agua-pending-checks-v1/README.md)
-adds a bound on the marker, an installation count and the per-item
-calls on the same heap. Those new sources await compilation. No recursive
-kernel credit follows from compiling modules. The [recovery tests](evidence/origin-continuation-v1/README.md)
-cover this prefix and the new Main compiles on a fresh restore.
+has archived the first 1,304 of 1,333 module results, including all
+57 code batches, 56 inlining batches and the linked artifact.
+The [pending record plan](evidence/agua-pending-pool-v1/README.md)
+covers the three-word records and their live value groups.
+The [installation plan](evidence/agua-elf-installation-v1/README.md)
+connects the byte scanner, physical declaration rows and pending calls
+in a single proposed execution witness. The promoted pointer still needs
+a proof that it decodes after installation. These later plans have yet to
+compile. The [recovery tests](evidence/origin-continuation-v1/README.md)
+cover archived compiler results on a fresh restore. A recursive audit of
+the combined driver remains open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
