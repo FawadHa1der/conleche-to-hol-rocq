@@ -77,8 +77,9 @@ checked all abort sites and the 1,520-function no-verdict set.
 The [pending source build](cloud/evidence/agua-source-pending-v4/README.md)
 compiled all 1,040 modules and the [main CALL build](cloud/evidence/x64-main-call-v2/README.md)
 compiled 423, including the embedded ELF pin layout. Both still need
-recursive checking. Refresh the [pending proof plan](cloud/evidence/agua-pending-verdict-v4/README.md)
-for the changed records before checking the combined verdict. The broader
+recursive checking. The [combined plan](cloud/evidence/agua-pending-verdict-v5/README.md)
+adds preservation and execution of the two register moves following
+the return from the checker. The broader
 [installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
 execution witness. The full checker correspondence remains open.
