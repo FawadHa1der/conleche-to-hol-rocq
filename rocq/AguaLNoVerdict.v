@@ -33,11 +33,28 @@ Proof.
   rewrite Found in All. exact All.
 Qed.
 
+(** Keep the test abstract when reducing the four error cases.
+    In particular the kernel need not normalize a 64-bit mask here. *)
+Lemma allowed_error (test : word -> bool) A (r : AguaL.result A) e :
+  test (W 0) = true -> Allowed test r -> r = AguaL.Error e ->
+  test (errorCode e) = true.
+Proof.
+  intros Plain Good Run. rewrite Run in Good.
+  destruct e; [exact Plain|exact Plain|exact Plain|exact Good].
+Qed.
+
+Lemma zero_allowed : zero (W 0) = true.
+Proof. vm_compute; reflexivity. Qed.
+
+Local Opaque classBits W X64Words.eqb.
+Lemma zero_spec code : zero code = true -> classBits code = W 0.
+Proof. unfold zero. exact (proj1 (X64Words.eqb_spec (classBits code) (W 0))). Qed.
+
 Lemma error_class A (r : AguaL.result A) e :
   Allowed zero r -> r = AguaL.Error e -> cls e = W 0.
 Proof.
-  intros Good Run. rewrite Run in Good. destruct e; try reflexivity.
-  exact (proj1 (X64Words.eqb_spec _ _) Good).
+  unfold cls. intros Good Run. exact (zero_spec (errorCode e)
+    (allowed_error zero A r e zero_allowed Good Run)).
 Qed.
 
 Theorem invoke_nv p fs fuel f vs s e :
@@ -62,6 +79,7 @@ Proof.
       (closedNV_lookup p fs All) (proj2 (contains_spec fs f) Member))).
 Qed.
 
+Local Transparent classBits W X64Words.eqb.
 Lemma checker_closed : closedNV AguaCheckerSourceProgram nvFns = true.
 Proof. vm_compute; reflexivity. Qed.
 

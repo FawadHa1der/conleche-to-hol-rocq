@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Eighteen further recursive checks passed. The closures overlap.
+Nineteen further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -31,6 +31,7 @@ Eighteen further recursive checks passed. The closures overlap.
 | [All checker instruction chunks](evidence/x64-checked-layout-v1/README.md) | 281 | All 453 blocks checked at their linked addresses with local target maps |
 | [Worker shutdown and cleanup](evidence/main-stop-cleanup-v9/README.md) | 1,738 | No missed sleepers and conditional cleanup for completed shutdown histories |
 | [Worker shutdown after acquisition](evidence/main-stop-acquired-v4/README.md) | 1,743 | Completed commit loop, uncontended scheduler, conditional normal and exceptional paths |
+| [Source error classes](evidence/agua-source-aborts-v2/README.md) | 395 | Reason table and class zero for errors from the 1,520 no-verdict functions |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -71,9 +72,9 @@ was interrupted after at least 4,700 seconds. Its 46,242 saved samples
 and all 2,673 requested inputs were checked after reconnection. The
 kernel receipt and final result are absent. Reuse the compiler receipts
 and keep the full recursive audit open.
-The [source error plan](evidence/agua-source-aborts-v1/README.md)
-checks literal aborts, reason codes and the upstream no-verdict set.
-The [pending proof plan](evidence/agua-pending-verdict-v2/README.md)
+The [source error audit](evidence/agua-source-aborts-v2/README.md)
+checked all abort sites and the 1,520-function no-verdict set.
+The [pending proof plan](evidence/agua-pending-verdict-v3/README.md)
 includes all 1,333 original module pins and adds failure attribution
 and preservation of queued records during promotion. The broader
 [installation plan](evidence/agua-elf-installation-v2/README.md)
