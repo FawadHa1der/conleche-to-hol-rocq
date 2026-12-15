@@ -41,6 +41,16 @@ def runtime_paths(prefix):
             'OCAMLPATH': str(prefix / 'lib'), 'CAML_LD_LIBRARY_PATH': str(prefix / 'lib/stublibs')}
 
 
+def compiler_command(coqc, name, identity):
+    # Old builds have no timing field. Bind the only extra flag to the
+    # original build, even when reusing its object for a later kernel run.
+    timed = identity.get('compiler_timing', False)
+    need(type(timed) is bool and (not timed or (
+        identity.get('compile_only') is True and identity.get('keep_going') is True)),
+        'unexpected compiler timing mode')
+    return [str(coqc), '-q', *(['-time'] if timed else []), '-R', '.', 'ConLeche', name + '.v']
+
+
 def policies(profile, name=None, digest=None):
     if name is not None:
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
@@ -159,12 +169,21 @@ class Origins:
         need(receipt['status'] == 'command_passed_not_proof_accepted' and receipt['exit_code'] == 0
              and receipt['failure'] is None and receipt['runner_sha256'] == self.runner_sha,
              'original compiler did not succeed under the Linux runner')
-        need(receipt['command'] == [str(coqc), '-q', '-R', '.', 'ConLeche', name + '.v'] and
+        need(receipt['command'] == compiler_command(coqc, name, identity) and
              receipt['executable'] == {'path': str(coqc.resolve()), 'sha256': self.tools['coqc']},
              'original compiler command/tool differs')
         need(receipt['expected_outputs'] == [str(obj)] and receipt['outputs'] == {str(obj): object_sha},
              'original compiler output differs')
         need(receipt['inputs'].get(str(source)) == entry['sha256'], 'original compiler source pin absent')
+        if 'compiler_timing' in identity:
+            # New builds pin the command mode in a build-local identity.
+            # A receipt must include the complete set of immutable controls.
+            controls = {str(cwd / 'identity.json'): self.hash(cwd / 'identity.json'),
+                        str(cwd / 'source-plan.json'): identity['plan_sha256'],
+                        str(cwd / 'source-pins.json'): identity['source_pins_sha256'],
+                        **identity['helper_snapshots']}
+            need(all(receipt['inputs'].get(path) == digest for path, digest in controls.items()),
+                 'original compiler controls absent or changed')
         dependencies = {str(cwd / (dep + '.vo')) for dep in entry['imports']}
         need({p for p in receipt['inputs'] if p.endswith('.vo')} == dependencies,
              'original compiler dependency object set differs')
@@ -314,6 +333,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 'tool_sha256': tool_hashes, 'library_sha256': library_hashes, 'runtime': runtime,
                 'helpers': HELPERS, 'helper_snapshots': helper_snapshots,
                 'profile': args.profile, 'compile_only': args.compile_only, 'keep_going': keep_going,
+                'compiler_timing': keep_going,
                 'resource_contract': resource_contract(args.profile),
                 'origins': [{'path': str(p), 'identity_sha256': origins.hash(p / 'identity.json')}
                             for p in origins.directories], **FLAGS}
@@ -390,7 +410,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
             else:
                 policy = policies(args.profile, name, pins[name])
                 try:
-                    _, ref = execute([str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
+                    _, ref = execute(compiler_command(tools['coqc'], name, identity),
                                      [source] + [build / (dep + '.vo') for dep in entry['imports']], [obj], policy)
                 except SourceError as error:
                     result['failed_modules'][name] = error.args[0]
@@ -413,7 +433,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
             marker = json.loads((build / 'compiled' / (name + '.json')).read_text())
             if marker['kind'] == 'compiled':
                 inputs = [build / (name + '.v')] + [build / (dep + '.vo') for dep in entries[name]['imports']]
-                fresh.checked_receipt(marker, [str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
+                fresh.checked_receipt(marker, compiler_command(tools['coqc'], name, identity),
                                       build, inputs + [Path(p) for p in controls], [build / (name + '.vo')], tool_hashes['coqc'])
                 fresh.verify_policy(json.loads(Path(marker['receipt']).read_text()), policies(args.profile, name, pins[name]))
         # Only a kernel command separates the pre-audit and final validation.
@@ -462,7 +482,7 @@ def main():
     parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', 'agua-verdict'))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--keep-going', action='store_true',
-                        help='With --compile-only, finish independent modules after source errors and exit nonzero')
+                        help='With --compile-only, time proof commands, finish independent modules after source errors and exit nonzero')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()
     if args.keep_going and (args.check_origins or not args.compile_only):

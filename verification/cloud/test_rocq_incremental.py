@@ -193,6 +193,55 @@ class IncrementalTests(unittest.TestCase):
             self.plan['modules'][name] = dict(path=str(source), sha256=inc.sha(source), imports=imports)
         self.plan['targets'] = ['D']
 
+    def test_keep_going_times_new_compiles_and_reuses_their_receipts(self):
+        result, calls = self.fixture_build(change_a=True, keep_going=True)
+        b = self.root / 'build'
+        self.assertTrue(json.loads((b / 'identity.json').read_bytes())['compiler_timing'])
+        self.assertEqual([c[1:] for c in calls if c[-1] in ('A.v', 'B.v') and Path(c[0]).name == 'coqc'],
+                         [['-q', '-time', '-R', '.', 'ConLeche', n + '.v'] for n in ('A', 'B')])
+        retry, calls = self.fixture_build(change_a=True, origin_directory=b, build_name='retry')
+        self.assertEqual(retry['reused_modules'], result['compiled_modules'])
+        self.assertFalse(any('-time' in c for c in calls))
+        # The compiler flags must still agree with the original identity.
+        identity = json.loads((b / 'identity.json').read_bytes())
+        identity.pop('compiler_timing')
+        save(b / 'identity.json', identity)
+        with self.assertRaisesRegex(RuntimeError, 'compiler command/tool differs'):
+            self.origins(b).module(b, 'A')
+
+    def test_timing_requires_diagnostic_identity_and_exact_arguments(self):
+        coqc = self.tools['coqc']
+        self.assertEqual(inc.compiler_command(coqc, 'A', {}),
+                         [str(coqc), '-q', '-R', '.', 'ConLeche', 'A.v'])
+        for timed, only, keep in [(1, True, True), (True, False, True), (True, True, False)]:
+            with self.subTest(timed=timed, only=only, keep=keep), self.assertRaisesRegex(
+                    RuntimeError, 'compiler timing mode'):
+                inc.compiler_command(coqc, 'A', dict(compiler_timing=timed, compile_only=only, keep_going=keep))
+        path = self.origin / 'evidence/A/receipt.json'
+        receipt = json.loads(path.read_bytes())
+        receipt['command'].insert(2, '-time')
+        save(path, receipt)
+        mark = self.origin / 'compiled/A.json'
+        save(mark, dict(json.loads(mark.read_bytes()), receipt_sha256=inc.sha(path)))
+        with self.assertRaisesRegex(RuntimeError, 'compiler command/tool differs'):
+            self.origins().module(self.origin, 'A')
+
+    def test_timing_receipt_must_include_controls(self):
+        self.fixture_build(change_a=True, keep_going=True)
+        b = self.root / 'build'
+        mark = b / 'compiled/A.json'
+        marker = json.loads(mark.read_bytes())
+        receipt = Path(marker['receipt'])
+        value = json.loads(receipt.read_bytes())
+        for control in ('identity.json', 'source-plan.json', 'source-pins.json', 'controls/rocq_incremental.py'):
+            with self.subTest(control=control):
+                inputs = value['inputs'].copy()
+                del inputs[str(b / control)]
+                save(receipt, dict(value, inputs=inputs))
+                save(mark, dict(marker, receipt_sha256=inc.sha(receipt)))
+                with self.assertRaisesRegex(RuntimeError, 'compiler controls absent or changed'):
+                    self.origins(b).module(b, 'A')
+
     def test_keep_going_runs_only_independent_work_and_still_fails(self):
         self.add_independent_branch()
         with self.assertRaisesRegex(RuntimeError, '1 source errors, 2 blocked modules'):

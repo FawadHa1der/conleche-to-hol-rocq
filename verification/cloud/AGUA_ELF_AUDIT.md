@@ -119,3 +119,18 @@ stop, refused admission, bad receipt or unidentified error still
 stops execution immediately. The option cannot run a kernel audit
 or issue a partial certificate. Without it, the first failure ends
 the build as before.
+
+## Locating slow proof steps
+
+In [the first combined compile](evidence/agua-pending-verdict-v5/README.md)
+a compiler hit 300 seconds with no location in its log. New
+`--compile-only --keep-going` builds pass `-time` to coqc to record
+completed commands and source offsets in the existing hashed log.
+The last completed command can narrow the search after a timeout.
+A source failure still requires an explicit compiler diagnostic, and a
+resource stop still stops the entire job.
+
+The command is reconstructed from the original build identity on every
+reuse. New receipts must bind that identity, its plan, pins and helper
+snapshots. Older receipts retain their exact command. No timing switch
+is passed to coqchk or to ordinary compilation.
