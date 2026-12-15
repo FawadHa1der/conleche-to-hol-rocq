@@ -98,7 +98,56 @@ CACHED = {
     'Source_cached_bulk_loop_simulation': [(13, 57)],
 }
 CHAINED = {'Source_binder_chained_inference': [(21, 132)]}
+# Row 106 through the original application, under the same full/IO grade.
+# The row 102 helper uses its earlier line numbers after rolling back the two joins.
+SPINE_RUN = {
+    'Con_leche': [(385, 388), (742, 744), (771, 775)],
+    'Level_compare': [(168, 170)],
+    'Source_syntax': [(107, 108), (129, 148), (174, 185)],
+    'Source_io': [(12, 14), (20, 23)],
+    'Source_io_app': [(13, 17)],
+    'Source_nat_reduction': [(19, 21)],
+    'Source_bulk_inference_frames': [(28, 34)],
+    'Source_fuel_run_composition': [(25, 27)],
+    'Source_cached_memo_lanes': [(15, 16), (41, 45)],
+    'Source_cached_calls': [(8, 27), (31, 54)],
+    'Source_cached_inference_operations': [(11, 13), (20, 23), (29, 31), (34, 38), (43, 48)],
+    'Source_cached_inference_loops': [(9, 32), (82, 86)],
+    'Source_cached_effect_simulation': [(12, 27)],
+    'Source_cached_call_composition': [(14, 20), (31, 37)],
+    'Source_cached_bulk_step_joins': [(14, 25), (78, 82)],
+}
+SPINE_BODIES = {
+    'Con_leche': [(636, 639)],
+    'Source_knot': [(55, 57)],
+    'Source_nest_syntax': [(7, 9)],
+    'Source_nest_context': [(12, 13)],
+    'Source_table_records': [(9, 28)],
+    'Source_indexed_env': [(17, 25), (40, 41), (85, 92)],
+    'Source_cached_constant_reads': [(12, 15), (24, 32)],
+    'Source_abstract_range': [(5, 22)],
+    'Source_cached_inference_operations': [(14, 19), (24, 28), (32, 33)],
+    'Source_cached_inference_loops': [(33, 81)],
+    'Source_indexed_literal_guards': [(7, 19)],
+    'Source_cached_calls': [(28, 30), (59, 67)],
+    'Source_cached_effect_simulation': [(53, 63)],
+    'Source_cached_inference_body': [(13, 103)],
+}
+# The grade is full or infer-only. Replay both local calls under its actual definition.
+GRADE = {
+    'Source_spine_chained_inference': [(21, 23)],
+    'Source_cached_spine_simulation': [(33, 49)],
+}
+# The archived lines follow both leaf proofs and need two abstraction facts.
+INITIAL = {
+    'Source_abstract_range': [(23, 32)],
+    'Source_binder_chained_inference': [(133, 156)],
+}
 CASES = {
+    'grade': [reads.STATE, reads.INVARIANT, CALLS, GRADE],
+    'initial': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED, INITIAL],
+    'spine_run': [reads.STATE, reads.INVARIANT, INST, KNOT, APPLICATION, SPINE_RUN, SPINE_BODIES,
+                  {'Source_cached_spine_simulation': [(28, 210)]}],
     'calls': [reads.STATE, reads.INVARIANT, CALLS],
     'inst': [INST_TYPES, INST],
     'application': [reads.STATE, reads.INVARIANT, INST, KNOT, APPLICATION],
@@ -107,6 +156,13 @@ CASES = {
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'grade': ['SOURCE_CACHED_GRADE_INFER_RUN', 'SOURCE_CACHED_GRADE_WHNF_RUN'],
+    'initial': ['SOURCE_BULK_LAMS_INITIAL_CHAINED_BODY', 'SOURCE_BULK_PIS_INITIAL_CHAINED_BODY'],
+    'spine_run': ['SOURCE_CACHED_GRADE_INFER_RUN', 'SOURCE_CACHED_GRADE_WHNF_RUN',
+                  'SOURCE_CACHED_SPINE_ARGUMENT_RUN', 'SOURCE_CACHED_SPINE_TRACE',
+                  'SOURCE_GRADE_SPINE_PI_JOIN', 'SOURCE_GRADE_SPINE_NORMALIZED_JOIN',
+                  'SOURCE_CACHED_SPINE_FROM_RECURSIVE_CALLS', 'SOURCE_CACHED_APPLICATION_ORIGINAL_RUN',
+                  'SOURCE_CACHED_APPLICATION_FULL_BODY_RUN', 'SOURCE_CACHED_APPLICATION_IO_BODY_RUN'],
     'calls': ['SOURCE_CACHED_INFER_CALL_SIM', 'SOURCE_CACHED_SORT_CALL_SIM',
               'SOURCE_CACHED_DEFEQ_ARG_SIM', 'SOURCE_CACHED_INFER_RUN_LOCAL',
               'SOURCE_CACHED_SORT_RUN_LOCAL'],
@@ -148,11 +204,13 @@ REVISED = {
     'Source_bulk_instantiation': 1,
     'Source_refinement_equality': 1,
     'Source_spine_chained_inference': 3,
-    'Source_binder_chained_inference': 3,
+    'Source_binder_chained_inference': 5,
     'Source_cached_call_composition': 3,
     'Source_cached_bulk_leaf_simulation': 2,
     'Source_cached_bulk_step_joins': 2,
     'Source_cached_bulk_loop_simulation': 2,
+    'Source_cached_spine_simulation': 7,
+    'Source_cached_effect_simulation': 1,
 }
 
 

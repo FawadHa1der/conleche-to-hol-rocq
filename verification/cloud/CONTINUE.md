@@ -105,9 +105,10 @@ passed all four selected statements. The [chained inference test](evidence/hol-c
 passed 99 statements through spine decomposition, including the repairs
 for rows 84, 103 and 105. The [application, binder and cached trials](evidence/hol-chained-application-trials-v1/README.md)
 passed 108, 103 and 137 statements in isolation. The [call simulations](evidence/hol-chained-calls-trials-v1/README.md)
-passed ten, including all five row 95 proofs. Prerequisites overlap.
-The combined 65–110 preflight passed on the rebuilt switch. Replay and
-registration checking remain open.
+passed ten, including all five row 95 proofs. The [application and initial binder trials](evidence/hol-chained-grade-trials-v1/README.md)
+passed 145 and 107 statements respectively, including all ten proofs in
+row 106. Prerequisites overlap. The combined 65–110 preflight passed
+on the rebuilt switch. Replay and registration checking remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

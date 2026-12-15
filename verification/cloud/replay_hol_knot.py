@@ -34,7 +34,7 @@ PINS = {
     REVIEW: 'bcb59f74f73d4c1aded9492f2327a2a9f1df4293b5b24ca1af9ff98e017a90de',
     TEMPLATE: '8530da97c40168fa2bc4bab7307b615f0d08fe93b8b9b049f93570eb8fc81241',
     ARITHMETIC: '5a62be80f0c21cb7a089f8ffbc71edcf0a9ded9a700cc789f98b9521fd4cb20f',
-    CLOUD / 'hol_knot_sources.py': '54cebf3ba88a87af48cd7b37a7f6f6dea8234ff2e29c155ec5e6cc54dc84e7d9',
+    CLOUD / 'hol_knot_sources.py': '8770bc243011a9705d27689e862f3c49132f511e11f976ee8751db320dbafab9',
     CLOUD / 'hol_knot_types.py': '820b9b92b81a2156aa50f10cf9816a997cee7299319b22a77618662ba940411d',
     CLOUD / 'replay_hol_stage3.py': 'b0b9697ebee5a8ad02cb60acbb01bb59d553d95cfc5c3e74ec1d8eadc19d9db7',
     CLOUD / 'check_hol_stage2_delta.py': 'efc99182c9c83a92d7cf11a37e2b3271a9407fda93a05f8b8098e5c4b1704a2c',
