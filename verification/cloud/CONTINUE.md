@@ -61,18 +61,18 @@ relocation, numeric execution and ELF mapping. Recursive checking of
 those results and integration with the whole driver remain open.
 The separate matching trace stops before the body of intern_nanon.
 The [combined driver build](evidence/agua-loaded-elf-driver-v4/README.md)
-stopped at module 1,324 of 1,333. The first 1,323 results passed
-[receipt checks](evidence/agua-loaded-elf-driver-v4/check-origins.log),
-including all 57 code batches, all 57 inlining batches, the global link
-and the loaded driver. The [second attempt](evidence/agua-loaded-elf-driver-v5/README.md)
-also exhausted 300 seconds. The [new proof](evidence/agua-loaded-elf-driver-v6/README.md)
-handles a general reply first. The original verdict theorem compiled
-in 3.16 seconds, followed by the numeric execution theorem. The [promotion proof](evidence/agua-pending-promoted-v2/README.md)
+compiled the first 1,323 modules, including all 57 code batches,
+all 57 inlining batches, the global link and the loaded driver.
+Two attempts at the verdict theorem reached the five-minute limit.
+The [general reply proof](evidence/agua-loaded-elf-driver-v6/README.md)
+then compiled in 3.16 seconds. All 1,333 [compiler records](evidence/agua-loaded-elf-driver-v6/check-origins.log)
+passed inspection. The [recursive check](evidence/agua-loaded-elf-driver-v7/README.md)
+covers that same plan and is pending.
+The [promotion proof](evidence/agua-pending-promoted-v2/README.md)
 addresses the actual pointer queued by the installation branch, under
 explicit handle and pool requirements. The [installation plan](evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
 execution witness. Both plans use the new verdict proof.
-The recursive audit of the combined driver remains open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The

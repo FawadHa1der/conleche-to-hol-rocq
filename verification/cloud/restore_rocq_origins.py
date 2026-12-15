@@ -28,6 +28,12 @@ MAIN = [f'main-stop-cleanup-v{i}' for i in range(1, 10)]
 MORE_MAIN = ['main-stop-acquired-v1', 'main-stop-acquired-v4', 'main-stop-reachable-v1']
 MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2'
 DRIVER = 'agua-loaded-elf-driver-v4'
+RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
+RETRY_CATALOG = '7bc04adf38d223838cca84c270dc77d654affd4488c28535fc0bc84214200229'
+RETRY_COQDEP = {
+    RETRIES[0]: 'd8a2801bb5eb9deb34808b52434d1706c5a931ae9c68edeb96e3dc3e036fd00f',
+    RETRIES[1]: '4834ed8258ef5757813e987b6b83a0df55178969bce292414af84e1bb36fa130',
+}
 COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
 AGUA = ([f'agua-checker-reset-guards-v{i}' for i in range(2, 13)] +
         """fresh694-linux-v1 agua-name-slice-v2 agua-name-slice-v3 agua-checker-strings-slices-v1
@@ -63,6 +69,12 @@ def continuation_main():
     files = [name + '/build.tar.gz' for name in MORE_MAIN]
     files += [name + '/new-compiler-outputs.tar.gz' for name in MORE_MAIN[::2]]
     yield from catalog(files, MORE_CATALOG)
+
+
+def continuation_agua():
+    files = [name + '/build.tar.gz' for name in RETRIES]
+    files.append(RETRIES[-1] + '/new-compiler-outputs.tar.gz')
+    yield from catalog(files, RETRY_CATALOG)
 
 
 def catalog(files, fingerprint):
@@ -140,17 +152,18 @@ def driver_order(folder):
     # The pinned coqdep index binds both the actual order and its -sort receipt.
     # The plan order is an input to -sort and differs from its output.
     raw = (folder / 'coqdep.json').read_bytes()
-    check(digest(raw) == COQDEP_SHA, 'different coqdep index')
+    build = folder.name
+    check(digest(raw) == (COQDEP_SHA if build == DRIVER else RETRY_COQDEP[build]), 'different coqdep index')
     dep = json.loads(raw)
 
     def local(path):
-        return folder / relative(str(Path(path).relative_to(BASE / DRIVER)))
+        return folder / relative(str(Path(path).relative_to(BASE / build)))
 
     receipt = local(dep['receipt'])
     raw = receipt.read_bytes()
     check(digest(raw) == dep['receipt_sha256'], receipt)
     run = json.loads(raw)
-    check(run['cwd'] == str(BASE / DRIVER) and run['command'][1:5] == ['-sort', '-R', '.', 'ConLeche']
+    check(run['cwd'] == str(BASE / build) and run['command'][1:5] == ['-sort', '-R', '.', 'ConLeche']
           and run['status'] == 'command_passed_not_proof_accepted' and run['exit_code'] == 0, receipt)
     for path, expected in run['inputs'].items():
         check(sha(local(path)) == expected, path)
@@ -158,7 +171,7 @@ def driver_order(folder):
     order = dep['order']
     check(digest(log) == run['evidence_files']['command.log']
           and log.decode().split() == [m + '.v' for m in order], 'coqdep log differs')
-    plan = run['inputs'][str(BASE / DRIVER / 'source-plan.json')]
+    plan = run['inputs'][str(BASE / build / 'source-plan.json')]
     modules = json.loads((folder / 'source-plan.json').read_bytes())['modules']
     check(len(order) == len(modules) and set(order) == set(modules), 'invalid coqdep permutation')
     seen = set()
@@ -166,6 +179,19 @@ def driver_order(folder):
         check(set(modules[name]['imports']) <= seen, 'invalid dependency order: ' + name)
         seen.add(name)
     return order, plan
+
+
+def driver_marker(folder, name):
+    marker = json.loads((folder / 'compiled' / (name + '.json')).read_bytes())
+    own = 'receipt' in marker
+    ref = marker if own else marker['original_compile_receipt']
+    check(marker['module'] == name and marker['proof_acceptance'] is False
+          and marker['full_port_complete'] is False
+          and own != ('original_compile_receipt' in marker)
+          and own == Path(ref['receipt']).is_relative_to(BASE / folder.name)
+          and marker['kind'] == ('compiled' if own else 'reused_successful_linux_compile'),
+          'invalid marker: ' + name)
+    return marker
 
 
 def restore_batches(stage):
@@ -195,22 +221,42 @@ def restore_batches(stage):
         check({p for p in members if p.parts[0] == 'compiled'} == {Path('compiled', n + '.json') for n in batch}
               and {p for p in members if p.suffix == '.vo'} == {Path(n + '.vo') for n in batch},
               'wrong compiler markers or objects: ' + path.name)
-        compiled = 0
-        for name in batch:
-            marker = json.loads((folder / 'compiled' / (name + '.json')).read_bytes())
-            own = 'receipt' in marker
-            ref = marker if own else marker['original_compile_receipt']
-            check(marker['module'] == name and marker['proof_acceptance'] is False
-                  and marker['full_port_complete'] is False
-                  and own != ('original_compile_receipt' in marker)
-                  and own == Path(ref['receipt']).is_relative_to(BASE / DRIVER)
-                  and marker['kind'] == ('compiled' if own else 'reused_successful_linux_compile'),
-                  'invalid marker: ' + name)
-            compiled += own
+        compiled = sum('receipt' in driver_marker(folder, name) for name in batch)
         check(data['new_compiles'] == compiled and data['reused'] == len(batch) - compiled,
               'wrong compiler batch counts: ' + path.name)
     print(DRIVER, end, 'of', len(order), 'in authenticated coqdep order', flush=True)
     return order[:end]
+
+
+def retry_prefix(stage, name, previous, reused):
+    # v5 copied the verified v4 prefix. v6 copied v5 and compiled the suffix.
+    # Check both immediate marker links, not just the original compiler receipt.
+    folder = stage / name
+    order, _ = driver_order(folder)
+    markers = set((folder / 'compiled').iterdir())
+    prefix = order[:len(markers)]
+    check(prefix[:len(reused)] == reused
+          and markers == {folder / 'compiled' / (m + '.json') for m in prefix},
+          'invalid compiler prefix: ' + name)
+    new = prefix[len(reused):]
+    check((name == RETRIES[-1] or not new)
+          and set(folder.rglob('*.vo')) == {folder / (m + '.vo') for m in new},
+          'wrong new compiler outputs: ' + name)
+    for i, module in enumerate(prefix):
+        marker = driver_marker(folder, module)
+        check(('receipt' in marker) == (i >= len(reused)), 'wrong compiler origin: ' + module)
+        if i >= len(reused):
+            continue
+        path = Path(previous, 'compiled', module + '.json')
+        raw = (stage / path).read_bytes()
+        old = json.loads(raw)
+        ref = old.get('original_compile_receipt', old)
+        check(marker['origin_marker'] == {'path': str(BASE / path), 'sha256': digest(raw)}
+              and marker['original_compile_receipt'] == {k: ref[k] for k in ('receipt', 'receipt_sha256')}
+              and all(marker[k] == old[k] for k in ('source_sha256', 'object_sha256', 'dependencies')),
+              'different reused marker: ' + module)
+    print(name, len(prefix), 'of', len(order), 'in authenticated coqdep order,', len(new), 'new', flush=True)
+    return prefix
 
 
 def x64_evidence(stage):
@@ -230,7 +276,7 @@ def x64_evidence(stage):
             dst.write(data)
 
 
-def verify_inputs(stage, targets, snapshot=None, prefix=None):
+def verify_inputs(stage, targets, snapshot=None, prefixes=None):
     # Only .v and .vo can be missing from an archive. For an omitted file
     # use an exact-name, exact-hash data copy. Never synthesize controls.
     store, seen = {}, {}
@@ -264,7 +310,7 @@ def verify_inputs(stage, targets, snapshot=None, prefix=None):
     for name in targets:
         folder = stage / name
         plan = json.loads((folder / 'source-plan.json').read_bytes())['modules']
-        modules = prefix if name == DRIVER and prefix is not None else list(plan)
+        modules = (prefixes or {}).get(name, list(plan))
         for module in modules:
             row = plan[module]
             check(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', module), module)
@@ -309,12 +355,14 @@ def main():
     if args.continuation and args.group == 'main':
         specs.extend(continuation_main())
         targets.extend(MORE_MAIN)
+    if args.continuation and args.group == 'agua':
+        specs.extend(continuation_agua())
     names = {name for name, _, _, _ in specs}
     if args.group == 'agua':
         names.add('linux-x64artifact-v1')
         if args.continuation:
             names.add(DRIVER)
-            targets.append(DRIVER)
+            targets.extend([DRIVER, *RETRIES])
     if args.restore:
         for name in names:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
@@ -324,9 +372,15 @@ def main():
             unpack(stage, *spec)
         if args.group == 'agua':
             x64_evidence(stage)
-        prefix = restore_batches(stage) if DRIVER in targets else None
+        prefixes = {}
+        if DRIVER in targets:
+            prefixes[DRIVER] = restore_batches(stage)
+            previous = DRIVER
+            for name in RETRIES:
+                prefixes[name] = retry_prefix(stage, name, previous, prefixes[previous])
+                previous = name
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
-        verify_inputs(stage, targets, snapshot, prefix)
+        verify_inputs(stage, targets, snapshot, prefixes)
         if args.restore:
             for name in sorted(names):
                 destination = BASE / name

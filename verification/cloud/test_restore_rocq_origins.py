@@ -119,6 +119,7 @@ class TestRestore(unittest.TestCase):
         with patch.object(r, 'EV', Path(__file__).resolve().parent / 'evidence'):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
+            self.assertEqual(len(list(r.continuation_agua())), 3)
 
     def batch(self, start, item, *, extra=None, **changes):
         folder = self.root / r.DRIVER
@@ -192,6 +193,82 @@ class TestRestore(unittest.TestCase):
         self.batch(1, 'B', recursive_kernel_checked=True)
         with self.assertRaisesRegex(ValueError, 'invalid'):
             self.batches()
+
+    def retry(self, *, suffix=('B',), build=None):
+        parent, name = r.RETRIES
+        if build:
+            parent, name = r.DRIVER, build
+        for d in (parent, name):
+            (self.stage / d / 'compiled').mkdir(parents=True)
+        marker = dict(module='A', kind='compiled', proof_acceptance=False, full_port_complete=False,
+                      source_sha256='src', object_sha256='obj', dependencies={})
+        original = dict(receipt=str(r.BASE / r.DRIVER / 'evidence/receipt.json'), receipt_sha256='first')
+        parent_file = Path(parent, 'compiled/A.json')
+        ref = original if parent == r.DRIVER else dict(original_compile_receipt=original,
+                                                      kind='reused_successful_linux_compile')
+        (self.stage / parent_file).write_text(json.dumps(marker | ref))
+        origin = dict(path=str(r.BASE / parent_file), sha256=r.sha(self.stage / parent_file))
+        child = marker | dict(kind='reused_successful_linux_compile', origin_marker=origin,
+                              original_compile_receipt=original)
+        folder = self.stage / name
+        (folder / 'compiled/A.json').write_text(json.dumps(child))
+        for mod in suffix:
+            compiled = marker | dict(module=mod, receipt=str(r.BASE / name / 'evidence/receipt.json'))
+            (folder / 'compiled' / (mod + '.json')).write_text(json.dumps(compiled))
+            (folder / (mod + '.vo')).write_bytes(b'object')
+
+        def verify():
+            with patch.object(r, 'driver_order', return_value=(['A', 'B', 'C'], 'plan')):
+                return r.retry_prefix(self.stage, name, parent, ['A'])
+        return folder, verify
+
+    def test_partial_retry(self):
+        _, verify = self.retry()
+        self.assertEqual(verify(), ['A', 'B'])
+
+    def test_complete_retry(self):
+        _, verify = self.retry(suffix=('B', 'C'))
+        self.assertEqual(verify(), ['A', 'B', 'C'])
+
+    def test_copy_only_retry(self):
+        _, verify = self.retry(build=r.RETRIES[0], suffix=())
+        self.assertEqual(verify(), ['A'])
+
+    def test_copy_only_retry_cannot_compile(self):
+        _, verify = self.retry(build=r.RETRIES[0])
+        with self.assertRaisesRegex(ValueError, 'wrong new compiler outputs'):
+            verify()
+
+    def test_retry_gap(self):
+        _, verify = self.retry(suffix=('C',))
+        with self.assertRaisesRegex(ValueError, 'invalid compiler prefix'):
+            verify()
+
+    def test_retry_wrong_object_set(self):
+        folder, verify = self.retry()
+        (folder / 'B.vo').rename(folder / 'A.vo')
+        with self.assertRaisesRegex(ValueError, 'wrong new compiler outputs'):
+            verify()
+
+    def test_retry_mismatched_parent_or_original_receipt(self):
+        folder, verify = self.retry()
+        path = folder / 'compiled/A.json'
+        marker = json.loads(path.read_bytes())
+        for change in (dict(origin_marker=marker['origin_marker'] | {'sha256': 'other'}),
+                       dict(original_compile_receipt=marker['original_compile_receipt'] | {'receipt_sha256': 'other'}),
+                       dict(dependencies={'Other': {}}), dict(source_sha256='other'), dict(object_sha256='other')):
+            path.write_text(json.dumps(marker | change))
+            with self.assertRaisesRegex(ValueError, 'different reused marker'):
+                verify()
+
+    def test_retry_claims_copied_object_as_new(self):
+        folder, verify = self.retry()
+        path = folder / 'compiled/A.json'
+        marker = json.loads(path.read_bytes())
+        marker.pop('original_compile_receipt')
+        path.write_text(json.dumps(marker | dict(kind='compiled', receipt=str(r.BASE / folder.name / 'receipt.json'))))
+        with self.assertRaisesRegex(ValueError, 'wrong compiler origin'):
+            verify()
 
     def test_coqdep_order_is_bound_to_index_receipt_and_log(self):
         folder = self.stage / r.DRIVER
