@@ -206,9 +206,14 @@ Proof.
   { unfold natAt. rewrite <- (Nat.add_0_r (Z.to_nat (U d))).
     rewrite At by lia. cbn [Z.of_nat]. rewrite K. reflexivity. }
   unfold decVG. rewrite Tag, Kind.
+  pose proof (eq_trans (At 1%nat ltac:(lia)) (f_equal (@Some word) N)) as Read1.
+  pose proof (eq_trans (At 2%nat ltac:(lia)) (f_equal (@Some word) Q)) as Read2.
+  pose proof (eq_trans (At 3%nat ltac:(lia)) (f_equal (@Some word) L)) as Read3.
+  pose proof (eq_trans (At 4%nat ltac:(lia)) (f_equal (@Some word) T)) as Read4.
+  pose proof (eq_trans (At 5%nat ltac:(lia)) (f_equal (@Some word) X)) as Read5.
   unfold decCV, hlist, natAt, handleAt.
-  repeat rewrite <- Nat.add_assoc. repeat rewrite At by lia.
-  cbn [Z.of_nat Nat.add]. rewrite N, Q, L, T, X. cbn [option_map].
+  repeat rewrite <- Nat.add_assoc. cbn [Nat.add].
+  rewrite Read1, Read2, Read3, Read4, Read5. cbn [option_map].
   rewrite (proj2 (Z.ltb_lt _ _) NameFit), Slice,
     (proj2 (Z.ltb_lt _ _) TypeFit), (proj2 (Z.ltb_lt _ _) Fit). reflexivity.
 Qed.

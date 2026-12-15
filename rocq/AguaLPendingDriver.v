@@ -64,7 +64,8 @@ Proof.
         rewrite (forwarded _ _ _ _ Hand) in Run.
         destruct (proj1 (phaseB_iff m n values final (proj1 Count)) Run) as [Value Call].
         right. exists m,n. exact (conj Hand (conj Call Value)).
-    + unfold phases in Run. rewrite First in Run. discriminate.
+    + unfold phases in Run. rewrite First in Run.
+      cbn [DriverResult] in Run. discriminate Run.
   - intros [[First Rejected]|(m & n & Hand & Call & Accepted)].
     + subst values. unfold phases. rewrite First. cbn [DriverResult hd]. rewrite one_low. reflexivity.
     + rewrite (forwarded _ _ _ _ Hand).

@@ -30,3 +30,22 @@ python3 -B inspect_x64_print_guard.py --elf "$X64_CHECKER_ELF"
 
 These are static comparisons. Compilation and recursive checking remain
 pending. `full_port_complete=false`.
+
+## Timed diagnostic
+
+The [origin inspection](check-origins.log) verified 1,970 prior
+compiles and two new ones. AguaLPendingSome took 1.85 seconds and
+AguaLPendingSomeFrame 3.29 seconds. The earlier load equality issue
+in AguaLEnvPromoteVg was resolved. A later field rewrite failed at
+line 211. One dependent was blocked.
+
+The last completed command in AguaLPendingDriver was the rewrite
+at offsets 3118–3139, immediately before an unqualified
+`discriminate`. The [operator stop](timed-stop.json) verified the
+single worker's process identity and sent SIGTERM after 62.93
+seconds to avoid spending the remaining four minutes on that step.
+The runner recorded exit -15 after 63.14 seconds. The stop record
+and final receipt agree on the log digest. This was a manual stop,
+distinct from the wall limit in v5. The [build](build.tar.gz) and
+[new objects](new-compiler-outputs.tar.gz) retain their SHA-256
+sidecars. No kernel audit ran.
