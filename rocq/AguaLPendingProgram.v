@@ -47,8 +47,8 @@ Qed.
 Lemma destination_other d s a :
   destination d = true -> evalWarr d s = Ok a -> arr a <> 1%nat.
 Proof.
-  destruct d as [n|n e]; cbn [destination other evalWarr];
-    rewrite negb_true_iff, Nat.eqb_neq; intros Diff Run.
+  destruct d as [n|n e]; cbn [destination evalWarr];
+    unfold other; rewrite negb_true_iff, Nat.eqb_neq; intros Diff Run.
   - injection Run as Eq. subst a. exact Diff.
   - destruct (bind_ok Run) as [v [_ Result]]. injection Result as Eq. subst a. exact Diff.
 Qed.
