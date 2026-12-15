@@ -82,3 +82,11 @@ export X64_CHECKER_GROUPS="$base/checker-byte-groups-v1"
 export X64_CHECKER_LAYOUT="$base/x64-whole-layout-v1"
 python3 -B -m unittest -v test_rocq_incremental.py test_checker_*.py test_x64_*.py
 ```
+
+The [fourth archive](compiled-1201-1235.json) contains the next 35 new
+compiles. Through [module 1,235](through-1235.log), all 57 code batches
+compiled. This brings the count to 539 new and 696 reused. Later checks
+include combining the code, checking the inlining transformation, and
+joining the linked image to the sequential driver. The separate
+[pending dispatch plan](../agua-pending-dispatch-v1/README.md) builds
+on that result.
