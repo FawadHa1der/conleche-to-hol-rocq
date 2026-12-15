@@ -31,3 +31,28 @@ completion require separate review.
 
 Run the fixture tests without executing proof tools with
 `python3 -B verification/cloud/test_rocq_incremental.py -v`.
+
+## Draft dispatch and preparation proofs
+
+[AguaLDriverPhases](../../rocq/AguaLDriverPhases.v) specializes the two
+original calls to check_a and check_b, removing one unit of dispatch
+fuel from each. The second call uses the first heap via seqMem and
+the high-bit marker minus 2^63. The proposed equivalences keep the
+nondecline test and exclude OutOfFuel on the error branch. They retain
+the direct acceptance case in the pinned driver's definition. Ruling
+out a direct ACCEPT from the phase A implementation needs a separate
+bound on the pending count.
+
+[AguaLDriverPreparedPins](../../rocq/AguaLDriverPreparedPins.v) uses
+the successful first phase to recover the parsed records, prepared
+declarations and the remaining program. That argument also applies to
+phase B errors. It makes no such assertion for an early phase A failure.
+The witness still leaves the subsequent pin installation, fold and
+pending work to be interpreted.
+
+These two files await compilation. The source dependency search found
+1,323 modules for the phase proof and 5,082 for the preparation proof
+including the phase proof. Only a coqdep-confirmed build and recursive
+check can count as a kernel result. The existing agua-elf profile is
+scoped to AguaLELFChecker. Neither draft establishes the full upstream
+verdict correspondence.
