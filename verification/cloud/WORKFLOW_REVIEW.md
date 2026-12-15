@@ -191,6 +191,23 @@ No extra review layers are needed for an ordinary checkpoint. The serial
 proof limit, fixed inputs, complete failure records, and final recursive
 audits remain part of the project's verification requirements.
 
+### Compiler time and assumption reports
+
+The [114 batch logs](evidence/agua-loaded-elf-driver-v4/batch-timing.log)
+have 3,638 reports of closure under the global context. The commands
+took 2,666.84 seconds. Rocq's auxiliary files attribute 717.49 seconds
+to building proofs and 338.23 to checking them, out of 2,647.80 seconds
+of compiler time. The remaining 1,592.09 seconds includes imports,
+conversion, assumption reporting and writing outputs. The measurements
+cannot isolate the cost of printing.
+
+For new work, put focused assumption queries on the claims being
+reported. The [promotion plan](evidence/agua-pending-promoted-v1/README.md)
+retains a query on the joined theorem. Keep existing evidence and
+source pins intact. For proof credit the independent recursive audit
+must still cover every target, all dependencies and all four assumption
+categories.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
