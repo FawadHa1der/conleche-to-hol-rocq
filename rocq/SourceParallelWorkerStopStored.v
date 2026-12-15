@@ -54,7 +54,7 @@ Lemma main_step s actor after :
  actor=0 -> Allocated s -> Allocated after.
 Proof.
  intro Run. destruct Run; intros Zero [Free Has];
-   try solve [congruence].
+   try solve [rewrite Zero,Free in H;discriminate].
  - split;[exact Free|intros i Absurd;contradiction].
  - rewrite H in Has. split.
    + cbn [W.workers]. rewrite W.put_other;[exact Free|discriminate].
@@ -80,10 +80,8 @@ Lemma refined_wait s actor after birth :
  R.Step s actor after ->
  R.tasks s actor=Some (R.embedded_task (waiting birth)) -> False.
 Proof.
- intro Run. destruct Run; intro Waiting; try discriminate;
-   try (unfold waiting,R.embedded_task in Waiting;cbn [W.origin W.workerPC] in Waiting;congruence).
- - rewrite Waiting in H. injection H as Eq. subst t. exact H0.
- - rewrite Waiting in H. injection H as Eq. subst t. exact H0.
+ intro Run. destruct Run; intro Waiting; rewrite Waiting in H;
+   try discriminate; injection H as Eq; subst t;exact H0.
 Qed.
 
 Lemma stopped_wait s actor after i birth :
@@ -119,6 +117,9 @@ Definition Finish (start stopped:C.State W.Value) (old:W.State) tStart written m
  exists prefix table ticks reference after,
  steps (SP.initial start [] MS.emptyDrain) prefix
    (SP.atEntry (SP.entry tStart handles start (W.origins old) written)) /\
+ (exists writes,SP.own prefix=SP.Nanos tStart::
+   SP.created sharedId noMark handles++
+   [SP.SpawnLoopEnded;SP.DrainStored handles writes;SP.CountersAllocated]) /\
  SS.drainRef mid=written /\
  G.Call MS.Drain unit 0 written ticks reference (Dn.drain handles) /\
  length ticks<=3 /\
@@ -194,7 +195,10 @@ Proof.
  destruct (all_main _ _ _ Claims Main Fresh) as [_ Workers].
  rewrite Phase in Workers.
  destruct (kept _ _ _ Run) as [Reference Tasks].
- eexists. exists table,ticks,reference,after. split;[exact Calls|split;[exact Reference|]].
+ eexists. exists table,ticks,reference,after. split;[exact Calls|split].
+ { exact (SP.ready_order mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
+     start [] MS.emptyDrain _ entry ltac:(constructor) Calls). }
+ split;[exact Reference|].
  split;[exact Read|split;[exact Short|split;[exact Created|split]]].
  - intros i At. split;[|exact (Has i At)].
    apply Tasks. change (option_map R.embedded_task (W.workers old (Datatypes.S i))=
