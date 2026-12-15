@@ -64,13 +64,14 @@ The [combined driver build](cloud/evidence/agua-loaded-elf-driver-v4/README.md)
 stopped at module 1,324 of 1,333. The first 1,323 results passed
 [receipt checks](cloud/evidence/agua-loaded-elf-driver-v4/check-origins.log),
 including all 57 code batches, all 57 inlining batches, the global link
-and the loaded driver. The source verdict proof reached the 300-second
-compiler limit. The [revised plan](cloud/evidence/agua-loaded-elf-driver-v5/README.md)
-uses the forward implication directly. The [promotion proof](cloud/evidence/agua-pending-promoted-v1/README.md)
+and the loaded driver. The [second attempt](cloud/evidence/agua-loaded-elf-driver-v5/README.md)
+also exhausted 300 seconds. The [new proof](cloud/evidence/agua-loaded-elf-driver-v6/README.md)
+handles a general reply first. The original verdict theorem compiled
+in 3.16 seconds, followed by the numeric execution theorem. The [promotion proof](cloud/evidence/agua-pending-promoted-v2/README.md)
 addresses the actual pointer queued by the installation branch, under
-explicit handle and pool requirements. The [installation plan](cloud/evidence/agua-elf-installation-v1/README.md)
+explicit handle and pool requirements. The [installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
-execution witness. Refresh both later plans after the driver repair.
+execution witness. Both plans use the new verdict proof.
 The recursive audit of the combined driver remains open.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)

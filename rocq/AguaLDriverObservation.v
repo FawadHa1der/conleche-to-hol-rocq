@@ -49,6 +49,32 @@ Proof.
     exact (checker_driver_result_accepts input pins vs m Run Accept).
 Qed.
 
+Lemma reply_accepts r d expected :
+  SourceReply r d ->
+  ((regs d RDX = W 0 /\ regs d RAX = expected) <->
+   (regs d RDX <> W 1 /\
+    exists vs m, r = AguaL.Ok (vs,m) /\ hd (W 0) vs = expected)).
+Proof.
+  intro Reply. split.
+  - intros [Status Word]. split; [rewrite Status; exact (proj1 driver_status_distinct)|].
+    destruct Reply as [Decline|[[Ok (vs & m & Run & Head)]|[Err _]]].
+    + exfalso. exact (proj1 driver_status_distinct (eq_trans (eq_sym Status) Decline)).
+    + exists vs,m. exact (conj Run (eq_trans (eq_sym Head) Word)).
+    + exfalso. exact (proj2 driver_status_distinct (eq_trans (eq_sym Status) Err)).
+  - intros [Active (vs & m & Run & Head)].
+    destruct Reply as [Decline|[[Status (ws & u & Result & Word)]|[_ [e [Error _]]]]].
+    + contradiction.
+    + rewrite Run in Result. injection Result as Same _. subst ws.
+      exact (conj Status (eq_trans Word Head)).
+    + rewrite Run in Error. discriminate.
+Qed.
+
+Lemma reply_equivalence r d expected P :
+  (P <-> exists vs m, r = AguaL.Ok (vs,m) /\ hd (W 0) vs = expected) ->
+  SourceReply r d ->
+  ((regs d RDX = W 0 /\ regs d RAX = expected) <-> (regs d RDX <> W 1 /\ P)).
+Proof. intros E Reply. rewrite E. exact (reply_accepts r d expected Reply). Qed.
+
 Definition SourceVerdict input pins d :=
   SourceReply (checkerDriverResult input pins) d /\
   ((regs d RDX = W 0 /\ regs d RAX = checkerAccept) <->
@@ -66,18 +92,9 @@ Proof.
     (seqLayout checkerTable base 240 241 242 132) (checkerDriverFirst input pins))))%nat).
   { apply driver_layout_cases; exact checker_driver_result_count. }
   pose proof (source_reply _ _ _ Count (returned_outcome (proj2 Return))) as Reply.
-  split; [exact Reply|]. split.
-  - intros [Status Accept]. split.
-    + rewrite Status. exact (proj1 driver_status_distinct).
-    + exact (checker_driver_acceptance_observation _ _ _ _ _ _ _ _ _ Return Status Accept).
-  - intros [Active Accepted].
-    destruct (proj1 (source_acceptance_result input pins) Accepted)
-      as (vs & m & Run & Head).
-    destruct Reply as [Decline|[[Status (ws & u & Result & Word)]|[_ [e [Error _]]]]].
-    + contradiction.
-    + rewrite Run in Result. injection Result as Same _. subst ws.
-      split; [exact Status|now rewrite Word].
-    + rewrite Run in Error. discriminate.
+  split; [exact Reply|].
+  exact (reply_equivalence (checkerDriverResult input pins) (machine s) checkerAccept
+    (CheckerDriverSourceAccepts input pins) (source_acceptance_result input pins) Reply).
 Qed.
 
 End AguaLDriverObservation.
