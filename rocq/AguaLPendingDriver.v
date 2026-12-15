@@ -13,15 +13,24 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingDriver.
 
+(** Keep the interpreter and its unary fuel abstract while specializing
+    the phase A result. Only the wrapper needs to unfold here. *)
+Local Opaque abiFuelM AguaL.run.
+
 Lemma classified input pins values m :
   phaseA input pins = AguaL.Ok (values,m) ->
   values = [W 1] \/ (Installed abiFuelM m /\ exists n, pending m n /\ values = [marker n]).
-Proof. unfold phaseA. apply phase_a. Qed.
+Proof.
+  unfold phaseA. exact (phase_a input pins 8%nat (W 3) abiFuelM [W 0] values m).
+Qed.
 
 Lemma one_low : (U (W 1) <? halfModulus) = true.
-Proof. reflexivity. Qed.
+Proof. rewrite U_W. reflexivity. Qed.
 Lemma reject_distinct : W 1 <> checkerAccept.
-Proof. intro Same. apply (f_equal U) in Same. change (1 = 71757147230292) in Same. discriminate. Qed.
+Proof.
+  intro Same. apply (f_equal U) in Same.
+  unfold checkerAccept in Same. rewrite !U_W in Same. discriminate.
+Qed.
 Local Opaque phaseA phaseB checkerAccept U W marker.
 
 Definition Handoff input pins m n :=
@@ -33,7 +42,7 @@ Lemma forwarded input pins m n :
 Proof.
   intros [First [_ [_ Small]]]. destruct (marker_spec n Small) as [Value Count].
   assert (High : (U (marker n) <? halfModulus) = false).
-  { apply Z.ltb_ge. rewrite Value. pose proof (U_range n). lia. }
+  { apply Z.ltb_ge. rewrite Value. clear - n. pose proof (U_range n). lia. }
   unfold phases. rewrite First. cbn [DriverResult hd]. rewrite High, Count. reflexivity.
 Qed.
 
@@ -53,13 +62,14 @@ Proof.
         left. exact (conj eq_refl eq_refl).
       * subst vs. assert (Hand : Handoff input pins m n) by exact (conj First (conj InstalledA Count)).
         rewrite (forwarded _ _ _ _ Hand) in Run.
-        destruct (proj1 (phaseB_iff _ _ _ _ (proj1 Count)) Run) as [Value Call].
+        destruct (proj1 (phaseB_iff m n values final (proj1 Count)) Run) as [Value Call].
         right. exists m,n. exact (conj Hand (conj Call Value)).
     + unfold phases in Run. rewrite First in Run. discriminate.
   - intros [[First Rejected]|(m & n & Hand & Call & Accepted)].
     + subst values. unfold phases. rewrite First. cbn [DriverResult hd]. rewrite one_low. reflexivity.
-    + rewrite (forwarded _ _ _ _ Hand). apply (proj2 (phaseB_iff _ _ _ _ (proj1 (proj2 (proj2 Hand))))).
-      exact (conj Accepted Call).
+    + rewrite (forwarded _ _ _ _ Hand).
+      exact (proj2 (phaseB_iff m n values final (proj1 (proj2 (proj2 Hand))))
+        (conj Accepted Call)).
 Qed.
 
 Definition CompletedPending input pins :=
@@ -68,13 +78,16 @@ Definition CompletedPending input pins :=
 Theorem source_accept input pins :
   CheckerDriverSourceAccepts input pins <-> CompletedPending input pins.
 Proof.
-  rewrite checker_phases_accept. split.
-  - intros (values & final & Run & Head). apply completed in Run.
-    destruct Run as [[_ Reject]|(m & n & Hand & Call & _)].
+  split.
+  - intro Accepted. destruct (proj1 (checker_phases_accept input pins) Accepted)
+      as (values & final & Run & Head).
+    destruct (proj1 (completed input pins values final) Run) as [[_ Reject]|(m & n & Hand & Call & _)].
     + subst values. exact (False_rect _ (reject_distinct Head)).
     + exists m,n,final. exact (conj Hand Call).
-  - intros (m & n & final & Hand & Call). exists [checkerAccept],final. split; [|reflexivity].
-    apply completed. right. exists m,n. exact (conj Hand (conj Call eq_refl)).
+  - intros (m & n & final & Hand & Call).
+    apply (proj2 (checker_phases_accept input pins)).
+    exists [checkerAccept],final. split; [|reflexivity].
+    apply (proj2 (completed input pins [checkerAccept] final)). right. exists m,n. exact (conj Hand (conj Call eq_refl)).
 Qed.
 
 Theorem register_accept bias base size ip pp sp input pins initial target s :
@@ -82,7 +95,12 @@ Theorem register_accept bias base size ip pp sp input pins initial target s :
   ((regs (machine s) RDX = W 0 /\ regs (machine s) RAX = checkerAccept) <->
    (regs (machine s) RDX <> W 1 /\ CompletedPending input pins)).
 Proof.
-  intro Return. rewrite <- source_accept. exact (proj2 (proj2 (proj2 Return))).
+  intro Return. pose proof (proj2 (proj2 (proj2 Return))) as Registers.
+  split.
+  - intro Accepted. destruct (proj1 Registers Accepted) as [Active Source].
+    exact (conj Active (proj1 (source_accept input pins) Source)).
+  - intros [Active Pending]. exact (proj2 Registers
+      (conj Active (proj2 (source_accept input pins) Pending))).
 Qed.
 End AguaLPendingDriver.
 Print Assumptions AguaLPendingDriver.completed.

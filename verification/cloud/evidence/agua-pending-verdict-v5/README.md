@@ -20,3 +20,19 @@ the remaining C code or connect each outcome to ConRon.
 
 Use diagnostic compilation before the full recursive audit.
 `full_port_complete=false`.
+
+## Partial compile
+
+The [driver](driver.log) reached module 1,975. The
+[origin check](check-origins.log) verified 1,949 reused and 21 new
+successful compiles across 23,267 files. AguaLEnvPromoteVg tried to
+supply the original load equalities after case analysis had rewritten
+the goal. AguaLPendingSome split the comparison before unfolding the
+right-hand state. Two dependents were blocked.
+
+AguaLPendingDriver stopped at the 300-second cap after 300.08 seconds
+with sampled peak RSS of 1,089,720,320 bytes. Its empty compiler log
+does not identify which tactic was running. The final 33 modules were
+unattempted. The [build](build.tar.gz) retains the requests, logs and
+stop receipt. The [new objects](new-compiler-outputs.tar.gz) have
+separate checksums for reuse. This run did not enter the kernel audit.

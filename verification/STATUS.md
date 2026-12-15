@@ -79,7 +79,10 @@ compiled all 1,040 modules and the [main CALL build](cloud/evidence/x64-main-cal
 compiled 423, including the embedded ELF pin layout. Both still need
 recursive checking. The [combined plan](cloud/evidence/agua-pending-verdict-v5/README.md)
 adds preservation and execution of the two register moves following
-the return from the checker. The broader
+the return from the checker. Of 2,008 modules, 1,970 compiled before
+two proof errors and a timeout stopped the run. The [extended plan](cloud/evidence/agua-pending-verdict-v6/README.md)
+reaches the accept branch in print_verdict. The 47 instruction bytes
+after return match the ELF. Proof checking remains open. The broader
 [installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
 execution witness. The full checker correspondence remains open.

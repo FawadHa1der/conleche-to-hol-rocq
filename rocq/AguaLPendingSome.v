@@ -33,8 +33,9 @@ Lemma prefix p k m i v next nt g :
   step p k (body AguaCheckerSourceFn0863) (State m (localsInit [i;v;next;nt;g])) =
   step p k suffix (afterGrowth m i v next nt g).
 Proof.
+  unfold afterGrowth.
   cbn [AguaCheckerSourceFn0863 body step bind evalC evalE evalCmp evalBin
-       afterGrowth locals setLoc Nat.eqb localsInit nth].
+       locals setLoc Nat.eqb localsInit nth].
   destruct (U v <=? U next); reflexivity.
 Qed.
 

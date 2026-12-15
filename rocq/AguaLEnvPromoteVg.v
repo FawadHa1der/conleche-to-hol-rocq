@@ -63,7 +63,7 @@ Proof.
     cbn [bind] in Body; [|discriminate].
   injection Body as Signal StateEq. subst sig u values.
   unfold tagAt, valueAt. rewrite (front_id_ld64 _ _ _ _ Tag), (front_id_ld64 _ _ _ _ Value).
-  split; [reflexivity|]. split; [exact (f_equal heap Last)|]. exact (conj Tag Value).
+  split; [reflexivity|]. split; [exact (f_equal heap Last)|]. split; reflexivity.
 Qed.
 
 Lemma write fuel d k nm q l ty x m values final :
