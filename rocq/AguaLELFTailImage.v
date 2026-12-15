@@ -121,6 +121,7 @@ Proof.
 Qed.
 
 End AguaLELFTailImage.
-Print Assumptions AguaLELFTailImage.loaded_save.
-Print Assumptions AguaLELFTailImage.tail_slice.
-Print Assumptions AguaLELFTailImage.loaded_continuation.
+Print Assumptions
+  AguaLELFTailImage.loaded_save
+  AguaLELFTailImage.tail_slice
+  AguaLELFTailImage.loaded_continuation.

@@ -392,8 +392,9 @@ Proof.
 Qed.
 
 End AguaLELFVerdict.
-Print Assumptions AguaLELFVerdict.main_guard_status.
-Print Assumptions AguaLELFVerdict.main_tail_status.
-Print Assumptions AguaLELFVerdict.bytes_verdict.
-Print Assumptions AguaLELFVerdict.bytes_status.
-Print Assumptions AguaLELFVerdict.main_call_status.
+Print Assumptions
+  AguaLELFVerdict.main_guard_status
+  AguaLELFVerdict.main_tail_status
+  AguaLELFVerdict.bytes_verdict
+  AguaLELFVerdict.bytes_status
+  AguaLELFVerdict.main_call_status.

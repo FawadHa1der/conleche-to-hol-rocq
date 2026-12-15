@@ -65,7 +65,7 @@ Proof.
     destruct (phaseA input pins) as [[vs m]|err] eqn:First.
     + destruct (classified _ _ _ _ First) as [Rejected|[Inst (n & Count & Word)]].
       * subst vs. unfold phases in Run. rewrite First in Run. cbn [DriverResult hd] in Run.
-        rewrite one_low in Run. discriminate.
+        rewrite one_low in Run. discriminate Run.
       * subst vs. assert (Hand : Handoff input pins m n)
           by exact (conj First (conj Inst Count)).
         rewrite (forwarded _ _ _ _ Hand) in Run. right. exists m,n.
@@ -126,5 +126,6 @@ Proof.
 Qed.
 
 End AguaLPendingFailure.
-Print Assumptions AguaLPendingFailure.abort_iff.
-Print Assumptions AguaLPendingFailure.return_tagged.
+Print Assumptions
+  AguaLPendingFailure.abort_iff
+  AguaLPendingFailure.return_tagged.

@@ -60,7 +60,8 @@ Proof.
   intro Fit. specialize (Decode Fit). split; [rewrite Frame; exact Decode|].
   split.
   - exact (Append queue (group old c x ws) Related Grow Decode More).
-  - rewrite Final. eapply decVG_ext; [exact More|]. rewrite Frame. exact Decode.
+  - rewrite Final. eapply (decVG_ext (erecP (heap copyStart))); [exact More|].
+    rewrite Frame. exact Decode.
 Qed.
 
 End AguaLPendingPromoted.

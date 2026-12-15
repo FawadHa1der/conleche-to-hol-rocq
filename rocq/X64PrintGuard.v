@@ -262,5 +262,6 @@ Proof.
 Qed.
 
 End X64PrintGuard.
-Print Assumptions X64PrintGuard.print_guard.
-Print Assumptions X64PrintGuard.selects_accept.
+Print Assumptions
+  X64PrintGuard.print_guard
+  X64PrintGuard.selects_accept.

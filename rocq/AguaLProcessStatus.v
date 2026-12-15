@@ -202,5 +202,6 @@ Proof.
 Qed.
 
 End AguaLProcessStatus.
-Print Assumptions AguaLProcessStatus.exact_status.
-Print Assumptions AguaLProcessStatus.recover.
+Print Assumptions
+  AguaLProcessStatus.exact_status
+  AguaLProcessStatus.recover.

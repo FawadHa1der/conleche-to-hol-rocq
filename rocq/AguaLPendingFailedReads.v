@@ -115,5 +115,6 @@ Proof.
 Qed.
 
 End AguaLPendingFailedReads.
-Print Assumptions AguaLPendingFailedReads.failed_reads.
-Print Assumptions AguaLPendingFailedReads.process_origin.
+Print Assumptions
+  AguaLPendingFailedReads.failed_reads
+  AguaLPendingFailedReads.process_origin.

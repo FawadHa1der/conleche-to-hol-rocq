@@ -84,5 +84,6 @@ Proof.
 Qed.
 
 End AguaLELFGuardImage.
-Print Assumptions AguaLELFGuardImage.guard_slice.
-Print Assumptions AguaLELFGuardImage.loaded_guard.
+Print Assumptions
+  AguaLELFGuardImage.guard_slice
+  AguaLELFGuardImage.loaded_guard.
