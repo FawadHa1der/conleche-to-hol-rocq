@@ -57,6 +57,8 @@ Lemma reattach before after current now label text :
  Report.Call 0 now label current (Live.attached W.Value current (live after)) text.
 Proof.
  intros Same (previous & visits & At & Run & Frame & Returned).
+ change (C.live SourceParallelRuntimeMixedLive.Value current =
+         C.live SourceParallelRuntimeMixedLive.Value before) in Same.
  exists previous,visits. split; [rewrite Same;exact At|split].
  - unfold SourceParallelRuntimeMachine.entered,Report.count.
    cbn [C.live]. rewrite Same. exact Run.

@@ -128,7 +128,10 @@ Proof.
        scheduler) key=Some after).
      unfold SourceSchedulerQueueActorPacketOrigin.records. rewrite Changed.
      eapply SourceInstallPublicationArray.same. exact At.
-   + split; [reflexivity|split; [reflexivity|split]].
+   + split; [|split; [reflexivity|split]].
+     * unfold after, SourceInstallPublicationControl.observed.
+       destruct event as [|w v|w old answer new|w old new]; try reflexivity.
+       destruct answer; reflexivity.
      * apply SourcePromisePublishFootprint.recorded. exact Stable.
      * apply changed with (next:=after). exact Changed.
 Qed.

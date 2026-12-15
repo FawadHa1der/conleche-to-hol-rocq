@@ -22,3 +22,9 @@ The model covers a single schedule. The first worker remains paused
 at CursorSelected. The proof does not establish task joins, termination
 of all workers, or equivalence to the native runtime. Compilation and
 recursive kernel checking remain open. `full_port_complete=false`.
+
+The [launch](launch-tool-return.json) authenticated and copied 1,742
+objects before the first new compile. The runner refused admission
+because measured headroom of 18,657,292,288 bytes was below 19 GiB.
+The [build archive](build.tar.gz) retains this refusal. The
+[next run](../main-stop-race-v2/README.md) uses the same limits.
