@@ -137,8 +137,10 @@ The 1,743-module extension retains actual acquisition calls and reaches
 shutdown on successful quiet and exceptional paths under explicit
 premises. The [first reachable failure](cloud/evidence/main-stop-reachable-v1/README.md)
 compiled from initialization through a report failure while Main runs
-before the workers. Kernel checking remains pending. Next, construct a
-successful installation schedule and handle other mutex owners.
+before the workers. The [extended plan](cloud/evidence/main-stop-race-v1/README.md)
+includes the quiet installation loop and a two-worker stop schedule
+where a worker holds the idle lock. Compilation and kernel checking
+of that extension remain pending.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](cloud/WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
