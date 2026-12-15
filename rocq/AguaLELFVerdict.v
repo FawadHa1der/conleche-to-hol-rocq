@@ -7,12 +7,12 @@ From ConLeche Require Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent
   AguaL AguaLNumericChecker AguaLCheckerABIResult AguaLDriverPhases AguaLDriverPhaseHeap
   AguaLBufferCall AguaLELFChecker AguaCheckerDriverAcceptance
   AguaLPendingPhaseB AguaLPendingDriver AguaLELFPending AguaLPendingChecks
-  AguaLDriverErrorObservation AguaLDriverAbortClass AguaLPendingFailure.
+  AguaLDriverErrorObservation AguaLAbortClass AguaLDriverAbortClass AguaLPendingFailure.
 Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent
   X64ExecutionBound X64NumericExecution AguaLPhysicalMemory AguaLCheckerImage
   AguaLNumericChecker AguaLCheckerABIResult AguaLBufferCall AguaLELFChecker
   AguaLDriverPhaseHeap AguaLPendingPhaseB AguaLPendingDriver AguaLELFPending
-  AguaLPendingChecks AguaLDriverErrorObservation AguaLDriverAbortClass AguaLPendingFailure.
+  AguaLPendingChecks AguaLDriverErrorObservation AguaLAbortClass AguaLDriverAbortClass AguaLPendingFailure.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLELFVerdict.

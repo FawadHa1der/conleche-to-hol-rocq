@@ -3,14 +3,13 @@
     closedNV because lookup failure itself has class zero. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL AguaLAbortSites AguaLStatementContract
-  AguaLDriverErrorObservation AguaLCheckerVerdictData AguaCheckerSourceProgram.
-Import X64Words AguaLAbortSites AguaLStatementContract AguaLDriverErrorObservation.
+  AguaLAbortClass AguaLCheckerVerdictData AguaCheckerSourceProgram.
+Import X64Words AguaLAbortSites AguaLStatementContract AguaLAbortClass.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLNoVerdict.
 
-Definition cls e := checker_error_tag (errorCode e).
-Definition zero code := X64Words.eqb (checker_error_tag code) (W 0).
+Definition zero code := X64Words.eqb (classBits code) (W 0).
 Definition contains (fs : list string) f := existsb (String.eqb f) fs.
 Definition noV fs := checkedSites zero (contains fs).
 Definition closedNV p fs := forallb (fun f =>

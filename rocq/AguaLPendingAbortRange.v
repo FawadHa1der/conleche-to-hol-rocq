@@ -4,17 +4,17 @@
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Arith.PeanoNat
   Arith.Wf_nat micromega.Lia.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage
-  AguaLArenaHandleBitOps AguaLFrontSourceLinePhysical AguaLDriverErrorObservation
+  AguaLArenaHandleBitOps AguaLFrontSourceLinePhysical AguaLAbortClass
   AguaLPendingRange AguaCheckerSourceProgram AguaCheckerSourcePart007.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLStage
-  AguaLArenaHandleBitOps AguaLFrontSourceLinePhysical AguaLDriverErrorObservation
+  AguaLArenaHandleBitOps AguaLFrontSourceLinePhysical AguaLAbortClass
   AguaLPendingRange.
 Open Scope string_scope.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingAbortRange.
 
-Lemma nonzero code : checker_error_tag code <> W 0 -> code <> W 0.
+Lemma nonzero code : classBits code <> W 0 -> code <> W 0.
 Proof. intros Tag Zero. subst code. apply Tag. vm_compute. reflexivity. Qed.
 
 Lemma abort_body p interpreter name fd args s code :
@@ -153,7 +153,7 @@ Proof.
 Qed.
 
 Theorem complete fuel count tag s code :
-  checker_error_tag code <> W 0 ->
+  classBits code <> W 0 ->
   invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
     "check_pending_go" [W 0;count;tag] s = Error (Aborted code) ->
   exists i k at_failure,

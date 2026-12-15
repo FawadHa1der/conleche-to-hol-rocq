@@ -3,9 +3,9 @@
     and the group pointer second, from the heap after scratch_enter. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage
-  AguaLDriverErrorObservation AguaLCheckerVerdictData AguaLNoVerdict
+  AguaLAbortClass AguaLCheckerVerdictData AguaLNoVerdict
   AguaLPendingItem AguaLPendingAbortRange AguaCheckerSourceProgram AguaCheckerSourcePart007.
-Import ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLDriverErrorObservation
+Import ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLAbortClass
   AguaLPendingItem AguaLPendingAbortRange.
 Open Scope string_scope.
 Open Scope Z_scope.
@@ -23,7 +23,7 @@ Local Opaque AguaCheckerSourceProgram nvFns.
 Lemma scratch_error k f s code :
   f = "scratch_enter" \/ f = "scratch_drop" ->
   invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k)
-    f [] s = Error (Aborted code) -> checker_error_tag code = W 0.
+    f [] s = Error (Aborted code) -> classBits code = W 0.
 Proof.
   intros Scratch Call.
   exact (AguaLNoVerdict.invoke_nv AguaCheckerSourceProgram nvFns k f [] s _
@@ -50,7 +50,7 @@ Definition FailedGroup fuel index tag initial code :=
 
 Local Opaque U W add mul ld64.
 Theorem check_failure fuel index tag start code :
-  checker_error_tag code <> W 0 ->
+  classBits code <> W 0 ->
   invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
     "check_pending" [index;tag] start = Error (Aborted code) ->
   FailedGroup fuel index tag (heap start) code.

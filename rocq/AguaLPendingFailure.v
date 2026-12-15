@@ -3,11 +3,11 @@
     preceding successful iteration come from one execution. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import X64Words X64 AguaL AguaLAbiLayout AguaLAbiSequential
-  AguaLDriverSource AguaLDriverErrorObservation AguaLDriverPhases AguaLDriverAbortClass
+  AguaLDriverSource AguaLDriverErrorObservation AguaLDriverPhases AguaLAbortClass AguaLDriverAbortClass
   AguaLPendingMarker AguaLPendingPhaseB AguaLPendingDriver AguaLPendingRange
   AguaLPendingAbortRange AguaLPendingAbortItem AguaCheckerSourceProgram AguaLNumericChecker.
 Import ListNotations X64Words X64 AguaLAbiLayout AguaLDriverSource AguaLDriverErrorObservation
-  AguaLDriverPhases AguaLDriverAbortClass AguaLPendingMarker AguaLPendingPhaseB
+  AguaLDriverPhases AguaLAbortClass AguaLDriverAbortClass AguaLPendingMarker AguaLPendingPhaseB
   AguaLPendingDriver AguaLPendingRange AguaLNumericChecker.
 Open Scope string_scope.
 Open Scope Z_scope.
@@ -107,7 +107,8 @@ Proof.
   destruct (proj1 (abort_iff _ _ _) Run)
     as [First|(m & n & Hand & fuel & header & Fuel & Read & Call)].
   - left. exact First.
-  - right. destruct (AguaLPendingAbortRange.complete _ _ _ _ _ Nonzero Call)
+  - right. rewrite <- same_class in Nonzero.
+    destruct (AguaLPendingAbortRange.complete _ _ _ _ _ Nonzero Call)
       as (i & k & start & Inside & Guard & Depth & Prior & Failure).
     pose proof (AguaLPendingAbortItem.check_failure _ _ _ _ _ Nonzero Failure) as Group.
     exists m,n,fuel,header,i,k,start.
