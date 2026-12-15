@@ -217,7 +217,36 @@ INDEXED = {
     'Source_indexed_lookup_v2': [(12, 120)],
     'Source_indexed_class_readers': [(14, 91)],
 }
+# Additional row 86--94 statements outside the inference and memo trials.
+# Uniformity and new-result frame proofs still require the structural replay.
+EFFECTS = {
+    'Source_lambda': [(123, 126)],
+    'Source_cached_calls': [(8, 27), (36, 54)],
+    'Source_fuel_run_composition': [(9, 50)],
+    'Source_cached_effect_simulation': [(12, 16), (28, 52)],
+    'Source_cached_memo_lanes': [(15, 40)],
+    'Source_cached_memo_wrappers': [(14, 49)],
+    'Source_cached_control': [(8, 9), (37, 51), (95, 109)],
+    'Source_cached_invariant': [(50, 52)],
+    'Source_cached_eager_invariant': [(7, 48)],
+}
+EFFECT_TAIL = {
+    'Con_leche': [(636, 639)],
+    'Source_nest_syntax': [(7, 9)],
+    'Source_nest_context': [(12, 13)],
+    'Source_table_records': [(9, 28)],
+    'Source_indexed_env': [(17, 25), (40, 41), (85, 92)],
+    'Source_inference': [(139, 139)],
+    'Source_abstract_range': [(5, 22)],
+    'Source_cached_inference_operations': [(11, 33), (39, 42)],
+    'Source_cached_inference_loops': [(9, 102)],
+    'Source_cached_constant_reads': [(12, 32), (115, 122)],
+    'Source_declaration_checks': [(31, 56)],
+    'Source_indexed_literal_guards': [(7, 35)],
+    'Source_cached_inference_body': [(13, 84), (120, 122)],
+}
 CASES = {
+    'effects': [reads.STATE, reads.INVARIANT, EFFECTS, EFFECT_TAIL],
     'indexed': [SPLIT, INDEXED],
     'split': [SPLIT],
     'body': BODY_CHAIN,
@@ -235,6 +264,11 @@ CASES = {
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'effects': ['SOURCE_CACHED_SPINE_EMPTY', 'SOURCE_CACHED_LAMS_EXHAUSTED',
+                'SOURCE_CACHED_PIS_EXHAUSTED', 'SOURCE_CACHED_PIS_OUT_STATE',
+                'SOURCE_CACHED_LAMS_OUT_STATE', 'SOURCE_CACHED_READ_UPDATES_RESIDUE',
+                'SOURCE_INDEXED_NAT_SUPPORTED_EQ', 'SOURCE_INDEXED_STR_SUPPORTED_EQ',
+                'SOURCE_INDEXED_UNRESOLVED_KIND_EQ', 'SOURCE_CACHED_INFER_SORT_RUN'],
     'indexed': [
         'SOURCE_INDEX_READ_BUILD_FULL',
         'SOURCE_INDEX_DROP_ABSENT',
@@ -317,6 +351,9 @@ REVISED = {
     'Source_split_view': 1,
     'Source_indexed_lookup_v2': 6,
     'Source_indexed_class_readers': 2,
+    'Source_fuel_run_composition': 1,
+    'Source_cached_memo_wrappers': 2,
+    'Source_cached_inference_loops': 1,
 }
 
 
@@ -342,6 +379,11 @@ def trial(plan, pins, case, trace, repair):
             selected = edits[:REVISED.get(unit, 0)]
             for revised, old, _ in selected:
                 data = data.replace(revised, old)
+            if unit == 'Source_cached_control' and case == 'effects':
+                path = stage2.CLOUD / 'source_cached_control.ml'
+                data = sources.read(path, stage2.PINS[path], pins)
+                if sources.QUOTED.findall(data.decode()) != sources.QUOTED.findall(original.decode()):
+                    raise ValueError('changed stage 2 cached control theorem')
             if unit == 'Source_refinement_inference':
                 # Use the tactics of the checked stage 2 prefix, keeping each quotation.
                 path = stage2.INFERENCE

@@ -13,7 +13,7 @@ let SOURCE_FUEL_RUNS = new_definition
  `source_fuelRuns(p:num->source_error+A)value <=> ?fuel. p fuel=INR value`;;
 let SOURCE_FUEL_MONOTONE_PURE = prove
  (`!value:A. source_fuelMonotone(\fuel:num. INR value:source_error+A)`,
-  REWRITE_TAC[SOURCE_FUEL_MONOTONE]);;
+  REWRITE_TAC[SOURCE_FUEL_MONOTONE] THEN MESON_TAC[]);;
 let SOURCE_FUEL_MONOTONE_THROW = prove
  (`!err:source_error. source_fuelMonotone(\fuel:num. INL err:source_error+A)`,
   REWRITE_TAC[SOURCE_FUEL_MONOTONE;distinctness "sum"]);;

@@ -21,6 +21,64 @@ PINS = {PLAN: PLAN_SHA256}
 # Keep the archived hashes intact and check the inverse edit byte for byte.
 # See HOL_KNOT_ARITHMETIC.md for the Lean clause and the counterexamples.
 SOURCE_EDITS = {
+    'Source_cached_inference_loops': (
+        '619856a9ccc9e0049ec0f05d80cff48eb6af078664d568d58ad55263678d14bc',
+        [
+            (br'''   source_cachedInferLamsOut stack d j cur st=INR(value,next) ==> next=st`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_INFER_LAMS_OUT;SOURCE_CACHED_PURE_RUN;
+    SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_ABSTRACT_RANGE_RUN] THEN ASM_MESON_TAC[]);;''',
+             br'''   source_cachedInferLamsOut stack d j cur st=INR(value,next) ==> next=st`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[SOURCE_CACHED_INFER_LAMS_OUT;SOURCE_CACHED_PURE_RUN;
+    SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_ABSTRACT_RANGE_RUN] THEN MESON_TAC[]);;''', 1),
+        ]),
+    'Source_cached_memo_wrappers': (
+        '1560a3536f25119b37e9f2f78d084d22452b3fee38f58942c8e094ca33f34964',
+        [
+            (br'''  STRUCT_CASES_TAC(ISPEC `source_modeUnary lane(source_cachedActive st)e`(cases "option")) THEN
+  REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity "sum";injectivity "option";
+    distinctness "option";PAIR_EQ;EXISTS_PAIR_THM;FST;SND] THEN
+  (fun (_,w as g) -> if not (is_exists(lhand w)) then MESON_TAC[] g else
+   (EQ_TAC THENL
+     [DISCH_THEN(CHOOSE_THEN(X_CHOOSE_THEN `after:source_cached_state` (fun facts ->
+        let call,both = CONJ_PAIR facts in
+        let same,written = CONJ_PAIR both in
+        EXISTS_TAC `after:source_cached_state` THEN
+        ACCEPT_TAC(SUBS [same] (CONJ call (SYM written))))));
+      DISCH_THEN(X_CHOOSE_THEN `after:source_cached_state` (fun facts ->
+        let call,written = CONJ_PAIR facts in
+        EXISTS_TAC `value:kexpr` THEN EXISTS_TAC `after:source_cached_state` THEN
+        ACCEPT_TAC(CONJ call (CONJ (REFL `value:kexpr`) (SYM written)))))])g));;''',
+             br'''  STRUCT_CASES_TAC(ISPEC `source_modeUnary lane(source_cachedActive st)e`(cases "option")) THEN
+  REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity "sum";injectivity "option";
+    distinctness "option";PAIR_EQ] THEN MESON_TAC[PAIR;FST;SND]);;''', 1),
+            (br'''  STRUCT_CASES_TAC(ISPEC `source_modeBinary(source_cachedActive st)(a,b)`(cases "option")) THEN
+  REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity "sum";injectivity "option";
+    distinctness "option";PAIR_EQ;EXISTS_PAIR_THM;FST;SND] THEN
+  (fun (_,w as g) -> if not (is_exists(lhand w)) then MESON_TAC[] g else
+   (EQ_TAC THENL
+     [DISCH_THEN(CHOOSE_THEN(X_CHOOSE_THEN `after:source_cached_state` (fun facts ->
+        let call,both = CONJ_PAIR facts in
+        let same,written = CONJ_PAIR both in
+        EXISTS_TAC `after:source_cached_state` THEN
+        ACCEPT_TAC(SUBS [same] (CONJ call (SYM written))))));
+      DISCH_THEN(X_CHOOSE_THEN `after:source_cached_state` (fun facts ->
+        let call,written = CONJ_PAIR facts in
+        EXISTS_TAC `value:bool` THEN EXISTS_TAC `after:source_cached_state` THEN
+        ACCEPT_TAC(CONJ call (CONJ (REFL `value:bool`) (SYM written)))))])g));;''',
+             br'''  STRUCT_CASES_TAC(ISPEC `source_modeBinary(source_cachedActive st)(a,b)`(cases "option")) THEN
+  REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity "sum";injectivity "option";
+    distinctness "option";PAIR_EQ] THEN MESON_TAC[PAIR;FST;SND]);;''', 1),
+        ]),
+    'Source_fuel_run_composition': (
+        '9cf95066bdc42cac1871aa7fc949392c377c2a597dd0de7f4668b1c5571c88de',
+        [
+            (br'''let SOURCE_FUEL_MONOTONE_PURE = prove
+ (`!value:A. source_fuelMonotone(\fuel:num. INR value:source_error+A)`,
+  REWRITE_TAC[SOURCE_FUEL_MONOTONE] THEN MESON_TAC[]);;''',
+             br'''let SOURCE_FUEL_MONOTONE_PURE = prove
+ (`!value:A. source_fuelMonotone(\fuel:num. INR value:source_error+A)`,
+  REWRITE_TAC[SOURCE_FUEL_MONOTONE]);;''', 1),
+        ]),
     'Source_indexed_class_readers': (
         'bd9c125bc9cf6a3f0483d2d005e79ef8bf8c7178b79d00fc967e7454097659f3',
         [

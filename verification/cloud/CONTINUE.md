@@ -128,7 +128,9 @@ The [split and indexed reader trial](evidence/hol-chained-split-trials-v1/README
 then passed all 26 selected statements through row 78. The next
 [combined replay](evidence/hol-linux-knot-65-110-v6/README.md)
 passed through row 85 and stopped at Source_fuel_run_composition
-with an unsolved goal. Registration checking remains open.
+with an unsolved goal. The [fuel and cache trial](evidence/hol-chained-effects-trials-v1/README.md)
+then passed all 33 statements in 24.24 seconds. Combined replay and
+registration checking remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
