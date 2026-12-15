@@ -83,3 +83,11 @@ The reusable Topkg helper [verified its source inputs](topkg/input-check.log)
 and [left the exact switch unchanged](topkg/repeat.log). The original two
 commands above performed the live repair. The consolidated helper's
 replacement and rollback paths were exercised with an isolated test switch.
+
+The original remaining100 command also pins the loose Debian HOL Light
+source archive. The updated `all` and `hol` modes fetch this archive over
+HTTPS if absent and verify the recorded digest before writing. An existing
+file must match. A download into a separate empty directory matched the
+initial copy byte for byte. The [updated result](recovered-with-hol-source.json)
+retains every previous archive count and includes this input. The
+[extended test suite](restored-suite.log) passed 41 tests.

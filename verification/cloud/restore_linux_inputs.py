@@ -9,11 +9,35 @@ import hashlib
 import io
 import json
 from pathlib import Path, PurePosixPath
+import subprocess
 import tarfile
+
+from recover_hol_sources import ARCHIVE_SHA256
 
 CLOUD = Path(__file__).resolve().parent
 EVIDENCE = CLOUD / 'evidence'
 ROOT = CLOUD.parents[2] / '.proof-native'
+HOL_ARCHIVE = 'hol-light_3.1.0+git20260619.orig.tar.xz'
+
+
+def hol_source(root):
+    """The original link and replay also pin the loose Debian source archive."""
+    folder = root / 'hol-source-downloads'
+    path = folder / HOL_ARCHIVE
+    if root.is_symlink() or folder.is_symlink() or path.is_symlink():
+        raise ValueError('symlink in HOL source destination')
+    if not path.exists():
+        url = 'https://deb.debian.org/debian/pool/main/h/hol-light/' + HOL_ARCHIVE
+        data = subprocess.check_output(['curl', '--fail', '--silent', '--show-error',
+                                        '--max-time', '120', '--retry', '2', url])
+        if hashlib.sha256(data).hexdigest() != ARCHIVE_SHA256:
+            raise ValueError('unexpected HOL source download')
+        folder.mkdir(parents=True, exist_ok=True)
+        with path.open('xb') as stream:
+            stream.write(data)
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError(f'preserving conflicting HOL source archive {path}')
+    return dict(path=str(path), sha256=ARCHIVE_SHA256)
 
 
 def archive_specs(scope):
@@ -115,10 +139,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('scope', choices=('trials', 'hol', 'x64', 'all'))
     args = parser.parse_args()
+    source = hol_source(ROOT) if args.scope in ('hol', 'all') else None
     rows = []
     for paths, digest, roots in archive_specs(args.scope):
         rows.append(restore(ROOT, paths, digest, roots))
-    print(json.dumps(dict(restored=rows, proof_acceptance=False, full_port_complete=False),
+    print(json.dumps(dict(restored=rows, hol_source=source, proof_acceptance=False, full_port_complete=False),
                      sort_keys=True, indent=2))
 
 

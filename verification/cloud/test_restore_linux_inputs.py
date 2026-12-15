@@ -5,6 +5,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import restore_linux_inputs as restore
 
@@ -72,6 +73,26 @@ class RestoreTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'symlink'):
             restore.restore(self.out, *self.archive(['old/run/escape']))
         self.assertFalse((self.base / 'escape').exists())
+
+    def test_missing_hol_source_then_offline(self):
+        payload = b'test archive'
+        with patch.object(restore, 'ARCHIVE_SHA256', hashlib.sha256(payload).hexdigest()), \
+                patch.object(restore.subprocess, 'check_output', return_value=payload) as fetch:
+            first = restore.hol_source(self.out)
+            self.assertEqual(restore.hol_source(self.out), first)
+            fetch.assert_called_once()
+            path = Path(first['path'])
+            self.assertEqual(path.read_bytes(), payload)
+            path.write_bytes(b'mine')
+            with self.assertRaisesRegex(ValueError, 'preserving conflicting'):
+                restore.hol_source(self.out)
+            self.assertEqual(path.read_bytes(), b'mine')
+
+    def test_corrupt_hol_download_not_published(self):
+        with patch.object(restore.subprocess, 'check_output', return_value=b'bad'):
+            with self.assertRaisesRegex(ValueError, 'unexpected HOL source'):
+                restore.hol_source(self.out)
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == '__main__':
