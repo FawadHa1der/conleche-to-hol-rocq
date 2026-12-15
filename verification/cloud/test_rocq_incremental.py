@@ -1,4 +1,4 @@
-"""Disposable receipt/object fixtures only; no compiler or kernel is executed."""
+"""Disposable receipt/object fixtures and read-only plans. No proof tools run."""
 import argparse
 import contextlib
 import io
@@ -116,7 +116,7 @@ class IncrementalTests(unittest.TestCase):
             inc.validate_plan(self.plan, dict(pins, A='0' * 64))
 
     def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None,
-                      build_name='build', profile='main', kernel_log=None):
+                      build_name='build', profile='main', kernel_log=None, library_scans=None):
         plan = json.loads(json.dumps(self.plan))
         if change_a:
             new = self.root / 'new-A.v'; new.write_text('changed source fixture A')
@@ -161,7 +161,7 @@ class IncrementalTests(unittest.TestCase):
                 earlier = path.with_name('A.json')
                 earlier.write_text(earlier.read_text() + ' ')
         with patch.object(inc.fresh, 'run_with_dependency_identity', side_effect=job), \
-                patch.object(inc.fresh, 'libraries', return_value=self.libraries), \
+                patch.object(inc.fresh, 'libraries', return_value=self.libraries, side_effect=library_scans), \
                 patch.object(inc, 'exclusive_json', side_effect=saving), contextlib.redirect_stdout(io.StringIO()):
             result = inc.run_build(args, self.tools, self.tool_hashes, self.libraries, self.runtime,
                                    self.origins(origin_directory))
@@ -195,6 +195,7 @@ class IncrementalTests(unittest.TestCase):
         for name, digest in cases:
             with self.subTest(module=name, digest=digest):
                 self.assertEqual(inc.policies('agua-elf', name, digest), inc.policies('agua', name, digest))
+                self.assertEqual(inc.policies('agua-verdict', name, digest), inc.policies('agua', name, digest))
 
     def test_elf_kernel_receipt_and_identity_agree(self):
         self.add_elf_target()
@@ -223,6 +224,93 @@ class IncrementalTests(unittest.TestCase):
         self.add_elf_target()
         with self.assertRaisesRegex(RuntimeError, 'assumption category'):
             self.fixture_build(profile='agua-elf', kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        result = json.loads((self.root / 'build/result.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['recursive_kernel_checked'])
+
+    def test_reviewed_elf_closure_with_real_plans(self):
+        def read(name):
+            directory = inc.CLOUD / 'evidence' / name
+            plan = json.loads((directory / 'plan.json').read_bytes())
+            pins = json.loads((directory / 'pins.json').read_bytes())
+            _, entries, targets = inc.validate_plan(plan, pins)
+            return entries, targets
+        elf, _ = read('agua-loaded-elf-driver-v7')
+        self.assertEqual(len(elf), 1333)
+        self.assertEqual(inc.elf_closure_digest(elf), inc.ELF_CLOSURE_SHA256)
+        entries, targets = read('agua-pending-verdict-v2')
+        self.assertEqual(inc.closure(entries, ['AguaLELFChecker']), set(elf))
+        inc.validate_profile('agua-verdict', entries, targets)
+        # A new source pin outside the ELF closure is allowed after validate_plan.
+        entries['AguaLNoVerdict']['sha256'] = '0' * 64
+        inc.validate_profile('agua-verdict', entries, targets[::-1])
+        for invalid in (targets[:-1], targets + ['AguaLELFChecker']):
+            with self.assertRaisesRegex(RuntimeError, 'seven verdict targets'):
+                inc.validate_profile('agua-verdict', entries, invalid)
+        for name, change, message in (
+                ('AguaLELFVerdict', {'imports': []}, 'must require AguaLELFChecker'),
+                ('AguaLELFChecker', {'imports': []}, 'ELF dependency closure'),
+                ('X64', {'sha256': '0' * 64}, 'ELF dependency closure')):
+            with self.subTest(name=name, change=change), self.assertRaisesRegex(RuntimeError, message):
+                inc.validate_profile('agua-verdict', {**entries, name: {**entries[name], **change}}, targets)
+        for plan in ('agua-source-pending-v1', 'agua-elf-installation-v2'):
+            with self.assertRaisesRegex(RuntimeError, 'seven verdict targets'):
+                inc.validate_profile('agua-verdict', *read(plan))
+
+    def verdict_fixture(self, log):
+        self.add_elf_target()
+        for name in sorted(inc.VERDICT_TARGETS):
+            source = self.root / (name + '.v')
+            source.write_text('fixture ' + name)
+            self.plan['order'].append(name)
+            self.plan['module_count'] += 1
+            self.plan['modules'][name] = {'path': str(source), 'sha256': inc.sha(source),
+                                          'imports': ['AguaLELFChecker']}
+        self.plan['targets'] = sorted(inc.VERDICT_TARGETS)
+        # Substitute only the synthetic ELF graph fingerprint in this fixture.
+        digest = inc.elf_closure_digest(self.plan['modules'])
+        with patch.object(inc, 'ELF_CLOSURE_SHA256', digest):
+            return self.fixture_build(profile='agua-verdict', kernel_log=log)
+
+    def test_verdict_one_recursive_call_preserves_limits_and_trace(self):
+        log = '  checking cst:ConLeche.Foo\nCONTEXT SUMMARY\n'
+        log += ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        result, calls = self.verdict_fixture(log)
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        kernel = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(kernel, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche',
+                                   *['ConLeche.' + n for n in self.plan['targets']]]])
+        expected = inc.fresh.runner_policy(14400, 10 * inc.GIB)
+        identity = json.loads((self.root / 'build/identity.json').read_text())
+        self.assertEqual(identity['profile'], 'agua-verdict')
+        contract = identity['resource_contract']
+        self.assertEqual(contract['kernel'], expected)
+        self.assertEqual(contract['compile']['recursive_kernel_policy'], expected)
+        self.assertEqual(contract['compile']['fixed_arguments'],
+                         dict(inc.fresh.PROFILE, audit_seconds=14400, audit_rss_gib=10))
+        receipt = json.loads(Path(result['kernel_receipt']['receipt']).read_text())
+        self.assertEqual(receipt['policy'], expected)
+
+    def test_verdict_rejects_incomplete_log(self):
+        with self.assertRaisesRegex(RuntimeError, 'missing or repeated kernel'):
+            self.verdict_fixture('  checking cst:ConLeche.Foo\n')
+        result = json.loads((self.root / 'build/result.json').read_text())
+        self.assertFalse(result['recursive_kernel_checked'])
+
+    def test_compile_only_scans_once_and_preserves_final_checks(self):
+        with patch.object(inc.Origins, 'recheck', autospec=True, side_effect=inc.Origins.recheck) as recheck:
+            self.fixture_build(library_scans=[self.libraries])
+            self.assertEqual(recheck.call_count, 1)
+        with self.assertRaisesRegex(RuntimeError, 'toolchain changed'):
+            self.fixture_build(build_name='changed', library_scans=[{}])
+
+    def test_kernel_checks_before_and_after_and_withholds_credit_if_library_changed(self):
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        with patch.object(inc.Origins, 'recheck', autospec=True, side_effect=inc.Origins.recheck) as recheck:
+            with self.assertRaisesRegex(RuntimeError, 'toolchain changed'):
+                self.fixture_build(kernel_log=log, library_scans=[self.libraries, {}])
+            self.assertEqual(recheck.call_count, 2)
         result = json.loads((self.root / 'build/result.json').read_text())
         self.assertEqual(result['status'], 'failed')
         self.assertFalse(result['recursive_kernel_checked'])

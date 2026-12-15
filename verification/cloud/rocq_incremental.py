@@ -20,6 +20,14 @@ CLOUD = Path(__file__).resolve().parent
 FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
 HELPERS = {str(CLOUD / name): sha(CLOUD / name) for name in
            ('rocq_incremental.py', 'rocq_fresh_v2.py', 'rocq_dependencies.py', 'linux_job.py')}
+VERDICT_TARGETS = frozenset({
+    'AguaLELFVerdict', 'AguaLInstallationCount', 'AguaLPendingDecodedCalls',
+    'AguaLPendingAppendCall', 'AguaLPendingLoaded', 'AguaLEnvInstallValue', 'AguaLPendingPromoted',
+})
+# The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
+# evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
+# independently of any changes to the source-level verdict proofs above it.
+ELF_CLOSURE_SHA256 = '595a99b638e508896f71376ae73ddbab9b122dda9d67070fa86ce39abc2fd100'
 
 
 def need(value, message):
@@ -38,20 +46,33 @@ def policies(profile, name=None, digest=None):
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
     if profile == 'agua-elf':
         return fresh.runner_policy(10800, 8 * GIB)
+    if profile == 'agua-verdict':
+        return fresh.runner_policy(14400, 10 * GIB)
     return fresh.runner_policy(3600, (16 if profile == 'main' else 4) * GIB)
 
 
 def resource_contract(profile):
     kernel = policies(profile)
     compiler = fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.resource_contract()
-    if profile == 'agua-elf':
+    if profile in ('agua-elf', 'agua-verdict'):
         # The inherited compiler description also records the audit limits.
         # Update the build-local copy so it agrees with the kernel receipt.
-        compiler['schema'] = 'rocq_incremental_agua_elf_profile_v1'
+        compiler['schema'] = 'rocq_incremental_' + profile.replace('-', '_') + '_profile_v1'
         compiler['fixed_arguments'].update(audit_seconds=kernel['timeout_seconds'],
                                            audit_rss_gib=kernel['rss_cap_bytes'] // GIB)
         compiler['recursive_kernel_policy'] = kernel
     return {'compile': compiler, 'kernel': kernel}
+
+
+def closure(entries, targets):
+    reachable = set()
+    todo = list(targets)
+    while todo:
+        name = todo.pop()
+        if name not in reachable:
+            reachable.add(name)
+            todo.extend(entries[name]['imports'])
+    return reachable
 
 
 def validate_plan(plan, pins):
@@ -69,16 +90,24 @@ def validate_plan(plan, pins):
         need(len(entry['imports']) == len(set(entry['imports'])) and set(entry['imports']) <= seen,
              'non-topological or duplicate imports: ' + name)
         seen.add(name)
-    reachable = set()
-    def visit(name):
-        if name not in reachable:
-            reachable.add(name)
-            for dependency in entries[name]['imports']:
-                visit(dependency)
-    for name in targets:
-        visit(name)
-    need(reachable == set(order), 'modules outside recursive target closure')
+    need(closure(entries, targets) == set(order), 'modules outside recursive target closure')
     return order, entries, targets
+
+
+def elf_closure_digest(entries):
+    rows = {name: [entries[name]['sha256'], entries[name]['imports']]
+            for name in closure(entries, ['AguaLELFChecker'])}
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def validate_profile(profile, entries, targets):
+    if profile == 'agua-elf':
+        need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
+    elif profile == 'agua-verdict':
+        need(set(targets) == VERDICT_TARGETS, 'agua-verdict requires the seven verdict targets')
+        need('AguaLELFChecker' in closure(entries, ['AguaLELFVerdict']),
+             'AguaLELFVerdict must require AguaLELFChecker')
+        need(elf_closure_digest(entries) == ELF_CLOSURE_SHA256, 'reviewed ELF dependency closure changed')
 
 
 class Origins:
@@ -227,8 +256,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                      str(pins_path): hashlib.sha256(pins_bytes).hexdigest()}
     plan, pins = json.loads(plan_bytes), json.loads(pins_bytes)
     order, entries, targets = validate_plan(plan, pins)
-    if args.profile == 'agua-elf':
-        need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
+    validate_profile(args.profile, entries, targets)
     allowed = [fresh.ROOT.resolve(), *[p.resolve(strict=True) for p in args.source_root]]
     sources = {name: (fresh.ROOT / entries[name]['path']).resolve(strict=True) for name in order}
     for name, source in sources.items():
@@ -342,23 +370,29 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 fresh.checked_receipt(marker, [str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'],
                                       build, inputs + [Path(p) for p in controls], [build / (name + '.vo')], tool_hashes['coqc'])
                 fresh.verify_policy(json.loads(Path(marker['receipt']).read_text()), policies(args.profile, name, pins[name]))
-        origins.recheck(); guard()
-        need(fresh.libraries(args.prefix.resolve()) == library_hashes, 'toolchain/library changed')
-        if args.compile_only:
-            result['status'] = 'compiled_diagnostic_not_kernel_checked'
-        else:
+        # Only a kernel command separates the pre-audit and final validation.
+        # Compile-only builds still undergo the full final checks below.
+        if not args.compile_only:
+            origins.recheck(); guard()
+            need(fresh.libraries(args.prefix.resolve()) == library_hashes, 'toolchain/library changed')
             inputs = [build / (name + suffix) for name in order for suffix in ('.v', '.vo')]
-            attempt, ref = execute([str(tools['coqchk']), '-silent', '-o', '-R', '.', 'ConLeche'] +
+            # Keep the constant trace in the ordinary, hashed command log for
+            # long integrated runs. Verbosity grants no partial audit credit.
+            flags = [] if args.profile == 'agua-verdict' else ['-silent']
+            attempt, ref = execute([str(tools['coqchk']), *flags, '-o', '-R', '.', 'ConLeche'] +
                                    ['ConLeche.' + name for name in targets], inputs, [], policies(args.profile))
-            result.update(status='recursive_kernel_checked_not_correspondence_accepted',
-                          recursive_kernel_checked=True, assumption_categories=fresh.kernel_summary((attempt / 'command.log').read_text()),
-                          kernel_receipt=ref)
+            summary = fresh.kernel_summary((attempt / 'command.log').read_text())
         origins.recheck(); guard()
         need(fresh.libraries(args.prefix.resolve()) == library_hashes and
              {name: sha(path) for name, path in tools.items()} == tool_hashes, 'toolchain changed during build')
         need(all(sha(path) == pins[name] for name, path in sources.items()), 'selected source changed during build')
         need(all(sha(build / 'compiled' / (name + '.json')) == digest for name, digest in markers.items()),
              'compiled/copied marker changed during final validation')
+        if args.compile_only:
+            result['status'] = 'compiled_diagnostic_not_kernel_checked'
+        else:
+            result.update(status='recursive_kernel_checked_not_correspondence_accepted',
+                          recursive_kernel_checked=True, assumption_categories=summary, kernel_receipt=ref)
     except BaseException as error:
         result.update(status='failed', failure=str(error), traceback=traceback.format_exc())
         raise
@@ -376,7 +410,7 @@ def main():
     parser.add_argument('--source-pins', type=Path)
     parser.add_argument('--source-root', type=Path, action='append', default=[])
     parser.add_argument('--build', type=Path)
-    parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf'))
+    parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', 'agua-verdict'))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()

@@ -56,3 +56,47 @@ including the phase proof. Only a coqdep-confirmed build and recursive
 check can count as a kernel result. The existing agua-elf profile is
 scoped to AguaLELFChecker. Neither draft establishes the full upstream
 verdict correspondence.
+
+## One recursive audit of the integrated verdict
+
+Use `--profile agua-verdict` with the seven targets in the
+[integrated plan](evidence/agua-pending-verdict-v2/README.md). Regenerate
+the plan and its complete pins when the source changes. The profile
+requires AguaLELFVerdict to reach AguaLELFChecker. The checker and its
+dependencies must match the 1,333 source hashes and import lists in the
+[v7 plan](evidence/agua-loaded-elf-driver-v7/plan.json). The runner
+hashes the sorted, compact JSON object mapping each of these module names
+to its pair of source digest and direct import list. The source-level
+proofs above this dependency graph can change under fresh pins. All
+modules still require the full source, coqdep, object and receipt checks.
+
+The original 1,999-module verdict plan contains all 1,333 modules in v7
+and all 1,040 modules in the source pending plan. Rocq 9.2's
+`checklib/checkLibrary.ml` deduplicates dependencies across targets in
+one recursive command. Use `--compile-only` for diagnostic builds and
+reuse their successful compiler receipts under the normal checks.
+For kernel evidence run one fresh integrated build without
+`--compile-only`. This saves repeating the decoder and linked proofs
+in a separate ELF check. The new result belongs to the integrated
+build. The [interrupted run](evidence/agua-loaded-elf-driver-v7/README.md)
+has no kernel receipt.
+
+The earlier ELF command was still running at 4,700 seconds and peaked
+at 5.22 GiB of sampled group RSS before the interruption. The
+[reset and guard audit](evidence/agua-checker-reset-guards-v12/README.md)
+took 370 seconds with a 1.62 GiB peak. Allow another ordinary Agua
+hour and 2 GiB above the original ELF audit limits for the combined
+work. The new ceiling is **14,400 seconds and 10 GiB**. Completion
+within these limits is unmeasured. Admission requires 17 GiB of measured
+headroom. The 7 GiB reserve, 0.1-second monitoring, exclusive lock,
+compiler limits and existing profiles are unchanged.
+
+The command retains the standard constant trace in the hashed
+`command.log` for diagnosing long checks. It runs recursively with
+`-o` and requires a single summary with all four assumption categories
+empty. Progress in the log confers no credit. Only after the final
+origin, library, tool, control, marker and source checks succeed can
+the runner record kernel success. Compile-only builds perform the same
+final checks and skip the adjacent duplicate scan reserved for entry
+to the kernel. Neither mode establishes correspondence.
+`full_port_complete=false`.
