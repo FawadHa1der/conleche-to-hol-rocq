@@ -30,9 +30,18 @@ MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2
 DRIVER = 'agua-loaded-elf-driver-v4'
 RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
 RETRY_CATALOG = '7bc04adf38d223838cca84c270dc77d654affd4488c28535fc0bc84214200229'
+SOURCES = ['agua-source-aborts-v1', 'agua-source-aborts-v2', 'agua-source-pending-v2', 'agua-source-pending-v3', 'agua-source-pending-v4', 'x64-main-call-v1', 'x64-main-call-v2']
+SOURCE_CATALOG = 'b8b1f76ba2197c73584dc6b2889cf6c6043c745d6e074095a2eb38d1773c3b64'
 RETRY_COQDEP = {
     RETRIES[0]: 'd8a2801bb5eb9deb34808b52434d1706c5a931ae9c68edeb96e3dc3e036fd00f',
     RETRIES[1]: '4834ed8258ef5757813e987b6b83a0df55178969bce292414af84e1bb36fa130',
+    SOURCES[0]: '128e603101c065f32cb5d8950d17b619fd16b59235a320c555e060f84efd491c',
+    SOURCES[1]: 'bbbca722cbe7910767d6b22e33524ebb7017e726414bdc4f318a4c6dc8e3c8d6',
+    SOURCES[2]: 'd63c540a1c57591d688ff8f19ee4a1a7f816d79f1cbe381c078001be78b50ac9',
+    SOURCES[3]: '5724be8becbc40e816f7882abdd4f581b0f6a1054a7de725f9a6a8c42245c62a',
+    SOURCES[4]: '35272dd28318db1bc9ae36a658e822830d7a34ff54c37b0ff3aeb7d02c40094e',
+    SOURCES[5]: 'a339d9562cabad221944d316a73b51720db6d473ac863da8f6937beec1f8aaf6',
+    SOURCES[6]: '4d596f1b566788f061f3ba9100b01b3044dc2aa1962ef980a49cc8969391b217',
 }
 COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
 AGUA = ([f'agua-checker-reset-guards-v{i}' for i in range(2, 13)] +
@@ -75,6 +84,8 @@ def continuation_agua():
     files = [name + '/build.tar.gz' for name in RETRIES]
     files.append(RETRIES[-1] + '/new-compiler-outputs.tar.gz')
     yield from catalog(files, RETRY_CATALOG)
+    files = [name + '/' + archive for name in SOURCES for archive in ('build.tar.gz', 'new-compiler-outputs.tar.gz')]
+    yield from catalog(files, SOURCE_CATALOG)
 
 
 def catalog(files, fingerprint):
@@ -228,6 +239,35 @@ def restore_batches(stage):
     return order[:end]
 
 
+def check_copy(stage, previous, module, marker):
+    path = Path(previous, 'compiled', module + '.json')
+    raw = (stage / path).read_bytes()
+    old = json.loads(raw)
+    ref = old.get('original_compile_receipt', old)
+    if previous == 'linux-push-writer-repair-v4':
+        # Legacy markers include extra dependency metadata. Two pending inputs
+        # refer through a partial copy record to the original Linux compiler.
+        old['dependencies'] = {k: {'object_sha256': v['object_sha256']} for k, v in old['dependencies'].items()}
+        if old['kind'] == 'reused_partial_certificate':
+            copy_path = Path(previous, 'copies', module + '.json')
+            copy_raw = (stage / copy_path).read_bytes()
+            copy = json.loads(copy_raw)
+            source = Path('linux-push-writer-v1', 'compiled', module + '.json')
+            source_raw = (stage / source).read_bytes()
+            ref = json.loads(source_raw)
+            check(old['copy_receipt'] == str(BASE / copy_path) and old['copy_receipt_sha256'] == digest(copy_raw)
+                  and copy['destination'] == str(BASE / previous / (module + '.vo'))
+                  and copy['destination_sha256'] == ref['object_sha256'] == old['object_sha256']
+                  and copy['module_source_sha256'] == ref['source_sha256'] == old['source_sha256']
+                  and copy['original_compile_marker'] == {'path': str(BASE / source), 'sha256': digest(source_raw)}
+                  and copy['original_compile_receipt'] == {k: ref[k] for k in ('receipt', 'receipt_sha256')},
+                  'different partial copy: ' + module)
+    check(marker['origin_marker'] == {'path': str(BASE / path), 'sha256': digest(raw)}
+          and marker['original_compile_receipt'] == {k: ref[k] for k in ('receipt', 'receipt_sha256')}
+          and all(marker[k] == old[k] for k in ('source_sha256', 'object_sha256', 'dependencies')),
+          'different reused marker: ' + module)
+
+
 def retry_prefix(stage, name, previous, reused):
     # v5 copied the verified v4 prefix. v6 copied v5 and compiled the suffix.
     # Check both immediate marker links, not just the original compiler receipt.
@@ -245,18 +285,46 @@ def retry_prefix(stage, name, previous, reused):
     for i, module in enumerate(prefix):
         marker = driver_marker(folder, module)
         check(('receipt' in marker) == (i >= len(reused)), 'wrong compiler origin: ' + module)
-        if i >= len(reused):
-            continue
-        path = Path(previous, 'compiled', module + '.json')
-        raw = (stage / path).read_bytes()
-        old = json.loads(raw)
-        ref = old.get('original_compile_receipt', old)
-        check(marker['origin_marker'] == {'path': str(BASE / path), 'sha256': digest(raw)}
-              and marker['original_compile_receipt'] == {k: ref[k] for k in ('receipt', 'receipt_sha256')}
-              and all(marker[k] == old[k] for k in ('source_sha256', 'object_sha256', 'dependencies')),
-              'different reused marker: ' + module)
+        if i < len(reused):
+            check_copy(stage, previous, module, marker)
     print(name, len(prefix), 'of', len(order), 'in authenticated coqdep order,', len(new), 'new', flush=True)
     return prefix
+
+
+def source_successes(stage, name):
+    # New compiles are interspersed with copies, failures and blocked modules.
+    # A --keep-going build is not necessarily a contiguous prefix.
+    folder = stage / name
+    order, _ = driver_order(folder)
+    result = json.loads((folder / 'result.json').read_bytes())
+    origins = json.loads((folder / 'identity.json').read_bytes())['origins']
+    parents = set()
+    for origin in origins:
+        path = Path(origin['path'])
+        check(path.parent == BASE and path.name != '..' and sha(stage / path.name / 'identity.json') == origin['identity_sha256'],
+              'wrong source origin: ' + str(path))
+        parents.add(path.name)
+    new, reused = result['compiled_modules'], result['reused_modules']
+    selected = set(new) | set(reused)
+    modules = [m for m in order if m in selected]
+    if 'failed_modules' in result:
+        failed, blocked = set(result['failed_modules']), set(result['blocked_modules'])
+        check(len(selected) + len(failed) + len(blocked) == len(order) and selected | failed | blocked == set(order),
+              'wrong source partition: ' + name)
+    check(len(modules) == len(new) + len(reused)
+          and set((folder / 'compiled').iterdir()) == {folder / 'compiled' / (m + '.json') for m in modules},
+          'wrong successful marker set: ' + name)
+    check(set(folder.rglob('*.vo')) == {folder / (m + '.vo') for m in new},
+          'wrong new compiler outputs: ' + name)
+    for module in modules:
+        marker = driver_marker(folder, module)
+        check(('receipt' in marker) == (module in new), 'wrong compiler origin: ' + module)
+        if 'receipt' not in marker:
+            previous = Path(marker['origin_marker']['path']).parents[1].name
+            check(previous in parents, 'unlisted marker origin: ' + module)
+            check_copy(stage, previous, module, marker)
+    print(name, len(modules), 'of', len(order), 'in authenticated coqdep order,', len(new), 'new', flush=True)
+    return modules
 
 
 def x64_evidence(stage):
@@ -341,7 +409,7 @@ def main():
     parser.add_argument('group', choices=TARGETS)
     parser.add_argument('--restore', action='store_true')
     parser.add_argument('--continuation', action='store_true',
-                        help='also recover the acquisition and reachability origins or the archived Agua prefix')
+                        help='also recover acquisition and reachability origins or the Agua driver and source builds')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
@@ -362,7 +430,7 @@ def main():
         names.add('linux-x64artifact-v1')
         if args.continuation:
             names.add(DRIVER)
-            targets.extend([DRIVER, *RETRIES])
+            targets.extend([DRIVER, *RETRIES, *SOURCES])
     if args.restore:
         for name in names:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
@@ -379,6 +447,8 @@ def main():
             for name in RETRIES:
                 prefixes[name] = retry_prefix(stage, name, previous, prefixes[previous])
                 previous = name
+            for name in SOURCES:
+                prefixes[name] = source_successes(stage, name)
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
         verify_inputs(stage, targets, snapshot, prefixes)
         if args.restore:

@@ -119,7 +119,20 @@ class TestRestore(unittest.TestCase):
         with patch.object(r, 'EV', Path(__file__).resolve().parent / 'evidence'):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
-            self.assertEqual(len(list(r.continuation_agua())), 3)
+            continuation = list(r.continuation_agua())
+            self.assertEqual(len(continuation), 17)
+            self.assertEqual([name for name, *_ in continuation[3:]],
+                             [name for name in r.SOURCES for _ in range(2)])
+
+    def test_changed_source_catalog(self):
+        for name, _, paths, digest in r.continuation_agua():
+            root = self.root / name
+            root.mkdir(exist_ok=True)
+            sidecar = root / (paths[0].name + '.sha256')
+            sidecar.write_text(digest)
+        sidecar.write_text('0' * 64)
+        with patch.object(r, 'EV', self.root), self.assertRaisesRegex(ValueError, 'catalog mismatch'):
+            list(r.continuation_agua())
 
     def batch(self, start, item, *, extra=None, **changes):
         folder = self.root / r.DRIVER
@@ -269,6 +282,89 @@ class TestRestore(unittest.TestCase):
         path.write_text(json.dumps(marker | dict(kind='compiled', receipt=str(r.BASE / folder.name / 'receipt.json'))))
         with self.assertRaisesRegex(ValueError, 'wrong compiler origin'):
             verify()
+
+    def source_fixture(self):
+        folder, _ = self.retry(build=r.SOURCES[0])
+        result = dict(compiled_modules=['B'], reused_modules=['A'])
+        (folder / 'result.json').write_text(json.dumps(result))
+        parent = self.stage / r.DRIVER / 'identity.json'
+        parent.write_text('{}')
+        origins = [dict(path=str(r.BASE / r.DRIVER), identity_sha256=r.sha(parent))]
+        (folder / 'identity.json').write_text(json.dumps(dict(origins=origins)))
+
+        def verify():
+            with patch.object(r, 'driver_order', return_value=(['B', 'A', 'C'], 'plan')):
+                return r.source_successes(self.stage, folder.name)
+        return folder, verify
+
+    def test_source_interleaved_successes_skip_unfinished_module(self):
+        _, verify = self.source_fixture()
+        self.assertEqual(verify(), ['B', 'A'])
+
+    def test_source_success_set(self):
+        folder, verify = self.source_fixture()
+        for new, reused in [(['B', 'C'], ['A']), (['B'], ['A','A']), ([], ['A']), (['B'], ['A', 'B'])]:
+            (folder / 'result.json').write_text(json.dumps(dict(compiled_modules=new, reused_modules=reused)))
+            with self.assertRaisesRegex(ValueError, 'wrong successful marker set'):
+                verify()
+
+    def test_source_failed_module_object_rejected(self):
+        folder, verify = self.source_fixture()
+        (folder / 'C.vo').write_bytes(b'stale')
+        with self.assertRaisesRegex(ValueError, 'wrong new compiler outputs'):
+            verify()
+
+    def test_source_checks_immediate_marker(self):
+        _, verify = self.source_fixture()
+        parent = self.stage / r.DRIVER / 'compiled/A.json'
+        parent.write_text(parent.read_text() + ' ')
+        with self.assertRaisesRegex(ValueError, 'different reused marker'):
+            verify()
+
+    def test_source_checks_parent_identity(self):
+        folder, verify = self.source_fixture()
+        (self.stage / r.DRIVER / 'identity.json').write_text('changed')
+        with self.assertRaisesRegex(ValueError, 'wrong source origin'):
+            verify()
+        (folder / 'identity.json').write_text('{"origins":[]}')
+        with self.assertRaisesRegex(ValueError, 'unlisted marker origin'):
+            verify()
+
+    def test_source_keep_going_success_after_failure(self):
+        folder, _ = self.source_fixture()
+        result = dict(compiled_modules=['B'], reused_modules=['A'], failed_modules={'C': {}},
+                      blocked_modules={'D': ['C']})
+        with patch.object(r, 'driver_order', return_value=(['A', 'C', 'D', 'B'], 'plan')):
+            (folder / 'result.json').write_text(json.dumps(result))
+            self.assertEqual(r.source_successes(self.stage, folder.name), ['A', 'B'])
+            result['blocked_modules'] = {'A': ['C']}
+            (folder / 'result.json').write_text(json.dumps(result))
+            with self.assertRaisesRegex(ValueError, 'wrong source partition'):
+                r.source_successes(self.stage, folder.name)
+
+    def test_source_legacy_writer_copy(self):
+        writer = 'linux-push-writer-repair-v4'
+        source = Path('linux-push-writer-v1/compiled/A.json')
+        copied = Path(writer, 'copies/A.json')
+        parent = Path(writer, 'compiled/A.json')
+        def save(path, obj):
+            file = self.stage / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(json.dumps(obj))
+            return dict(path=str(r.BASE / path), sha256=r.sha(file))
+        ref = dict(receipt='original', receipt_sha256='digest')
+        compiled = dict(source_sha256='src', object_sha256='obj')
+        original = save(source, compiled | ref)
+        copy = save(copied, dict(destination=str(r.BASE / writer / 'A.vo'), destination_sha256='obj',
+                    module_source_sha256='src', original_compile_marker=original, original_compile_receipt=ref))
+        old = save(parent, compiled | dict(kind='reused_partial_certificate', copy_receipt=copy['path'],
+                   copy_receipt_sha256=copy['sha256'], dependencies={'D':dict(object_sha256='dep', extra=True)}))
+        child = compiled | dict(origin_marker=old, original_compile_receipt=ref,
+                                dependencies={'D':dict(object_sha256='dep')})
+        r.check_copy(self.stage, writer, 'A', child)
+        (self.stage / source).write_text(json.dumps(compiled | ref) + ' ')
+        with self.assertRaisesRegex(ValueError, 'different partial copy'):
+            r.check_copy(self.stage, writer, 'A', child)
 
     def test_coqdep_order_is_bound_to_index_receipt_and_log(self):
         folder = self.stage / r.DRIVER
