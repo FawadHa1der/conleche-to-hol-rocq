@@ -121,7 +121,9 @@ row 106. The [binder and inference dispatch trial](evidence/hol-chained-dispatch
 passed 226 statements through both inference bodies. Prerequisites
 overlap. The [combined replay](evidence/hol-linux-knot-65-110-v5/README.md)
 passed the memo lanes and stopped at row 76 in Source_split_view.
-Registration checking remains open.
+The [split and indexed reader trial](evidence/hol-chained-split-trials-v1/README.md)
+then passed all 26 selected statements through row 78. Combined replay
+and registration checking remain open.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

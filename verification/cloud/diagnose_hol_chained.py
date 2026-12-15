@@ -184,7 +184,42 @@ INFER_DISPATCH = {
     'Source_cached_leaf_refinement': [(27, 103)],
     'Source_cached_inference_simulation': [(96, 254)],
 }
+SPLIT = {
+    'Con_leche': reads.STATE['Con_leche'],
+    'Source_block_constructors': [(10, 12)],
+    'Source_table_records': [(7, 10), (33, 38), (42, 43), (61, 63)],
+    'Source_table_flatten': [(6, 12)],
+    'Source_split_view': [(8, 51)],
+}
+# Extend the same split-view chain with the actual readers. Supply all
+# definitions in the class environment, including the outside-major path.
+INDEXED = {
+    'Con_leche': [(229, 229), (636, 639), (691, 692), (702, 706), (716, 717), (746, 768)],
+    'Level_compare': [(5, 81)],
+    'Source_syntax': [(5, 15), (38, 59), (93, 103)],
+    'Source_inference': [(15, 33)],
+    'Source_declaration_checks': [(12, 14)],
+    'Source_block_shape': [(6, 8), (12, 20), (23, 24), (35, 38), (41, 42), (45, 46),
+                           (59, 59), (61, 65), (75, 88)],
+    'Source_block_telescope': [(7, 11)],
+    'Source_list_inst': [(4, 6)],
+    'Source_canon': [(21, 24)],
+    'Source_quick': [(9, 11)],
+    'Source_nest_records': [(29, 30), (39, 40), (53, 54)],
+    'Source_nest_syntax': [(7, 13), (18, 32)],
+    'Source_nest_context': [(12, 23)],
+    'Source_table_records': [(11, 32), (39, 41), (44, 49), (64, 66)],
+    'Source_indexed_env': [(9, 65), (85, 96)],
+    'Source_indexed_worker_twins': [(95, 97)],
+    'Source_class_records': [(5, 6)],
+    'Source_target_major': [(14, 41)],
+    'Source_class_targets': [(37, 39)],
+    'Source_indexed_lookup_v2': [(12, 120)],
+    'Source_indexed_class_readers': [(14, 91)],
+}
 CASES = {
+    'indexed': [SPLIT, INDEXED],
+    'split': [SPLIT],
     'body': BODY_CHAIN,
     'lets': BODY_CHAIN + [INFER_PREREQS],
     'dispatch': BODY_CHAIN + [INFER_PREREQS, INFER_LEAVES, INFER_DISPATCH],
@@ -200,6 +235,25 @@ CASES = {
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'indexed': [
+        'SOURCE_INDEX_READ_BUILD_FULL',
+        'SOURCE_INDEX_DROP_ABSENT',
+        'SOURCE_INDEX_NAME_ABSENT',
+        'SOURCE_INDEX_READ_BUILD_PREFIX',
+        'SOURCE_INDEXED_MAKE_FIND',
+        'SOURCE_INDEXED_RESTRICT_FIND',
+        'SOURCE_INDEX_TABLE_BUILD_FIND',
+        'SOURCE_INDEXED_MAKE_TABLE',
+        'SOURCE_INDEX_FILTER_TABLE',
+        'SOURCE_INDEXED_RESTRICT_TABLE',
+        'SOURCE_INDEXED_RESTRICT_PROJ',
+        'SOURCE_INDEXED_PREFIX_EXACT',
+        'SOURCE_INDEXED_CLASS_READERS_REFINEMENT',
+        'SOURCE_INDEXED_CLASS_READERS_CONGRUENCE',
+        'SOURCE_INDEXED_CLASS_READERS_CANONICAL',
+        'SOURCE_INDEXED_FROZEN_CLASS_READER_COUNTEREXAMPLE',
+    ],
+    'split': ['SOURCE_SPLIT_DROP_ZERO', 'SOURCE_SPLIT_DROP_PREFIX', 'SOURCE_SPLIT_FILTER_TRUE', 'SOURCE_SPLIT_FILTER_FALSE', 'SOURCE_SPLIT_PREFIX_CONSTANTS', 'SOURCE_SPLIT_PREFIX_EXACT', 'SOURCE_SPLIT_VIEW_FIND'],
     'dispatch': ['SOURCE_CACHED_PROJECTION_GRADE_BODY_RUN', 'SOURCE_CACHED_IO_LAM_BODY_RUN', 'SOURCE_CACHED_IO_LET_BODY_RUN', 'SOURCE_CACHED_IO_PI_BODY_RUN', 'SOURCE_CACHED_FULL_INFERENCE_BODY', 'SOURCE_CACHED_IO_INFERENCE_BODY'],
     'body': ['SOURCE_CACHED_LAM_BODY_TRACE', 'SOURCE_CACHED_PI_BODY_TRACE', 'SOURCE_CACHED_LAM_ORIGINAL_BODY_RUN', 'SOURCE_CACHED_PI_ORIGINAL_BODY_RUN'],
     'lets': ['SOURCE_FUEL_RUNS_FIVE', 'SOURCE_CACHED_LET_BODY_TRACE', 'SOURCE_CACHED_LET_ORIGINAL_BODY_RUN'],
@@ -260,6 +314,9 @@ REVISED = {
     'Source_cached_effect_simulation': 1,
     'Source_cached_binder_simulation': 2,
     'Source_cached_inference_simulation': 8,
+    'Source_split_view': 1,
+    'Source_indexed_lookup_v2': 6,
+    'Source_indexed_class_readers': 2,
 }
 
 
