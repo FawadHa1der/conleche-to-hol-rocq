@@ -7,7 +7,8 @@ From ConLeche Require Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent
   AguaL AguaLNumericChecker AguaLCheckerABIResult AguaLDriverPhases AguaLDriverPhaseHeap
   AguaLBufferCall AguaLELFChecker AguaCheckerDriverAcceptance
   AguaLPendingPhaseB AguaLPendingDriver AguaLELFPending AguaLPendingChecks
-  AguaLDriverErrorObservation AguaLAbortClass AguaLDriverAbortClass AguaLPendingFailure.
+  AguaLDriverErrorObservation AguaLAbortClass AguaLDriverAbortClass AguaLPendingFailure
+  AguaLProcessStatus AguaLPendingFailedReads.
 Import X64Words X64 X64ELFMapping X64ELFCall X64ELFContent
   X64ExecutionBound X64NumericExecution AguaLPhysicalMemory AguaLCheckerImage
   AguaLNumericChecker AguaLCheckerABIResult AguaLBufferCall AguaLELFChecker
@@ -61,5 +62,42 @@ Proof.
   exact (explain _ _ _ _ _ _ Phase Result).
 Qed.
 
+(** The process status here is the default harness's decision applied to
+    the same returned register pair. No preservation of stdout is claimed. *)
+Theorem bytes_status other value input pins target d :
+  Z.of_nat (List.length input) + Z.of_nat (List.length pins) <= 64110976827376 ->
+  let initial := mapped (checkerFileBytes other checkerText) 4194304 value
+    (prepared input pins target d) in
+  exists bound, forall bits, exists steps final rest,
+    (steps <= bound)%nat /\
+    drive numericExecute steps (State initial (W (1675062 + 4194304))) bits = Some (final,rest) /\
+    CheckerReturn 4194304 heapBase heapSize inputBase (pinBase input) stackPointer
+      input pins initial target final /\
+    DriverOutcome initial target input pins final /\
+    AguaLDriverPhases.PhaseObservation input pins (machine final) /\
+    Reply heapBase inputBase (pinBase input) input pins (machine final) /\
+    Verdict heapBase inputBase (pinBase input) input pins (machine final) /\
+    Evidence heapBase inputBase (pinBase input) input pins (machine final) /\
+    AguaLProcessStatus.Exact input pins (machine final) /\
+    (forall t, t = 1 \/ t = 2 ->
+      AguaLProcessStatus.exitCode (machine final) = t ->
+      regs (machine final) RDX = W 2 /\
+      checker_error_tag (regs (machine final) RAX) = W t /\
+      (AguaLDriverPhases.phaseA input pins = AguaL.Error (AguaL.Aborted (regs (machine final) RAX)) \/
+       AguaLPendingFailedReads.FailureTrace input pins (regs (machine final) RAX))).
+Proof.
+  intro Space. destruct (bytes_verdict other value input pins target d Space) as [bound Run].
+  exists bound. intro bits.
+  destruct (Run bits) as
+    (steps & final & rest & Limit & Exec & Return & Outcome & Phase & Heap & Result & Explained).
+  exists steps,final,rest. split; [exact Limit|]. split; [exact Exec|].
+  split; [exact Return|]. split; [exact Outcome|]. split; [exact Phase|].
+  split; [exact Heap|]. split; [exact Result|]. split; [exact Explained|].
+  pose proof (AguaLProcessStatus.exact_status _ _ _ _ _ _ Phase Heap Result) as Exit.
+  split; [exact Exit|]. intro t.
+  exact (AguaLPendingFailedReads.process_origin _ _ _ t Phase Exit).
+Qed.
+
 End AguaLELFVerdict.
 Print Assumptions AguaLELFVerdict.bytes_verdict.
+Print Assumptions AguaLELFVerdict.bytes_status.
