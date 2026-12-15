@@ -1,0 +1,53 @@
+{
+  "operation": "source checkout and host inventory only; no proof acceptance",
+  "repository": "/workspace/conleche-to-hol-rocq",
+  "repository_commit": "4eb8e4144674ef3bd4e602d5af58ac2c9b8eaf01",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "upstreams": {
+    "con-leche": {
+      "path": "/workspace/upstream-con-leche",
+      "state": "exact_pin",
+      "commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0"
+    },
+    "con-agua": {
+      "path": "/workspace/upstream-con-agua",
+      "state": "exact_pin",
+      "commit": "25e131275d8e9df910c725eb770326f10a25a04e"
+    }
+  },
+  "linux_memory_kib": {
+    "MemTotal": 34905980,
+    "MemAvailable": 33412424
+  },
+  "workspace_disk_free_bytes": 30645714944,
+  "tools": {
+    "git": "/usr/local/bin/git",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "opam": null,
+    "ocamlc": null,
+    "ocamlfind": null,
+    "camlp5r": null,
+    "coqc": null,
+    "coqchk": null
+  },
+  "required_toolchain": {
+    "ocaml": "5.4.1",
+    "rocq_core": "9.2.0",
+    "rocq_runtime": "9.2.0",
+    "rocq_stdlib": "9.2.0",
+    "camlp5": "8.05.03",
+    "zarith": "1.14",
+    "camlp_streams": "5.0.1",
+    "toolchain_record": "verification/logs/rocq-native-toolchain-checkpoint.json",
+    "linux_package_record": "audit/evidence/toolchain.txt"
+  },
+  "next_steps": [
+    "Read verification/cloud/CONTINUE.md and verify the exact pushed branch, all source pins and current accepted boundaries.",
+    "Run python3 verification/cloud/workspace.py --clone-upstreams from the repository in a fresh parent workspace; inspect host/cgroup memory and disk.",
+    "Install/verify the recorded OCaml5.4.1, Rocq9.2.0, Camlp5/Zarith/camlp-streams and pinned HOL toolchains. Rebuild Linux artifacts and runtime; do not reuse Mac processes or blindly trust copied objects.",
+    "Create reviewed serial Linux compiler/kernel/HOL runners with cgroup-aware resource limits and durable success/failure receipts. Preserve historical Mac recipes and hashes.",
+    "Resume pending string push/writer/intern/caller/promotion proofs and actual HOL stage2/cohorts with independent audits before changing accepted counts.",
+    "Continue all parser/checker/foundation/inductive/quotient/runtime/compiler/ABI/ISA/native correspondence obligations. Complete final recursive audits; only then consider full-port completion. Existing verify_all.sh --proofs-only is not a completeness test."
+  ],
+  "full_port_complete": false
+}

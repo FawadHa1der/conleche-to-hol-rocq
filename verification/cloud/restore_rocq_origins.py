@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Recover selected Rocq compiler inputs from 4eb8e4144. No code from archives runs.
+
+The default trial checks a private temporary reconstruction and retains nothing.
+--restore publishes only to absent origin paths for rocq_incremental --check-origins.
+This script does not verify the compiler or accept a proof.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import tarfile
+import tempfile
+
+ROOT = Path('/workspace/conleche-to-hol-rocq')
+EV = ROOT / 'verification/cloud/evidence'
+BASE = Path('/workspace/.proof-native')
+TARGETS = {'main': ['main-stop-cleanup-v9'],
+           'agua': ['x64-linked-checker-v1', 'x64-anonymous-v1', 'agua-checker-reset-guards-v12']}
+# SHA256 of sorted lines "relative-archive-path sha256\n" from committed sidecars.
+CATALOG = {'main': '546c89dec689008be77ec7bbc3cc1950c104bcb77676cb6df7f89f3f2c8f9255',
+           'agua': '1a8fd0a55a9e0387a413bd2a350aaf2c6b4d98141450ff267ae659c752acbe4e'}
+MAIN = [f'main-stop-cleanup-v{i}' for i in range(1, 10)]
+AGUA = ([f'agua-checker-reset-guards-v{i}' for i in range(2, 13)] +
+        """fresh694-linux-v1 agua-name-slice-v2 agua-name-slice-v3 agua-checker-strings-slices-v1
+        x64-driver-mode-v1 x64-driver-mode-v2 x64-driver-abi-v1 x64-setup-guard-v1
+        x64-checker-stores-v2 x64-checker-entry-v1 x64-prologue-v2 x64-prologue-v3
+        x64-prologue-v4 x64-mode-entry-v1 checker-loaded-capacity-v1 checker-loaded-capacity-v2
+        x64-cap-body-v1 x64-pin-loop-v1 x64-intern-entry-v1 x64-anonymous-v1 x64-checked-layout-v1
+        x64-linked-checker-v1""".split())
+
+
+def check(test, message):
+    if not test:
+        raise ValueError(str(message))
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def standard(group):
+    files = [name + '/build.tar.gz' for name in (MAIN if group == 'main' else AGUA)]
+    if group == 'main':
+        files += [MAIN[i-1] + '/new-compiler-outputs.tar.gz' for i in (1, 3, 4, 5, 6, 8, 9)]
+    files = {k: (EV / (k + '.sha256')).read_text().split()[0] for k in sorted(files)}
+    check(digest(''.join(f'{k} {v}\n' for k, v in files.items()).encode()) == CATALOG[group],
+          'archive digest catalog mismatch')
+    for key, expected in files.items():
+        name = key.split('/')[0]
+        if name == 'fresh694-linux-v1':
+            name = 'linux-fresh694-v1'
+        yield name, name, [EV / key], expected
+
+
+def special(group):
+    if group == 'main':
+        yield ('worker-held-count-phases-linux-fresh-v1', 'build',
+               [EV / 'worker-held-count-phases-failure-v1/actual-failed-build.tar.gz'],
+               '4c1d9c39f2dfac7372e9bdcb9c640e0308ff4107a2270ee20ddb8340f4b7ee38')
+        yield ('worker-held-count-partial269-v1', 'build',
+               [EV / 'worker-held-count-partial269-kernel-pass-v1/actual-partial-kernel-build.tar.gz'],
+               '9beb74e337177bb7a9fdb59d509564f42d5969a780a87c70ce3073028630c27b')
+        split = EV / 'worker-count-decision-main-failure-v1/archive-parts-v1'
+        yield ('worker-count-decision-main-partial-v1', 'generation',
+               [split / f'part-{i:03d}.bin' for i in range(5)],
+               'b8d4cc78325b2f375dfc9fd94f491fdf2559fcae33c61cffc76046e690968e1c')
+    else:
+        yield ('linux-push-writer-v1', 'linux-push-writer-v1', [EV / 'push-writer-v1-stopped.tar.gz'],
+               'c36caa5f2b46eb200546a8842e3ae5f94e1983ebfe07fbca2445afc95c2b1c65')
+        yield ('linux-push-writer-partial583-v1', 'linux-push-writer-partial583-v1',
+               [EV / 'partial583-v1-actual.tar.gz'],
+               'ee880001707cc58e03749aad5a7642419fbf39463985db9930f1dab74dfe6ee7')
+        # This tar stores the build contents directly, without a top-level folder.
+        yield ('linux-push-writer-repair-v4', None,
+               [EV / 'push-writer-repair-v4-kernel-pass-v1/actual-completed-build.tar.gz'],
+               '956a7c9ddb1c43213bd8c61b2f7d4ce0fbc22827bbc6fb84742fe2173a6e8d4d')
+
+
+def relative(name):
+    p = Path(name)
+    check(not p.is_absolute() and p.parts and '..' not in p.parts and str(p) == name, name)
+    return p
+
+
+def unpack(stage, name, member_root, paths, expected):
+    # Read the same immutable bytes we hash. Never use tar paths for a build name.
+    data = b''.join(p.read_bytes() for p in paths)
+    check(digest(data) == expected, paths)
+    folder = stage / name
+    folder.mkdir(exist_ok=True)
+    count = 0
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r|gz') as tar:
+        for m in tar:
+            if m.isdir() and m.name in ('.', './'):
+                continue
+            path = relative(m.name.removeprefix('./'))
+            if m.isdir() or (member_root and path.parts[0] != member_root):
+                continue
+            tail = path.parts[1:] if member_root else path.parts
+            check(m.isfile() and tail, m.name)
+            out = folder.joinpath(*tail)
+            if out.suffix in ('.glob', '.aux', '.cache', '.vos', '.vok'):
+                continue
+            out.parent.mkdir(exist_ok=True, parents=True)
+            with out.open('xb') as dst, tar.extractfile(m) as src:
+                shutil.copyfileobj(src, dst)
+            count += 1
+    check(count, 'no matching regular archive members: ' + str(paths))
+    print('verified', name, expected, count, flush=True)
+
+
+def x64_evidence(stage):
+    # This older run retained its metadata and logs loose. Source and object
+    # bytes are available in downstream builds under the original SHA256.
+    evidence = EV / 'x64artifact-v1'
+    manifest = evidence / 'root-review.json'
+    check(sha(manifest) == '379e1de102d436de91fb221626ce80fb3cbfc1c6c01cadaba4a23db82fcf781a',
+          manifest)
+    for key, expected in json.loads(manifest.read_bytes())['preserved_files'].items():
+        name = relative(key)
+        out = stage / 'linux-x64artifact-v1' / re.sub('^commands/', 'evidence/', str(name))
+        out.parent.mkdir(exist_ok=True, parents=True)
+        data = (evidence / name).read_bytes()
+        check(digest(data) == expected, name)
+        with out.open('xb') as dst:
+            dst.write(data)
+
+
+def verify_inputs(stage, targets, snapshot=None):
+    # Only .v and .vo can be missing from an archive. For an omitted file
+    # use an exact-name, exact-hash data copy. Never synthesize controls.
+    store, seen = {}, {}
+    folders = set(stage.iterdir())
+    for folder in sorted(folders):
+        for f in folder.glob('*.v*'):
+            if f.suffix in ('.v', '.vo') and f.is_file():
+                store.setdefault((f.name, sha(f)), f)
+    copies = 0
+
+    def require(original, expected):
+        nonlocal copies
+        path = relative(str(Path(original).relative_to('/workspace')))
+        absolute = Path('/workspace') / path
+        if absolute.is_relative_to(BASE):
+            local = stage / absolute.relative_to(BASE)
+            if not local.exists() and len(local.relative_to(stage).parts) == 2:
+                source = store.get((local.name, expected))
+                if source and local.parent.is_dir():
+                    with local.open('xb') as dst, source.open('rb') as src:
+                        shutil.copyfileobj(src, dst)
+                    copies += 1
+        else:
+            check(absolute.is_relative_to(ROOT), absolute)
+            local = snapshot / absolute.relative_to(ROOT) if snapshot else absolute
+        if local not in seen:
+            seen[local] = sha(local)
+        check(seen[local] == expected, local)
+        return local
+
+    for name in targets:
+        folder = stage / name
+        plan = json.loads((folder / 'source-plan.json').read_bytes())['modules']
+        for module, row in plan.items():
+            check(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', module), module)
+            marker = json.loads((folder / 'compiled' / (module + '.json')).read_bytes())
+            check(row['sha256'] == marker['source_sha256'], module)
+            require(BASE / name / (module + '.v'), marker['source_sha256'])
+            require(BASE / name / (module + '.vo'), marker['object_sha256'])
+            ref = marker.get('original_compile_receipt', marker)
+            receipt = json.loads(require(ref['receipt'], ref['receipt_sha256']).read_bytes())
+            cwd = Path(receipt['cwd'])
+            check(cwd.parent == BASE and stage / cwd.name in folders, cwd)
+            source_plan = stage / cwd.name / 'source-plan.json'
+            identity = stage / cwd.name / 'identity.json'
+            check(identity.is_file() and source_plan.is_file(), cwd)
+            check(receipt['outputs'] == {str(cwd / (module + '.vo')): marker['object_sha256']}, module)
+            for group in ('inputs', 'outputs'):
+                for path, expected in receipt[group].items():
+                    require(path, expected)
+            for filename, expected in receipt['evidence_files'].items():
+                require(Path(ref['receipt']).parent / relative(filename), expected)
+        print(name, len(plan), 'compiler receipt inputs located', flush=True)
+    print(copies, 'exact data copies,', len(seen), 'checked files')
+
+
+def main():
+    global EV
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('group', choices=TARGETS)
+    parser.add_argument('--restore', action='store_true')
+    parser.add_argument('--snapshot', action='store_true',
+                        help='read archives and controls from a staged checkout while Git is fetching')
+    args = parser.parse_args()
+    snapshot = BASE / 'recovery/selection' if args.snapshot else None
+    if snapshot:
+        EV = snapshot / EV.relative_to(ROOT)
+        print('Prechecking staged controls. --check-origins still requires original paths.')
+    check(BASE.resolve(strict=True) == BASE and EV.resolve(strict=True) == EV, 'non-canonical roots')
+    specs = [*standard(args.group), *special(args.group)]
+    names = {name for name, _, _, _ in specs}
+    if args.group == 'agua':
+        names.add('linux-x64artifact-v1')
+    if args.restore:
+        for name in names:
+            check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
+    with tempfile.TemporaryDirectory(prefix='origin-staging-', dir=BASE) as tmp:
+        stage = Path(tmp)
+        for spec in specs:
+            unpack(stage, *spec)
+        if args.group == 'agua':
+            x64_evidence(stage)
+        check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
+        verify_inputs(stage, TARGETS[args.group], snapshot)
+        if args.restore:
+            for name in sorted(names):
+                destination = BASE / name
+                destination.mkdir(mode=0o700)
+                for child in (stage / name).iterdir():
+                    child.rename(destination / child.name)
+    print('Restored' if args.restore else 'Trial passed', 'without proof acceptance.')
+    print('Supporting directories may be partial. Only use the following explicit origins.')
+    print('Check separately with rocq_incremental.py --check-origins --prefix',
+          BASE / 'opam/conleche-linux', ' '.join('--origin ' + str(BASE / n) for n in TARGETS[args.group]))
+
+
+if __name__ == '__main__':
+    main()

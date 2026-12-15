@@ -1,0 +1,10 @@
+{
+  "cmd": "cd /workspace/.proof-native\nset -o noclobber\nflock -n /workspace/.proof-linux/proof.lock timeout 90 python3 -B topkg-study/rebuild.py > recovery/topkg-attempt-1.log 2>&1\nrc=$?\ntail -6 recovery/topkg-attempt-1.log\nexit \"$rc\"",
+  "result": {
+    "chunk_id": "099e25",
+    "wall_time_seconds": 0.941300098,
+    "exit_code": 0,
+    "original_token_count": 152,
+    "output": "ocamlc.opt -c -g -bin-annot -safe-string -I src -I src-bin -I test -I src-care -o src/topkg_main.cmi src/topkg_main.mli\nocamlc.opt -c -g -bin-annot -safe-string -I src -I src-bin -I test -I src-care -o src/topkg_main.cmo src/topkg_main.ml\nocamlc.opt -c -g -bin-annot -safe-string -I src -I src-bin -I test -I src-care -o src/topkg.cmi src/topkg.mli\nocamlc.opt -c -g -bin-annot -safe-string -I src -I src-bin -I test -I src-care -o src/topkg.cmo src/topkg.ml\nVerified topkg.cmi and all 40 staged annotations against the original inventory.\nSTAGED_SRC=/workspace/.proof-native/topkg-study/rebuild-qt301cmu/src\n"
+  }
+}
