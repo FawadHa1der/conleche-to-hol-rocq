@@ -36,3 +36,10 @@ does not identify which tactic was running. The final 33 modules were
 unattempted. The [build](build.tar.gz) retains the requests, logs and
 stop receipt. The [new objects](new-compiler-outputs.tar.gz) have
 separate checksums for reuse. This run did not enter the kernel audit.
+
+The [Agua recovery trial](restore-trial.log) checked 45,313 files and
+made 9,197 exact copies in temporary staging. It confirmed the 1,970
+successful compiles and the 300-second stop at the next unprocessed
+coqdep entry. The stopped module and the untouched suffix cannot be
+used as compiles. Run `python3 -B verification/cloud/restore_rocq_origins.py agua --continuation`
+to repeat. Reuse requires the separate live toolchain and receipt checks.

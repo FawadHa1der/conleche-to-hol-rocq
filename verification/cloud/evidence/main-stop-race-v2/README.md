@@ -13,3 +13,9 @@ have SHA-256 sidecars. The [launch](launch-tool-return.json) and
 [terminal return](terminal-tool-return.json) preserve the failed run.
 The [next plan](../main-stop-race-v3/README.md) changes only the two
 failing files. Recursive checking is pending. `full_port_complete=false`.
+
+The [Main recovery trial](restore-trial.log) located the records of
+all 1,747 successful compiles in a temporary reconstruction, including
+the three new ones. It checked 31,869 files and made 8,949 exact data
+copies. Run `python3 -B verification/cloud/restore_rocq_origins.py main --continuation`
+from the repository root to repeat the trial.

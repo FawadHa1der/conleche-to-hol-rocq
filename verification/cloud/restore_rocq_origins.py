@@ -30,8 +30,12 @@ MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2
 DRIVER = 'agua-loaded-elf-driver-v4'
 RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
 RETRY_CATALOG = '7bc04adf38d223838cca84c270dc77d654affd4488c28535fc0bc84214200229'
-SOURCES = ['agua-source-aborts-v1', 'agua-source-aborts-v2', 'agua-source-pending-v2', 'agua-source-pending-v3', 'agua-source-pending-v4', 'x64-main-call-v1', 'x64-main-call-v2']
-SOURCE_CATALOG = 'b8b1f76ba2197c73584dc6b2889cf6c6043c745d6e074095a2eb38d1773c3b64'
+SOURCES = ['agua-source-aborts-v1', 'agua-source-aborts-v2', 'agua-source-pending-v2',
+           'agua-source-pending-v3', 'agua-source-pending-v4', 'x64-main-call-v1', 'x64-main-call-v2',
+           'agua-pending-verdict-v5']
+SOURCE_CATALOG = '9de69722c4d2434f7c03322d0a19fef037c74de232fba35de514718572b9fe9f'
+WORKERS = ['main-stop-race-v2']
+WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b179969727'
 RETRY_COQDEP = {
     RETRIES[0]: 'd8a2801bb5eb9deb34808b52434d1706c5a931ae9c68edeb96e3dc3e036fd00f',
     RETRIES[1]: '4834ed8258ef5757813e987b6b83a0df55178969bce292414af84e1bb36fa130',
@@ -42,6 +46,8 @@ RETRY_COQDEP = {
     SOURCES[4]: '35272dd28318db1bc9ae36a658e822830d7a34ff54c37b0ff3aeb7d02c40094e',
     SOURCES[5]: 'a339d9562cabad221944d316a73b51720db6d473ac863da8f6937beec1f8aaf6',
     SOURCES[6]: '4d596f1b566788f061f3ba9100b01b3044dc2aa1962ef980a49cc8969391b217',
+    SOURCES[7]: '2775415ced07995e20d6a191acd7fcd0a0443843e38b269f8a466e3a13b80355',
+    WORKERS[0]: '5ad024a7f864639016fd4c5e1e10a3545b58ef430624ec89a9efd098ea0205a6',
 }
 COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
 AGUA = ([f'agua-checker-reset-guards-v{i}' for i in range(2, 13)] +
@@ -78,14 +84,19 @@ def continuation_main():
     files = [name + '/build.tar.gz' for name in MORE_MAIN]
     files += [name + '/new-compiler-outputs.tar.gz' for name in MORE_MAIN[::2]]
     yield from catalog(files, MORE_CATALOG)
+    yield from diagnostics(WORKERS, WORKER_CATALOG)
 
 
 def continuation_agua():
     files = [name + '/build.tar.gz' for name in RETRIES]
     files.append(RETRIES[-1] + '/new-compiler-outputs.tar.gz')
     yield from catalog(files, RETRY_CATALOG)
-    files = [name + '/' + archive for name in SOURCES for archive in ('build.tar.gz', 'new-compiler-outputs.tar.gz')]
-    yield from catalog(files, SOURCE_CATALOG)
+    yield from diagnostics(SOURCES, SOURCE_CATALOG)
+
+
+def diagnostics(names, fingerprint):
+    files = [name + '/' + archive for name in names for archive in ('build.tar.gz', 'new-compiler-outputs.tar.gz')]
+    yield from catalog(files, fingerprint)
 
 
 def catalog(files, fingerprint):
@@ -291,6 +302,31 @@ def retry_prefix(stage, name, previous, reused):
     return prefix
 
 
+def stopped_prefix(folder, order, result, processed):
+    """Require a recorded wall stop at the first unprocessed coqdep entry."""
+    original = BASE / folder.name
+    index = len(processed)
+    check(index < len(order) and processed == set(order[:index]), 'wrong source partition: ' + folder.name)
+    module = order[index]
+    check(result.get('status') == 'failed' and result.get('compile_only') is True
+          and result.get('commands'), 'missing stop record')
+    ref = result['commands'][-1]
+    path = relative(str(Path(ref['receipt']).relative_to(original)))
+    check(len(path.parts) == 3 and path.parts[0] == 'evidence' and path.name == 'receipt.json',
+          'invalid stop receipt path')
+    raw = (folder / path).read_bytes()
+    check(digest(raw) == ref['receipt_sha256'], 'changed stop receipt')
+    run = json.loads(raw)
+    check(run['status'] == 'resource_stopped' and run['failure'] == 'RuntimeError: wall time cap'
+          and run['cwd'] == str(original) and run['command'][-1] == module + '.v'
+          and Path(run['command'][0]).name == 'coqc'
+          and run['expected_outputs'] == [str(original / (module + '.vo'))]
+          and not run.get('outputs') and not run['proof_acceptance'] and not run['full_port_complete'],
+          'wrong compiler stop')
+    print(folder.name, 'stopped before completing', module, flush=True)
+    return index
+
+
 def source_successes(stage, name):
     # New compiles are interspersed with copies, failures and blocked modules.
     # A --keep-going build is not necessarily a contiguous prefix.
@@ -309,7 +345,9 @@ def source_successes(stage, name):
     modules = [m for m in order if m in selected]
     if 'failed_modules' in result:
         failed, blocked = set(result['failed_modules']), set(result['blocked_modules'])
-        check(len(selected) + len(failed) + len(blocked) == len(order) and selected | failed | blocked == set(order),
+        processed = selected | failed | blocked
+        end = len(order) if processed == set(order) else stopped_prefix(folder, order, result, processed)
+        check(len(selected) + len(failed) + len(blocked) == end,
               'wrong source partition: ' + name)
     check(len(modules) == len(new) + len(reused)
           and set((folder / 'compiled').iterdir()) == {folder / 'compiled' / (m + '.json') for m in modules},
@@ -422,7 +460,7 @@ def main():
     targets = TARGETS[args.group].copy()
     if args.continuation and args.group == 'main':
         specs.extend(continuation_main())
-        targets.extend(MORE_MAIN)
+        targets.extend([*MORE_MAIN, *WORKERS])
     if args.continuation and args.group == 'agua':
         specs.extend(continuation_agua())
     names = {name for name, _, _, _ in specs}
@@ -441,6 +479,9 @@ def main():
         if args.group == 'agua':
             x64_evidence(stage)
         prefixes = {}
+        if args.continuation and args.group == 'main':
+            for name in WORKERS:
+                prefixes[name] = source_successes(stage, name)
         if DRIVER in targets:
             prefixes[DRIVER] = restore_batches(stage)
             previous = DRIVER

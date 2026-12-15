@@ -120,9 +120,10 @@ class TestRestore(unittest.TestCase):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
             continuation = list(r.continuation_agua())
-            self.assertEqual(len(continuation), 17)
+            self.assertEqual(len(continuation), 19)
+            self.assertEqual(len(list(r.continuation_main())), 7)
             self.assertEqual([name for name, *_ in continuation[3:]],
-                             [name for name in r.SOURCES for _ in range(2)])
+                             [name for name in sorted(r.SOURCES) for _ in range(2)])
 
     def test_changed_source_catalog(self):
         for name, _, paths, digest in r.continuation_agua():
@@ -300,6 +301,42 @@ class TestRestore(unittest.TestCase):
     def test_source_interleaved_successes_skip_unfinished_module(self):
         _, verify = self.source_fixture()
         self.assertEqual(verify(), ['B', 'A'])
+
+    def test_recorded_stop_only_at_next_module(self):
+        folder, _ = self.source_fixture()
+        cwd = r.BASE / folder.name
+        path = Path('evidence/attempt/receipt.json')
+        receipt = folder / path
+        receipt.parent.mkdir(parents=True)
+        stop = dict(status='resource_stopped', failure='RuntimeError: wall time cap',
+                    command=['coqc', '-q', '-R', '.', 'ConLeche', 'E.v'], cwd=str(cwd),
+                    expected_outputs=[str(cwd / 'E.vo')], proof_acceptance=False, full_port_complete=False)
+        result = dict(compiled_modules=['B'], reused_modules=['A'], failed_modules={'C': {}},
+                      blocked_modules={'D': ['C']}, status='failed', compile_only=True)
+
+        def save(**edits):
+            receipt.write_text(json.dumps(stop | edits))
+            ref = dict(receipt=str(cwd / path), receipt_sha256=r.sha(receipt))
+            (folder / 'result.json').write_text(json.dumps(result | dict(commands=[ref])))
+
+        def recover(order):
+            with patch.object(r, 'driver_order', return_value=(order, 'plan')):
+                return r.source_successes(self.stage, folder.name)
+
+        save()
+        self.assertEqual(recover('ACDBEF'), ['A', 'B'])
+        with self.assertRaisesRegex(ValueError, 'wrong source partition'):
+            recover('ACDEBF')
+        with self.assertRaisesRegex(ValueError, 'wrong compiler stop'):
+            recover('ACDBFE')
+        receipt.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'changed stop receipt'):
+            recover('ACDBEF')
+        for change in [dict(status='command_failed'), dict(full_port_complete=True),
+                       dict(outputs={'E.vo': 'unexpected'}), dict(failure='other')]:
+            save(**change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'wrong compiler stop'):
+                recover('ACDBEF')
 
     def test_source_success_set(self):
         folder, verify = self.source_fixture()
