@@ -21,7 +21,7 @@ Proof. unfold phaseA. apply phase_a. Qed.
 Lemma one_low : (U (W 1) <? halfModulus) = true.
 Proof. reflexivity. Qed.
 Lemma reject_distinct : W 1 <> checkerAccept.
-Proof. discriminate. Qed.
+Proof. intro Same. apply (f_equal U) in Same. change (1 = 71757147230292) in Same. discriminate. Qed.
 Local Opaque phaseA phaseB checkerAccept U W marker.
 
 Definition Handoff input pins m n :=

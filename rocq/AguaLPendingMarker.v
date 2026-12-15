@@ -31,12 +31,12 @@ Proof. exact (initial t input pins). Qed.
 Local Opaque AguaCheckerSourceProgram checkerTable exec invoke run U W add ld64.
 Definition marker n := add (W halfModulus) n.
 Definition pending m n :=
-  ld64 m (tier0 1) (W 130) = Ok n /\ U n < halfModulus.
+  ld64 m (tier0 1) (W 130) = Ok n /\ U n <= pendingLimit.
 
-Lemma marker_spec n : U n < halfModulus ->
+Lemma marker_spec n : U n <= pendingLimit ->
   U (marker n) = halfModulus + U n /\ sub (marker n) (W halfModulus) = n.
 Proof.
-  intro Small. pose proof (U_range n) as Range.
+  intro Small. apply marker_room in Small. pose proof (U_range n) as Range.
   assert (Half : U (W halfModulus) = halfModulus).
   { rewrite U_W, Z.mod_small; unfold halfModulus, wordModulus; lia. }
   assert (Value : U (marker n) = halfModulus + U n).

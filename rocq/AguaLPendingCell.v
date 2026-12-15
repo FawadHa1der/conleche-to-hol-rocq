@@ -9,8 +9,13 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingCell.
 
+(** The inclusive upper bound used by ConAgua/Arena/DeclBase.lean, PendR.bound. *)
+Definition pendingLimit : Z := 4611686018427387904.
+Lemma marker_room n : U n <= pendingLimit -> U n < halfModulus.
+Proof. unfold pendingLimit, halfModulus. lia. Qed.
+
 Definition PendingBound (m : AguaL.mem) : Prop :=
-  forall n, ld64 m (tier0 1) (W 130) = Ok n -> U n < halfModulus.
+  forall n, ld64 m (tier0 1) (W 130) = Ok n -> U n <= pendingLimit.
 
 Definition safeIndex : expr -> bool := controlCellIndexSafe (W 130).
 
@@ -77,7 +82,7 @@ Qed.
 Theorem initial t input pins : PendingBound (initialHeap t input pins).
 Proof.
   intros n Read. unfold ld64, initialHeap, loadHeap in Read. cbn [words] in Read.
-  apply read_zero in Read. rewrite Read. reflexivity.
+  apply read_zero in Read. rewrite Read. change (0 <= pendingLimit). unfold pendingLimit. lia.
 Qed.
 
 End AguaLPendingCell.

@@ -90,3 +90,10 @@ include combining the code, checking the inlining transformation, and
 joining the linked image to the sequential driver. The separate
 [pending dispatch plan](../agua-pending-dispatch-v1/README.md) builds
 on that result.
+
+The [fifth archive](compiled-1236-1270.json) includes the global program,
+artifact and ABI links, mode and sequential links, inline index and
+first 23 inlining batches. Through [module 1,270](through-1270.log)
+574 modules compiled and 696 matched earlier receipts. The [extended
+dispatch plan](../agua-pending-checks-v1/README.md) strengthens the
+counter bound and tracks individual pending calls.

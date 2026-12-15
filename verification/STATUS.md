@@ -61,9 +61,11 @@ relocation, numeric execution and ELF mapping. Recursive checking of
 those results and integration with the whole driver remain open.
 The separate matching trace stops before the body of intern_nanon.
 The [combined driver build](cloud/evidence/agua-loaded-elf-driver-v4/README.md)
-has archived the first 1,200 of 1,333 module results. It tests the
-link to the sequential checker calls and their final heap. No recursive
-kernel credit follows from compiling those modules. The [recovery tests](cloud/evidence/origin-continuation-v1/README.md)
+has archived the first 1,270 of 1,333 module results, including all
+57 code batches and the linked artifact. The [pending check plan](cloud/evidence/agua-pending-checks-v1/README.md)
+adds a bound on the marker, an installation count and the per-item
+calls on the same heap. Those new sources await compilation. No recursive
+kernel credit follows from compiling modules. The [recovery tests](cloud/evidence/origin-continuation-v1/README.md)
 cover this prefix and the new Main compiles on a fresh restore.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)

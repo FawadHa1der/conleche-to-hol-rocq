@@ -21,13 +21,13 @@ Definition pushFunction : fundecl := FunDecl 3%nat 4%nat
        (Return [(Const (W 0))]))))))).
 
 Local Lemma increment n :
-  (U (W 4611686018427387904) <=? U n) = false -> U (add n (W 1)) < halfModulus.
+  (U (W 4611686018427387904) <=? U n) = false -> U (add n (W 1)) <= pendingLimit.
 Proof.
   intro Below. apply Z.leb_gt in Below.
   rewrite U_W, Z.mod_small in Below by (unfold wordModulus; lia).
   assert (One : U (W 1) = 1) by (rewrite U_W, Z.mod_small; unfold wordModulus; lia).
   pose proof (U_range n).
-  rewrite add_unsigned, One, Z.mod_small; unfold wordModulus, halfModulus in *; lia.
+  rewrite add_unsigned, One, Z.mod_small; unfold wordModulus, pendingLimit in *; lia.
 Qed.
 
 Local Lemma read_back (xs : list word) i v n :
@@ -43,7 +43,7 @@ Qed.
 
 Local Opaque U W add mul.
 Local Lemma written m v :
-  U v < halfModulus -> PendingBound (set64 m (tier0 1) (W 130) v).
+  U v <= pendingLimit -> PendingBound (set64 m (tier0 1) (W 130) v).
 Proof.
   intros Small n Read.
   change (checked (getZ (setZ (words m (tier0 1)) (U (W 130)) v) (U (W 130))) = Ok n) in Read.
