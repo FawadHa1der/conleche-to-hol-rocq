@@ -113,7 +113,9 @@ for rows 84, 103 and 105. The [application, binder and cached trials](cloud/evid
 passed 108, 103 and 137 statements in isolation. The [call simulations](cloud/evidence/hol-chained-calls-trials-v1/README.md)
 passed ten, including all five row 95 proofs. The [application and initial binder trials](cloud/evidence/hol-chained-grade-trials-v1/README.md)
 passed 145 and 107 statements respectively, including all ten proofs in
-row 106. Prerequisites overlap. The combined 65–110 preflight passed
+row 106. The [binder and inference dispatch trial](cloud/evidence/hol-chained-dispatch-trials-v1/README.md)
+passed 226 statements through both inference bodies. Prerequisites
+overlap. The combined 65–110 preflight passed
 on the rebuilt switch. Replay and registration checking remain open.
 
 The 1,019-module reset and guard build reached

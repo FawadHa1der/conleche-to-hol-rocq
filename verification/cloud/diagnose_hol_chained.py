@@ -143,7 +143,51 @@ INITIAL = {
     'Source_abstract_range': [(23, 32)],
     'Source_binder_chained_inference': [(133, 156)],
 }
+BINDER_PREREQS = {
+    'Source_knot_fuel_monotone': [(34, 40)],
+    'Source_fuel_run_composition': [(51, 54)],
+    'Source_abstract_range': [(33, 39)],
+    'Source_cached_bulk_mirrors': [(10, 50), (70, 88)],
+    'Source_cached_inference_operations': [(39, 42), (49, 59)],
+    'Source_syntax': [(120, 123)],
+    'Source_frame': [(5, 13)],
+    'Source_io': [(15, 19)],
+    'Source_bulk_inference_frames': [(12, 27)],
+    'Source_cached_call_composition': [(38, 44)],
+    'Source_cached_bulk_leaf_simulation': [(15, 113)],
+    'Source_cached_bulk_mirror_fuel': [(9, 32), (39, 48)],
+    'Source_cached_bulk_step_joins': [(26, 77), (83, 108)],
+    'Source_cached_bulk_loop_simulation': [(13, 57)],
+}
+BODY_CHAIN = [
+    reads.STATE, reads.INVARIANT, INST, KNOT, APPLICATION, SPINE_RUN, SPINE_BODIES,
+    {'Source_cached_spine_simulation': [(28, 210)]},
+    BINDER_PREREQS, CHAINED, INITIAL, {'Source_cached_binder_simulation': [(23, 116)]},
+]
+INFER_PREREQS = {
+    'Source_cached_call_composition': [(21, 30), (45, 51)],
+    'Source_knot_fuel_monotone': [(41, 55)],
+    'Source_fuel_run_composition': [(55, 64)],
+    'Source_io_let': [(13, 17)],
+    'Source_projection': [(11, 13)],
+    'Source_cached_inference_simulation': [(30, 95)],
+}
+INFER_LEAVES = {
+    'Source_cached_constant_reads': [(52, 67)],
+    'Source_cached_constant_effects': [(11, 18)],
+    'Source_cached_constant_backing': [(9, 28), (45, 67)],
+    'Source_cached_inference_body': [(104, 119)],
+    'Source_indexed_literal_guards': [(24, 31)],
+}
+INFER_DISPATCH = {
+    'Source_cached_constant_effects': [(49, 56)],
+    'Source_cached_leaf_refinement': [(27, 103)],
+    'Source_cached_inference_simulation': [(96, 254)],
+}
 CASES = {
+    'body': BODY_CHAIN,
+    'lets': BODY_CHAIN + [INFER_PREREQS],
+    'dispatch': BODY_CHAIN + [INFER_PREREQS, INFER_LEAVES, INFER_DISPATCH],
     'grade': [reads.STATE, reads.INVARIANT, CALLS, GRADE],
     'initial': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED, INITIAL],
     'spine_run': [reads.STATE, reads.INVARIANT, INST, KNOT, APPLICATION, SPINE_RUN, SPINE_BODIES,
@@ -156,6 +200,9 @@ CASES = {
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'dispatch': ['SOURCE_CACHED_PROJECTION_GRADE_BODY_RUN', 'SOURCE_CACHED_IO_LAM_BODY_RUN', 'SOURCE_CACHED_IO_LET_BODY_RUN', 'SOURCE_CACHED_IO_PI_BODY_RUN', 'SOURCE_CACHED_FULL_INFERENCE_BODY', 'SOURCE_CACHED_IO_INFERENCE_BODY'],
+    'body': ['SOURCE_CACHED_LAM_BODY_TRACE', 'SOURCE_CACHED_PI_BODY_TRACE', 'SOURCE_CACHED_LAM_ORIGINAL_BODY_RUN', 'SOURCE_CACHED_PI_ORIGINAL_BODY_RUN'],
+    'lets': ['SOURCE_FUEL_RUNS_FIVE', 'SOURCE_CACHED_LET_BODY_TRACE', 'SOURCE_CACHED_LET_ORIGINAL_BODY_RUN'],
     'grade': ['SOURCE_CACHED_GRADE_INFER_RUN', 'SOURCE_CACHED_GRADE_WHNF_RUN'],
     'initial': ['SOURCE_BULK_LAMS_INITIAL_CHAINED_BODY', 'SOURCE_BULK_PIS_INITIAL_CHAINED_BODY'],
     'spine_run': ['SOURCE_CACHED_GRADE_INFER_RUN', 'SOURCE_CACHED_GRADE_WHNF_RUN',
@@ -211,6 +258,8 @@ REVISED = {
     'Source_cached_bulk_loop_simulation': 2,
     'Source_cached_spine_simulation': 7,
     'Source_cached_effect_simulation': 1,
+    'Source_cached_binder_simulation': 2,
+    'Source_cached_inference_simulation': 8,
 }
 
 
