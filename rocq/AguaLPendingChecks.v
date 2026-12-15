@@ -35,7 +35,7 @@ Definition Checks m count last :=
 
 Theorem checks m count last : PendingRun m count last -> Checks m count last.
 Proof.
-  intro Pending. destruct (AguaLPendingReads.pending_reads _ _ _ Pending) as [Same Each].
+  intro Pending. destruct (AguaLPendingReads.pending_reads _ _ _ Pending) as [Same [_ Each]].
   split; [exact Same|]. split; [exact Each|].
   destruct Pending as (k & tag & returned & final & _ & Header & Run & Last). subst last.
   destruct (AguaLPendingRange.complete _ _ _ _ _ _ Run) as [_ Order].

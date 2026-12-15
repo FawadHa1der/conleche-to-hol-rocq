@@ -2,7 +2,7 @@
     by check_a. In particular scratch_enter cannot replace those records. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedArray
-  AguaCheckerSourceProgram AguaLPendingPhaseB AguaLPendingRange AguaLPendingItem.
+  AguaCheckerSourceProgram AguaLPendingPhaseB AguaLPendingRange AguaLPendingItem AguaLPendingDecode AguaLPendingPool.
 Import ListNotations X64Words AguaL AguaLArenaMemory AguaLProtectedArray
   AguaLPendingPhaseB AguaLPendingRange AguaLPendingItem.
 Open Scope string_scope.
@@ -42,6 +42,7 @@ Definition ReadAt m i :=
     nth_error (records m) (3*i) = Some group /\
     nth_error (records m) (3*i+2) = Some visibility /\
     records (heap s) = records m /\
+    AguaLPendingDecode.erecP (heap s) = AguaLPendingDecode.erecP m /\
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k)
       "check_value_group" [visibility;group] s = Ok (values,after).
 
@@ -63,6 +64,7 @@ Proof.
   intros (k & Guard & evs & entered & group & visibility & values & after &
     dvs & dropped & Enter & First & Third & Check & _ & _) Small.
   pose proof (preserves "scratch_enter" _ _ _ _ _ eq_refl Enter) as Frame.
+  pose proof (AguaLPendingPool.pool _ _ _ _ _ _ AguaLPendingPool.enter Enter) as Pool.
   change (records (heap entered) = records m) in Frame.
   assert (Index : U (W (Z.of_nat i)) = Z.of_nat i).
   { rewrite U_W. apply Z.mod_small. unfold wordModulus. lia. }
@@ -71,32 +73,37 @@ Proof.
   pose proof (observed (heap entered) (add (mul (W 3) (W (Z.of_nat i))) (W 2)) visibility (3*i+2)%nat ltac:(rewrite Upper, Index; lia) Third) as Visible.
   rewrite Frame in Handle, Visible.
   exists group,visibility,k,(setLoc (setLoc (setLocs entered [4%nat] evs) 2 group) 3 visibility),
-    values,after. exact (conj Handle (conj Visible (conj Frame Check))).
+    values,after. exact (conj Handle (conj Visible (conj Frame (conj Pool Check)))).
 Qed.
 
 Lemma all_reads tag lo hi m final :
   Ordered tag lo hi m final ->
-  records final = records m /\ forall i, (lo <= i < hi)%nat -> ReadAt m i.
+  records final = records m /\ AguaLPendingDecode.erecP final = AguaLPendingDecode.erecP m /\
+  forall i, (lo <= i < hi)%nat -> ReadAt m i.
 Proof.
   intro Order.
   induction Order as [index m|index limit initial fuel start returned middle last
-    Before Small Heap Call Tail [Kept Read]].
-  - split; [reflexivity|]. intros i Inside. lia.
+    Before Small Heap Call Tail [Kept [Stable Read]]].
+  - split; [reflexivity|]. split; [reflexivity|]. intros i Inside. lia.
   - pose proof (preserves "check_pending" _ _ _ _ _ eq_refl Call) as Frame.
-    rewrite Heap in Frame. split; [exact (eq_trans Kept Frame)|].
+    pose proof (AguaLPendingPool.pool _ _ _ _ _ _ AguaLPendingPool.check Call) as Pool.
+    rewrite Heap in Frame, Pool. split; [exact (eq_trans Kept Frame)|].
+    split; [exact (eq_trans Stable Pool)|].
     intros i Inside. destruct (Nat.eq_dec i index) as [Same|Later].
     + subst i. rewrite <- Heap. exact (read_item _ _ _ _ (proj2 (item _ _ _ _ _ _ Call)) Small).
-    + specialize (Read i ltac:(lia)). unfold ReadAt in Read |- *. rewrite Frame in Read. exact Read.
+    + specialize (Read i ltac:(lia)). unfold ReadAt in Read |- *. rewrite Frame, Pool in Read. exact Read.
 Qed.
 
 Theorem pending_reads m count final :
   PendingRun m count final ->
-  records final = records m /\ forall i, (i < Z.to_nat (U count))%nat -> ReadAt m i.
+  records final = records m /\ AguaLPendingDecode.erecP final = AguaLPendingDecode.erecP m /\
+  forall i, (i < Z.to_nat (U count))%nat -> ReadAt m i.
 Proof.
   intros (k & tag & values & last & _ & _ & Call & Last). subst final.
-  destruct (all_reads _ _ _ _ _ (proj2 (complete _ _ _ _ _ _ Call))) as [Kept Read].
-  rewrite entry_records in Kept. split; [exact Kept|]. intros i Inside.
-  specialize (Read i ltac:(lia)). unfold ReadAt in Read |- *. rewrite entry_records in Read. exact Read.
+  destruct (all_reads _ _ _ _ _ (proj2 (complete _ _ _ _ _ _ Call))) as [Kept [Stable Read]].
+  rewrite entry_records in Kept. rewrite AguaLPendingPool.entry_pool in Stable.
+  split; [exact Kept|]. split; [exact Stable|]. intros i Inside.
+  specialize (Read i ltac:(lia)). unfold ReadAt in Read |- *. rewrite entry_records, AguaLPendingPool.entry_pool in Read. exact Read.
 Qed.
 End AguaLPendingReads.
 Print Assumptions AguaLPendingReads.pending_reads.
