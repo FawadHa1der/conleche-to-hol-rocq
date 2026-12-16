@@ -113,7 +113,7 @@ Proof.
     assert (Size5 : PoolSmall (heap grown)).
     { apply (Q.call _ _ _ _ _ _ Table).
       unfold afterGrowth. destruct (Z.leb (U v) (U (hd (W 0) results))); exact Size4. }
-    split; [exact (arms _ _ _ _ _ Size5 First)|].
+    split; [exact (arms _ _ _ _ (setLocs grown [6%nat] tables) Size5 First)|].
     intros pointers promoted pushed Copy Push. apply arms.
     + exact (Q.call _ _ _ _ _ _ Push (Q.call _ _ _ _ _ _ Copy Size5)).
     + exact (More pointers promoted pushed Copy Push).

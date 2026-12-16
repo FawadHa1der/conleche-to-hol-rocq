@@ -235,7 +235,7 @@ Proof.
   unfold appendRecord. cbn [writeRecord]. unfold address.
   cbn [constructorSchema recordWidth recordArray slotArray countAddress].
   rewrite add_zero. unfold slotAddress,slotStart,slotOffset,slotBase,readWord,getD.
-  rewrite Offset,Generation. reflexivity.
+  rewrite Offset,Generation. rewrite Tier. reflexivity.
 Qed.
 
 Theorem fvar_push : AguaLPendingWorkerScratchRecord.Writes CFVar.

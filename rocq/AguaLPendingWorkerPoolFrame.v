@@ -138,8 +138,8 @@ Proof.
     + intros u i key. unfold nameStringStoredHash. rewrite (read_framed_field _ _ _ _ _ _ S). trivial.
   - eapply read_framed_store; [exact N| | | |exact Numbers].
     + intros u i key. unfold NameNumberRecord. rewrite !(read_framed_field _ _ _ _ _ _ N). trivial.
-    + intros u i. unfold nameNumberHash. rewrite (read_framed_field _ _ _ _ _ _ N). reflexivity.
-    + intros u i key. unfold nameNumberHash. rewrite (read_framed_field _ _ _ _ _ _ N). trivial.
+    + intros u i. unfold nameNumberHash. rewrite !(read_framed_field _ _ _ _ _ _ N). reflexivity.
+    + intros u i key. unfold nameNumberHash. rewrite !(read_framed_field _ _ _ _ _ _ N). trivial.
 Qed.
 
 Lemma levels graph m t : Frames m t -> LevelStores graph m -> LevelStores graph t.

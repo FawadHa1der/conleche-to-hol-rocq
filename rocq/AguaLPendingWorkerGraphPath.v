@@ -123,7 +123,7 @@ Proof.
   - left. exact Quiet.
   - rewrite exec_unroll in Run. cbn [step] in Run. rewrite Test in Run. cbn [bind] in Run.
     rewrite Body in Run. right. split; [exact Safe|]. split.
-    + exact (forward _ _ _ _ _ _ Safe (@LoopBody _ _ _ _ _ _ _ _ _ Path Test) Body Start).
+    + exact (forward k a owner s Normal mid Safe (@LoopBody _ _ _ _ _ _ _ _ _ Path Test) Body Start).
     + exists r,t. exact (conj Run End).
 Qed.
 

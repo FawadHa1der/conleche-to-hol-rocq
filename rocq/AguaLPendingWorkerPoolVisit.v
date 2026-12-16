@@ -21,7 +21,8 @@ Lemma advance k f args m values t :
   E.node f -> E.Entry m -> run P k f args m = Ok (values,t) -> E.Entry t.
 Proof.
   intros Root Start Run.
-  exact (E.worker _ _ _ _ _ _ Root Start (from_run _ _ _ _ _ _ Run)).
+  exact (E.worker k f args (State m (localsInit [])) values (State t (localsInit []))
+    Root Start (from_run _ _ _ _ _ _ Run)).
 Qed.
 
 Lemma reset : E.node "iw_reset".
@@ -37,7 +38,8 @@ Proof.
   destruct Calls as (resetWords & ready & ty & mid & sorted & after & kind & guardedHeap &
     Reset & More).
   pose proof (H.ordered _ _ _ _ _ Prefix (H.pending _ _ Before)) as Prior.
-  pose proof (E.enter _ _ _ _ Prior Enter) as Fresh.
+  pose proof (E.enter (Datatypes.S k) (State (heap start) (localsInit [W (Z.of_nat j);tag]))
+    evs entered Prior Enter) as Fresh.
   destruct (AguaLPendingCoreCalls.reset _ _ _ _ Reset) as [_ [Same _]]. subst ready.
   refine (advance _ _ _ _ _ _ reset _ Reset).
   rewrite Place. exact Fresh.

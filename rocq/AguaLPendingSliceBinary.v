@@ -20,7 +20,7 @@ Unset Implicit Arguments.
 Module AguaLPendingSliceBinary.
 Local Notation P := AguaCheckerSourceProgram.
 Local Notation binary := (AguaLPendingPoolSites.binary).
-Definition handled f := single f || copies f || binary f.
+Definition handled f := AguaLPendingSliceSingle.single f || copies f || binary f.
 Fixpoint sized c :=
   match c with
   | Seq a b | Ite _ a b => sized a && sized b

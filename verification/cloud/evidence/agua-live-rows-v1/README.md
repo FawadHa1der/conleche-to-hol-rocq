@@ -17,7 +17,17 @@ execution.
 
 Expand the shared [delta](delta.json) before the diagnostic. The
 [selection](selection.log) and [tests](plan-tests.log) concern plan
-integrity only. No compiler or recursive result for the new work.
+integrity only. The [first diagnostic](driver.log) compiled 299 new
+modules and reused 6,492 successes. This includes the boot and bounded
+output proofs, cursor capacity, parsed free-variable checks, ROM fold,
+pin children and source installation failures. The [archive verification](verify.json)
+compared all 16,130 retained files against the build. The separate
+[origin check](check-origins.log) verified 6,791 successes.
+
+Eight source errors and a timeout in FailedVisit blocked 41 modules.
+The final tactic of the locate proof finished, then the compiler reached
+its 300-second limit before printing the closing command. The [retry](../agua-live-rows-v2/README.md)
+splits this proof. This failed run grants no recursive audit credit.
 `full_port_complete=false`.
 
 ```sh

@@ -197,7 +197,7 @@ Proof.
   intro Run. cbn [step evalArgs bind] in Run.
   destruct (invoke P (exec P k) "scratch_enter" [] s) as [[vs mid]|err] eqn:CallAt;
     cbn [bind] in Run; [|discriminate].
-  injection Run as End. subst t. rewrite setLocs_heap.
+  injection Run as End. subst t. change (Flag (heap mid) = W 1).
   exact (proj1 (AguaLPendingGraphBoundary.enter _ _ _ _ CallAt)).
 Qed.
 Lemma entry f fd k s :

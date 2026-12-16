@@ -182,7 +182,7 @@ Proof.
 Qed.
 Definition Remaining input pins :=
   forall owner k b d s x y,
-    writer owner = true -> single owner = false -> copies owner = false ->
+    writer owner = true -> AguaLPendingSliceSingle.single owner = false -> copies owner = false ->
     site abiFuelM (loaded input pins) owner (Datatypes.S k) (St64 1 (Const (W 0)) (Binary BAdd b d)) s ->
     evalE b s = Ok x -> evalE d s = Ok y -> Fits s x y.
 Theorem room input pins : Remaining input pins -> Room input pins.

@@ -77,8 +77,10 @@ the [worker guards](evidence/agua-worker-guard-v1/README.md),
 [installation cases](evidence/agua-install-report-v1/README.md),
 the [output report](evidence/agua-output-report-v1/README.md)
 and the [source report draft](evidence/agua-source-report-v1/README.md).
-Use the largest selection for one diagnostic. Its new sources are outside
-the 75-target request. See the shared delta instructions for expansion.
+The joint diagnostic verified 6,791 successes, with eight source errors,
+one compiler timeout and 41 blocked modules. Its new sources are outside
+the 75-target audit. The [first retry](evidence/agua-live-rows-v2/README.md)
+retains all 6,841 modules and uses the successful compile receipts.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).

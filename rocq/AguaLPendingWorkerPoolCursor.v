@@ -161,7 +161,7 @@ Proof.
     |owner k test a b s value Path IH Guard|owner k test a s Path IH Guard
     |owner k test a s mid Path IH Guard Body
     |owner k outputs f args s values fd Path IH Args Lookup].
-  - exact (Standard _ _ (L.closed _ _ Sites.checked _ _ Ordinary Lookup)
+  - exact (Standard (body fd) (State initial (localsInit actual)) (L.closed _ _ Sites.checked _ _ Ordinary Lookup)
       (conj (proj1 Before) HotStart)).
   - inversion IH as [c' s' Quiet|c' s' Safe Start|c' d' s' Quiet More]; subst.
     + apply Hidden. exact (proj1 (proj1 (andb_true_iff _ _) Quiet)).
@@ -176,18 +176,18 @@ Proof.
     + apply andb_true_iff in Quiet as [A B]. apply Hidden. destruct value; assumption.
     + apply andb_true_iff in Safe as [A B]. apply Standard; [destruct value; assumption|exact Start].
   - inversion IH as [c' s' Quiet|c' s' Safe Start|]; subst.
-    + exact (Hidden _ _ Quiet).
-    + exact (Standard _ _ Safe Start).
+    + exact (Hidden a s Quiet).
+    + exact (Standard a s Safe Start).
   - inversion IH as [c' s' Quiet|c' s' Safe Start|]; subst.
-    + exact (Hidden _ _ Quiet).
-    + apply Standard; [exact Safe|exact (prefix k a _ _ Safe Start Body)].
+    + exact (Hidden (While test a) mid Quiet).
+    + apply Standard; [exact Safe|exact (prefix k a s mid Safe Start Body)].
   - inversion IH as [c' s' Quiet|c' s' Safe Start|]; subst.
     + cbn [quiet] in Quiet. apply andb_true_iff in Quiet as [Stop _].
       apply Hidden. exact (closed _ checked _ _ Stop Lookup).
     + cbn [L.accepts] in Safe. apply orb_true_iff in Safe as [Go|Other].
       * apply Standard; [exact (L.closed _ _ Sites.checked _ _ Go Lookup)|exact Start].
       * apply andb_true_iff in Other as [Special _].
-        exact (primitive _ _ _ Special Lookup Start).
+        exact (primitive f fd (State (heap s) (localsInit values)) Special Lookup Start).
 Qed.
 
 Lemma allowed f : G.pool f = true -> L.ordinary Sites.rules f = false.

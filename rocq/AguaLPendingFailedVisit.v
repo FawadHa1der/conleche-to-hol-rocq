@@ -34,6 +34,35 @@ Definition Failed input pins m count last user levels base entries mode fe error
     (forall later, Extends levels base later (heap s) ->
        ~ AguaLPendingBoundCalls.Simulation mode fe entry (vg pc) k v levels base (heap s) (heap t) f).
 
+(** Keep the empty-state rewrite separate from the concrete worker
+    certificate. No evaluator or worker call is unfolded at this cut. *)
+Local Opaque CachedPending.check CachedState.empty.
+Lemma fresh_conflict mode fe entries j entry reason :
+  AguaLPendingWorkerFailure.First mode fe entries j entry reason ->
+  CachedPending.fresh mode fe entry = inr tt -> False.
+Proof.
+  intros First Done. unfold CachedPending.fresh in Done.
+  rewrite (proj2 (proj2 First)) in Done. discriminate Done.
+Qed.
+
+Lemma conflict input pins user mode fe levels base m count last j pc entry v g k s t f :
+  physicalLevelView base (pinned base) = Some NodeZero ->
+  Handoff input pins m count -> j < Z.to_nat (U count) ->
+  Prepared input user levels base m count ->
+  RowsAt levels base (preparedDecls user) pc -> at_position (preparedDecls user) pc entry ->
+  Visit m count last j pc v g k s t ->
+  AguaLPendingWorkerOrder.Ordered k v g (vg pc) (heap s) (heap t) f ->
+  (CachedPending.fresh mode fe entry = inr tt -> False) ->
+  forall later, Extends levels base later (heap s) ->
+    ~ AguaLPendingBoundCalls.Simulation mode fe entry (vg pc) k v levels base (heap s) (heap t) f.
+Proof.
+  intros Pin Hand Inside Ready Rows Position Event FlowAt Reject later Growth Simulation.
+  apply Reject. exact (AguaLPendingWorkerMatch.visit input pins user mode fe levels base
+    m count last j pc entry v g k s t later f Pin Hand Inside Ready Rows Position Event FlowAt
+    Growth (AguaLPendingBoundCalls.matched input user levels base m count pc entry mode fe k v
+      (heap s) (heap t) f Ready Position Simulation)).
+Qed.
+
 Theorem locate input pins m count last user levels base entries mode fe error :
   (Z.of_nat (List.length input) < halfModulus)%Z ->
   Handoff input pins m count -> PendingRun m count last ->
@@ -64,13 +93,11 @@ Proof.
   exists j,(nth j (queueOf m (Z.to_nat (U count))) defaultPending),entry,reason,v,g,k,s,t,f.
   split; [exact First|]. split; [exact Err|]. split; [exact Inside|]. split; [exact At|].
   split; [exact Position|]. split; [exact Rows|]. split; [exact Event|]. split; [exact FlowAt|].
-  split; [exact Hand|]. intros later Growth Simulation.
-  pose proof (AguaLPendingBoundCalls.matched _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    Ready Position Simulation) as Sim.
-  pose proof (AguaLPendingWorkerMatch.visit _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    Pin Hand Inside Ready Rows Position Event FlowAt Growth Sim) as Done.
-  unfold CachedPending.fresh in Done.
-  rewrite (proj2 (proj2 First)) in Done. discriminate Done.
+  split; [exact Hand|].
+  exact (conflict input pins user mode fe levels base m count last j
+    (nth j (queueOf m (Z.to_nat (U count))) defaultPending) entry v g k s t f
+    Pin Hand Inside Ready Rows Position Event FlowAt
+    (fresh_conflict mode fe entries j entry reason First)).
 Qed.
 
 Theorem report input pins m count last user levels base entries mode fe error :
