@@ -1,10 +1,10 @@
 (** The original final lv_comb dispatch chooses the exact source combining
     constructor after both operands have been read by lv_node. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelState
+From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelInvariant
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeLevelView
  AguaLRuntimeSelectedReturn AguaLLevelCombineCode AguaLLevelCombineMaximum AguaLLevelCombineSuccessors.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeLevelView
  AguaLRuntimeSelectedReturn AguaLLevelCombineCode AguaLLevelCombineMaximum AguaLLevelCombineSuccessors.
 Open Scope string_scope.
@@ -13,7 +13,7 @@ Unset Implicit Arguments.
 Module AguaLLevelCombineTail.
 Local Opaque invoke exec.
 Theorem level_combine_tail p fuel names levels s a b signal final:
- lookup p "lh_mk"=Some exactTemporaryLevelAlloc->LevelCombineContract p fuel names levels->NameLevelState names levels(heap s)->
+ lookup p "lh_mk"=Some exactTemporaryLevelAlloc->LevelCombineContract_invariant p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 0)a->RuntimeLevelRead levels(heap s)(locals s 1)b->
  locals s 2=W(sourceLevelTag a)->locals s 5=W(sourceLevelTag b)->
  RuntimeLevelPayload levels(heap s)a(locals s 3)(locals s 4)->RuntimeLevelPayload levels(heap s)b(locals s 6)(locals s 7)->

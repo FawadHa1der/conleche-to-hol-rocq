@@ -74,7 +74,7 @@ Qed.
 
 Lemma region_upper f b sp mode input closed pc bits base entry :
   StackRoom b sp -> StackTop sp -> RegionCode f ->
-  RegionPath (jointMap b sp (amount input)) (redirect b)
+  RegionPath (pageMap b sp (amount input)) (redirect b)
     f b sp mode (arena b) input closed pc bits base entry ->
   forall x, Upper sp x -> dmem entry (address x) = dmem closed (address x).
 Proof.

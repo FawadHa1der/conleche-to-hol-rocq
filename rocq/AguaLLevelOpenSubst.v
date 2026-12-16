@@ -2,13 +2,13 @@
     and call proofs follow the corresponding AguaLLevel modules. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
 From ConLeche Require Import SetTheory Syntax LevelCompare X64Words AguaL AguaLStage
-  AguaLArenaNameGraph AguaLArenaNameLevelState AguaLArenaLevelGraph AguaLArenaLevelNodeGraph
+  AguaLArenaNameGraph AguaLArenaNameLevelInvariant AguaLArenaLevelGraph AguaLArenaLevelNodeGraph
   AguaLFrontNameMeaning AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning
   AguaLRuntimeLevelGrowth AguaLRuntimeLevelShape AguaLRuntimeSelectedReturn
   AguaLLevelSimplifyContract AguaLLevelSubstCode AguaLLevelSubstContract AguaLLevelSubstCalls
   AguaLFirstCallAccepted AguaLArenaHandleTagTable AguaLRuntimeLevelView AguaLLevelCombineCode
   AguaLLevelSimplifyCode AguaLLevelSimplify AguaLLevelSubsimpCode AguaLLevelZeroSemantics.
-Import ListNotations X64Words AguaL AguaLStage AguaLArenaNameGraph AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLStage AguaLArenaNameGraph AguaLArenaNameLevelInvariant
   AguaLArenaLevelGraph AguaLArenaLevelNodeGraph AguaLFrontNameMeaning AguaLTemporaryLevelCode
   AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeLevelShape
   AguaLRuntimeSelectedReturn AguaLLevelSimplifyContract AguaLLevelSubstCode
@@ -97,7 +97,7 @@ Definition Transformed levels m handle value replacement :=
 
 Definition OpenSubst p fuel names levels :=
   forall s input parameter replacement value name result returned final,
-    NameLevelState names levels (heap s) ->
+    NameLevelInvariant names levels (heap s) ->
     RuntimeLevelRead levels (heap s) input value ->
     FrontNameMeaning (heap s) parameter name ->
     RuntimeLevelRead levels (heap s) replacement result ->
@@ -126,7 +126,7 @@ Qed.
 
 (** Adapted from [AguaLLevelSubstSecond]. *)
 Theorem level_subst_second p fuel names levels s isMax a b name replacement signal final:
- lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelState names levels(heap s)->
+ lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelInvariant names levels(heap s)->
  Transformed levels(heap s)(locals s 6)a replacement->RuntimeLevelRead levels(heap s)(locals s 5)b->
  FrontNameMeaning(heap s)(locals s 1)name->RuntimeLevelRead levels(heap s)(locals s 2)replacement->locals s 3=W(binaryTag isMax)->
  step p(exec p fuel)levelSubstSecond s=Ok(signal,final)->
@@ -138,21 +138,21 @@ Proof.
  pose proof(@invoke_locals _ _ _ _ _ _ _ Call)as Locals.
  destruct(Recursive s(locals s 5)(locals s 1)(locals s 2)b name replacement values after State Right Target Replacement Call)
  as[First[child[Values[y[Read B]]]]].
- pose proof(runtime_growth_shared _ _ _ _ State First)as After.
- pose proof(runtime_growth_read _ _ _ _ State First _ _ Left)as Retained.
+ pose proof(runtime_growth_shared_invariant _ _ _ _ State First)as After.
+ pose proof(runtime_growth_read_invariant _ _ _ _ State First _ _ Left)as Retained.
  subst values;destruct after as[memory registers];cbn[locals heap]in Locals,First,After,Read,Retained,Tail;subst registers.
  destruct isMax;cbn[binaryTag]in Tag;cbn[binarySource].
  - assert(Words:levelNodeValues(NodeMax(locals s 6)child)=[locals(setLocs(AguaL.State memory(locals s))[7%nat][child])3;locals(setLocs(AguaL.State memory(locals s))[7%nat][child])6;locals(setLocs(AguaL.State memory(locals s))[7%nat][child])7]).
    { cbn[levelNodeValues setLocs setLoc locals Nat.eqb hd tl];rewrite Tag;reflexivity. }
    assert(Meaning:LevelNodeMeaning levels memory(NodeMax(locals s 6)child)(Syntax.LMax x y))by(exists x, y;auto).
-   destruct(level_subst_allocate_node p fuel names levels(setLocs(AguaL.State memory(locals s))[7%nat][child])(NodeMax(locals s 6)child)_(signal)final Lookup After Words Meaning Tail)as[Second[handle[Signal Result]]].
+   destruct(level_subst_allocate_node_invariant p fuel names levels(setLocs(AguaL.State memory(locals s))[7%nat][child])(NodeMax(locals s 6)child)_(signal)final Lookup After Words Meaning Tail)as[Second[handle[Signal Result]]].
    split;[exact(runtime_growth_trans _ _ _ First Second)|].
    exists handle;split;[exact Signal|].
    exists(Syntax.LMax x y);exact(conj Result (max_children a b replacement x y A B)).
  - assert(Words:levelNodeValues(NodeIMax(locals s 6)child)=[locals(setLocs(AguaL.State memory(locals s))[7%nat][child])3;locals(setLocs(AguaL.State memory(locals s))[7%nat][child])6;locals(setLocs(AguaL.State memory(locals s))[7%nat][child])7]).
    { cbn[levelNodeValues setLocs setLoc locals Nat.eqb hd tl];rewrite Tag;reflexivity. }
    assert(Meaning:LevelNodeMeaning levels memory(NodeIMax(locals s 6)child)(Syntax.LIMax x y))by(exists x, y;auto).
-   destruct(level_subst_allocate_node p fuel names levels(setLocs(AguaL.State memory(locals s))[7%nat][child])(NodeIMax(locals s 6)child)_(signal)final Lookup After Words Meaning Tail)as[Second[handle[Signal Result]]].
+   destruct(level_subst_allocate_node_invariant p fuel names levels(setLocs(AguaL.State memory(locals s))[7%nat][child])(NodeIMax(locals s 6)child)_(signal)final Lookup After Words Meaning Tail)as[Second[handle[Signal Result]]].
    split;[exact(runtime_growth_trans _ _ _ First Second)|].
    exists handle;split;[exact Signal|].
    exists(Syntax.LIMax x y);exact(conj Result (imax_children a b replacement x y B)).
@@ -160,7 +160,7 @@ Qed.
 
 (** Adapted from [AguaLLevelSubstFirst]. *)
 Theorem level_subst_first_successor p fuel names levels s value name replacement signal final:
- lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelState names levels(heap s)->
+ lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 4)value->FrontNameMeaning(heap s)(locals s 1)name->RuntimeLevelRead levels(heap s)(locals s 2)replacement->locals s 3=W 1->
  step p(exec p fuel)levelSubstFirst s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,signal=Returned[handle]/\Transformed levels(heap final)handle(Syntax.LSucc value)replacement.
@@ -170,7 +170,7 @@ Proof.
  as[values[after[Call Tail]]].
  pose proof(@invoke_locals _ _ _ _ _ _ _ Call)as Locals.
  destruct(Recursive s(locals s 4)(locals s 1)(locals s 2)value name replacement values after State Input Target Replacement Call)as[First[child[Values[actual[Read _]]]]].
- pose proof(runtime_growth_shared _ _ _ _ State First)as After.
+ pose proof(runtime_growth_shared_invariant _ _ _ _ State First)as After.
  subst values;destruct after as[memory registers];cbn[locals heap]in Locals,First,After,Read,Tail;subst registers.
  assert(Selected:evalC(Compare Eq(Var 3)(Const(W 1)))(setLocs(AguaL.State memory(locals s))[6%nat][child])=Ok true).
  { cbn[evalC evalCmp evalE bind setLocs setLoc locals Nat.eqb hd tl];rewrite Tag;reflexivity. }
@@ -178,7 +178,7 @@ Proof.
   step p(exec p fuel)levelSubstSuccessor(setLocs(AguaL.State memory(locals s))[6%nat][child])=Ok(result,after)->
   exists values,result=Returned values/\(RuntimeLevelGrowth memory(heap after)/\exists handle,values=[handle]/\RuntimeLevelRead levels(heap after)handle(Syntax.LSucc actual))).
  { intros result after Branch.
-   destruct(level_subst_successor p fuel names levels(setLocs(AguaL.State memory(locals s))[6%nat][child]) actual result after Lookup After Read Branch)
+   destruct(level_subst_successor_invariant p fuel names levels(setLocs(AguaL.State memory(locals s))[6%nat][child]) actual result after Lookup After Read Branch)
    as[Growth[handle[Result Meaning]]].
    exists[handle];split;[exact Result|split;[exact Growth|exists handle;auto]]. }
  destruct(runtime_selected_return p(exec p fuel)_ _ _ _ signal final
@@ -189,7 +189,7 @@ Proof.
  exists (Syntax.LSucc actual);exact (conj Result (succ value replacement actual)).
 Qed.
 Theorem level_subst_first_binary p fuel names levels s isMax a b name replacement signal final:
- lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelState names levels(heap s)->
+ lookup p "lh_mk"=Some exactTemporaryLevelAlloc->OpenSubst p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 4)a->RuntimeLevelRead levels(heap s)(locals s 5)b->
  FrontNameMeaning(heap s)(locals s 1)name->RuntimeLevelRead levels(heap s)(locals s 2)replacement->locals s 3=W(binaryTag isMax)->
  step p(exec p fuel)levelSubstFirst s=Ok(signal,final)->
@@ -201,10 +201,10 @@ Proof.
  pose proof(@invoke_locals _ _ _ _ _ _ _ Call)as Locals.
  destruct(Recursive s(locals s 4)(locals s 1)(locals s 2)a name replacement values after State Left Target Replacement Call)
  as[First[child[Values Read]]].
- pose proof(runtime_growth_shared _ _ _ _ State First)as After.
- pose proof(runtime_growth_read _ _ _ _ State First _ _ Right)as RetainedRight.
- pose proof(runtime_growth_read _ _ _ _ State First _ _ Replacement)as RetainedReplacement.
- pose proof(runtime_growth_name _ _ _ _ _ _ State First Target)as RetainedTarget.
+ pose proof(runtime_growth_shared_invariant _ _ _ _ State First)as After.
+ pose proof(runtime_growth_read_invariant _ _ _ _ State First _ _ Right)as RetainedRight.
+ pose proof(runtime_growth_read_invariant _ _ _ _ State First _ _ Replacement)as RetainedReplacement.
+ pose proof(runtime_growth_name_invariant _ _ _ _ _ _ State First Target)as RetainedTarget.
  subst values;destruct after as[memory registers];cbn[locals heap]in Locals,First,After,Read,RetainedRight,RetainedReplacement,RetainedTarget,Tail;subst registers.
  apply runtime_skip_branch in Tail.
  - destruct(level_subst_second p fuel names levels(setLocs(AguaL.State memory(locals s))[6%nat][child])isMax a b name replacement signal final Lookup Recursive After Read RetainedRight RetainedTarget RetainedReplacement Tag Tail)
@@ -216,7 +216,7 @@ Qed.
 (** Adapted from [AguaLLevelSubst]. *)
 Theorem level_subst_body p fuel names levels s value name replacement signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->
- OpenSubst p fuel names levels->NameLevelState names levels(heap s)->
+ OpenSubst p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 0)value->FrontNameMeaning(heap s)(locals s 1)name->RuntimeLevelRead levels(heap s)(locals s 2)replacement->
  step p(exec p fuel)levelSubstBody s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,signal=Returned[handle]/\Transformed levels(heap final)handle value replacement.
@@ -224,7 +224,7 @@ Proof.
  intros NodeLookup Lookup Recursive State Input Target Replacement Run.
  destruct(runtime_call_sequence p(exec p fuel)[3%nat;4%nat;5%nat]"lv_node"[Var 0]_ s[locals s 0]signal final eq_refl Run)
  as[values[after[Call Tail]]].
- destruct(runtime_level_view p fuel levels s(locals s 0)value values after NodeLookup(state_levels _ _ _ State)Input Call)
+ destruct(runtime_level_view p fuel levels s(locals s 0)value values after NodeLookup(invariant_levels _ _ _ State)Input Call)
  as[After[lhs[rhs[Values Fields]]]].
  subst after values;destruct value as[|child|a b|a b|parameterName];cbn[sourceLevelTag RuntimeLevelPayload]in Tail,Fields.
  - apply runtime_immediate_return with(values:=[locals s 0])in Tail;[|reflexivity|reflexivity].
@@ -270,7 +270,7 @@ Qed.
 Theorem level_subsimp_body p fuel names levels s value name replacement signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->
  lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->
- NameLevelState names levels(heap s)->
+ NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 0)value->FrontNameMeaning(heap s)(locals s 1)name->RuntimeLevelRead levels(heap s)(locals s 2)replacement->
  step p(exec p fuel)levelSubsimpBody s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,signal=Returned[handle]/\Transformed levels(heap final)handle value replacement.
@@ -280,10 +280,10 @@ Proof.
  as[values[after[Call Tail]]].
  destruct(level_subst p NodeLookup AllocLookup SubstLookup fuel names levels s(locals s 0)(locals s 1)(locals s 2)value name replacement values after State Input Target Replacement Call)
  as[First[child[Values[actual[Read Sound]]]]].
- pose proof(runtime_growth_shared _ _ _ _ State First)as After;subst values.
+ pose proof(runtime_growth_shared_invariant _ _ _ _ State First)as After;subst values.
  destruct(runtime_call_sequence p(exec p fuel)[3%nat]"lv_simp"[Var 3](Return[Var 3])(setLocs after[3%nat][child])[child]signal final eq_refl Tail)
  as[values[last[Call2 Tail2]]].
- destruct(level_simplify p NodeLookup AllocLookup CombineLookup SimplifyLookup fuel names levels(setLocs after[3%nat][child])child actual values last After Read Call2)
+ destruct(level_simplify_invariant p NodeLookup AllocLookup CombineLookup SimplifyLookup fuel names levels(setLocs after[3%nat][child])child actual values last After Read Call2)
  as[Second[handle[Values Result]]].
  subst values;cbn[step evalArgs evalE bind setLocs setLoc locals heap Nat.eqb hd tl]in Tail2.
  injection Tail2 as Signal Final;subst signal final;cbn[heap].
@@ -294,7 +294,7 @@ Qed.
 Theorem level_subsimp p fuel names levels s input parameter replacement value name result returned final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->
  lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->
- NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)input value->FrontNameMeaning(heap s)parameter name->RuntimeLevelRead levels(heap s)replacement result->
+ NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)input value->FrontNameMeaning(heap s)parameter name->RuntimeLevelRead levels(heap s)replacement result->
  invoke p(exec p fuel)"lv_subsimp"[input;parameter;replacement]s=Ok(returned,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,returned=[handle]/\Transformed levels(heap final)handle value result.
 Proof.

@@ -18,7 +18,15 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module X64MainRegionFrame.
 
-Definition placed b input := 2642696+b+regionSize+amount input.
+Definition placed b input := farPage b (amount input).
+
+Lemma placed_bounds b input :
+  2642696+b + regionSize + amount input <= placed b input <=
+  2642696+b + regionSize + amount input + 8190.
+Proof. exact (far_bounds b (amount input)). Qed.
+
+Lemma placed_page b input : placed b input mod 4096 = 0.
+Proof. unfold placed,farPage. apply page_aligned. Qed.
 
 Definition AtCaller f b sp mode input closed pc bits caller tail :=
   let after := skip (skip bits) in
@@ -27,7 +35,7 @@ Definition AtCaller f b sp mode input closed pc bits caller tail :=
     drive readExecute 10 (State closed pc) bits =
       Some (State req (site b 2633344),after) /\
     RegionRequest f b sp mode (used input) (arena b) req /\
-    jointMap b sp (amount input) (State req (site b 2633344)) (State reply q) /\
+    pageMap b sp (amount input) (State req (site b 2633344)) (State reply q) /\
     RegionFrame b sp req reply q /\ regs reply RAX = W (placed b input) /\
     drive readExecute 4 (State reply q) after =
       Some (State d (site b 1498752),after) /\
@@ -41,13 +49,22 @@ Definition IssuedSerial b sp mode input caller tail entry :=
   CallArgs b sp mode (used input) (arena b) (W (placed b input)) (returnPC b) entry /\
   dmem entry = store 8 (dmem caller) (address sp) (U (returnPC b)).
 
+(** R8 holds the arena base, R9 the exact unrounded byte count. *)
+Lemma issued_page b sp mode input caller tail entry :
+  IssuedSerial b sp mode input caller tail entry ->
+  U (regs entry R8) mod 4096 = 0 /\ regs entry R9 = W regionSize.
+Proof.
+  intros (_ & (_ & _ & _ & _ & Base & Size & _) & _).
+  split; [rewrite Base; unfold placed,farPage; apply page_word|exact Size].
+Qed.
+
 Local Opaque W U store load readExecute closeExecute.
 
 Lemma map_address f b sp mode input req reply q base :
   StackRoom b sp -> placed b input + regionSize <= Z.of_nat sp ->
   Layout b sp (arena b) input base ->
   RegionRequest f b sp mode (used input) (arena b) req ->
-  jointMap b sp (amount input) (State req (site b 2633344)) (State reply q) ->
+  pageMap b sp (amount input) (State req (site b 2633344)) (State reply q) ->
   regs reply RAX = W base ->
   base = placed b input /\ dmem reply = ensure (dmem req) (sp+8).
 Proof.
@@ -56,13 +73,14 @@ Proof.
   pose proof Stack as (Low & _ & Top). pose proof (amount_nonneg input).
   pose proof (f_equal machine Event) as Same.
   change (reply = answer req (ensure (dmem req) (sp+8))
-    (W (pick b (regs req R15) (amount input)))) in Same.
-  rewrite Ptr in Same. unfold pick in Same. rewrite (arena_value b sp Stack) in Same.
-  rewrite (proj2 (Z.leb_gt (2642696+b+regionSize) (2642696+b))
+    (W (pagePick b (regs req R15) (amount input)))) in Same.
+  rewrite Ptr in Same. unfold pagePick in Same. rewrite (arena_value b sp Stack) in Same.
+  assert (Near : 2642696+b <= nearPage b) by exact (proj1 (page_bounds _)).
+  rewrite (proj2 (Z.leb_gt (nearPage b+regionSize) (2642696+b))
     ltac:(unfold regionSize; lia)) in Same.
   subst reply. split; [|reflexivity].
   change (W (placed b input) = W base) in Base.
-  apply (f_equal U) in Base. unfold placed, regionSize in *.
+  apply (f_equal U) in Base. pose proof (placed_bounds b input). unfold regionSize in *.
   rewrite !U_W, !Z.mod_small in Base by lia. lia.
 Qed.
 
@@ -93,7 +111,7 @@ Qed.
 Theorem region_frame f b sp mode input closed pc bits base entry :
   StackRoom b sp -> placed b input + regionSize <= Z.of_nat sp -> jobs mode < 2 ->
   RegionCode f -> Layout b sp (arena b) input base ->
-  RegionPath (jointMap b sp (amount input)) (redirect b)
+  RegionPath (pageMap b sp (amount input)) (redirect b)
     f b sp mode (arena b) input closed pc bits base entry ->
   base = placed b input /\
   exists caller tail, AtCaller f b sp mode input closed pc bits caller tail /\

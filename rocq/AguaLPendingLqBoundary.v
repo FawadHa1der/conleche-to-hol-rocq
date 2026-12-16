@@ -4,7 +4,7 @@
     both expressions at the final heap. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL Syntax CachedState CachedLevels
-  AguaLArenaNameLevelState AguaLArenaNameGraphExtension AguaLArenaLevelGraphExtension AguaLArenaLevelGraph
+  AguaLArenaNameLevelInvariant AguaLArenaNameGraphExtension AguaLArenaLevelGraphExtension AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLArenaMemoFindFunction AguaLPendingValueCalls
   AguaLPendingCoreCalls AguaLPendingReadbackGrowth AguaLPendingReady
   AguaLPendingRichQueue AguaLPendingDecode AguaLPendingWorker
@@ -13,7 +13,7 @@ From ConLeche Require Import X64Words AguaL Syntax CachedState CachedLevels
   AguaLPendingLqTransfer AguaLPendingLqGrowth AguaLPendingLqSites
   AguaLPendingLqSiteStep AguaLPendingLqPath AguaLPendingLqRecursive
   AguaCheckerSourceProgram.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState AguaLArenaLevelGraphExtension
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaLevelGraphExtension
   AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes AguaLArenaMemoFindFunction
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingReadbackGrowth
   AguaLPendingReady AguaLPendingRichQueue AguaLPendingDecode AguaLPendingWorker
@@ -39,7 +39,7 @@ Definition Paths root fuel args m base original final names :=
     head_word answers = W 2 ->
     (exists slot steps, memoFindModel schema (heap s) x (pinned base) = [W 0;slot;steps]) ->
     exists localNames localLevels u,
-      NameLevelState localNames localLevels (heap s) /\
+      NameLevelInvariant localNames localLevels (heap s) /\
       LevelViewsExtend original localLevels /\
       AguaLArenaNameGraphExtension.NameViewsExtend localNames names /\
       LevelViewsExtend localLevels final /\
@@ -49,7 +49,7 @@ Definition Effects root fuel args m base original t :=
   forall current, Extends original base current m ->
     exists final names,
       Extends current m final t /\
-      NameLevelState names final t /\
+      NameLevelInvariant names final t /\
       Paths root fuel args m base original final names.
 
 Lemma inputs root fuel args m base original current final names :
@@ -64,8 +64,8 @@ Proof.
     (localNames & localLevels & u & State & First & Names & Last & Seen).
   exists localNames,localLevels,u. split; [exact Names|]. split; [exact Last|].
   split; [exact State|]. split; [exact Seen|].
-  rewrite (physical_level_view_stores _ _ _ (state_levels _ _ _ Start)) in Pin.
-  rewrite (physical_level_view_stores _ _ _ (state_levels _ _ _ State)).
+  rewrite (physical_level_view_stores _ _ _ (invariant_levels _ _ _ Start)) in Pin.
+  rewrite (physical_level_view_stores _ _ _ (invariant_levels _ _ _ State)).
   destruct (AguaLArenaLevelGraph.levelView original (pinned base))
     as [[node d]|] eqn:View; [|discriminate].
   rewrite (First _ _ _ View). exact Pin.

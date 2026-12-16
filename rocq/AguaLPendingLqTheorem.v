@@ -3,8 +3,9 @@
     semantics, unchanged pure cache and final physical slot invariant
     are derived from worker state and actual calls. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax LevelCompare BlockInstall CachedState CachedPending
-  CachedIndexedValues X64Words AguaL AguaLArenaNameLevelState
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax LevelCompare BlockInstall CachedState CachedPending
+  CachedIndexedValues X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes AguaLHoistFrame
   AguaLAllocationFrame AguaLPendingWorker AguaLPendingValueCalls
   AguaLPendingCoreCalls AguaLPendingReadbackGrowth AguaLPendingLevelMemo
@@ -12,7 +13,7 @@ From ConLeche Require Import Syntax LevelCompare BlockInstall CachedState Cached
   AguaLPendingGuardIntegration AguaLPendingGuardGraphs AguaLPendingGuardWrites
   AguaLPendingGuardStaged AguaLPendingLqFrame AguaLPendingLqPositive
   AguaLPendingLqEntry AguaLPendingLqTransfer.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes AguaLHoistFrame
   AguaLAllocationFrame AguaLPendingWorker AguaLPendingValueCalls
   AguaLPendingCoreCalls AguaLPendingReadbackGrowth AguaLPendingLevelMemo
@@ -56,7 +57,7 @@ Proof.
   apply (AguaLPendingLqTransfer.rebuild levels base later names next s Cache
     (traversals _ _ _ _ _ (AguaLPendingLqTransfer.hoist _ _ _ _ _ Growth Both) F)
     (AguaLPendingGuardGraphs.shared _ _ _ _ F
-      (AguaLHoistFrame.shared _ _ _ _ Both State)) (eq_trans Final (eq_trans Keep Same))).
+      (AguaLPendingInvariantFrames.hoist _ _ _ _ Both State)) (eq_trans Final (eq_trans Keep Same))).
   rewrite Final. exact (AguaLPendingLqFrame.framed _ _ _ _ _
     (AguaLPendingLqFrame.suffix _ _ _ Alloc F) After).
 Qed.

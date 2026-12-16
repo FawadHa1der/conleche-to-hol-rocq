@@ -1,10 +1,10 @@
 (** The actual second recursive simplification retains the first operand's
     meaning across its writes, then calls the proved max or imax tail. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax X64Words AguaL AguaLStage AguaLArenaNameLevelState AguaLArenaHandleTagTable
+From ConLeche Require Import Syntax X64Words AguaL AguaLStage AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeSelectedReturn
  AguaLLevelCombineCode AguaLLevelSimplifyCode AguaLLevelSimplifySource AguaLLevelSimplifyCalls AguaLLevelSimplifyIMax AguaLLevelSimplifyContract.
-Import ListNotations X64Words AguaL AguaLStage AguaLArenaNameLevelState AguaLArenaHandleTagTable
+Import ListNotations X64Words AguaL AguaLStage AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeSelectedReturn
  AguaLLevelCombineCode AguaLLevelSimplifyCode AguaLLevelSimplifySource AguaLLevelSimplifyCalls AguaLLevelSimplifyIMax AguaLLevelSimplifyContract.
 Open Scope string_scope.
@@ -14,7 +14,7 @@ Module AguaLLevelSimplifyRight.
 Local Opaque invoke exec.
 Theorem level_simplify_right p fuel names levels s isMax a b signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->
- LevelSimplifyContract p fuel names levels->NameLevelState names levels(heap s)->
+ LevelSimplifyContract_invariant p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 4)(Syntax.Level_simplify a)->RuntimeLevelRead levels(heap s)(locals s 3)b->locals s 1=W(binaryTag isMax)->
  step p(exec p fuel)levelSimplifyRight s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,signal=Returned[handle]/\RuntimeLevelRead levels(heap final)handle(Syntax.Level_simplify(binarySource isMax a b)).
@@ -24,8 +24,8 @@ Proof.
  as[values[after[Call Tail]]].
  pose proof(@invoke_locals _ _ _ _ _ _ _ Call)as Locals.
  destruct(Recursive s(locals s 3)b values after State Right Call)as[First[child[Values Read]]].
- pose proof(runtime_growth_shared names levels(heap s)(heap after)State First)as After.
- pose proof(runtime_growth_read names levels(heap s)(heap after)State First _ _ Left)as Retained.
+ pose proof(runtime_growth_shared_invariant names levels(heap s)(heap after)State First)as After.
+ pose proof(runtime_growth_read_invariant names levels(heap s)(heap after)State First _ _ Left)as Retained.
  subst values;destruct after as[memory registers];cbn[locals heap]in Locals,First,After,Read,Retained,Tail;subst registers.
  destruct isMax;cbn[binaryTag]in Tag;cbn[binarySource].
  - assert(Selected:evalC(Compare Eq(Var 1)(Const(W 2)))(setLocs(AguaL.State memory(locals s))[5%nat][child])=Ok true).

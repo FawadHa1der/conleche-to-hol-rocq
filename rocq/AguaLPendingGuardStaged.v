@@ -4,14 +4,15 @@
     preserves provenance. A miss isolates the post-write table, with
     no further table changes during the four traversals. *)
 From Stdlib Require Import Lists.List.
-From ConLeche Require Import Syntax LevelCompare X64Words AguaL CachedState
-  AguaLArenaNameLevelState AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax LevelCompare X64Words AguaL CachedState
+  AguaLArenaNameLevelInvariant AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
   AguaLHoistFrame AguaLAllocationFrame AguaLPendingWorker
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingReadbackGrowth
   AguaLPendingGuardReachable AguaLPendingGuardIntegration AguaLPendingGuardWrites
   AguaLPendingGuardGraphs
   AguaLPendingLevelMemo AguaLPendingGuardOrigin AguaLPendingGuardEpoch.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes AguaLHoistFrame
   AguaLAllocationFrame AguaLPendingWorker AguaLPendingValueCalls
   AguaLPendingCoreCalls AguaLPendingReadbackGrowth AguaLPendingGuardReachable
@@ -23,7 +24,7 @@ Module AguaLPendingGuardStaged.
 Local Opaque U W levelView physicalLevelView pinned UniverseCompare.isEquiv.
 
 Definition PreparedAt levels base m later names :=
-  Extends levels base later m /\ NameLevelState names later m /\
+  Extends levels base later m /\ NameLevelInvariant names later m /\
   pinned m = pinned base /\ Entries m names later (pinned m).
 
 Definition Writes k x m compared names later :=
@@ -60,7 +61,7 @@ Definition Staged R fe entry group k v g levels base :=
         UniverseCompare.isEquiv u Syntax.LZero = Some true ->
         Origin names current x (pinned m) ->
         pinned next = pinned base ->
-        NameLevelState names current next ->
+        NameLevelInvariant names current next ->
         (Writes k x m compared names current -> Entries next names current (pinned next)) ->
         Predicates fe entry /\ R next s.
 
@@ -84,7 +85,7 @@ Proof.
   - exact (known _ _ _ _ _ _ _ State Read Zero Valid Trace).
   - exact (eq_trans (pin_guard _ _ _ _ _ _ _ Calls) Same).
   - exact (AguaLPendingGuardGraphs.shared _ _ _ _ F
-      (AguaLHoistFrame.shared _ _ _ _
+      (AguaLPendingInvariantFrames.hoist _ _ _ _
         (AguaLHoistFrame.trans _ _ _ Compare (allocation_hoist _ _ Alloc)) State)).
   - intro WritesAt. exact (entries _ _ _ _ _ Alloc F
       (after_compare _ _ _ _ _ _ Valid Trace WritesAt)).

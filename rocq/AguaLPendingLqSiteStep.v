@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
 From ConLeche Require Import X64Words AguaL AguaLBce AguaLBceFacts
   AguaLBcePostContract AguaLBcePost AguaLProtectedArray AguaLProtectedControlCell
   AguaLArenaProtectedMemos AguaLArenaNameGraphExtension AguaLArenaLevelGraphExtension
-  AguaLArenaNameLevelState AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph
+  AguaLArenaNameLevelInvariant AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph
   AguaLArenaMemoFindFunction AguaLPendingCoreCalls AguaLPendingValueCalls
   AguaLPendingLevelMemo AguaLPendingGuardOrigin AguaLPendingLqSlots
   AguaLPendingLqFrame AguaLPendingLqInvoke AguaLPendingLqArbitrary
@@ -14,7 +14,7 @@ From ConLeche Require Import X64Words AguaL AguaLBce AguaLBceFacts
 Import ListNotations X64Words AguaL AguaLBceFacts AguaLBcePostContract AguaLBcePost
   AguaLProtectedArray AguaLProtectedControlCell AguaLArenaProtectedMemos
   AguaLArenaNameGraphExtension AguaLArenaLevelGraphExtension
-  AguaLArenaNameLevelState AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph
+  AguaLArenaNameLevelInvariant AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph
   AguaLArenaMemoFindFunction AguaLPendingCoreCalls AguaLPendingValueCalls
   AguaLPendingLevelMemo AguaLPendingGuardOrigin AguaLPendingLqSlots AguaLPendingLqSites.
 Open Scope string_scope.
@@ -47,7 +47,7 @@ Qed.
 Definition Source names levels m x z :=
   exists localNames localLevels u,
     NameViewsExtend localNames names /\ LevelViewsExtend localLevels levels /\
-    NameLevelState localNames localLevels m /\ PhysicalLevel m x u /\
+    NameLevelInvariant localNames localLevels m /\ PhysicalLevel m x u /\
     physicalLevelView m z = Some NodeZero.
 
 Lemma positive names levels m x z k t :

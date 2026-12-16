@@ -1,10 +1,10 @@
 (** The actual final imax node read selects zero, combining with a
     successor, or exact imax allocation from the source constructor. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelState AguaLArenaHandleTagTable
+From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeLevelView
  AguaLRuntimeSelectedReturn AguaLLevelCombineCode AguaLLevelSimplifyCode AguaLLevelSimplifySource AguaLLevelSimplifyCalls.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState AguaLArenaHandleTagTable
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable
  AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth AguaLRuntimeLevelView
  AguaLRuntimeSelectedReturn AguaLLevelCombineCode AguaLLevelSimplifyCode AguaLLevelSimplifySource AguaLLevelSimplifyCalls.
 Open Scope string_scope.
@@ -14,14 +14,14 @@ Module AguaLLevelSimplifyRightNode.
 Local Opaque invoke exec.
 Theorem level_simplify_right_node p fuel names levels s a b signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->
- NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 4)a->RuntimeLevelRead levels(heap s)(locals s 5)b->
+ NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 4)a->RuntimeLevelRead levels(heap s)(locals s 5)b->
  step p(exec p fuel)levelSimplifyRightNode s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists handle,signal=Returned[handle]/\RuntimeLevelRead levels(heap final)handle(rightIMax a b).
 Proof.
  intros NodeLookup Lookup CombineLookup State Left Right Run.
  destruct(runtime_call_sequence p(exec p fuel)[6%nat;7%nat;8%nat]"lv_node"[Var 5]_ s[locals s 5]signal final eq_refl Run)
  as[values[after[Call Tail]]].
- destruct(runtime_level_view p fuel levels s(locals s 5)b values after NodeLookup(state_levels _ _ _ State)Right Call)
+ destruct(runtime_level_view p fuel levels s(locals s 5)b values after NodeLookup(invariant_levels _ _ _ State)Right Call)
  as[After[lhs[rhs[Values Fields]]]].
  subst after values;destruct b as[|child|b1 b2|b1 b2|name];cbn[sourceLevelTag RuntimeLevelPayload]in Tail,Fields;cbn[rightIMax].
  - destruct(runtime_immediate_return p(exec p fuel)(Compare Eq(Var 6)(Const(W 0)))[Var 5]_

@@ -6,14 +6,14 @@
     and transported through subsequent graph extensions. *)
 From Stdlib Require Import ZArith.ZArith Lists.List.
 From ConLeche Require Import Syntax LevelCompare X64Words AguaL
-  AguaLArenaNameLevelState AguaLArenaNameGraphExtension
+  AguaLArenaNameLevelInvariant AguaLArenaNameGraphExtension
   AguaLArenaLevelGraph AguaLArenaLevelGraphExtension AguaLArenaLevelPhysicalNodes
   AguaLArenaLevelSyntax AguaLArenaLevelDenotation
   AguaLArenaMemoLayout AguaLArenaMemoFindFunction AguaLLevelZeroSemantics AguaLFrontLevelMeaning
   AguaLPendingReadbackGrowth AguaLPendingCoreCalls AguaLPendingLevelMemo
   AguaLPendingGuardOpen AguaLPendingGuardLevels AguaLPendingGuardSound
   AguaLPendingGuardReachable.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaNameGraphExtension AguaLArenaLevelGraph AguaLArenaLevelGraphExtension
   AguaLArenaLevelPhysicalNodes AguaLArenaLevelSyntax AguaLArenaLevelDenotation
   AguaLArenaMemoLayout AguaLArenaMemoFindFunction AguaLLevelZeroSemantics
@@ -27,7 +27,7 @@ Local Opaque W U levelView physicalLevelView run memoSlotStamp memoStamp
 
 Definition Origin names levels x z :=
   exists old first m u k t,
-    NameLevelState old first m /\
+    NameLevelInvariant old first m /\
     NameViewsExtend old names /\ LevelViewsExtend first levels /\
     PhysicalLevel m x u /\ physicalLevelView m z = Some NodeZero /\
     Compared k x z m t.
@@ -38,7 +38,7 @@ Definition Entries m names levels z :=
     memoValue schema m slot <> W 0 -> Origin names levels x z.
 
 Lemma fresh names levels m x z u k t :
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m z = Some NodeZero ->
   Compared k x z m t -> Origin names levels x z.
 Proof.
@@ -59,13 +59,13 @@ Proof.
 Qed.
 
 Lemma zero_value names levels m x u :
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   Origin names levels x (pinned m) -> LevelZero u.
 Proof.
   intros Now Input (old & first & before & v & k & t & State & Names & Levels &
     Value & Pinned & n & answers & compared & slots & writes & _ & Call & Answer & _).
-  pose proof (agree _ _ _ _ (state_levels _ _ _ State) Value) as Read.
-  destruct (node _ _ _ _ (state_levels _ _ _ State) Pinned) as [d Zero].
+  pose proof (agree _ _ _ _ (invariant_levels _ _ _ State) Value) as Read.
+  destruct (node _ _ _ _ (invariant_levels _ _ _ State) Pinned) as [d Zero].
   assert (Right : FrontLevelMeaning first before (pinned m) Syntax.LZero).
   { exists 0,1. unfold denoteSyntaxLevel.
     cbn [denoteLevel]. rewrite Zero. reflexivity. }
@@ -82,13 +82,13 @@ Lemma pin_retained levels base later m :
 Proof.
   intros (old & names & lists & more & graph & graph' & State & Now &
     _ & _ & _ & _ & _ & Views & _) Zero Same.
-  destruct (node _ _ _ _ (state_levels _ _ _ State) Zero) as [d Read].
-  rewrite Same, (physical_level_view_stores _ _ _ (state_levels _ _ _ Now)),
+  destruct (node _ _ _ _ (invariant_levels _ _ _ State) Zero) as [d Read].
+  rewrite Same, (physical_level_view_stores _ _ _ (invariant_levels _ _ _ Now)),
     (Views _ _ _ Read). reflexivity.
 Qed.
 
 Theorem cache names levels m k x u compared :
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   Entries m names levels (pinned m) ->
   AguaLPendingGuardReachable.Cache k m x u compared.
@@ -98,13 +98,13 @@ Proof.
     pose proof (Valid x slot steps Probe Cell) as Prior.
     exact (zero_value _ _ _ _ _ State Input Prior).
   - intros n slot steps _ _ _.
-    destruct (node _ _ _ _ (state_levels _ _ _ State) Zero) as [d Read].
+    destruct (node _ _ _ _ (invariant_levels _ _ _ State) Zero) as [d Read].
     exact (AguaLPendingGuardOpen.inputs _ _ _ _ _ _ State
-      (agree _ _ _ _ (state_levels _ _ _ State) Input) Read).
+      (agree _ _ _ _ (invariant_levels _ _ _ State) Input) Read).
 Qed.
 
 Theorem comparison names levels m k x u compared :
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   Entries m names levels (pinned m) ->
   AguaLPendingLevelMemo.Trace k x (pinned m) m compared ->

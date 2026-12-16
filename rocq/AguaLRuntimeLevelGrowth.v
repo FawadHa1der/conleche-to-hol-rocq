@@ -2,10 +2,10 @@
     It retains both the complete original stores and every earlier finite
     runtime level meaning, while deriving fresh records from actual lh_mk. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
-From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLWordStoreFrame AguaLArenaNameLevelState
+From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLWordStoreFrame AguaLArenaNameLevelState AguaLArenaNameLevelInvariant
  AguaLTemporaryLevelCode AguaLTemporaryLevelMemory AguaLTemporaryLevelRecord AguaLTemporaryLevelStores
  AguaLRuntimeLevelMeaning AguaLRuntimeLevelFrame.
-Import ListNotations X64Words AguaL AguaLArenaMemory AguaLWordStoreFrame AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaMemory AguaLWordStoreFrame AguaLArenaNameLevelState AguaLArenaNameLevelInvariant
  AguaLTemporaryLevelCode AguaLTemporaryLevelMemory AguaLTemporaryLevelRecord AguaLTemporaryLevelStores
  AguaLRuntimeLevelMeaning AguaLRuntimeLevelFrame.
 Open Scope string_scope.
@@ -27,14 +27,14 @@ Proof.
  - lia.
  - eapply temporary_level_prefix_trans;[exact C|exact P|exact Q].
 Qed.
-Theorem runtime_growth_shared names levels original current:
- NameLevelState names levels original->RuntimeLevelGrowth original current->NameLevelState names levels current.
-Proof. intros State Growth;eapply temporary_level_shared_state;[exact(runtime_growth_frame _ _ Growth)|exact State]. Qed.
-Theorem runtime_growth_read names levels original current:
- NameLevelState names levels original->RuntimeLevelGrowth original current->
+Theorem runtime_growth_shared_invariant names levels original current:
+ NameLevelInvariant names levels original->RuntimeLevelGrowth original current->NameLevelInvariant names levels current.
+Proof. intros State Growth;eapply temporary_level_shared_state_invariant;[exact(runtime_growth_frame _ _ Growth)|exact State]. Qed.
+Theorem runtime_growth_read_invariant names levels original current:
+ NameLevelInvariant names levels original->RuntimeLevelGrowth original current->
  forall handle value,RuntimeLevelRead levels original handle value->RuntimeLevelRead levels current handle value.
 Proof.
- intros State[Frame Counter Prefix];eapply runtime_level_read_retained;eassumption.
+ intros State[Frame Counter Prefix];eapply runtime_level_read_retained_invariant;eassumption.
 Qed.
 Theorem runtime_growth_allocate p fuel s tag left right returned final:
  lookup p "lh_mk"=Some exactTemporaryLevelAlloc->
@@ -47,6 +47,27 @@ Proof.
  as[Locals[Frame[Prefix[Count Record]]]].
  split;[exact Locals|split;[constructor;[exact Frame|lia|exact Prefix]|exact Record]].
 Qed.
+
+(** The constructed-state interface for existing callers. *)
+Theorem runtime_growth_shared names levels original current:
+ NameLevelState names levels original->RuntimeLevelGrowth original current->NameLevelState names levels current.
+Proof.
+ intros State Growth.
+ exact (temporary_level_shared_state _ _ _ _ (runtime_growth_frame _ _ Growth) State).
+Qed.
+
+Theorem runtime_growth_read names levels original current:
+ NameLevelState names levels original->RuntimeLevelGrowth original current->
+ forall handle value,RuntimeLevelRead levels original handle value->RuntimeLevelRead levels current handle value.
+Proof.
+ intros State.
+ exact (runtime_growth_read_invariant names levels original current
+   (constructed_state_invariant _ _ _ State)).
+Qed.
 End AguaLRuntimeLevelGrowth.
-Print Assumptions AguaLRuntimeLevelGrowth.runtime_growth_allocate.
-Print Assumptions AguaLRuntimeLevelGrowth.runtime_growth_read.
+Print Assumptions
+  AguaLRuntimeLevelGrowth.runtime_growth_allocate
+  AguaLRuntimeLevelGrowth.runtime_growth_read
+  AguaLRuntimeLevelGrowth.runtime_growth_shared_invariant
+  AguaLRuntimeLevelGrowth.runtime_growth_shared
+  AguaLRuntimeLevelGrowth.runtime_growth_read_invariant.

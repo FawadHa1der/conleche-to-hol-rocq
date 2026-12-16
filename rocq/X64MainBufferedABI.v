@@ -45,7 +45,7 @@ Lemma bounds b sp input :
 Proof.
   intros [(Low & Above & Top) [_ Space]].
   pose proof (input_addr b Low). pose proof (alloc_base b input Low). pose proof alloc_size.
-  unfold placed, regionSize, amount in *. lia.
+  pose proof (placed_bounds b input). unfold regionSize, amount in *. lia.
 Qed.
 
 Theorem buffered_abi f text pins b value sp mode input old caller tail entry :

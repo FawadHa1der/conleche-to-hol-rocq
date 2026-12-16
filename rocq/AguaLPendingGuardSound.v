@@ -1,18 +1,19 @@
 (** The theorem branch of the cached worker. Instantiating the guard
-    contract now requires a stamped-entry invariant, support for the
-    actual open-scratch comparison fallback, and the four traversal
+    contract now requires a stamped-entry invariant, and the
+    four traversal
     simulations at their real arguments and cache epochs. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax LevelCompare BlockInstall SourceIndex CachedPending CachedState CachedCoreCalls
+From ConLeche Require Import AguaLPendingGuardFallback
+  Syntax LevelCompare BlockInstall SourceIndex CachedPending CachedState CachedCoreCalls
   CachedExecutable CachedIndexedValues CachedGuards X64Words AguaL AguaLEnvRec
-  AguaLArenaNameGraph AguaLArenaNameLevelState AguaLArenaMemoFindFunction AguaLArenaLevelGraph
+  AguaLArenaNameGraph AguaLArenaNameLevelInvariant AguaLArenaMemoFindFunction AguaLArenaLevelGraph
   AguaLArenaLevelDenotation AguaLArenaLevelSyntax AguaLFrontLevelMeaning
   AguaLTemporaryLevelReset AguaLLevelZeroSemantics AguaLLevelEquivZeroContract
   AguaCheckerLevelLeqZero AguaCheckerSourceProgram AguaLPendingOpenLevel
   AguaLPendingLevelMemo AguaLPendingGuardCalls AguaLPendingValueCalls
   AguaLPendingWorker AguaLPendingCoreCalls.
 Import ListNotations X64Words AguaL AguaLEnvRec AguaLArenaNameGraph
-  AguaLArenaNameLevelState AguaLArenaMemoFindFunction AguaLArenaLevelGraph AguaLArenaLevelDenotation
+  AguaLArenaNameLevelInvariant AguaLArenaMemoFindFunction AguaLArenaLevelGraph AguaLArenaLevelDenotation
   AguaLArenaLevelSyntax AguaLFrontLevelMeaning AguaLTemporaryLevelReset
   AguaLLevelZeroSemantics AguaLLevelEquivZeroContract AguaLPendingOpenLevel
   AguaLPendingLevelMemo AguaLPendingGuardCalls AguaLPendingValueCalls
@@ -25,18 +26,10 @@ Module AguaLPendingGuardSound.
 Local Opaque AguaCheckerSourceProgram W U add invoke run levelView
   CachedExecutable.core UniverseCompare.isEquiv.
 
-(** A closed name tier already has a complete comparison proof. Only
-    the open case remains in the conditional result below. *)
+(** The open comparison covers the old closed case as well. *)
 Lemma closed names levels m u :
   nameScratchOpen names = false -> ~ Fallback names levels m u.
-Proof.
-  intros Closed [Nonzero (fuel & x & z & s & replies & after &
-    _ & State & Read & Zero & Call & Answer)].
-  destruct (checker_level_leq_contract fuel names levels s (W 10000) x z
-    (Syntax.Level_simplify u) replies after State Closed Read Zero Call)
-    as (_ & reply & Replies & Sound).
-  subst replies. exact (simplified_nonzero_not_zero u Nonzero (Sound Answer)).
-Qed.
+Proof. intros _. exact (AguaLPendingGuardFallback.impossible names levels m u). Qed.
 
 Lemma pinned_zero levels m d :
   levelView levels (pinned m) = Some (NodeZero,d) ->
@@ -48,22 +41,19 @@ Qed.
 
 Definition Inputs m x u :=
   exists names levels d,
-    NameLevelState names levels m /\
+    NameLevelInvariant names levels m /\
     FrontLevelMeaning levels m x u /\
-    levelView levels (pinned m) = Some (NodeZero,d) /\
-    (nameScratchOpen names = true -> ~ Fallback names levels (temporaryLevelReset m) u).
+    levelView levels (pinned m) = Some (NodeZero,d).
 
 Lemma computed k x m t u :
   Inputs m x u -> Compared k x (pinned m) m t ->
   UniverseCompare.isEquiv u Syntax.LZero = Some true.
 Proof.
-  intros (names & levels & d & State & Input & Zero & Open)
+  intros (names & levels & d & State & Input & Zero)
     (n & answers & compared & slots & writes & _ & Call & Answer & _).
   destruct (reset_compare _ _ _ _ _ _ _ _ _ State Input (pinned_zero _ _ _ Zero) Call Answer)
     as [Yes|Other]; [exact Yes|].
-  destruct (nameScratchOpen names) eqn:Flag.
-  - exfalso. apply Open; [reflexivity|exact Other].
-  - exact (False_rect _ (closed _ _ _ _ Flag Other)).
+  exact (False_rect _ (AguaLPendingGuardFallback.impossible _ _ _ _ Other)).
 Qed.
 
 Section TheoremGuard.

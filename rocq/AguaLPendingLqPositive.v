@@ -4,15 +4,16 @@
     guard. The guard starts with the slot invariant for the current
     arena graph. Establishing it across infer and whnf is separate. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax LevelCompare X64Words AguaL
-  AguaLArenaNameLevelState AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax LevelCompare X64Words AguaL
+  AguaLArenaNameLevelInvariant AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
   AguaLAllocationFrame AguaLHoistFrame AguaLPendingValueCalls
   AguaLPendingCoreCalls AguaLPendingLevelMemo AguaLPendingGuardFrame
   AguaLPendingGuardSlice AguaLPendingGuardWrites AguaLPendingGuardGraphs
   AguaLPendingGuardIntegration AguaLPendingGuardEpoch AguaLPendingGuardOrigin
   AguaLPendingGuardStaged AguaLPendingLqSlots AguaLPendingLqFrame
   AguaLPendingLqInvoke.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState AguaLArenaLevelGraph
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLAllocationFrame AguaLHoistFrame
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingLevelMemo
   AguaLPendingGuardWrites AguaLPendingGuardIntegration AguaLPendingGuardEpoch
@@ -26,7 +27,7 @@ Local Opaque W U add mul invoke run pinned physicalLevelView UniverseCompare.isE
 
 Lemma compared k x z m t names levels u :
   Valid m names levels z ->
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m z = Some NodeZero ->
   Compared k x z m t -> Valid t names levels z /\ pinned t = pinned m.
 Proof.
@@ -46,7 +47,7 @@ Qed.
 
 Theorem writes k x m t names levels u :
   Valid m names levels (pinned m) ->
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   Writes k x m t names levels.
 Proof.
@@ -57,7 +58,7 @@ Qed.
 
 Theorem trace k x m t names levels u :
   Valid m names levels (pinned m) ->
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   AguaLPendingLevelMemo.Trace k x (pinned m) m t ->
   UniverseCompare.isEquiv u Syntax.LZero = Some true /\
@@ -75,12 +76,12 @@ Qed.
 Theorem guards k v g group x m next names levels u :
   Live g group m ->
   Valid m names levels (pinned m) ->
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   Guards k v g (value_word group) x m next ->
   UniverseCompare.isEquiv u Syntax.LZero = Some true /\
   Valid next names levels (pinned next) /\ pinned next = pinned m /\
-  NameLevelState names levels next.
+  NameLevelInvariant names levels next.
 Proof.
   intros Decode Good State Input Zero Calls.
   destruct (AguaLPendingGuardFrame.copy _ _ _ _ _ _ _ Decode Calls)
@@ -95,7 +96,7 @@ Proof.
       (AguaLPendingLqFrame.suffix _ _ _ Alloc F) AtMid).
   - split; [exact (eq_trans Pin Same)|].
     exact (AguaLPendingGuardGraphs.shared _ _ _ _ F
-      (AguaLHoistFrame.shared _ _ _ _
+      (AguaLPendingInvariantFrames.hoist _ _ _ _
         (AguaLHoistFrame.trans _ _ _ First (allocation_hoist _ _ Alloc)) State)).
 Qed.
 End AguaLPendingLqPositive.

@@ -24,11 +24,56 @@ Definition jointClose b sp : CloseService := fun src tgt =>
 Definition pick b ptr n :=
   if 2642696+b+regionSize <=? U ptr then 2642696+b else 2642696+b+regionSize+n.
 
-Definition jointMap b sp n : Body := fun src tgt =>
+Definition mapWith (select : word -> Z) b sp : Body := fun src tgt =>
   let req := machine src in
-  let base := pick b (regs req R15) n in
+  let base := select (regs req R15) in
   pc src = site b 2633344 /\
   tgt = State (answer req (ensure (dmem req) (sp+8)) (W base)) (site b 1499878).
+
+Definition jointMap b sp n := mapWith (fun ptr => pick b ptr n) b sp.
+
+(** The general layout witness above works with byte addresses. The
+    buffered checker uses two 4 KiB page starts. Round the image end
+    first, then round the end of the reserved region and input gap. *)
+Definition pageCeil x := ((x + 4095) / 4096) * 4096.
+Definition nearPage b := pageCeil (2642696+b).
+Definition farPage b n := pageCeil (nearPage b + regionSize + n).
+Definition pagePick b ptr n :=
+  if nearPage b + regionSize <=? U ptr then nearPage b else farPage b n.
+Definition pageMap b sp n := mapWith (fun ptr => pagePick b ptr n) b sp.
+
+Lemma page_bounds x : x <= pageCeil x <= x + 4095.
+Proof.
+  unfold pageCeil.
+  pose proof (Z.div_mod (x+4095) 4096 ltac:(lia)).
+  pose proof (Z.mod_pos_bound (x+4095) 4096 ltac:(lia)). lia.
+Qed.
+
+Lemma page_aligned x : pageCeil x mod 4096 = 0.
+Proof. unfold pageCeil. apply Z.mod_mul. lia. Qed.
+
+Lemma far_bounds b n :
+  2642696+b + regionSize + n <= farPage b n <= 2642696+b + regionSize + n + 8190.
+Proof.
+  pose proof (page_bounds (2642696+b)).
+  pose proof (page_bounds (nearPage b + regionSize + n)).
+  unfold farPage,nearPage in *. lia.
+Qed.
+
+Lemma page_word x : U (W (pageCeil x)) mod 4096 = 0.
+Proof.
+  rewrite U_W, Z.mod_mod_divide by (exists 4503599627370496; reflexivity).
+  apply page_aligned.
+Qed.
+
+Lemma page_result b sp n src tgt : pageMap b sp n src tgt ->
+  U (regs (machine tgt) RAX) mod 4096 = 0.
+Proof.
+  intros [_ Event]. subst tgt.
+  change (U (W (pagePick b (regs (machine src) R15) n)) mod 4096 = 0).
+  unfold pagePick. destruct (nearPage b + regionSize <=? U (regs (machine src) R15));
+    apply page_word.
+Qed.
 
 Local Opaque W U load store.
 
@@ -55,14 +100,14 @@ Proof.
   - apply Z.leb_gt in Before. unfold regionSize in *. lia.
 Qed.
 
-Lemma map_model f b sp mode input :
-  StackRoom b sp -> 2642696+b + 2 * regionSize + amount input <= Z.of_nat sp ->
+Lemma map_with (select : word -> Z) f b sp mode input :
+  StackRoom b sp -> (forall ptr, Layout b sp ptr input (select ptr)) ->
   FileAt f 1495782 returnAccept ->
-  Maps (jointMap b sp (amount input)) f b sp mode input.
+  Maps (mapWith select b sp) f b sp mode input.
 Proof.
   intros Stack Room File ptr req Loc
     (_ & _ & _ & _ & _ & _ & _ & Ptr & Pos & _ & _ & _ & Image) _.
-  set (base := pick b ptr (amount input)).
+  set (base := select ptr).
   exists (answer req (ensure (dmem req) (sp+8)) (W base)),(site b 1499878),base.
   split.
   - split; [reflexivity|]. cbn [machine]. rewrite Ptr. reflexivity.
@@ -76,8 +121,39 @@ Proof.
            exact (seed_local sp (sp+8)%nat (sp+16)%nat (dmem req) (W 0)
              (proj2 (proj2 Stack)) ltac:(lia) ltac:(lia) ltac:(lia)).
         -- exact (ensure_read (dmem req) (sp+8)%nat).
-    + split; [reflexivity|]. split; [exact (choose_region b sp ptr input Room)|].
+    + split; [reflexivity|]. split; [exact (Room ptr)|].
       exact (ensure_prefix b sp (sp+8)%nat (dmem req) ptr input Stack ltac:(lia) Loc).
+Qed.
+
+Lemma map_model f b sp mode input :
+  StackRoom b sp -> 2642696+b + 2 * regionSize + amount input <= Z.of_nat sp ->
+  FileAt f 1495782 returnAccept ->
+  Maps (jointMap b sp (amount input)) f b sp mode input.
+Proof.
+  intros Stack Room File. unfold jointMap.
+  apply map_with; [exact Stack|intro ptr; apply choose_region; exact Room|exact File].
+Qed.
+
+Lemma choose_page b sp ptr input :
+  farPage b (amount input) + regionSize <= Z.of_nat sp ->
+  Layout b sp ptr input (pagePick b ptr (amount input)).
+Proof.
+  intro Space. pose proof (amount_nonneg input).
+  assert (Near : 2642696+b <= nearPage b) by exact (proj1 (page_bounds _)).
+  assert (Far : nearPage b + regionSize + amount input <= farPage b (amount input))
+    by exact (proj1 (page_bounds _)).
+  unfold Layout,pagePick. destruct (nearPage b + regionSize <=? U ptr) eqn:Before.
+  - apply Z.leb_le in Before. unfold regionSize in *. lia.
+  - apply Z.leb_gt in Before. unfold regionSize in *. lia.
+Qed.
+
+Lemma page_map_model f b sp mode input :
+  StackRoom b sp -> farPage b (amount input) + regionSize <= Z.of_nat sp ->
+  FileAt f 1495782 returnAccept ->
+  Maps (pageMap b sp (amount input)) f b sp mode input.
+Proof.
+  intros Stack Room File. unfold pageMap.
+  apply map_with; [exact Stack|intro ptr; apply choose_page; exact Room|exact File].
 Qed.
 
 Lemma hint_model f b sp input :

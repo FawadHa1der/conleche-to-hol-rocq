@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import Syntax SourceIndex SourceCheckerSplit BlockInstall
   LevelCompare CachedPending CachedState CachedCoreCalls CachedExecutable
   CachedIndexedValues CachedGuards X64Words AguaL AguaLEnvRec AguaLArenaHandle
-  AguaLArenaNameLevelState AguaLArenaUniverseListPhysical AguaLArenaExprObservation
+  AguaLArenaNameLevelInvariant AguaLArenaUniverseListPhysical AguaLArenaExprObservation
   AguaLArenaMemoFindFunction AguaLFrontNameMeaning AguaLFrontUtf8Syntax
   AguaLHoistFrame AguaLHoistExprFrame AguaLHoistUniverseFrame AguaLAllocationFrame
   AguaLLevelZeroSemantics AguaLPinVectorMeaning AguaCheckerSourceProgram
@@ -14,7 +14,7 @@ From ConLeche Require Import Syntax SourceIndex SourceCheckerSplit BlockInstall
   AguaLPendingValueCalls AguaLPendingReadbackGrowth AguaLPendingCoreCalls
   AguaLPendingGuardCalls AguaLPendingLevelMemo AguaLPendingGuardFrame AguaLPendingGuardSound.
 Import ListNotations X64Words AguaL AguaLEnvRec AguaLArenaHandle
-  AguaLArenaNameLevelState AguaLArenaUniverseListPhysical AguaLArenaExprObservation
+  AguaLArenaNameLevelInvariant AguaLArenaUniverseListPhysical AguaLArenaExprObservation
   AguaLArenaMemoFindFunction AguaLFrontNameMeaning AguaLFrontUtf8Syntax
   AguaLHoistFrame AguaLAllocationFrame AguaLLevelZeroSemantics AguaLPinVectorMeaning
   AguaLPendingDecode AguaLPendingSyntax AguaLPendingRichQueue AguaLPendingWorker
@@ -55,7 +55,7 @@ Lemma name_frame levels base later m :
 Proof.
   intros (old & new & lists & lists' & graph & graph' & A & B & _ & _ & _ & _ & Views & _).
   exact (fun h n => front_name_meaning_extend old new base m h n
-    (state_names _ _ _ A) (state_names _ _ _ B) Views).
+    (invariant_names _ _ _ A) (invariant_names _ _ _ B) Views).
 Qed.
 
 Lemma row_frame levels base later m group entry :
@@ -76,7 +76,7 @@ Proof.
 Qed.
 
 Definition Observed levels m :=
-  exists names lists graph, NameLevelState names levels m /\
+  exists names lists graph, NameLevelInvariant names levels m /\
     UniverseListsObserved lists m /\ ExprObserved graph m.
 
 Lemma physical levels m group entry :
@@ -87,8 +87,8 @@ Proof.
   intros (names & lists & graph & State & _)
     (h & e & (_ & _ & Ty & Value) & _ & DecodeType & DecodeValue).
   split.
-  - exists levels,(cv_type h). exact (conj (state_levels _ _ _ State) (conj Ty DecodeType)).
-  - exists levels,e. exact (conj (state_levels _ _ _ State) (conj Value DecodeValue)).
+  - exists levels,(cv_type h). exact (conj (invariant_levels _ _ _ State) (conj Ty DecodeType)).
+  - exists levels,e. exact (conj (invariant_levels _ _ _ State) (conj Value DecodeValue)).
 Qed.
 
 Section One.

@@ -3,15 +3,16 @@
     decoded group and its parameter meanings therefore survive the
     cache probe, any recomputation, and the copy into work space. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.
-From ConLeche Require Import Syntax X64Words AguaL
-  AguaLArenaHandle AguaLArenaMemory AguaLArenaNameStores AguaLArenaNameLevelState
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax X64Words AguaL
+  AguaLArenaHandle AguaLArenaMemory AguaLArenaNameStores AguaLArenaNameLevelInvariant
   AguaLArenaUniverseListPhysical AguaLArenaExprObservation AguaLFrontNameMeaning
   AguaLEnvRec AguaLEnvRecReadback AguaLEnvPromoteCv AguaLAllocationFrame
   AguaLHoistFrame AguaLHoistEffects AguaLHoistNamesFrame AguaLHoistFullReadbackFrame
   AguaLPinVectorMeaning AguaLPendingDecode AguaLPendingSyntax AguaLPendingLevelMemo
   AguaLPendingValueCalls AguaLPendingGuardCalls AguaLPendingGuardSlice AguaCheckerSourceProgram.
 Import ListNotations X64Words AguaL
-  AguaLArenaHandle AguaLArenaMemory AguaLArenaNameStores AguaLArenaNameLevelState
+  AguaLArenaHandle AguaLArenaMemory AguaLArenaNameStores AguaLArenaNameLevelInvariant
   AguaLArenaUniverseListPhysical AguaLArenaExprObservation AguaLFrontNameMeaning
   AguaLEnvRec AguaLEnvRecReadback AguaLEnvPromoteCv AguaLAllocationFrame
   AguaLHoistFrame AguaLHoistEffects AguaLPinVectorMeaning AguaLPendingDecode
@@ -98,7 +99,7 @@ Qed.
 
 Theorem parameters names levels lists graph k v g group level m next hdr body :
   decVG (erecP m) (Z.to_nat (U g)) = Some group ->
-  NameLevelState names levels m -> UniverseListsObserved lists m -> ExprObserved graph m ->
+  NameLevelInvariant names levels m -> UniverseListsObserved lists m -> ExprObserved graph m ->
   raw_read levels m group hdr body ->
   Guards k v g (value_word group) level m next ->
   exists n compared off len loaded bounded checked validated,
@@ -107,7 +108,7 @@ Theorem parameters names levels lists graph k v g group level m next hdr body :
     HoistFrame m compared /\ AllocationFrame compared loaded /\
     U len = Z.of_nat (List.length (cv_lparams hdr)) /\
     NamedVector loaded off (cv_lparams hdr) /\
-    NameLevelState names levels loaded /\ raw_read levels loaded group hdr body /\
+    NameLevelInvariant names levels loaded /\ raw_read levels loaded group hdr body /\
     Loose n (value_word group) loaded bounded /\
     Free n (value_word group) bounded checked /\
     Params n off len (value_word group) checked validated /\
@@ -119,7 +120,7 @@ Proof.
         Fuel & Branch & Frame & _ & Vector & Rest).
   destruct (AguaLPendingGuardSlice.frame _ _ _ _ _ Vector) as [Allocation _].
   pose proof (AguaLHoistFrame.trans _ _ _ Frame (allocation_hoist _ _ Allocation)) as Both.
-  pose proof (state_names _ _ _ State) as Stores.
+  pose proof (invariant_names _ _ _ State) as Stores.
   pose proof (proj1 (proj2 Read)) as Meaning.
   pose proof (transfer _ _ _ _ _ Frame Stores Meaning) as BeforeCopy.
   exists n,compared,off,len,loaded,bounded,checked,validated.
@@ -131,7 +132,7 @@ Proof.
   - split.
     + exact (AguaLPendingGuardSlice.names _ _ _ _ _ _ _
         (AguaLHoistNamesFrame.stores _ _ _ Frame Stores) BeforeCopy Vector).
-    + split; [exact (AguaLHoistFrame.shared _ _ _ _ Both State)|].
+    + split; [exact (AguaLPendingInvariantFrames.hoist _ _ _ _ Both State)|].
       split; [exact (readback _ _ _ _ _ _ _ _ _ Both Stores Lists Graph Read)|exact Rest].
 Qed.
 

@@ -3,7 +3,7 @@
     surviving zero binding proves that this same word denotes a live
     zero node in the heap that starts installation. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
-From ConLeche Require Import Syntax Frontend SourcePreludeParse
+From ConLeche Require Import AguaLPendingPinResources Syntax Frontend SourcePreludeParse
   SourcePreparation SourcePreparationUtf8Prefix SourceHoistDecodedIndex
   X64Words AguaL AguaLModeDispatch AguaLAbiLayout AguaLAbiInitialHeap
   AguaLCapacityStage AguaLPresizeTables AguaLPresizeFrame
@@ -75,10 +75,11 @@ Qed.
 (** The result binds the physical fact and the prepared worker context
     to one [prepare_prelude] return, without identifying graph witnesses
     from different existential summaries. *)
-Theorem prepared input pins m count :
+Theorem prepared_pool input pins m count :
   Z.of_nat (List.length input) < halfModulus ->
   Handoff input pins m count ->
   exists user levels base,
+    AguaLPendingPinResources.Resources base /\
     AguaLPendingReady.Prepared input user levels base m count /\
     physicalLevelView base (pinned base) = Some NodeZero.
 Proof.
@@ -147,8 +148,9 @@ Proof.
     pose proof (AguaLPendingLqEntry.pin_call "prepare_prelude" _ _ _ _ _ eq_refl Prepare)
       as AtPrepare.
     exact (eq_trans AtPrepare (eq_trans AtFront (eq_trans AtPrelude AtReserve))). }
+  pose proof (AguaLPendingPinResources.prepared _ _ _ _ _ _ _ _ _ _ _ PreparedState) as PoolAt.
   destruct PreparedState as [[Shared _ _ _ _ Columns Expressions _ _ _ Table _] _].
-  exists user,levels,(heap prepared). split.
+  exists user,levels,(heap prepared). split; [exact PoolAt|]. split.
   - exists names',lists,graph,(SourcePreparation.prepare prefix suffix),k,signal,
       (setLocs prepared [2%nat] [W 0]),last.
     assert (Fit : Z.of_nat (List.length input) < wordModulus) by lia.
@@ -163,13 +165,26 @@ Proof.
     exact (AguaLPendingZeroHandle.table_zero _ _ _ _ _ _ _ Fold Utf8 Table PreparedFlag).
 Qed.
 
+Theorem prepared input pins m count :
+  Z.of_nat (List.length input) < halfModulus ->
+  Handoff input pins m count ->
+  exists user levels base,
+    AguaLPendingReady.Prepared input user levels base m count /\
+    physicalLevelView base (pinned base) = Some NodeZero.
+Proof.
+  intros Small Hand.
+  destruct (prepared_pool _ _ _ _ Small Hand) as (user & levels & base & _ & Facts).
+  exists user,levels,base. exact Facts.
+Qed.
+
 (** Keep the same prepared witness when identifying the aligned queue
     and discharging the worker's entry conditions. *)
 Local Opaque queueOf preparedDecls CachedPending.walk.
-Theorem reduce input pins m count last :
+Theorem reduce_pool input pins m count last :
   Z.of_nat (List.length input) < halfModulus ->
   Handoff input pins m count -> PendingRun m count last ->
   exists user levels base entries,
+    AguaLPendingPinResources.Resources base /\
     Parsed input user /\ AguaLPendingReady.Prepared input user levels base m count /\
     physicalLevelView base (pinned base) = Some NodeZero /\
     aligned (preparedDecls user) (queueOf m (Z.to_nat (U count))) entries /\
@@ -177,7 +192,7 @@ Theorem reduce input pins m count last :
       CachedPending.walk mode fe entries = inr tt.
 Proof.
   intros Small Hand Run.
-  destruct (prepared _ _ _ _ Small Hand) as (user & levels & base & Ready & Zero).
+  destruct (prepared_pool _ _ _ _ Small Hand) as (user & levels & base & PoolAt & Ready & Zero).
   assert (Parse : Parsed input user).
   { destruct Ready as (names & lists & graph & ds & k & sig & first & final & ParsedAt & _).
     exact ParsedAt. }
@@ -187,7 +202,7 @@ Proof.
   destruct (AguaLPendingRichQueue.translate _ _ _ _ Syntax)
     as (parsed & [Success _] & entries & Align & _).
   rewrite (proj1 Parse) in Success. injection Success as Id. subst parsed.
-  exists user,levels,base,entries. split; [exact Parse|]. split; [exact Ready|].
+  exists user,levels,base,entries. split; [exact PoolAt|]. split; [exact Parse|]. split; [exact Ready|].
   split; [exact Zero|]. split; [exact Align|]. intros mode fe Rest.
   apply (AguaLPendingVisits.walk input m count (queueOf m (Z.to_nat (U count)))
     last user entries mode fe Syntax Run Align).
@@ -201,6 +216,23 @@ Proof.
   intro Room. exact (AguaLPendingReady.start _ _ _ _ _ _ _ _ Read Position Growth (Cache Room)).
 Qed.
 
+Theorem reduce input pins m count last :
+  Z.of_nat (List.length input) < halfModulus ->
+  Handoff input pins m count -> PendingRun m count last ->
+  exists user levels base entries,
+    Parsed input user /\ AguaLPendingReady.Prepared input user levels base m count /\
+    physicalLevelView base (pinned base) = Some NodeZero /\
+    aligned (preparedDecls user) (queueOf m (Z.to_nat (U count))) entries /\
+    forall mode fe, AguaLPendingReady.Remaining input m count last user levels base entries mode fe ->
+      CachedPending.walk mode fe entries = inr tt.
+Proof.
+  intros Small Hand Run.
+  destruct (reduce_pool _ _ _ _ _ Small Hand Run)
+    as (user & levels & base & entries & _ & Facts).
+  exists user,levels,base,entries. exact Facts.
+Qed.
+
 End AguaLPendingPhysicalZero.
-Print Assumptions AguaLPendingPhysicalZero.reserved AguaLPendingPhysicalZero.prepared
+Print Assumptions AguaLPendingPhysicalZero.prepared_pool AguaLPendingPhysicalZero.reduce_pool
+  AguaLPendingPhysicalZero.reserved AguaLPendingPhysicalZero.prepared
   AguaLPendingPhysicalZero.reduce.

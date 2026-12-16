@@ -27,6 +27,23 @@ Definition Reached f b value sp mode path desc input d bits caller tail entry :=
     BytesAt (dmem entry) (arena b) input /\
     Tracks f b value sp input (dmem d) entry.
 
+(** A buffered serial entry uses the same page as the modeled map
+    reply. Reserve makes the conversion to an unsigned word exact. *)
+Theorem reached_page f b value sp mode path desc input d bits caller tail entry :
+  Reserve b sp input ->
+  Reached f b value sp mode path desc input d bits caller tail entry ->
+  U (regs entry R8) = Z.of_nat (allocBase b input) /\
+  U (regs entry R8) mod 4096 = 0 /\ regs entry R9 = W regionSize.
+Proof.
+  intros [(Low & _ & Limit) [_ Room]]
+    (out & closed & pc & rest & _ & _ & Issued & _).
+  split; [|exact (issued_page _ _ _ _ _ _ _ Issued)].
+  destruct Issued as (_ & (_ & _ & _ & _ & Base & _) & _).
+  rewrite Base, (alloc_base _ _ Low), U_W.
+  apply Z.mod_small. pose proof (amount_nonneg input). pose proof (placed_bounds b input).
+  unfold regionSize in *. lia.
+Qed.
+
 Local Opaque W U store load readExecute preparedData preparedMemory origin.
 
 Lemma reached f text b value sp mode path desc input d bits :
@@ -38,14 +55,13 @@ Proof.
   assert (Bound : Z.of_nat (sp+48) < wordModulus) by lia.
   assert (Limit : amount input < halfModulus) by
     (unfold halfModulus, wordModulus in *; lia).
-  assert (MapSpace : 2642696+b + 2*regionSize + amount input <= Z.of_nat sp)
-    by (unfold placed in Extra; lia).
+  assert (MapSpace : placed b input + regionSize <= Z.of_nat sp) by lia.
   assert (Two : 2642696+b+2 <= Z.of_nat sp).
-  { pose proof (amount_nonneg input). unfold regionSize in MapSpace. lia. }
+  { pose proof (amount_nonneg input). pose proof (placed_bounds b input). unfold regionSize in *. lia. }
   destruct (read_model f b sp mode desc input Low Bound File) as [Read Eof].
   pose proof (prepared_fallback f text b value sp mode path desc input d Binary Stack) as Initial.
   destruct (fallback_to_checker (statOne b sp) (mallocTwo b) (sample b input)
-    (resizeSample b) (jointClose b sp) (jointMap b sp (amount input)) (redirect b)
+    (resizeSample b) (jointClose b sp) (pageMap b sp (amount input)) (redirect b)
     f b sp mode path desc (preparedMemory f b value sp mode input (dmem d))
     (preparedData f b value sp mode path desc input d) bits input
     Low Above Bound Initial Begin Growth Region Limit
@@ -53,13 +69,13 @@ Proof.
     (two_buffer f b sp mode path desc Stack Two File) Read Eof
     (resize_model f b sp mode desc input Low Bound File Resize)
     (close_model f b sp mode desc input Stack File)
-    (map_model f b sp mode input Stack MapSpace File)
+    (page_map_model f b sp mode input Stack MapSpace File)
     (hint_model f b sp input File))
     as (ptr & out & closed & pc & rest & base & entry & Front & Back & _ & Where & _ & Bytes & _).
   destruct (buffered_frame f b sp mode path desc input _ _ bits ptr out closed pc rest
     Stack Begin Initial Front) as [Ptr Frame]. subst ptr.
   destruct (region_frame f b sp mode input closed pc rest base entry
-    Stack ltac:(lia) Few Region Where Back)
+    Stack MapSpace Few Region Where Back)
     as (_ & caller & tail & CallPath & Issued & Saved).
   exists caller,tail,entry,out,closed,pc,rest.
   split; [exact Front|]. split; [exact CallPath|]. split; [exact Issued|].
@@ -85,13 +101,16 @@ Proof.
     Binary Size PinFile PinSize Room Frame Call Bytes).
 Qed.
 
+Lemma demo_placed : placed 4194304 pairInput = 6253479227392.
+Proof. vm_compute. reflexivity. Qed.
+
 Local Opaque demoStack.
 Lemma demo_reserve : Reserve 4194304 demoStack pairInput.
 Proof.
   split; [exact (proj1 demo_bounds)|].
-  rewrite demo_address. unfold placed,regionSize.
+  rewrite demo_address,demo_placed. unfold regionSize.
   change (2642696+4194304+2*2 <= 70368744177688 /\
-    2642696+4194304+6253472382992+2+6253472382992+24 <= 70368744177688). lia.
+    6253479227392+6253472382992+24 <= 70368744177688). lia.
 Qed.
 
 Lemma single_job : jobs (W 1) < 2.

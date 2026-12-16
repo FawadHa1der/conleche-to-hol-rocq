@@ -49,3 +49,16 @@ targets now passed. The typed simulation in row 122 reached a proof
 search depth limit and blocked the last export. The
 [archive](trial-iota-e.tar.gz) preserves the new index proof, its
 generator and the complete run. No HOL registration follows.
+
+The [sixth trial](iota-f.log) passed 23 exports, then reached the
+120-second limit in the last simulation. Its [archive](trial-iota-f.tar.gz)
+preserves the typed proof and the remaining search.
+
+**The [seventh trial](iota-g.log) passed all 24 exports.** Explicit
+witnesses in the final simulation replace the search. The
+[review](review.json) verifies all 568 events and the final
+`B113_END`, compares 1,675 execution inputs and checks both receipts.
+The [archive](trial-iota-g.tar.gz) retains the candidate, generated
+modules and evidence from this 30.716-second replay. The seven trials
+together accounted for 1,931 distinct files in the review. The
+registered prefix still ends at row 110.

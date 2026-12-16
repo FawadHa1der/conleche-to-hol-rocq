@@ -3,10 +3,11 @@
     prefix and scratch entry. No predicate on post-reset memo cells
     or pin contents is assumed. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedArray
+From ConLeche Require Import AguaLPendingInvariantFrames
+  X64Words AguaL AguaLArenaMemory AguaLProtectedArray
   CachedState CachedLevels AguaLPendingWorker AguaLPendingCoreCalls AguaLPendingDecode
   AguaLPendingRichQueue AguaLPendingGuardIntegration
-  AguaLArenaMemoRelation AguaLArenaNameLevelState AguaLArenaLevelGraph
+  AguaLArenaMemoRelation AguaLArenaNameLevelInvariant AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLIwReset AguaLIwResetGraph
   AguaLPreparedSourceRows AguaLInstallationCount AguaLInstallFoldOrdered
   AguaLPendingPinFrame AguaLPendingRange AguaLPendingPhaseB AguaLPendingVisits
@@ -15,7 +16,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedArray
   AguaLPendingLqHistory AguaLPendingLqSlots AguaCheckerSourceProgram.
 Import ListNotations X64Words AguaL AguaLArenaMemory AguaLProtectedArray
   AguaLPendingWorker AguaLPendingCoreCalls AguaLPendingDecode AguaLPendingRichQueue
-  AguaLArenaMemoRelation AguaLArenaNameLevelState AguaLArenaLevelGraph
+  AguaLArenaMemoRelation AguaLArenaNameLevelInvariant AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLIwReset AguaLPreparedSourceRows
   AguaLPendingPhaseB AguaLPendingVisits AguaLPendingReady
   AguaLPendingReadbackGrowth AguaLPendingLevelMemo AguaLPendingGuardOrigin
@@ -111,7 +112,7 @@ Proof.
   intros (old & names & lists & more & graph & target & State & Now &
     Lists & More & Expressions & Graph & Grow).
   exists old,names,lists,more,graph,target.
-  exact (conj State (conj (AguaLIwResetGraph.name_level _ _ _ Now)
+  exact (conj State (conj (AguaLPendingInvariantFrames.reset _ _ _ Now)
     (conj Lists (conj (AguaLIwResetGraph.universe_graph _ _ More)
     (conj Expressions (conj (AguaLIwResetGraph.expression_graph _ _ Graph) Grow)))))).
 Qed.

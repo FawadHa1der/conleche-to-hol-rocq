@@ -4,7 +4,7 @@
     level budgets used for a successful read remain sufficient. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
 From ConLeche Require Import Syntax X64Words AguaL
-  AguaLArenaNameGraphExtension AguaLArenaNameMemorySyntax AguaLArenaNameLevelState
+  AguaLArenaNameGraphExtension AguaLArenaNameMemorySyntax AguaLArenaNameLevelInvariant
   AguaLArenaLevelDenotation AguaLArenaLevelGraph AguaLArenaLevelGraphExtension
   AguaLArenaLevelSyntax AguaLArenaUniverseListGraph AguaLArenaUniverseListPhysical
   AguaLArenaUniverseListSyntax AguaLArenaExprObservation AguaLArenaExprDenotation
@@ -12,7 +12,7 @@ From ConLeche Require Import Syntax X64Words AguaL
   AguaLArenaExprReaderExtension AguaLArenaExprMeaningExtension AguaLArenaFullExprMemory
   AguaLFrontDeclRowMeaning AguaLFrontFullMemoryExprTable.
 Import ListNotations X64Words AguaL
-  AguaLArenaNameGraphExtension AguaLArenaNameMemorySyntax AguaLArenaNameLevelState
+  AguaLArenaNameGraphExtension AguaLArenaNameMemorySyntax AguaLArenaNameLevelInvariant
   AguaLArenaLevelDenotation AguaLArenaLevelGraph AguaLArenaLevelGraphExtension
   AguaLArenaLevelSyntax AguaLArenaUniverseListGraph AguaLArenaUniverseListPhysical
   AguaLArenaUniverseListSyntax AguaLArenaExprObservation AguaLArenaExprDenotation
@@ -49,7 +49,7 @@ Qed.
 
 Definition Extends levels m later t :=
   exists names names' lists lists' graph graph',
-    NameLevelState names levels m /\ NameLevelState names' later t /\
+    NameLevelInvariant names levels m /\ NameLevelInvariant names' later t /\
     UniverseListsObserved lists m /\ UniverseListsObserved lists' t /\
     ExprObserved graph m /\ ExprObserved graph' t /\
     NameViewsExtend names names' /\ LevelViewsExtend levels later /\
@@ -66,7 +66,7 @@ Proof.
   assert (NameRead : forall x n, denoteMemorySyntaxName m nf x = Some n ->
       denoteMemorySyntaxName t nf x = Some n).
   { intros x n. exact (name_memory_syntax_extend _ _ _ _ nf x n
-      (state_names _ _ _ Old) (state_names _ _ _ New) NamesGrow). }
+      (invariant_names _ _ _ Old) (invariant_names _ _ _ New) NamesGrow). }
   assert (LevelRead : forall x l,
       denoteSyntaxLevel (denoteMemorySyntaxName m nf) levels lf x = Some l ->
       denoteSyntaxLevel (denoteMemorySyntaxName t nf) later lf x = Some l).
@@ -88,7 +88,7 @@ Qed.
 
 Theorem observed levels m later t :
   Extends levels m later t ->
-  exists names lists graph, NameLevelState names later t /\
+  exists names lists graph, NameLevelInvariant names later t /\
     UniverseListsObserved lists t /\ ExprObserved graph t.
 Proof.
   intros (names & names' & lists & lists' & graph & graph' & _ & New & _ & Lists & _ & Graph & _).

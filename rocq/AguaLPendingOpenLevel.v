@@ -3,14 +3,15 @@
     isolate the exact forward-call exception that remains to be ruled
     out after the two actual structural comparisons and simplifications. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax LevelCompare X64Words AguaL AguaLStage
-  AguaLArenaNameGraph AguaLArenaNameLevelState AguaLRuntimeLevelMeaning
+From ConLeche Require Import AguaLLevelSimplify AguaCheckerTemporaryLevelNode AguaCheckerLevelCombine
+  Syntax LevelCompare X64Words AguaL AguaLStage
+  AguaLArenaNameGraph AguaLArenaNameLevelInvariant AguaLRuntimeLevelMeaning
   AguaLRuntimeLevelGrowth AguaLLevelZeroMeaning AguaLLevelEquivCode
   AguaLRuntimeSelectedReturn AguaLEnvPromoteCv AguaLFrontLevelMeaning AguaLArenaPromotionList
   AguaLTemporaryLevelReset AguaCheckerSourceProgram AguaCheckerSourcePart030
   AguaCheckerSourcePart031 AguaCheckerLevelSimplify AguaCheckerLevelEqualZero.
 Import ListNotations X64Words AguaL AguaLStage AguaLArenaNameGraph
-  AguaLArenaNameLevelState AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth
+  AguaLArenaNameLevelInvariant AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth
   AguaLLevelZeroMeaning AguaLLevelEquivCode AguaLRuntimeSelectedReturn
   AguaLArenaPromotionList AguaLEnvPromoteCv AguaLFrontLevelMeaning AguaLTemporaryLevelReset.
 Open Scope string_scope.
@@ -32,7 +33,7 @@ Definition Fallback names levels m value :=
   Syntax.Level_simplify value <> Syntax.LZero /\
   exists fuel x zero s replies after,
     RuntimeLevelGrowth m (heap s) /\
-    NameLevelState names levels (heap s) /\
+    NameLevelInvariant names levels (heap s) /\
     RuntimeLevelRead levels (heap s) x (Syntax.Level_simplify value) /\
     RuntimeLevelRead levels (heap s) zero Syntax.LZero /\
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
@@ -70,7 +71,7 @@ Proof. destruct value; intro Different; [contradiction|reflexivity|reflexivity|r
 
 Lemma normalized fuel names levels m s value signal final :
   RuntimeLevelGrowth m (heap s) ->
-  NameLevelState names levels (heap s) ->
+  NameLevelInvariant names levels (heap s) ->
   RuntimeLevelRead levels (heap s) (locals s 2) (Syntax.Level_simplify value) ->
   RuntimeLevelRead levels (heap s) (locals s 3) Syntax.LZero ->
   step AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
@@ -90,7 +91,7 @@ Proof.
       [locals s 2;locals s 3] signal final eq_refl Body)
       as (values & after & Call & Tail).
     destruct (checker_level_equal_zero fuel levels s _ _ _ _ _
-      (state_levels _ _ _ State) Input Zero Call) as [After Values].
+      (invariant_levels _ _ _ State) Input Zero Call) as [After Values].
     subst after values. rewrite (nonzero _ Different) in Tail.
     apply runtime_skip_branch in Tail; [|reflexivity].
     destruct (forward _ _ _ _ Tail Answer) as (replies & result & Run & Two).
@@ -98,8 +99,30 @@ Proof.
     exact (conj Growth (conj State (conj Input (conj Zero (conj Run Two))))).
 Qed.
 
+(** Run the generated checker body using the open-mode contract.
+    Only the lookup facts come from the generated binding. *)
+Lemma checker_level_simplify_invariant fuel names levels s input value returned final :
+  NameLevelInvariant names levels (heap s) ->
+  RuntimeLevelRead levels (heap s) input value ->
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "lv_simp" [input] s = Ok (returned,final) ->
+  locals final = locals s /\ RuntimeLevelGrowth (heap s) (heap final) /\
+  NameLevelInvariant names levels (heap final) /\
+  exists handle, returned = [handle] /\
+    RuntimeLevelRead levels (heap final) handle (Syntax.Level_simplify value).
+Proof.
+  intros State Input Run.
+  destruct (AguaLLevelSimplify.level_simplify_invariant AguaCheckerSourceProgram
+    checker_level_node_lookup checker_temporary_level_allocate_lookup
+    checker_level_combine_lookup checker_level_simplify_lookup
+    fuel names levels s input value returned final State Input Run) as [Growth Result].
+  split; [exact (@invoke_locals _ _ _ _ _ _ _ Run)|].
+  split; [exact Growth|].
+  exact (conj (runtime_growth_shared_invariant _ _ _ _ State Growth) Result).
+Qed.
+
 Lemma simplify fuel names levels s value signal final :
-  NameLevelState names levels (heap s) ->
+  NameLevelInvariant names levels (heap s) ->
   RuntimeLevelRead levels (heap s) (locals s 0) value ->
   RuntimeLevelRead levels (heap s) (locals s 1) Syntax.LZero ->
   step AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
@@ -110,20 +133,20 @@ Proof.
   intros State Input Zero Body Answer.
   destruct (runtime_call_sequence _ _ [2] "lv_simp" [Var 0] _ s [locals s 0]
     signal final eq_refl Body) as (values & middle & Left & Tail).
-  destruct (checker_level_simplify fuel names levels s _ _ _ _ State Input Left)
+  destruct (checker_level_simplify_invariant fuel names levels s _ _ _ _ State Input Left)
     as (Loc & First & Mid & x & Values & Read).
   subst values.
-  pose proof (runtime_growth_read _ _ _ _ State First _ _ Zero) as StillZero.
+  pose proof (runtime_growth_read_invariant _ _ _ _ State First _ _ Zero) as StillZero.
   set (next := setLocs middle [2] [x]) in *.
   assert (NextZero : RuntimeLevelRead levels (heap next) (locals next 1) Syntax.LZero).
   { change (RuntimeLevelRead levels (heap middle) (locals middle 1) Syntax.LZero).
     rewrite Loc. exact StillZero. }
   destruct (runtime_call_sequence _ _ [3] "lv_simp" [Var 1] _ next [locals next 1]
     signal final eq_refl Tail) as (replies & after & Right & EndTail).
-  destruct (checker_level_simplify fuel names levels next _ _ _ _ Mid NextZero Right)
+  destruct (checker_level_simplify_invariant fuel names levels next _ _ _ _ Mid NextZero Right)
     as (Loc' & Second & After & z & Replies & ReadZero).
   subst replies.
-  pose proof (runtime_growth_read _ _ _ _ Mid Second _ _ Read) as StillRead.
+  pose proof (runtime_growth_read_invariant _ _ _ _ Mid Second _ _ Read) as StillRead.
   apply (normalized fuel names levels (heap s) (setLocs after [3] [z])
     value signal final (runtime_growth_trans _ _ _ First Second) After).
   - change (RuntimeLevelRead levels (heap after) (locals after 2) (Syntax.Level_simplify value)).
@@ -134,7 +157,7 @@ Proof.
 Qed.
 
 Lemma equivalence fuel names levels m input zero value values next :
-  NameLevelState names levels m ->
+  NameLevelInvariant names levels m ->
   RuntimeLevelRead levels m input value -> RuntimeLevelRead levels m zero Syntax.LZero ->
   run AguaCheckerSourceProgram fuel "lv_equiv" [input;zero] m = Ok (values,next) ->
   hd (W 0) values = W 2 ->
@@ -156,7 +179,7 @@ Proof.
     destruct (runtime_call_sequence _ _ [4] "lv_eq" [Var 0;Var 1] _ s [input;zero]
       sig last eq_refl Body) as (replies & after & Eq & Tail).
     destruct (checker_level_equal_zero k levels s input zero value replies after
-      (state_levels _ _ _ State) Input Zero Eq) as [After Replies].
+      (invariant_levels _ _ _ State) Input Zero Eq) as [After Replies].
     subst after replies. rewrite (nonzero _ Different) in Tail.
     apply runtime_skip_branch in Tail; [|reflexivity].
     rewrite Values in Answer.
@@ -164,7 +187,7 @@ Proof.
 Qed.
 
 Theorem reset_compare fuel names levels m input zero value values next :
-  NameLevelState names levels m ->
+  NameLevelInvariant names levels m ->
   FrontLevelMeaning levels m input value -> FrontLevelMeaning levels m zero Syntax.LZero ->
   run AguaCheckerSourceProgram fuel "lvl_eq" [input;zero] m = Ok (values,next) ->
   hd (W 0) values = W 2 ->
@@ -189,8 +212,8 @@ Proof.
   injection Body as Result EndHeap. subst sig.
   rewrite Values in Answer.
   exact (equivalence k names levels (temporaryLevelReset m) input zero value answers after
-    (temporary_level_reset_shared _ _ _ State) (temporary_level_reset_front _ _ _ _ _ State Input)
-    (temporary_level_reset_front _ _ _ _ _ State Zero) Equiv Answer).
+    (temporary_level_reset_shared_invariant _ _ _ State) (temporary_level_reset_front_invariant _ _ _ _ _ State Input)
+    (temporary_level_reset_front_invariant _ _ _ _ _ State Zero) Equiv Answer).
 Qed.
 
 End AguaLPendingOpenLevel.

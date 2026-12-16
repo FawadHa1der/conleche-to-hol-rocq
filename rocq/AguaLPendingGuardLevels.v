@@ -4,14 +4,14 @@
     level interpretations remain unique. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
 From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameStores
-  AguaLArenaNameLevelState AguaLArenaNameGraphExtension
+  AguaLArenaNameLevelInvariant AguaLArenaNameGraphExtension
   AguaLArenaNameMemoryReadback AguaLArenaNameMemorySyntax
   AguaLArenaNameMemoryExtension AguaLArenaLevelGraph
   AguaLArenaLevelGraphExtension AguaLArenaLevelStores AguaLArenaLevelSyntax
   AguaLArenaLevelDenotation AguaLArenaLevelDenotationProof
   AguaLArenaLevelPhysicalNodes AguaLArenaPhysicalLevelDenotation
   AguaLFrontLevelMeaning AguaLPendingReadbackGrowth AguaLPendingCoreCalls.
-Import X64Words AguaL AguaLArenaNameStores AguaLArenaNameLevelState
+Import X64Words AguaL AguaLArenaNameStores AguaLArenaNameLevelInvariant
   AguaLArenaNameGraphExtension AguaLArenaNameMemoryReadback
   AguaLArenaNameMemorySyntax AguaLArenaNameMemoryExtension
   AguaLArenaLevelGraph AguaLArenaLevelGraphExtension AguaLArenaLevelStores
@@ -77,20 +77,20 @@ Proof.
 Qed.
 
 Theorem retained old levels before names later m x u v :
-  NameLevelState old levels before -> NameLevelState names later m ->
+  NameLevelInvariant old levels before -> NameLevelInvariant names later m ->
   NameViewsExtend old names -> LevelViewsExtend levels later ->
   FrontLevelMeaning levels before x u -> PhysicalLevel m x v -> u = v.
 Proof.
   intros Start Now Names Nodes (nf & lf & Read) Seen.
-  apply (unique names later m x u v (state_names _ _ _ Now));
-    [|exact (agree _ _ _ _ (state_levels _ _ _ Now) Seen)].
+  apply (unique names later m x u v (invariant_names _ _ _ Now));
+    [|exact (agree _ _ _ _ (invariant_levels _ _ _ Now) Seen)].
   exists nf,lf. unfold denoteSyntaxLevel in Read |- *.
   destruct (denoteLevel Syntax.Name (denoteMemorySyntaxName before nf) levels lf x)
     as [tree|] eqn:Tree; [|discriminate].
   assert (Same : forall h n, denoteMemorySyntaxName before nf h = Some n ->
       denoteMemorySyntaxName m nf h = Some n).
   { intros h n. exact (name_memory_syntax_extend _ _ _ _ nf h n
-      (state_names _ _ _ Start) (state_names _ _ _ Now) Names). }
+      (invariant_names _ _ _ Start) (invariant_names _ _ _ Now) Names). }
   rewrite (level_tree _ _ _ _ Same Nodes _ _ _ Tree). exact Read.
 Qed.
 End AguaLPendingGuardLevels.

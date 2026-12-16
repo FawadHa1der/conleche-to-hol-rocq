@@ -5,13 +5,13 @@
     zero key. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage
-  AguaLEnvPromoteCv AguaLArenaPromotionList AguaLArenaNameLevelState
+  AguaLEnvPromoteCv AguaLArenaPromotionList AguaLArenaNameLevelInvariant
   AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph AguaLArenaMemoFindFunction AguaLPendingLevelMemo
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingGuardOrigin
   AguaLPendingLqSlots AguaLPendingLqInvoke AguaLPendingLqFrame AguaLPendingLqRange
   AguaCheckerSourceProgram AguaCheckerSourcePart031.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLStage
-  AguaLEnvPromoteCv AguaLArenaPromotionList AguaLArenaNameLevelState
+  AguaLEnvPromoteCv AguaLArenaPromotionList AguaLArenaNameLevelInvariant
   AguaLArenaLevelPhysicalNodes AguaLArenaLevelGraph AguaLArenaMemoFindFunction AguaLPendingLevelMemo
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingGuardOrigin
   AguaLPendingLqSlots.
@@ -22,7 +22,7 @@ Module AguaLPendingLqArbitrary.
 
 Definition Support m names levels z x y replies :=
   y = z -> head_word replies = W 2 ->
-    NameLevelState names levels m /\ physicalLevelView m z = Some NodeZero /\
+    NameLevelInvariant names levels m /\ physicalLevelView m z = Some NodeZero /\
     exists u, PhysicalLevel m x u.
 
 Lemma negative : sub (W 1) (W 1) = W 0.

@@ -2,7 +2,7 @@
     and call proofs follow the corresponding AguaLLevel modules. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Arith.PeanoNat.
 From ConLeche Require Import Syntax X64Words AguaL AguaLStage AguaLFirstCallAccepted
-  AguaLArenaNameGraph AguaLArenaNameLevelState AguaLArenaHandleTagTable AguaLFrontNameMeaning
+  AguaLArenaNameGraph AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable AguaLFrontNameMeaning
   AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth
   AguaLRuntimeLevelView AguaLRuntimeSelectedReturn AguaLLevelCombineCode
   AguaLLevelSimplifyCode AguaLLevelSubstCode AguaLLevelSubsimpCode AguaLLevelCasesCode
@@ -10,7 +10,7 @@ From ConLeche Require Import Syntax X64Words AguaL AguaLStage AguaLFirstCallAcce
   AguaLRuntimeSequenceControl AguaLLevelLeqCode AguaLLevelZeroSemantics
   AguaLLevelRestSuccessor AguaLLevelOpenCases AguaLLevelOpenIMax.
 Import ListNotations X64Words AguaL AguaLStage AguaLFirstCallAccepted AguaLArenaNameGraph
-  AguaLArenaNameLevelState AguaLArenaHandleTagTable AguaLFrontNameMeaning
+  AguaLArenaNameLevelInvariant AguaLArenaHandleTagTable AguaLFrontNameMeaning
   AguaLTemporaryLevelCode AguaLRuntimeLevelMeaning AguaLRuntimeLevelGrowth
   AguaLRuntimeLevelView AguaLRuntimeSelectedReturn AguaLLevelCombineCode
   AguaLLevelSimplifyCode AguaLLevelSubstCode AguaLLevelSubsimpCode AguaLLevelCasesCode
@@ -26,7 +26,7 @@ Local Opaque invoke exec.
 (** Adapted from [AguaLLevelRestCalls]. *)
 Theorem level_rest_imax p fuel names levels s value signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->
- OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
+ OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  step p(exec p fuel)levelRestIMax s=Ok(signal,final)->RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
 Proof.
  intros NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup Below State Input Zero Offset Run.
@@ -40,7 +40,7 @@ Proof.
 Qed.
 Theorem level_rest_late p fuel names levels s value signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->
- OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->locals s 7=W 0->
+ OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->locals s 7=W 0->
  step p(exec p fuel)levelRestRightMax s=Ok(signal,final)->RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
 Proof.
  intros NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup Below State Input Zero Offset Tag Run.
@@ -52,7 +52,7 @@ Qed.
 
 (** Adapted from [AguaLLevelRestMaximum]. *)
 Theorem level_rest_max_second p fuel names levels s value signal final:
- OpenLeq p fuel names levels->NameLevelState names levels(heap s)->
+ OpenLeq p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 6)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  step p(exec p fuel)levelRestLeftMaxSecond s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
@@ -66,7 +66,7 @@ Proof.
  split;[exact Growth|exists[reply];split;[reflexivity|exists reply;auto]].
 Qed.
 Theorem level_rest_maximum p fuel names levels s a b signal final:
- OpenLeq p fuel names levels->NameLevelState names levels(heap s)->
+ OpenLeq p fuel names levels->NameLevelInvariant names levels(heap s)->
  RuntimeLevelRead levels(heap s)(locals s 5)a->RuntimeLevelRead levels(heap s)(locals s 6)b->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  step p(exec p fuel)levelRestLeftMaxBranch s=Ok(signal,final)->
  RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned(Syntax.LMax a b).
@@ -76,9 +76,9 @@ Proof.
  as[values[after[Call Tail]]];rewrite Offset in Call.
  pose proof(@invoke_locals _ _ _ _ _ _ _ Call)as Locals.
  destruct(Recursive s(locals s 0)(locals s 5)(locals s 2)a values after State A Zero Call)as[First[reply[Values Sound]]].
- pose proof(runtime_growth_shared _ _ _ _ State First)as After.
- pose proof(runtime_growth_read _ _ _ _ State First _ _ B)as RetainedB.
- pose proof(runtime_growth_read _ _ _ _ State First _ _ Zero)as RetainedZero.
+ pose proof(runtime_growth_shared_invariant _ _ _ _ State First)as After.
+ pose proof(runtime_growth_read_invariant _ _ _ _ State First _ _ B)as RetainedB.
+ pose proof(runtime_growth_read_invariant _ _ _ _ State First _ _ Zero)as RetainedZero.
  subst values;destruct after as[memory registers];cbn[locals heap]in Locals,First,After,RetainedB,RetainedZero,Tail;subst registers.
  destruct(eqb reply(W 2))eqn:Reply.
  - apply eqb_spec in Reply;subst reply;apply runtime_skip_branch in Tail;[|reflexivity].
@@ -97,7 +97,7 @@ Qed.
 (** Adapted from [AguaLLevelRestDispatch]. *)
 Theorem level_rest_dispatch p fuel names levels s value signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->lookup p "lv_leq"=Some exactLevelLeq->
- OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
+ OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  locals s 4=W(sourceLevelTag value)->locals s 7=W 0->RuntimeLevelPayload levels(heap s)value(locals s 5)(locals s 6)->
  step p(exec p fuel)levelRestParams s=Ok(signal,final)->RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
 Proof.
@@ -117,7 +117,7 @@ Proof.
    assert(Branch:forall result after,step p(exec p fuel)levelRestLeftSuccBranch s=Ok(result,after)->
     exists returned,result=Returned returned/\(RuntimeLevelGrowth(heap s)(heap after)/\LevelZeroReply returned (Syntax.LSucc child))).
    { intros result after Branch.
-     destruct(level_rest_successor p fuel names levels s child result after NodeLookup LeqLookup State(proj1 Fields)Zero Offset Branch)
+     destruct(level_rest_successor_invariant p fuel names levels s child result after NodeLookup LeqLookup State(proj1 Fields)Zero Offset Branch)
      as[Growth[returned[Result Sound]]];exists returned;auto. }
    destruct(runtime_selected_return p(exec p fuel)(Compare Eq(Var 4)(Const(W 1)))levelRestLeftSuccBranch levelRestRightSucc s signal final
     (fun after returned=>RuntimeLevelGrowth(heap s)(heap after)/\LevelZeroReply returned (Syntax.LSucc child))Selected Branch Run)
@@ -153,34 +153,34 @@ Qed.
 (** Adapted from [AguaLLevelRest]. *)
 Theorem level_rest_right_node p fuel names levels s value signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->lookup p "lv_leq"=Some exactLevelLeq->
- OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
+ OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  locals s 4=W(sourceLevelTag value)->RuntimeLevelPayload levels(heap s)value(locals s 5)(locals s 6)->
  step p(exec p fuel)levelRestRightNode s=Ok(signal,final)->RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
 Proof.
  intros NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup LeqLookup Recursive Below State Input Zero Offset Tag Fields Run.
  destruct(runtime_call_sequence p(exec p fuel)[7%nat;8%nat;9%nat]"lv_node"[Var 2]_ s[locals s 2]signal final eq_refl Run)
  as[values[after[Call Tail]]].
- destruct(runtime_level_view p fuel levels s(locals s 2)Syntax.LZero values after NodeLookup(state_levels _ _ _ State)Zero Call)
+ destruct(runtime_level_view p fuel levels s(locals s 2)Syntax.LZero values after NodeLookup(invariant_levels _ _ _ State)Zero Call)
  as[After[lhs[rhs[Values ZeroFields]]]].
  subst after values;cbn[sourceLevelTag]in Tail.
  exact(level_rest_dispatch p fuel names levels(setLocs s[7%nat;8%nat;9%nat][W 0;lhs;rhs])value signal final NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup LeqLookup Recursive Below State Input Zero Offset Tag eq_refl Fields Tail).
 Qed.
 Theorem level_rest_body p fuel names levels s value signal final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->lookup p "lv_leq"=Some exactLevelLeq->
- OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
+ OpenLeq p fuel names levels->OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)(locals s 1)value->RuntimeLevelRead levels(heap s)(locals s 2)Syntax.LZero->locals s 3=W 4294967296->
  step p(exec p fuel)levelRestBody s=Ok(signal,final)->RuntimeLevelGrowth(heap s)(heap final)/\exists returned,signal=Returned returned/\LevelZeroReply returned value.
 Proof.
  intros NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup LeqLookup Recursive Below State Input Zero Offset Run.
  destruct(runtime_call_sequence p(exec p fuel)[4%nat;5%nat;6%nat]"lv_node"[Var 1]_ s[locals s 1]signal final eq_refl Run)
  as[values[after[Call Tail]]].
- destruct(runtime_level_view p fuel levels s(locals s 1)value values after NodeLookup(state_levels _ _ _ State)Input Call)
+ destruct(runtime_level_view p fuel levels s(locals s 1)value values after NodeLookup(invariant_levels _ _ _ State)Input Call)
  as[After[lhs[rhs[Values Fields]]]].
  subst after values.
  exact(level_rest_right_node p fuel names levels(setLocs s[4%nat;5%nat;6%nat][W(sourceLevelTag value);lhs;rhs])value signal final NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup LeqLookup Recursive Below State Input Zero Offset eq_refl Fields Tail).
 Qed.
 Theorem level_rest_zero p fuel names levels s budget input zero offset value returned final:
  lookup p "lv_node"=Some(exactLevelNode arenaTagTable)->lookup p "lh_mk"=Some exactTemporaryLevelAlloc->lookup p "lv_comb"=Some exactLevelCombine->lookup p "lv_simp"=Some exactLevelSimplify->lookup p "lv_subst"=Some exactLevelSubst->lookup p "lv_subsimp"=Some exactLevelSubsimp->lookup p "lv_cases_at"=Some exactLevelCasesAt->lookup p "lv_cases"=Some exactLevelCases->lookup p "lv_dist1"=Some exactLevelDist1->lookup p "lv_dist2"=Some exactLevelDist2->lookup p "lv_imax_r"=Some exactLevelIMaxRight->lookup p "lv_imax_l"=Some exactLevelIMaxLeft->lookup p "lv_imax"=Some exactLevelIMax->lookup p "lv_leq"=Some exactLevelLeq->lookup p "lv_rest"=Some exactLevelRest->
- OpenBelow p fuel names levels->NameLevelState names levels(heap s)->RuntimeLevelRead levels(heap s)input value->RuntimeLevelRead levels(heap s)zero Syntax.LZero->offset=W 4294967296->
+ OpenBelow p fuel names levels->NameLevelInvariant names levels(heap s)->RuntimeLevelRead levels(heap s)input value->RuntimeLevelRead levels(heap s)zero Syntax.LZero->offset=W 4294967296->
  invoke p(exec p fuel)"lv_rest"[budget;input;zero;offset]s=Ok(returned,final)->RuntimeLevelGrowth(heap s)(heap final)/\LevelZeroReply returned value.
 Proof.
  intros NodeLookup AllocLookup CombineLookup SimplifyLookup SubstLookup SubsimpLookup CasesAtLookup CasesLookup Dist1Lookup Dist2Lookup RightLookup LeftLookup IMaxLookup LeqLookup Lookup Below State Input Zero Offset Run.
@@ -194,5 +194,4 @@ Proof.
  subst signal final;cbn[heap retVal]in Growth,Returned|-*;subst returned;split;assumption.
 Qed.
 End AguaLLevelOpenRest.
-Print Assumptions
-  AguaLLevelOpenRest.level_rest_zero.
+Print Assumptions AguaLLevelOpenRest.level_rest_zero.

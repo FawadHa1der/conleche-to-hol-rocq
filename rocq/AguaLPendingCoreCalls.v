@@ -2,10 +2,11 @@
     mode word zero. The successful sort check additionally identifies
     the physical sort and its exact universe, using the post-whnf heap. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
-From ConLeche Require Import Syntax BlockInstall CachedState CachedCoreCalls
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax BlockInstall CachedState CachedCoreCalls
   CachedExecutable CachedBinderInference CachedIndexedValues
   X64Words X64CompilerBin AguaL AguaLStage AguaLArenaPromotionList AguaLEnvPromoteCv
-  AguaLArenaNameLevelState AguaLArenaUniverseListPhysical AguaLArenaExprObservation
+  AguaLArenaNameLevelInvariant AguaLArenaUniverseListPhysical AguaLArenaExprObservation
   AguaLArenaLevelStores AguaLIwResetGraph AguaLIwResetMeaning
   AguaLIwReset AguaCheckerIwReset AguaLFrontIdGet AguaLArenaMemory
   AguaLArenaLevelColumnCode AguaLArenaHandleTagTable AguaLArenaExprGraph
@@ -16,7 +17,7 @@ From ConLeche Require Import Syntax BlockInstall CachedState CachedCoreCalls
   AguaLPendingWorker AguaCheckerSourceData AguaCheckerSourceProgram
   AguaCheckerSourcePart014 AguaCheckerSourcePart024 AguaCheckerSourcePart026.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLStage
-  AguaLArenaNameLevelState AguaLArenaUniverseListPhysical AguaLArenaExprObservation
+  AguaLArenaNameLevelInvariant AguaLArenaUniverseListPhysical AguaLArenaExprObservation
   AguaLArenaLevelStores AguaLArenaPromotionList AguaLEnvPromoteCv AguaLIwReset AguaLFrontIdGet
   AguaLArenaMemory AguaLArenaLevelColumnCode AguaLArenaHandleTagTable
   AguaLArenaExprGraph AguaLArenaExprPhysical AguaLArenaExprViewProjection
@@ -183,15 +184,15 @@ Proof.
 Qed.
 
 Lemma after_reset names levels lists graph m h raw e :
-  NameLevelState names levels m -> UniverseListsObserved lists m -> ExprObserved graph m ->
+  NameLevelInvariant names levels m -> UniverseListsObserved lists m -> ExprObserved graph m ->
   FullExpressionReadback levels m h raw -> decodeExpr raw = Some e ->
   PhysicalExpr (iwResetMemory m) h e.
 Proof.
   intros State Lists Graph Read Rich.
   exists levels,raw. split.
-  - exact (state_levels _ _ _ (AguaLIwResetGraph.name_level _ _ _ State)).
+  - exact (invariant_levels _ _ _ (AguaLPendingInvariantFrames.reset _ _ _ State)).
   - split; [|exact Rich].
-    exact (AguaLIwResetMeaning.expression _ _ _ _ _ _ _ (state_names _ _ _ State) Lists Graph Read).
+    exact (AguaLIwResetMeaning.expression _ _ _ _ _ _ _ (invariant_names _ _ _ State) Lists Graph Read).
 Qed.
 
 (** At the checker entry the actual mode is zero. All the residual

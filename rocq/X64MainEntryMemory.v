@@ -40,8 +40,12 @@ Definition preparedData f b value sp mode path desc input d :=
 Lemma alloc_base b input : 0 <= b -> Z.of_nat (allocBase b input) = placed b input.
 Proof.
   intro Low. unfold allocBase. apply Z2Nat.id.
-  pose proof (amount_nonneg input). unfold placed, regionSize. lia.
+  pose proof (amount_nonneg input). pose proof (placed_bounds b input). unfold regionSize in *. lia.
 Qed.
+
+Lemma alloc_aligned b input :
+  0 <= b -> Z.of_nat (allocBase b input) mod 4096 = 0.
+Proof. intro Low. rewrite (alloc_base _ _ Low). apply placed_page. Qed.
 
 Lemma alloc_size : Z.of_nat allocSize = regionSize.
 Proof. unfold allocSize. apply Z2Nat.id. unfold regionSize. lia. Qed.
@@ -116,11 +120,12 @@ Lemma tracked_zero f text b value sp input old entry x :
 Proof.
   intros Binary [(Low & Above & Top) [_ Space]] Frame Range.
   pose proof (alloc_base b input Low). pose proof alloc_size. pose proof (amount_nonneg input).
-  assert (Fit : Z.of_nat x < wordModulus) by (unfold placed, regionSize in *; lia).
-  unfold Tracks in Frame. rewrite Frame by (unfold OutsideInput, placed, regionSize in *; lia).
+  pose proof (placed_bounds b input).
+  assert (Fit : Z.of_nat x < wordModulus) by (unfold regionSize in *; lia).
+  unfold Tracks in Frame. rewrite Frame by (unfold OutsideInput, regionSize in *; lia).
   unfold origin,background. rewrite (installed_outside _ _ _ _ _ _ Binary).
   - apply blank_byte; [exact Fit|lia].
-  - right. rewrite address_value by exact Fit. unfold placed, regionSize in *. lia.
+  - right. rewrite address_value by exact Fit. unfold regionSize in *. lia.
 Qed.
 
 Lemma tracked_slice f b value sp input old entry a xs :

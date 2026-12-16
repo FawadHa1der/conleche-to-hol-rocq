@@ -31,6 +31,10 @@ Print Assumptions
   X64MainJointFrame.ensure_prefix
   X64MainJointEnd.close_model
   X64MainJointEnd.map_model
+  X64MainJointEnd.page_bounds
+  X64MainJointEnd.far_bounds
+  X64MainJointEnd.page_result
+  X64MainJointEnd.page_map_model
   X64MainJointEnd.hint_model
   X64MainJointImage.selected_image
   X64MainJointImage.fallback_state
@@ -59,14 +63,19 @@ Print Assumptions
   X64MainStreamFrame.stream_frame
   X64MainBufferedFrame.sent_frame
   X64MainBufferedFrame.buffered_frame
+  X64MainRegionFrame.placed_page
+  X64MainRegionFrame.issued_page
   X64MainRegionFrame.map_address
   X64MainRegionFrame.region_frame
+  X64MainEntryMemory.alloc_aligned
   X64MainEntryMemory.prepared_fallback
   X64MainEntryMemory.tracked_zero
   X64MainEntryMemory.tracked_slice
   X64MainBufferedABI.buffered_abi
   X64MainBufferedEntry.reached
   X64MainBufferedEntry.buffered_entry
+  X64MainBufferedEntry.reached_page
+  X64MainBufferedEntry.demo_placed
   X64MainBufferedEntry.demo_reserve
   X64MainBufferedEntry.single_job
   AguaLELFBufferedExecution.joint_return

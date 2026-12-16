@@ -3,8 +3,9 @@
     distinguished pin. A successful positive comparison with a readable
     argument also gives the corresponding result of CachedLevels. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax LevelCompare BlockInstall CachedState CachedLevels
-  X64Words AguaL AguaLArenaNameLevelState AguaLArenaLevelGraph
+From ConLeche Require Import AguaLPendingInvariantFrames
+  Syntax LevelCompare BlockInstall CachedState CachedLevels
+  X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLArenaMemoFindFunction
   AguaLHoistFrame AguaLHoistUniverseFrame AguaLHoistExprFrame
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingReadbackGrowth
@@ -12,7 +13,7 @@ From ConLeche Require Import Syntax LevelCompare BlockInstall CachedState Cached
   AguaLPendingGuardFrame AguaLPendingGuardStaged AguaLPendingLqSlots
   AguaLPendingLqArbitrary AguaLPendingLqPositive AguaLPendingLqEntry
   AguaCheckerSourceProgram.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState AguaLArenaLevelGraph
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant AguaLArenaLevelGraph
   AguaLArenaLevelPhysicalNodes AguaLArenaMemoFindFunction AguaLHoistFrame
   AguaLPendingValueCalls AguaLPendingCoreCalls AguaLPendingReadbackGrowth
   AguaLPendingLevelMemo AguaLPendingGuardOrigin AguaLPendingGuardEpoch
@@ -32,7 +33,7 @@ Proof.
   intros (old & names & lists & more & graph & target & State & Now &
     Lists & More & Expressions & Graph & Grow) Frame.
   exists old,names,lists,more,graph,target.
-  exact (conj State (conj (AguaLHoistFrame.shared _ _ _ _ Frame Now)
+  exact (conj State (conj (AguaLPendingInvariantFrames.hoist _ _ _ _ Frame Now)
     (conj Lists (conj (AguaLHoistUniverseFrame.observed _ _ _ Frame More)
     (conj Expressions (conj (AguaLHoistExprFrame.observed _ _ _ Frame Graph) Grow)))))).
 Qed.
@@ -40,7 +41,7 @@ Qed.
 Lemma rebuild levels base later names m s :
   CachedLevels.Valid s ->
   Extends levels base later m ->
-  NameLevelState names later m ->
+  NameLevelInvariant names later m ->
   pinned m = pinned base ->
   AguaLPendingLqSlots.Valid m names later (pinned m) ->
   Relation levels base m s.
@@ -64,7 +65,7 @@ Proof.
   pose proof (pin_step k "lvl_eq_c" _ _ _ _ eq_refl Call) as Keep.
   apply (rebuild levels base later names t s Cache
     (hoist _ _ _ _ _ Growth Frame)
-    (AguaLHoistFrame.shared _ _ _ _ Frame State) (eq_trans Keep Same)).
+    (AguaLPendingInvariantFrames.hoist _ _ _ _ Frame State) (eq_trans Keep Same)).
   rewrite Keep. refine (AguaLPendingLqArbitrary.cached _ _ _ _ _ _ _ _ _ Slots _ Call).
   intros Miss Key Answer. exact (conj State (conj (pin_retained _ _ _ _ Growth Pin Same)
     (Inputs Miss Key Answer))).
@@ -89,7 +90,7 @@ Proof.
   destruct (CachedLevels.correct u Syntax.LZero s Cache) as (next & Result & Valid).
   exists next. split; [rewrite Yes in Result; exact Result|].
   exact (rebuild levels base later names t next Valid (hoist _ _ _ _ _ Growth Frame)
-    (AguaLHoistFrame.shared _ _ _ _ Frame State) (eq_trans Keep Same) After).
+    (AguaLPendingInvariantFrames.hoist _ _ _ _ Frame State) (eq_trans Keep Same) After).
 Qed.
 End AguaLPendingLqTransfer.
 Print Assumptions

@@ -3,13 +3,13 @@
     Their complete views are forced by observation of the same heap.
     The level graph index is shared, retaining column metadata. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelState
+From ConLeche Require Import Syntax X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaNameGraphExtension AguaLArenaNameMemoryReadback
   AguaLArenaUniverseListReadback AguaLArenaExprPhysicalReadback
   AguaLPendingReadbackGrowth AguaLPendingWorker AguaLPendingReady
   AguaLPendingCoreCalls AguaLPendingRichQueue AguaLPendingDecode
   AguaLPendingValueCalls CachedState.
-Import ListNotations X64Words AguaL AguaLArenaNameLevelState
+Import ListNotations X64Words AguaL AguaLArenaNameLevelInvariant
   AguaLArenaNameGraphExtension AguaLArenaNameMemoryReadback
   AguaLArenaUniverseListReadback AguaLArenaExprPhysicalReadback
   AguaLPendingReadbackGrowth AguaLPendingWorker AguaLPendingReady
@@ -19,17 +19,17 @@ Unset Implicit Arguments.
 Module AguaLPendingLqGrowth.
 
 Lemma same_names first second levels m :
-  NameLevelState first levels m -> NameLevelState second levels m ->
+  NameLevelInvariant first levels m -> NameLevelInvariant second levels m ->
   NameViewsExtend first second.
 Proof.
   intros Old New h node View.
-  rewrite <- (name_view_readback _ _ h (proj1 (state_names _ _ _ New))),
-    (name_view_readback _ _ h (proj1 (state_names _ _ _ Old))). exact View.
+  rewrite <- (name_view_readback _ _ h (proj1 (invariant_names _ _ _ New))),
+    (name_view_readback _ _ h (proj1 (invariant_names _ _ _ Old))). exact View.
 Qed.
 
 Lemma lift_names first m second t old fresh :
   Extends first m second t ->
-  NameLevelState old first m -> NameLevelState fresh second t ->
+  NameLevelInvariant old first m -> NameLevelInvariant fresh second t ->
   NameViewsExtend old fresh.
 Proof.
   intros (a & b & _ & _ & _ & _ & A & B & _ & _ & _ & _ & Extend & _)
@@ -68,9 +68,9 @@ Proof.
     [(ty & Ty & RichTy) (body & Body & RichBody)].
   destruct (AguaLPendingReadbackGrowth.observed _ _ _ _ Growth) as (graph & _ & _ & State & _).
   split; [exact Cache|]. split.
-  - exists later,ty. exact (conj (state_levels _ _ _ State)
+  - exists later,ty. exact (conj (invariant_levels _ _ _ State)
       (conj (AguaLPendingReadbackGrowth.expression _ _ _ _ _ _ Growth Ty) RichTy)).
-  - exists later,body. exact (conj (state_levels _ _ _ State)
+  - exists later,body. exact (conj (invariant_levels _ _ _ State)
       (conj (AguaLPendingReadbackGrowth.expression _ _ _ _ _ _ Growth Body) RichBody)).
 Qed.
 End AguaLPendingLqGrowth.

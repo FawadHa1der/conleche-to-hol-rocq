@@ -3,9 +3,10 @@
     for zero. The comparison itself may update the cache. In either
     branch it supplies provenance for its actual accepted key. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
-From ConLeche Require Import X64Words AguaL AguaLArenaMemory
+From ConLeche Require Import AguaLPendingInvariantFrames
+  X64Words AguaL AguaLArenaMemory
   AguaLArenaMemoLayout AguaLArenaMemoFindFunction
-  AguaLArenaNameLevelState AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
+  AguaLArenaNameLevelInvariant AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
   AguaLProtectedArray AguaLEnvPromoteCv AguaLAllocationFrame AguaLHoistFrame
   AguaLPendingPinFrame AguaLPendingCoreCalls AguaLPendingValueCalls
   AguaLPendingGuardGraphs AguaLPendingGuardWrites AguaLPendingGuardReachable
@@ -13,7 +14,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory
   AguaCheckerSourceProgram.
 Import ListNotations X64Words AguaL AguaLArenaMemory
   AguaLArenaMemoLayout AguaLArenaMemoFindFunction
-  AguaLArenaNameLevelState AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
+  AguaLArenaNameLevelInvariant AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
   AguaLProtectedArray AguaLEnvPromoteCv AguaLAllocationFrame AguaLHoistFrame
   AguaLPendingCoreCalls AguaLPendingValueCalls AguaLPendingGuardWrites
   AguaLPendingGuardReachable AguaLPendingLevelMemo AguaLPendingGuardOrigin.
@@ -50,7 +51,7 @@ Proof.
 Qed.
 
 Lemma known names levels m x u k compared :
-  NameLevelState names levels m -> PhysicalLevel m x u ->
+  NameLevelInvariant names levels m -> PhysicalLevel m x u ->
   physicalLevelView m (pinned m) = Some NodeZero ->
   Entries m names levels (pinned m) ->
   AguaLPendingLevelMemo.Trace k x (pinned m) m compared ->
@@ -101,15 +102,15 @@ Qed.
 Theorem traversals names levels group v n off len compared loaded bounded tested valid next :
   AllocationFrame compared loaded ->
   Chain group v n off len loaded bounded tested valid next ->
-  NameLevelState names levels compared ->
+  NameLevelInvariant names levels compared ->
   Entries compared names levels (pinned compared) ->
-  NameLevelState names levels next /\ Entries next names levels (pinned next).
+  NameLevelInvariant names levels next /\ Entries next names levels (pinned next).
 Proof.
   intros Alloc (A & B & C & D) State Valid.
   pose proof (AguaLPendingGuardWrites.traversals _ _ _ _ _ _ _ _ _ _ A B C D) as F.
   split.
   - exact (AguaLPendingGuardGraphs.shared _ _ _ _ F
-      (AguaLHoistFrame.shared _ _ _ _ (allocation_hoist _ _ Alloc) State)).
+      (AguaLPendingInvariantFrames.hoist _ _ _ _ (allocation_hoist _ _ Alloc) State)).
   - exact (entries _ _ _ _ _ Alloc F Valid).
 Qed.
 End AguaLPendingGuardEpoch.

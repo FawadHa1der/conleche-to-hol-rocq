@@ -3,9 +3,10 @@
     24 and 48 sit below the general hoist-frame cutoff, so preservation
     uses the exact finite footprint proved in GuardWrites. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
-From ConLeche Require Import Syntax X64Words AguaL AguaLEnvRec
+From ConLeche Require Import AguaLInvariantFrames
+  Syntax X64Words AguaL AguaLEnvRec
   AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays
-  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameLevelState
+  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameLevelInvariant
   AguaLArenaUniverseListPhysical AguaLArenaUniverseListRelation
   AguaLArenaExprObservation AguaLArenaExprReadFrame AguaLArenaPool
   AguaLFrontNameMeaning AguaLWordStoreFrame AguaLPinVectorMeaning
@@ -14,7 +15,7 @@ From ConLeche Require Import Syntax X64Words AguaL AguaLEnvRec
   AguaLPendingGuardCalls AguaLPendingGuardReachable AguaLPendingGuardWrites.
 Import ListNotations X64Words AguaL AguaLEnvRec
   AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays
-  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameLevelState
+  AguaLArenaStoreReadFrame AguaLArenaReadFrameStores AguaLArenaNameLevelInvariant
   AguaLArenaUniverseListPhysical AguaLArenaUniverseListRelation
   AguaLArenaExprObservation AguaLArenaExprReadFrame AguaLArenaPool
   AguaLFrontNameMeaning AguaLWordStoreFrame AguaLPinVectorMeaning
@@ -50,9 +51,9 @@ Proof.
 Qed.
 
 Lemma shared names levels m t :
-  Frame m t -> NameLevelState names levels m -> NameLevelState names levels t.
+  Frame m t -> NameLevelInvariant names levels m -> NameLevelInvariant names levels t.
 Proof.
-  intros F Before. apply (name_level_state_read_frame names levels m t).
+  intros F Before. apply (AguaLInvariantFrames.invariant_read_frame names levels m t).
   - intro c. exact (store _ _ _ F).
   - apply (array _ _ F). reflexivity.
   - apply (array _ _ F). reflexivity.
