@@ -25,10 +25,10 @@ VERDICT_TARGETS = frozenset({
     'AguaLPendingAppendCall', 'AguaLPendingLoaded', 'AguaLEnvInstallValue', 'AguaLPendingPromoted',
 })
 RETURN_TARGETS = (VERDICT_TARGETS - {'AguaLELFVerdict'}) | {
-    'AguaLELFRequestImage', 'AguaLELFRequestAssumptions', 'AguaLELFMainReturn',
+    'AguaLELFRequestImage', 'AguaLELFRequestAssumptions', 'AguaLELFMainReturn', 'AguaLELFReturnTrace',
 }
-# All 2,060 hashes and direct imports of the linked main-return-v5 build.
-RETURN_CLOSURE_SHA256 = '09de9efa5967b07a43676589ff37e0209149fbc326aeae9e4406a58dbb08eb81'
+# All 2,062 hashes and direct imports of the linked return-trace-v1 build.
+RETURN_CLOSURE_SHA256 = '9cb0f0871af9890083c0652f52ddeb5635bd7640df4fe5a5005b988ae0f0de79'
 TRACED_PROFILES = ('agua-verdict', 'agua-return')
 # The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
 # evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
@@ -124,7 +124,7 @@ def validate_profile(profile, entries, targets):
     if profile == 'agua-elf':
         need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
     elif profile == 'agua-return':
-        need(set(targets) == RETURN_TARGETS, 'agua-return requires the nine return targets')
+        need(set(targets) == RETURN_TARGETS, 'agua-return requires the ten return targets')
         need(closure_digest(entries, targets) == RETURN_CLOSURE_SHA256,
              'reviewed return dependency closure changed')
     elif profile == 'agua-verdict':

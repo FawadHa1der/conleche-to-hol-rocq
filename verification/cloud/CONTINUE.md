@@ -116,8 +116,11 @@ in this selection compiled and passed origin checks. The
 [full build](evidence/agua-elf-main-return-v5/README.md) now compiles
 all 2,060 modules. Both grouped compiler queries report closure for
 25 claims across the prepared sequential execution and conditional
-return to the caller. Recursive checking of these extensions and
-full checker correspondence remain open.
+return to the caller. The [decoded foreign RET](evidence/agua-elf-return-trace-v1/README.md)
+extends this to 2,062 compiled modules. A separate control witness
+uses two RET stubs which do not print. Audit the combined ten targets
+together with the agua-return profile. Recursive checking of these
+extensions and full checker correspondence remain open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The

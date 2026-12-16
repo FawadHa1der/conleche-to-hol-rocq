@@ -369,19 +369,19 @@ class IncrementalTests(unittest.TestCase):
         from rocq_plan_delta import unpack
         evidence = inc.CLOUD / 'evidence'
         base = (evidence / 'agua-elf-print-request-v1/plan.json').read_bytes()
-        change = json.loads((evidence / 'agua-elf-main-return-v5/delta.json').read_bytes())
+        change = json.loads((evidence / 'agua-elf-return-trace-v1/delta.json').read_bytes())
         plan, pins = unpack(base, change)
         order, entries, targets = inc.validate_plan(json.loads(plan), json.loads(pins))
-        self.assertEqual(len(order), 2060)
+        self.assertEqual(len(order), 2062)
         inc.validate_profile('agua-return', entries, targets)
         previous = json.loads((evidence / 'agua-pending-verdict-v10/plan.json').read_bytes())
         self.assertEqual({n: entries[n] for n in previous['order']}, previous['modules'])
         self.assertEqual(inc.closure(entries, previous['targets']), set(previous['order']))
         self.assertEqual(inc.elf_closure_digest(entries), inc.ELF_CLOSURE_SHA256)
         for bad in [targets[:-1], targets + ['AguaLELFVerdict'], previous['targets']]:
-            with self.assertRaisesRegex(RuntimeError, 'nine return targets'):
+            with self.assertRaisesRegex(RuntimeError, 'ten return targets'):
                 inc.validate_profile('agua-return', entries, bad)
-        for name, delta in [('AguaLELFMainReturn', {'imports': []}),
+        for name, delta in [('AguaLELFReturnTrace', {'imports': []}), ('AguaLELFMainReturn', {'imports': []}),
                             ('X64OutputService', {'sha256': '0' * 64}),
                             ('AguaLELFChecker', {'sha256': '0' * 64})]:
             with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'return dependency'):
