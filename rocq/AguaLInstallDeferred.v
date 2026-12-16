@@ -14,8 +14,8 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLInstallDeferred.
 
-Local Definition pinOnly name := String.eqb name "pin_in".
-Local Lemma pin_readonly :
+Definition pinOnly name := String.eqb name "pin_in".
+Lemma pin_readonly :
   AguaLReadOnlyCalls.readOnlyProgramb pinOnly AguaCheckerSourceProgram = true.
 Proof. vm_compute; reflexivity. Qed.
 
@@ -45,7 +45,7 @@ Definition Selected k s sig last :=
     sig = Returned [hd (W 0) values; W 1; hd (W 0) (tl values)] /\
     last = setLocs called [5%nat;7%nat] values.
 
-Local Lemma guard p fuel condition left right s :
+Lemma guard p fuel condition left right s :
   (forall sig t, step p (exec p fuel) left s = Ok (sig,t) -> ReturnedShape sig) ->
   forall yes, evalC condition s = Ok yes ->
   step p (exec p fuel) (Seq (Ite condition left Skip) right) s =
