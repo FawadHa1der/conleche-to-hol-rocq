@@ -12,7 +12,8 @@ from hol_knot_sources import require
 
 # Reviewed occurrences in all HOL literals, including local tactic arguments.
 # The comma case in row 136 is the second component of a tuple pattern.
-COUNTS = {112: 2, 113: 2, 115: 1, 116: 7, 118: 4, 119: 9, 120: 2, 121: 2,
+# Row 116 now uses two local matches in addition to four statement sites.
+COUNTS = {112: 2, 113: 2, 115: 1, 116: 6, 118: 4, 119: 9, 120: 2, 121: 2,
           122: 2, 123: 2, 124: 4, 126: 1, 127: 1, 128: 1, 129: 2, 130: 3,
           131: 2, 132: 2, 133: 12, 136: 2}
 SITE = re.compile(r'(?:(?<=\| )|(?<=\| ELam A body,))_->(?=[A-Za-z\n])')

@@ -34,3 +34,18 @@ Restore the archive to the directory above. Reproduce the receipt check
 with the extension files at `b28f171fe12b6b7842522fe0270345c3da53bad7`
 and the pinned Linux installation. The isolated run omits registration.
 The reviewed prefix remains at row 110. `full_port_complete=false`.
+
+## Full replay preparation
+
+The [eight staged edits](../../hol_irrelevance_tactics.py) restore
+byte for byte to the historical source. The successful candidate has
+six wildcard positions including two inside proof tactics. After
+spacing, its bytes match both successful compiler and runtime inputs.
+[All 50 tests](extension-tests.log) passed with the real set audit
+trace, including the exact order of all eleven row 116 exports.
+The [first test run](extension-tests-without-trace.log) skipped the
+trace mutation test. The [dry run](preflight.json) still prepares
+56 rows, 320 exports, 154 declaration bindings and 23 commands.
+It does not check the predecessor or register proofs. To repeat
+the original trial input review use commit
+`7589bfed999d0a6faf5f7bb9fd5f0e6f30e4cefa`.

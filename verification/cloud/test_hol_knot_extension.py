@@ -58,7 +58,7 @@ class WildcardEdits(unittest.TestCase):
             self.assertEqual(ext.wildcards.restore(files[path], offsets), previous[path])
             self.assertEqual(hashlib.sha256(files[path]).hexdigest(), data.get('staged_sha256', data['sha256']))
             total += len(offsets)
-        self.assertEqual(total, 63)
+        self.assertEqual(total, 62)
         code = ext.knot.render(plan, 'NEXT_')
         for table, count in [('expected_exact_exports', 2), ('expected_exact_declaration_bindings', 37)]:
             changed = [row for row in plan[table] if 'historical_quotation' in row]
@@ -163,6 +163,39 @@ class Extension(unittest.TestCase):
                 found = [s.split(':')[-1] for s in log.decode(errors='replace').splitlines()
                          if s.startswith('B113_OK ' + row['unit'] + ':') and s.split(':')[-1] in names]
                 self.assertEqual(found, names)
+
+    def test_irrelevance_replay_matches_all_eleven_passing_proofs(self):
+        plan = select(116, 116)
+        row, = plan['ordered_sources']
+        filename = row['unit'].lower() + '.ml'
+        files = {filename: ext.stage_source(row)}
+        ext.wildcards.stage(plan, files)
+        digest = hashlib.sha256(files[filename]).hexdigest()
+        folder = Path(__file__).resolve().parent / 'evidence/hol-irrelevance-focus-v1'
+        with tarfile.open(folder / 'trials.tar.gz') as trials:
+            path = 'irrel-b-direct/' + filename
+            self.assertEqual(files[filename], trials.extractfile(path).read())
+            build = 'tmpaxpjre94'
+            trial = json.load(trials.extractfile(build + '/trial.json'))
+            names = [t.split('.')[1] for t in trial['targets'] if t.startswith(row['unit'] + '.')]
+            self.assertEqual(names, [e['local_name'] for e in plan['expected_exact_exports']])
+            self.assertEqual(len(names), 11)
+            receipts = sorted(p for p in trials.getnames() if p.startswith(build + '/evidence/')
+                              and p.endswith('/receipt.json'))
+            self.assertEqual(len(receipts), 2)
+            for p in receipts:
+                r = json.load(trials.extractfile(p))
+                self.assertEqual([v for k,v in r['inputs'].items() if k.endswith('/' + path)], [digest])
+                self.assertEqual(r['status'], 'command_passed_not_proof_accepted')
+                self.assertEqual(r['exit_code'], 0)
+            log = trials.extractfile(receipts[-1].replace('receipt.json', 'command.log')).read()
+            self.assertEqual(hashlib.sha256(log).hexdigest(), r['evidence_files']['command.log'])
+            observed = [s for s in log.decode(errors='replace').splitlines() if s.startswith('B113_')]
+            expected = ['B113_' + op + ' ' + tag for tag in trial['events'] for op in ('TRY', 'OK')]
+            self.assertEqual(observed, expected + ['B113_END'])
+            found = [s.split(':')[-1] for s in observed
+                     if s.startswith('B113_OK ' + row['unit'] + ':') and s.split(':')[-1] in names]
+            self.assertEqual(found, names)
 
     def test_comparison_list_bad_tactics(self):
         row, = select(115, 115)['ordered_sources']

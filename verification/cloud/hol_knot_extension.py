@@ -14,6 +14,7 @@ import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
 import hol_cache_tactics
 import hol_comparison_tactics
+import hol_irrelevance_tactics
 import hol_whnf_tactics
 import hol_restore
 import hol_knot_wildcards as wildcards
@@ -27,9 +28,10 @@ import replay_hol_stage3 as s3
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
     Path(hol_comparison_tactics.__file__).resolve(): '0d5473782b0c91945194469b61dc4d3f3cf421d4b4495f819d0f143e4d0218a7',
+    Path(hol_irrelevance_tactics.__file__).resolve(): 'b68e913dfa3071bca7a959b5a90f4be9ca31da7f58bb0ec1c667ecb54dfdeee6',
     Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
-    Path(wildcards.__file__).resolve(): '15c925432c4e68077e961978c921d13a1577f143e71e1e7c06e3c16e5e30e771',
+    Path(wildcards.__file__).resolve(): '7b92ff009b4ac8c34cfbef66d0e5b0621ee1713909574534c52853f978718ed2',
     CACHE: '89aff9c0485819460c9b9ea2181af4afb3bf85f0bb129233e47137d4939b6efd',
     CLOUD / 'hol_set_sources.py': '2b350d6cde3ee1259211c4cbe76dcda88aac4f2d1e42d8fc1a5e13a1069fbf09',
     CLOUD / 'hol_set_audit.py': '9ac4bbc831032ea22e501469f2accd18f7c0549ff93ce638a3317d3fd7855318',
@@ -58,6 +60,7 @@ STAGED_TACTICS = {
     **hol_cache_tactics.TACTICS,
     **hol_whnf_tactics.TACTICS,
     **hol_comparison_tactics.TACTICS,
+    **hol_irrelevance_tactics.TACTICS,
 }
 
 
