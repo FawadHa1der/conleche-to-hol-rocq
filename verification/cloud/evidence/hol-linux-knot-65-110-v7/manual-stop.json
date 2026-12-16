@@ -1,0 +1,18 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "sandbox_permissions": "require_escalated",
+    "justification": "May I stop only the verified row 89 HOL search after several million unsuccessful inferences, so its driver can save evidence and I can run the explicit proof?",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "cmd": "python3 -B - <<'PY'\nimport os,signal,json,sys,hashlib\nfrom pathlib import Path\nsys.path.insert(0,\"verification/cloud\")\nfrom linux_job import process_info,utc,sha\nb=Path('/workspace/.proof-native/hol-linux-knot-65-110-v7')\na=b/'evidence/20261216T014119-406b12cfe45d41cc8d52430898b3e855'\nr=json.loads((a/'request.json').read_bytes())\nassert r['cwd']==str(b) and r['command'][12:14]==['/workspace/.proof-native/opam/conleche-linux/bin/ocamlrun',str(b/'stage2-baseline.byte')]\nassert not (a/'receipt.json').exists() and not (b/'knot-result.json').exists()\npid=65824\nfd=os.pidfd_open(pid)\ninfo=process_info(pid)\nassert info['start_ticks']==2540384 and info['ppid']==65546 and info['pgrp']==pid and info['state']!='Z'\nassert Path(f'/proc/{pid}/cwd').resolve()==b and Path(f'/proc/{pid}/cmdline').read_bytes().split(b'\\0')[:-1]==[s.encode() for s in r['command'][12:]]\nlog=(a/'command.log').read_bytes()\nloading=[line.split(b'\\t')[1] for line in log.splitlines() if line.startswith(b'KNOT_LOADING\\t')]\nassert loading[-1]==b'Source_cached_memo_wrappers' and b'..3935449..' in log.splitlines()[-1] and log.endswith(b'..')\ns=json.loads((a/'samples.jsonl').read_bytes().splitlines()[-1])\nassert len(s['members'])==1 and s['members'][0]['pid']==pid and s['members'][0]['start_ticks']==2540384 and s['elapsed_seconds']>590\nrecord=dict(utc=utc(),member=info,decision='Manual stop of costly row 89 memo search to use explicit hit and miss proofs',attempt=str(a),request_sha256=sha(a/'request.json'),elapsed=s['elapsed_seconds'],last_unit=loading[-1].decode(),last_search=log.splitlines()[-1].decode(),log_bytes=len(log),log_sha256=hashlib.sha256(log).hexdigest(),signal='SIGTERM',proof_acceptance=False,full_port_complete=False)\nassert (a/'command.log').stat().st_size==len(log)\nsignal.pidfd_send_signal(fd,signal.SIGTERM)\nprint(json.dumps(record,indent=2))\nPY",
+    "yield_time_ms": 2500,
+    "max_output_tokens": 410
+  },
+  "result": {
+    "chunk_id": "398272",
+    "wall_time_seconds": 1.772852351,
+    "exit_code": 0,
+    "original_token_count": 234,
+    "output": "{\n  \"utc\": \"2026-12-16T01:51:54.463058+00:00\",\n  \"member\": {\n    \"pid\": 65824,\n    \"state\": \"R\",\n    \"ppid\": 65546,\n    \"pgrp\": 65824,\n    \"start_ticks\": 2540384,\n    \"rss_bytes\": 374480896\n  },\n  \"decision\": \"Manual stop of costly row 89 memo search to use explicit hit and miss proofs\",\n  \"attempt\": \"/workspace/.proof-native/hol-linux-knot-65-110-v7/evidence/20261216T014119-406b12cfe45d41cc8d52430898b3e855\",\n  \"request_sha256\": \"9351172af9526fd3ee337edd1464c8319555aa6825055799adbc47c2d090f0b4\",\n  \"elapsed\": 634.6152417609992,\n  \"last_unit\": \"Source_cached_memo_wrappers\",\n  \"last_search\": \"0..0..1..3..17..35..84..151..318..535..1155..1830..4055..6807..13949..22269..48297..78573..173022..291360..646128..1068679..2372404..3935449..\",\n  \"log_bytes\": 226522666,\n  \"log_sha256\": \"339b0a25ec6963b47494986e3a5f8896625220d378148f09e23089ea0c68fd18\",\n  \"signal\": \"SIGTERM\",\n  \"proof_acceptance\": false,\n  \"full_port_complete\": false\n}\n"
+  }
+}

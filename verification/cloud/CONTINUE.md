@@ -151,8 +151,11 @@ then passed all 26 selected statements through row 78. The next
 [combined replay](evidence/hol-linux-knot-65-110-v6/README.md)
 passed through row 85 and stopped at Source_fuel_run_composition
 with an unsolved goal. The [fuel and cache trial](evidence/hol-chained-effects-trials-v1/README.md)
-then passed all 33 statements in 24.24 seconds. Combined replay and
-registration checking remain open.
+then passed all 33 statements in 24.24 seconds. The [seventh run](evidence/hol-linux-knot-65-110-v7/README.md)
+passed the previous failure and reached row 89. A search inside
+Source_cached_memo_wrappers reached 3,935,449 inferences before
+manual stop. All 26 command receipts and the stop were checked.
+Combined replay and registration checking remain open.
 
 [OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
 files with identical arguments, including all opens, search paths
