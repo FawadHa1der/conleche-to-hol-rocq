@@ -91,7 +91,7 @@ Proof.
   destruct (All bits) as
     (steps & final & rest & branch & n & out & last &
       Bound & Cost & Check & Jump & Send & Taken & Return & _ & _ &
-      Arg & Status & _ & _ & _ & Call & _ & _ & Resume).
+      Arg & Status & _ & _ & _ & Call & _ & _ & _ & Resume).
   pose proof (checker_reply _ _ _ _ _ _ _ _ _ _ _ Return) as ReplyOK.
   destruct (classify_call _ _ _ _ _ _ _ _ _ ReplyOK Arg Status Call) as [l Result].
   pose proof (request_iff _ _ _ _ _ _ Result) as Request.

@@ -19,6 +19,8 @@ Open Scope list_scope.
 Unset Implicit Arguments.
 From ConLeche Require Import AguaLPhysicalLayout AguaLStackFrames AguaLGenLea.
 Import AguaLPhysicalLayout AguaLStackFrames AguaLGenLea.
+From ConLeche Require Import X64Resident.
+Import X64Resident.
 Module AguaLELFOutput.
 
 Lemma class_tag x : checker_error_tag x = W (tag x).
@@ -99,6 +101,7 @@ Definition OutputFrom image input before :=
     regs (machine out) RSP = callSP (machine branch) /\
     load 8 (dmem (machine out)) (callSP (machine branch)) =
       Some (U (returnPoint 4194304 (machine branch))) /\
+    Resident 4194304 (dmem initial) (dmem (machine out)) /\
     (forall resumed target choices, LibraryReturn 4194304 out resumed target ->
       exists m e tail, (m <= 4)%nat /\
         drive outputExecute m resumed choices = Some (State e target,tail) /\
@@ -123,7 +126,7 @@ Proof.
   destruct (Run bits) as
     (steps & final & rest & after & branch & Limit & Check & _ & Reach & Accept & _ &
       SP & _ & _ & _ & _ & _ & Return & _ & EvidenceOK & Status & PC & Arg1 & Arg2 &
-      Image & Slot & _).
+      Image & Slot & Kept & _).
   destruct (print_output image 4194304 branch (skip (skip rest)) PC Image Slot Slice)
     as (n & out & last & Cost & Send & Result).
   exists steps,final,rest,branch,n,out,last.
@@ -134,7 +137,12 @@ Proof.
   split; [exact (output_status _ _ Arg1 Arg2)|]. split; [exact Image|].
   split; [exact (output_image _ _ _ Image SP Result)|]. split; [exact Result|].
   destruct (next_return _ _ _ Result) as [Stack Address].
-  split; [exact Stack|]. split; [exact Address|]. intros resumed target choices Library.
+  split; [exact Stack|]. split; [exact Address|].
+  split.
+  { refine (resident_output 4194304 stackPointer _ _ out ltac:(lia)
+      ltac:(rewrite stack_address; lia) _ SP Kept Result).
+    rewrite Nat2Z.inj_add, stack_address. unfold wordModulus. lia. }
+  intros resumed target choices Library.
   rewrite <- (output_status _ _ Arg1 Arg2).
   exact (finish_output 4194304 (machine branch) out resumed target choices Result Library).
 Qed.

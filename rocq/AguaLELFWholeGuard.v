@@ -25,6 +25,8 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 From ConLeche Require Import X64PrintGuardMemory AguaLELFVerdict.
 Import X64PrintGuardMemory AguaLELFVerdict.
+From ConLeche Require Import X64Resident.
+Import X64Resident.
 Module AguaLELFWholeGuard.
 Local Opaque checkerText heapBase heapSize stackPointer.
 
@@ -60,6 +62,7 @@ Definition GuardFrom image input pins before :=
     regs (machine branch) RSI = regs (machine final) RDX /\
     ImageAt image 4194304 (dmem (machine branch)) /\
     (exists v, load 8 (dmem (machine branch)) (callSP (machine branch)) = Some v) /\
+    Resident 4194304 (dmem initial) (dmem (machine branch)) /\
     (forall t, t = 1 \/ t = 2 ->
       AguaLProcessStatus.exitCode (machine final) = t ->
       regs (machine final) RDX = W 2 /\
@@ -123,6 +126,8 @@ Proof.
   destruct (Run bits) as (steps & final & rest & Limit & Exec & Return & Retained & SaveBytes & Preserved).
   pose proof (retain image 4194304 _ _ ltac:(lia) ltac:(unfold wordModulus; lia)
     InitialImage Preserved) as FinalImage.
+  pose proof (resident_retained 4194304 (dmem initial) _ ltac:(lia)
+    ltac:(unfold wordModulus; lia) Preserved) as Kept.
   pose proof (drive_call 4194304 before bits steps final rest (Step bits) Exec) as First.
   pose proof (driver_outcome _ _ _ _ _ _ _ _ _ _ _ Call Return) as Outcome.
   pose proof (@returned_stack _ _ _ _ _ (proj2 (proj1 (proj2 (proj1 Return))))) as Stack.
@@ -144,7 +149,7 @@ Proof.
   assert (Through : drive numericExecute (Datatypes.S steps + 10)
     (State before (callPC 4194304)) bits = Some (State next (printPC 4194304),rest)).
   { rewrite Ret in First. exact (drive_more _ _ _ _ _ _ _ _ _ First RunTail). }
-  rewrite <- Frame in Read, Guard, FinalImage.
+  rewrite <- Frame in Read, Guard, FinalImage, Kept.
   destruct (print_guard_memory 4194304 stackPointer next rest ltac:(lia)
     ltac:(rewrite stack_address; lia) StackTop SP Read Guard)
     as (out & Gate & Arg1 & Arg2 & NewSP & Mem).
@@ -176,6 +181,8 @@ Proof.
       { cbn [pc machine]. now rewrite Arg1, Arg2. }
       split; [exact (eq_trans Arg1 RDIWord)|]. split; [exact (eq_trans Arg2 RSIWord)|].
       split; [exact BranchImage|]. split; [exact Ready|].
+      split; [exact (resident_push 4194304 stackPointer (dmem initial) next out
+        ltac:(lia) ltac:(rewrite stack_address; lia) StackTop SP Kept Mem)|].
       intro t.
       exact (AguaLPendingFailedReads.process_origin _ _ _ t Phase Exit).
 Qed.

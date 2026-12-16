@@ -19,6 +19,8 @@ Import X64Words X64 X64ExecutionBound X64NumericExecution
   AguaLCheckerImage AguaLProcessStatus AguaLPendingDriver AguaLELFOutput.
 Open Scope Z_scope.
 Unset Implicit Arguments.
+From ConLeche Require Import X64Resident.
+Import X64Resident.
 Module AguaLELFCallerOutput.
 
 Local Opaque heapBase heapSize stackPointer checkerText filePins outputExecute numericExecute
@@ -55,6 +57,7 @@ Definition CallerExecution image value input mode rs d :=
     regs (machine out) RSP = callSP (machine branch) /\
     load 8 (dmem (machine out)) (callSP (machine branch)) =
       Some (U (returnPoint 4194304 (machine branch))) /\
+    Resident 4194304 (dmem initial) (dmem (machine out)) /\
     (forall resumed target choices, LibraryReturn 4194304 out resumed target ->
       exists m e tail, (m <= 4)%nat /\
         drive callerExecute m resumed choices = Some (State e target,tail) /\
@@ -109,7 +112,7 @@ Proof.
   split; [exact ABI|]. exists bound. intro bits.
   destruct (Run bits) as
     (steps & final & rest & branch & n & out & last & Limit & Cost & Check & Reach & Send &
-     Accept & Return & EvidenceOK & Status & Arg1 & Arg2 & Exit & Image & AtCall & Result & Stack & Ret & Library).
+     Accept & Return & EvidenceOK & Status & Arg1 & Arg2 & Exit & Image & AtCall & Result & Stack & Ret & Kept & Library).
   assert (Enter : drive numericExecute 1 (State before (callPC 4194304)) bits =
     Some (State initial (startPC 4194304),bits)).
   { unfold before. cbn [drive]. rewrite Call. reflexivity. }
@@ -126,6 +129,7 @@ Proof.
   split; [exact Status|]. split; [exact Arg1|]. split; [exact Arg2|]. split; [exact Exit|].
   split; [exact Image|]. split; [exact AtCall|].
   split; [exact Result|]. split; [exact Stack|]. split; [exact Ret|].
+  split; [exact Kept|].
   intros resumed target choices Resume.
   destruct (Library resumed target choices Resume) as (m & e & tail & Bound & RunTail & Facts).
   exists m,e,tail. split; [exact Bound|]. split; [exact (lift_output _ _ _ _ RunTail)|exact Facts].
