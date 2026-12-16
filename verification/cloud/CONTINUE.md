@@ -311,9 +311,12 @@ adds final packet equality. The [worker histories](evidence/main-stop-selected-v
 tie both control traces to the original task births and stored replies.
 The [general registration draft](evidence/main-stop-registered-v1/README.md)
 covers arbitrary handle counts and a mix of returning workers and
-workers ready for a final stop read. Use its 1,788-module selection
-for the next compiler run. Workers still installing, general progress,
-native identity, compilation and recursive checking remain open.
+workers ready for a final stop read. The
+[installer extension](evidence/main-stop-install-drain-v1/README.md)
+joins the shutdown history to controlled installations that return
+no retained key, then waits on stored handles. Use all 1,789 modules
+together. General progress, native identity, compilation and
+recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
