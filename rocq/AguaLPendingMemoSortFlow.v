@@ -66,7 +66,7 @@ Proof.
   - destruct (bind_ok Run) as [j [Index Rest]]. destruct (bind_ok Rest) as [v [_ Result]].
     destruct (bound j (words (heap s) (tier0 a))); [|discriminate Result].
     injection Result as Signal Last. subst t.
-    exact (same _ _ (F.plain _ _ _ _ _ v Safe Index) Seen Frame).
+    exact (same _ _ (F.plain s a i e j v Safe Index) Seen Frame).
   - apply andb_true_iff in Safe as [A B]. destruct (bind_ok Run) as [[flag mid] [Prefix Rest]].
     assert (After : Table (heap mid)).
     { refine (IHc owner s flag mid Active A (@First _ _ _ _ _ _ _ _ _ Path) _ Seen).

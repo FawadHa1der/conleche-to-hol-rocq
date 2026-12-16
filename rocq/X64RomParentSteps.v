@@ -78,6 +78,53 @@ Definition parentState b d limit := State (checked d limit) (romNameOffset b 209
 Local Lemma resume_done (Q : X64.state -> Prop) s : Q s -> resume 0 Q s.
 Proof. exact (fun H => H). Qed.
 Local Opaque resume.
+Local Lemma reload b n (Q : X64.state -> Prop) d i a :
+  ParentRow b i 5 (W 0) (Mov64 (Reg RAX) (RM (Mem a))) ->
+  ParentImage b (dmem d) ->
+  load 8 (dmem d) (addr d a) = Some (U (W 2)) ->
+  resume n Q (State (setReg d RAX (W 2)) (romNameOffset b (i+5))) ->
+  resume (Datatypes.S n) Q (State d (romNameOffset b i)).
+Proof.
+  intros Row Code Read Next. refine (parent_step b n Q d _ _ _ _ Row Code _).
+  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
+  split; [exact Read|]. rewrite W_U, writeReg64. exact Next.
+Qed.
+
+Local Lemma spill b n (Q : X64.state -> Prop) d :
+  ParentImage b (dmem d) ->
+  (exists old, load 8 (dmem d) (offset (regs d RSP) 48) = Some old) ->
+  resume n Q (State (pinWrite (setReg d RAX (W 2)) 48 (W 2)) (romNameOffset b 168)) ->
+  resume (Datatypes.S n) Q (State (setReg d RAX (W 2)) (romNameOffset b 163)).
+Proof.
+  intros Code Own Next.
+  refine (parent_step b n Q (setReg d RAX (W 2)) _ _ _ _ (op_163 b) Code _).
+  cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite parent_sp48.
+  apply writeMem_wp. split;[exact Own|exact Next].
+Qed.
+
+Local Lemma plus b n (Q : X64.state -> Prop) d i :
+  ParentRow b i 4 (W 0) (Bin Add (Reg RAX) (Imm 8)) ->
+  ParentImage b (dmem d) ->
+  resume n Q (State (plusEight d) (romNameOffset b (i+4))) ->
+  resume (Datatypes.S n) Q (State (setReg d RAX (W 2)) (romNameOffset b i)).
+Proof.
+  intros Row Code Next. refine (parent_step b n Q (setReg d RAX (W 2)) _ _ _ _ Row Code _).
+  cbn [interp readOp]. rewrite readReg64, writeReg64. exact Next.
+Qed.
+
+Local Lemma compare_read b n (Q : X64.state -> Prop) d i width a limit :
+  ParentRow b i width (W 0) (Cmp (Reg RAX) (RM (Mem a))) ->
+  ParentImage b (dmem d) ->
+  load 8 (dmem d) (addr (plusEight d) a) = Some (U limit) ->
+  resume n Q (State (compared d limit) (romNameOffset b (i+width))) ->
+  resume (Datatypes.S n) Q (State (plusEight d) (romNameOffset b i)).
+Proof.
+  intros Row Code Read Next. refine (parent_step b n Q (plusEight d) _ _ _ _ Row Code _).
+  cbn [interp]. rewrite readReg64. cbn [readOp readRM].
+  apply readMem_wp. exists (U limit). split;[exact Read|]. rewrite W_U. exact Next.
+Qed.
+
+
 Lemma twelve_steps b d limit :
   ParentImage b (dmem d) -> regs d RAX = W 0 -> regs d RDI = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 16) = Some old) ->
@@ -100,35 +147,24 @@ Proof.
   cbn [interp readOp]. rewrite readReg64. change (regs x RDI) with (regs d RDI).
   rewrite Two. cbn [writeRM]. rewrite name_sp24.
   apply writeMem_wp. split; [exact Own24|].
-  refine (parent_step b 9%nat (fun s => s = parentState b d limit) y _ _ _ _ (op_158 b) Y _).
-  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
-  split; [rewrite name_sp24; exact Cursor|]. rewrite W_U, writeReg64. cbn [All].
-  refine (parent_step b 8%nat (fun s => s = parentState b d limit) (setReg y RAX (W 2)) _ _ _ _ (op_163 b) Y _).
-  cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite parent_sp48.
-  apply writeMem_wp. split; [exact Own48|].
-  refine (parent_step b 7%nat (fun s => s = parentState b d limit) z _ _ _ _ (op_168 b) Z _).
-  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
-  split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
-  refine (parent_step b 6%nat (fun s => s = parentState b d limit) (setReg z RAX (W 2)) _ _ _ _ (op_173 b) Z _).
-  cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
-  refine (parent_step b 5%nat (fun s => s = parentState b d limit) (plusEight z) _ _ _ _ (op_177 b) Z _).
-  cbn [interp]. rewrite readReg64. cbn [readOp readRM].
-  apply readMem_wp. exists (U limit). split; [exact Length|]. rewrite W_U. cbn [All].
+  refine (reload b 9%nat _ y 158 (slot RSP 24) (op_158 b) Y _ _).
+  { rewrite name_sp24. exact Cursor. }
+  refine (spill b 8%nat _ y Y Own48 _).
+  refine (reload b 7%nat _ z 168 (slot RSP 48) (op_168 b) Z _ _).
+  { rewrite parent_sp48. exact Index. }
+  refine (plus b 6%nat _ z 173 (op_173 b) Z _).
+  refine (compare_read b 5%nat _ z 177 7 (slot R15 1488) limit (op_177 b) Z Length _).
   pose (t := compared z limit).
-  refine (parent_step b 4%nat (fun s => s = parentState b d limit) t _ _ _ _ (op_184 b) Z _).
+  refine (parent_step b 4%nat _ t _ _ _ _ (op_184 b) Z _).
   cbn [interp].
   assert (Fall : test CA (status t) = false) by exact (at_most_length limit Fit).
   rewrite Fall. cbn [All].
-  refine (parent_step b 3%nat (fun s => s = parentState b d limit) t _ _ _ _ (op_186 b) Z _).
-  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
-  split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
-  refine (parent_step b 2%nat (fun s => s = parentState b d limit) (setReg t RAX (W 2)) _ _ _ _ (op_191 b) Z _).
-  cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
-  refine (parent_step b 1%nat (fun s => s = parentState b d limit) (plusEight t) _ _ _ _ (op_195 b) Z _).
-  cbn [interp]. rewrite readReg64. cbn [readOp readRM].
-  apply readMem_wp. exists (U (W 2)).
-  split; [rewrite parent_sp48; exact Index|]. rewrite W_U. cbn [All].
-  refine (parent_step b 0%nat (fun s => s = parentState b d limit) (checked d limit) _ _ _ _ (op_200 b) Z _).
+  refine (reload b 3%nat _ t 186 (slot RSP 48) (op_186 b) Z _ _).
+  { rewrite parent_sp48. exact Index. }
+  refine (plus b 2%nat _ t 191 (op_191 b) Z _).
+  refine (compare_read b 1%nat _ t 195 5 (slot RSP 48) (W 2) (op_195 b) Z _ _).
+  { rewrite parent_sp48. exact Index. }
+  refine (parent_step b 0%nat _ (checked d limit) _ _ _ _ (op_200 b) Z _).
   cbn [interp]. change (test CAE (status (checked d limit))) with true.
   cbn [All]. apply resume_done. reflexivity.
 Qed.

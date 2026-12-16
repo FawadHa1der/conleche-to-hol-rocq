@@ -83,7 +83,7 @@ Lemma memo k s :
     (Tail "sl_memo") (Tail "sl_memo").
 Proof.
   cbn [body AguaCheckerSourceFn1515].
-  do_call. intros ? found m _ _ _ _ _. do_branch.
+  do_call. intros lookupArgs found m _ _ _ _ _. do_branch.
   { intros _ values Eval Hit _.
     change (bind (ld64 m (tier0 53)
       (add (mul (locals (setLocs (State m (locals s)) [5%nat;6%nat;7%nat] found) 6) (W 4)) (W 3)))

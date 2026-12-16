@@ -94,7 +94,10 @@ Proof.
   assert (At : locals u b = top m) by (rewrite (proj1 Before);exact Base).
   change (fits (slot m (locals u b) (locals u w)) (add (locals u a) (W 1))) in Inside.
   pose proof (pushed _ _ _ _ _ At eq_refl Large Inside) as More.
-  destruct (restore _ _ _ _ _ _ _ _ Below Name Apart
+  destruct (restore k a b x f
+    (State (publish (slot m (locals u b) (locals u w))
+      (add (locals u a) (W 1)) (add (locals u b) (W 1))) (locals u))
+    r t Below Name Apart
     (published _ _ (add (locals u b) (W 1)) Inside) G8) as [End Keep].
   split;[exact (eq_trans End Base)|].
   exact (prior _ _ _ (static _ _ Before) (prior _ _ _ More Keep)).
