@@ -114,8 +114,11 @@ now compile in under five seconds each, with matching object inputs.
 The [eighth attempt](evidence/agua-ordered-effects-v8/README.md)
 compiled all 3,927, including the 98 numeric instructions through
 the parent reader return, the ordered interner child cases and the
-two table-backed memo sites. No kernel credit yet. Use that origin
-with the 6,868-module audit for the next joint request. The closed
+two table-backed memo sites. The [joint request](evidence/agua-effects-audit-v1/README.md)
+selected 94 targets and 7,032 modules. The first kernel admission
+was refused for insufficient headroom. The [retry](evidence/agua-effects-audit-v2/README.md)
+started with the same graph and verified all 14,072 request inputs.
+No kernel credit yet for the extension. The closed
 diagnostics have [first](evidence/agua-effects-copies-v1/README.md)
 and [second](evidence/agua-effects-copies-v2/README.md) recovery indexes.
 The [history store](evidence/agua-history-copies-v1/README.md) covers
