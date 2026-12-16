@@ -2,17 +2,35 @@
     declarations have run. Keep the actual calls and ordered suffix. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Strings.String ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLArenaMemory
-  AguaLInstallRowName AguaLFrontDeclPushGeometry AguaLProtectedArray
+  AguaLFrontDeclPushCode AguaLFrontDeclPushGeometry AguaLProtectedArray
   AguaLInstallFoldOrdered AguaLInstallStepGoCode AguaLInstallationCount
   AguaCheckerSourceProgram AguaCheckerInstallDeclGuard AguaCheckerInstallStepPrefix
   AguaCheckerInstallStepGoEntry.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLArenaMemory
-  AguaLInstallRowName AguaLFrontDeclPushGeometry AguaLProtectedArray
+  AguaLFrontDeclPushCode AguaLFrontDeclPushGeometry AguaLProtectedArray
   AguaLInstallFoldOrdered AguaLInstallStepGoCode AguaLInstallationCount.
 Open Scope string_scope.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLInstallRowReads.
+
+(** These are the same word addresses as the masked-name proof. Their
+    equality to DECL fields uses no declaration or name-graph invariants. *)
+Local Lemma row_base index :
+  add (W 1) (mul (W 8) index) = declRowBase index.
+Proof. unfold declRowBase. f_equal. unfold mul. f_equal. apply Z.mul_comm. Qed.
+
+Local Lemma tag_index index :
+  add (W 1) (mul (W 8) index) = declField index 0.
+Proof. unfold declField. rewrite add_zero. apply row_base. Qed.
+
+Local Lemma name_index index :
+  add (W 2) (mul (W 8) index) = declField index 1.
+Proof.
+  unfold declField. rewrite <- row_base.
+  rewrite (X64CompilerBin.add_comm (add (W 1) (mul (W 8) index)) (W 1)), <- add_assoc.
+  reflexivity.
+Qed.
 
 Definition table m := words m (tier0 67).
 Local Opaque AguaCheckerSourceProgram exec invoke U W step.
@@ -66,8 +84,8 @@ Definition Dispatch prepared index acc start values last :=
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram j)
       "iw_reset" [] (State (heap goStart) (localsInit [index;acc])) = Ok (resetValues,reset) /\
     table (heap reset) = table prepared /\
-    ld64 (heap reset) (tier0 67) (installTagIndex index) = Ok tag /\
-    ld64 (heap reset) (tier0 67) (installNameIndex index) = Ok rawName /\
+    ld64 (heap reset) (tier0 67) (add (W 1) (mul (W 8) index)) = Ok tag /\
+    ld64 (heap reset) (tier0 67) (add (W 2) (mul (W 8) index)) = Ok rawName /\
     tag = readWord prepared (tier0 67) (declField index 0) /\
     rawName = readWord prepared (tier0 67) (declField index 1) /\
     step AguaCheckerSourceProgram (exec AguaCheckerSourceProgram j)

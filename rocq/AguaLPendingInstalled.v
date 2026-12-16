@@ -7,7 +7,8 @@ From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLErecAllocMeani
   AguaLErecInitializedPool AguaLEnvRec AguaLEnvRecReadback AguaLEnvInstallValue
   AguaLEnvPromoteVg AguaLEnvPromoteNew AguaLInstallDeferred AguaLPendingPool
   AguaLPendingAppend AguaLPendingSome AguaLPendingSomeFrame AguaLPendingDecode
-  AguaLPendingPromoted AguaLPendingOriginStep AguaCheckerSourceProgram.
+  AguaLPendingPromoted AguaLPendingOriginStep AguaCheckerSourceProgram
+  AguaLInstallDataFrame AguaLFrontIdGet AguaLErecCiWrites.
 Import ListNotations X64Words AguaL AguaLArenaMemory AguaLErecAllocMeaning
   AguaLErecInitializedPool AguaLEnvRec AguaLEnvInstallValue AguaLEnvPromoteVg
   AguaLPendingAppend AguaLPendingSome AguaLPendingSomeFrame AguaLPendingDecode
@@ -74,7 +75,9 @@ Proof.
   intro Fit. rewrite Dst. eapply decVG_ext; [exact After|exact (Decode Fit)].
 Qed.
 
-Definition Decoded i v m g :=
+(** The group is decoded using the declaration and DLP vector before
+    the fold. Keep the literal loads and their actual reset heap too. *)
+Definition Decoded prepared i v m g :=
   exists fuel s results action k rv reset tag raw ci code vk start next src called,
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
       "install_step_go" [i;v] s = Ok (results,action) /\
@@ -87,13 +90,17 @@ Definition Decoded i v m g :=
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k)
       "install_value" [i;v;ci;code] start = Ok ([next;src],called) /\
     results = [next;W 1;src] /\ heap action = heap called /\
-    Promotion i v next src (heap action) m g (installedGroup (heap reset) i vk).
+    AguaLInstallDataFrame.Frame prepared (heap reset) /\
+    tag = AguaLErecCiWrites.declWord prepared i 1 /\
+    raw = AguaLErecCiWrites.declWord prepared i 2 /\
+    Promotion i v next src (heap action) m g (installedGroup prepared i vk).
 
-Theorem deferred fuel i v s values last g :
+Theorem deferred prepared fuel i v s values last g :
+  AguaLInstallDataFrame.Frame prepared (heap s) ->
   PoolSmall (heap s) -> Deferred fuel i v s values last g ->
-  Decoded i v (heap last) g.
+  Decoded prepared i v (heap last) g.
 Proof.
-  intros Small (budget & guard & checked & middle & ready & returned & done &
+  intros Frame Small (budget & guard & checked & middle & ready & returned & done &
      _ & Start & Guard & _ & Ready & _ & _ & Final & _ &
      k & counts & counted & flushes & flushed & scratch & opened & results &
      action & replies & finish & _ & Count & Flush & Scratch & Go & _ & _ &
@@ -109,6 +116,20 @@ Proof.
     (setLocs opened [6%nat] scratch) results action Fourth Go Flag)
     as (j & rv & reset & tag & raw & ci & code & vk & start & next & src & called &
         Budget & Reset & Tag & Raw & Kind & _ & Same & Install & Result & Last & Read).
+  assert (FirstRow : AguaLInstallDataFrame.Frame prepared (heap guard))
+    by (rewrite Start; exact Frame).
+  assert (SecondRow : AguaLInstallDataFrame.Frame prepared (heap ready)).
+  { rewrite Ready. exact (AguaLInstallDataFrame.trans _ _ _ FirstRow
+      (AguaLInstallDataFrame.preserved _ "and_pin_ok" _ _ _ _ eq_refl Guard)). }
+  assert (Rows : AguaLInstallDataFrame.Frame prepared (heap reset)).
+  { exact (AguaLInstallDataFrame.trans _ _ _
+      (AguaLInstallDataFrame.trans _ _ _
+        (AguaLInstallDataFrame.trans _ _ _
+          (AguaLInstallDataFrame.trans _ _ _ SecondRow
+            (AguaLInstallDataFrame.preserved _ "tbl_cnt" _ _ _ _ eq_refl Count))
+          (AguaLInstallDataFrame.preserved _ "flush_caches" _ _ _ _ eq_refl Flush))
+        (AguaLInstallDataFrame.preserved _ "scratch_enter" _ _ _ _ eq_refl Scratch))
+      (AguaLInstallDataFrame.preserved _ "iw_reset" _ _ _ _ eq_refl Reset)). }
   rewrite Same in Read. rewrite Result in IssuedAt. cbn [tl hd] in IssuedAt.
   pose proof (issued k i v next (hd (W 0) counts) src
     (setLocs action [3%nat;4%nat;5%nat] [next;W 1;src]) replies finish g
@@ -117,7 +138,14 @@ Proof.
     vk,start,next,src,called.
   split; [exact Go|]. split; [exact Budget|]. split; [exact Reset|]. split; [exact Tag|].
   split; [exact Raw|]. split; [exact Kind|]. split; [exact Same|]. split; [exact Install|].
-  split; [exact Result|]. split; [exact Last|]. rewrite Final, Finish. exact Promoted.
+  split; [exact Result|]. split; [exact Last|]. split; [exact Rows|].
+  split.
+  - rewrite <- (AguaLInstallDataFrame.decl _ _ i 1 Rows).
+    exact (eq_sym (AguaLFrontIdGet.front_id_ld64 _ _ _ _ Tag)).
+  - split.
+    + rewrite <- (AguaLInstallDataFrame.decl _ _ i 2 Rows).
+      exact (eq_sym (AguaLFrontIdGet.front_id_ld64 _ _ _ _ Raw)).
+    + rewrite Final, Finish, <- (AguaLInstallDataFrame.group _ _ i vk Rows). exact Promoted.
 Qed.
 
 End AguaLPendingInstalled.

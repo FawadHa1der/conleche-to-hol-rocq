@@ -10,7 +10,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaHandleBitOps AguaLBcePostC
   AguaCheckerPresizePrefix AguaCheckerEntryFrontendCalls AguaCheckerEntryAfterFrontend
   AguaLPendingSomeFrame AguaLPendingDecode AguaLPendingMarker AguaLPendingPhaseB
   AguaLPendingDriver AguaLPendingReads AguaLPendingOriginStep AguaLPendingOriginFold
-  AguaLPendingOriginDriver AguaLPendingInstalled.
+  AguaLPendingOriginDriver AguaLPendingInstalled AguaLInstallDataFrame.
 Import ListNotations X64Words AguaL AguaLArenaHandleBitOps AguaLBcePostContract AguaLBcePost
   AguaLErecAllocMeaning AguaLErecInitializedPool AguaLAbiLayout AguaLAbiInitialHeap
   AguaLDriverPhases AguaLInstallFoldOrdered AguaLPendingSomeFrame AguaLPendingDecode
@@ -44,35 +44,38 @@ Proof.
   exact (call_pool _ _ _ _ _ _ _ Run (initial_pool checkerTable input pins checker_abi_table_valid)).
 Qed.
 
-Definition AtPush final j i v g limit result :=
+Definition AtPush prepared final j i v g limit result :=
   exists fuel start returned mid,
     pendCount (heap start) = j /\ pendCount (heap mid) = Datatypes.S j /\
     invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
       "install_decl_step" [W (Z.of_nat i);v] start = Ok (returned,mid) /\
     Deferred fuel (W (Z.of_nat i)) v start returned mid g /\
-    Decoded (W (Z.of_nat i)) v (heap mid) g /\
+    Decoded prepared (W (Z.of_nat i)) v (heap mid) g /\
     Stored (heap mid) j g (W (Z.of_nat i)) v /\
     Ordered AguaCheckerSourceProgram "install_decl_step" (Datatypes.S i) limit
       (hd (W 0) returned) (heap mid) result final.
 
-Lemma pushed lo hi acc m result final :
+Lemma pushed prepared lo hi acc m result final :
   Ordered AguaCheckerSourceProgram "install_decl_step" lo hi acc m result final ->
+  AguaLInstallDataFrame.Frame prepared m ->
   PoolSmall final -> (Z.of_nat hi < wordModulus)%Z ->
   forall j, pendCount m <= j < pendCount final ->
     exists i g v, lo <= i < hi /\ Stored final j g (W (Z.of_nat i)) v /\
-      AtPush final j i v g hi result.
+      AtPush prepared final j i v g hi result.
 Proof.
   intro Order.
   assert (Back : PoolSmall final -> PoolSmall m).
   { induction Order as [n a first|n len a first fuel s values t r last Lt Begin Run Tail IH].
     - exact (fun H => H).
     - intro Small. rewrite <- Begin. exact (prior _ _ _ _ _ _ Run (IH Small)). }
-  intros Size Small. specialize (Back Size). clear Size.
-  revert Small Back. induction Order as [n a m|
+  intros Rows Size Small. specialize (Back Size). clear Size.
+  revert Small Back Rows. induction Order as [n a m|
     n limit a m fuel start values middle result last Less Begin Call Tail IH];
-    intros Small Back j Inside.
+    intros Small Back Rows j Inside.
   - lia.
-  - pose proof Back as Valid. rewrite <- Begin in Valid.
+  - assert (EntryRows : AguaLInstallDataFrame.Frame prepared (heap start))
+      by (rewrite Begin; exact Rows).
+    pose proof Back as Valid. rewrite <- Begin in Valid.
     pose proof (call_pool _ _ _ _ _ _ _ Call Valid) as NextSize.
     destruct (Nat.lt_ge_cases j (pendCount (heap middle))) as [New|Old].
     + destruct (declaration _ _ _ _ _ _ Call) as [_ Change].
@@ -84,8 +87,10 @@ Proof.
       exists n,g,a. split; [lia|]. split; [apply Keep; [lia|exact Read]|].
       exists fuel,start,values,middle. split; [rewrite Begin; reflexivity|].
       exact (conj Next (conj Call (conj Push (conj
-        (deferred _ _ _ _ _ _ _ Valid Push) (conj Read Tail))))).
-    + destruct (IH Small NextSize j ltac:(lia)) as (i & g & v & Range & Rest).
+        (deferred _ _ _ _ _ _ _ _ EntryRows Valid Push) (conj Read Tail))))).
+    + pose proof (AguaLInstallDataFrame.trans _ _ _ EntryRows
+        (AguaLInstallDataFrame.preserved _ "install_decl_step" _ _ _ _ eq_refl Call)) as NextRows.
+      destruct (IH Small NextSize NextRows j ltac:(lia)) as (i & g & v & Range & Rest).
       exists i,g,v. split; [lia|exact Rest].
 Qed.
 
@@ -107,7 +112,7 @@ Definition InstallationHistory m count :=
     forall j, j < Z.to_nat (U count) ->
       exists i g v, j <= i < len /\ i + pendCount m <= len + j /\
         Stored m j g (W (Z.of_nat i)) v /\ Later m j i /\
-        AtPush (heap folded) j i v g len acc /\
+        AtPush (heap s) (heap folded) j i v g len acc /\
         (forall last, PendingRun m count last -> Called m g v).
 
 Theorem history input pins m count :
@@ -161,7 +166,8 @@ Proof.
     pose proof (prior _ _ _ _ _ _ Compact Capacity) as Size.
     destruct Kept as [Card Array]. cbn [setLocs setLoc heap] in Card, Array, Size.
     rewrite Card in Index. unfold Stored in Entry. rewrite Array in Entry.
-    destruct (pushed _ _ _ _ _ _ Order Size Bound j ltac:(lia))
+    pose proof (AguaLInstallDataFrame.preserved _ "intern_all_pins" _ _ _ _ eq_refl Intern) as Rows.
+    destruct (pushed _ _ _ _ _ _ _ Order Rows Size Bound j ltac:(lia))
       as (q & h & w & Range & Observed & At).
     destruct (unique_slot (heap folded) j g (W (Z.of_nat i)) v _ _ _ Entry Observed) as (G & Codes & V).
     apply (f_equal U) in Codes. rewrite !word_constant_value in Codes by lia.
