@@ -19,3 +19,14 @@ extension from `aea2aa2fb5bc2c85732a17e38fa2309299807a06`.
 Run [review-a.py](review-a.py) with those inputs. It compared
 1,658 distinct files, commands, evidence hashes and the trace prefix.
 `full_port_complete=false`.
+
+## Trial b
+
+[The rerun](review-b.json) parsed the corrected certificate and passed
+both SOURCE_INDEXED_PROJ_CERT_EQ and SOURCE_INDEXED_PROJECTION_SELECT_EQ.
+It failed at SOURCE_CACHED_PROJ_LITERAL_SIMULATION after 409 trace
+events with a tactic list length mismatch. The [archive](trial-b.tar.gz)
+includes the new selector. [Review](review-b.py) verified both receipts.
+Restore as for trial a with the extension from
+`4c3b030eaa09778916661668ab3f62875e810cd1`.
+`full_port_complete=false`.

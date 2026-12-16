@@ -15,3 +15,13 @@ added. The [launch](launch-tool-return.json) keeps the same resource
 limits, original evidence and failure behavior.
 
 Compilation and recursive checking remain open. `full_port_complete=false`.
+
+## Second diagnostic
+
+[Archive verification](verify.json) accounted for 11 commands, 1,559
+reuses, four fresh compiles and one source failure. The install frame,
+both basis modules and the push proof compiled. BlockLengths needed
+the post-split equality. In BlockRecord the header write proof did
+not close in 300 seconds. [Origin review](check-origins.log) verified
+all 1,563 successes and 18,315 files. No kernel ran.
+`full_port_complete=false`.
