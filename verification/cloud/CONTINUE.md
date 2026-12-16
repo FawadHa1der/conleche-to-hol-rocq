@@ -81,6 +81,13 @@ The joint diagnostic verified 6,791 successes, with eight source errors,
 one compiler timeout and 41 blocked modules. Its new sources are outside
 the 75-target audit. The [first retry](evidence/agua-live-rows-v2/README.md)
 retains all 6,841 modules and uses the successful compile receipts.
+The [fifth diagnostic](evidence/agua-live-rows-v5/README.md) passed
+all 6,841 with the mapped CLI classification, phase A slice proofs,
+name promotion and local failed worker. The three outcomes still
+include two possible source failures on machine acceptance.
+The next recursive selection combines these twelve targets with
+the previous 75. Use the complete fifth build as the new compiler
+origin alongside the 6,237-module audit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
