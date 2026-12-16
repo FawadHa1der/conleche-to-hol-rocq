@@ -20,3 +20,18 @@ of the instrumented file. The closing parenthesis was missing.
 The [review](review-loop-b.json) verified the failed compiler receipt
 and 1,683 inputs. No theorem ran. The [archive](trial-loop-b.tar.gz)
 keeps the broken candidate. Trial C was an unexecuted edit.
+
+The combined [trial D](loop-d.log) covered the first seven targets.
+It completed 719 events including the first three selected proofs.
+`SOURCE_CACHED_CORE_PROJECTION_STEP` stopped at `DISCH_TAC`. Its
+three dependents were blocked. The [review](review-loop-d.json)
+checked 1,725 runtime inputs and both commands against the
+[archived trial](trial-loop-d.tar.gz).
+
+In [trial F](loop-f.log) the projection proof supplies the intermediate
+and continuation theorems directly. All seven selected proofs passed.
+The [review](review-loop-f.json) checked both receipts, 1,725 runtime
+inputs and all 723 events. Execution took 40.745 seconds after compilation.
+The [exact candidate](trial-loop-f.tar.gz) also contains a proposed
+eighth proof. That structural memo theorem was omitted from the
+diagnostic and still requires the full replay. No new registry credit.

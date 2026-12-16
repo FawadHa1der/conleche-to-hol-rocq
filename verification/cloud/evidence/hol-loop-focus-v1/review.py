@@ -10,7 +10,9 @@ ROOT = Path('/workspace/.proof-native/hol-fast-after-126')
 CLOUD = HERE.parents[1]
 CASES = {
     "loop-a": "command_passed_not_proof_accepted",
-    "loop-b": "compile_failed"
+    "loop-b": "compile_failed",
+    "loop-d": "command_failed",
+    "loop-f": "command_passed_not_proof_accepted"
 }
 
 
