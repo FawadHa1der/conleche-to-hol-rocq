@@ -92,6 +92,21 @@ ORDERED_PARENTS = {
 }
 ORDERED_DELTA = 'd61608d202f3764dd63aee17f623fb38b78eae29a4c4c7db1b496f9a61b1555e'
 ORDERED_CATALOG = 'b120f18b10507ec3a618eecd67855b999bee01ba2b2c39a422f4876a5b66cfd2'
+STARTUP_RUNS = [f'agua-loaded-startup-v{i}' for i in range(1, 13)]
+STARTUP = STARTUP_RUNS[-1]
+STARTUP_BASE = (ORDERED, DRAIN, 'agua-checker-reset-guards-v12', AUDIT_LINKED)
+STARTUP_PARENTS = {
+    STARTUP_RUNS[0]: STARTUP_BASE,
+    STARTUP_RUNS[1]: (STARTUP_RUNS[0], *STARTUP_BASE),
+    STARTUP_RUNS[2]: (STARTUP_RUNS[1], STARTUP_RUNS[0], ORDERED, 'agua-checker-reset-guards-v12', AUDIT_LINKED),
+    STARTUP_RUNS[3]: (STARTUP_RUNS[2], STARTUP_RUNS[1], ORDERED, 'agua-checker-reset-guards-v12', AUDIT_LINKED),
+    # v5 stopped without a successful new compile. v6 used the same parents.
+    **{name: (STARTUP_RUNS[3], STARTUP_RUNS[2], ORDERED, 'agua-checker-reset-guards-v12')
+       for name in STARTUP_RUNS[4:6]},
+    STARTUP_RUNS[6]: (STARTUP_RUNS[5], STARTUP_RUNS[3], STARTUP_RUNS[2], ORDERED, 'agua-checker-reset-guards-v12'),
+    **{name: (previous,) for name, previous in zip(STARTUP_RUNS[7:], STARTUP_RUNS[6:-1])},
+}
+STARTUP_CATALOG = '5d875ef5392dc2f6b24f310404a13c0cb322daef9c8b351b853a64f8429d1d3d'
 RETRY_COQDEP = {
     LINKED: LINKED_INDEX,
     DRAIN: 'f1c5f4f30ff99cb817c62d6be051b0b3f827715ad5c6360be3c7fb6ba672b758',
@@ -567,13 +582,18 @@ def queue_archives():
     return json.loads(raw)
 
 
-def compact_archives(builds, fingerprint, label):
+def compact_archives(builds, fingerprint, label, *, copy_only=()):
     """Bind both parts of every compact retry independently of older catalogs."""
     files = {}
     for name in builds:
         directory = EV / name
-        files[name + '/build.retry.xz'] = json.loads((directory / 'archive.json').read_bytes())['archive_sha256']
+        meta = json.loads((directory / 'archive.json').read_bytes())
+        files[name + '/build.retry.xz'] = meta['archive_sha256']
         output = 'new-compiler-outputs.tar.gz'
+        if name in copy_only:
+            check(meta['new'] == 0 and not os.path.lexists(directory / output)
+                  and not os.path.lexists(directory / (output + '.sha256')), 'unexpected compiler archive: ' + name)
+            continue
         files[name + '/' + output] = (directory / (output + '.sha256')).read_text().split()[0]
     check(digest(''.join(f'{k} {files[k]}\n' for k in sorted(files)).encode()) == fingerprint,
           'different ' + label + ' archive catalog')
@@ -586,6 +606,10 @@ def audit_archives():
 
 def ordered_archives():
     return compact_archives(ORDERED_PARENTS, ORDERED_CATALOG, 'ordered')
+
+
+def startup_archives():
+    return compact_archives(STARTUP_PARENTS, STARTUP_CATALOG, 'startup', copy_only=(STARTUP_RUNS[4],))
 
 
 def audit_compiles(stage, name, parents):
@@ -608,12 +632,13 @@ def audit_compiles(stage, name, parents):
         previous = Path(marker['origin_marker']['path']).parents[1].name
         check(previous in parents, 'unexpected compiler parent: ' + module)
         check_copy(stage, previous, module, marker)
-    if name in AUDIT_ORIGINS or name == ORDERED:
+    if name in AUDIT_ORIGINS or name in (ORDERED, STARTUP):
+        label = {ORDERED: 'ordered', STARTUP: 'startup'}.get(name, 'audit')
         check(result['status'] == 'compiled_diagnostic_not_kernel_checked'
               and not result['failed_modules'] and not result['blocked_modules']
               and result['compile_only'] is True and result['recursive_kernel_checked'] is False
               and result['proof_acceptance'] is False and result['full_port_complete'] is False,
-              'incomplete ' + ('ordered' if name == ORDERED else 'audit') + ' compiler origin: ' + name)
+              'incomplete ' + label + ' compiler origin: ' + name)
     return result
 
 
@@ -680,6 +705,35 @@ def ordered_inputs(stage):
           and selected | plans[1]['modules'].keys() == combined['modules'].keys(),
           'incomplete ordered audit pair')
     print('Verified 146 new compiles in 5,982 modules and the 6,002-module union. No kernel result.', flush=True)
+
+
+def startup_inputs(stage):
+    """Bind each startup retry to its parents, exposing only the completed v12."""
+    rows = (EV / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+    contributed = {}
+    replaced = False
+    for name, parents in STARTUP_PARENTS.items():
+        delta_plan(stage / name, rows)
+        result = audit_compiles(stage, name, parents)
+        for module in result['compiled_modules']:
+            current = compile_id(stage / name, module)
+            if module in contributed:
+                # v3 replaced precisely one v2 proof. Do not silently accept
+                # a second compile of any other module or an older final copy.
+                old = contributed[module]
+                check(not replaced and name == STARTUP_RUNS[2] and module == 'AguaLPendingPersistentLevel'
+                      and Path(old[3]).is_relative_to(BASE / STARTUP_RUNS[1]) and old[0] != current[0],
+                      'unexpected duplicate startup compile: ' + module)
+                replaced = True
+            contributed[module] = current
+        if name == STARTUP:
+            selected = set(result['compiled_modules']) | set(result['reused_modules'])
+    modules = json.loads((stage / STARTUP / 'source-plan.json').read_bytes())['modules']
+    check(replaced and len(contributed) == 163 and contributed.keys() <= selected
+          and selected == modules.keys() and len(selected) == 3826, 'different startup compiler coverage')
+    for module, original in contributed.items():
+        check(compile_id(stage / STARTUP, module) == original, 'different startup compiler receipt: ' + module)
+    print('Verified 163 startup compiles in 3,826 modules. No kernel result.', flush=True)
 
 
 def queue_inputs(stage, archives):
@@ -884,9 +938,15 @@ def main():
                         help='include both compiler origins for the 5,535-module Agua audit, implying --linked')
     parser.add_argument('--ordered', action='store_true',
                         help='include the 5,982-module ordered workers and main drain, implying --audit')
+    parser.add_argument('--startup', action='store_true',
+                        help='include the 3,826-module loaded startup origin, implying --ordered')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
+    if args.startup:
+        if args.group != 'agua':
+            parser.error('--startup requires the agua group')
+        args.ordered = True
     if args.ordered:
         if args.group != 'agua':
             parser.error('--ordered requires the agua group')
@@ -924,6 +984,8 @@ def main():
             specs.extend(standard('main'))
             specs.extend(continuation_main())
             archives.update(ordered_archives())
+            if args.startup:
+                archives.update(startup_archives())
     names = {name for name, _, _, _ in specs}
     if args.linked:
         names.update(k.split('/')[0] for k in archives)
@@ -937,7 +999,7 @@ def main():
     if args.ordered:
         # Support an earlier main --continuation or agua --audit restore
         # without merging or overwriting any existing directories.
-        shared = names - ORDERED_PARENTS.keys()
+        shared = names - (STARTUP_PARENTS if args.startup else ORDERED_PARENTS).keys()
     if args.restore:
         for name in names - shared:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
@@ -967,6 +1029,9 @@ def main():
                 if args.ordered:
                     ordered_inputs(stage)
                     targets = [ORDERED, *AUDIT_ORIGINS, DRAIN, *WORKERS, *targets]
+                    if args.startup:
+                        startup_inputs(stage)
+                        targets.insert(0, STARTUP)
                 else:
                     targets.extend(AUDIT_ORIGINS)
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')

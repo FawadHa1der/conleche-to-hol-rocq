@@ -278,9 +278,50 @@ class TestRestore(unittest.TestCase):
             r.main()
         self.assertEqual(result.exception.code, 2)
 
+    def test_startup_catalog_and_copy_only_stop(self):
+        files = r.startup_archives()
+        self.assertEqual(len(files), 23)
+        self.assertTrue(files.keys().isdisjoint(r.queue_archives() | r.audit_archives() | r.ordered_archives()))
+        runs = r.STARTUP_RUNS
+        self.assertEqual(list(r.STARTUP_PARENTS), runs)
+        self.assertEqual(r.STARTUP_PARENTS[runs[4]], r.STARTUP_PARENTS[runs[5]])
+        self.assertEqual(r.STARTUP_PARENTS[r.STARTUP], (runs[10],))
+        known = set(r.STARTUP_BASE)
+        for name, parents in r.STARTUP_PARENTS.items():
+            self.assertLessEqual(set(parents), known)
+            known.add(name)
+            (self.root/name).mkdir()
+            for file in ('archive.json', 'new-compiler-outputs.tar.gz.sha256'):
+                if file == 'archive.json' or name != runs[4]:
+                    (self.root/name/file).write_bytes((r.EV/name/file).read_bytes())
+        with patch.object(r, 'EV', self.root):
+            self.assertEqual(r.startup_archives(), files)
+            (self.root/runs[4]/'new-compiler-outputs.tar.gz').write_bytes(b'not expected')
+            with self.assertRaisesRegex(ValueError, 'unexpected compiler archive'):
+                r.startup_archives()
+            (self.root/runs[4]/'new-compiler-outputs.tar.gz').rename(self.root/'extra')
+            (self.root/runs[4]/'archive.json').write_text(json.dumps(dict(new=0, archive_sha256='1'*64)))
+            with self.assertRaisesRegex(ValueError, 'different startup archive catalog'):
+                r.startup_archives()
+
+    def test_startup_main_rejected(self):
+        from contextlib import redirect_stderr
+        with patch('sys.argv', ['restore', 'main', '--startup']), redirect_stderr(io.StringIO()), \
+                self.assertRaises(SystemExit) as result:
+            r.main()
+        self.assertEqual(result.exception.code, 2)
+
+    def test_startup_only_new_origin_is_final(self):
+        self.check_ordered_routing(startup=True)
+
     def test_ordered_main_and_audit_archive_routing(self):
+        self.check_ordered_routing(startup=False)
+
+    def check_ordered_routing(self, startup):
         from contextlib import redirect_stdout
         compact = r.queue_archives() | r.audit_archives() | r.ordered_archives()
+        if startup:
+            compact.update(r.startup_archives())
         main = [*r.standard('main'), *r.continuation_main()]
         def staged(stage, files):
             self.assertEqual(files, compact)
@@ -290,33 +331,43 @@ class TestRestore(unittest.TestCase):
         def unpack(stage, name, *unused):
             (stage/name).mkdir(exist_ok=True)
         workers = {r.DRAIN:['Drained'], r.WORKERS[0]:['Race']}
-        with patch('sys.argv', ['restore','agua','--ordered','--restore']), redirect_stdout(io.StringIO()), \
+        option = '--startup' if startup else '--ordered'
+        with patch('sys.argv', ['restore','agua',option,'--restore']), redirect_stdout(io.StringIO()), \
                 patch.multiple(r, BASE=self.root, RETRIES=[], SOURCES=[], special=lambda group: [],
                     standard=lambda group: main if group=='main' else [], continuation_agua=lambda: [],
                     continuation_main=lambda: [], x64_evidence=lambda stage: None, restore_batches=lambda stage: [],
                     worker_origins=lambda stage: workers.copy(), unpack=unpack,
                     return_origin=lambda stage: 'return', queue_inputs=staged), \
                 patch.object(r,'audit_inputs') as audit, patch.object(r,'ordered_inputs') as ordered, \
+                patch.object(r,'startup_inputs') as loaded, \
                 patch.object(r,'verify_inputs') as verify, patch.object(r,'install_origins') as install:
             r.main()
             audit.assert_called_once()
             ordered.assert_called_once()
             _, targets, _, prefixes = verify.call_args.args
-            self.assertEqual(targets[:2], [r.ORDERED, r.AUDIT_LINKED])
+            self.assertEqual(loaded.call_count, int(startup))
+            self.assertEqual(targets[int(startup):int(startup)+2], [r.ORDERED, r.AUDIT_LINKED])
+            self.assertEqual([n for n in targets if n in r.STARTUP_PARENTS], [r.STARTUP] if startup else [])
             self.assertTrue(set(workers).issubset(targets))
             self.assertEqual({n:prefixes[n] for n in workers}, workers)
             self.assertEqual(set(targets) & r.ORDERED_PARENTS.keys(), {r.ORDERED})
             _, names, shared = install.call_args.args
             self.assertTrue(set(workers).issubset(names))
-            self.assertEqual(names - shared, set(r.ORDERED_PARENTS))
-            (self.root/r.READ2).mkdir()
+            self.assertEqual(names - shared, set(r.STARTUP_PARENTS if startup else r.ORDERED_PARENTS))
+            (self.root/(r.STARTUP_RUNS[4] if startup else r.READ2)).mkdir()
             with self.assertRaisesRegex(ValueError, 'destination exists'):
                 r.main()
             install.assert_called_once()
 
     def test_ordered_final_cannot_be_interrupted(self):
+        self.check_final_compiler(r.ORDERED, 'ordered')
+
+    def test_startup_final_cannot_be_interrupted(self):
+        self.check_final_compiler(r.STARTUP, 'startup')
+
+    def check_final_compiler(self, name, label):
         parent, build = self.audit_fixture()
-        final = build.rename(self.stage/r.ORDERED)
+        final = build.rename(self.stage/name)
         receipt = final/'compiled/New.json'
         receipt.write_text(receipt.read_text().replace(build.name, final.name))
         result = json.loads((final/'result.json').read_bytes())
@@ -324,8 +375,45 @@ class TestRestore(unittest.TestCase):
         for update in [dict(status='failed'), dict(blocked_modules={'Later':['Unknown']}),
                        dict(recursive_kernel_checked=True), dict(full_port_complete=True), dict(compile_only=False)]:
             (final/'result.json').write_text(json.dumps(result | update))
-            with self.assertRaisesRegex(ValueError, 'incomplete ordered compiler origin'):
+            with self.assertRaisesRegex(ValueError, 'incomplete ' + label + ' compiler origin'):
                 r.audit_compiles(self.stage, final.name, [parent.name])
+
+    def test_startup_compiler_lineage(self):
+        from contextlib import redirect_stdout
+        rows = self.root/'agua-elf-request-rows-v1/plan.json'
+        rows.parent.mkdir()
+        rows.write_bytes(b'rows')
+        runs = r.STARTUP_RUNS
+        level = 'AguaLPendingPersistentLevel'
+        modules = [level] + [f'X{i}' for i in range(1,3826)]
+        (self.stage/r.STARTUP).mkdir()
+        (self.stage/r.STARTUP/'source-plan.json').write_text(json.dumps(dict(modules=dict.fromkeys(modules))))
+        results = {n:dict(compiled_modules=[]) for n in runs}
+        results[runs[1]]['compiled_modules'] = [level]
+        results[runs[2]]['compiled_modules'] = modules[:163]
+        results[r.STARTUP]['reused_modules'] = modules
+        def identity(folder, module):
+            owner = runs[1] if folder.name == runs[1] else runs[2]
+            return (owner, module, {}, str(r.BASE/owner/'evidence/run/receipt.json'), 'hash')
+        with patch.object(r,'EV',self.root), patch.object(r,'delta_plan') as plans, \
+                patch.object(r,'audit_compiles', side_effect=lambda stage,n,p: results[n]) as checked, \
+                patch.object(r,'compile_id',side_effect=identity) as ids, redirect_stdout(io.StringIO()):
+            r.startup_inputs(self.stage)
+            self.assertEqual([c.args[1:] for c in checked.call_args_list], list(r.STARTUP_PARENTS.items()))
+            self.assertEqual([c.args for c in plans.call_args_list], [(self.stage/n,b'rows') for n in runs])
+            ids.side_effect = lambda folder,m: identity(self.stage/runs[1],m) if (
+                m == level and folder.name == r.STARTUP) else identity(folder,m)
+            with self.assertRaisesRegex(ValueError, 'different startup compiler receipt'):
+                r.startup_inputs(self.stage)
+            ids.side_effect = identity
+            for new, error in [([], 'coverage'), ([level, 'X1'], 'unexpected duplicate')]:
+                results[runs[1]]['compiled_modules'] = new
+                with self.assertRaisesRegex(ValueError, error):
+                    r.startup_inputs(self.stage)
+            results[runs[1]]['compiled_modules'] = [level]
+            results[r.STARTUP]['reused_modules'] = modules[:-1] + ['Different']
+            with self.assertRaisesRegex(ValueError, 'coverage'):
+                r.startup_inputs(self.stage)
 
     def test_ordered_partial_receipts_and_audit_union(self):
         from contextlib import redirect_stdout
