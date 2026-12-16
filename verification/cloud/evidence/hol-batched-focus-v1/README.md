@@ -28,3 +28,22 @@ python3 -B "$root/hol-speed-next/diagnose_batched.py" --case all --trace --indep
 ```
 
 Execution requires the separate `--execute` option. `full_port_complete=false`.
+
+## Trial A
+
+The [run](joint-a.log) used 191 prerequisite proofs and 40 targets.
+Compilation passed. The [independent review](review-joint-a.json)
+validated both receipts, 1,729 runtime inputs and 649 successful
+events. `SOURCE_CACHED_LAMS_INNER_SIMULATION` failed at an existential
+elimination. Five dependent targets were correctly blocked. The
+runtime reached its wall time limit at 120.079 seconds in the
+automated search for `SOURCE_CACHED_DELTA_BOTH_TRACE`.
+No completion or registry credit.
+
+The first packaging command used two unexpanded wildcard arguments
+and reported them missing. The [partial file digest](incomplete-archive.sha256.txt)
+describes that local copy, moved to `recovery/joint-a-partial.tar.gz`
+under the native root. The [complete archive](trial-joint-a.tar.gz)
+includes both candidate directories, command inputs, logs, original
+receipts and source tests. It was compared with the build. Use only
+its [sidecar](trial-joint-a.tar.gz.sha256) to verify the complete file.
