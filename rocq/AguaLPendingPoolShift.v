@@ -173,14 +173,14 @@ Local Opaque leftLoop rightLoop publish.
 Local Ltac begin_shift m H :=
   unfold init,amount,guard,room in H; reduce_body H;
   let Read := fresh "Read" in let base := fresh "base" in let At := fresh "At" in
-  destruct (ld64 m (tier0 1) (W 0)) as [base|err] eqn:Read; reduce_body H; [|discriminate];
+  destruct (ld64 m (tier0 1) (W 0)) as [base|err] eqn:Read; reduce_body H; [|discriminate H];
   pose proof (front_id_ld64 _ _ _ _ Read) as At;
   change (poolTop m = base) in At; subst base.
 Local Ltac get_amount m c d H :=
   destruct (X64Words.eqb d (W 1)); reduce_body H;
   [lazymatch type of H with
    | context[ld64 m ?arr ?off] =>
-      destruct (ld64 m arr off) as [w|err]; reduce_body H; [|discriminate]
+      destruct (ld64 m arr off) as [w|err]; reduce_body H; [|discriminate H]
    end|].
 Local Ltac zero_case k m r last H Small Hot :=
   match type of H with
@@ -194,12 +194,12 @@ Local Ltac left_case k m r last H Small Hot Clean :=
   let First := fresh "First" in let Second := fresh "Second" in let Fits := fresh "Fits" in
   lazymatch type of H with
   | context[U ?available <=? U ?n] =>
-    destruct (U available <=? U n) eqn:First; reduce_body H; [discriminate|];
+    destruct (U available <=? U n) eqn:First; reduce_body H; [discriminate H|];
     apply Z.leb_gt in First;
     lazymatch type of H with
     | context[U ?remaining <? U ?p] =>
       destruct (U remaining <? U p) eqn:Second;
-      reduce_body H; [discriminate|]; apply Z.ltb_ge in Second;
+      reduce_body H; [discriminate H|]; apply Z.ltb_ge in Second;
       pose proof (leftRoom m n p Small Hot First Second) as Fits
     end
   end;
@@ -211,12 +211,12 @@ Theorem shl k a b c d m vs t : run P k "nat_shl" [a;b;c;d] m = Ok (vs,t) -> Keep
 Proof.
   intros Run Small Hot.
   destruct (@invoke_body _ _ _ _ _ _ _ _ leftCodeAt (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run))
-    as (r & last & Body & _ & Last). destruct k as [|k]; [rewrite exec_zero in Body;discriminate|].
+    as (r & last & Body & _ & Last). destruct k as [|k]; [rewrite exec_zero in Body;discriminate Body|].
   injection Last as Eq. subst t.
   destruct leftShape as (u & v & w0 & Layout & Clean).
   rewrite Layout,exec_unroll in Body. unfold leftCode in Body. begin_shift m Body.
   destruct (X64Words.eqb b (W 0)); reduce_body Body; [zero_case k m r last Body Small Hot|].
-  destruct (U (W 1) <? U d); reduce_body Body; [discriminate|].
+  destruct (U (W 1) <? U d); reduce_body Body; [discriminate Body|].
   get_amount m c d Body; left_case k m r last Body Small Hot Clean.
 Qed.
 Local Ltac right_case k m r last H Small Hot Clean :=
@@ -226,12 +226,12 @@ Local Ltac right_case k m r last H Small Hot Clean :=
   end; reduce_body H; [|zero_case k m r last H Small Hot];
   lazymatch type of H with
   | context[U ?available <? U ?n] =>
-    destruct (U available <? U n) eqn:Space; reduce_body H; [discriminate|];
+    destruct (U available <? U n) eqn:Space; reduce_body H; [discriminate H|];
     apply Z.ltb_ge in Space; pose proof (AguaLPendingPoolMul.room m n Small Hot Space) as Fits
   end;
   lazymatch type of H with
   | context[ld64 m ?arr ?off] =>
-    destruct (ld64 m arr off) as [val|err]; reduce_body H; [|discriminate]
+    destruct (ld64 m arr off) as [val|err]; reduce_body H; [|discriminate H]
   end;
   lazymatch type of H with
   | context[step _ _ (rightLoop ?a) ?s] =>
@@ -241,13 +241,13 @@ Theorem shr k a b c d m vs t : run P k "nat_shr" [a;b;c;d] m = Ok (vs,t) -> Keep
 Proof.
   intros Run Small Hot.
   destruct (@invoke_body _ _ _ _ _ _ _ _ rightCodeAt (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run))
-    as (r & last & Body & _ & Last). destruct k as [|k]; [rewrite exec_zero in Body;discriminate|].
+    as (r & last & Body & _ & Last). destruct k as [|k]; [rewrite exec_zero in Body;discriminate Body|].
   injection Last as Eq. subst t.
   destruct rightShape as (u & Layout & Clean).
   rewrite Layout,exec_unroll in Body. unfold rightCode in Body. begin_shift m Body.
   destruct (U d <? U (W 2)); reduce_body Body.
   - get_amount m c d Body; right_case k m r last Body Small Hot Clean.
-  - destruct (U (W 144115188075855872) <=? U b); reduce_body Body; [discriminate|].
+  - destruct (U (W 144115188075855872) <=? U b); reduce_body Body; [discriminate Body|].
     zero_case k m r last Body Small Hot.
 Qed.
 End AguaLPendingPoolShift.

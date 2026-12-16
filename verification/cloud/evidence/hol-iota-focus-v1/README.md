@@ -36,3 +36,10 @@ blocked. The [review](review.json) checks all 557 successful events,
 the failures and their downstream blockers. Its
 [archive](trial-iota-c.tar.gz) retains the same driver as B and the
 separate C candidate and generator. Registration is unchanged.
+
+The [fourth trial](iota-d.log) passed 21 of 24 exports, including all
+nine of row 120. Only the final index simulation at row 121 failed
+(`DISCH_TAC`), blocking the typed and final simulations at row 122.
+The [archive](trial-iota-d.tar.gz) includes the three candidates and
+the pinned lexer spacing from the extension. [Review](review.json)
+matched 565 successes, one failure and two blocked events in this run.
