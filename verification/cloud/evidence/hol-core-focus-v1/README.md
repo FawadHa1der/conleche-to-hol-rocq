@@ -36,3 +36,13 @@ spine expansion generated an unexpected number of subgoals. The
 unguarded application search hit the 120-second limit before the
 new beta frame proof could run. See the [trial archive](trial-core-c.tar.gz).
 No change to the registered prefix or completion status.
+
+The [fourth trial](core-d.log) ran the complete independent schedule
+in 41.629 seconds. The [review](review-d.json) checked 1,716 inputs,
+both receipts and the dependency order. It found 698 completed events,
+including 21 of the 24 requested proofs. The old failures at 124:4 and
+125:6 and the unguarded application at 126:1 now passed. The original
+continuation at 125:9 hit a tactic depth limit and the beta term frame at
+126:6 lacked an assumption to pop. These blocked 126:7. See the
+[replay inputs and results](trial-core-d.tar.gz). This command failed.
+No registration or full-port credit.

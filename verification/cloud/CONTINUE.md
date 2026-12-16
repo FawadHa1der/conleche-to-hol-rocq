@@ -204,6 +204,8 @@ passed all nine row 119 exports on the third trial. The
 then passed the selected and prepared iota simulations, exact arity and
 application join. Trial C had two failures in rows 124 and 125, three
 blocked targets and an unfinished row 126 search at the time limit.
+Trial D completed 21 of 24 focused proofs, with failures at 125:9 and
+126:6 and the final 126:7 blocked.
 These are focused replays. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
