@@ -76,3 +76,32 @@ of the remaining targets. See the [99 tests](follow-tests.log).
 The [next 150 entries](compiled-3251-3400.json) include 125 fresh
 compiles and 25 reuses. [Restore verification](restore-3400.log)
 now reaches module 3,400.
+
+The [3,550](restore-3550.log) and [3,700](restore-3700.log) checks
+include 268 new compiles and 32 reuses across the two batches.
+The last module in the second batch is AguaLArenaPackedExprKeyView.
+
+## Recovering the compiler receipts
+
+From the repository root on a fresh Linux checkout, run
+
+```sh
+python3 -B verification/cloud/restore_rocq_origins.py agua --linked
+```
+
+This includes the Agua continuation, 17 more archived builds, three
+historical worker directories and all consecutive published batches.
+The [initial clean trial](linked-trial-v1.log) checked 90,940 files for
+the first 3,400 entries and their contributing origins. The
+[catalog](../../queue_origin_archives.json) pins both the complete
+archives and the compact diagnostics. Only the listed compiler origins
+are usable. Additional directories can be partial.
+
+Add `--restore` to install the reconstruction at the original paths.
+The three shared directories can also be installed by the separate
+`main --continuation --restore` command. Every required file in an
+existing shared directory must match before any new directory moves.
+All other destinations must be absent. Run the printed
+`rocq_incremental.py --check-origins` command separately with the
+pinned toolchain. See the [initial tests](linked-restore-tests.log)
+and [119 tests with shared inputs](linked-restore-tests-v2.log).

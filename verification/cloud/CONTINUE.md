@@ -126,7 +126,12 @@ services, parallel execution and full checker correspondence remain open.
 The [linked frontend build](evidence/agua-elf-linked-queue-v2/README.md)
 selects 5,511 modules. Check its terminal result before starting a
 new proof job. A recovery batch certifies only a completed compiler
-prefix. The [HOL diagnostics](evidence/hol-whnf-trials-v1/README.md)
+prefix. On a clean machine use
+`python3 -B verification/cloud/restore_rocq_origins.py agua --linked`
+to trial the queue and return origins together. See the
+[restore instructions](evidence/agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
+before publishing the recovered files or reusing any objects.
+The [HOL diagnostics](evidence/hol-whnf-trials-v1/README.md)
 cover nine proofs in row 114 and reached the spine proof in row 115.
 The registered prefix remains at row 110.
 

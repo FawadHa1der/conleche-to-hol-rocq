@@ -3,6 +3,7 @@
 
 The default trial checks a private temporary reconstruction and retains nothing.
 --restore publishes only to absent origin paths for rocq_incremental --check-origins.
+Existing shared main inputs must match the entire staged subset and are left untouched.
 No archived code runs. This script does not verify the compiler or accept a proof.
 """
 import argparse
@@ -28,6 +29,10 @@ MAIN = [f'main-stop-cleanup-v{i}' for i in range(1, 10)]
 MORE_MAIN = ['main-stop-acquired-v1', 'main-stop-acquired-v4', 'main-stop-reachable-v1']
 MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2'
 DRIVER = 'agua-loaded-elf-driver-v4'
+LINKED = 'agua-elf-linked-queue-v2'
+LINKED_INDEX = 'c41bdc764945e1c36baac672ce7a8ec0e86071c66f32b63a721e3312254546ba'
+QUEUE = 'agua-pending-worker-v2'
+QUEUE_PINS = '274d07eb181ac9b130bbe4960048e7cc91a62c25e6a9bed064d801c54f298e5e'
 RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
 RETRY_CATALOG = '7bc04adf38d223838cca84c270dc77d654affd4488c28535fc0bc84214200229'
 SOURCES = ['agua-source-aborts-v1', 'agua-source-aborts-v2', 'agua-source-pending-v2',
@@ -50,6 +55,7 @@ WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b1799697
 DRAIN = 'main-stop-install-drain-v1'
 DRAIN_CATALOG = '72004d10e435e1cf58ebf11a5afe3b989534a466192e2ddec49d40a4492735da'
 RETRY_COQDEP = {
+    LINKED: LINKED_INDEX,
     DRAIN: 'f1c5f4f30ff99cb817c62d6be051b0b3f827715ad5c6360be3c7fb6ba672b758',
     'agua-elf-service-ret-v1': '7999369e8d379496df93aa6b0452c74630c565f35fae44d3e88b626adaa95131',
     'agua-elf-return-trace-v1': 'ada51435f503b50fca4494830e5d59e6b0da48d698dbc7966da9fd7871568f4b',
@@ -515,6 +521,35 @@ def return_origin(stage):
     return final
 
 
+def queue_archives():
+    catalog_file = EV.parent / 'queue_origin_archives.json'
+    raw = catalog_file.read_bytes()
+    check(digest(raw) == QUEUE_PINS, 'different queue archive catalog')
+    return json.loads(raw)
+
+
+def queue_inputs(stage, archives):
+    """Read full and compact queue archives in one pass over the common base."""
+    import rocq_diagnostic_archive as retry
+    base_name, tree = retry.read_base(retry.read_path(
+        EV / 'agua-pending-erec-suffix-v4/build.tar.gz', retry.V4))
+    retry.validate(base_name, tree)
+    for key, pin in archives.items():
+        build, filename = key.split('/')
+        if filename == 'build.retry.xz':
+            info = retry.unpack(tree, retry.V4, EV / key, pin, destination=stage)
+            check(info['build'] == build and info['restored'], 'wrong compact archive')
+        else:
+            unpack(stage, build, build, [EV / key], pin)
+    result = json.loads((stage / QUEUE / 'result.json').read_bytes())
+    check(result['status'] == 'compiled_diagnostic_not_kernel_checked'
+          and not result['failed_modules'] and not result['blocked_modules']
+          and len(result['compiled_modules']) + len(result['reused_modules']) == 3023
+          and not result['recursive_kernel_checked'] and not result['proof_acceptance']
+          and not result['full_port_complete'], 'incomplete queue origin')
+    return restore_batches(stage, LINKED, index_sha=LINKED_INDEX)
+
+
 def x64_evidence(stage):
     # This older run retained its metadata and logs loose. Source and object
     # bytes are available in downstream builds under the original SHA256.
@@ -591,6 +626,30 @@ def verify_inputs(stage, targets, snapshot=None, prefixes=None):
     print(copies, 'exact data copies,', len(seen), 'checked files')
 
 
+def install_origins(stage, names, shared):
+    """Compare shared receipts before moving anything. Never merge directories."""
+    fresh = set()
+    for name in sorted(names):
+        destination = BASE / name
+        if not os.path.lexists(destination):
+            fresh.add(name)
+            continue
+        check(name in shared and not destination.is_symlink() and destination.is_dir(),
+              'destination exists: ' + name)
+        source = stage / name
+        for item in source.rglob('*'):
+            current = destination / item.relative_to(source)
+            check(not current.is_symlink() and (current.is_dir() if item.is_dir() else
+                  current.is_file() and sha(current) == sha(item)),
+                  'conflicting shared origin: ' + str(current))
+        print('verified existing shared origin', name, flush=True)
+    for name in sorted(fresh):
+        destination = BASE / name
+        destination.mkdir(mode=0o700)
+        for child in (stage / name).iterdir():
+            child.rename(destination / child.name)
+
+
 def main():
     global EV
     parser = argparse.ArgumentParser(description=__doc__)
@@ -598,9 +657,15 @@ def main():
     parser.add_argument('--restore', action='store_true')
     parser.add_argument('--continuation', action='store_true',
                         help='include worker or Agua driver, source and sequential return origins')
+    parser.add_argument('--linked', action='store_true',
+                        help='also restore the worker queue and completed linked frontend batches')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
+    if args.linked:
+        if args.group != 'agua':
+            parser.error('--linked requires the agua group')
+        args.continuation = True
     snapshot = BASE / 'recovery/selection' if args.snapshot else None
     if snapshot:
         EV = snapshot / EV.relative_to(ROOT)
@@ -613,14 +678,23 @@ def main():
         targets = [DRAIN, *WORKERS]
     if args.continuation and args.group == 'agua':
         specs.extend(continuation_agua())
+    if args.linked:
+        # The reused CachedPending prerequisites have original compiler
+        # inputs in each of the three historical main builds.
+        specs.extend(special('main'))
+        archives = queue_archives()
     names = {name for name, _, _, _ in specs}
+    if args.linked:
+        names.update(k.split('/')[0] for k in archives)
+        names.add(LINKED)
     if args.group == 'agua':
         names.add('linux-x64artifact-v1')
         if args.continuation:
             names.add(DRIVER)
             targets.extend([DRIVER, *RETRIES, *SOURCES])
+    shared = {s[0] for s in special('main')} if args.linked or args.group == 'main' else set()
     if args.restore:
-        for name in names:
+        for name in names - shared:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
     with tempfile.TemporaryDirectory(prefix='origin-staging-', dir=BASE) as tmp:
         stage = Path(tmp)
@@ -640,14 +714,13 @@ def main():
             for name in SOURCES:
                 prefixes[name] = source_successes(stage, name)
             targets.append(return_origin(stage))
+        if args.linked:
+            prefixes[LINKED] = queue_inputs(stage, archives)
+            targets.extend([QUEUE, LINKED])
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
         verify_inputs(stage, targets, snapshot, prefixes)
         if args.restore:
-            for name in sorted(names):
-                destination = BASE / name
-                destination.mkdir(mode=0o700)
-                for child in (stage / name).iterdir():
-                    child.rename(destination / child.name)
+            install_origins(stage, names, shared)
     print('Restored' if args.restore else 'Trial passed', 'without proof acceptance.')
     print('Supporting directories may be partial. Only use the following explicit origins.')
     print('Check separately with rocq_incremental.py --check-origins --prefix',

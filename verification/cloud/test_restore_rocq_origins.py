@@ -17,6 +17,46 @@ class TestRestore(unittest.TestCase):
         self.stage = self.root / 'stage'
         self.stage.mkdir()
 
+    def shared_fixture(self):
+        self.base = self.root / 'base'
+        for folder in (self.base / 'shared', self.stage / 'shared', self.stage / 'other'):
+            folder.mkdir(parents=True)
+            (folder / 'proof').write_bytes(b'receipt')
+
+    def install(self):
+        with patch.object(r, 'BASE', self.base):
+            r.install_origins(self.stage, {'shared', 'other'}, {'shared'})
+
+    def test_shared_matches_no_overwrite(self):
+        self.shared_fixture()
+        existing = self.base / 'shared/proof'
+        inode = existing.stat().st_ino
+        self.install()
+        self.assertEqual(existing.stat().st_ino, inode)
+        self.assertEqual((self.base / 'other/proof').read_bytes(), b'receipt')
+
+    def test_shared_conflict_prevents_other_move(self):
+        self.shared_fixture()
+        (self.base / 'shared/proof').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'conflicting shared origin'):
+            self.install()
+        self.assertFalse((self.base / 'other').exists())
+
+    def test_shared_symlink_prevents_other_move(self):
+        self.shared_fixture()
+        proof = self.base / 'shared/proof'
+        proof.rename(proof.with_suffix('.old'))
+        proof.symlink_to('proof.old')
+        with self.assertRaisesRegex(ValueError, 'conflicting shared origin'):
+            self.install()
+        self.assertFalse((self.base / 'other').exists())
+
+    def test_other_destination_still_refused(self):
+        self.shared_fixture()
+        (self.base / 'other').mkdir()
+        with self.assertRaisesRegex(ValueError, 'destination exists'):
+            self.install()
+
     def archive(self, files):
         p = self.root / 'archive.tar.gz'
         with tarfile.open(p, mode='w:gz') as a:
@@ -114,6 +154,29 @@ class TestRestore(unittest.TestCase):
         with self.assertRaises((FileNotFoundError,ValueError)):
             r.verify_inputs(self.stage, ['retry'])
         self.assertFalse((self.stage/'retry/A.vo').exists())
+
+    def test_queue_catalog(self):
+        pins = r.queue_archives()
+        self.assertEqual(len(pins), 34)
+        names = {path.split('/')[0] for path in pins}
+        self.assertEqual(len(names), 17)
+        for name in names:
+            self.assertIn(name + '/new-compiler-outputs.tar.gz', pins)
+            self.assertEqual(sum(name + '/' + x in pins for x in ('build.tar.gz','build.retry.xz')), 1)
+        self.assertIn(r.QUEUE + '/build.retry.xz', pins)
+
+    def test_queue_catalog_tampering(self):
+        with patch.object(r, 'EV', self.root / 'evidence'):
+            (self.root / 'queue_origin_archives.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'different queue archive catalog'):
+                r.queue_archives()
+
+    def test_linked_order_cannot_be_replaced(self):
+        folder = self.stage / r.LINKED
+        folder.mkdir()
+        (folder / 'coqdep.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'conflicting coqdep index'):
+            r.driver_order(folder, expected=r.digest(b'{}'))
 
     def test_catalog_digest_and_paths(self):
         with patch.object(r, 'EV', Path(__file__).resolve().parent / 'evidence'):
