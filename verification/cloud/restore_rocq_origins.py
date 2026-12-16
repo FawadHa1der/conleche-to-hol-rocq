@@ -31,6 +31,20 @@ MORE_CATALOG = 'e27106d6a887599ba46e2b58cbbb768280c4f9c766d5510851e568ccc63a11c2
 DRIVER = 'agua-loaded-elf-driver-v4'
 LINKED = 'agua-elf-linked-queue-v2'
 LINKED_INDEX = 'c41bdc764945e1c36baac672ce7a8ec0e86071c66f32b63a721e3312254546ba'
+AUDIT_LINKED = 'agua-elf-linked-queue-v3'
+AUDIT_PARTIAL = 'agua-guards-and-map-v2'
+AUDIT_RETRY = 'agua-guards-and-map-v3'
+AUDIT_MIXED = 'agua-guards-and-map-v4'
+AUDIT_ORIGINS = (AUDIT_LINKED, AUDIT_MIXED)
+# Exact immediate compiler origins in their recorded selection order.
+AUDIT_PARENTS = {
+    AUDIT_LINKED: (LINKED,),
+    AUDIT_PARTIAL: (LINKED,),
+    AUDIT_RETRY: (LINKED, AUDIT_PARTIAL),
+    AUDIT_MIXED: (AUDIT_RETRY, AUDIT_LINKED),
+}
+AUDIT_CATALOG = 'ad8093734cd79481f2117f7342dd8dc8d46445819316b823fcf6e5b00129fca3'
+AUDIT_DELTA = 'f0247546686f62b0ca92f18431e0cd98fd94edb071b48c7bdb970fe9bf06d496'
 QUEUE = 'agua-pending-worker-v2'
 QUEUE_PINS = '274d07eb181ac9b130bbe4960048e7cc91a62c25e6a9bed064d801c54f298e5e'
 RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
@@ -528,6 +542,75 @@ def queue_archives():
     return json.loads(raw)
 
 
+def audit_archives():
+    """Pin the four build retries and four object archives without changing --linked."""
+    files = {}
+    for name in AUDIT_PARENTS:
+        directory = EV / name
+        files[name + '/build.retry.xz'] = json.loads((directory / 'archive.json').read_bytes())['archive_sha256']
+        output = 'new-compiler-outputs.tar.gz'
+        files[name + '/' + output] = (directory / (output + '.sha256')).read_text().split()[0]
+    check(digest(''.join(f'{k} {files[k]}\n' for k in sorted(files)).encode()) == AUDIT_CATALOG,
+          'different audit archive catalog')
+    return files
+
+
+def audit_compiles(stage, name, parents):
+    # retry.unpack already checks the diagnostic partition, command order,
+    # dependency pins and local receipts. Bind the external objects and copies.
+    folder = stage / name
+    identity = json.loads((folder / 'identity.json').read_bytes())
+    check(identity['origins'] == [{'path': str(BASE / p), 'identity_sha256': sha(stage / p / 'identity.json')}
+                                  for p in parents], 'different compiler origins: ' + name)
+    result = json.loads((folder / 'result.json').read_bytes())
+    new = set(result['compiled_modules'])
+    check(set(folder.rglob('*.vo')) == {folder / (n + '.vo') for n in new},
+          'different new compiler outputs: ' + name)
+    for module in new:
+        marker = driver_marker(folder, module)
+        check('receipt' in marker and marker['object_sha256'] == sha(folder / (module + '.vo')),
+              'changed new object: ' + module)
+    for module in result['reused_modules']:
+        marker = driver_marker(folder, module)
+        previous = Path(marker['origin_marker']['path']).parents[1].name
+        check(previous in parents, 'unexpected compiler parent: ' + module)
+        check_copy(stage, previous, module, marker)
+    if name in AUDIT_ORIGINS:
+        check(result['status'] == 'compiled_diagnostic_not_kernel_checked'
+              and not result['failed_modules'] and not result['blocked_modules']
+              and result['compile_only'] is True and result['recursive_kernel_checked'] is False
+              and result['proof_acceptance'] is False and result['full_port_complete'] is False,
+              'incomplete audit compiler origin: ' + name)
+
+
+def audit_selection(plans, selected):
+    entries, targets = {}, []
+    for plan in plans:
+        rows = plan['modules']
+        check(all(entries[n] == rows[n] for n in entries.keys() & rows.keys()),
+              'different shared audit entries')
+        entries.update(rows)
+        targets.extend(n for n in plan['targets'] if n not in targets)
+    check(entries == selected['modules'] and targets == selected['targets'],
+          'different audit selection')
+
+
+def audit_inputs(stage):
+    """Recover only the compiler origins for the combined recursive selection."""
+    from rocq_plan_delta import unpack as unpack_delta
+    rows = (EV / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+    request = (EV / 'agua-elf-print-request-v1/plan.json').read_bytes()
+    for name, parents in AUDIT_PARENTS.items():
+        delta_plan(stage / name, rows if name == AUDIT_LINKED else request)
+        audit_compiles(stage, name, parents)
+    raw = (EV / 'agua-linked-audit-v1/delta.json').read_bytes()
+    check(digest(raw) == AUDIT_DELTA, 'different audit plan delta')
+    plan, _ = unpack_delta(rows, json.loads(raw))
+    audit_selection([json.loads((stage / name / 'source-plan.json').read_bytes()) for name in AUDIT_ORIGINS],
+                    json.loads(plan))
+    print('Verified the 5,535-module compiler selection. No kernel result.', flush=True)
+
+
 def queue_inputs(stage, archives):
     """Read full and compact queue archives in one pass over the common base."""
     import rocq_diagnostic_archive as retry
@@ -688,9 +771,15 @@ def main():
                         help='include worker or Agua driver, source and sequential return origins')
     parser.add_argument('--linked', action='store_true',
                         help='also restore the worker queue and completed linked frontend batches')
+    parser.add_argument('--audit', action='store_true',
+                        help='include both compiler origins for the 5,535-module Agua audit, implying --linked')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
+    if args.audit:
+        if args.group != 'agua':
+            parser.error('--audit requires the agua group')
+        args.linked = True
     if args.linked:
         if args.group != 'agua':
             parser.error('--linked requires the agua group')
@@ -712,6 +801,9 @@ def main():
         # inputs in each of the three historical main builds.
         specs.extend(special('main'))
         archives = queue_archives()
+        if args.audit:
+            # Decode the compact base once for both the queue and the later diagnostics.
+            archives.update(audit_archives())
     names = {name for name, _, _, _ in specs}
     if args.linked:
         names.update(k.split('/')[0] for k in archives)
@@ -746,6 +838,9 @@ def main():
         if args.linked:
             prefixes[LINKED] = queue_inputs(stage, archives)
             targets.extend([QUEUE, LINKED])
+            if args.audit:
+                audit_inputs(stage)
+                targets.extend(AUDIT_ORIGINS)
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
         verify_inputs(stage, targets, snapshot, prefixes)
         if args.restore:

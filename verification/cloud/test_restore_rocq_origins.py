@@ -155,6 +155,162 @@ class TestRestore(unittest.TestCase):
             r.verify_inputs(self.stage, ['retry'])
         self.assertFalse((self.stage/'retry/A.vo').exists())
 
+    def test_audit_catalog_is_separate(self):
+        archives = r.audit_archives()
+        self.assertEqual(len(archives), 8)
+        self.assertTrue(set(archives).isdisjoint(r.queue_archives()))
+        for build in r.AUDIT_PARENTS:
+            for f in ('build.retry.xz', 'new-compiler-outputs.tar.gz'):
+                self.assertRegex(archives[build + '/' + f], '^[0-9a-f]{64}$')
+        self.assertEqual(r.sha(r.EV/'agua-linked-audit-v1/delta.json'), r.AUDIT_DELTA)
+
+    def test_audit_bad_archive_sidecar(self):
+        for name in r.AUDIT_PARENTS:
+            (self.root/name).mkdir()
+            (self.root/name/'archive.json').write_text(json.dumps({'archive_sha256':'0'*64}))
+            (self.root/name/'new-compiler-outputs.tar.gz.sha256').write_text('1'*64)
+        with patch.object(r, 'EV', self.root), self.assertRaisesRegex(ValueError, 'audit archive catalog'):
+            r.audit_archives()
+
+    def test_audit_main_rejected(self):
+        from contextlib import redirect_stderr
+        with patch('sys.argv', ['restore', 'main', '--audit']), redirect_stderr(io.StringIO()), \
+                self.assertRaises(SystemExit) as result:
+            r.main()
+        self.assertEqual(result.exception.code, 2)
+
+    def test_audit_is_optional_for_linked(self):
+        from contextlib import ExitStack, redirect_stdout
+        queue = {'queue/build.retry.xz': 'queue digest'}
+        extra = {n + '/build.retry.xz': 'pinned' for n in r.AUDIT_PARENTS}
+        for audit in (False, True):
+            with self.subTest(audit=audit), ExitStack() as context:
+                def staged(stage, archives):
+                    self.assertEqual(archives, queue | extra if audit else queue)
+                    for name in (r.DRIVER, r.LINKED, 'queue', 'linux-x64artifact-v1',
+                                 *(r.AUDIT_PARENTS if audit else ())):
+                        (stage/name).mkdir()
+                    return ['A']
+                context.enter_context(patch('sys.argv', ['restore', 'agua', '--audit' if audit else '--linked']))
+                context.enter_context(redirect_stdout(io.StringIO()))
+                context.enter_context(patch.multiple(r, BASE=self.root, RETRIES=[], SOURCES=[],
+                    standard=lambda group: [], special=lambda group: [], continuation_agua=lambda: [],
+                    x64_evidence=lambda stage: None, restore_batches=lambda stage: [],
+                    return_origin=lambda stage: 'return', queue_archives=lambda: queue.copy(), queue_inputs=staged))
+                catalog = context.enter_context(patch.object(r, 'audit_archives', return_value=extra))
+                inputs = context.enter_context(patch.object(r, 'audit_inputs'))
+                verify = context.enter_context(patch.object(r, 'verify_inputs'))
+                r.main()
+                self.assertEqual(catalog.call_count, int(audit))
+                self.assertEqual(inputs.call_count, int(audit))
+                targets = verify.call_args.args[1]
+                self.assertEqual(set(targets) & r.AUDIT_PARENTS.keys(), set(r.AUDIT_ORIGINS) if audit else set())
+                self.assertIn(r.LINKED, targets)
+
+    def test_audit_exact_source_union_and_order(self):
+        linked = dict(modules={'A':1, 'B':2}, targets=['B', 'A'])
+        mixed = dict(modules={'A':1, 'C':3}, targets=['A', 'C'])
+        union = dict(modules={'A':1, 'B':2, 'C':3}, targets=['B','A','C'])
+        r.audit_selection([linked, mixed], union)
+        for bad in [linked, mixed, dict(union, targets=['A','B','C']),
+                    dict(union, modules={'A':1,'B':2,'C':4})]:
+            with self.assertRaisesRegex(ValueError, 'audit selection'):
+                r.audit_selection([linked, mixed], bad)
+        with self.assertRaisesRegex(ValueError, 'shared audit entries'):
+            r.audit_selection([linked, dict(mixed, modules={'A':0, 'C':3})], union)
+
+    def audit_fixture(self):
+        parent = self.stage/r.LINKED
+        build = self.stage/r.AUDIT_LINKED
+        for folder in (parent, build):
+            (folder/'compiled').mkdir(parents=True)
+        (parent/'identity.json').write_bytes(b'original identity')
+        origin = dict(path=str(r.BASE/r.LINKED), identity_sha256=r.sha(parent/'identity.json'))
+        (build/'identity.json').write_text(json.dumps({'origins':[origin]}))
+        result = dict(status='compiled_diagnostic_not_kernel_checked', compiled_modules=['New'],
+                      reused_modules=['A'], failed_modules={}, blocked_modules={}, compile_only=True,
+                      recursive_kernel_checked=False, proof_acceptance=False, full_port_complete=False)
+        (build/'result.json').write_text(json.dumps(result))
+        ref = dict(receipt=str(r.BASE/r.LINKED/'evidence/run/receipt.json'), receipt_sha256='original')
+        marker = dict(module='A', source_sha256='source', object_sha256='object', dependencies={},
+                      proof_acceptance=False, full_port_complete=False)
+        previous = parent/'compiled/A.json'
+        previous.write_text(json.dumps(dict(marker,kind='compiled',**ref)))
+        copied = dict(marker, kind='reused_successful_linux_compile', original_compile_receipt=ref,
+                      origin_marker=dict(path=str(r.BASE/r.LINKED/'compiled/A.json'),sha256=r.sha(previous)))
+        (build/'compiled/A.json').write_text(json.dumps(copied))
+        (build/'New.vo').write_bytes(b'new')
+        direct = dict(marker, module='New', kind='compiled', object_sha256=r.sha(build/'New.vo'),
+                      receipt=str(r.BASE/build.name/'evidence/new/receipt.json'), receipt_sha256='new')
+        (build/'compiled/New.json').write_text(json.dumps(direct))
+        return parent, build
+
+    def test_audit_reused_origin_and_hash(self):
+        parent, build = self.audit_fixture()
+        r.audit_compiles(self.stage, build.name, [parent.name])
+        (parent/'compiled/A.json').write_text((parent/'compiled/A.json').read_text() + ' ')
+        with self.assertRaisesRegex(ValueError, 'different reused marker'):
+            r.audit_compiles(self.stage, build.name, [parent.name])
+        (parent/'identity.json').write_bytes(b'changed identity')
+        with self.assertRaisesRegex(ValueError, 'compiler origins'):
+            r.audit_compiles(self.stage, build.name, [parent.name])
+
+    def test_audit_missing_extra_or_modified_object(self):
+        parent, build = self.audit_fixture()
+        (build/'New.vo').write_bytes(b'wrong')
+        with self.assertRaisesRegex(ValueError, 'changed new object'):
+            r.audit_compiles(self.stage, build.name, [parent.name])
+        (build/'New.vo').rename(build/'Wrong.vo')
+        with self.assertRaisesRegex(ValueError, 'different new compiler outputs'):
+            r.audit_compiles(self.stage, build.name, [parent.name])
+
+    def test_audit_requires_successful_final_origins(self):
+        parent, build = self.audit_fixture()
+        result = json.loads((build/'result.json').read_bytes())
+        for update in [dict(status='failed'), dict(blocked_modules={'B':['A']}),
+                       dict(proof_acceptance=True), dict(recursive_kernel_checked=True)]:
+            (build/'result.json').write_text(json.dumps(result | update))
+            with self.assertRaisesRegex(ValueError, 'incomplete audit compiler origin'):
+                r.audit_compiles(self.stage, build.name, [parent.name])
+
+    def test_audit_routes_bases_and_checks_pinned_delta(self):
+        from contextlib import redirect_stdout
+        from types import SimpleNamespace
+        ev = self.root/'evidence'
+        for name, content in [('agua-elf-request-rows-v1', b'rows'),
+                              ('agua-elf-print-request-v1', b'print')]:
+            (ev/name).mkdir(parents=True)
+            (ev/name/'plan.json').write_bytes(content)
+        delta = ev/'agua-linked-audit-v1/delta.json'
+        delta.parent.mkdir()
+        delta.write_bytes(b'{}')
+        for name in r.AUDIT_PARENTS:
+            folder = self.stage/name
+            (ev/name).mkdir()
+            (ev/name/'delta.json').write_text(json.dumps(dict(build=name)))
+            folder.mkdir()
+            (folder/'source-plan.json').write_text(json.dumps(dict(modules={name:1}, targets=[name])))
+            (folder/'source-pins.json').write_bytes(b'{}')
+        def unpack(base, change):
+            name = change.get('build')
+            if name:
+                self.assertEqual(base, b'rows' if name == r.AUDIT_LINKED else b'print')
+                return (self.stage/name/'source-plan.json').read_bytes(), b'{}'
+            self.assertEqual(base, b'rows')
+            return json.dumps(dict(modules=dict.fromkeys(r.AUDIT_ORIGINS, 1),
+                                   targets=list(r.AUDIT_ORIGINS))).encode(), b'{}'
+        with patch.object(r, 'EV', ev), patch.object(r, 'AUDIT_DELTA', r.sha(delta)), \
+                patch.dict('sys.modules', rocq_plan_delta=SimpleNamespace(unpack=unpack)), \
+                patch.object(r, 'audit_compiles') as checked, redirect_stdout(io.StringIO()):
+            r.audit_inputs(self.stage)
+            self.assertEqual([c.args[1:] for c in checked.call_args_list], list(r.AUDIT_PARENTS.items()))
+            delta.write_bytes(b'{} ')
+            with self.assertRaisesRegex(ValueError, 'different audit plan delta'):
+                r.audit_inputs(self.stage)
+            (self.stage/r.AUDIT_PARTIAL/'source-pins.json').write_bytes(b'{} ')
+            with self.assertRaisesRegex(ValueError, 'pins differ'):
+                r.audit_inputs(self.stage)
+
     def test_queue_catalog(self):
         pins = r.queue_archives()
         self.assertEqual(len(pins), 34)

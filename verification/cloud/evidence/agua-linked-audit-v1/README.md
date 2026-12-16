@@ -27,3 +27,19 @@ This selection connects the prepared entry and print arguments to
 source rows and a typed queue. The mapping paths retain foreign service
 frames and the worker reduction still has semantic obligations.
 Even a successful kernel check would leave `full_port_complete=false`.
+
+## Recovering the compiler inputs
+
+On a clean machine with the pinned Linux tools and sources, try
+`python3 -B verification/cloud/restore_rocq_origins.py agua --audit`.
+It includes the linked queue, the earlier worker inputs and four later
+builds using one shared base decode. The two partial builds contribute
+only their successful compiler outputs. This option checks the exact
+combined plan. The smaller `--linked` option remains independent.
+
+The [89 tests](restore-tests.log) cover offline recovery, archives and
+plan deltas. The full disk trial for this new option remains pending.
+Do not use `--restore` over a live build. The instructions in the
+[linked recovery guide](../agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
+also apply here, with the final two compiler origins in linked-v3 and
+guard-v4 order. Restoring a compiler receipt grants no kernel credit.
