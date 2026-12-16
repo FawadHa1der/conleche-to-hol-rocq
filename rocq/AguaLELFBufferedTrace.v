@@ -121,7 +121,7 @@ Definition Finished value sp input pins target first tail count called final out
     drive readExecute 1 stop left = Some (resumed,left) /\
     drive readExecute m resumed left = Some (State result target,remaining) /\
     drive readExecute (count+(1+m)) first tail = Some (State result target,remaining) /\
-    regs result RSP = address (sp+392) /\
+    regs result RSP = AguaLPhysicalLayout.address (sp+392)%nat /\
     U (regs result RSP) = Z.of_nat sp + 392 /\
     dmem result = dmem (machine resumed) /\
     regs result RAX = W (statusOf l) /\
@@ -147,15 +147,15 @@ Proof.
   destruct (proj2 Finish stop Pre) as (resumed & Ret & Frame & EndRun).
   destruct (EndRun left) as (m & result & remaining & Limit & Pop & Back & Full &
     Status & Stack & Mem & Code).
-  assert (EndStack : regs result RSP = address (sp+392)).
-  { rewrite Stack, SP. unfold address. rewrite !W_add_W. apply (f_equal W). lia. }
+  assert (EndStack : regs result RSP = AguaLPhysicalLayout.address (sp+392)%nat).
+  { rewrite Stack, SP. unfold AguaLPhysicalLayout.address. rewrite !AguaLGenLea.W_add_W. apply (f_equal W). lia. }
   exists resumed,m,result,remaining.
   split; [exact Ret|]. split; [exact Frame|]. split; [exact Limit|].
   split; [exact Pop|]. split; [exact Back|]. split.
   - exact (drive_more _ _ _ _ _ _ _ _ _
       (drive_more _ _ _ _ _ _ _ _ _ Jump Body) Full).
   - split; [exact EndStack|]. split.
-    + rewrite EndStack, (@address_value (sp+392)%nat Top), Nat2Z.inj_add. reflexivity.
+    + rewrite EndStack, (@AguaLPhysicalLayout.address_value (sp+392)%nat Top), Nat2Z.inj_add. reflexivity.
     + split; [exact Mem|]. split; [exact Status|].
       exact (verdict _ _ _ _ _ _ _ _ _ _ _ RequestAt Agree Code).
 Qed.

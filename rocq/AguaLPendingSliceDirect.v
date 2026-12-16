@@ -67,7 +67,7 @@ Proof.
     right. unfold prelude,load. eexists. split; reflexivity.
 Qed.
 
-Local Opaque AguaCheckerSourceProgram W U add X64Words.eqb invoke exec ld64 bound set64.
+Local Opaque AguaCheckerSourceProgram W U add X64Words.eqb invoke exec ld64 set64.
 Lemma loaded k j s t :
   step P (exec P k) (load j) s = Ok (Normal,t) ->
   t = setLoc s j (poolTop (heap s)).

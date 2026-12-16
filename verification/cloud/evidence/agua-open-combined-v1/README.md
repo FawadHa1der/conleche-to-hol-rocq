@@ -22,3 +22,11 @@ This is a compiler diagnostic. Three new targets are proposed.
 These files are drafts until compilation and recursive checking.
 None closes the full source or machine correspondence.
 `full_port_complete=false`.
+
+**Three source errors.** [The closed run](verify.json) matched all 6,199
+prior compiles. SliceCursor compiled. SliceDirect could not unfold
+the opaque word bound, PinAnon projected a bit instead of the whole
+word and BufferedTrace resolved the address type instead of the layout
+function. PinSeven was blocked. The [independent check](check-origins.log)
+verified the 6,200 successful markers. The [second selection](../agua-open-combined-v2/README.md)
+addresses these three errors. No recursive check ran.

@@ -154,7 +154,9 @@ Proof.
   intros a _. split; [apply usual;reflexivity|].
   intros b _. split; [|intros;exact I].
   intros vs Args _ tail Equal. subst vs.
-  cbn [evalArgs evalE bind] in Args. injection Args as Bad _.
+  cbn [evalArgs evalE bind] in Args.
+  pose proof (f_equal (fun r => match r with Ok l => hd (W 0) l | Error _ => W 0 end)
+    Args) as Bad.
   exact (False_rect _ (one_ne_zero Bad)).
 Qed.
 

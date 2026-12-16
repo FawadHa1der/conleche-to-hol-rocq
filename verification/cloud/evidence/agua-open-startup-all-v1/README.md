@@ -22,3 +22,28 @@ The page-aligned x64 buffered path models the service returns. The
 serial setup, checker, and output steps still require their explicit
 premises. No Linux service implementation, final write, process exit
 or parallel execution is claimed.
+
+**All 6,199 compiles passed.** The [archive comparison](verify.json)
+matched 14,376 files and 247 commands. The
+[compiler origin check](check-origins.log) verified all 5,957 reuses
+and 242 new compiles, hashing 74,294 files. No failure, blocked
+module, timeout or missing marker remained. The
+[compiler outputs](new-compiler-outputs.tar.gz) contain only the new
+objects. The [retry archive](build.retry.xz) preserves the sources,
+marker lineage, controls and receipts relative to the
+[fixed base](../agua-pending-erec-suffix-v4/build.tar.gz).
+
+The [combined diagnostic](../agua-open-combined-v1/README.md) keeps
+this selection intact and adds five inputs. The new assumptions
+at the proof boundary include the actual installation updates,
+slice bounds and worker correspondence. No recursive audit credit
+is taken here. `full_port_complete=false`.
+
+The [timing review](timings.json) attributes 1,855.759 of 2,289.351
+compiler seconds to 249 assumption reports. Run
+`python3 -B verification/cloud/evidence/agua-open-startup-all-v1/measure.py`
+to rederive the timings and verify the [grouping proposal](grouped-reports.patch)
+from the archived command logs. In five files, 15 trailing reports can
+be grouped into five commands preserving every qualified name in order.
+`git apply --check` passed. The patch is unapplied to preserve this
+compiler origin and its dependents. No speedup is credited for the proposal.
