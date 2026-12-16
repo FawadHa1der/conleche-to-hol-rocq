@@ -39,7 +39,8 @@ Proof.
     "check_a" [W 0] (State (setGlobal (initialHeap checkerTable input pins) checkerMode (W 3))
       (localsInit []))) as [[vs t]|err] eqn:Run; cbn [bind] in Phase; [|discriminate].
   injection Phase as _ Heap. subst m.
-  exact (check_a abiFuelM _ _ _ (empty input pins (Source input pins)) Run).
+  exact (check_a abiFuelM (State (loaded input pins) (localsInit [])) vs t
+    (empty input pins (Source input pins)) Run).
 Qed.
 Lemma masked input pins f i o len :
   Source input pins f i o len -> U (poolIndex o) + U len <= 1099511627776.

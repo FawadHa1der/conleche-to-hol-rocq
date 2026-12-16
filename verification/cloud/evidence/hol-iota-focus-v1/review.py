@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path('/workspace/.proof-native/hol-120-next')
 CLOUD = HERE.parents[1]
-CASES = {"iota-a":"command_failed","iota-b":"resource_stopped","iota-c":"command_failed","iota-d":"command_failed"}
+CASES = {"iota-a":"command_failed","iota-b":"resource_stopped","iota-c":"command_failed","iota-d":"command_failed","iota-e":"command_failed"}
 
 
 def read(path):

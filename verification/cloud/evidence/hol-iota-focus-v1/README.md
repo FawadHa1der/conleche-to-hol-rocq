@@ -43,3 +43,9 @@ nine of row 120. Only the final index simulation at row 121 failed
 The [archive](trial-iota-d.tar.gz) includes the three candidates and
 the pinned lexer spacing from the extension. [Review](review.json)
 matched 565 successes, one failure and two blocked events in this run.
+
+The [fifth trial](iota-e.log) passed 22 of 24 exports. All row 121
+targets now passed. The typed simulation in row 122 reached a proof
+search depth limit and blocked the last export. The
+[archive](trial-iota-e.tar.gz) preserves the new index proof, its
+generator and the complete run. No HOL registration follows.
