@@ -96,6 +96,7 @@ Proof.
   - destruct (bind_ok Run) as [v [_ Err]]. discriminate Err.
 Qed.
 
+Local Transparent invoke.
 Theorem stable c k values s vs t :
   Covered c ->
   invoke P (exec P k) (intern c) values s = Ok (vs,t) ->

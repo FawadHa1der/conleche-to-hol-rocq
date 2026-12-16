@@ -122,6 +122,7 @@ Qed.
 Definition Sound k := forall cmd s r t, allowed cmd = true ->
   exec P k cmd s = Ok (r,t) -> Rows (heap s) (heap t).
 
+Local Transparent invoke.
 Lemma call k f args s vs t : Sound k -> walk f = true ->
   invoke P (exec P k) f args s = Ok (vs,t) -> Rows (heap s) (heap t).
 Proof.
@@ -131,6 +132,7 @@ Proof.
   exact (Step _ _ _ _ (closed _ checked _ _ Good Lookup) Body).
 Qed.
 
+Local Opaque invoke.
 Lemma next k : Sound k -> forall cmd s r t, allowed cmd = true ->
   step P (exec P k) cmd s = Ok (r,t) -> Rows (heap s) (heap t).
 Proof.
