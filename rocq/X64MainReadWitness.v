@@ -116,16 +116,18 @@ Proof.
     exists (filled sent []),(site b 1499878). split.
     + split; [reflexivity|]. split.
       * left. split; [reflexivity|]. rewrite app_nil_r. apply skipn_all.
-      * split; [lia|reflexivity].
-    + exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count ltac:(lia)).
+      * split; [exact (Z.lt_le_incl _ _ Size)|reflexivity].
+    + exact (sample_copy f b sp jobs desc cap ptr xs [] sent
+          Low Base Space Top File Req Dest Count (Z.lt_le_incl _ _ Size)).
   - apply Forall_cons_iff in Good as [Nonzero Valid]. cbn [List.concat Schedule]. split.
     + intros sent Req Dest Count Size.
       exists (filled sent ys),(site b 1499878). split.
       * split; [reflexivity|]. split.
         -- right. split; [exact Nonzero|]. exists (List.concat tail).
            rewrite skipn_app, skipn_all, Nat.sub_diag. reflexivity.
-        -- split; [lia|reflexivity].
-      * exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count ltac:(lia)).
+        -- split; [exact (Z.lt_le_incl _ _ Size)|reflexivity].
+      * exact (sample_copy f b sp jobs desc cap ptr xs ys sent
+          Low Base Space Top File Req Dest Count (Z.lt_le_incl _ _ Size)).
     + rewrite app_assoc. exact (IH (xs ++ ys) Valid).
 Qed.
 

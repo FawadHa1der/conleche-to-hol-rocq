@@ -15,6 +15,7 @@ from check_hol_stage3_delta import source_bindings
 import hol_cache_tactics
 import hol_comparison_tactics
 import hol_irrelevance_tactics
+import hol_projection_tactics
 import hol_whnf_tactics
 import hol_restore
 import hol_knot_wildcards as wildcards
@@ -29,6 +30,7 @@ CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
     Path(hol_comparison_tactics.__file__).resolve(): '0d5473782b0c91945194469b61dc4d3f3cf421d4b4495f819d0f143e4d0218a7',
     Path(hol_irrelevance_tactics.__file__).resolve(): 'b68e913dfa3071bca7a959b5a90f4be9ca31da7f58bb0ec1c667ecb54dfdeee6',
+    Path(hol_projection_tactics.__file__).resolve(): 'c942bf0626fbbdff0ec8e1f5ecb0fe849d662bda23907547994d7bedff8db773',
     Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
     Path(wildcards.__file__).resolve(): '570098a0e12bc9fb8ebb1c52002c68a74507df2ed38adeba2d43ba0f6b415221',
@@ -61,6 +63,7 @@ STAGED_TACTICS = {
     **hol_whnf_tactics.TACTICS,
     **hol_comparison_tactics.TACTICS,
     **hol_irrelevance_tactics.TACTICS,
+    **hol_projection_tactics.TACTICS,
 }
 
 

@@ -93,14 +93,16 @@ Proof.
       * right. split; [unfold Nonempty; cbn; lia|]. exists tail.
         rewrite Whole, skipn_app, skipn_all, Nat.sub_diag. reflexivity.
       * split; [exact Room|reflexivity].
-    + exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count Room).
+    + exact (sample_copy f b sp jobs desc cap ptr xs [x] sent
+        Low Base Space Top File Req Dest Count Room).
   - intros cap ptr sent (Req & Base & Space & Fit) Dest Count.
     assert (Room : amount [] < U (regs sent RDX)) by (change (0 < U (regs sent RDX)); lia).
     exists (filled sent []),(site b 1499878). split.
     + split; [reflexivity|]. split.
       * left. split; [reflexivity|]. apply skipn_all.
       * split; [exact (Z.lt_le_incl _ _ Room)|reflexivity].
-    + exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count ltac:(lia)).
+    + exact (sample_copy f b sp jobs desc cap ptr input [] sent
+        Low Base Space Top File Req Dest Count (Z.lt_le_incl _ _ Room)).
 Qed.
 
 Theorem sample_input f b sp jobs path desc cap ptr input sent bits :

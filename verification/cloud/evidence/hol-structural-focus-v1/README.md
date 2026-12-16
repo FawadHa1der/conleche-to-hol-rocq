@@ -41,3 +41,15 @@ exports, both command receipts and 1,660 distinct files. Runtime was
 21.05 seconds. The diagnostic is separate from the registered prefix,
 which ends at row 110. Use the extension revision specified for trial b.
 `full_port_complete=false`.
+
+## Combined replay staging
+
+The [four changes](../../hol_projection_tactics.py) reverse to the
+historical tactics. The fully spaced source matches both successful
+receipt inputs for trial c. The [52 tests](candidate-tests.log) check
+all six exports in order, the complete trace and the original
+quotations. The [preflight](candidate-preflight.json) preserves the
+56 rows, 320 exports, 154 declaration bindings and six witnesses.
+Repeat trial c's receipt inspection with commit
+`acf99a24fdfdfedfaa9c8f93fc5aeda35b080605` and the original inputs.
+`full_port_complete=false`.
