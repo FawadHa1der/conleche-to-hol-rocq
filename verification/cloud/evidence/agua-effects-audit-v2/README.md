@@ -24,3 +24,19 @@ The [checkpoints](progress/index.jsonl) contain only newly appended
 data. Run `python3 -B progress/check.py` in this directory to verify
 all saved prefixes. These are progress records and carry no kernel
 credit. `full_port_complete=false`.
+
+## Recovered running processes
+
+The [tool session](session-lost.json) was lost after launch. The
+[original driver and kernel](surviving-processes.json) both survived
+and the kernel remained a child of the driver. The [observation](orphan.py)
+checks the actual processes, Linux start ticks, executables, commands,
+working directories, stdout files and first kernel sample against
+the pinned request. It neither resumes nor restarts the proof.
+
+The [recovery review](check_orphan.py) requires a second observation
+of that same driver's retained Linux exit status, its final output,
+the result and kernel receipt. The normal [finish review](inspect-finish.py)
+still checks the command, inputs, samples, visits and assumption report.
+A live observation gives no proof credit. There is no terminal tool
+return for the original session.
