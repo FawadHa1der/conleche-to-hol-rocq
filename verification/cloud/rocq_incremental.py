@@ -58,7 +58,16 @@ ORDERED_TARGETS = (
     'X64MainReadChain', 'AguaLPendingSourceStep', 'AguaLPendingBlockPairing',
 ) + LINKED_TARGETS
 ORDERED_CLOSURE_SHA256 = '5329a6d0e3c0ae30fc7aa765de09955ccd76eed5735e6f454e99001b621e5757'
-TRACED_PROFILES = ('agua-verdict', 'agua-return', 'agua-linked', 'agua-ordered')
+# Recursive audit of the open-scratch migration, pin sites and buffered trace.
+COMBINED_TARGETS = ORDERED_TARGETS + (
+    'AguaLPendingWorkerReturn', 'AguaLPendingGraphAssumptions', 'AguaLPendingPinNamesLevels',
+    'AguaLPendingGraphFold', 'AguaLPendingGraphCompact', 'AguaLPendingIwAssumptions',
+    'AguaLELFBufferedAssumptions', 'AguaLELFBufferedOutput', 'AguaLPendingSliceOwners',
+    'AguaLELFOpenCheck', 'AguaLELFBufferedSource',
+    'AguaLPendingPinSeven', 'AguaLPendingSliceDirect', 'AguaLELFBufferedTrace',
+)
+COMBINED_CLOSURE_SHA256 = 'cedfc95147fb28dbe9cce7aab535dcdc8661e42bd16b9f8c44781eb430d071ec'
+TRACED_PROFILES = ('agua-verdict', 'agua-return', 'agua-linked', 'agua-ordered', 'agua-open-combined')
 # The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
 # evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
 # independently of any changes to the source-level verdict proofs above it.
@@ -91,7 +100,7 @@ def policies(profile, name=None, digest=None):
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
     if profile == 'agua-elf':
         return fresh.runner_policy(10800, 8 * GIB)
-    if profile in ('agua-linked', 'agua-ordered'):
+    if profile in ('agua-linked', 'agua-ordered', 'agua-open-combined'):
         return fresh.runner_policy(21600, 14 * GIB)
     if profile in TRACED_PROFILES:
         return fresh.runner_policy(14400, 10 * GIB)
@@ -154,6 +163,10 @@ def elf_closure_digest(entries):
 def validate_profile(profile, entries, targets):
     if profile == 'agua-elf':
         need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
+    elif profile == 'agua-open-combined':
+        need(tuple(targets) == COMBINED_TARGETS, 'agua-open-combined requires the reviewed combined targets in order')
+        need(closure_digest(entries, targets) == COMBINED_CLOSURE_SHA256,
+             'reviewed combined dependency closure changed')
     elif profile == 'agua-ordered':
         need(tuple(targets) == ORDERED_TARGETS, 'agua-ordered requires the reviewed ordered targets in order')
         need(closure_digest(entries, targets) == ORDERED_CLOSURE_SHA256,

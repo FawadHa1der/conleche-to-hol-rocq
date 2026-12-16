@@ -21,3 +21,11 @@ parent identities and compiler markers in a temporary directory. It
 does not publish files or run a proof program. The full recovery also
 requires the earlier receipt inputs. No kernel credit is granted by
 either reconstruction. `full_port_complete=false`.
+
+The [focused trial](trial-new.log) passed on the actual 23 parts.
+The private reconstruction verified all twelve parent lists, plans,
+new outputs and the 163 selected startup compiles against existing
+external identities and markers. Run
+`python3 -B -u verification/cloud/evidence/agua-startup-recovery-v1/trial-new.py`
+to repeat it with these parents available. Earlier archives were
+not extracted in this trial.

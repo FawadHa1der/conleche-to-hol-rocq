@@ -779,6 +779,88 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(inc.resource_contract('agua-ordered')['compile']['recursive_kernel_policy'],
                          inc.fresh.runner_policy(21600, 14 * inc.GIB))
 
+    def test_combined_selection_is_pinned(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+
+        def selection(name):
+            raw, pins = unpack(base, json.loads((evidence / name / 'delta.json').read_bytes()))
+            return inc.validate_plan(json.loads(raw), json.loads(pins))
+
+        _, ordered, prefix = selection('agua-ordered-audit-v1')
+        _, startup, _ = selection('agua-loaded-startup-v12')
+        _, read, _ = selection('x64-main-read-local-v4')
+        _, previous, roots = selection('agua-open-startup-all-v1')
+        order, entries, targets = selection('agua-open-combined-v2')
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (6204, 71, 81157))
+        self.assertEqual(targets[:57], prefix)
+        self.assertEqual(tuple(targets), inc.COMBINED_TARGETS)
+        self.assertEqual(targets[:68], roots)
+        self.assertEqual(targets[68:], ['AguaLPendingPinSeven', 'AguaLPendingSliceDirect',
+                                        'AguaLELFBufferedTrace'])
+        self.assertLessEqual(previous.keys(), entries.keys())
+        self.assertEqual(entries.keys() - previous.keys(),
+                         {'AguaLPendingPinAnon', 'AguaLPendingPinSeven', 'AguaLPendingSliceCursor',
+                          'AguaLPendingSliceDirect', 'AguaLELFBufferedTrace'})
+        self.assertEqual(sum(entries[n] != v for n, v in previous.items()), 0)
+        self.assertEqual(inc.closure_digest(previous, roots),
+                         '95439615111e1cdbfb61e7ea33255d204d7ca4153903aed68ac025230a24ff48')
+        self.assertLessEqual(startup.keys() | ordered.keys(), entries.keys())
+        self.assertEqual(len(entries.keys() - ordered.keys()), 202)
+        self.assertEqual(sum(entries[n] != v for n, v in ordered.items()), 53)
+        self.assertEqual({n: entries[n] for n in read}, read)
+        self.assertEqual(inc.closure_digest(entries, inc.RETURN_TARGETS), inc.RETURN_CLOSURE_SHA256)
+        self.assertEqual(inc.elf_closure_digest(entries), inc.ELF_CLOSURE_SHA256)
+        inc.validate_profile('agua-open-combined', entries, targets)
+        for bad in (prefix, roots, targets[:-1], targets + targets[:1], targets[::-1],
+                    targets[:57] + targets[57:][::-1], targets[:68] + targets[68:][::-1]):
+            with self.assertRaisesRegex(RuntimeError, 'combined targets'):
+                inc.validate_profile('agua-open-combined', entries, bad)
+        for name, change in [('AguaLELFBufferedTrace', {'imports': []}),
+                             ('AguaLPendingPinSeven', {'sha256': '0' * 64}),
+                             ('AguaLPendingPinAnon', {'imports': []}),
+                             ('AguaLPendingSliceDirect', {'imports': []}),
+                             ('AguaLPendingSliceCursor', {'sha256': '0' * 64}),
+                             ('AguaLELFBufferedSource', {'imports': []}),
+                             ('AguaLPendingGraphTargets', {'sha256': '0' * 64}),
+                             ('AguaLPendingReadbackGrowth', {'imports': []}),
+                             ('AguaLPendingSliceOwners', {'sha256': '0' * 64}),
+                             ('AguaLPendingPinNamesLevels', {'imports': []}),
+                             ('AguaLELFOrderedCheck', {'sha256': ordered['AguaLELFOrderedCheck']['sha256']}),
+                             ('X64MainReadEOF', {'imports': []}),
+                             ('AguaLELFChecker', {'sha256': '0' * 64})]:
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'combined dependency'):
+                inc.validate_profile('agua-open-combined', changed, targets)
+
+    def test_combined_checks_retain_full_kernel_guards(self):
+        kernel = inc.fresh.runner_policy(21600, 14 * inc.GIB)
+        self.assertEqual(inc.policies('agua-open-combined'), inc.policies('agua-ordered'))
+        self.assertEqual(inc.policies('agua-open-combined', 'B', '0' * 64), inc.policies('agua', 'B', '0' * 64))
+        self.assertEqual(kernel['reserve_bytes'], 7 * inc.GIB)
+        self.assertEqual(kernel['sampling_seconds'], 0.1)
+        digest = inc.closure_digest(self.plan['modules'], self.plan['targets'])
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        with patch.object(inc, 'COMBINED_TARGETS', ('B',)), patch.object(inc, 'COMBINED_CLOSURE_SHA256', digest):
+            result, calls = self.fixture_build(profile='agua-open-combined', kernel_log=log)
+            with self.assertRaisesRegex(RuntimeError, 'assumption category'):
+                self.fixture_build(profile='agua-open-combined', build_name='unsafe',
+                                   kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        commands = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(commands, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche', 'ConLeche.B']])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        self.assertFalse(json.loads((self.root / 'unsafe/result.json').read_bytes())['recursive_kernel_checked'])
+        self.assertEqual(json.loads(Path(result['kernel_receipt']['receipt']).read_bytes())['policy'], kernel)
+        contract = json.loads((self.root / 'build/identity.json').read_bytes())['resource_contract']
+        self.assertEqual(contract['kernel'], kernel)
+        self.assertEqual(contract['compile']['recursive_kernel_policy'], kernel)
+        self.assertEqual(contract['compile']['schema'], 'rocq_incremental_agua_open_combined_profile_v1')
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_seconds'], 21600)
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_rss_gib'], 14)
+
     def verdict_fixture(self, log):
         self.add_elf_target()
         for name in sorted(inc.VERDICT_TARGETS):

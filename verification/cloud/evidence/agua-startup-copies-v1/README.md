@@ -29,3 +29,20 @@ The [117 tests](tests.log) include interrupted writes, damaged cached
 objects, link rejection, protected inputs and repeated restoration. No
 compilation or kernel check is performed by this tool.
 `full_port_complete=false`.
+
+On this Cloud instance the [save](save.log) and the two passes of
+[compaction](compact.log) matched 36,201 eligible copies, 3,809 distinct
+objects and 2,450,899,877 uncompressed bytes. The local recovery store
+occupies 149 MiB. Free disk increased from 1.9 GiB after saving to
+4.2 GiB after compaction. The [compressed index](index.json.gz) matches
+the live cache index. The original source and evidence archives remain
+available for independent recovery on a new instance.
+
+To restore the copies on this instance run
+
+```sh
+python3 -B verification/cloud/rocq_startup_copies.py restore --index-sha256 f418d98ebeeafe039f2153a6b59e0b1eb29014e394c4cde5cd97459eb37d6378
+```
+
+The live cache passed the complete preflight and post-compaction object
+inventory checks. The restore command has only been run on test fixtures.
