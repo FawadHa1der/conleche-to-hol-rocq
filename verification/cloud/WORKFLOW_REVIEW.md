@@ -299,6 +299,11 @@ commands and 23 seconds between commands. The original command
 receipts remain required. Removing a second hash check would save
 little time and lose an opportunity to catch a changed file.
 
+For routine retry comparisons, run `rocq_diagnostic_archive.py` with
+`verify` and `--compare` to check decoded data against the live build.
+Keep full restoration tests for recovery changes. The first 17 temporary
+test extractions occupied about 1.4 GiB. Their file contents and modes
+matched the retained builds before the temporary copies were removed.
 Use the prefix check for each new batch. The [full recovery trial](evidence/agua-elf-linked-queue-v2/trial-shared.log)
 also rehearses the historical dependency chains and temporarily used
 about 8 GiB of disk and 9 GiB of cgroup headroom. Reserve that trial
