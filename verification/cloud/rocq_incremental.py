@@ -172,6 +172,26 @@ def validate_profile(profile, entries, targets):
         need(elf_closure_digest(entries) == ELF_CLOSURE_SHA256, 'reviewed ELF dependency closure changed')
 
 
+def _direct_origin_path(raw):
+    """Confirm an unchanged absolute spelling with one Linux path walk.
+
+    No prefix cache. Even a previously checked parent may have become a
+    symlink. Only trust an exact match, never substitute a descriptor's
+    target for a receipt path. Aliases and unavailable procfs go through
+    the original strict resolver. Content hashes are checked separately.
+    """
+    if not hasattr(os, 'O_PATH') or raw.endswith(' (deleted)'):
+        return False
+    try:
+        fd = os.open(raw, os.O_PATH)
+        try:
+            return os.readlink(f'/proc/self/fd/{fd}') == raw
+        finally:
+            os.close(fd)
+    except OSError:
+        return False
+
+
 class Origins:
     """Read only exact compiler lineage; do not replay historical audit graphs."""
     def __init__(self, directories, tool_hashes, library_hashes, runtime):
@@ -191,7 +211,7 @@ class Origins:
         if not os.path.isabs(raw):
             raw = os.path.join(os.getcwd(), raw)
         if raw not in self._resolved:
-            self._resolved[raw] = Path(raw).resolve(strict=True)
+            self._resolved[raw] = Path(raw) if _direct_origin_path(raw) else Path(raw).resolve(strict=True)
         return self._resolved[raw]
 
     def hash(self, path, expected=None):
@@ -250,8 +270,10 @@ class Origins:
                         **identity['helper_snapshots']}
             need(all(receipt['inputs'].get(path) == digest for path, digest in controls.items()),
                  'original compiler controls absent or changed')
-        dependencies = {str(cwd / (dep + '.vo')) for dep in entry['imports']}
-        need({p for p in receipt['inputs'] if p.endswith('.vo')} == dependencies,
+        # Join once per predecessor. The exact same key must be present
+        # in the receipt and supply the object hash to the caller.
+        dependencies = {dep: str(cwd / (dep + '.vo')) for dep in entry['imports']}
+        need({p for p in receipt['inputs'] if p.endswith('.vo')} == set(dependencies.values()),
              'original compiler dependency object set differs')
         need(all(receipt[k] is False for k in FLAGS), 'compiler receipt claims acceptance')
         for path, digest in receipt['inputs'].items():
@@ -260,7 +282,7 @@ class Origins:
         for filename, digest in receipt['evidence_files'].items():
             need(Path(filename).name == filename, 'non-local receipt evidence')
             self.hash(Path(reference['receipt']).parent / filename, digest)
-        return {dep: receipt['inputs'][str(cwd / (dep + '.vo'))] for dep in entry['imports']}
+        return {dep: receipt['inputs'][path] for dep, path in dependencies.items()}
 
     def module(self, directory, name):
         key = (directory, name)
@@ -314,6 +336,8 @@ class Origins:
 
     def recheck(self):
         for raw, canonical in self._resolved.items():
+            if raw == str(canonical) and _direct_origin_path(raw):
+                continue
             if os.path.realpath(raw, strict=True) != str(canonical):
                 raise RuntimeError('origin path changed during use: ' + raw)
         for path, digest in self.hashes.items():

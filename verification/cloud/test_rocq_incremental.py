@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -101,6 +102,66 @@ class IncrementalTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'metadata changed while reading'):
             origins.doc(path)
         self.assertNotIn(path, origins.documents)
+
+    @unittest.skipUnless(hasattr(os, 'O_PATH') and Path('/proc/self/fd').is_dir(), 'Linux procfs')
+    def test_direct_origin_path_and_fallback_close_fds(self):
+        obj = str((self.origin / 'A.vo').resolve(strict=True))
+        before = set(os.listdir('/proc/self/fd'))
+        for _ in range(8):
+            self.assertTrue(inc._direct_origin_path(obj))
+        with patch.object(inc.os, 'readlink', side_effect=PermissionError('procfs unavailable')):
+            self.assertFalse(inc._direct_origin_path(obj))
+            origins = self.origins()
+            self.assertIsNotNone(origins.module(self.origin, 'B'))
+            origins.recheck()
+        self.assertEqual(set(os.listdir('/proc/self/fd')), before)
+
+    def test_origin_redirect_and_same_path_replacement(self):
+        origins = self.origins()
+        self.assertIsNotNone(origins.module(self.origin, 'B'))
+        obj = self.origin / 'A.vo'
+        copy = self.root / 'copy.vo'
+        obj.rename(copy)
+        obj.symlink_to(copy)
+        with self.assertRaisesRegex(RuntimeError, 'origin path changed during use'):
+            origins.recheck()
+        obj.unlink()
+        obj.write_bytes(b'different object under original spelling')
+        with self.assertRaisesRegex(RuntimeError, 'origin changed during use'):
+            origins.recheck()
+
+    def test_lexical_dotdot_through_symlink_is_not_normalized_away(self):
+        origins = self.origins()
+        nested = self.origin / 'nested'
+        nested.mkdir()
+        link = self.root / 'link'
+        link.symlink_to(nested, target_is_directory=True)
+        spelling = str(link / '..' / 'A.vo')
+        self.assertEqual(origins.hash(spelling), inc.sha(self.origin / 'A.vo'))
+        self.assertFalse(inc._direct_origin_path(spelling))
+        origins.recheck()
+        other = self.root / 'other'
+        (other / 'nested').mkdir(parents=True)
+        shutil.copyfile(self.origin / 'A.vo', other / 'A.vo')
+        link.unlink()
+        link.symlink_to(other / 'nested', target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, 'origin path changed during use'):
+            origins.recheck()
+
+    def test_stale_descriptor_or_changed_command_log_fails_closed(self):
+        obj = self.origin / 'A.vo'
+        origins = self.origins()
+        self.assertIsNotNone(origins.module(self.origin, 'B'))
+        (self.origin / 'evidence/B/command.log').write_bytes(b'replaced compiler log')
+        with self.assertRaisesRegex(RuntimeError, 'origin changed during use'):
+            origins.recheck()
+        with self.assertRaisesRegex(RuntimeError, 'changed origin input'):
+            self.origins().module(self.origin, 'B')
+        with obj.open('rb'):
+            obj.unlink()
+            self.assertFalse(inc._direct_origin_path(str(obj)))
+            with self.assertRaises(FileNotFoundError):
+                origins.recheck()
 
     def test_disappeared_file_rejected_even_after_recheck(self):
         origins = self.origins()
