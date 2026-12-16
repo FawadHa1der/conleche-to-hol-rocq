@@ -32,7 +32,17 @@ Definition CompareFrame b sent stop p :=
   regs stop RBP = regs sent RBP /\
   regs stop R14 = regs sent R14 /\ regs stop R15 = regs sent R15.
 
-Local Opaque W U add sub testExecute.
+Local Opaque W U add sub testExecute load store.
+
+(** Avoid unifying the complete CALL data with the state before the MOV
+    when comparing two projections at R15. *)
+Lemma parse_r15 b d bits :
+  regs (parseCall b d bits) R15 = regs (digits d) R15.
+Proof.
+  unfold parseCall. rewrite call_register by discriminate.
+  unfold parseArgs, narrowResult. cbn [regs setReg setFlags].
+  rewrite !putReg_other by discriminate. reflexivity.
+Qed.
 
 (** Reusable for other services with an arbitrary return PC. *)
 Lemma popped f b sent stop p target bits :
@@ -123,7 +133,9 @@ Proof.
     split; [exact (X64MainMoves.drive_more testExecute 4 5 _ _ _ _ _ _ Run Parse)|].
     split; [exact Digits|]. split; [reflexivity|]. split; [reflexivity|].
     split; [reflexivity|]. split; [exact Push|]. split; [exact Count|].
-    split; [exact Argv|]. split; [exact Digits|]. split; [apply call_return_word|].
+    split; [exact Argv|].
+    split; [exact (eq_trans (parse_r15 b next (skip (skip bits))) Digits)|].
+    split; [exact (@call_return_word (parseArgs next (skip (skip bits))) (site b 1498336))|].
     split; [exact Mem|].
     change (ImageAt f b (dmem (parseCall b next (skip (skip bits))))).
     rewrite Mem, Slot. exact (keep_store f b _ sp _ Low Above Fit Loaded).

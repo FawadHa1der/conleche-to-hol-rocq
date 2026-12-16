@@ -29,7 +29,7 @@ Proof. decide equality; first [apply handles|apply headers|decide equality]. Qed
 Definition Reads m g group :=
   decVG (erecP m) (Z.to_nat (U g)) = Some group.
 
-Local Lemma reads_dec m g group : Reads m g group \/ ~ Reads m g group.
+Lemma reads_dec m g group : Reads m g group \/ ~ Reads m g group.
 Proof.
   unfold Reads. destruct (decVG (erecP m) (Z.to_nat (U g))) as [x|].
   - destruct (groups x group) as [->|Ne].

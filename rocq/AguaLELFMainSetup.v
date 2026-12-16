@@ -39,6 +39,32 @@ Proof.
   - intros i b At. rewrite offset_add. exact (Second (Datatypes.S i) b At).
 Qed.
 
+(** Keep the memory conversion abstract over the image and addresses.
+    Unfolding the concrete linked file here evaluates the whole image. *)
+Lemma job_frame f text bias value base size ip sp input mode rs old :
+  CheckerFile f text ->
+  2642696 + bias <= Z.of_nat base -> (base + size <= ip)%nat ->
+  (ip + List.length input + 24 <= sp)%nat ->
+  Z.of_nat (sp+392) < wordModulus ->
+  BytesAt (dmem (caller f bias value base size ip sp input mode rs old))
+    (address (sp+336)) (savedWords rs).
+Proof.
+  intros FileOK Above Region Room Top i b At.
+  assert (Bound : (i < List.length (savedWords rs))%nat).
+  { apply nth_error_Some. rewrite At. discriminate. }
+  rewrite saved_size in Bound. rewrite address_offset.
+  change (dmem (prior f bias value base size ip sp input
+    (withFrame base size sp mode rs old)) (address (sp+336+i)) = Some b).
+  rewrite (external_byte f text bias value base size ip sp
+    input (withFrame base size sp mode rs old) _ FileOK) by lia.
+  rewrite buffer_outside by lia. unfold blank. rewrite address_value by lia.
+  rewrite Nat2Z.id. cbv zeta.
+  rewrite (proj2 (Nat.ltb_ge (sp+336+i) (base+size)) ltac:(lia)),
+    (proj2 (Nat.ltb_ge (sp+336+i) (sp+8)) ltac:(lia)).
+  rewrite !Bool.andb_false_r. cbn [orb dmem withFrame framed setMem].
+  apply buffer_byte; [lia|exact At].
+Qed.
+
 (** Expose the saved byte image at the first job-count instruction.
     This is before the CALL that stores the checker's own return PC. *)
 Lemma job_saves f value input mode rs d target :
@@ -48,8 +74,6 @@ Lemma job_saves f value input mode rs d target :
 Proof.
   intro Space. destruct (linked_image (octet f)) as [[Guard _] _].
   pose proof (checker_slices_at _ _ Guard) as FileOK.
-  set (img := linked (octet f)) in *.
-  set (old := place stackPointer target d).
   assert (Above : 2642696 + 4194304 <= Z.of_nat heapBase) by (rewrite heap_address; lia).
   assert (Top : Z.of_nat (stackPointer+392) < wordModulus).
   { rewrite Nat2Z.inj_add,stack_address. unfold wordModulus. lia. }
@@ -57,20 +81,8 @@ Proof.
   { apply Nat2Z.inj_le. unfold inputBase.
     rewrite !Nat2Z.inj_add,heap_address,allocation_size,stack_address. lia. }
   assert (Region : (heapBase + heapSize <= inputBase)%nat) by exact (Nat.le_refl _).
-  intros i b At.
-  assert (Bound : (i < List.length (savedWords rs))%nat).
-  { apply nth_error_Some. rewrite At. discriminate. }
-  rewrite saved_size in Bound. rewrite address_offset.
-  change (dmem (prior img 4194304 value heapBase heapSize inputBase stackPointer input
-    (withFrame heapBase heapSize stackPointer mode rs old)) (address (stackPointer+336+i)) = Some b).
-  rewrite (external_byte img checkerText 4194304 value heapBase heapSize inputBase stackPointer
-    input (withFrame heapBase heapSize stackPointer mode rs old) _ FileOK) by lia.
-  rewrite buffer_outside by lia. unfold blank. rewrite address_value by lia.
-  rewrite Nat2Z.id. cbv zeta.
-  rewrite (proj2 (Nat.ltb_ge (stackPointer+336+i) (heapBase+heapSize)) ltac:(lia)),
-    (proj2 (Nat.ltb_ge (stackPointer+336+i) (stackPointer+8)) ltac:(lia)).
-  rewrite !Bool.andb_false_r. cbn [orb dmem withFrame framed setMem].
-  apply buffer_byte; [lia|exact At].
+  unfold startData.
+  exact (job_frame _ checkerText _ _ _ _ _ _ _ _ _ _ FileOK Above Region Room Top).
 Qed.
 
 Lemma replace_vector f value input mode rs rs' seed target :
