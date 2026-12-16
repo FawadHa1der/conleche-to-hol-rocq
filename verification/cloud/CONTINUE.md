@@ -59,8 +59,13 @@ and [the return scope](evidence/agua-pin-calls-v3/README.md). The service
 replies are modeled. Pin updates now require the child handles of three
 level constructors, and the slice proofs leave twenty cursor writers
 and two arithmetic return pairs. Installation effects and worker-call
-simulation are still needed. These compiler successes await recursive
-checking. For the older failed compiles see the [second reversible
+simulation are still needed. The [joint 75-target audit](evidence/agua-boot-audit-v1/README.md)
+includes all 6,204 modules from the stopped request, the concrete
+return trace and the corrected pin and boot proofs. Inspect the terminal
+result before starting another check. Compiler successes and saved
+progress alone do not constitute a recursive result.
+
+For the older failed compiles see the [second reversible
 cache](evidence/agua-branch-copies-v1/README.md) before checking
 intermediate object paths.
 

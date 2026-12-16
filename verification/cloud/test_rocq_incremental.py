@@ -861,6 +861,81 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(contract['compile']['fixed_arguments']['audit_seconds'], 21600)
         self.assertEqual(contract['compile']['fixed_arguments']['audit_rss_gib'], 14)
 
+    def test_boot_profile_selects_only_the_checked_return_branch(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+
+        def selection(name):
+            raw, pins = unpack(base, json.loads((evidence / name / 'delta.json').read_bytes()))
+            return inc.validate_plan(json.loads(raw), json.loads(pins))
+
+        _, combined, prefix = selection('agua-open-combined-v2')
+        _, pin, pins = selection('agua-pin-calls-v4')
+        _, concrete, roots = selection('agua-concrete-return-v1')
+        order, entries, targets = selection('agua-boot-audit-v1')
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (6237, 75, 82113))
+        self.assertEqual(roots, ['AguaLELFConcreteTrace', 'AguaLPendingSliceApply'])
+        self.assertEqual(pins, ['AguaLELFChildSource', 'AguaLELFBootTrace', 'AguaLPendingSliceSingle'])
+        self.assertEqual(targets, prefix + roots[:1] + pins)
+        self.assertEqual(tuple(targets), inc.BOOT_TARGETS)
+        self.assertEqual(entries['AguaLELFChildSource']['sha256'], '074a0169488d0de8d7fe6fd163eef8085256a84db5b1710fcc0a9d50478356f9')
+        trace = inc.closure(concrete, roots[:1])
+        self.assertEqual((len(combined), len(pin), len(trace)), (6204, 6210, 6179))
+        self.assertEqual(len(pin.keys() - combined.keys()), 31)
+        self.assertEqual(trace - pin.keys() - combined.keys(),
+                         {'AguaLELFConcreteSource', 'AguaLELFConcreteTrace'})
+        self.assertEqual(entries.keys(), combined.keys() | pin.keys() | trace)
+        for subset in (combined, pin, {m: concrete[m] for m in trace}):
+            self.assertTrue(all(entries[m] == v for m, v in subset.items()))
+        old = 'AguaLPendingSliceReturns'
+        self.assertNotIn(old, trace)
+        self.assertNotEqual(concrete[old], pin[old])
+        inc.validate_profile('agua-open-combined', combined, prefix)
+        inc.validate_profile('agua-boot', entries, targets)
+        for bad in (prefix, targets[:-1], targets + targets[:1], targets[::-1], prefix + pins + roots[:1],
+                    prefix + roots + pins):
+            with self.assertRaisesRegex(RuntimeError, 'boot targets'):
+                inc.validate_profile('agua-boot', entries, bad)
+        for name, change in [(old, concrete[old]), ('AguaLELFConcreteSource', {'sha256': '0' * 64}),
+                             ('AguaLELFConcreteTrace', {'imports': []}),
+                             ('AguaLELFChildSource', {'imports': []}),
+                             ('AguaLELFBootTrace', {'sha256': '0' * 64}),
+                             ('AguaLPendingSliceSingle', {'imports': []}),
+                             ('AguaLPendingPinNumber', {'sha256': '0' * 64}),
+                             ('X64MainBootFrame', {'imports': []}),
+                             ('AguaLELFChecker', {'sha256': '0' * 64})]:
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'boot dependency'):
+                inc.validate_profile('agua-boot', changed, targets)
+
+    def test_boot_checks_retain_full_kernel_guards(self):
+        kernel = inc.fresh.runner_policy(21600, 14 * inc.GIB)
+        self.assertEqual(inc.policies('agua-boot'), inc.policies('agua-ordered'))
+        self.assertEqual(inc.policies('agua-boot', 'B', '0' * 64), inc.policies('agua', 'B', '0' * 64))
+        self.assertEqual(kernel['reserve_bytes'], 7 * inc.GIB)
+        self.assertEqual(kernel['sampling_seconds'], 0.1)
+        digest = inc.closure_digest(self.plan['modules'], self.plan['targets'])
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        with patch.object(inc, 'BOOT_TARGETS', ('B',)), patch.object(inc, 'BOOT_CLOSURE_SHA256', digest):
+            result, calls = self.fixture_build(profile='agua-boot', kernel_log=log)
+            with self.assertRaisesRegex(RuntimeError, 'assumption category'):
+                self.fixture_build(profile='agua-boot', build_name='unsafe',
+                                   kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        commands = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(commands, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche', 'ConLeche.B']])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        self.assertFalse(json.loads((self.root / 'unsafe/result.json').read_bytes())['recursive_kernel_checked'])
+        self.assertEqual(json.loads(Path(result['kernel_receipt']['receipt']).read_bytes())['policy'], kernel)
+        contract = json.loads((self.root / 'build/identity.json').read_bytes())['resource_contract']
+        self.assertEqual(contract['kernel'], kernel)
+        self.assertEqual(contract['compile']['recursive_kernel_policy'], kernel)
+        self.assertEqual(contract['compile']['schema'], 'rocq_incremental_agua_boot_profile_v1')
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_seconds'], 21600)
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_rss_gib'], 14)
+
     def verdict_fixture(self, log):
         self.add_elf_target()
         for name in sorted(inc.VERDICT_TARGETS):
