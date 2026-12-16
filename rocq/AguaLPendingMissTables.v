@@ -55,7 +55,7 @@ Proof.
   - exact IH.
   - destruct IH as [Safe Keep]. split; [exact Safe|]. rewrite <- Keep.
     exact (step_array_preserved _ _ _ _ Check (exec_array_preserved _ _ _ k Check)
-      _ _ _ _ Safe Run a eq_refl).
+      u s Normal mid Safe Run a eq_refl).
   - destruct IH as [Safe Keep]. exact (conj (Check _ _ Safe Lookup) Keep).
 Qed.
 Theorem preserved root fuel args initial owner n c s :

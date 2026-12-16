@@ -47,7 +47,7 @@ Proof.
   - pose proof (C.path _ _ _ _ _ _ _ _ RootNode Entry Path) as At.
     inversion At as [c' s' Quiet|c' s' Safe Start|]; subst.
     + cbn [C.quiet] in Quiet. rewrite (visible _ Allowed) in Quiet. discriminate.
-    + exact (scoped _ _ _ _ Allowed Lookup Start (Inputs _ _ _ _ _ _ _ Path Args)).
+    + exact (scoped f fd k (State (heap s) (localsInit values)) Allowed Lookup Start (Inputs _ _ _ _ _ _ _ Path Args)).
   - destruct (E.path _ _ _ _ _ _ _ _ RootNode Entry Path) as [Safe _].
     cbn [W.safe] in Safe. apply andb_true_iff in Safe as [A _].
     apply andb_true_iff in A as [_ Good].
