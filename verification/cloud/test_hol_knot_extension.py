@@ -186,7 +186,19 @@ class Extension(unittest.TestCase):
             hashes = [v for p,v in receipt['inputs'].items()
                       if p.endswith('/candidate-f/source_cached_whnf_loop.ml')]
             self.assertEqual(hashes, [hashlib.sha256(candidate).hexdigest()])
-        self.assertEqual(ext.stage_source(row), candidate)
+        # Trial F stops immediately before the memo wrapper.
+        staged = ext.stage_source(row)
+        proofs = [m for m in ext.knot.sources.QUOTED.finditer(staged.decode())
+                  if m[2].startswith('prove')]
+        self.assertEqual(trial['targets'][8:], [row['unit'] + '.' + m[1] for m in proofs[:-1]])
+        self.assertEqual(trial['omitted_114'], [proofs[-1][1]])
+        self.assertEqual(proofs[-1][1], 'SOURCE_CACHED_MEMO_WHNF')
+        revised, old = ext.STAGED_TACTICS[row['unit']][1][-1]
+        start = proofs[-1].end() + 2
+        self.assertEqual(staged[:start], candidate[:start])
+        self.assertEqual(staged[start:staged.index(b');;', start)], revised)
+        self.assertEqual(staged.count(revised), 1)
+        self.assertEqual(staged.replace(revised, old), candidate)
 
     def test_omitted_tactic_or_changed_statement(self):
         row, = select(111, 111)['ordered_sources']

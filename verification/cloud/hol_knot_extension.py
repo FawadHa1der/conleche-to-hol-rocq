@@ -12,6 +12,7 @@ import sys
 
 import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
+import hol_core_spine_tactics
 import hol_cache_tactics
 import hol_comparison_tactics
 import hol_core_option_tactics
@@ -21,6 +22,7 @@ import hol_fabrication_tactics
 import hol_major_tactics
 import hol_iota_tactics
 import hol_whnf_tactics
+import hol_whnf_memo_tactic
 import hol_restore
 import hol_knot_wildcards as wildcards
 import hol_set_audit as sets
@@ -32,6 +34,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_core_spine_tactics.__file__).resolve(): '9d88b929a163fda2a78287da7bef8fbcb2975ea73b1639b9d68548915a1d3dd0',
     Path(hol_iota_tactics.__file__).resolve(): '9622b7339dfeea73a558fc6ccf11e08c98b2cf1eddf31152c6f2a95d5ab0f243',
     Path(hol_major_tactics.__file__).resolve(): 'c3b40e8780277a7230857ce40d7576e941e377b30b5bdaa40b9d38ef7f8a0b90',
     Path(hol_core_option_tactics.__file__).resolve(): '195e46b23610cf8abe4fe710a058103ec26bbe11c5d8251dd71a928ffd759763',
@@ -39,6 +42,7 @@ PINS = {
     Path(hol_irrelevance_tactics.__file__).resolve(): 'b68e913dfa3071bca7a959b5a90f4be9ca31da7f58bb0ec1c667ecb54dfdeee6',
     Path(hol_projection_tactics.__file__).resolve(): 'c942bf0626fbbdff0ec8e1f5ecb0fe849d662bda23907547994d7bedff8db773',
     Path(hol_fabrication_tactics.__file__).resolve(): '980094dd8168033314a9fd761a96c340efb4fea33ba9f6600c00917f593af8e9',
+    Path(hol_whnf_memo_tactic.__file__).resolve(): '916214ac2df254d750375ad5f13da7441d7d9e9d2c18c5720b566c17ee81a225',
     Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
     Path(wildcards.__file__).resolve(): '7b434b20ac12111dcdc2ee1e712645bf10a7730d25b02b8443c20b29489074ac',
@@ -69,8 +73,10 @@ def bind(inputs, pins):
 STAGED_TACTICS = {
     **hol_cache_tactics.TACTICS,
     **hol_whnf_tactics.TACTICS,
+    **hol_whnf_memo_tactic.TACTICS,
     **hol_comparison_tactics.TACTICS,
     **hol_core_option_tactics.TACTICS,
+    **hol_core_spine_tactics.TACTICS,
     **hol_irrelevance_tactics.TACTICS,
     **hol_projection_tactics.TACTICS,
     **hol_fabrication_tactics.TACTICS,

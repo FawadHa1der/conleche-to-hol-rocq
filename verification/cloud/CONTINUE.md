@@ -217,7 +217,13 @@ blocked targets and an unfinished row 126 search at the time limit.
 Trial D completed 21 of 24 focused proofs, with failures at 125:9 and
 126:6 and the final 126:7 blocked. [Trial E](evidence/hol-core-focus-v1/review-e.json)
 passed all 24 in 43.806 seconds with all 701 events verified.
-Full replay and registration still need to include these tactics.
+The [extension](evidence/hol-rows-111-166-v1/README.md) includes the
+passing tactics and the outstanding WHNF memo proof. The disk guard
+stopped staging before the first proof command. The two Lean
+distributions are temporarily stored as their verified local archives.
+Run `python3 -B verification/cloud/install-native-tools.py` before native
+compilation to restore both original inventories. Check the [new HOL
+attempt](evidence/hol-rows-111-166-v2/) before scheduling another job.
 These are focused replays. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
