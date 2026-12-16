@@ -123,7 +123,10 @@ together with the agua-return profile. Recursive checking of these
 extensions and full checker correspondence remain open.
 The [tail and queue draft](evidence/agua-elf-tail-queue-v1/README.md)
 adds the saved registers at print_verdict and ordered origins of pending
-slots. Its ten additions await compilation.
+slots. Its ten additions await compilation. The
+[installation history](evidence/agua-pending-history-v1/README.md)
+uses the selected tag to decode each group before promotion and
+retains the exact remaining installation suffix.
 
 The [cache and native-reduction diagnostic](evidence/hol-cache-native-trials-v1/README.md)
 prepares rows 111–113 together. The extension stages a local reversal
