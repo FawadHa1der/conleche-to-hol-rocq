@@ -85,7 +85,13 @@ constructed pre-call state, the accept branch is taken exactly when
 RDX differs from W 1 at checker return and CompletedPending holds.
 All 47 instruction bytes after return match the ELF. The [recursive
 audit](cloud/evidence/agua-pending-verdict-v10/README.md) covers all seven
-targets and is pending. Startup, output and exit remain open. The broader
+targets and is pending. Startup, output and exit remain open.
+The [output plan](cloud/evidence/agua-elf-output-v1/README.md) adds 17
+modules through the six PLT calls and a conditional library return.
+The file comparison matched the 207 additional instruction bytes and
+all 160 reasons. The [installer plan](cloud/evidence/agua-elf-install-branch-v1/README.md)
+relates the branch to the prepared rows, tag and name loads, and
+malformed inputs. Both plans still require compilation. The broader
 [installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
 joins the scanner, declaration rows and pending calls in a proposed
 execution witness. The full checker correspondence remains open.
