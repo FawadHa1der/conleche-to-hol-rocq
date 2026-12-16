@@ -35,6 +35,38 @@ class WildcardEdits(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong wildcard count'):
                 ext.wildcards.separate(bad, 136)
 
+    def test_reviewed_dot_negations(self):
+        w = ext.wildcards
+        plan = select(111, 166)
+        files = {r['unit'].lower() + '.ml': ext.stage_source(r) for r in plan['ordered_sources']}
+        w.stage(plan, files)
+        changed = {r['order'] for r in plan['ordered_sources'] if 'dot_insertion' in r['source']}
+        self.assertEqual(changed, {119, 124, 125, 126, 134, 147})
+        for i in changed:
+            row = plan['ordered_sources'][i-111]
+            before, _ = w.separate(ext.stage_source(row), i)
+            spaced, offset = w.separate_dot(before, i)
+            self.assertEqual(files[row['unit'].lower() + '.ml'], spaced)
+            self.assertEqual(row['source']['dot_insertion'], offset)
+            self.assertEqual(spaced, before.replace(b'.~', b'. ~'))
+            with self.assertRaisesRegex(ValueError, 'dot inverse'):
+                w.restore_dot(spaced, offset + 1)
+            for bad in (before + before, spaced, b'(* ' + before + b' *)'):
+                with self.assertRaisesRegex(ValueError, 'dot'):
+                    w.separate_dot(bad, i)
+
+    def test_dot_observer_uses_original_term(self):
+        for i in (119, 125):
+            plan = select(i, i)
+            row, = plan['ordered_sources']
+            files = {row['unit'].lower() + '.ml': ext.stage_source(row)}
+            bindings = plan['expected_exact_declaration_bindings'] + plan['expected_exact_exports']
+            target, = [q for q in bindings if q['name'] == ext.wildcards.DOT_NEGATIONS[i]]
+            target['quotation'] = target['quotation'].replace('.~', '.')
+            target['quotation_sha256'] = hashlib.sha256(target['quotation'].encode()).hexdigest()
+            with self.assertRaisesRegex(ValueError, 'dot quotation'):
+                ext.wildcards.stage(plan, files)
+
     def test_projection_negation_spacing(self):
         plan = select(118, 118)
         row, = plan['ordered_sources']
@@ -79,12 +111,16 @@ class WildcardEdits(unittest.TestCase):
                 staged = ext.wildcards.restore_negation(staged, data['negation_insertion'])
             else:
                 self.assertNotIn('negation_insertion', data)
+            if row['order'] in ext.wildcards.DOT_NEGATIONS:
+                staged = ext.wildcards.restore_dot(staged, data['dot_insertion'])
+            else:
+                self.assertNotIn('dot_insertion', data)
             self.assertEqual(ext.wildcards.restore(staged, offsets), previous[path])
             self.assertEqual(hashlib.sha256(files[path]).hexdigest(), data.get('staged_sha256', data['sha256']))
             total += len(offsets)
         self.assertEqual(total, 62)
         code = ext.knot.render(plan, 'NEXT_')
-        for table, count in [('expected_exact_exports', 2), ('expected_exact_declaration_bindings', 37)]:
+        for table, count in [('expected_exact_exports', 7), ('expected_exact_declaration_bindings', 38)]:
             changed = [row for row in plan[table] if 'historical_quotation' in row]
             self.assertEqual(len(changed), count)
             for row in changed:
@@ -94,6 +130,9 @@ class WildcardEdits(unittest.TestCase):
                 if row['name'] == ext.wildcards.PROJECTION:
                     self.assertEqual(original.count(')-> ~('), 1)
                     original = original.replace(')-> ~(', ')->~(')
+                if row['name'] in ext.wildcards.DOT_NEGATIONS.values():
+                    self.assertEqual(original.count('. ~'), 1)
+                    original = original.replace('. ~', '.~')
                 self.assertEqual(original, row['historical_quotation'])
                 for prefix in ('', 'historical_'):
                     self.assertEqual(hashlib.sha256(row[prefix+'quotation'].encode()).hexdigest(),
@@ -224,6 +263,41 @@ class Extension(unittest.TestCase):
             found = [s.split(':')[-1] for s in observed
                      if s.startswith('B113_OK ' + row['unit'] + ':') and s.split(':')[-1] in names]
             self.assertEqual(found, names)
+
+    def test_fabrication_replay_matches_all_four_passing_proofs(self):
+        plan = select(117, 117)
+        row, = plan['ordered_sources']
+        filename = row['unit'].lower() + '.ml'
+        files = {filename: ext.stage_source(row)}
+        ext.wildcards.stage(plan, files)
+        digest = hashlib.sha256(files[filename]).hexdigest()
+        folder = Path(__file__).resolve().parent / 'evidence/hol-post-116-focus-v1'
+        with tarfile.open(folder / 'trial-b.tar.gz') as trials:
+            path = 'after116/fabrication-c/' + filename
+            self.assertEqual(files[filename], trials.extractfile(path).read())
+            build = 'after116/proj-b/tmp29nx3x1b'
+            trial = json.load(trials.extractfile(build + '/trial.json'))
+            names = [t.split('.')[1] for t in trial['targets'] if t.startswith(row['unit'] + '.')]
+            self.assertEqual(names, [e['local_name'] for e in plan['expected_exact_exports']])
+            self.assertEqual(len(names), 4)
+            receipts = sorted(p for p in trials.getnames() if p.startswith(build + '/evidence/')
+                              and p.endswith('/receipt.json'))
+            self.assertEqual(len(receipts), 2)
+            for i, p in enumerate(receipts):
+                r = json.load(trials.extractfile(p))
+                self.assertEqual([v for k,v in r['inputs'].items() if k.endswith('/' + path)], [digest])
+                self.assertEqual(r['status'], ['command_passed_not_proof_accepted', 'command_failed'][i])
+                self.assertEqual(r['exit_code'] == 0, i == 0)
+            log = trials.extractfile(receipts[-1].replace('receipt.json', 'command.log')).read()
+            self.assertEqual(hashlib.sha256(log).hexdigest(), r['evidence_files']['command.log'])
+            observed = [s for s in log.decode(errors='replace').splitlines() if s.startswith('B113_')]
+            expected = ['B113_' + op + ' ' + tag for tag in trial['events'] for op in ('TRY', 'OK')]
+            self.assertEqual(observed, expected[:len(observed)])
+            self.assertEqual(observed[-1], 'B113_TRY Source_cached_major_rescue:27:SOURCE_INDEXED_TOWER_SLOTS')
+            found = [s.split(':')[-1] for s in observed
+                     if s.startswith('B113_OK ' + row['unit'] + ':') and s.split(':')[-1] in names]
+            self.assertEqual(found, names)
+
 
     def test_projection_replay_matches_all_six_passing_proofs(self):
         plan = select(118, 118)

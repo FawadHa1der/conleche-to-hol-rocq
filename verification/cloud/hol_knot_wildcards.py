@@ -1,4 +1,4 @@
-"""Separate the wildcard and arrow only at reviewed HOL pattern sites.
+"""Separate joined wildcard, arrow and negation tokens at reviewed HOL sites.
 
 In this HOL lexer an underscore can consume the following symbolic token.
 The OCaml code, comments, quoted strings and unrelated HOL text stay intact.
@@ -67,6 +67,38 @@ def restore_negation(data, offset):
     return data[:offset] + data[offset+1:]
 
 
+# The HOL lexer treats adjacent "." and "~" as one symbolic token.
+# Name each binding to keep observer reconstruction independent of ML offsets.
+DOT_NEGATIONS = {
+    119: 'Source_cached_major_rescue.SOURCE_INDEXED_TOWER_SLOTS',
+    124: 'Source_cached_iota_run.SOURCE_CACHED_IOTA_ARITY_DECLINE',
+    125: 'Source_beta_chained_normalization.SOURCE_KNOT_ZERO_NEVER_CORES',
+    126: 'Source_cached_core_spine.SOURCE_CACHED_WHNF_APP_UNGUARDED',
+    134: 'Source_indexed_fast_prop.SOURCE_INDEXED_PROJECTION_NOT_POSITIVE',
+    147: 'Source_actual_cached_block_former.SOURCE_ORIGINAL_SUM_TELE_FALLBACK',
+}
+
+
+def restore_dot(data, offset):
+    require(offset >= 1 and data[offset-1:offset+2] == b'. ~', 'wrong dot inverse')
+    return data[:offset] + data[offset+1:]
+
+
+def separate_dot(data, order):
+    name = DOT_NEGATIONS[order].split('.')[1]
+    base.source_text(data, 'dot edit ' + name)
+    text = data.decode('ascii')
+    offsets = [m.start(3) + m[3].index('.~') + 1 for m in base.QUOTED.finditer(text)
+               if m[1] == name and m[3].count('.~') == 1]
+    require(len(offsets) == 1 and data.count(b'.~') == 1, 'wrong dot site ' + name)
+    offset, = offsets
+    require(any(lit[0].startswith(chr(96)) and lit.start() < offset < lit.end()
+                for lit in base.LITERAL.finditer(text)), 'dot outside HOL literal')
+    staged = data[:offset] + b' ' + data[offset:]
+    require(restore_dot(staged, offset) == data, 'non-reversible dot edit')
+    return staged, offset
+
+
 def stage(plan, files):
     """Reconcile corrected ML literals with independently derived observer text."""
     groups = ('expected_exact_exports', 'expected_exact_declaration_bindings')
@@ -76,14 +108,17 @@ def stage(plan, files):
         data = files[path]
         require(digest(data) == src.get('staged_sha256', src['sha256']), 'wrong input ' + unit)
         staged, offsets = separate(data, row['order'])
-        if not offsets:
+        if not offsets and row['order'] not in DOT_NEGATIONS:
             continue
         if 'staged_sha256' in src:
             src['tactic_sha256'] = src['staged_sha256']
         if row['order'] == 118:
             staged, src['negation_insertion'] = separate_negation(staged)
+        if row['order'] in DOT_NEGATIONS:
+            staged, src['dot_insertion'] = separate_dot(staged, row['order'])
         src['staged_sha256'] = digest(staged)
-        src['wildcard_insertions'] = offsets
+        if offsets:
+            src['wildcard_insertions'] = offsets
         files[path] = staged
         quoted = base.QUOTED.findall(base.source_text(staged, unit)[0])
         observed = {name: q for name, _, q in quoted}
@@ -98,6 +133,9 @@ def stage(plan, files):
             if binding['name'] == PROJECTION:
                 require(repaired.count(')->~(') == 1, 'unexpected projection quotation')
                 repaired = repaired.replace(')->~(', ')-> ~(')
+            if binding['name'] == DOT_NEGATIONS.get(row['order']):
+                require(repaired.count('.~') == 1, 'unexpected dot quotation')
+                repaired = repaired.replace('.~', '. ~')
             require(observed.get(binding['local_name']) == repaired,
                     'staged quotation differs from observer ' + binding['name'])
             if original != repaired:
