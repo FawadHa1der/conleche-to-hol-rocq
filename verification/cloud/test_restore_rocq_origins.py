@@ -1,5 +1,6 @@
 """Synthetic archive and marker checks without invoking Rocq."""
 import io
+import errno
 import json
 from pathlib import Path
 import tarfile
@@ -142,6 +143,82 @@ class TestRestore(unittest.TestCase):
         r.verify_inputs(self.stage, ['retry'])
         self.assertEqual((self.stage/'old/A.v').read_bytes(),src)
         self.assertEqual((self.stage/'retry/A.vo').read_bytes(),obj)
+        self.assertFalse((self.stage/'retry/A.vo').samefile(self.stage/'old/A.vo'))
+
+    def test_trial_shares_only_missing_data(self):
+        self.lineage()
+        r.verify_inputs(self.stage, ['retry'], trial=True)
+        for name in ('A.v', 'A.vo'):
+            self.assertTrue((self.stage/'retry'/name).samefile(self.stage/'old'/name))
+        self.assertFalse((self.stage/'retry/identity.json').samefile(self.stage/'old/identity.json'))
+
+    def test_trial_fallback_when_links_unavailable(self):
+        src, obj = self.lineage()
+        with patch.object(Path, 'hardlink_to', side_effect=OSError(errno.EXDEV, 'cross-device')):
+            r.verify_inputs(self.stage, ['retry'], trial=True)
+        self.assertEqual((self.stage/'retry/A.vo').read_bytes(), obj)
+        self.assertEqual((self.stage/'old/A.v').read_bytes(), src)
+
+    def test_trial_does_not_mask_link_errors(self):
+        self.lineage()
+        with patch.object(Path, 'hardlink_to', side_effect=FileExistsError()):
+            with self.assertRaises(FileExistsError):
+                r.verify_inputs(self.stage, ['retry'], trial=True)
+
+    def test_trial_rejects_symlink_source(self):
+        _, obj = self.lineage()
+        data = self.stage/'old/A.vo'
+        data.rename(self.root/'object')
+        data.symlink_to(self.root/'object')
+        with self.assertRaises(ValueError):
+            r.verify_inputs(self.stage, ['retry'], trial=True)
+        self.assertFalse((self.stage/'retry/A.vo').exists())
+        self.assertEqual((self.root/'object').read_bytes(), obj)
+
+    def other_retry(self, mutate):
+        self.lineage()
+        src, dst = self.stage/'retry', self.stage/'again'
+        (dst/'compiled').mkdir(parents=True)
+        (dst/'source-plan.json').write_bytes((src/'source-plan.json').read_bytes())
+        marker = json.loads((src/'compiled/A.json').read_bytes())
+        mutate(dst, marker)
+        (dst/'compiled/A.json').write_text(json.dumps(marker))
+
+    def test_trial_checks_shared_receipt_once(self):
+        self.other_retry(lambda *args: None)
+        reads = []
+        read = Path.read_bytes
+        def counted(path):
+            if path.name == 'receipt.json':
+                reads.append(path)
+            return read(path)
+        with patch.object(Path, 'read_bytes', counted):
+            r.verify_inputs(self.stage, ['retry','again'], trial=True)
+        self.assertEqual(reads, [self.stage/'old/evidence/receipt.json'])
+
+    def test_shared_receipt_still_binds_each_marker(self):
+        def corrupt(dst, marker):
+            marker['original_compile_receipt']['receipt_sha256'] = '0' * 64
+        self.other_retry(corrupt)
+        with self.assertRaises(ValueError):
+            r.verify_inputs(self.stage, ['retry','again'], trial=True)
+
+    def test_shared_receipt_still_binds_each_output(self):
+        def corrupt(dst, marker):
+            (dst/'A.vo').write_bytes(b'other')
+            marker['object_sha256'] = r.digest(b'other')
+        self.other_retry(corrupt)
+        with self.assertRaises(ValueError):
+            r.verify_inputs(self.stage, ['retry','again'], trial=True)
+
+    def test_shared_receipt_still_binds_each_source(self):
+        def corrupt(dst, marker):
+            (dst/'A.v').write_bytes(b'changed source')
+            marker['source_sha256'] = new = r.digest(b'changed source')
+            (dst/'source-plan.json').write_text(json.dumps({'modules': {'A': {'sha256': new}}}))
+        self.other_retry(corrupt)
+        with self.assertRaisesRegex(ValueError, 'compiler source differs'):
+            r.verify_inputs(self.stage, ['retry','again'], trial=True)
 
     def test_missing_control_not_promoted(self):
         self.lineage(omit=True)

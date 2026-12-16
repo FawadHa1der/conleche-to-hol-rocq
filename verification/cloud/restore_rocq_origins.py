@@ -7,6 +7,7 @@ Existing shared main inputs must match the entire staged subset and are left unt
 No archived code runs. This script does not verify the compiler or accept a proof.
 """
 import argparse
+import errno
 import hashlib
 import io
 import json
@@ -679,7 +680,7 @@ def x64_evidence(stage):
             dst.write(data)
 
 
-def verify_inputs(stage, targets, snapshot=None, prefixes=None):
+def verify_inputs(stage, targets, snapshot=None, prefixes=None, *, trial=False):
     # Only .v and .vo can be missing from an archive. For an omitted file
     # use an exact-name, exact-hash data copy. Never synthesize controls.
     store, seen = {}, {}
@@ -688,10 +689,10 @@ def verify_inputs(stage, targets, snapshot=None, prefixes=None):
         for f in folder.glob('*.v*'):
             if f.suffix in ('.v', '.vo') and f.is_file():
                 store.setdefault((f.name, sha(f)), f)
-    copies = 0
+    copies = links = linked_bytes = 0
 
     def require(original, expected):
-        nonlocal copies
+        nonlocal copies, links, linked_bytes
         path = relative(str(Path(original).relative_to('/workspace')))
         absolute = Path('/workspace') / path
         if absolute.is_relative_to(BASE):
@@ -699,9 +700,27 @@ def verify_inputs(stage, targets, snapshot=None, prefixes=None):
             if not local.exists() and len(local.relative_to(stage).parts) == 2:
                 source = store.get((local.name, expected))
                 if source and local.parent.is_dir():
-                    with local.open('xb') as dst, source.open('rb') as src:
-                        shutil.copyfileobj(src, dst)
-                    copies += 1
+                    # In a disposable trial both files live in the same private
+                    # tree. Keep published builds independent. In either case
+                    # require() hashes the new path before accepting it.
+                    check(not source.is_symlink() and not source.parent.is_symlink()
+                          and not local.parent.is_symlink(), local)
+                    linked = False
+                    if trial:
+                        try:
+                            local.hardlink_to(source)
+                        except OSError as error:
+                            if error.errno not in (errno.EXDEV, errno.EPERM, errno.EOPNOTSUPP,
+                                                  errno.EMLINK, errno.ENOSYS):
+                                raise
+                        else:
+                            linked = True
+                            links += 1
+                            linked_bytes += local.stat().st_size
+                    if not linked:
+                        with local.open('xb') as dst, source.open('rb') as src:
+                            shutil.copyfileobj(src, dst)
+                        copies += 1
         else:
             check(absolute.is_relative_to(ROOT), absolute)
             local = snapshot / absolute.relative_to(ROOT) if snapshot else absolute
@@ -710,6 +729,10 @@ def verify_inputs(stage, targets, snapshot=None, prefixes=None):
         check(seen[local] == expected, local)
         return local
 
+    # Many retry markers point to one original receipt. Each marker must
+    # still bind its own source, output and receipt hash. Verify the immutable
+    # receipt's file list just once per path, module, source and output.
+    verified = set()
     for name in targets:
         folder = stage / name
         plan = json.loads((folder / 'source-plan.json').read_bytes())['modules']
@@ -722,20 +745,30 @@ def verify_inputs(stage, targets, snapshot=None, prefixes=None):
             require(BASE / name / (module + '.v'), marker['source_sha256'])
             require(BASE / name / (module + '.vo'), marker['object_sha256'])
             ref = marker.get('original_compile_receipt', marker)
-            receipt = json.loads(require(ref['receipt'], ref['receipt_sha256']).read_bytes())
+            path = require(ref['receipt'], ref['receipt_sha256'])
+            key = (path, module, row['sha256'], marker['object_sha256'])
+            if key in verified:
+                continue
+            receipt = json.loads(path.read_bytes())
             cwd = Path(receipt['cwd'])
             check(cwd.parent == BASE and stage / cwd.name in folders, cwd)
             source_plan = stage / cwd.name / 'source-plan.json'
             identity = stage / cwd.name / 'identity.json'
             check(identity.is_file() and source_plan.is_file(), cwd)
+            check(receipt['inputs'].get(str(cwd / (module + '.v'))) == row['sha256'],
+                  'compiler source differs: ' + module)
             check(receipt['outputs'] == {str(cwd / (module + '.vo')): marker['object_sha256']}, module)
             for group in ('inputs', 'outputs'):
                 for path, expected in receipt[group].items():
                     require(path, expected)
             for filename, expected in receipt['evidence_files'].items():
                 require(Path(ref['receipt']).parent / relative(filename), expected)
+            verified.add(key)
         print(name, len(modules), 'compiler receipt inputs located', flush=True)
     print(copies, 'exact data copies,', len(seen), 'checked files')
+    print(len(verified), 'distinct compiler receipts')
+    if trial:
+        print(links, 'private links avoided copying', linked_bytes, 'bytes')
 
 
 def install_origins(stage, names, shared):
@@ -842,7 +875,7 @@ def main():
                 audit_inputs(stage)
                 targets.extend(AUDIT_ORIGINS)
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
-        verify_inputs(stage, targets, snapshot, prefixes)
+        verify_inputs(stage, targets, snapshot, prefixes, trial=not args.restore)
         if args.restore:
             install_origins(stage, names, shared)
     print('Restored' if args.restore else 'Trial passed', 'without proof acceptance.')

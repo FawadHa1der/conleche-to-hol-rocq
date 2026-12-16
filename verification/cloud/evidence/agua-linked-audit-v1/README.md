@@ -37,8 +37,15 @@ builds using one shared base decode. The two partial builds contribute
 only their successful compiler outputs. This option checks the exact
 combined plan. The smaller `--linked` option remains independent.
 
-The [89 tests](restore-tests.log) cover offline recovery, archives and
-plan deltas. The full disk trial for this new option remains pending.
+[97 tests including shared file trials](restore-sharing-tests.log)
+cover exact source, output and receipt comparisons, corrupt retries,
+failed links and independent publication. In private trials the recovery
+tool links omitted source and object files from matching staged paths
+and verifies each new path by SHA-256. On filesystems without hard links
+it copies the data. Published restorations always use independent copies.
+Shared receipts are checked once per distinct path, module, source and
+output. Every retry must still match the original compiler's input digest.
+The full disk trial for this new option remains pending.
 Do not use `--restore` over a live build. The instructions in the
 [linked recovery guide](../agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
 also apply here, with the final two compiler origins in linked-v3 and
