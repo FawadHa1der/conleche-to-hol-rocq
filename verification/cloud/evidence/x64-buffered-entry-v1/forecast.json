@@ -1,0 +1,283 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "agua",
+  "modules": 1728,
+  "selectable": 1710,
+  "compile_budget": 18,
+  "definite_compile_if_reached": 18,
+  "conditional": 0,
+  "shared_new": 16,
+  "minimal_roots": [
+    "AguaLELFBufferedExecution"
+  ],
+  "profile_roots": [
+    "AguaLELFBufferedExecution"
+  ],
+  "graph_roots_with_work": [
+    "AguaLELFBufferedExecution"
+  ],
+  "targets": [
+    {
+      "target": "AguaLELFBufferedExecution",
+      "modules": 1728,
+      "origins": {
+        "/workspace/.proof-native/agua-elf-linked-queue-v3": 3,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 1707
+      },
+      "selectable": 1710,
+      "compile_budget": 18,
+      "conditional": 0,
+      "extra_in_order": 18,
+      "extra_conditional": 0,
+      "unique_to_target": 2
+    },
+    {
+      "target": "X64MainBufferedEntry",
+      "modules": 520,
+      "origins": {
+        "/workspace/.proof-native/agua-ordered-workers-v3": 506
+      },
+      "selectable": 506,
+      "compile_budget": 14,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "X64MainJointRequest",
+      "modules": 520,
+      "origins": {
+        "/workspace/.proof-native/agua-elf-linked-queue-v3": 2,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 508
+      },
+      "selectable": 510,
+      "compile_budget": 10,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "AguaLELFBufferedExecution",
+        "X64MainBufferedEntry",
+        "X64MainJointRequest"
+      ],
+      "modules": [
+        "X64MainReadComplete",
+        "X64MainRegionInput",
+        "X64MainBufferedCall",
+        "X64MainJointFrame",
+        "X64MainJointEnd",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainJointWitness"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLELFBufferedExecution",
+        "X64MainJointRequest"
+      ],
+      "modules": [
+        "X64MainJointRanges",
+        "X64MainJointRequest"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLELFBufferedExecution"
+      ],
+      "modules": [
+        "AguaLELFJointImage",
+        "AguaLELFBufferedExecution"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLELFBufferedExecution",
+        "X64MainBufferedEntry"
+      ],
+      "modules": [
+        "X64MainStreamFrame",
+        "X64MainBufferedFrame",
+        "X64MainRegionFrame",
+        "X64MainEntryMemory",
+        "X64MainBufferedABI",
+        "X64MainBufferedEntry"
+      ]
+    }
+  ],
+  "pending": {
+    "X64MainReadComplete": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "X64MainRegionInput": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainBufferedCall": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointEnd": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame"
+      ]
+    },
+    "X64MainJointStart": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainJointWitness": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedCall",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRanges": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointWitness",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRequest": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRanges",
+        "X64MainJointWitness"
+      ]
+    },
+    "AguaLELFJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRequest",
+        "X64MainJointWitness"
+      ]
+    },
+    "X64MainStreamFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame"
+      ]
+    },
+    "X64MainBufferedFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointStart",
+        "X64MainReadComplete",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainRegionFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedFrame",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainRegionInput",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainEntryMemory": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainRegionFrame",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainBufferedABI": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainEntryMemory",
+        "X64MainJointFrame",
+        "X64MainRegionFrame",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainBufferedEntry": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedABI",
+        "X64MainBufferedCall",
+        "X64MainBufferedFrame",
+        "X64MainEntryMemory",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointStart",
+        "X64MainJointWitness",
+        "X64MainReadComplete",
+        "X64MainRegionFrame",
+        "X64MainRegionInput",
+        "X64MainStreamFrame"
+      ]
+    },
+    "AguaLELFBufferedExecution": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLELFJointImage",
+        "X64MainBufferedABI",
+        "X64MainBufferedEntry",
+        "X64MainEntryMemory",
+        "X64MainJointFrame",
+        "X64MainJointWitness",
+        "X64MainRegionFrame"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/agua-ordered-workers-v3": 1707,
+    "/workspace/.proof-native/agua-elf-linked-queue-v3": 3
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/agua-ordered-workers-v3",
+    "/workspace/.proof-native/agua-elf-linked-queue-v3"
+  ],
+  "origin_files_hashed": 21400,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "3180ad3be2f81aa687ff7b21c3c00d343e4aa1cb62d8f9bf48007ea958eab66a"
+}
