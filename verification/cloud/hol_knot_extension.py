@@ -124,6 +124,7 @@ def prepare(build, last=166, reviewed=None):
     require(len(jobs) == len(units) + 4 and jobs[-1]['label'] == 'ocamlrun'
             and jobs[-1]['seconds'] == 1200, 'changed command schedule')
     jobs[-1] = {**jobs[-1], 'seconds': 2400}
+    jobs = knot.batch_sources(build, jobs, units)
     return plan, jobs, files, inputs, aliases, search, linked, loaded, units, prior_log, prefix
 
 

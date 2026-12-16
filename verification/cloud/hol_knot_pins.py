@@ -83,7 +83,7 @@ def prepare(build, last=197, origins=()):
     require(not files.keys() & extra.keys(), 'duplicate staged files')
     files.update(extra)
     files[ext.BOOT] += pins.continuation(units)
-    jobs = schedule(build, jobs, units, opens)
+    jobs = knot.batch_sources(build, schedule(build, jobs, units, opens), units)
     return plan, jobs, files, inputs, aliases, search, linked, loaded, units, prior_log, prefix
 
 

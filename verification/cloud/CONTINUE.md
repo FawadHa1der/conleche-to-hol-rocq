@@ -149,6 +149,17 @@ with an unsolved goal. The [fuel and cache trial](evidence/hol-chained-effects-t
 then passed all 33 statements in 24.24 seconds. Combined replay and
 registration checking remain open.
 
+[OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
+files with identical arguments, including all opens, search paths
+and parser options. The bootstrap, observer, terminal and three
+link and runtime steps stay separate. Each receipt binds every
+input and all output pairs. The independent checker regenerates
+the same argument vectors. Failed groups confer no reusable pairs.
+The planned command counts for rows 65–110, 111–166 and 167–567
+fell from 53, 66 and 407 to 26, 23 and 341 respectively. These
+are schedule counts. The replay and registration checks still
+run on every initializer.
+
 The [next replay planner](hol_knot_extension.py) selects rows 111–166
 and 320 exports. With the predecessor's reviewed result digest it
 reconstructs rows 65–110 and reuses the 49 authenticated object pairs.
@@ -183,7 +194,7 @@ and the 15-field datatype at row 534.
 
 The [pin replay runner](hol_knot_pins.py) reconstructs both earlier
 command chains and checks the exact bootstrap and 182 loaded pairs
-before appending this segment. The full preview has 407 commands
+before appending this segment. The full preview has 341 commands
 and 401 new sources. No earlier proof initializer is skipped.
 The audit compares all prior observations, retains the HABS records
 and checks the adjacent NEXT and PINS states. The default end is

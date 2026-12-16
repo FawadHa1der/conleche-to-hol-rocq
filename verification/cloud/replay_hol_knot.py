@@ -102,6 +102,50 @@ def predecessor(inputs):
     return files, linked, loaded, log, tuple(review['command_log_prefix'])
 
 
+def batch_sources(build, jobs, units):
+    """Combine consecutive ocamlc -c sources with identical compiler options.
+
+    Keep the bootstrap, generated observer, terminal, linker and runtime
+    independent. OCaml emits the standard .cmo/.cmi pair for each input
+    when no -o is given. The same receipt binds every input and output in
+    a group. Never use partial outputs from a failed command.
+    """
+    require(len(jobs) == len(units) + 4 and len(units) >= 2 and
+            len(units) == len(set(units)), 'unexpected unit schedule')
+    groups = []
+    for unit, job in zip(units[:-2], jobs[1:-5], strict=True):
+        stem = unit.lower()
+        args = job['command'][:-4]
+        require(unit.isascii() and unit.isidentifier() and unit[0].isupper()
+                and job['label'] == 'compile_' + unit
+                and job['command'][-4:] == ['-c', stem + '.ml', '-o', stem + '.cmo']
+                and sum(Path(x).name == 'ocamlc' for x in args) == 1
+                and '-c' not in args and '-o' not in args
+                and job['outputs'] == [str(build / (stem + ext)) for ext in ('.cmo', '.cmi')],
+                'unexpected OCaml source command ' + unit)
+        # Bound work in one admission window. Preserve ordered -open flags,
+        # the preprocessor, environment and search path exactly.
+        if (not groups or len(groups[-1]) == 16 or groups[-1][0]['command'][:-4] != args
+                or groups[-1][0]['seconds'] != job['seconds']):
+            groups.append([])
+        groups[-1].append(job)
+    selected = [jobs[0]]
+    for group in groups:
+        start = group[0]
+        if len(group) == 1:
+            selected.append(start)
+            continue
+        selected.append(dict(label=start['label'] + '_through_' + group[-1]['label'].removeprefix('compile_'),
+                             command=start['command'][:-4] + ['-c'] + [r['command'][-3] for r in group],
+                             outputs=[path for r in group for path in r['outputs']],
+                             seconds=start['seconds']))
+    selected.extend(jobs[-5:])
+    outputs = [path for job in selected for path in job['outputs']]
+    require(len(outputs) == len(set(outputs)) and outputs == [p for job in jobs for p in job['outputs']],
+            'changed OCaml output selection')
+    return selected
+
+
 def prepare(build, last):
     return stage(build, last, hol_restore.prepare(build))
 
@@ -143,7 +187,7 @@ def stage(build, last, base):
         require(len(combined) == 53 and combined[-1]['label'] == 'ocamlrun'
                 and combined[-1]['seconds'] == 1200, 'changed combined replay schedule')
         combined[-1] = {**combined[-1], 'seconds': 2400}
-    return (plan, combined, files, inputs, aliases, search,
+    return (plan, batch_sources(build, combined, units), files, inputs, aliases, search,
             linked, loaded, units, log, prefix)
 
 
