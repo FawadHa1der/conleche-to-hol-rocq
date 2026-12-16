@@ -142,7 +142,12 @@ and the [recorded phase B calls](evidence/agua-pending-value-calls-v2/README.md)
 The worker result relies on explicit simulations of those calls.
 The [new caller edges](evidence/agua-pending-block-check-v1/README.md)
 follow compatible open and fstat returns. The real services remain open.
-The latest recursive check is still the 2,062-module audit.
+The [reachable calls](evidence/agua-pending-core-calls-v1/README.md),
+[guard drafts](evidence/agua-pending-guards-v1/README.md) and
+[mmap return path](evidence/x64-main-map-return-v1/README.md)
+are separate compiler selections. Check their terminal records before
+counting any new compiles. The latest recursive check is still the
+2,062-module audit.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)
