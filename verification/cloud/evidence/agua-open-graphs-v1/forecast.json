@@ -1,0 +1,354 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "agua",
+  "modules": 3278,
+  "selectable": 3253,
+  "compile_budget": 25,
+  "definite_compile_if_reached": 25,
+  "conditional": 0,
+  "shared_new": 3,
+  "minimal_roots": [
+    "AguaLPendingGraphVisit",
+    "AguaLPendingGraphConflict",
+    "AguaLPendingInvariantFrames",
+    "AguaLPendingBlockAgreement"
+  ],
+  "profile_roots": [
+    "AguaLPendingGraphVisit",
+    "AguaLPendingGraphConflict",
+    "AguaLPendingInvariantFrames",
+    "AguaLPendingBlockAgreement"
+  ],
+  "graph_roots_with_work": [
+    "AguaLPendingGraphVisit",
+    "AguaLPendingGraphConflict",
+    "AguaLPendingInvariantFrames",
+    "AguaLPendingBlockAgreement"
+  ],
+  "targets": [
+    {
+      "target": "AguaLPendingGraphVisit",
+      "modules": 2967,
+      "origins": {
+        "/workspace/.proof-native/agua-checker-reset-guards-v12": 15,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 2936,
+        "/workspace/.proof-native/main-stop-install-drain-v1": 5
+      },
+      "selectable": 2956,
+      "compile_budget": 11,
+      "conditional": 0,
+      "extra_in_order": 11,
+      "extra_conditional": 0,
+      "unique_to_target": 8
+    },
+    {
+      "target": "AguaLPendingGraphConflict",
+      "modules": 2956,
+      "origins": {
+        "/workspace/.proof-native/agua-checker-reset-guards-v12": 13,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 2935,
+        "/workspace/.proof-native/main-stop-install-drain-v1": 5
+      },
+      "selectable": 2953,
+      "compile_budget": 3,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 1
+    },
+    {
+      "target": "AguaLPendingInvariantFrames",
+      "modules": 568,
+      "origins": {
+        "/workspace/.proof-native/agua-ordered-workers-v3": 565
+      },
+      "selectable": 565,
+      "compile_budget": 3,
+      "conditional": 0,
+      "extra_in_order": 2,
+      "extra_conditional": 0,
+      "unique_to_target": 2
+    },
+    {
+      "target": "AguaLPendingBlockAgreement",
+      "modules": 3225,
+      "origins": {
+        "/workspace/.proof-native/agua-ordered-workers-v3": 3214
+      },
+      "selectable": 3214,
+      "compile_budget": 11,
+      "conditional": 0,
+      "extra_in_order": 11,
+      "extra_conditional": 0,
+      "unique_to_target": 11
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "AguaLPendingGraphVisit",
+        "AguaLPendingGraphConflict"
+      ],
+      "modules": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingGraphVisit",
+        "AguaLPendingInvariantFrames"
+      ],
+      "modules": [
+        "AguaLArenaNameLevelInvariant"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingGraphVisit"
+      ],
+      "modules": [
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphSlots",
+        "AguaLPendingGraphStore",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphSyntax",
+        "AguaLPendingGraphState",
+        "AguaLPendingGraphVisit"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingGraphConflict"
+      ],
+      "modules": [
+        "AguaLPendingGraphConflict"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingInvariantFrames"
+      ],
+      "modules": [
+        "AguaLInvariantFrames",
+        "AguaLPendingInvariantFrames"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingBlockAgreement"
+      ],
+      "modules": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwCalls",
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwStrip",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwClasses",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwSorts",
+        "AguaLPendingBlockAgreement"
+      ]
+    }
+  ],
+  "pending": {
+    "AguaLArenaLevelScratchInvariant": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLArenaNameLevelInvariant": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingGraphBoundary": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingGraphLevel": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary"
+      ]
+    },
+    "AguaLPendingGraphSlots": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingGraphStore": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphSlots"
+      ]
+    },
+    "AguaLPendingGraphReset": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphStore"
+      ]
+    },
+    "AguaLPendingGraphLifecycle": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphReset"
+      ]
+    },
+    "AguaLPendingGraphSyntax": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphStore"
+      ]
+    },
+    "AguaLPendingGraphState": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphSyntax"
+      ]
+    },
+    "AguaLPendingGraphVisit": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphState"
+      ]
+    },
+    "AguaLPendingGraphConflict": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary"
+      ]
+    },
+    "AguaLInvariantFrames": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaNameLevelInvariant"
+      ]
+    },
+    "AguaLPendingInvariantFrames": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaNameLevelInvariant",
+        "AguaLInvariantFrames"
+      ]
+    },
+    "AguaLPendingIwPrefix": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingIwWrites": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwVectors": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwCalls": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingBlockMajors": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwStrip": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwMonotone": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwStrip"
+      ]
+    },
+    "AguaLPendingIwClasses": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwPass": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwClasses",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwSorts": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingBlockAgreement": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwSorts"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/agua-ordered-workers-v3": 3233,
+    "/workspace/.proof-native/main-stop-install-drain-v1": 5,
+    "/workspace/.proof-native/agua-checker-reset-guards-v12": 15
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/agua-ordered-workers-v3",
+    "/workspace/.proof-native/main-stop-install-drain-v1",
+    "/workspace/.proof-native/agua-checker-reset-guards-v12"
+  ],
+  "origin_files_hashed": 39384,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "72d10219b1f15298f5cbcbe435b7d8cbc13e2097a1cae2f0cba932b43480e567"
+}
