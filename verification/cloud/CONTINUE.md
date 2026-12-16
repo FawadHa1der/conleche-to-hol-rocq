@@ -121,6 +121,9 @@ extends this to 2,062 compiled modules. A separate control witness
 uses two RET stubs which do not print. Audit the combined ten targets
 together with the agua-return profile. Recursive checking of these
 extensions and full checker correspondence remain open.
+The [tail and queue draft](evidence/agua-elf-tail-queue-v1/README.md)
+adds the saved registers at print_verdict and ordered origins of pending
+slots. Its ten additions await compilation.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
