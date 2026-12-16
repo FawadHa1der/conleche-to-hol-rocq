@@ -1,0 +1,43 @@
+{
+  "modules": 6002,
+  "targets": 57,
+  "object_bytes": 301739559,
+  "profile": "agua-ordered",
+  "policy": {
+    "timeout_seconds": 21600,
+    "rss_cap_bytes": 15032385536,
+    "reserve_bytes": 7516192768,
+    "sampling_seconds": 0.1,
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "memory": {
+    "utc": "2026-12-16T10:40:39.990404+00:00",
+    "host_total_bytes": 35743723520,
+    "host_available_bytes": 34397523968,
+    "cgroups": [
+      {
+        "path": "/sys/fs/cgroup",
+        "usage_bytes": 10613358592,
+        "limits_bytes": {
+          "memory.max": 34359738368,
+          "memory.high": null
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    ],
+    "effective_headroom_bytes": 23746379776,
+    "scope": "visible cgroup v2 ancestors; host ancestors outside namespace are unobservable"
+  },
+  "closure": "5329a6d0e3c0ae30fc7aa765de09955ccd76eed5735e6f454e99001b621e5757",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

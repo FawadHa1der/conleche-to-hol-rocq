@@ -535,6 +535,59 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(contract['compile']['fixed_arguments']['audit_seconds'], 21600)
         self.assertEqual(contract['compile']['fixed_arguments']['audit_rss_gib'], 14)
 
+    def test_ordered_worker_audit_has_exact_joint_closure(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+
+        def selection(revision):
+            raw, pins = unpack(base, json.loads((evidence / revision / 'delta.json').read_bytes()))
+            return inc.validate_plan(json.loads(raw), json.loads(pins))
+
+        _, workers, first = selection('agua-ordered-workers-v3')
+        _, linked, second = selection('agua-linked-audit-v1')
+        _, read, _ = selection('x64-main-read-local-v4')
+        order, entries, targets = selection('agua-ordered-audit-v1')
+        self.assertEqual((len(workers), len(linked), len(workers.keys() & linked.keys())), (5982, 5535, 5515))
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (6002, 57, 77164))
+        self.assertEqual(entries, linked | workers)
+        self.assertEqual(entries, workers | linked)
+        self.assertEqual({n: entries[n] for n in read}, read)
+        self.assertEqual(targets, first + second)
+        self.assertEqual(inc.closure_digest(entries, second), inc.LINKED_CLOSURE_SHA256)
+        self.assertEqual(inc.elf_closure_digest(entries), inc.ELF_CLOSURE_SHA256)
+        inc.validate_profile('agua-ordered', entries, targets)
+        for bad in (first, second, targets[:-1], targets + targets[:1], targets[::-1]):
+            with self.assertRaisesRegex(RuntimeError, 'ordered targets'):
+                inc.validate_profile('agua-ordered', entries, bad)
+        for name, change in [('AguaLELFOrderedCheck', {'imports': []}),
+                             ('AguaLPendingBlockRecord', {'sha256': '0' * 64}),
+                             ('X64MainReadEOF', {'imports': []}),
+                             ('AguaLELFMainReturn', {'sha256': '0' * 64}),
+                             ('AguaLELFChecker', {'sha256': '0' * 64})]:
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'ordered dependency'):
+                inc.validate_profile('agua-ordered', changed, targets)
+
+    def test_ordered_worker_checks_retain_full_kernel_guards(self):
+        self.assertEqual(inc.policies('agua-ordered'), inc.policies('agua-linked'))
+        self.assertEqual(inc.policies('agua-ordered', 'B', '0' * 64), inc.policies('agua', 'B', '0' * 64))
+        digest = inc.closure_digest(self.plan['modules'], self.plan['targets'])
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        with patch.object(inc, 'ORDERED_TARGETS', ('B',)), patch.object(inc, 'ORDERED_CLOSURE_SHA256', digest):
+            result, calls = self.fixture_build(profile='agua-ordered', kernel_log=log)
+            with self.assertRaisesRegex(RuntimeError, 'assumption category'):
+                self.fixture_build(profile='agua-ordered', build_name='unsafe',
+                                   kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        commands = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(commands, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche', 'ConLeche.B']])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        self.assertFalse(json.loads((self.root / 'unsafe/result.json').read_bytes())['recursive_kernel_checked'])
+        self.assertEqual(inc.resource_contract('agua-ordered')['compile']['recursive_kernel_policy'],
+                         inc.fresh.runner_policy(21600, 14 * inc.GIB))
+
     def verdict_fixture(self, log):
         self.add_elf_target()
         for name in sorted(inc.VERDICT_TARGETS):
