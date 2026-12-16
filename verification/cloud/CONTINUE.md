@@ -124,6 +124,13 @@ and [second](evidence/agua-effects-copies-v2/README.md) recovery indexes.
 The [history store](evidence/agua-history-copies-v1/README.md) covers
 seven earlier failed runs.
 
+The [parent reader and worker draft](evidence/agua-parent-effects-v1/README.md)
+adds 12 numeric ticks and reduces both remaining expression memo sites
+and four worker cases to sort and array conditions. The [extended draft](evidence/agua-parent-arrays-v1/README.md)
+uses the array writes to supply the array condition. Use its 11 roots
+for the next compiler attempt, with 3,927 predecessor modules and 22
+new ones. These drafts are outside the running audit.
+
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
 The complete 6,237-module audit remains available as a compiler origin.
