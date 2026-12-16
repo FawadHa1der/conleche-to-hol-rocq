@@ -100,26 +100,42 @@ Proof.
       pose proof (U_range n). pose proof (pool_index_bound (poolTop m)). unfold wordModulus. lia.
     + apply words_set64_other. discriminate.
 Qed.
-Lemma single m i v : High m ->
-  bound i (words m (tierA 0 (poolTier (poolTop m)))) = true ->
-  i = poolIndex (poolTop m) ->
-  Keeps m (set64 (set64 m (tierA 0 (poolTier (poolTop m))) i v)
+Local Lemma single_high m i v :
+  High m -> U (poolIndex (poolTop m)) < capacity m ->
+  Keeps m (set64 (set64 m (Tiered 0 true) i v)
     (tier0 1) (W 0) (add (poolTop m) (W 1))).
 Proof.
-  intros Hot Room Equal S H. subst i. rewrite (proj1 Hot) in Room |- *.
-  set (mid := set64 m (tierA 0 (W 1)) (poolIndex (poolTop m)) v).
+  intros Hot Room S H.
+  set (mid := set64 m (Tiered 0 true) i v).
   assert (Top : poolTop mid = poolTop m) by
     (unfold poolTop,mid;apply read_word_set64_other;discriminate).
   assert (Sz : Upper mid) by (unfold Upper,mid;rewrite size_set64;exact S).
   assert (Cap : capacity mid = capacity m) by (unfold capacity,mid;rewrite size_set64;reflexivity).
   assert (HighMid : High mid) by (unfold High;rewrite Top,Cap;exact H).
   assert (Fits : U (poolIndex (poolTop mid)) + U (W 1) <= capacity mid).
-  { rewrite Top,Cap,one_unsigned. unfold bound in Room. apply Z.ltb_lt in Room.
-    change (U (poolIndex (poolTop m)) < capacity m) in Room. lia. }
+  { rewrite Top,Cap,one_unsigned. lia. }
   pose proof (commit mid (W 1) Fits Sz HighMid) as More.
   rewrite Top in More. destruct More as [A [B C]]. split; [exact A|].
   split; [exact B|]. rewrite C. unfold mid. apply words_set64_other. discriminate.
 Qed.
+
+Local Lemma single_at m i v u :
+  u = W 1 -> High m -> bound i (words m (tierA 0 u)) = true ->
+  i = poolIndex (poolTop m) ->
+  Keeps m (set64 (set64 m (tierA 0 u) i v)
+    (tier0 1) (W 0) (add (poolTop m) (W 1))).
+Proof.
+  intros Tier Hot Room Equal. subst u.
+  apply (single_high m i v Hot). unfold bound in Room. apply Z.ltb_lt in Room.
+  rewrite <- Equal. exact Room.
+Qed.
+
+Lemma single m i v : High m ->
+  bound i (words m (tierA 0 (poolTier (poolTop m)))) = true ->
+  i = poolIndex (poolTop m) ->
+  Keeps m (set64 (set64 m (tierA 0 (poolTier (poolTop m))) i v)
+    (tier0 1) (W 0) (add (poolTop m) (W 1))).
+Proof. intros Hot. exact (single_at m i v _ (proj1 Hot) Hot). Qed.
 
 Lemma prefix m t : words t (tier0 0) = words m (tier0 0) ->
   PoolPrefixAgree m t scratchPoolBase.

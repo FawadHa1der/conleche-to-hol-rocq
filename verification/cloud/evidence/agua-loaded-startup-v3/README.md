@@ -15,3 +15,10 @@ PersistentSyntax in 1.381 seconds. This resolves the [second attempt](../agua-lo
 wall timeout and the reflexive graph extension error.
 
 These are diagnostic compiles only. `full_port_complete=false`.
+
+The [verified diagnostic](verify.json) stopped when the proof of a
+single scratch-pool write reached the 300-second wall limit. The
+3,174 reuses and four fresh successes are intact. Actual coqdep
+ordering placed the worker module before the buffered x64 modules.
+The [retry](../agua-loaded-startup-v4/README.md) moves the x64 dependencies
+earlier and separates the high-tier update from address computation.
