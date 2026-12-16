@@ -7,6 +7,7 @@ compiler input, or any archived evidence. Run outside all proof jobs.
 import argparse
 import ctypes
 import os
+import re
 import secrets
 import stat
 import zlib
@@ -18,6 +19,9 @@ from rocq_diagnostic_archive import digest, need, parse
 
 RUNS = tuple(origins.STARTUP_RUNS[:-1])
 STORE = origins.BASE / 'recovery' / 'startup-copies-v1'
+MANIFESTS = Path(__file__).absolute().with_name('retry-manifests')
+SHA256 = re.compile(r'[a-f0-9]{64}')
+RETRY_NAME = re.compile(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)+-v[1-9][0-9]*')
 # Explicit lists, never infer eligibility from the set of working directories.
 # The two additional batches have independent cache generations and indexes.
 BRANCHES = (
@@ -59,9 +63,51 @@ def archive_pins(batch):
     return pins
 
 
-def select(name, tree, batch='startup'):
+def single_file(parent, leaf, limit=retry.MAX_FILE):
+    """Require an independent regular file, including in the recovery store."""
+    st = os.stat(retry.component(leaf), dir_fd=parent, follow_symlinks=False)
+    metadata(st)
+    return retry.read_at(parent, leaf, st, limit)
+
+
+def pinned_file(path, checksum):
+    with retry.directory(path.parent) as directory:
+        data = single_file(directory, path.name)
+    need(digest(data) == checksum, 'archive hash mismatch: ' + path.name)
+    return data
+
+
+def manifest_pins(checksum):
+    """Only the reviewed digest selects the manifest and recovery namespace."""
+    need(isinstance(checksum, str) and SHA256.fullmatch(checksum), 'invalid manifest SHA256')
+    with retry.directory(MANIFESTS) as directory:
+        raw = single_file(directory, checksum + '.json', 128 << 10)
+    need(digest(raw) == checksum, 'manifest hash mismatch')
+    rows = parse(raw)
+    need(type(rows) is dict and 0 < len(rows) <= 256, 'invalid manifest size or type')
+    reserved = {origins.STARTUP, origins.ORDERED, origins.QUEUE, *origins.AUDIT_ORIGINS}
+    for group in BATCHES.values():
+        reserved.update(group)
+    for name, pin in rows.items():
+        need(len(name) <= 192 and RETRY_NAME.fullmatch(name) and name not in reserved,
+             'invalid or reserved retry name')
+        need(isinstance(pin, str) and SHA256.fullmatch(pin), 'invalid retry SHA256')
+    need(len(set(rows.values())) == len(rows), 'duplicate retry digest')
+    pins = {}
+    for name, pin in sorted(rows.items()):
+        with retry.directory(origins.EV / name) as directory:
+            record = parse(single_file(directory, 'archive.json', 128 << 10))
+        need(type(record) is dict and record.get('build') == name
+             and record.get('base_sha256') == retry.V4 and record.get('archive_sha256') == pin
+             and all(record.get(key) is False for key in retry.FLAGS), 'published retry mismatch: ' + name)
+        pins[name + '/build.retry.xz'] = pin
+    return tuple(sorted(rows)), pins
+
+
+def select(name, tree, batch='startup', *, reviewed=None):
     result = parse(tree['result.json'].data)
-    need(name in BATCHES[batch] and result['status'] == 'failed' and result['compile_only'] is True
+    names = BATCHES[batch] if reviewed is None else reviewed
+    need(name in names and result['status'] == 'failed' and result['compile_only'] is True
          and result['recursive_kernel_checked'] is False, 'not a failed diagnostic in this batch')
     folder = origins.BASE / name
     protected = set()
@@ -97,7 +143,7 @@ def copy_data(fd, leaf, key, meta=None):
 
 def load_blob(fd, key):
     stream = zlib.decompressobj()
-    data = stream.decompress(retry.read_at(fd, key), retry.MAX_FILE + 1)
+    data = stream.decompress(single_file(fd, key), retry.MAX_FILE + 1)
     need(stream.eof and not stream.unused_data and len(data) <= retry.MAX_FILE
          and digest(data) == key, 'wrong compressed object')
     return data
@@ -222,13 +268,13 @@ def update(source, store, rows, action, stamp):
         os.fsync(source)
 
 
-def archived(base, pins, name):
+def archived(base, pins, name, read=retry.read_path):
     if name in HISTORY:
         key = name + '/build.tar.gz'
-        root, tree = retry.read_base(retry.read_path(origins.EV / key, pins[key]))
+        root, tree = retry.read_base(read(origins.EV / key, pins[key]))
     else:
         key = name + '/build.retry.xz'
-        root, tree = retry.decode(base, retry.V4, retry.read_path(origins.EV / key, pins[key]))
+        root, tree = retry.decode(base, retry.V4, read(origins.EV / key, pins[key]))
     need(root == name, 'archive root mismatch')
     retry.validate(name, tree)
     return tree
@@ -237,20 +283,34 @@ def archived(base, pins, name):
 def run(args, store_path):
     saving = args.action == 'save'
     need(saving == (args.index_sha256 is None), 'supply the saved index hash except for save')
-    batch, names = args.batch, BATCHES[args.batch]
-    pins = archive_pins(batch)
+    batch, manifest = args.batch, getattr(args, 'manifest_sha256', None)
+    if manifest is None:
+        names, pins = BATCHES[batch], archive_pins(batch)
+        read = retry.read_path
+    else:
+        need(batch is None, 'select either a manifest or a fixed batch')
+        names, pins = manifest_pins(manifest)
+        read = pinned_file
     base = None
     if batch != 'history':
-        _, base = retry.read_base(retry.read_path(
+        _, base = retry.read_base(read(
             origins.EV / 'agua-pending-erec-suffix-v4/build.tar.gz', retry.V4))
     times = {}
     if saving:
-        store_path.mkdir(mode=0o700)
         with retry.directory(store_path.parent) as parent:
+            os.mkdir(retry.component(store_path.name), 0o700, dir_fd=parent)
             os.fsync(parent)
         index = {}
     else:
-        index = parse(retry.read_path(store_path / 'index.json', args.index_sha256))
+        with retry.directory(store_path) as store:
+            raw = single_file(store, 'index.json')
+        need(digest(raw) == args.index_sha256, 'index hash mismatch')
+        index = parse(raw)
+        if manifest is not None:
+            need(type(index) is dict and set(index) == {'manifest_sha256', 'copies'}
+                 and index['manifest_sha256'] == manifest and type(index['copies']) is dict,
+                 'different cache manifest')
+            index = index['copies']
         if batch == 'history':
             times = index.pop('times')
             need(set(times) == set(names), 'different historical time roster')
@@ -258,8 +318,8 @@ def run(args, store_path):
     seen, checked = set(), {}
     with retry.directory(store_path) as store:
         for name in names:
-            tree = archived(base, pins, name)
-            candidates = select(name, tree, batch)
+            tree = archived(base, pins, name, read)
+            candidates = select(name, tree, batch, reviewed=names if manifest is not None else None)
             with retry.directory(origins.BASE / name) as source:
                 actual, objects = retry.scan_fd(source, objects=True)
                 if batch == 'history':
@@ -292,9 +352,14 @@ def run(args, store_path):
             print(name, len(rows), sum(v[-1] for v in rows.values()), flush=True)
             del tree
         if saving:
-            raw = retry.encode(dict(index, times=times) if batch == 'history' else index)
+            record = dict(index, times=times) if batch == 'history' else index
+            if manifest is not None:
+                record = {'manifest_sha256': manifest, 'copies': index}
+            raw = retry.encode(record)
+            need(len(raw) <= retry.MAX_FILE, 'oversized recovery index')
             save(store, 'index.json', raw)
             os.fsync(store)
+            need(single_file(store, 'index.json') == raw, 'recovery index write mismatch')
             print('Index SHA256', digest(raw))
     print(args.action, sum(map(len, index.values())), 'copies,', len(checked), 'unique objects,',
           sum(row[-1] for rows in index.values() for row in rows.values()), 'bytes')
@@ -305,15 +370,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['save', 'check', 'compact', 'restore'])
     parser.add_argument('--index-sha256')
-    parser.add_argument('--batch', choices=BATCHES, default='startup',
-                        help='fixed failed retry group with a separate recovery directory')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--batch', choices=BATCHES, help='fixed retry group (default startup)')
+    selection.add_argument('--manifest-sha256',
+                           help='reviewed digest of retry-manifests/<digest>.json')
     parser.add_argument('--generation', type=int, default=1,
                         help='use a fresh positive integer to retry an interrupted save')
     args = parser.parse_args()
     need(0 < args.generation < 10000, 'invalid generation')
-    store_path = STORE.with_name(args.batch + '-copies-v' + str(args.generation))
+    if args.manifest_sha256 is None:
+        args.batch = args.batch or 'startup'
+        prefix = args.batch
+    else:
+        need(SHA256.fullmatch(args.manifest_sha256), 'invalid manifest SHA256')
+        prefix = 'reviewed-' + args.manifest_sha256
+    store_path = STORE.with_name(prefix + '-copies-v' + str(args.generation))
     if args.action == 'compact':
-        run(argparse.Namespace(action='check', index_sha256=args.index_sha256, batch=args.batch), store_path)
+        run(argparse.Namespace(**{**vars(args), 'action': 'check'}), store_path)
     run(args, store_path)
 
 
