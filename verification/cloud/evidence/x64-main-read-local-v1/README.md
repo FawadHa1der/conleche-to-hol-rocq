@@ -11,3 +11,13 @@ The [request plan](../agua-elf-request-rows-v1/plan.json) is the base.
 
 The same time limits, compiler checks and eventual joint kernel
 requirements apply. `full_port_complete=false`.
+
+## First run
+
+The [archive comparison](verify.json) confirmed 483 reuses, ten new
+compiles and a timeout in X64MainReadEOF after 300 seconds. The
+[origin check](check-origins.log) verified 6,611 files for all 493
+successes. The region and first read chains compiled. The revised
+X64MainReadMalloc compiled in 2.425 seconds after the previous timeout.
+The EOF proof stopped before finishing the close stack write.
+No kernel ran. `full_port_complete=false`.

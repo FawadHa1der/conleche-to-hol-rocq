@@ -30,3 +30,14 @@ includes the new selector. [Review](review-b.py) verified both receipts.
 Restore as for trial a with the extension from
 `4c3b030eaa09778916661668ab3f62875e810cd1`.
 `full_port_complete=false`.
+
+## Trial c
+
+[The candidate](trial-c.tar.gz) splits both literal cases before
+introducing the hypotheses. It uses branch witnesses in the projection
+and output frame proofs. The two successful guard proofs are unchanged.
+[The review](review-c.json) matched all 413 trace events, six selected
+exports, both command receipts and 1,660 distinct files. Runtime was
+21.05 seconds. The diagnostic is separate from the registered prefix,
+which ends at row 110. Use the extension revision specified for trial b.
+`full_port_complete=false`.

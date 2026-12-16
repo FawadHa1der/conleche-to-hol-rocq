@@ -147,6 +147,29 @@ Definition ReadFrame b sp sent stop p :=
   CloseFrame b sp sent stop p /\ regs stop RBP = regs sent RBP /\
   regs stop R13 = regs sent R13.
 
+(** Prove the close call for an abstract state. The concrete read
+    result changes R14 and flags, but not memory, RBP, R15 or RSP. *)
+Lemma close_after_read f b sp jobs desc size ptr a :
+  0 <= b -> 2642696+b <= Z.of_nat sp -> Z.of_nat (sp+48) < wordModulus ->
+  callSP a = address sp -> regs a RBP = desc -> regs a R14 = size -> regs a R15 = ptr ->
+  load 8 (dmem a) (address (sp+40)) = Some (U jobs) -> ImageAt f b (dmem a) ->
+  CloseAtCall false f b sp jobs desc size ptr (endCall b a) /\
+  dmem (endCall b a) = store 8 (dmem a) (address sp) (U (site b 1498697)).
+Proof.
+  intros Low Above Top Pos FD Next Ptr Saved Loaded.
+  assert (Write : dmem (endCall b a) = store 8 (dmem a) (address sp) (U (site b 1498697))).
+  { change (store 8 (dmem a) (callSP a) (U (site b 1498697)) =
+      store 8 (dmem a) (address sp) (U (site b 1498697))). rewrite Pos. reflexivity. }
+  split; [|exact Write].
+  split; [exact (f_equal (fun w => W (lo32 (U w))) FD)|].
+  split; [exact Next|]. split; [exact Ptr|]. split; [exact Pos|].
+  split; [exact (@call_return_word (copied a) (site b 1498697))|]. split.
+  - rewrite Write, store_preserves_disjoint_word by exact (apart sp Top). exact Saved.
+  - rewrite Write. apply keep_store; [exact Low|exact Above|lia|exact Loaded].
+Qed.
+
+Local Opaque endCall.
+
 Theorem read_return f b sp jobs desc cap size ptr sent stop p bits :
   0 <= b -> 2642696+b <= Z.of_nat sp -> Z.of_nat (sp+48) < wordModulus ->
   EndFile f -> ReadRequest f b sp jobs desc cap size ptr sent ->
@@ -186,17 +209,11 @@ Proof.
     rewrite Ended in Next.
     replace (add (W 0) size) with size in Next by
       (unfold add; rewrite Zero, Z.add_0_l, W_U; reflexivity).
-    assert (Write : dmem (endCall b a) = store 8 (dmem stop) (address sp) (U (site b 1498697)))
-      by (rewrite <- Pos; reflexivity).
     exists (endCall b a). split.
     + exact (X64MainMoves.drive_more closeExecute 6 2 _ _ _ _ _ _ Run
         (end_call b a (skip (skip bits)) Code Free)).
-    + split; [|exact Write].
-      split; [exact (f_equal (fun w => W (lo32 (U w))) (eq_trans KeepFD FD))|].
-      split; [exact Next|]. split; [exact (eq_trans KeepPtr Ptr)|]. split; [exact Pos|].
-      split; [exact (@call_return_word (copied a) (site b 1498697))|]. split.
-      * rewrite Write, store_preserves_disjoint_word by exact (apart sp Top). exact Saved.
-      * rewrite Write. apply keep_store; [exact Low|exact Above|lia|exact Loaded].
+    + exact (close_after_read f b sp jobs desc size ptr a Low Above Top Pos
+        (eq_trans KeepFD FD) Next (eq_trans KeepPtr Ptr) Saved Loaded).
   - intro More.
     assert (Nonzero : U (regs stop RAX) <> 0).
     { intro Bad. apply More, U_injective. rewrite Bad. symmetry. exact Zero. }

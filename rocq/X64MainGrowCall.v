@@ -29,6 +29,15 @@ Definition Reallocation f b sp jobs desc cap ptr xs req :=
 
 Local Opaque W U store load readExecute.
 
+(** Express the CALL's effect on an arbitrary pre-call state before
+    specializing to the result of the preceding TEST. *)
+Lemma grow_store b sp a :
+  callSP a = address sp ->
+  dmem (growCall b a) = store 8 (dmem a) (address sp) (U (site b 1498655)).
+Proof.
+  intro SP. exact (f_equal (fun q => store 8 (dmem a) q (U (site b 1498655))) SP).
+Qed.
+
 Theorem full_return f b sp jobs desc cap ptr xs sent ys stop p bits :
   0 <= b -> 2642696+b <= Z.of_nat sp -> Z.of_nat (sp+48) < wordModulus ->
   GrowFile f -> Below sp ptr cap -> PrefixRead f b sp jobs desc cap ptr xs sent ->
@@ -60,7 +69,7 @@ Proof.
   - intro Safe. rewrite (proj2 (Z.ltb_lt _ _) Safe) in Guard.
     pose proof (stack_slot sp d Stack) as SP.
     assert (Write : dmem (growCall b a) =
-      store 8 (dmem d) (address sp) (U (site b 1498655))) by (rewrite <- SP; reflexivity).
+      store 8 (dmem d) (address sp) (U (site b 1498655))) by exact (grow_store b sp a SP).
     exists (growCall b a). split.
     + exact (X64MainMoves.drive_more readExecute 12 3 _ _ _ _ _ _ Guard
         (send_run b a rest Loaded Free)).
