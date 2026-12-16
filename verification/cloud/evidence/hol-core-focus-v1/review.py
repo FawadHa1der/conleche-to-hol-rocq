@@ -10,7 +10,8 @@ ROOT = Path('/workspace/.proof-native/hol-123-next')
 CLOUD = HERE.parents[1]
 CASES = {'core-a': 'resource_stopped', 'core-b': 'resource_stopped',
          'core-c': 'resource_stopped',
-         'core-d': 'command_failed'}
+         'core-d': 'command_failed',
+         'core-e': 'command_passed_not_proof_accepted'}
 
 
 def read(path):

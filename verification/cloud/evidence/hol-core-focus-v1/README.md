@@ -46,3 +46,13 @@ continuation at 125:9 hit a tactic depth limit and the beta term frame at
 126:6 lacked an assumption to pop. These blocked 126:7. See the
 [replay inputs and results](trial-core-d.tar.gz). This command failed.
 No registration or full-port credit.
+
+The [fifth trial](core-e.log) passed all 24 focused propositions.
+The revised continuation uses the exact peel theorem and constructor
+injectivity. The frame proof now closes the empty list before using
+the induction hypothesis. The final application proof uses separate
+lambda, stuck and reducing cases. The [review](review-e.json)
+matched both receipts, 1,716 inputs, all 701 events and the final
+marker. The proof run took 43.806 seconds. The [trial archive](trial-core-e.tar.gz)
+contains the exact four candidates and the successful check. Full
+linear replay and registration remain open.
