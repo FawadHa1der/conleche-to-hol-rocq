@@ -125,7 +125,9 @@ example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
 The [tail and queue draft](evidence/agua-elf-tail-queue-v1/README.md)
 adds the saved registers at print_verdict and ordered origins of pending
-slots. Its ten additions await compilation. The
+slots. The [combined build](evidence/agua-pending-erec-suffix-v2/README.md)
+compiled these additions, the hint loop and the EREC loss reduction.
+One error in the main prologue blocked four dependents. The
 [installation history](evidence/agua-pending-history-v1/README.md)
 uses the selected tag to decode each group before promotion and
 retains the exact remaining installation suffix. Use the
