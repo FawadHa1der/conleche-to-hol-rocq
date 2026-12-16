@@ -14,7 +14,9 @@ From ConLeche Require Import Syntax CachedBinderInference BlockInstall SourceInd
   AguaLPendingWorkerOrder
   AguaLPendingDriver AguaLPendingWorkerGate AguaLPendingStampVisit AguaLPendingWorkerMatch
   AguaLPendingGuardBounds AguaLPendingGraphWalk AguaLPendingBoundCalls
-  AguaLPendingWorkerGraphCode AguaLPendingWorkerGraphEffects.
+  AguaLPendingWorkerGraphCode AguaLPendingWorkerGraphEffects
+  AguaLPendingWorkerInterns AguaLPendingWorkerPoolEntry AguaLPendingWorkerPoolVisit
+  AguaLPendingWorkerPoolAccess AguaLPendingSliceClosed.
 Import ListNotations X64Words AguaL AguaLEnvRec
   AguaLIwReset AguaLPreparedSourceRows AguaLPendingDecode AguaLPendingLoaded
   AguaLPendingRichQueue AguaLPendingWorker AguaLPendingValueCalls AguaLPendingCoreCalls
@@ -29,6 +31,23 @@ Local Opaque AguaCheckerSourceProgram W U add run exec invoke
   iwResetMemory decVG CachedExecutable.core preparedDecls.
 
 
+(** Scratch payloads are read at the actual pool call. Persistent
+    slices and empty scratch strings follow from the ordered prefix. *)
+Definition Effects root fuel args initial base :=
+  AguaLPendingWorkerInterns.Children root fuel args initial /\
+  AguaLPendingWorkerPoolAccess.Scratch root fuel args initial /\
+  AguaLPendingWorkerGraphEffects.Misses root fuel args initial base.
+
+Lemma effects root fuel args initial base :
+  AguaLPendingWorkerPoolEntry.node root ->
+  AguaLPendingWorkerPoolEntry.Entry initial ->
+  Effects root fuel args initial base ->
+  AguaLPendingWorkerGraphEffects.Required root fuel args initial base.
+Proof.
+  intros Node AtCall (Child & Old & Memo).
+  exact (AguaLPendingWorkerPoolAccess.required _ _ _ _ _ Node AtCall Child Old Memo).
+Qed.
+
 Definition Required mode fe entry group k v levels base m t f :=
   let r := CachedExecutable.core mode (view fe entry) in
   let Rel := ReadyAt levels base entry group in
@@ -41,7 +60,7 @@ Definition Required mode fe entry group k v levels base m t f :=
       BlockInstallation.ret (expected,s1) /\
     CachedLevels.Valid s1 /\
     PhysicalExpr (inferred f) (head_word (types f)) expected /\
-    AguaLPendingWorkerGraphEffects.Required "infer" (inner f)
+    Effects "infer" (inner f)
       [W 0;v;W 0;type_word group] ready base /\
     (Rel (inferred f) s1 ->
      run AguaCheckerSourceProgram (depth f) "whnf" [W 0;v;W 0;head_word (types f)]
@@ -50,7 +69,7 @@ Definition Required mode fe entry group k v levels base m t f :=
        CachedCoreCalls.whnf r 0 expected s1 = BlockInstallation.ret (result,s2) /\
        CachedLevels.Valid s2 /\
        PhysicalExpr (normalized f) (head_word (sorts f)) result /\
-       AguaLPendingWorkerGraphEffects.Required "whnf" (depth f)
+       Effects "whnf" (depth f)
          [W 0;v;W 0;head_word (types f)] (inferred f) base /\
        (Rel (normalized f) s2 ->
         forall u, result = ESort u -> PhysicalLevel (normalized f) (level f) u ->
@@ -69,23 +88,27 @@ Definition Required mode fe entry group k v levels base m t f :=
 
 Theorem simulation mode fe entry group k v levels base m t f :
   physicalLevelView base (pinned base) = Some NodeZero ->
+  AguaLPendingWorkerPoolEntry.Entry (iwResetMemory m) ->
+  AguaLPendingWorkerPoolEntry.Entry (inferred f) ->
   Required mode fe entry group k v levels base m t f ->
   AguaLPendingBoundCalls.Simulation mode fe entry group k v levels base m t f.
 Proof.
-  intros Pin Support Initial First.
+  intros Pin Reset MidPool Support Initial First.
   destruct (Support Initial First)
     as (expected & s1 & Infer & Valid & Read & Facts & Tail).
   exists expected,s1. split; [exact Infer|]. split; [exact Valid|]. split; [exact Read|].
   split.
   - exact (AguaLPendingWorkerGraphEffects.effects _ _ _ _ _ _ _ levels
-      (proj1 AguaLPendingWorkerGraphCode.roots) Pin Facts First).
+      (proj1 AguaLPendingWorkerGraphCode.roots) Pin
+      (effects _ _ _ _ _ (proj1 AguaLPendingWorkerPoolEntry.roots) Reset Facts) First).
   - intros Mid Whnf.
     destruct (Tail Mid Whnf)
       as (result & s2 & Norm & Valid2 & Read2 & Facts2 & More).
     exists result,s2. split; [exact Norm|]. split; [exact Valid2|]. split; [exact Read2|].
     split; [|exact More].
     exact (AguaLPendingWorkerGraphEffects.effects _ _ _ _ _ _ _ levels
-      (proj2 AguaLPendingWorkerGraphCode.roots) Pin Facts2 Whnf).
+      (proj2 AguaLPendingWorkerGraphCode.roots) Pin
+      (effects _ _ _ _ _ (proj2 AguaLPendingWorkerPoolEntry.roots) MidPool Facts2) Whnf).
 Qed.
 
 Definition Calls input m count last user levels base entries mode fe :=
@@ -100,14 +123,17 @@ Definition Calls input m count last user levels base entries mode fe :=
     AguaLPendingWorkerOrder.Ordered k v g (vg pc) (heap s) (heap t) f ->
     Required mode fe entry (vg pc) k v levels base (heap s) (heap t) f.
 
-Theorem calls input m count last user levels base entries mode fe :
+Theorem calls input pins m count last user levels base entries mode fe :
+  AguaLPendingDriver.Handoff input pins m count ->
   physicalLevelView base (pinned base) = Some NodeZero ->
   Calls input m count last user levels base entries mode fe ->
   AguaLPendingGraphWalk.Calls input m count last user levels base entries mode fe.
 Proof.
-  intros Pin Work j pc entry v g k s t f Size Found Queued Pos Prep Rows Visited Flow.
+  intros Hand Pin Work j pc entry v g k s t f Size Found Queued Pos Prep Rows Visited Flow.
+  destruct (AguaLPendingWorkerPoolVisit.both _ _ _ _ _ _ _ _ _ _ _
+    (AguaLPendingSliceClosed.ready _ _ _ _ Hand) Visited Flow) as [Reset Mid].
   exact (AguaLPendingBoundCalls.matched _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Prep Pos
-    (simulation _ _ _ _ _ _ _ _ _ _ _ Pin
+    (simulation _ _ _ _ _ _ _ _ _ _ _ Pin Reset Mid
       (Work j pc entry v g k s t f Size Found Queued Pos Prep Rows Visited Flow))).
 Qed.
 End AguaLPendingLocalCalls.

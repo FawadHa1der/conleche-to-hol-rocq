@@ -4,9 +4,9 @@
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL AguaLAbiLayout AguaCheckerSourceProgram
   AguaLPendingGraphState AguaLPendingPinResources AguaLPendingReady
-  AguaLPendingRomFold AguaLPendingPinComplete AguaLPendingPinSites
+  AguaLPendingRomFold AguaLPendingPromoteSites AguaLFrontStrPutPool AguaLPendingPinComplete AguaLPendingPinSites
   AguaLPendingGraphInstall AguaLPendingGraphTargets AguaLPendingSliceClosed
-  AguaLPendingFailedVisit AguaLPendingLocalCalls AguaLArenaLevelScratchInvariant.
+  AguaLPendingFailedVisit AguaLPendingWorkerPoolVisit AguaLPendingLocalCalls AguaLArenaLevelScratchInvariant.
 From ConLeche Require Import Syntax CachedState CachedPending
   X64Words AguaL AguaLIwReset AguaLArenaLevelGraph AguaLArenaLevelPhysicalNodes
   AguaLPreparedSourceRows AguaLPendingDriver AguaLPendingPhaseB
@@ -37,14 +37,16 @@ Definition Sites levels base len :=
     ld64 (heap pinned) (tier0 67) (W 0) = Ok (W (Z.of_nat len)) ->
     Resources (heap pinned) ->
     forall y, Observed y (heap pinned) -> Closed y -> Grows x y ->
-      AguaLPendingRomFold.Required y 0 len (W 0) (heap pinned).
+      AguaLPendingPromoteSites.Required y 0 len (W 0) (heap pinned).
 
 Theorem sufficient levels base len :
   Sites levels base len -> AguaLPendingPinComplete.Sites levels base len.
 Proof.
   intros Calls x fuel first pv pinned At Obs Off Depth Start Run Count Room y Live Shut Grow.
   exact (AguaLPendingRomFold.steps _ _ _ _ _ Room
-    (Calls x fuel first pv pinned At Obs Off Depth Start Run Count Room y Live Shut Grow)).
+    (AguaLPendingPromoteSites.required _ _ _ _ _
+      (AguaLFrontStrPutPool.pool_ok_small _ (proj1 Room))
+      (Calls x fuel first pv pinned At Obs Off Depth Start Run Count Room y Live Shut Grow))).
 Qed.
 
 Local Opaque preparedDecls physicalLevelView pinned queueOf.
@@ -84,7 +86,9 @@ Proof.
   split; [exact First|]. split; [exact Err|]. split; [exact Size|]. split; [exact Found|].
   split; [exact Pos|]. split; [exact Rows|]. split; [exact Event|]. split; [exact Flow|].
   split; [exact Growth|]. split; [exact Invariant|]. split; [exact Flag|].
+  destruct (AguaLPendingWorkerPoolVisit.both _ _ _ _ _ _ _ _ _ _ _
+    (AguaLPendingSliceClosed.ready _ _ _ _ Hand) Event Flow) as [Reset Mid].
   intro Support. exact (Missing later Growth
-    (AguaLPendingLocalCalls.simulation _ _ _ _ _ _ _ _ _ _ _ Pin Support)).
+    (AguaLPendingLocalCalls.simulation _ _ _ _ _ _ _ _ _ _ _ Pin Reset Mid Support)).
 Qed.
 End AguaLPendingFailedSite.
