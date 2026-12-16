@@ -76,11 +76,11 @@ Lemma returned j es s vs : accepts j es = true -> poolTier (locals s j) = W 0 ->
 Proof.
   destruct es as [|e rest].
   - intros _ _ Run. cbn [evalArgs] in Run. injection Run as Eq. subst vs. exact pool_zero_tier.
-  - destruct e; cbn [accepts]; try discriminate.
-    + intros Check Tier Run. apply X64Words.eqb_spec in Check. subst.
+  - destruct e; cbn [accepts]; intro Check; try discriminate Check.
+    + intros Tier Run. apply X64Words.eqb_spec in Check. subst.
       cbn [evalArgs evalE bind] in Run. destruct (evalArgs rest s); cbn [bind] in Run; [|discriminate].
       injection Run as Eq. subst vs. exact pool_zero_tier.
-    + intros Check Tier Run. apply Nat.eqb_eq in Check. subst.
+    + intros Tier Run. apply Nat.eqb_eq in Check. subst.
       cbn [evalArgs evalE bind] in Run. destruct (evalArgs rest s); cbn [bind] in Run; [|discriminate].
       injection Run as Eq. subst vs. exact Tier.
 Qed.
@@ -178,7 +178,7 @@ Proof.
   - destruct (@invoke_body _ _ _ _ _ _ _ _ Find Run) as (sig & last & Body & Replies & _).
     rewrite Replies. destruct k as [|k]; [rewrite exec_zero in Body;discriminate|].
     rewrite exec_unroll in Body.
-    exact (from_code k _ _ _ _ (pinned _ _ Chosen Find) Cur Off Body).
+    exact (from_code k _ (State (heap s) (localsInit args)) sig last (pinned _ _ Chosen Find) Cur Off Body).
   - unfold invoke in Run. rewrite Find in Run. discriminate.
 Qed.
 End AguaLPendingSliceReturns.
