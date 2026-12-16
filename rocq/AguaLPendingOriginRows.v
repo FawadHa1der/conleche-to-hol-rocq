@@ -89,6 +89,7 @@ Definition Addresses user levels start raw m count :=
 Definition OrderedChecks input m count :=
   exists user levels start raw k signal last,
     Parsed input user /\ SourceRows user levels (heap start) raw /\
+    readWord (heap start) (tier0 1) (W 1) = W 0 /\
     abiFuelM = Datatypes.S k /\ [marker count] = retVal signal /\ m = heap last /\
     NamesPinned (heap start) (W 1) checkerReservedPrimaryNames /\
     pendCount (heap start) = 0 /\
@@ -129,13 +130,13 @@ Proof.
   destruct Ready
     as (user & Parse & lines & k & signal & last & start & names & levels & lists &
         graph & persistent & scratch & handles & nh & lh & raw & ds & _ & _ &
-        Fuel & Word & Heap & _ & _ & _ & _ & Rows & _ & Pinned & _ & Zero & Rest).
+        Fuel & Word & Heap & _ & _ & _ & _ & Rows & Flag & Pinned & _ & Zero & Rest).
   pose proof (traversal k (setLocs start [2%nat] [W 0]) signal last
     (List.length (preparedDecls user)) (proj1 Rows) Rest) as Trace.
   pose proof (slots k (setLocs start [2%nat] [W 0]) last user levels ds Rows Zero Trace)
     as Ordered.
   exists user,levels,start,ds,k,signal,last.
-  split; [exact Parse|]. split; [exact Rows|]. split; [exact Fuel|].
+  split; [exact Parse|]. split; [exact Rows|]. split; [exact Flag|]. split; [exact Fuel|].
   split; [exact Word|]. split; [exact Heap|]. split; [exact Pinned|].
   split; [exact Zero|]. split; [exact Rest|].
   split; [exact (source_reads user levels ds k (setLocs start [2%nat] [W 0]) last Rows Trace)|].

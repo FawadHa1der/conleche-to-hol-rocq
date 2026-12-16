@@ -1,10 +1,13 @@
 (** Connect each queued triple to the same prepared row and the actual
     promotion that followed its dispatch. The fold is the one obtained
-    from the residual execution in OrderedChecks. *)
+    from the residual execution in OrderedChecks. The prepared scratch flag
+    and the source views force the direct promotion path. Only survival
+    across the observed installation suffix remains to be proved. *)
 From Stdlib Require Import Lists.List Strings.String Arith.PeanoNat ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words AguaL AguaLArenaHandleBitOps AguaLAbiLayout
   AguaLFrontAllFileFast AguaLFrontFullDeclarationArena AguaLPreparedSourceRows
   AguaLErecAllocMeaning AguaLEnvPromoteVg AguaLInstallRowReads AguaLInstallDataFrame
+  AguaLPendingRowBounds AguaLPendingRowPersistent AguaLArenaMemory
   AguaLInstallSourceRows AguaLInstallFoldOrdered AguaCheckerSourceProgram
   AguaCheckerEntryAfterFrontend AguaLRomNamesPins AguaCheckerReservedNameValues
   AguaLPendingDecode AguaLPendingReads AguaLPendingMarker AguaLPendingPhaseB
@@ -14,6 +17,7 @@ From ConLeche Require Import X64Words AguaL AguaLArenaHandleBitOps AguaLAbiLayou
 Import ListNotations X64Words AguaL AguaLArenaHandleBitOps AguaLAbiLayout
   AguaLFrontAllFileFast AguaLFrontFullDeclarationArena AguaLPreparedSourceRows
   AguaLErecAllocMeaning AguaLEnvPromoteVg AguaLInstallRowReads AguaLInstallSourceRows
+  AguaLPendingRowBounds AguaLPendingRowPersistent
   AguaLInstallFoldOrdered AguaLRomNamesPins AguaLPendingDecode AguaLPendingReads
   AguaLPendingMarker AguaLPendingPhaseB AguaLPendingDriver AguaLPendingSomeFrame
   AguaLPendingOriginStep AguaLPendingOriginFold AguaLPendingOriginDriver
@@ -36,30 +40,36 @@ Definition Matched prepared j i v g len acc folded m count :=
     Decoded prepared (W (Z.of_nat i)) v (heap mid) g /\
     Raised prepared i v (heap mid) g vk c x ws /\
     steps (Datatypes.S i) len (hd (W 0) returned) (heap mid) acc folded /\
-    (Fits c x ws ->
-      Keeps (Datatypes.S i) len (hd (W 0) returned) (heap mid) acc folded
+    Readback prepared i (heap mid) g vk c x ws /\
+    decPend (heap mid) j = Some (item prepared i v vk c x ws) /\
+    (Keeps (Datatypes.S i) len (hd (W 0) returned) (heap mid) acc folded
         j g (W (Z.of_nat i)) v (installed prepared i vk c x ws) ->
       decPend m j = Some (item prepared i v vk c x ws) /\
       forall last, PendingRun m count last -> DecodedCall m j (item prepared i v vk c x ws)).
 
-Lemma match_push prepared j i v g len acc folded m count :
+Lemma match_push user levels raw prepared j i v g len acc folded m count :
+  Closed prepared -> SourceRows user levels prepared raw ->
+  i < List.length (preparedDecls user) ->
   AtPush prepared folded j i v g len acc ->
   Stored m j g (W (Z.of_nat i)) v -> j < Z.to_nat (U count) ->
   (Z.of_nat i < wordModulus)%Z -> erecP m = erecP folded ->
   Matched prepared j i v g len acc folded m count.
 Proof.
-  intros (fuel & s & returned & mid & Before & New & Call & Push & Decode & StoredAt & Tail)
+  intros Flag Rows Range (fuel & s & returned & mid & Before & New & Call & Push & Decode & StoredAt & Tail)
     Entry Inside Bound Pool.
   destruct (raised _ _ _ _ _ Decode) as (vk & c & x & ws & Issued).
+  destruct (AguaLPendingRowBounds.source _ _ _ _ _ _ _ _ _ _ _ _ Flag Rows Range Issued)
+    as (d & _ & _ & Read).
   exists fuel,s,returned,mid,vk,c,x,ws.
   split; [exact Before|]. split; [exact New|]. split; [exact Call|]. split; [exact Push|].
   split; [exact Decode|]. split; [exact Issued|]. split; [exact Tail|].
-  intros Fit Frame.
-  destruct Issued as (ci & code & k' & src & next & before & pointers & promoted & copied &
-    _ & _ & _ & _ & _ & _ & Fitted).
+  split; [exact Read|].
+  destruct Read as (Fit & Same & Meaning). rewrite <- Same in Meaning.
+  split; [exact (handoff_record _ _ _ _ _ _ StoredAt Bound Meaning)|].
+  intro Frame.
   assert (Out : decPend m j = Some (item prepared i v vk c x ws)).
   { apply (handoff_record _ _ _ _ _ _ Entry Bound). rewrite Pool.
-    exact (suffix _ _ _ _ _ _ _ _ _ _ _ Tail Frame ltac:(lia) StoredAt (Fitted Fit)). }
+    exact (suffix _ _ _ _ _ _ _ _ _ _ _ Tail Frame ltac:(lia) StoredAt Meaning). }
   split; [exact Out|]. intros last Run. apply observed_call; [exact Out|].
   destruct (pending_reads _ _ _ Run) as [_ [_ Calls]]. exact (Calls j Inside).
 Qed.
@@ -79,6 +89,7 @@ Definition QueueRows input m count :=
   exists user levels start raw k signal last pins pinned acc folded packed compacted,
     let len := List.length (preparedDecls user) in
     Parsed input user /\ SourceRows user levels (heap start) raw /\
+    Closed (heap start) /\
     abiFuelM = Datatypes.S k /\ [marker count] = retVal signal /\ m = heap last /\
     NamesPinned (heap start) (W 1) checkerReservedPrimaryNames /\
     pendCount (heap start) = 0 /\
@@ -99,7 +110,7 @@ Definition QueueRows input m count :=
 Theorem match_rows input pins m count :
   Handoff input pins m count -> OrderedChecks input m count -> QueueRows input m count.
 Proof.
-  intros Hand (user & levels & start & raw & k & signal & last & Parse & Rows & Fuel &
+  intros Hand (user & levels & start & raw & k & signal & last & Parse & Rows & Flag & Fuel &
     Result & EndHeap & Reserved & Zero & Run & Calls & Count & Size & AddressesAt).
   destruct Calls as (pv & pinned & acc & folded & packed & compacted & Intern & _ & _ &
     Fold & Order & Each & _ & Pack & Last).
@@ -113,7 +124,7 @@ Proof.
   assert (Bound : (Z.of_nat (List.length (preparedDecls user)) < wordModulus)%Z).
   { rewrite <- (proj1 Rows). exact (proj2 (U_range _)). }
   exists user,levels,start,raw,k,signal,last,pv,pinned,acc,folded,packed,compacted.
-  split; [exact Parse|]. split; [exact Rows|]. split; [exact Fuel|].
+  split; [exact Parse|]. split; [exact Rows|]. split; [exact Flag|]. split; [exact Fuel|].
   split; [exact Result|]. split; [exact EndHeap|]. split; [exact Reserved|].
   split; [exact Zero|]. split; [exact Run|]. split; [exact Intern|]. split; [exact Fold|].
   split; [exact Order|]. split; [exact Pack|]. split; [exact End|]. split; [exact Pool|].
@@ -123,8 +134,8 @@ Proof.
   exists i,d,g,v. split; [exact Rank|]. split; [exact Room|]. split; [exact At|].
   split; [exact RowAt|]. split; [exact (proj2 (proj1 (Each i d) At))|].
   split; [exact Entry|]. split; [exact Strict|]. split; [|exact CalledAt].
-  refine (match_push (heap start) j i v g (List.length (preparedDecls user)) acc (heap folded)
-    m count _ Entry Inside ltac:(lia) Pool).
+  refine (match_push user levels raw (heap start) j i v g (List.length (preparedDecls user))
+    acc (heap folded) m count Flag Rows (proj2 Rank) _ Entry Inside ltac:(lia) Pool).
   destruct (unchanged_call "intern_all_pins" _ _ _ _ _ eq_refl Intern) as [First _].
   destruct (unchanged_call "par_compact" _ _ _ _ _ eq_refl Pack) as [Final Array].
   cbn [heap setLocs setLoc] in First, Final, Array.

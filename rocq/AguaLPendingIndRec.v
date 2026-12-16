@@ -51,6 +51,7 @@ Local Ltac reduce_body H :=
 
 (** The two reads of a vector length straddle an erec_alloc, whose only
     store is to the control table. They are the very same word. *)
+Local Transparent ld64.
 Lemma fresh old k n m bases t :
   Keep old m -> run AguaCheckerSourceProgram k "erec_alloc" [n] m = Ok (bases,t) ->
   Keep old t /\ Room old (hd (W 0) bases) (U n) /\
@@ -60,11 +61,13 @@ Proof.
   pose proof (from_run _ _ _ _ _ _ Run) as Call.
   destruct (alloc old k n (State m (localsInit [])) _ _ Kept Call) as [Next Space].
   split; [exact Next|]. split; [exact Space|].
-  destruct (checker_erec_alloc_meaning _ _ _ _ _ (proj1 Kept) Call)
+  destruct (checker_erec_alloc_meaning k (State m (localsInit [])) n bases
+    (State t (localsInit [])) (proj1 Kept) Call)
     as [_ (base & _ & _ & Memory & _)].
   change (t = AguaLErecAlloc.allocated m base n) in Memory. subst t. intro i.
   unfold ld64. reflexivity.
 Qed.
+Local Opaque ld64.
 
 Lemma copy old fuel d src n s values t :
   Keep old (heap s) -> Room old d (U n) ->
@@ -89,7 +92,7 @@ Proof.
       as [[rs next]|err] eqn:Tail; reduce_body Body; [|discriminate].
     injection Body as Signal StateEq. subst sig last.
     pose proof (AguaLEnvPromoteKeep.write old _ _ v Kept (proj1 Space)) as Prefix.
-    exact (IH _ _ _ (State (set64 (heap s) (tier0 136) d v) (localsInit [])) _ _ Prefix
+    exact (IH (add d (W 1)) (add src (W 1)) (sub n (W 1)) (State (set64 (heap s) (tier0 136) d v) (localsInit [])) _ _ Prefix
       (AguaLEnvPromoteStores.remaining old d n Space Empty) (from_run _ _ _ _ _ _ Tail)).
 Qed.
 
@@ -128,7 +131,7 @@ Proof.
     as [[vs after]|err] eqn:Copy; reduce_body Body; [|discriminate].
   injection Body as Signal StateEq. subst sig t.
   split; [reflexivity|]. unfold Sized. split; [exact (copied _ _ _ _ _ _ _ _ Next Room Copy)|].
-  cbn [locals setLocs setLoc Nat.eqb]. rewrite U_W. unfold wordModulus. lia.
+  cbn [locals setLocs setLoc Nat.eqb]. rewrite (U_W 9), Z.mod_small by (unfold wordModulus; lia). split; [lia|intros; lia].
 Qed.
 
 Local Opaque rules.
@@ -141,11 +144,11 @@ Proof.
   destruct (X64Words.eqb (locals s 1) (W 3)) eqn:Three; reduce_body Body.
   - injection Body as Signal StateEq. subst sig t. split; [reflexivity|].
     unfold Sized. split; [exact Prior|]. cbn [locals setLoc Nat.eqb].
-    rewrite U_W. unfold wordModulus. lia.
+    rewrite (U_W 20), Z.mod_small by (unfold wordModulus; lia). split; [lia|intros; lia].
   - destruct (X64Words.eqb (locals s 1) (W 4)) eqn:Four; reduce_body Body.
     + injection Body as Signal StateEq. subst sig t. split; [reflexivity|].
       unfold Sized. split; [exact Prior|]. cbn [locals setLoc Nat.eqb]. split.
-      * rewrite U_W. unfold wordModulus. lia.
+      * rewrite (U_W 7), Z.mod_small by (unfold wordModulus; lia). lia.
       * intro Five. apply X64Words.eqb_spec in Four. apply X64Words.eqb_spec in Five.
         rewrite Four in Five. apply (f_equal U) in Five. rewrite !U_W in Five. discriminate.
     + destruct (X64Words.eqb (locals s 1) (W 5)); reduce_body Body;
@@ -193,7 +196,7 @@ Proof.
   destruct (@invoke_body _ _ _ _ _ _ _ _ record_code Run)
     as (sig & last & Body & _ & Final).
   destruct fuel as [|k]; [discriminate|]. rewrite exec_unroll in Body.
-  cbn [body recordBody] in Body. reduce_body Body.
+  cbn [body] in Body. unfold recordBody in Body. reduce_body Body.
   destruct (ld64 (heap s) (tier0 68) src) as [tag|err]; reduce_body Body; [|discriminate].
   destruct (ld64 (heap s) (tier0 68) (add src (W 3))) as [n|err] eqn:Count;
     reduce_body Body; [|discriminate].
@@ -214,7 +217,7 @@ Proof.
       destruct (chosen old k start r middle K Choice) as [NormalResult SizedResult]
   end.
   subst r. cbn [bind] in Body. rewrite Final.
-  exact (finish_kept _ _ _ _ _ SizedResult Body).
+  exact (finish_kept old k middle sig last SizedResult Body).
 Qed.
 End AguaLPendingIndRec.
 Print Assumptions AguaLPendingIndRec.copy.

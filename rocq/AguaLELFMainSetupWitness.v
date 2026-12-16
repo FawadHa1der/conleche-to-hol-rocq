@@ -31,6 +31,7 @@ Proof.
   destruct (b p) as [y|] eqn:Y; [|discriminate].
   destruct (load n b (add p (W 1))) as [w|] eqn:B; [|discriminate].
   injection First as Left. injection Second as Right.
+  change (UB x + 256*u = v) in Left. change (UB y + 256*w = v) in Right.
   pose proof (UB_range x) as Xrange. pose proof (UB_range y) as Yrange.
   assert (Equal : u = w) by lia. subst w.
   destruct i as [|i].

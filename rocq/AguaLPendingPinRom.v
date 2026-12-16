@@ -152,7 +152,7 @@ Proof.
   exists k. split; [reflexivity|]. exists slot,m1,counts,m2,reset,m3,bases,m4,vs.
   split; [exact Slot|]. split; [exact Len|]. split; [exact Fresh|]. split; [exact Alloc|].
   split; [exact Walk|]. split; [exact Frame|].
-  apply (walk_loss _ _ _ _ _ _ _ _ _ D Walk); [|exact Missing].
+  apply (walk_loss k _ _ _ m4 vs done g group D Walk); [|exact Missing].
   unfold Reads. rewrite Frame. exact Entry.
 Qed.
 
@@ -172,7 +172,7 @@ Proof.
   destruct (run AguaCheckerSourceProgram k "rci_block" [W 30] (heap s))
     as [[vs after]|err] eqn:Block; reduce_body Body; [|discriminate].
   injection Body as Signal StateEq. subst last t.
-  destruct (block_loss _ _ _ _ _ _ Size Block Entry Missing) as (j & -> & Witness).
+  destruct (block_loss k (heap s) vs after g group Size Block Entry Missing) as (j & -> & Witness).
   exists j. exact (conj eq_refl Witness).
 Qed.
 
@@ -208,7 +208,7 @@ Proof.
       blocks & packed & table & ready & rom & pinned & args & answers & last &
       Ind & Copy & Rom & _ & _ & Mid & EndHeap).
     rewrite <- Begin in Size.
-    pose proof (AguaLPendingIndBlock.extension _ _ _ _ _ Size Ind) as Grow.
+    pose proof (AguaLPendingIndBlock.extension depth i start blocks packed Size Ind) as Grow.
     rewrite Begin, <- Mid in Grow.
     pose proof (call_pool _ _ _ _ _ _ _ Ind Size) as A.
     pose proof (call_pool _ _ _ _ _ _ _ Copy A) as B.

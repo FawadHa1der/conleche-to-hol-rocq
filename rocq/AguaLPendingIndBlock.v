@@ -56,7 +56,7 @@ Proof.
     injection Body as Signal StateEq. subst sig last.
     assert (Prefix : Keep old middle) by
       (exact (AguaLEnvPromoteKeep.write old after d (hd (W 0) rs) K (proj1 Space))).
-    exact (IH _ _ _ (State middle (localsInit [])) _ _ Prefix
+    exact (IH (add d (W 1)) (add src (W 1)) (sub n (W 1)) (State middle (localsInit [])) _ _ Prefix
       (AguaLEnvPromoteStores.remaining old d n Space Empty) (from_run _ _ _ _ _ _ Tail)).
 Qed.
 
@@ -83,7 +83,7 @@ Proof.
   destruct (run AguaCheckerSourceProgram k "ind_copy_go" [hd (W 0) bases;off;n] m)
     as [[vs after]|err] eqn:Copy; reduce_body Body; [|discriminate].
   injection Body as Signal StateEq. subst sig last t.
-  exact (walk old k _ _ _ (State m (localsInit [])) _ _ Next Space (from_run _ _ _ _ _ _ Copy)).
+  exact (walk old k (hd (W 0) bases) off n (State m (localsInit [])) _ _ Next Space (from_run _ _ _ _ _ _ Copy)).
 Qed.
 
 Theorem extension fuel i s values t :

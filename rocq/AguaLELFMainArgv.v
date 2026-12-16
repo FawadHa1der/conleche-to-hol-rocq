@@ -97,7 +97,7 @@ Proof.
   assert (Site : U (site 4194304 a) = a + 4194304) by (apply site_value; lia).
   assert (Away : Outside stackPointer (site 4194304 a)).
   { intros j J Eq. rewrite Eq,address_value in Site by lia. lia. }
-  rewrite Keep by exact Away. rewrite (installed _ _ _ _ _ _ (file_ok f)), Site.
+  rewrite (Keep _ Away). rewrite (installed _ _ _ _ _ _ (file_ok f)), Site.
   replace (a+4194304-4194304) with a by lia. rewrite relocate_outside.
   - destruct Range as [[Ro ->]|[Ex ->]].
     + apply read_only_mapping. lia.
@@ -118,7 +118,7 @@ Lemma preserve_word f value d after p :
 Proof.
   intros Keep OutsideWord. apply load_ext. intros i I.
   destruct (OutsideWord i I) as [Gap Disjoint].
-  rewrite Keep by exact Disjoint. exact (installed_outside _ _ _ _ _ _ (file_ok f) Gap).
+  rewrite (Keep _ Disjoint). exact (installed_outside _ _ _ _ _ _ (file_ok f) Gap).
 Qed.
 
 Lemma call_external : ExternalWord (address stackPointer).

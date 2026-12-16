@@ -123,24 +123,21 @@ passed all ten targets in 6,651 seconds. All four assumption categories
 are empty. This covers a service-conditional return and an uninterrupted
 example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
-The [tail and queue draft](cloud/evidence/agua-elf-tail-queue-v1/README.md)
-adds the saved registers at print_verdict and ordered origins of pending
-slots. Its ten additions await compilation. The
-[installation history](cloud/evidence/agua-pending-history-v1/README.md)
-uses the selected tag to decode each group before promotion and
-retains the exact remaining installation suffix. Use the
-[combined main prologue draft](cloud/evidence/agua-elf-main-prologue-v1/README.md)
-for those extensions and the six PUSH instructions and stack adjustment
-from the entry of main. [Argument selection](cloud/evidence/agua-elf-main-argv-v1/README.md)
-reaches the first strncmp CALL. The [hint loop](cloud/evidence/agua-elf-advise-loop-v1/README.md)
+The [2,117-module build](cloud/evidence/agua-pending-erec-suffix-v9/README.md)
+compiled all 22 targets, including the prepared tail, the queue
+history, physical promotion bounds, both prologue proofs and argument
+selection. The [comparison branches](cloud/evidence/agua-pending-erec-suffix-v3/README.md)
+follow a compatible external return to the strtol request or the
+no-option branch. The [hint loop](cloud/evidence/agua-elf-advise-loop-v1/README.md)
 starts at successful region setup and covers 180 requests under a service
-contract. The 441 bytes between these fragments remain open.
+contract. The intervening setup and actual service implementations
+remain open. The larger build has no recursive audit yet.
 
-Use the [suffix selection](cloud/evidence/agua-pending-erec-suffix-v1/README.md)
-for those extensions and the [prepared-group proof](cloud/evidence/agua-pending-prepared-group-v1/README.md).
-The [source match](cloud/evidence/agua-pending-source-match-v1/README.md)
-is a smaller diagnostic before [the frontend join](cloud/evidence/agua-elf-queued-rows-v1/README.md).
-These plans are drafts. The [receipt forecast](cloud/evidence/rocq-reuse-forecast-v1/README.md)
+The [source-row selection](cloud/evidence/agua-pending-source-match-v2/README.md)
+derives handle bounds from actual physical reads in the prepared
+rows. Use this selection before [the frontend join](cloud/evidence/agua-elf-queued-rows-v1/README.md).
+The latter draft needs replanning against the revised row proofs.
+The [receipt forecast](cloud/evidence/rocq-reuse-forecast-v1/README.md)
 identifies shared dependencies before starting builds. It runs no proof jobs.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
