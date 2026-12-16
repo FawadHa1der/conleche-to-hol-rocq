@@ -46,6 +46,27 @@ def separate(data, order):
     return bytes(staged), positions
 
 
+# Without spacing HOL reads the case arrow and negation as one operator.
+PROJECTION = 'Source_cached_projection_reduction.SOURCE_INDEXED_PROJ_CERT'
+ARROW = b'SOME(CICtor cv np nf)->~(source_peelPis('
+
+
+def separate_negation(data):
+    require(data.count(ARROW) == 1, 'wrong projection arrow count')
+    offset = data.index(ARROW) + ARROW.index(b'~')
+    require(any(lit[0].startswith(chr(96)) and lit.start() < offset < lit.end()
+                for lit in base.LITERAL.finditer(data.decode('ascii'))),
+            'projection arrow outside a HOL literal')
+    staged = data[:offset] + b' ' + data[offset:]
+    require(restore_negation(staged, offset) == data, 'non-reversible projection edit')
+    return staged, offset
+
+
+def restore_negation(data, offset):
+    require(offset >= 2 and data[offset-2:offset+2] == b'-> ~', 'wrong projection inverse')
+    return data[:offset] + data[offset+1:]
+
+
 def stage(plan, files):
     """Reconcile corrected ML literals with independently derived observer text."""
     groups = ('expected_exact_exports', 'expected_exact_declaration_bindings')
@@ -59,6 +80,8 @@ def stage(plan, files):
             continue
         if 'staged_sha256' in src:
             src['tactic_sha256'] = src['staged_sha256']
+        if row['order'] == 118:
+            staged, src['negation_insertion'] = separate_negation(staged)
         src['staged_sha256'] = digest(staged)
         src['wildcard_insertions'] = offsets
         files[path] = staged
@@ -72,6 +95,9 @@ def stage(plan, files):
                     'wrong archived quotation ' + binding['name'])
             # Use the frozen plan's declaration or export, independently of ML offsets.
             repaired = original.replace('| _->', '| _ ->').replace('| ELam A body,_->', '| ELam A body,_ ->')
+            if binding['name'] == PROJECTION:
+                require(repaired.count(')->~(') == 1, 'unexpected projection quotation')
+                repaired = repaired.replace(')->~(', ')-> ~(')
             require(observed.get(binding['local_name']) == repaired,
                     'staged quotation differs from observer ' + binding['name'])
             if original != repaired:

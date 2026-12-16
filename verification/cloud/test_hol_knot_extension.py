@@ -35,6 +35,25 @@ class WildcardEdits(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong wildcard count'):
                 ext.wildcards.separate(bad, 136)
 
+    def test_projection_negation_spacing(self):
+        plan = select(118, 118)
+        row, = plan['ordered_sources']
+        source = ext.stage_source(row)
+        spaced, offset = ext.wildcards.separate_negation(source)
+        self.assertEqual(spaced, source.replace(b')->~(', b')-> ~('))
+        self.assertEqual(ext.wildcards.restore_negation(spaced, offset), source)
+        with self.assertRaisesRegex(ValueError, 'projection inverse'):
+            ext.wildcards.restore_negation(spaced, offset + 1)
+        for bad in (source + source, spaced, b'(* ' + ext.wildcards.ARROW + b' *)'):
+            with self.assertRaisesRegex(ValueError, 'projection arrow'):
+                ext.wildcards.separate_negation(bad)
+        binding, = [b for b in plan['expected_exact_declaration_bindings']
+                    if b['name'] == ext.wildcards.PROJECTION]
+        binding['quotation'] = binding['quotation'].replace('->~', '->')
+        binding['quotation_sha256'] = hashlib.sha256(binding['quotation'].encode()).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'projection quotation'):
+            ext.wildcards.stage(plan, {row['unit'].lower() + '.ml': source})
+
     def test_mismatched_independent_observer(self):
         plan = select(112, 112)
         row, = plan['ordered_sources']
@@ -55,7 +74,12 @@ class WildcardEdits(unittest.TestCase):
             data = row['source']
             path = row['unit'].lower() + '.ml'
             offsets = data.get('wildcard_insertions', [])
-            self.assertEqual(ext.wildcards.restore(files[path], offsets), previous[path])
+            staged = files[path]
+            if row['order'] == 118:
+                staged = ext.wildcards.restore_negation(staged, data['negation_insertion'])
+            else:
+                self.assertNotIn('negation_insertion', data)
+            self.assertEqual(ext.wildcards.restore(staged, offsets), previous[path])
             self.assertEqual(hashlib.sha256(files[path]).hexdigest(), data.get('staged_sha256', data['sha256']))
             total += len(offsets)
         self.assertEqual(total, 62)
@@ -66,7 +90,11 @@ class WildcardEdits(unittest.TestCase):
             for row in changed:
                 self.assertIn(json.dumps(row['quotation']).encode(), code)
                 self.assertNotIn(json.dumps(row['historical_quotation']).encode(), code)
-                self.assertEqual(row['quotation'].replace('_ ->', '_->'), row['historical_quotation'])
+                original = row['quotation'].replace('_ ->', '_->')
+                if row['name'] == ext.wildcards.PROJECTION:
+                    self.assertEqual(original.count(')-> ~('), 1)
+                    original = original.replace(')-> ~(', ')->~(')
+                self.assertEqual(original, row['historical_quotation'])
                 for prefix in ('', 'historical_'):
                     self.assertEqual(hashlib.sha256(row[prefix+'quotation'].encode()).hexdigest(),
                                      row[prefix+'quotation_sha256'])
