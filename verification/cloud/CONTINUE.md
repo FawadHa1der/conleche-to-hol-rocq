@@ -979,6 +979,10 @@ Preserve standalone con-leche versus the different con-agua vendored revision.
 
 Measure `/proc/meminfo`, the process's actual cgroup memory limit/current usage,
 CPU and disk before expensive work. Host MemTotal can overstate container RAM.
+For large joint Linux Rocq checks, the [staging forecast](evidence/rocq-admission-forecast-v1/README.md)
+reports observed memory costs between preflight and kernel admission.
+Run `python3 -B verification/cloud/rocq_admission_forecast.py --profile agua-effects`
+before staging. This is an advisory estimate. The runner checks live limits.
 64 GiB was the local sizing recommendation, not a verified cloud requirement or
 available allocation. The largest recorded compiler peak is about 11.9 GiB;
 the full replay peak is unknown. Report an actual capacity blocker if present.
