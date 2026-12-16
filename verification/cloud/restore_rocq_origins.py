@@ -205,12 +205,16 @@ def unpack(stage, name, member_root, paths, expected, members=None):
     print('verified', name, expected, count, flush=True)
 
 
-def driver_order(folder):
+def driver_order(folder, *, expected=None):
     # The pinned coqdep index binds both the actual order and its -sort receipt.
     # The plan order is an input to -sort and differs from its output.
     raw = (folder / 'coqdep.json').read_bytes()
     build = folder.name
-    check(digest(raw) == (COQDEP_SHA if build == DRIVER else RETRY_COQDEP[build]), 'different coqdep index')
+    pinned = COQDEP_SHA if build == DRIVER else RETRY_COQDEP.get(build)
+    if pinned is not None:
+        check(expected is None or expected == pinned, 'conflicting coqdep index')
+        expected = pinned
+    check(digest(raw) == expected, 'different coqdep index')
     dep = json.loads(raw)
 
     def local(path):
@@ -251,26 +255,40 @@ def driver_marker(folder, name):
     return marker
 
 
-def restore_batches(stage):
-    directory = EV / DRIVER
+def restore_batches(stage, build=DRIVER, *, index_sha=None):
+    check(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', build), 'invalid build name')
+    directory = EV / build
     manifests = sorted(directory.glob('compiled-*.json'))
-    check(manifests and {m.with_suffix('.tar.gz') for m in manifests}
-          == set(directory.glob('compiled-*.tar.gz')), 'unpaired or absent compiler batches')
+    archives = {}
+    for manifest in manifests:
+        whole = manifest.with_suffix('.tar.gz')
+        parts = sorted(directory.glob(whole.name + '.part-*'))
+        if parts:
+            check(len(parts) >= 2 and parts == [directory / f'{whole.name}.part-{i:03d}'
+                                                for i in range(len(parts))],
+                  'missing or misnumbered compiler batch parts')
+            check(not whole.exists(), 'ambiguous compiler batch')
+            archives[manifest] = parts
+        else:
+            archives[manifest] = [whole]
+    supplied = set(directory.glob('compiled-*.tar.gz')) | set(directory.glob('compiled-*.tar.gz.part-*'))
+    check(manifests and supplied == {p for group in archives.values() for p in group},
+          'unpaired or absent compiler batches')
     end = 0
-    folder = stage / DRIVER
+    folder = stage / build
     for path in manifests:
         data = json.loads(path.read_bytes())
         start, end_expected = end + 1, data['end']
         check(all(type(data[k]) is int for k in ('start', 'end', 'new_compiles', 'reused', 'files'))
-              and data['start'] == start <= end_expected and data['build'] == str(BASE / DRIVER)
+              and data['start'] == start <= end_expected and data['build'] == str(BASE / build)
               and path.stem == f'compiled-{start:04d}-{end_expected:04d}'
               and data['file'] == path.stem + '.tar.gz'
               and all(data[k] is False for k in ('recursive_kernel_checked', 'proof_acceptance', 'full_port_complete')),
               'invalid or discontinuous compiler batch: ' + path.name)
         members = []
-        unpack(stage, DRIVER, DRIVER, [path.with_suffix('.tar.gz')], data['sha256'], members)
+        unpack(stage, build, build, archives[path], data['sha256'], members)
         if start == 1:
-            order, plan = driver_order(folder)
+            order, plan = driver_order(folder, expected=index_sha)
         end = end_expected
         check(end <= len(order) and data['last'] == order[end-1] and data['plan_sha256'] == plan
               and data['files'] == len(members), 'compiler batch metadata differs: ' + path.name)
@@ -281,7 +299,7 @@ def restore_batches(stage):
         compiled = sum('receipt' in driver_marker(folder, name) for name in batch)
         check(data['new_compiles'] == compiled and data['reused'] == len(batch) - compiled,
               'wrong compiler batch counts: ' + path.name)
-    print(DRIVER, end, 'of', len(order), 'in authenticated coqdep order', flush=True)
+    print(build, end, 'of', len(order), 'in authenticated coqdep order', flush=True)
     return order[:end]
 
 

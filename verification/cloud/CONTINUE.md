@@ -123,6 +123,13 @@ passed all ten targets in 6,651 seconds. All four assumption categories
 are empty. This covers a service-conditional return and an uninterrupted
 example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
+The [linked frontend build](evidence/agua-elf-linked-queue-v2/README.md)
+selects 5,511 modules. Check its terminal result before starting a
+new proof job. A recovery batch certifies only a completed compiler
+prefix. The [HOL diagnostics](evidence/hol-whnf-trials-v1/README.md)
+cover nine proofs in row 114 and reached the spine proof in row 115.
+The registered prefix remains at row 110.
+
 The [3,023-module build](evidence/agua-pending-worker-v2/README.md)
 compiles the [unique typed queue](evidence/agua-pending-block-check-v2/README.md)
 given Handoff and OrderedChecks, its [source translation](evidence/agua-pending-rich-queue-v2/README.md),

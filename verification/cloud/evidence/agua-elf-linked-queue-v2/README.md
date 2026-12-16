@@ -35,3 +35,19 @@ out=$(mktemp -d)
 cat "$f".part-??? > "$out/compiled-0001-2750.tar.gz"
 sha256sum "$out/compiled-0001-2750.tar.gz"
 ```
+
+### Automatic splitting and restore check
+
+Run `python3 -B verification/cloud/rocq_save_batch.py BUILD START END DESTINATION`
+from the repo root for a completed range. The command saves small archives
+whole and divides larger ones into pieces of at most 40,000,000 bytes.
+All pieces are read back and checked against the complete archive
+digest before the metadata is published.
+
+Run `python3 -B verification/cloud/evidence/agua-elf-linked-queue-v2/check_prefix.py`
+to check the saved prefix. The restore reads split archives directly.
+The [first two batches](restore-2930.log) restored all 2,930 modules
+in the authenticated order. The check verifies the source and object
+digests and the dependent object pins. It runs no proof process.
+The [92 tests](batch-tests.log) include missing, reordered and mixed
+parts and protect the existing coqdep pins.

@@ -218,6 +218,70 @@ class TestRestore(unittest.TestCase):
         with patch.object(r, 'EV', self.root), patch.object(r, 'driver_order', return_value=(['B','A','C'], 'plan')):
             return r.restore_batches(self.stage)
 
+    def split_batch(self):
+        from rocq_save_batch import publish
+        p = self.batch(1, 'B')
+        src = p.rename(self.root / p.name)
+        return publish(src, p.parent, r.sha(src), limit=65)
+
+    def test_cannot_replace_pinned_driver_index(self):
+        folder = self.stage / r.DRIVER
+        folder.mkdir()
+        (folder / 'coqdep.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'conflicting coqdep index'):
+            r.driver_order(folder, expected=r.digest(b'{}'))
+
+    def test_split_then_whole_batch(self):
+        self.assertGreater(len(self.split_batch()), 2)
+        self.batch(2, 'A')
+        self.assertEqual(self.batches(), ['B','A'])
+
+    def test_missing_middle_piece(self):
+        parts = self.split_batch()
+        parts[1].unlink()
+        with self.assertRaisesRegex(ValueError, 'misnumbered'):
+            self.batches()
+
+    def test_short_final_piece(self):
+        parts = self.split_batch()
+        parts[-1].write_bytes(parts[-1].read_bytes()[:-1])
+        with self.assertRaises(ValueError):
+            self.batches()
+
+    def test_wrong_piece_order(self):
+        a,b = self.split_batch()[:2]
+        first,second = a.read_bytes(),b.read_bytes()
+        a.write_bytes(second)
+        b.write_bytes(first)
+        with self.assertRaises(ValueError):
+            self.batches()
+
+    def test_mixed_whole_and_slices(self):
+        first = self.split_batch()[0]
+        first.with_suffix('').write_bytes(b'bad')
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            self.batches()
+
+    def test_orphan_piece(self):
+        p = self.batch(1, 'B')
+        (p.parent / 'compiled-0002-0002.tar.gz.part-000').write_bytes(b'bad')
+        with self.assertRaisesRegex(ValueError, 'unpaired'):
+            self.batches()
+
+    def test_reject_bad_archive_digest(self):
+        from rocq_save_batch import publish
+        p = self.batch(1, 'B')
+        with self.assertRaisesRegex(ValueError, 'reassembled'):
+            publish(p, self.stage, '0'*64)
+
+    def test_small_archive_keeps_name_and_rejects_overwrite(self):
+        from rocq_save_batch import publish
+        p = self.batch(1, 'B')
+        self.assertEqual(publish(p, self.stage, r.sha(p), limit=p.stat().st_size),
+                         [self.stage / p.name])
+        with self.assertRaisesRegex(ValueError, 'already exists'):
+            publish(p, self.stage, r.sha(p))
+
     def test_contiguous_prefix(self):
         self.batch(1, 'B')
         self.batch(2, 'A')
