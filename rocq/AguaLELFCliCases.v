@@ -92,4 +92,3 @@ Proof.
       unfold checkDecls. rewrite Install, <- Queue, Result. reflexivity.
 Qed.
 End AguaLELFCliCases.
-Print Assumptions AguaLELFCliCases.classify.

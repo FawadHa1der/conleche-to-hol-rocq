@@ -79,9 +79,3 @@ Proof.
     (targets _ _ (room input pins Other)) (arithmetic _ _)).
 Qed.
 End AguaLPendingSliceArithmetic.
-Print Assumptions AguaLPendingSliceScratch.check AguaLPendingSliceScratch.closed
-  AguaLPendingSliceScratch.entry AguaLPendingSliceScratch.reached
-  AguaLPendingSliceScratch.opened AguaLPendingSliceScratch.returned
-  AguaLPendingSliceArithmetic.arithmetic AguaLPendingSliceArithmetic.scratch_writers
-  AguaLPendingSliceArithmetic.classify AguaLPendingSliceArithmetic.room
-  AguaLPendingSliceArithmetic.ready.

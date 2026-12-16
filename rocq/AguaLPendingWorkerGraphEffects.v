@@ -97,5 +97,3 @@ Proof.
     (conj (proj1 Extend) (conj (proj1 (proj2 Extend)) Input)))).
 Qed.
 End AguaLPendingWorkerGraphEffects.
-Print Assumptions AguaLPendingWorkerGraphEffects.read_site
-  AguaLPendingWorkerGraphEffects.effects.

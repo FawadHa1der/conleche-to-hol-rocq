@@ -183,4 +183,3 @@ Proof.
 Qed.
 End Route.
 End AguaLPendingWorkerGraphPath.
-Print Assumptions AguaLPendingWorkerGraphPath.split_path AguaLPendingWorkerGraphPath.location.

@@ -88,4 +88,3 @@ Proof.
     (AguaLPendingLocalCalls.simulation _ _ _ _ _ _ _ _ _ _ _ Pin Support)).
 Qed.
 End AguaLPendingFailedSite.
-Print Assumptions AguaLPendingFailedSite.sufficient AguaLPendingFailedSite.local_failure.

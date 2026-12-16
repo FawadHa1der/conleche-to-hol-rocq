@@ -141,5 +141,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphReductions.
-Print Assumptions AguaLPendingGraphReductions.effects AguaLPendingGraphReductions.step
-  AguaLPendingGraphReductions.steps AguaLPendingGraphReductions.install.

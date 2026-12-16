@@ -105,5 +105,3 @@ Proof.
     exact (AguaLELFGuardOutput.original f value input d target bits Distinct Size).
 Qed.
 End AguaLELFCliOutput.
-Print Assumptions AguaLELFCliOutput.result AguaLELFCliOutput.observe
-  AguaLELFCliOutput.original.

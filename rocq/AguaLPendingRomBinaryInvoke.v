@@ -400,4 +400,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomBinaryInvoke.
-Print Assumptions AguaLPendingRomBinaryInvoke.binary_invoke_full.

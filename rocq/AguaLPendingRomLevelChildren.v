@@ -203,5 +203,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomLevelChildren.
-Print Assumptions AguaLPendingRomLevelChildren.support AguaLPendingRomLevelChildren.initial
-  AguaLPendingRomLevelChildren.children.

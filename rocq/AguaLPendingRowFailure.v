@@ -71,5 +71,3 @@ Proof.
     rewrite Success in Result. discriminate.
 Qed.
 End AguaLPendingRowFailure.
-Print Assumptions AguaLPendingRowFailure.reached AguaLPendingRowFailure.conflict
-  AguaLPendingRowFailure.installed.

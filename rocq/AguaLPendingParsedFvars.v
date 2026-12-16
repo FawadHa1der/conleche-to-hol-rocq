@@ -52,8 +52,3 @@ Proof.
     injection Group as Eq; subst g; exact Good.
 Qed.
 End AguaLPendingParsedFvars.
-Print Assumptions ExportValueFvars.expression ExportValueFvars.declaration
-  ExportValueFvars.apply_line ExportValueFvars.lines ExportFastValueFvars.bytes
-  ExportFastValueFvars.parsed_chunks AguaLPendingParsedFvars.builtin
-  AguaLPendingParsedFvars.prepared AguaLPendingParsedFvars.theorem_value
-  AguaLPendingParsedFvars.pending.

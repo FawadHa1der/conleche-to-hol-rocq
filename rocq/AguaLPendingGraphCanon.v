@@ -187,5 +187,3 @@ Proof.
     s replies t eq_refl eq_refl Before Run).
 Qed.
 End AguaLPendingGraphCanon.
-Print Assumptions AguaLPendingGraphCanon.canon_checked AguaLPendingGraphCanon.guarded
-  AguaLPendingGraphCanon.pushes AguaLPendingGraphCanon.comparison.

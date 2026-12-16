@@ -126,9 +126,3 @@ Proof.
     (targets _ _ (room input pins Other)) Math).
 Qed.
 End AguaLPendingSliceBinary.
-Print Assumptions AguaLPendingSliceGuards.closed AguaLPendingSliceGuards.fits
-  AguaLPendingSliceGuards.transfer AguaLPendingSliceAdd.binary AguaLPendingSliceAdd.multiply
-  AguaLPendingSliceDiv.divmod AguaLPendingSliceShift.shl AguaLPendingSliceShift.shr
-  AguaLPendingSliceStores.one AguaLPendingSliceStores.many AguaLPendingSliceBinary.check
-  AguaLPendingSliceBinary.entry AguaLPendingSliceBinary.reached AguaLPendingSliceBinary.classify
-  AguaLPendingSliceBinary.strong AguaLPendingSliceBinary.room AguaLPendingSliceBinary.ready.

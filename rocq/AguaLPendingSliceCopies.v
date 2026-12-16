@@ -201,6 +201,3 @@ Proof.
     (targets _ _ (room input pins Other)) Math).
 Qed.
 End AguaLPendingSliceCopies.
-Print Assumptions AguaLPendingSliceCopies.closed AguaLPendingSliceCopies.checked
-  AguaLPendingSliceCopies.direct AguaLPendingSliceCopies.entry
-  AguaLPendingSliceCopies.reached AguaLPendingSliceCopies.room AguaLPendingSliceCopies.ready.

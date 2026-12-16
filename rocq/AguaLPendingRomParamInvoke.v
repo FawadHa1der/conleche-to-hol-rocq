@@ -361,4 +361,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomParamInvoke.
-Print Assumptions AguaLPendingRomParamInvoke.param_invoke_full.

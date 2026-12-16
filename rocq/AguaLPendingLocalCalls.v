@@ -111,4 +111,3 @@ Proof.
       (Work j pc entry v g k s t f Size Found Queued Pos Prep Rows Visited Flow))).
 Qed.
 End AguaLPendingLocalCalls.
-Print Assumptions AguaLPendingLocalCalls.simulation AguaLPendingLocalCalls.calls.

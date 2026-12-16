@@ -215,5 +215,3 @@ Proof.
   unfold PoolRoom. rewrite add_unsigned,one_unsigned,Z.mod_small by (unfold wordModulus;lia). lia.
 Qed.
 End AguaLPendingSliceCount.
-Print Assumptions AguaLPendingSliceCount.closed AguaLPendingSliceCount.advance
-  AguaLPendingSliceCount.start AguaLPendingSliceCount.loop AguaLPendingSliceCount.pushed.

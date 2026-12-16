@@ -153,6 +153,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomTrees.
-Print Assumptions AguaLPendingRomTrees.visible AguaLPendingRomTrees.zero_value
-  AguaLPendingRomTrees.param_value AguaLPendingRomTrees.succ_value
-  AguaLPendingRomTrees.max_value AguaLPendingRomTrees.imax_value.

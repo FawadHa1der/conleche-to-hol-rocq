@@ -77,4 +77,3 @@ Proof.
       (AguaLPendingBoundCalls.calls _ _ _ _ _ _ _ _ _ _ Calls)).
 Qed.
 End AguaLELFGuardCases.
-Print Assumptions AguaLELFGuardCases.reduce.

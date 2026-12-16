@@ -121,4 +121,3 @@ Proof.
     + exact Calls.
 Qed.
 End AguaLELFReportCases.
-Print Assumptions AguaLELFReportCases.reports AguaLELFReportCases.cases.

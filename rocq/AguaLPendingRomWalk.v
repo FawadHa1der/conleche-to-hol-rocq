@@ -287,4 +287,3 @@ Qed.
 End Parser.
 
 End AguaLPendingRomWalk.
-Print Assumptions AguaLPendingRomWalk.walk AguaLPendingRomWalk.reader.

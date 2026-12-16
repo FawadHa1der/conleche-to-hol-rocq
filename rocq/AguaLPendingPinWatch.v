@@ -217,5 +217,3 @@ Proof.
   - unfold free. rewrite Yes. reflexivity.
 Qed.
 End AguaLPendingPinWatch.
-Print Assumptions AguaLPendingPinWatch.verified AguaLPendingPinWatch.keep
-  AguaLPendingPinWatch.effect.

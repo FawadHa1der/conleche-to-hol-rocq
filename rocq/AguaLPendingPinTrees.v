@@ -154,6 +154,3 @@ Proof.
 Qed.
 
 End AguaLPendingPinTrees.
-Print Assumptions AguaLPendingPinTrees.visible AguaLPendingPinTrees.zero_value
-  AguaLPendingPinTrees.param_value AguaLPendingPinTrees.succ_value
-  AguaLPendingPinTrees.max_value AguaLPendingPinTrees.imax_value.

@@ -102,6 +102,3 @@ Proof.
     exact (propagate _ _ _ _ _ _ _ At Before Stop).
 Qed.
 End AguaLPendingSourceFailure.
-Print Assumptions AguaLPendingSourceFailure.failed AguaLPendingSourceFailure.explain
-  AguaLPendingSourceFailure.first AguaLPendingSourceFailure.propagate
-  AguaLPendingSourceFailure.failure.

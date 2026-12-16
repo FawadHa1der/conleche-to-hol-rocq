@@ -341,6 +341,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomProbes.
-Print Assumptions AguaLPendingRomProbes.string_target AguaLPendingRomProbes.zero_target
-  AguaLPendingRomProbes.param_target AguaLPendingRomProbes.succ_target
-  AguaLPendingRomProbes.binary_target.

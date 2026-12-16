@@ -362,4 +362,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomZeroInvoke.
-Print Assumptions AguaLPendingRomZeroInvoke.zero_invoke_full.

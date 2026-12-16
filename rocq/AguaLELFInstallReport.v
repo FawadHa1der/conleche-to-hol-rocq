@@ -89,5 +89,3 @@ Proof.
   intro A. exact (reduce _ _ (AguaLELFSourceReport.reduce _ _ (AguaLELFChildSource.reduce _ _ A))).
 Qed.
 End AguaLELFInstallReport.
-Print Assumptions AguaLELFInstallReport.single AguaLELFInstallReport.reduce
-  AguaLELFInstallReport.loaded.

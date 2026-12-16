@@ -118,5 +118,3 @@ Proof.
   apply conclude. exact Back.
 Qed.
 End AguaLELFBootReport.
-Print Assumptions AguaLELFBootReport.conclude AguaLELFBootReport.from_main
-  AguaLELFBootReport.redirected.

@@ -116,5 +116,3 @@ Proof.
     injection Final as Same. left. exact (conj Zero Same).
 Qed.
 End AguaLPendingBvarCalls.
-Print Assumptions AguaLPendingBvarCalls.read_only AguaLPendingBvarCalls.memo
-  AguaLPendingBvarCalls.trace.

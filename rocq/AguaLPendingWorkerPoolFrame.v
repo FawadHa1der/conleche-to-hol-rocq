@@ -169,5 +169,3 @@ Proof.
   - exact (conj (fun _ _ V => V) (conj (fun _ _ _ V => V) (conj NextLists NextExpr))).
 Qed.
 End AguaLPendingWorkerPoolFrame.
-Print Assumptions AguaLPendingWorkerPoolFrame.verified
-  AguaLPendingWorkerPoolFrame.frame AguaLPendingWorkerPoolFrame.preserved.

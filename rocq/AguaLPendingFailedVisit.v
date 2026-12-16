@@ -81,4 +81,3 @@ Proof.
   exact (AguaLPendingWorkerFailure.report _ _ _ _ _ _ First).
 Qed.
 End AguaLPendingFailedVisit.
-Print Assumptions AguaLPendingFailedVisit.locate AguaLPendingFailedVisit.report.

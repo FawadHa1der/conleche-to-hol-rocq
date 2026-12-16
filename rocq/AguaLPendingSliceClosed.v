@@ -30,5 +30,3 @@ Proof.
     (writers _ _) (AguaLPendingSliceArithmetic.arithmetic _ _)).
 Qed.
 End AguaLPendingSliceClosed.
-Print Assumptions AguaLPendingSliceClosed.writers AguaLPendingSliceClosed.room
-  AguaLPendingSliceClosed.remaining AguaLPendingSliceClosed.ready.

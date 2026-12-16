@@ -199,6 +199,3 @@ Proof.
     intros u test AtEntry Test Bad. discriminate Bad.
 Qed.
 End AguaLPendingGraphDispatch.
-Print Assumptions AguaLPendingGraphDispatch.rom_checked AguaLPendingGraphDispatch.immediate_checked
-  AguaLPendingGraphDispatch.promote_checked AguaLPendingGraphDispatch.writes
-  AguaLPendingGraphDispatch.promote_call AguaLPendingGraphDispatch.dispatch.

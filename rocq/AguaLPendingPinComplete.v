@@ -90,6 +90,3 @@ Proof.
   exact (AguaLPendingChildSites.sufficient _ _ _ (children levels base len Start Fold)).
 Qed.
 End AguaLPendingPinComplete.
-Print Assumptions AguaLPendingPinComplete.ready AguaLPendingPinComplete.remaining
-  AguaLPendingPinComplete.intern AguaLPendingPinComplete.children
-  AguaLPendingPinComplete.sufficient.

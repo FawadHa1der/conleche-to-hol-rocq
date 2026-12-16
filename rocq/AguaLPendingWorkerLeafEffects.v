@@ -169,5 +169,3 @@ Theorem required base :
 Proof. intros A C D. exact (conj (leaves A C) D). Qed.
 End Root.
 End AguaLPendingWorkerLeafEffects.
-Print Assumptions AguaLPendingWorkerLeafEffects.complete
-  AguaLPendingWorkerLeafEffects.leaves AguaLPendingWorkerLeafEffects.required.

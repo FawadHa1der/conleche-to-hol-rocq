@@ -138,6 +138,3 @@ Proof.
     <- (expr_view_readback _ _ _ (expr_state _ Good)). apply Keep.
 Qed.
 End AguaLPendingWorkerReadback.
-Print Assumptions AguaLPendingWorkerReadback.list_state
-  AguaLPendingWorkerReadback.expr_state AguaLPendingWorkerReadback.from_expr
-  AguaLPendingWorkerReadback.list_grow AguaLPendingWorkerReadback.expr_grow.

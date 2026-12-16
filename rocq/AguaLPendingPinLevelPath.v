@@ -204,5 +204,3 @@ Proof.
 Qed.
 
 End AguaLPendingPinLevelPath.
-Print Assumptions AguaLPendingPinLevelPath.classified
-  AguaLPendingPinLevelPath.rom AguaLPendingPinLevelPath.restrict.

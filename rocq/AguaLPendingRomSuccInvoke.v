@@ -364,4 +364,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomSuccInvoke.
-Print Assumptions AguaLPendingRomSuccInvoke.succ_invoke_full.

@@ -131,4 +131,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomLevelPath.
-Print Assumptions AguaLPendingRomLevelPath.rom AguaLPendingRomLevelPath.restrict.

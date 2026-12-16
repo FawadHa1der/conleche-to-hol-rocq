@@ -167,5 +167,3 @@ Proof.
 Qed.
 
 End AguaLELFBootOutput.
-Print Assumptions AguaLELFBootOutput.complete_iff AguaLELFBootOutput.delivered
-  AguaLELFBootOutput.from_main AguaLELFBootOutput.original.

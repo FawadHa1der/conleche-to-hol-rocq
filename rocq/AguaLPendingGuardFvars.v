@@ -31,4 +31,3 @@ Proof.
   exact (conj Bound (conj (free _ _ _ _ _ _ _ _ Prep Pos) (conj Levels Constants))).
 Qed.
 End AguaLPendingGuardFvars.
-Print Assumptions AguaLPendingGuardFvars.free AguaLPendingGuardFvars.predicates.

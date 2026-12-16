@@ -159,5 +159,3 @@ Proof.
   apply Nat.eqb_eq. exact Size.
 Qed.
 End AguaLPendingWorkerInternerFrame.
-Print Assumptions AguaLPendingWorkerInternerFrame.cover
-  AguaLPendingWorkerInternerFrame.frame AguaLPendingWorkerInternerFrame.size.

@@ -267,6 +267,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingSliceCapacity.
-Print Assumptions AguaLPendingSliceBounds.alloc AguaLPendingSliceBounds.reset
-  AguaLPendingSliceCapacity.check AguaLPendingSliceCapacity.sound
-  AguaLPendingSliceCapacity.reached AguaLPendingSliceCapacity.room.

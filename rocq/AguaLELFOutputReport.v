@@ -112,5 +112,3 @@ Proof.
   exact (AguaLELFBootOutput.original f value input d target bits Distinct Size).
 Qed.
 End AguaLELFOutputReport.
-Print Assumptions AguaLELFOutputReport.account AguaLELFOutputReport.observe
-  AguaLELFOutputReport.original.

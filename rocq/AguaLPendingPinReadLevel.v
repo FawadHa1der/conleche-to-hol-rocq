@@ -205,4 +205,3 @@ Proof.
     (sound true KeepsLive basic compose level k) c s r t).
 Qed.
 End AguaLPendingPinReadLevel.
-Print Assumptions AguaLPendingPinReadLevel.read AguaLPendingPinReadLevel.preserve.

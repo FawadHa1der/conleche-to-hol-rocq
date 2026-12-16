@@ -103,4 +103,3 @@ Proof.
   exact (conj (AguaLPendingSliceSingle.room input pins Rule) Math).
 Qed.
 End AguaLELFSourceReport.
-Print Assumptions AguaLELFSourceReport.reports AguaLELFSourceReport.reduce.

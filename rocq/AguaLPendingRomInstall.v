@@ -230,6 +230,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomInstall.
-Print Assumptions AguaLPendingRomInstall.targets AguaLPendingRomInstall.decoder
-  AguaLPendingRomInstall.named_rom AguaLPendingRomInstall.compare AguaLPendingRomInstall.named
-  AguaLPendingRomInstall.writes AguaLPendingRomInstall.guard.

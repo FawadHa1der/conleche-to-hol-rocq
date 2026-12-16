@@ -84,5 +84,3 @@ Proof.
 Qed.
 
 End AguaLELFLineBound.
-Print Assumptions AguaLELFLineBound.literal_table AguaLELFLineBound.complete
-  AguaLELFLineBound.length_ok AguaLELFLineBound.incomplete.

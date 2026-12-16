@@ -147,6 +147,3 @@ Theorem install x k i v ci code s replies t :
   Observed x (heap s) -> Observed x (heap t).
 Proof. exact (preserve x "install_value" k _ s replies t eq_refl). Qed.
 End AguaLPendingGraphDeferred.
-Print Assumptions AguaLPendingGraphDeferred.deferred_checked
-  AguaLPendingGraphDeferred.no_diagnostic AguaLPendingGraphDeferred.guard
-  AguaLPendingGraphDeferred.preserve AguaLPendingGraphDeferred.install.

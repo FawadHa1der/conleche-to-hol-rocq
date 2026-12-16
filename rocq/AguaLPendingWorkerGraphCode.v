@@ -120,5 +120,3 @@ Proof.
   - intro u. split;reflexivity.
 Qed.
 End AguaLPendingWorkerGraphCode.
-Print Assumptions AguaLPendingWorkerGraphCode.checked AguaLPendingWorkerGraphCode.roots
-  AguaLPendingWorkerGraphCode.plain AguaLPendingWorkerGraphCode.tier.

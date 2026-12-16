@@ -84,4 +84,3 @@ Proof.
 Qed.
 
 End AguaLPendingRomFold.
-Print Assumptions AguaLPendingRomFold.step AguaLPendingRomFold.steps AguaLPendingRomFold.install.

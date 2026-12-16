@@ -194,5 +194,3 @@ Proof.
 Qed.
 End Route.
 End AguaLPendingWorkerGraphFlow.
-Print Assumptions AguaLPendingWorkerGraphFlow.same_levels AguaLPendingWorkerGraphFlow.same
-  AguaLPendingWorkerGraphFlow.sound AguaLPendingWorkerGraphFlow.growth.

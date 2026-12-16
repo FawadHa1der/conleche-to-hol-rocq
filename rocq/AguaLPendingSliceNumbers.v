@@ -133,5 +133,3 @@ Proof.
   - intros n v Mid. exact (iteration limit byte num read n v Num Mid).
 Qed.
 End AguaLPendingSliceNumbers.
-Print Assumptions AguaLPendingSliceNumbers.digit AguaLPendingSliceNumbers.counted
-  AguaLPendingSliceNumbers.more AguaLPendingSliceNumbers.iteration AguaLPendingSliceNumbers.listed.

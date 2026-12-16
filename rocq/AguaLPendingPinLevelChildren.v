@@ -210,6 +210,3 @@ Proof.
 Qed.
 
 End AguaLPendingPinLevelChildren.
-Print Assumptions AguaLPendingPinLevelChildren.prepared
-  AguaLPendingPinLevelChildren.support AguaLPendingPinLevelChildren.succ
-  AguaLPendingPinLevelChildren.binary.

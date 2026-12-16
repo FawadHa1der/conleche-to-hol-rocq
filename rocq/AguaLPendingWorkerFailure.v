@@ -72,5 +72,3 @@ Proof.
       split; [exact (f_equal Datatypes.S Same)|exact Pair].
 Qed.
 End AguaLPendingWorkerFailure.
-Print Assumptions AguaLPendingWorkerFailure.locate AguaLPendingWorkerFailure.report
-  AguaLPendingWorkerFailure.unique.

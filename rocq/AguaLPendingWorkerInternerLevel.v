@@ -233,6 +233,3 @@ Proof.
 Qed.
 
 End AguaLPendingWorkerInternerLevel.
-Print Assumptions AguaLPendingWorkerInternerLevel.zero
-  AguaLPendingWorkerInternerLevel.succ AguaLPendingWorkerInternerLevel.max
-  AguaLPendingWorkerInternerLevel.imax AguaLPendingWorkerInternerLevel.param.

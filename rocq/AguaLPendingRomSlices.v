@@ -83,5 +83,3 @@ Qed.
 
 
 End AguaLPendingRomSlices.
-Print Assumptions AguaLPendingRomSlices.lit_push_bound AguaLPendingRomSlices.ls_push_bound
-  AguaLPendingRomSlices.nstr_push_bound.

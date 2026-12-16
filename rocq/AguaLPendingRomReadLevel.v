@@ -167,4 +167,3 @@ Proof.
     (sound true KeepsLive basic compose level k) c s r t).
 Qed.
 End AguaLPendingRomReadLevel.
-Print Assumptions AguaLPendingRomReadLevel.read AguaLPendingRomReadLevel.preserve.

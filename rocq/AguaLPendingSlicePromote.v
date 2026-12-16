@@ -66,6 +66,3 @@ Proof.
   apply guarded;reflexivity.
 Qed.
 End AguaLPendingSlicePromote.
-Print Assumptions AguaLPendingSlicePoolTier.check AguaLPendingSlicePoolTier.alloc
-  AguaLPendingSlicePoolTier.sound AguaLPendingSlicePoolTier.promote
-  AguaLPendingSlicePromote.room AguaLPendingSlicePromote.arm.

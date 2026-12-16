@@ -81,5 +81,3 @@ Proof.
   rewrite Good in Bad. discriminate Bad.
 Qed.
 End AguaLELFSourceCli.
-Print Assumptions AguaLELFSourceCli.dispatch AguaLELFSourceCli.accepted
-  AguaLELFSourceCli.rejected AguaLELFSourceCli.exclusive.

@@ -200,4 +200,3 @@ Proof.
 Qed.
 End Path.
 End AguaLPendingGraphPath.
-Print Assumptions AguaLPendingGraphPath.preserve AguaLPendingGraphPath.call.

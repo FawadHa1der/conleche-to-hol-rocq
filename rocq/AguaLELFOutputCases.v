@@ -105,5 +105,3 @@ Proof.
   exact (AguaLELFOutputReport.original f value input d target bits Distinct Size).
 Qed.
 End AguaLELFOutputCases.
-Print Assumptions AguaLELFOutputCases.result AguaLELFOutputCases.observe
-  AguaLELFOutputCases.original.

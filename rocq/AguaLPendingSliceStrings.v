@@ -153,5 +153,3 @@ Proof.
   - intros w Held2. exact (AguaLPendingSliceCount.publish _ 9 10 w Held2).
 Qed.
 End AguaLPendingSliceStrings.
-Print Assumptions AguaLPendingSliceStrings.copied AguaLPendingSliceStrings.utf8_room
-  AguaLPendingSliceStrings.emitted AguaLPendingSliceStrings.strings.

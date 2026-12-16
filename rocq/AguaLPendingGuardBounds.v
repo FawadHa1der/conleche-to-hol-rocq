@@ -85,4 +85,3 @@ Proof.
     (loose _ _ _ _ _ Loose Field) (Params Level) (Consts Resolve)).
 Qed.
 End AguaLPendingGuardBounds.
-Print Assumptions AguaLPendingGuardBounds.loose AguaLPendingGuardBounds.checks.

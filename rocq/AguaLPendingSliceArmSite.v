@@ -55,4 +55,3 @@ Proof.
     exact (Parsed _ _ _ _ _ _ _ _ _ Pick NotArm Path Base Count).
 Qed.
 End AguaLPendingSliceArmSite.
-Print Assumptions AguaLPendingSliceArmSite.arm AguaLPendingSliceArmSite.remaining.

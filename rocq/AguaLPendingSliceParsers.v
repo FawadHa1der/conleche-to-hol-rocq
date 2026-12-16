@@ -106,5 +106,3 @@ Proof.
   exact (proj2 (reached _ _ _ _ _ _ Path) (conj Pick Other) b d x y eq_refl Base Count).
 Qed.
 End AguaLPendingSliceParsers.
-Print Assumptions AguaLPendingSliceParsers.check AguaLPendingSliceParsers.entry
-  AguaLPendingSliceParsers.reached AguaLPendingSliceParsers.parsed.

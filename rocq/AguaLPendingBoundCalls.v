@@ -107,4 +107,3 @@ Proof.
     (Work j pc entry v g k s t f Size Found Queued Pos Prep Rows Visited Flow)).
 Qed.
 End AguaLPendingBoundCalls.
-Print Assumptions AguaLPendingBoundCalls.matched AguaLPendingBoundCalls.calls.

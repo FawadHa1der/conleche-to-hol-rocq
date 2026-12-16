@@ -38,4 +38,3 @@ Proof.
     (AguaLPendingPinComplete.ready _ _ _ _ _ _ Ready) (sufficient _ _ _ Calls)).
 Qed.
 End AguaLPendingFoldSites.
-Print Assumptions AguaLPendingFoldSites.sufficient AguaLPendingFoldSites.prepared.
