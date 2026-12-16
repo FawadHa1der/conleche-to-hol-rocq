@@ -20,3 +20,23 @@ This compiler plan has 4,000 modules and 51,630 imports. All 3,927
 earlier modules match the previous compiler origin. The 73 additional
 sources are outside the 94-target audit. Compilation and recursive
 checking remain pending. `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The [driver](driver.log) exited 1 after 3,927 verified reuses, 22
+new successes, seven source errors, one compiler timeout and 43
+blocked modules. The [Linux wait status](verify-driver.log) matches
+the terminal tool response. The [retry archive](verify.json)
+compared exactly over 8,223 files. The separate archive of the 22
+new objects compared to the build. The [origin review](check-origins.log)
+verified 3,949 successful compiles across 50,455 files.
+
+`AguaLPendingChildArrayScope.checked` computed false. The generated
+lambda workers also write to array 145. Restoring the control word
+does not restore overwritten values. The proof needs to track the
+live prefix across nested calls. The other source errors involve
+rewritten guard conditions, pattern variables, a name collision,
+index scopes and the repeated generation load in a clear. The
+300-second timeout occurred after entering `pushed_bytes` in
+`X64RomParentSteps`. No timeout or failed result was promoted.
+This selection has no new kernel credit. `full_port_complete=false`.

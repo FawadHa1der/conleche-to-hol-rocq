@@ -141,9 +141,10 @@ parameter names, sort inputs and the stamped memo table. The
 includes all of those roots and 26 further numeric ticks. The [combined
 worker draft](evidence/agua-worker-joint-params-v1/README.md) reduces
 the two remaining parameter routes to initial invariants and temporary
-reads. Use its 20-root selection for the next compiler attempt, with
-3,927 predecessor modules and 73 new ones. These drafts are outside
-the 94-target audit.
+reads. Its 20-root compiler diagnostic verified 3,949 successes, with
+seven source errors, one timeout and 43 blocked modules. Lambda
+workers also write array 145. The live prefix needs preservation
+across nested calls. These drafts are outside the 94-target audit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
