@@ -250,7 +250,7 @@ class IncrementalTests(unittest.TestCase):
 
     def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None,
                       build_name='build', profile='main', kernel_log=None, library_scans=None,
-                      keep_going=False, fail_a=None, mutate_timeout=None):
+                      keep_going=False, fail_a=None, mutate_timeout=None, short_trials=False):
         plan = json.loads(json.dumps(self.plan))
         if fail_a == 'timeout':
             plan.update(schema=1, **inc.FLAGS)
@@ -261,7 +261,7 @@ class IncrementalTests(unittest.TestCase):
         save(plan_path, plan); save(pins_path, {n: e['sha256'] for n, e in plan['modules'].items()})
         args = argparse.Namespace(plan=plan_path, source_pins=pins_path, prefix=self.prefix,
             source_root=[self.root], build=self.root / build_name, profile=profile, compile_only=kernel_log is None,
-            keep_going=keep_going)
+            keep_going=keep_going, short_trials=short_trials)
         calls = []
         def job(_dependency_digest, command, cwd, evidence, inputs, outputs, seconds, rss, reserve):
             calls.append(command)
@@ -332,6 +332,73 @@ class IncrementalTests(unittest.TestCase):
             self.plan['module_count'] += 1
             self.plan['modules'][name] = dict(path=str(source), sha256=inc.sha(source), imports=imports)
         self.plan['targets'] = ['D']
+
+    def test_short_trials_require_timed_diagnostics(self):
+        for args in ({}, dict(keep_going=True, kernel_log='no kernel')):
+            with self.assertRaises(RuntimeError):
+                self.fixture_build(short_trials=True, **args)
+        self.assertFalse((self.root / 'build').exists())
+
+    def test_short_trial_limit_is_bound_to_the_compile(self):
+        result, calls = self.fixture_build(change_a=True, keep_going=True, short_trials=True)
+        b = self.root / 'build'
+        identity = json.loads((b / 'identity.json').read_bytes())
+        self.assertEqual(identity['trial_seconds'], 45)
+        self.assertEqual(identity['resource_contract'], inc.resource_contract('main'))
+        self.assertFalse(result['recursive_kernel_checked'])
+        self.assertNotIn('coqchk', [Path(c[0]).name for c in calls])
+        receipts = [json.loads(Path(ref['receipt']).read_bytes()) for ref in result['commands']]
+        self.assertEqual([r['policy']['timeout_seconds'] for r in receipts], [30, 30, 30, 120, 120, 45, 45])
+        for rc in receipts[5:]:
+            self.assertEqual(rc['policy'], inc.fresh.runner_policy(45, 12 * inc.GIB))
+        retry, _ = self.fixture_build(change_a=True, origin_directory=b, build_name='default')
+        self.assertEqual(retry['reused_modules'], ['A', 'B'])
+        for changed in [dict(trial_seconds=46), dict(compile_only=False), dict(compiler_timing=False)]:
+            with self.assertRaisesRegex(RuntimeError, 'invalid short trial'):
+                inc.compile_policy(dict(identity, **changed), 'A', 'a' * 64)
+
+    def test_short_trials_retain_source_specific_limits(self):
+        identity = dict(trial_seconds=45, compile_only=True, keep_going=True, compiler_timing=True,
+                        profile='agua', resource_contract=inc.resource_contract('agua'))
+        pins = {**inc.fresh.LINUX_PENDING_SOURCE_PINS,
+                inc.fresh.EXCEPTION['module']: inc.fresh.EXCEPTION['source_sha256']}
+        for name, pin in [*pins.items(), ('Other', 'a' * 64)]:
+            for digest in [pin, 'b' * 64]:
+                with self.subTest(name=name, digest=digest):
+                    expected = dict(inc.policies('agua', name, digest), timeout_seconds=45)
+                    policy = inc.compile_policy(identity, name, digest)
+                    self.assertEqual(policy, expected)
+                    archive.check_trial_policy(identity, name, digest, policy)
+                    for patch in (dict(timeout_seconds=45.0), dict(reserve_bytes=1), dict(rss_cap_bytes=1)):
+                        with self.assertRaisesRegex(ValueError, 'short trial policy'):
+                            archive.check_trial_policy(identity, name, digest, dict(policy, **patch))
+
+    def test_short_trial_reuse_rejects_rehashed_policy_edit(self):
+        self.fixture_build(change_a=True, keep_going=True, short_trials=True)
+        b = self.root / 'build'
+        mark = b / 'compiled/A.json'
+        marker = json.loads(mark.read_bytes())
+        rc = Path(marker['receipt'])
+        data = json.loads(rc.read_bytes())
+        data['policy']['timeout_seconds'] = 300
+        save(rc, data)
+        save(mark, dict(marker, receipt_sha256=inc.sha(rc)))
+        with self.assertRaisesRegex(RuntimeError, 'resource policy'):
+            self.origins(b).module(b, 'A')
+
+    def test_short_timeout_still_fails_and_preserves_archive(self):
+        self.add_independent_branch()
+        with self.assertRaisesRegex(RuntimeError, '1 compiler timeouts, 0 source errors, 2 blocked modules'):
+            self.fixture_build(change_a=True, keep_going=True, short_trials=True, fail_a='timeout')
+        b = self.root / 'build'
+        result = json.loads((b / 'result.json').read_bytes())
+        self.assertEqual(result['compiled_modules'], ['C'])
+        self.assertEqual(result['blocked_modules'], {'B': ['A'], 'D': ['B']})
+        self.assertFalse((b / 'A.vo').exists())
+        self.assertEqual(self.validate_diagnostic(b)['failed'], 1)
+        rc = json.loads(Path(result['failed_modules']['A']['receipt']).read_bytes())
+        self.assertEqual(rc['policy']['timeout_seconds'], 45)
+        self.assertEqual(rc['status'], 'resource_stopped')
 
     def test_keep_going_times_new_compiles_and_reuses_their_receipts(self):
         result, calls = self.fixture_build(change_a=True, keep_going=True)

@@ -40,6 +40,25 @@ def need(condition, message):
         raise ValueError(message)
 
 
+def check_trial_policy(identity, name, pin, actual):
+    """Read the pinned compile contract without loading any archived code."""
+    contract = identity['resource_contract']['compile']
+    if identity['profile'] == 'main':
+        expected = dict(contract)
+    else:
+        expected = dict(contract['baseline_compile_policy'])
+        exceptions = [contract['exact_source_exception'], *contract['linux_pending_source_exceptions']]
+        for item in exceptions:
+            if item['module'] == name:
+                expected = dict(contract['historical_compile_policy'])
+                if item['source_sha256'] == pin:
+                    expected['rss_cap_bytes'] = item['rss_cap_bytes']
+                break
+    expected['timeout_seconds'] = min(expected['timeout_seconds'], identity['trial_seconds'])
+    need(actual == expected and all(type(actual[k]) is int for k in
+         ('timeout_seconds', 'rss_cap_bytes', 'reserve_bytes')), 'short trial policy differs')
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -417,6 +436,10 @@ def validate(name, tree, objects=None):
     for path in ('identity.json','source-plan.json','source-pins.json'):
         controls[path] = hashes[path]
     flags = ['-time'] if identity.get('compiler_timing') else []
+    if 'trial_seconds' in identity:
+        need(type(identity['trial_seconds']) is int and identity['trial_seconds']==45
+             and identity.get('keep_going') is True and identity.get('compiler_timing') is True,
+             'invalid short trial identity')
     sources = [n+'.v' for n in plan['order']]
     config = [('coqc',['--version']), ('ocamlc',['-version']), ('coqc',['-where']),
               ('coqdep',['-sort','-R','.','ConLeche',*sources]),
@@ -458,6 +481,8 @@ def validate(name, tree, objects=None):
             tool = 'coqc'
             n = command[-1].removesuffix('.v')
             need(n in names and n not in local_commands, 'duplicate or unknown compile')
+            if 'trial_seconds' in identity:
+                check_trial_policy(identity, n, pins[n], rc['policy'])
             local_commands[n] = ref
             args = ['-q',*flags,'-R','.','ConLeche',n+'.v']
             inputs[n+'.v'] = pins[n]

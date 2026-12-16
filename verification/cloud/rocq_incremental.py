@@ -141,6 +141,17 @@ def policies(profile, name=None, digest=None):
     return fresh.runner_policy(3600, (16 if profile == 'main' else 4) * GIB)
 
 
+def compile_policy(identity, name, digest):
+    policy = policies(identity['profile'], name, digest)
+    if 'trial_seconds' in identity:
+        seconds = identity['trial_seconds']
+        need(type(seconds) is int and seconds == 45 and identity['compile_only'] is True
+             and identity['keep_going'] is True and identity['compiler_timing'] is True,
+             'invalid short trial mode')
+        policy = dict(policy, timeout_seconds=min(seconds, policy['timeout_seconds']))
+    return policy
+
+
 def resource_contract(profile):
     kernel = policies(profile)
     compiler = fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.resource_contract()
@@ -302,6 +313,8 @@ class Origins:
         need(receipt['expected_outputs'] == [str(obj)] and receipt['outputs'] == {str(obj): object_sha},
              'original compiler output differs')
         need(receipt['inputs'].get(str(source)) == entry['sha256'], 'original compiler source pin absent')
+        if 'trial_seconds' in identity:
+            fresh.verify_policy(receipt, compile_policy(identity, name, entry['sha256']))
         if 'compiler_timing' in identity:
             # New builds pin the command mode in a build-local identity.
             # A receipt must include the complete set of immutable controls.
@@ -448,6 +461,8 @@ def verify_diagnostic(attempt, receipt, command, build, inputs, obj, tool_hash):
 def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
     keep_going = args.keep_going
     need(not keep_going or args.compile_only, '--keep-going requires --compile-only')
+    short = getattr(args, 'short_trials', False)
+    need(not short or (keep_going and args.compile_only), '--short-trials requires --compile-only --keep-going')
     plan_path, pins_path = args.plan.resolve(strict=True), args.source_pins.resolve(strict=True)
     plan_bytes, pins_bytes = plan_path.read_bytes(), pins_path.read_bytes()
     parsed_hashes = {str(plan_path): hashlib.sha256(plan_bytes).hexdigest(),
@@ -489,6 +504,8 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 'resource_contract': resource_contract(args.profile),
                 'origins': [{'path': str(p), 'identity_sha256': origins.hash(p / 'identity.json')}
                             for p in origins.directories], **FLAGS}
+    if short:
+        identity['trial_seconds'] = 45
     exclusive_json(build / 'identity.json', identity)
     # Receipts refer only to immutable build-local controls. Live input changes
     # are guarded now, but cannot invalidate a valid compile on a later retry.
@@ -569,7 +586,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                               origin_marker=candidate['origin_marker'])
                 result['reused_modules'].append(name)
             else:
-                policy = policies(args.profile, name, pins[name])
+                policy = compile_policy(identity, name, pins[name])
                 try:
                     _, ref = execute(compiler_command(tools['coqc'], name, identity),
                                      [source] + [build / (dep + '.vo') for dep in entry['imports']], [obj], policy)
@@ -596,7 +613,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 inputs = [build / (name + '.v')] + [build / (dep + '.vo') for dep in entries[name]['imports']]
                 fresh.checked_receipt(marker, compiler_command(tools['coqc'], name, identity),
                                       build, inputs + [Path(p) for p in controls], [build / (name + '.vo')], tool_hashes['coqc'])
-                fresh.verify_policy(json.loads(Path(marker['receipt']).read_text()), policies(args.profile, name, pins[name]))
+                fresh.verify_policy(json.loads(Path(marker['receipt']).read_text()), compile_policy(identity, name, pins[name]))
         # Only a kernel command separates the pre-audit and final validation.
         # Compile-only builds still undergo the full final checks below.
         if not args.compile_only:
@@ -649,8 +666,12 @@ def main():
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--keep-going', action='store_true',
                         help='With --compile-only, time proof commands, finish independent modules after source errors or verified wall timeouts and exit nonzero')
+    parser.add_argument('--short-trials', action='store_true',
+                        help='With --compile-only --keep-going, cap each new coqc compile at 45 seconds')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()
+    if args.short_trials and not args.keep_going:
+        parser.error('--short-trials requires --compile-only --keep-going')
     if args.keep_going and (args.check_origins or not args.compile_only):
         parser.error('--keep-going is only for --compile-only builds')
     if not args.check_origins and any(getattr(args, name) is None for name in ('plan', 'source_pins', 'build', 'profile')):
