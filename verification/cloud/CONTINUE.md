@@ -130,9 +130,11 @@ and four worker cases to sort and array conditions. The [extended draft](evidenc
 uses the array writes to supply the array condition. The [word read
 draft](evidence/agua-parent-word-v1/README.md) adds 14 numeric ticks
 through the tag dispatch. The two byte comparisons matched all 124
-bytes in the two new segments. Use the 12-root word read selection
-for the next compiler attempt, with 3,927 predecessor modules and 26
-new ones. These drafts are outside the 94-target audit.
+bytes in the two new segments. The [worker sort key
+draft](evidence/agua-worker-sort-keys-v1/README.md) adds proofs for
+parameter names, sort inputs and the stamped memo table. Use its
+15-root selection for the next compiler attempt, with 3,927 predecessor
+modules and 49 new ones. These drafts are outside the 94-target audit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
