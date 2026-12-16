@@ -62,3 +62,31 @@ summary, kernel receipt, result and launch identities. Observation tool
 returns are kept separately. There is no inferred terminal tool return.
 The [finish inspector](inspect-finish.py) still requires all kernel,
 origin, trace and assumption checks. A live observation gives no proof credit.
+
+## Recursive check passed
+
+The [kernel receipt](kernel-receipt.json) reports exit zero on
+2026-12-16 at 19:57:25 UTC. The [finish check](inspect-finish.log)
+verified all 13,744 inputs, 61,307 ordered samples and exactly one
+visit to each of the 6,868 project libraries. The [kernel summary](kernel-summary.txt)
+has all four assumption categories empty. The [driver observation](driver-exit.json)
+matches the original process and reports Linux wait status zero.
+The missing terminal session remains recorded above. All [ten progress
+snapshots](inspect-prefixes.log) match the completed run, including the
+tenth with 6,668 starts.
+
+The [run](inspect-kernel.log) took 6,484.031 seconds. Peak group RSS
+was 10,040,160,256 bytes and minimum measured headroom was
+8,855,916,544 bytes. The [cache observations](idle-cache/measurements.log)
+cover advisory releases on other files. The [origin pass](check-origins.log)
+hashed 84,653 files and verified the 6,868 compiler results. The
+[archive](build.tar.gz) excludes reproducible .vo copies and was compared
+to the completed directory. Verify its [SHA-256](build.tar.gz.sha256)
+from the repository root.
+
+The new coverage includes the mapped CLI report, the first failed
+worker visit, phase A cursor updates, local payload conditions and
+installation cases. Full source and machine agreement, the actual service
+boundary, the remaining worker and installation simulations, parallel
+behavior and the general end-to-end proofs remain open. This audit
+does not cover subsequent source drafts. `full_port_complete=false`.

@@ -22,3 +22,11 @@ diagnostic. It requires the original fifth source revision and generated
 files. Both planners must reproduce the reference plan, pins and delta
 byte for byte. Timings include delta generation. They exclude compilation
 and kernel checking.
+
+## Recorded run
+
+The [measurement](benchmark.json) on 6,841 sources took 0.622 and
+0.497 seconds with the fixed graph and 7.996 seconds with the full
+planner. This is a 12.8–16.1× speedup for this planning step. Both
+outputs matched all three reference files. Timings vary with cache
+state, machine load and source size.

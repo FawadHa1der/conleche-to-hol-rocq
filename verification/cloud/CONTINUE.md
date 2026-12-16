@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-five further recursive checks passed. The closures overlap.
+Twenty-six further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -38,6 +38,7 @@ Twenty-five further recursive checks passed. The closures overlap.
 | [x64 read, resize and region chains](evidence/x64-main-read-local-v4/README.md) | 506 | Conditional service frames and modeled reads, separate entry points |
 | [Ordered worker and linked x64 audit](evidence/agua-ordered-audit-v1/README.md) | 6,002 | Original worker state is incompatible with an open scratch visit. Call correspondence and services remain conditional. |
 | [Open worker, pins and mapped main](evidence/agua-boot-audit-v1/README.md) | 6,237 | Open scratch at worker entry, mapped fallback and return with modeled services. Worker and installation premises remain. |
+| [Mapped CLI, worker rows and installation cases](evidence/agua-rows-audit-v1/README.md) | 6,868 | Phase A cursor updates and the first failed worker visit. Full call and installation simulations remain open. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -86,9 +87,11 @@ all 6,841 with the mapped CLI classification, phase A slice proofs,
 name promotion and local failed worker. The three outcomes still
 include two possible source failures on machine acceptance.
 The [joint recursive request](evidence/agua-rows-audit-v1/README.md)
-combines these twelve targets with the previous 75. The start
-check verified 13,744 inputs. Check the status of the original
-kernel job before launching another. The four failed live-row
+combined these twelve targets with the previous 75. It passed
+in 6,484.031 seconds. All 13,744 input hashes and all ten trace
+prefixes matched. All four assumption categories were empty.
+The tool session was lost. The surviving driver and kernel were
+matched independently and both exited zero. The four failed live-row
 retries have a [reversible cache](evidence/agua-rows-copies-v1/README.md).
 
 The [next compiler selection](evidence/agua-worker-nanon-v1/README.md)
