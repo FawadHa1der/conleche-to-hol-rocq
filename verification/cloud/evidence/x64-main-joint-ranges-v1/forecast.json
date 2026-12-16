@@ -1,0 +1,174 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "agua",
+  "modules": 1721,
+  "selectable": 1710,
+  "compile_budget": 11,
+  "definite_compile_if_reached": 11,
+  "conditional": 0,
+  "shared_new": 10,
+  "minimal_roots": [
+    "AguaLELFJointImage"
+  ],
+  "profile_roots": [
+    "AguaLELFJointImage"
+  ],
+  "graph_roots_with_work": [
+    "AguaLELFJointImage"
+  ],
+  "targets": [
+    {
+      "target": "X64MainJointRequest",
+      "modules": 520,
+      "origins": {
+        "/workspace/.proof-native/agua-elf-linked-queue-v3": 2,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 508
+      },
+      "selectable": 510,
+      "compile_budget": 10,
+      "conditional": 0,
+      "extra_in_order": 10,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "AguaLELFJointImage",
+      "modules": 1721,
+      "origins": {
+        "/workspace/.proof-native/agua-elf-linked-queue-v3": 3,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 1707
+      },
+      "selectable": 1710,
+      "compile_budget": 11,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 1
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "X64MainJointRequest",
+        "AguaLELFJointImage"
+      ],
+      "modules": [
+        "X64MainReadComplete",
+        "X64MainRegionInput",
+        "X64MainBufferedCall",
+        "X64MainJointFrame",
+        "X64MainJointEnd",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainJointWitness",
+        "X64MainJointRanges",
+        "X64MainJointRequest"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLELFJointImage"
+      ],
+      "modules": [
+        "AguaLELFJointImage"
+      ]
+    }
+  ],
+  "pending": {
+    "X64MainReadComplete": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "X64MainRegionInput": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainBufferedCall": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointEnd": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame"
+      ]
+    },
+    "X64MainJointStart": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainJointWitness": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedCall",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRanges": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointWitness",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRequest": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRanges",
+        "X64MainJointWitness"
+      ]
+    },
+    "AguaLELFJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRequest",
+        "X64MainJointWitness"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/agua-ordered-workers-v3": 1707,
+    "/workspace/.proof-native/agua-elf-linked-queue-v3": 3
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/agua-ordered-workers-v3",
+    "/workspace/.proof-native/agua-elf-linked-queue-v3"
+  ],
+  "origin_files_hashed": 21400,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "e0edb86cfdc3a3bcb07add245ab3a330038fff18c88e3e8d1a05203a38aa2a14"
+}
