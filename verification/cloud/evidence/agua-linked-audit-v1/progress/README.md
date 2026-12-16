@@ -11,3 +11,8 @@ The snapshot is for inspection after an interruption. It cannot resume
 the checker or replace the final log, command receipt or audit review.
 All rows here have `recursive_kernel_checked=false` and
 `full_port_complete=false`.
+
+Run `python3 -B check.py` here to verify the archived chunks, cumulative
+digests, process identity, resource summaries and library counts offline.
+To also compare every byte with the original attempt, add
+`--attempt /workspace/.proof-native/agua-linked-audit-v1/evidence/20261216T080811-5b781f4a95ce4f05bfeae3ac0bb30c76`.
