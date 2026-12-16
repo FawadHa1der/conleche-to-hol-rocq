@@ -14,3 +14,10 @@ This attempt also includes the [live slice caller reduction](../../../../rocq/Ag
 and two expression push proof corrections. The [delta](delta.json) uses
 the [request plan](../agua-elf-request-rows-v1/plan.json). This is a
 diagnostic only. `full_port_complete=false`.
+
+The [verified archive](verify.json) preserves 3,170 reuse markers and
+five new successes. GraphState failed on the reflexive extension
+tactic. PersistentLevel compiled in 196.844 seconds, of which two
+proof closures took 98.421 and 97.017 seconds. PersistentSyntax then
+stopped at the wall limit. The [next run](../agua-loaded-startup-v3/README.md)
+preserves the bounds and original statements.

@@ -23,6 +23,7 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingPersistentVisit.
 
+Local Opaque U AguaLArenaHandle.decode AguaLArenaHandle.tier AguaLArenaHandle.isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Theorem retain_body x y start m t :
   Observed x start -> Closed x -> Observed (cleared x true) m ->
   LevelScratchInvariant (lg (cleared x true)) ->
@@ -43,8 +44,9 @@ Proof.
     assert (P : persistent (@decode NameKind h) = true).
     { unfold nameView in At. rewrite NamesOff in At. unfold persistent.
       destruct (U h <? hmodulus); [|discriminate].
-      destruct (isWide (@decode NameKind h)); [discriminate|].
-      destruct (tier (@decode NameKind h) =? 0); [reflexivity|discriminate]. }
+      cbv zeta in At |- *. set (decoded := (@decode NameKind h)) in *. clearbody decoded.
+      destruct (isWide decoded); [discriminate|].
+      destruct (tier decoded =? 0); [reflexivity|discriminate]. }
     rewrite <- (name_view_readback _ _ _ (proj1 (invariant_names _ _ _ Out))),
       (name_view m t F Pool h P), (name_view_readback _ _ _ (proj1 (invariant_names _ _ _ Entered))).
     exact (AguaLPendingGraphLifecycle.names_extend _ true NamesOff _ _ At).
@@ -58,7 +60,8 @@ Proof.
         assert (P : persistent (@decode LevelsKind h) = true).
         { unfold universeListView in At. rewrite ListsOff in At. unfold persistent.
           destruct (U h <? hmodulus); [|discriminate].
-          destruct (tier (@decode LevelsKind h) =? 0); [reflexivity|discriminate]. }
+          cbv zeta in At |- *. set (decoded := (@decode LevelsKind h)) in *. clearbody decoded.
+          destruct (tier decoded =? 0); [reflexivity|discriminate]. }
         rewrite <- (universe_list_view_readback _ _ _ UL'), (list_view m t F Pool h P),
           (universe_list_view_readback _ _ _ UL).
         exact (AguaLPendingGraphSyntax.lists_extend _ true ListsOff _ _ At).
@@ -66,7 +69,8 @@ Proof.
         assert (P : persistent (@decode ExprKind h) = true).
         { unfold exprView in At. rewrite ExprOff in At. unfold persistent.
           destruct (U h <? hmodulus); [|discriminate].
-          destruct (tier (@decode ExprKind h) =? 0); [reflexivity|discriminate]. }
+          cbv zeta in At |- *. set (decoded := (@decode ExprKind h)) in *. clearbody decoded.
+          destruct (tier decoded =? 0); [reflexivity|discriminate]. }
         rewrite <- (expr_view_readback _ _ _ E'), (expr_view m t F Pool h P),
           (expr_view_readback _ _ _ E).
         exact (AguaLPendingGraphSyntax.expr_extend _ true ExprOff _ _ At).

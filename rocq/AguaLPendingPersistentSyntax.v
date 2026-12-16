@@ -44,7 +44,7 @@ Proof.
   unfold poolWords,exprPoolWords. change (W 0) with (W (Z.of_nat 0)).
   rewrite pool_words_sequence. reflexivity.
 Qed.
-Local Opaque constructorSchema.
+Local Opaque constructorSchema U decode tier isWide tag index.
 Section Physical.
 Variables m t : mem.
 Hypothesis F : Frame m t.
@@ -62,7 +62,8 @@ Qed.
 Theorem name_view h : persistent (@decode NameKind h) = true ->
   physicalNameView t h = physicalNameView m h.
 Proof.
-  unfold persistent,physicalNameView. intro P. apply Z.eqb_eq in P. rewrite P,names. reflexivity.
+  unfold persistent,physicalNameView. intro P. apply Z.eqb_eq in P.
+  cbv zeta. set (d := @decode NameKind h) in *. clearbody d. rewrite P,names. reflexivity.
 Qed.
 Lemma lists i : physicalUniverseListRecord t (W 0) i = physicalUniverseListRecord m (W 0) i.
 Proof.
@@ -73,7 +74,8 @@ Qed.
 Theorem list_view h : persistent (@decode LevelsKind h) = true ->
   physicalUniverseListView t h = physicalUniverseListView m h.
 Proof.
-  unfold persistent,physicalUniverseListView. intro P. apply Z.eqb_eq in P. rewrite P,lists. reflexivity.
+  unfold persistent,physicalUniverseListView. intro P. apply Z.eqb_eq in P.
+  cbv zeta. set (d := @decode LevelsKind h) in *. clearbody d. rewrite P,lists. reflexivity.
 Qed.
 Lemma literal i : U i < U (count (constructorSchema CLit) m (W 0)) ->
   physicalExprLiteral t (W 0) i = physicalExprLiteral m (W 0) i.
@@ -95,6 +97,7 @@ Theorem expr_view h : persistent (@decode ExprKind h) = true ->
   physicalExprView t h = physicalExprView m h.
 Proof.
   unfold persistent,physicalExprView,physicalExprNarrow. intro P. apply Z.eqb_eq in P.
+  cbv zeta. set (d := @decode ExprKind h) in *. clearbody d.
   rewrite P,!record_eq. reflexivity.
 Qed.
 End Physical.

@@ -82,20 +82,22 @@ Proof.
     rewrite (N9 i v E). exact At. }
 Qed.
 
+Local Opaque U AguaLArenaHandle.decode AguaLArenaHandle.tier AguaLArenaHandle.isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Lemma views graph later :
   Extended (persistentExprs graph) later ->
   ExprViewsExtend graph (ExprGraph later (scratchExprs graph) (exprScratchOpen graph)).
 Proof.
   intros Ext h node At. unfold exprView in *. cbn [exprScratchOpen].
   destruct (U h <? hmodulus); [|discriminate].
-  destruct ((AguaLArenaHandle.tier (@decode ExprKind h) =? 0) || exprScratchOpen graph);
+  cbv zeta in At |- *. set (decoded := (@decode ExprKind h)) in *. clearbody decoded.
+  destruct ((AguaLArenaHandle.tier decoded =? 0) || exprScratchOpen graph);
     [|discriminate].
   unfold exprRowsAt in *. cbn [persistentExprs scratchExprs].
-  destruct (AguaLArenaHandle.tier (@decode ExprKind h) =? 0); [|exact At].
-  destruct (isWide (@decode ExprKind h)); [|eapply narrow; [exact Ext|exact At]].
+  destruct (AguaLArenaHandle.tier decoded =? 0); [|exact At].
+  destruct (isWide decoded); [|eapply narrow; [exact Ext|exact At]].
   destruct Ext as (_ & _ & _ & _ & Apps & _). unfold exprWideNodeAt in *.
   destruct (nth_error (nodes (appRows (persistentExprs graph)))
-    (Z.to_nat (index (@decode ExprKind h)))) as [v|] eqn:Row; [|discriminate].
+    (Z.to_nat (index decoded))) as [v|] eqn:Row; [|discriminate].
   rewrite (Apps _ _ Row). exact At.
 Qed.
 

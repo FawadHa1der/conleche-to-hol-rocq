@@ -31,6 +31,7 @@ Open Scope string_scope.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingPinSlices.
+Local Opaque U AguaLArenaHandle.decode AguaLArenaHandle.tier AguaLArenaHandle.isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Local Notation P := AguaCheckerSourceProgram.
 
 Local Opaque W U add poolTop.
@@ -63,12 +64,13 @@ Proof.
       rewrite !(scratch_fields _ _ _ _ Add),Words. exact (Other _ _ At).
   - intros h a At. unfold universeListView in *. cbn [universeListsOpen].
     destruct (U h <? hmodulus); [|discriminate].
-    destruct ((AguaLArenaHandle.tier (@decode LevelsKind h) =? 0) || universeListsOpen graph);
+    cbv zeta in At |- *. set (decoded := (@decode LevelsKind h)) in *. clearbody decoded.
+    destruct ((AguaLArenaHandle.tier decoded =? 0) || universeListsOpen graph);
       [|discriminate].
-    destruct (isWide (@decode LevelsKind h)); [discriminate|].
-    destruct (tag (@decode LevelsKind h) =? 0); [|discriminate].
+    destruct (isWide decoded); [discriminate|].
+    destruct (tag decoded =? 0); [|discriminate].
     unfold universeListRowsAt in *. cbn [persistentUniverseLists scratchUniverseLists].
-    destruct (AguaLArenaHandle.tier (@decode LevelsKind h) =? 0);
+    destruct (AguaLArenaHandle.tier decoded =? 0);
       [exact (Ext _ _ At)|exact At].
 Qed.
 

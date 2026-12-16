@@ -51,7 +51,7 @@ Proof.
     exists (Graphs (ng x) (lg x) (ul x) expr). split.
     + split; [constructor; [exact N2|exact L2|exact I]|exact (conj U2 After)].
     + split; [exact Off|].
-      split; [intros; assumption|split; [intros; assumption|split; [intros; assumption|exact Extend]]].
+      split; [exact (fun _ _ V => V)|split; [exact (fun _ _ _ V => V)|split; [exact (fun _ _ V => V)|exact Extend]]].
   - intros (nm & After & Extend).
     pose proof (AguaLPendingPinUnchanged.levels _ _ _ F _ ltac:(rewrite Kind; discriminate) L) as L2.
     pose proof (AguaLPendingPinUnchanged.lists _ _ _ F _ ltac:(rewrite Kind; discriminate) Us) as U2.
@@ -59,7 +59,7 @@ Proof.
     exists (Graphs nm (lg x) (ul x) (eg x)). split.
     + split; [constructor; [exact After|exact L2|exact I]|exact (conj U2 E2)].
     + split; [exact Off|].
-      split; [exact Extend|split; [intros; assumption|split; [intros; assumption|intros; assumption]]].
+      split; [exact Extend|split; [exact (fun _ _ _ V => V)|split; [exact (fun _ _ V => V)|exact (fun _ _ V => V)]]].
   - intros (lv & After & Invariant & Extend).
     pose proof (AguaLPendingPinUnchanged.names _ _ _ F _ ltac:(rewrite Kind; discriminate) N) as N2.
     pose proof (AguaLPendingPinUnchanged.lists _ _ _ F _ ltac:(rewrite Kind; discriminate) Us) as U2.
@@ -67,7 +67,7 @@ Proof.
     exists (Graphs (ng x) lv (ul x) (eg x)). split.
     + split; [constructor; [exact N2|exact After|exact Invariant]|exact (conj U2 E2)].
     + split; [exact (AguaLPendingPinUnchanged.closed _ _ _ F _ _ L Off After)|].
-      split; [intros; assumption|split; [exact Extend|split; [intros; assumption|intros; assumption]]].
+      split; [exact (fun _ _ V => V)|split; [exact Extend|split; [exact (fun _ _ V => V)|exact (fun _ _ V => V)]]].
   - intros (us & After & Extend).
     pose proof (AguaLPendingPinUnchanged.names _ _ _ F _ ltac:(rewrite Kind; discriminate) N) as N2.
     pose proof (AguaLPendingPinUnchanged.levels _ _ _ F _ ltac:(rewrite Kind; discriminate) L) as L2.
@@ -75,7 +75,7 @@ Proof.
     exists (Graphs (ng x) (lg x) us (eg x)). split.
     + split; [constructor; [exact N2|exact L2|exact I]|exact (conj After E2)].
     + split; [exact Off|].
-      split; [intros; assumption|split; [intros; assumption|split; [exact Extend|intros; assumption]]].
+      split; [exact (fun _ _ V => V)|split; [exact (fun _ _ _ V => V)|split; [exact Extend|exact (fun _ _ V => V)]]].
 Qed.
 
 Definition Targets x fuel initial :=

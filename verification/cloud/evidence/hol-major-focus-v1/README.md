@@ -26,3 +26,8 @@ The first [row 119 trial](major-119-a.log) passed exports 1, 2, 4,
 blocked by their dependencies. The [review](review.json) checks the
 observed success, failure and blocking events as well as both receipts
 and input hashes. The registered prefix is unchanged.
+
+The [second trial](major-119-b.log) corrected the substitution direction
+in the third export and passed seven out of nine. Export 7 exceeded the
+proof search depth and export 9 was blocked. The two receipts and target
+event sequence are preserved with the trial.

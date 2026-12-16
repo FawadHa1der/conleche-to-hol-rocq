@@ -40,12 +40,29 @@ Proof.
   pose proof (fun c i j => field_eq m t c i j F) as Fields.
   rewrite !Counts,!Fields. reflexivity.
 Qed.
+Local Opaque U decode tier isWide tag index.
 Lemma level_eq m t h : Frame m t -> persistent (@decode LevelKind h) = true ->
   physicalLevelView t h = physicalLevelView m h.
 Proof.
   intros F P. unfold persistent in P. apply Z.eqb_eq in P.
-  unfold physicalLevelView. rewrite P. rewrite (node_eq m t _ _ F). reflexivity.
+  unfold physicalLevelView. cbv zeta.
+  set (d := @decode LevelKind h) in *. clearbody d. rewrite P. rewrite (node_eq m t _ _ F). reflexivity.
 Qed.
+Lemma physical_metadata m t h : Frame m t -> handleTierWord h = W 0 ->
+  levelHasParam arenaTagTable t h = levelHasParam arenaTagTable m h.
+Proof.
+  intros F Tier.
+  unfold levelHasParam,levelColumnAt. cbv zeta.
+  set (g := handleTagWord arenaTagTable h). clearbody g.
+  set (j := handleGeneralIndex h). clearbody j.
+  set (i := handleIndexWord h). clearbody i.
+  rewrite Tier, X64Words.eqb_refl. cbn [orb].
+  rewrite !add_zero, (proj1 F (W 14) eq_refl), (proj1 F (W 6) eq_refl),
+    (proj1 F (W 10) eq_refl), (proj1 F (W 12) eq_refl),
+    (column_eq m t 55 _ F eq_refl), (column_eq m t 56 _ F eq_refl),
+    (column_eq m t 57 _ F eq_refl). reflexivity.
+Qed.
+
 Lemma metadata_eq m t graph h node d : Frame m t ->
   persistent (@decode LevelKind h) = true -> levelView graph h = Some (node,d) ->
   levelHasParam arenaTagTable t h = levelHasParam arenaTagTable m h.
@@ -55,11 +72,7 @@ Proof.
   destruct (U h <? hmodulus) eqn:Fit; [apply Z.ltb_lt in Fit|discriminate].
   destruct (isWide (@decode LevelKind h)) eqn:Shape; cbn [negb andb] in View; [discriminate|].
   destruct (narrow_decoded_read LevelKind h Fit Shape) as [_ [Tier _]]. rewrite P in Tier.
-  unfold levelHasParam,levelColumnAt. rewrite Tier, X64Words.eqb_refl. cbn [orb].
-  rewrite !add_zero, (proj1 F (W 14) eq_refl), (proj1 F (W 6) eq_refl),
-    (proj1 F (W 10) eq_refl), (proj1 F (W 12) eq_refl),
-    (column_eq m t 55 _ F eq_refl), (column_eq m t 56 _ F eq_refl),
-    (column_eq m t 57 _ F eq_refl). reflexivity.
+  exact (physical_metadata m t h F Tier).
 Qed.
 
 Theorem views m t graph next h :

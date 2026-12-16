@@ -39,7 +39,8 @@ Definition Closed x := levelScratchOpen (lg x) = false.
 Definition Grown x m :=
   exists y, Observed y m /\ Closed y /\ Grows x y.
 Lemma refl x : Grows x x.
-Proof. split; [|split; [|split]]; intros; assumption. Qed.
+Proof. exact (conj (fun h a V => V) (conj (fun h a d V => V)
+  (conj (fun h us V => V) (fun h node V => V)))). Qed.
 Lemma trans x y z : Grows x y -> Grows y z -> Grows x z.
 Proof.
   intros [A [B [C D]]] [E [F [G H]]]. split.
