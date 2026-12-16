@@ -185,7 +185,7 @@ Proof.
   assert (S0 : Frame sp (regs d) target d (mainPC bias) prologue (sp+384)%nat [] (dmem d)).
   { constructor; [intros; reflexivity|exact SP|rewrite Nat.add_0_r; reflexivity|
       intros [|i] b At; discriminate|exact Word|exact Room|exact Code|
-      exact (below_stack bias sp Low Image Top)|intros; reflexivity]. }
+      exact (below_stack bias sp Low Image Top)|unfold Retained; intros; reflexivity]. }
   unfold prologue in S0.
   replace (sp+384)%nat with (sp+376+8)%nat in S0 by lia.
   destruct (push_step sp (regs d) target _ _ pushBP _ (sp+376)%nat _ RBP bits (dmem d)
