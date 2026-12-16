@@ -85,9 +85,10 @@ The [fifth diagnostic](evidence/agua-live-rows-v5/README.md) passed
 all 6,841 with the mapped CLI classification, phase A slice proofs,
 name promotion and local failed worker. The three outcomes still
 include two possible source failures on machine acceptance.
-The next recursive selection combines these twelve targets with
-the previous 75. Use the complete fifth build as the new compiler
-origin alongside the 6,237-module audit. The four failed live-row
+The [joint recursive request](evidence/agua-rows-audit-v1/README.md)
+combines these twelve targets with the previous 75. The start
+check verified 13,744 inputs. Check the status of the original
+kernel job before launching another. The four failed live-row
 retries have a [reversible cache](evidence/agua-rows-copies-v1/README.md).
 
 For the five failed pin, concrete and combined diagnostics see the

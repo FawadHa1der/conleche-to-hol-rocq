@@ -27,3 +27,20 @@ compiler receipts and dependency hashes. The [finish inspector](inspect-finish.p
 requires a successful recursive run, exactly one visit to every selected
 project library and four empty assumption categories. The selection
 itself gives no new recursive result. `full_port_complete=false`.
+
+## Launch
+
+Two passes of advisory cache release on idle files preceded launch.
+The [tool and evidence pass](idle-tools.json) and [closed build pass](idle-builds.json)
+changed no contents. Effective headroom in the [preflight](preflight.json)
+was 27,122,438,144 bytes under the 32 GiB cgroup limit. The
+[driver](launch-tool-return.json) preserves the 14 GiB process group cap,
+7 GiB reserve, 0.1 second sampling and six-hour limit.
+
+The [start check](inspect-start.log) verified all 13,744 request inputs
+including the exact object assignments. No fresh compiler was required.
+The recursive kernel still checks all selected modules. [Progress records](progress/index.jsonl)
+store only the newly appended portions of the log and resource samples.
+Each snapshot is individually reconstructed against the running attempt.
+Use `python3 -B progress/check.py` here to check the preserved prefixes.
+No snapshot establishes a completed proof.
