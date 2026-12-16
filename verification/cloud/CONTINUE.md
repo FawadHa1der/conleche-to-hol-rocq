@@ -1,6 +1,6 @@
 # Continue the full port in Codex Cloud
 
-## Current direction — 2026-12-15
+## Current direction — 2026-12-16
 
 **The full port remains incomplete.** The independent Linux rebuild passed
 all 694 fresh compiles and recursive Rocq checking of the eight targets and
@@ -86,15 +86,16 @@ RDX differs from W 1 at checker return and CompletedPending holds.
 All 47 instruction bytes after return match the ELF. The [recursive
 audit](evidence/agua-pending-verdict-v10/README.md) covers all seven
 targets and is pending. Startup, output and exit remain open.
-The [output plan](evidence/agua-elf-output-v1/README.md) adds 17
-modules through the six PLT calls and a conditional library return.
-The file comparison matched the 207 additional instruction bytes and
-all 160 reasons. The [installer plan](evidence/agua-elf-install-branch-v1/README.md)
-relates the branch to the prepared rows, tag and name loads, and
-malformed inputs. Both plans still require compilation. The broader
-[installation plan](evidence/agua-elf-installation-v2/README.md)
-joins the scanner, declaration rows and pending calls in a proposed
-execution witness. The full checker correspondence remains open.
+The [output request plan](evidence/agua-elf-print-request-v2/README.md)
+adds 37 modules to the verdict selection. It follows the signed job
+test, sequential path, checker reply, output CALL and indirect jump.
+The data checks matched all 160 reasons, eight strings, PLT symbols,
+versions and relocations. The [combined plan](evidence/agua-elf-request-rows-v2/README.md)
+includes the [installer branch](evidence/agua-elf-install-branch-v1/README.md)
+and links the same output request to the prepared declaration reads
+and malformed inputs. Reconstruct its plan and pins using the command
+in the README. Test the smaller request first. Neither extension has
+been compiled. The full checker correspondence remains open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
@@ -204,8 +205,11 @@ The [drain plan](evidence/main-stop-drain-v1/README.md) adds the
 worker task table, ordered joins and Main's exit on a first heartbeat
 failure. The [selected installer](evidence/main-stop-selected-v1/README.md)
 adds a schedule where actor 1 resumes after cleanup and releases its
-claim. The new plan includes the earlier shutdown repairs and drain.
-Compilation and recursive checking remain open.
+claim. The [packet extension](evidence/main-stop-selected-v3/README.md)
+includes the shutdown repairs, drain and final packet equality in one
+1,785-module selection. Reconstruct it for the next compiler run.
+Earlier task history, general schedules, compilation and recursive
+checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
