@@ -261,7 +261,10 @@ still requires complete replay. The [batched diagnostic](evidence/hol-batched-fo
 shares 191 prerequisites across 40 targets in rows 128–133. Trial E
 ran to the end of the selection with 27 focused successes, six failures
 and seven blocked targets. Trial G passed all 40 and all 687 events
-in 64.790 seconds. Full replay remains necessary. Registration remains
+in 64.790 seconds. The [full replay](evidence/hol-rows-111-166-v3/README.md)
+loaded the WHNF memo wrapper and equality units through row 133.
+It stopped in row 134 with unsolved goals. The failure review
+verified all 23 receipts and 3,243 inputs. Registration remains
 at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
