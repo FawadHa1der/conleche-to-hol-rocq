@@ -1,4 +1,4 @@
-"""Retire only seven superseded failed HOL command logs. Linux, Python 3.10+.
+"""Retire only pinned superseded failed HOL command logs. Linux, Python 3.10+.
 
 From the repository root, first save the plan somewhere durable outside the builds.
     python3 -B verification/cloud/hol_log_cold.py plan > new-plan.json
@@ -37,6 +37,10 @@ class Pin(NamedTuple):
 
 # Immutable archive sidecars, prior failed reviews, and failed receipt hashes.
 PINS = {
+    "hol-rows-111-166-v4": Pin(
+        "136448456e4453c2e4b971576cf3df38a42dbbafc70836ff929789f49a7aded9",
+        "464865d029b6c31dae23c343baac8ef2c2423f1a4935a3005c6732b54221dd4b",
+        "4468b3432355ffbb773d636cc8f3e6456c1d55c6fb343ee329cbfbab764acdfd"),
     "hol-linux-knot-65-110-v5": Pin(
         "4adb2fb0be4fa8e393d7104d9e355810ba998aa97a64d6c009e110130a557a6f",
         "2328369dec2bd47cdfef153d649925b0b6ff15ee4822b376f84f0ea4a7fc772c",
