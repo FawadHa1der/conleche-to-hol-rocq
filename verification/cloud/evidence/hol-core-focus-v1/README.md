@@ -15,3 +15,14 @@ search at line 66 of SOURCE_CACHED_IOTA_SELECTED_SIMULATION. The
 [archive](trial-core-a.tar.gz) includes the generated sources, receipts,
 driver and tests. The registered prefix remains at row 110.
 `full_port_complete=false`.
+
+The [second run](core-b.log) passed the previously unfinished
+SOURCE_CACHED_IOTA_SELECTED_SIMULATION. It ran for 120.277 seconds and
+completed 683 events. The [combined review](review-b.json) checked
+the 1,713 inputs of trial B and the two original receipts for each
+run. Three targets failed. The prepared simulation and the application
+join exhausted automated search depth, and ACCEPT_TAC failed in
+the exact arity proof. Thirteen dependent targets were blocked. Search
+in SOURCE_BETA_PEEL_TERM_FRAME hit the wall time limit. The
+[trial archive](trial-core-b.tar.gz) includes the replacement and its
+source generator. The earlier registry and completion flags stand.
