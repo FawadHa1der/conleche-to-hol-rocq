@@ -65,6 +65,52 @@ class IncrementalTests(unittest.TestCase):
     def origins(self, directory=None):
         return inc.Origins([directory or self.origin], self.tool_hashes, self.libraries, self.runtime)
 
+    def test_repeated_origin_references_validate_each_expected_digest(self):
+        origins = self.origins()
+        obj = self.origin / 'A.vo'
+        digest = inc.sha(obj)
+        with patch.object(inc, 'sha', wraps=inc.sha) as compute:
+            self.assertEqual(origins.hash(obj), digest)
+            self.assertEqual(origins.hash(str(obj), digest), digest)
+            with self.assertRaisesRegex(RuntimeError, 'changed origin input'):
+                origins.hash(obj, '0' * 64)
+            self.assertEqual(compute.call_count, 1)
+        origins.recheck()
+        obj.write_bytes(b'replaced')
+        with self.assertRaisesRegex(RuntimeError, 'origin changed during use'):
+            origins.recheck()
+
+    def test_redirected_reference_rejected_even_with_same_content(self):
+        origins = self.origins()
+        alias, other = self.root / 'alias', self.root / 'other'
+        other.mkdir()
+        shutil.copyfile(self.origin / 'A.vo', other / 'A.vo')
+        alias.symlink_to(self.origin, target_is_directory=True)
+        self.assertEqual(origins.hash(alias / 'A.vo'), origins.hash(self.origin / 'A.vo'))
+        origins.recheck()
+        alias.unlink()
+        alias.symlink_to(other, target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, 'origin path changed during use'):
+            origins.recheck()
+
+    def test_changed_metadata_between_hash_and_read_rejected(self):
+        origins = self.origins()
+        path = self.origin / 'compiled/A.json'
+        origins.hash(path)
+        save(path, {'substituted': True})
+        with self.assertRaisesRegex(RuntimeError, 'metadata changed while reading'):
+            origins.doc(path)
+        self.assertNotIn(path, origins.documents)
+
+    def test_disappeared_file_rejected_even_after_recheck(self):
+        origins = self.origins()
+        obj = self.origin / 'A.vo'
+        origins.hash(obj)
+        origins.recheck()
+        obj.unlink()
+        with self.assertRaises(FileNotFoundError):
+            origins.recheck()
+
     def test_changed_dependency_invalidates_unchanged_dependent(self):
         origins = self.origins(); entry = self.plan['modules']['B']
         self.assertIsNotNone(origins.select('B', entry, {'A': inc.sha(self.origin / 'A.vo')}))

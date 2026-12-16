@@ -167,28 +167,42 @@ class Origins:
         self.directories = [Path(p).resolve(strict=True) for p in directories]
         self.tools, self.libraries, self.runtime = tool_hashes, library_hashes, runtime
         self.hashes, self.documents, self.contexts, self.verified = {}, {}, {}, {}
+        self._resolved = {}
         self.runner_sha = HELPERS[str(CLOUD / 'linux_job.py')]
         for directory in self.directories:
             self.context(directory)
 
+    def _canonical(self, path):
+        # Receipt paths recur for every direct import and compiler control.
+        # Keep the original spelling (including ..) to check for redirection
+        # at each recheck. This cache lives for just one Origins instance.
+        raw = os.fspath(path)
+        if not os.path.isabs(raw):
+            raw = os.path.join(os.getcwd(), raw)
+        if raw not in self._resolved:
+            self._resolved[raw] = Path(raw).resolve(strict=True)
+        return self._resolved[raw]
+
     def hash(self, path, expected=None):
-        path = Path(path).resolve(strict=True)
+        path = self._canonical(path)
         if path not in self.hashes:
             self.hashes[path] = sha(path)
         actual = self.hashes[path]
-        need(expected is None or actual == expected, 'changed origin input: ' + str(path))
+        if expected is not None and actual != expected:
+            raise RuntimeError('changed origin input: ' + str(path))
         return actual
 
     def doc(self, path, expected=None):
-        path = Path(path).resolve(strict=True)
-        self.hash(path, expected)
-        if path not in self.documents:
-            self.documents[path] = json.loads(path.read_text())
-            need(sha(path) == self.hashes[path], 'origin metadata changed while reading')
-        return self.documents[path]
+        canonical = self._canonical(path)
+        digest = self.hash(path, expected)
+        if canonical not in self.documents:
+            data = canonical.read_bytes()
+            need(hashlib.sha256(data).hexdigest() == digest, 'origin metadata changed while reading')
+            self.documents[canonical] = json.loads(data)
+        return self.documents[canonical]
 
     def context(self, directory):
-        directory = Path(directory).resolve(strict=True)
+        directory = self._canonical(directory)
         if directory not in self.contexts:
             identity = self.doc(directory / 'identity.json')
             need(identity['tool_sha256'] == self.tools and identity['library_sha256'] == self.libraries
@@ -200,7 +214,7 @@ class Origins:
     def compiler_receipt(self, name, entry, object_sha, reference):
         """Validate the original coqc command and its actual direct proof inputs."""
         receipt = self.doc(reference['receipt'], reference['receipt_sha256'])
-        cwd = Path(receipt['cwd']).resolve(strict=True)
+        cwd = self._canonical(receipt['cwd'])
         identity, plan = self.context(cwd)
         original = plan['modules'][name]
         need(original['sha256'] == entry['sha256'] and original['imports'] == entry['imports'],
@@ -288,6 +302,9 @@ class Origins:
         return None
 
     def recheck(self):
+        for raw, canonical in self._resolved.items():
+            if os.path.realpath(raw, strict=True) != str(canonical):
+                raise RuntimeError('origin path changed during use: ' + raw)
         for path, digest in self.hashes.items():
             need(sha(path) == digest, 'origin changed during use: ' + str(path))
 
