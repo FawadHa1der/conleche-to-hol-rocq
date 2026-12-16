@@ -268,6 +268,29 @@ stop. Directly applying the retained-byte equation at each address cut
 the argument module from 60.941 to 11.349 seconds. All three changes
 kept the resource limits and the kernel-audit requirements intact.
 
+### Combined queue checks and HOL diagnosis
+
+The source-row and block-copy diagnostics shared 2,007 exact module
+records. All 2,851 distinct receipts were usable. Selecting the
+source-row origin first avoids reading 202 duplicate object paths
+(20.7 MB) when revalidating the two histories. The existing hash
+cache already handles repeated references to each path.
+
+Keep the declaration ordering derivation at the frontend call site.
+The queue theorem takes OrderedChecks and derives preservation of
+earlier entries through the successful inductive check. The frontend
+composition must still prove OrderedChecks from that handoff.
+This let us test the queue and the x64 branches before introducing
+2,488 frontend and output dependencies. The main worker build
+also supplied all 163 source prerequisites for the rich queue.
+Use one combined recursive audit after the linked targets compile.
+
+The row 114 HOL trial loads just the prerequisites needed for the
+selected statements. Tracing the proof showed that broad simplification
+could erase the hypotheses later searches needed. Explicit option cases,
+witnesses and specialization passed the first nine proofs. Each
+diagnostic still needs a complete replay and registration review.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

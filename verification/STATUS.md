@@ -123,6 +123,15 @@ passed all ten targets in 6,651 seconds. All four assumption categories
 are empty. This covers a service-conditional return and an uninterrupted
 example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
+The [3,023-module build](cloud/evidence/agua-pending-worker-v2/README.md)
+compiles the [unique typed queue](cloud/evidence/agua-pending-block-check-v2/README.md)
+given Handoff and OrderedChecks, its [source translation](cloud/evidence/agua-pending-rich-queue-v2/README.md),
+and the [recorded phase B calls](cloud/evidence/agua-pending-value-calls-v2/README.md).
+The worker result relies on explicit simulations of those calls.
+The [new caller edges](cloud/evidence/agua-pending-block-check-v1/README.md)
+follow compatible open and fstat returns. The real services remain open.
+The latest recursive check is still the 2,062-module audit.
+
 The [2,136-module build](cloud/evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](cloud/evidence/agua-pending-ind-residual-v1/README.md)
 through the conditional open request. Together with the 2,722-module
