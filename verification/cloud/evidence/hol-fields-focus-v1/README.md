@@ -35,3 +35,22 @@ The second command also checks the complete trial runtime inputs.
 Use `--execute` separately for a supervised run. No HOL command or
 acceptance is claimed here. The registry remains at row 110.
 `full_port_complete=false`.
+
+## Supervised results
+
+[Trial A](review-fields-a.json) and [trial B](review-fields-b.json)
+each passed 11 targets. Row 152.2 and 152.7 raised `GEN_TAC`, blocking
+152.3. Trial B instantiated the two arguments of the fuel bind rule
+from the goal. The same failures remained. [Trial C](review-fields-c.json)
+made the subsequent generalization conditional on the rewritten goal.
+It passed all 14 targets with 108 prerequisite proofs, 608 events and
+1,750 runtime inputs in 28.373 seconds. All three trial archives were
+compared against the live files. Check the digest sidecars from the
+repository root and restore the original inputs to reproduce the
+[three-run review](review.py).
+
+This trial covered one of the four proofs in row 146, three of seven
+in row 147, all five in 148–149 and five of eight in 152. In particular
+it does not supply the recursive knot or any of the ten omitted proofs
+as assumptions. The full HOL registration review remains necessary.
+`full_port_complete=false`.
