@@ -56,3 +56,27 @@ python3 -B review.py /workspace/.proof-native/main-stop-install-drain-v1 | cmp -
 Eight previously successful modules from the race selection occur
 after the stop. The next attempt can check both origins for reuse.
 No new recursive verification is claimed.
+
+## Recovery after the stop
+
+The [trial](restore-trial.log) reconstructed the 1,754 successes
+and 1,747 race successes with 1,739 common compiles. All 1,762
+distinct modules remain available through two origins. Each earlier
+selection is covered by identical source, object, dependency and
+compiler receipt hashes. Recovery verifies those matches and copies
+only the data required by the two origins and their original receipts.
+The new trial used 3,917 copies and checked 21,747 files. The previous
+[race trial](../main-stop-race-v2/restore-trial.log) needed 8,949
+copies to expose all five historical selections individually.
+
+From the repository root, repeat the temporary trial with
+
+```sh
+python3 -B verification/cloud/restore_rocq_origins.py main --continuation
+(cd verification/cloud && python3 -B -m unittest test_restore_rocq_origins)
+```
+
+All 45 tests passed, including rejection of wrong stop locations,
+exit codes, memory limits, unrecorded stops and false coverage.
+The trial leaves installed builds untouched. After an actual restore,
+use the printed origin check before compilation.

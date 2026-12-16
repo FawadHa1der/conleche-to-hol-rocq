@@ -47,7 +47,10 @@ RETURNS = MAIN_RETURN[:2] + OUTPUT_LOCAL + MAIN_RETURN[2:] + ['agua-elf-service-
 RETURN_CATALOG = '80fd5f9b526d1592b27c7f57a1b09b852abb81f48e2869c8c1187b059d19a0d5'
 WORKERS = ['main-stop-race-v2']
 WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b179969727'
+DRAIN = 'main-stop-install-drain-v1'
+DRAIN_CATALOG = '72004d10e435e1cf58ebf11a5afe3b989534a466192e2ddec49d40a4492735da'
 RETRY_COQDEP = {
+    DRAIN: 'f1c5f4f30ff99cb817c62d6be051b0b3f827715ad5c6360be3c7fb6ba672b758',
     'agua-elf-service-ret-v1': '7999369e8d379496df93aa6b0452c74630c565f35fae44d3e88b626adaa95131',
     'agua-elf-return-trace-v1': 'ada51435f503b50fca4494830e5d59e6b0da48d698dbc7966da9fd7871568f4b',
     RETRIES[0]: 'd8a2801bb5eb9deb34808b52434d1706c5a931ae9c68edeb96e3dc3e036fd00f',
@@ -112,6 +115,7 @@ def continuation_main():
     files += [name + '/new-compiler-outputs.tar.gz' for name in MORE_MAIN[::2]]
     yield from catalog(files, MORE_CATALOG)
     yield from diagnostics(WORKERS, WORKER_CATALOG)
+    yield from diagnostics([DRAIN], DRAIN_CATALOG)
 
 
 def continuation_agua():
@@ -380,6 +384,12 @@ def stopped_prefix(folder, order, result, processed):
     run = json.loads(raw)
     if folder.name in TIMED_STOPS:
         timed_stop(folder, path, result, run)
+    elif folder.name == DRAIN:
+        check(module == 'SourceParallelWorkerRegisteredHistory'
+              and run['status'] == 'resource_stopped' and run['exit_code'] == -15
+              and run['failure'] == 'RuntimeError: process-group RSS cap'
+              and run['sampled_peak_group_rss_bytes'] > run['policy']['rss_cap_bytes'] == 12 * 1024**3
+              and run['policy']['timeout_seconds'] == 300, 'wrong worker memory stop')
     else:
         check(run['status'] == 'resource_stopped' and run['failure'] == 'RuntimeError: wall time cap',
               'wrong compiler stop')
@@ -408,7 +418,11 @@ def source_successes(stage, name):
     new, reused = result['compiled_modules'], result['reused_modules']
     selected = set(new) | set(reused)
     modules = [m for m in order if m in selected]
-    if 'failed_modules' in result:
+    if name == DRAIN:
+        check(result.get('failed_modules') == result.get('blocked_modules') == {},
+              'wrong worker stop partition')
+        stopped_prefix(folder, order, result, selected)
+    elif 'failed_modules' in result:
         failed, blocked = set(result['failed_modules']), set(result['blocked_modules'])
         processed = selected | failed | blocked
         end = len(order) if processed == set(order) else stopped_prefix(folder, order, result, processed)
@@ -430,21 +444,46 @@ def source_successes(stage, name):
     return modules
 
 
-def return_plan(folder, base):
+def delta_plan(folder, base):
     # The archive contains the launch bytes. Validate the small, committed
     # delta against those bytes instead of requiring a generated inputs/ tree.
     from rocq_plan_delta import unpack as unpack_delta
     change = json.loads((EV / folder.name / 'delta.json').read_bytes())
     plan, pins = unpack_delta(base, change)
     check(plan == (folder / 'source-plan.json').read_bytes() and
-          pins == (folder / 'source-pins.json').read_bytes(), 'return plan or pins differ: ' + folder.name)
+          pins == (folder / 'source-pins.json').read_bytes(), 'delta plan or pins differ: ' + folder.name)
+
+
+def worker_origins(stage):
+    """Expose two complementary partial builds, without copying four full ancestors."""
+    delta_plan(stage / DRAIN, (EV / 'main-stop-selected-v2/plan.json').read_bytes())
+    prefixes = {name: source_successes(stage, name) for name in [*WORKERS, DRAIN]}
+    race = set(prefixes[WORKERS[0]])
+    drain = set(prefixes[DRAIN])
+    check((len(race), len(drain), len(race | drain)) == (1747, 1754, 1762),
+          'wrong worker coverage')
+    # The older selections remain available for original compiler receipts.
+    # Require every older success to be represented by the same compile.
+    def compile_id(name, module):
+        marker = driver_marker(stage / name, module)
+        ref = marker.get('original_compile_receipt', marker)
+        return (marker['source_sha256'], marker['object_sha256'], marker['dependencies'],
+                ref['receipt'], ref['receipt_sha256'])
+
+    known = {m: compile_id(WORKERS[0], m) for m in race}
+    for name in [*TARGETS['main'], *MORE_MAIN]:
+        modules = json.loads((stage / name / 'source-plan.json').read_bytes())['modules']
+        check(modules and modules.keys() <= race, 'missing worker ancestor: ' + name)
+        for module in modules:
+            check(compile_id(name, module) == known[module], 'different worker ancestor: ' + module)
+    return prefixes
 
 
 def return_origin(stage):
     """Check every contributing retry, but expose only the complete return origin."""
     base = (EV / 'agua-elf-print-request-v1/plan.json').read_bytes()
     for name in RETURNS:
-        return_plan(stage / name, base)
+        delta_plan(stage / name, base)
         modules = source_successes(stage, name)
     final = RETURNS[-1]
     result = json.loads((stage / final / 'result.json').read_bytes())
@@ -553,7 +592,7 @@ def main():
     targets = TARGETS[args.group].copy()
     if args.continuation and args.group == 'main':
         specs.extend(continuation_main())
-        targets.extend([*MORE_MAIN, *WORKERS])
+        targets = [DRAIN, *WORKERS]
     if args.continuation and args.group == 'agua':
         specs.extend(continuation_agua())
     names = {name for name, _, _, _ in specs}
@@ -573,8 +612,7 @@ def main():
             x64_evidence(stage)
         prefixes = {}
         if args.continuation and args.group == 'main':
-            for name in WORKERS:
-                prefixes[name] = source_successes(stage, name)
+            prefixes = worker_origins(stage)
         if DRIVER in targets:
             prefixes[DRIVER] = restore_batches(stage)
             previous = DRIVER

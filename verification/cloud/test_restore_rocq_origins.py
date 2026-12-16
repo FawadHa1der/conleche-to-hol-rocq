@@ -121,7 +121,7 @@ class TestRestore(unittest.TestCase):
             self.assertEqual(len(list(r.standard('agua'))),33)
             continuation = list(r.continuation_agua())
             self.assertEqual(len(continuation), 50)
-            self.assertEqual(len(list(r.continuation_main())), 7)
+            self.assertEqual(len(list(r.continuation_main())), 9)
             self.assertEqual([name for name, *_ in continuation[3:27]],
                              [name for name in sorted(r.SOURCES) for _ in range(2)])
             self.assertEqual([(n, paths[0].name) for n, _, paths, _ in continuation[27:]],
@@ -141,7 +141,7 @@ class TestRestore(unittest.TestCase):
         with patch.object(r, 'EV', self.root), self.assertRaisesRegex(ValueError, 'catalog mismatch'):
             list(r.continuation_agua())
 
-    def test_return_plan_matches_archived_bytes(self):
+    def test_delta_plan_matches_archived_bytes(self):
         from rocq_plan_delta import encode, pack
         folder = self.stage / 'trial'
         folder.mkdir()
@@ -159,15 +159,15 @@ class TestRestore(unittest.TestCase):
         for name, data in staged.items():
             (folder / name).write_bytes(data)
         with patch.object(r, 'EV', self.root):
-            r.return_plan(folder, base)
+            r.delta_plan(folder, base)
             for name, data in staged.items():
                 (folder / name).write_bytes(data + b' ')
-                with self.assertRaisesRegex(ValueError, 'return plan or pins'):
-                    r.return_plan(folder, base)
+                with self.assertRaisesRegex(ValueError, 'delta plan or pins'):
+                    r.delta_plan(folder, base)
                 (folder / name).write_bytes(data)
             change.write_bytes(encode(pack(base, base, encode(dict(A=entry['sha256'])))))
-            with self.assertRaisesRegex(ValueError, 'return plan or pins'):
-                r.return_plan(folder, base)
+            with self.assertRaisesRegex(ValueError, 'delta plan or pins'):
+                r.delta_plan(folder, base)
 
     def test_only_complete_return_origin(self):
         base = self.root / 'agua-elf-print-request-v1/plan.json'
@@ -180,7 +180,7 @@ class TestRestore(unittest.TestCase):
                    failed_modules={}, blocked_modules={}, recursive_kernel_checked=False,
                    proof_acceptance=False, full_port_complete=False)
         result.write_text(json.dumps(row))
-        with patch.object(r, 'EV', self.root), patch.object(r, 'return_plan') as plan, \
+        with patch.object(r, 'EV', self.root), patch.object(r, 'delta_plan') as plan, \
                 patch.object(r, 'source_successes', return_value=range(2062)) as successes:
             self.assertEqual(r.return_origin(self.stage), final)
             self.assertEqual([call.args[0] for call in plan.call_args_list],
@@ -398,6 +398,83 @@ class TestRestore(unittest.TestCase):
             save(**change)
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'wrong compiler stop'):
                 recover('ACDBEF')
+
+    def test_worker_cannot_skip_memory_stop(self):
+        folder, verify = self.source_fixture()
+        result = folder / 'result.json'
+        row = json.loads(result.read_bytes())
+        with patch.object(r, 'DRAIN', folder.name):
+            with self.assertRaisesRegex(ValueError, 'wrong worker stop partition'):
+                verify()
+            result.write_text(json.dumps(row | dict(failed_modules={}, blocked_modules={'C': []})))
+            with self.assertRaisesRegex(ValueError, 'wrong worker stop partition'):
+                verify()
+            result.write_text(json.dumps(row | dict(failed_modules={}, blocked_modules={})))
+            with self.assertRaisesRegex(ValueError, 'missing stop record'):
+                verify()
+
+    def test_worker_memory_stop(self):
+        name = 'SourceParallelWorkerRegisteredHistory'
+        folder = self.stage / r.DRAIN
+        path = Path('evidence/attempt/receipt.json')
+        local = folder / path
+        local.parent.mkdir(parents=True)
+        cwd = r.BASE / r.DRAIN
+        limit = 12 * 1024**3
+        policy = dict(timeout_seconds=300, rss_cap_bytes=limit)
+        stop = dict(status='resource_stopped', exit_code=-15, policy=policy,
+                    failure='RuntimeError: process-group RSS cap', sampled_peak_group_rss_bytes=limit+1,
+                    command=['coqc', '-q', '-time', '-R', '.', 'ConLeche', name+'.v'], cwd=str(cwd),
+                    expected_outputs=[str(cwd / (name+'.vo'))], proof_acceptance=False, full_port_complete=False)
+
+        def verify(module=name, **edits):
+            local.write_text(json.dumps(stop | edits))
+            ref = dict(receipt=str(cwd / path), receipt_sha256=r.sha(local))
+            result = dict(status='failed', compile_only=True, commands=[ref])
+            return r.stopped_prefix(folder, ['OK', module, 'Later'], result, {'OK'})
+
+        self.assertEqual(verify(), 1)
+        for change in [dict(module='Elsewhere'), dict(status='command_failed'), dict(exit_code=0),
+                       dict(failure='RuntimeError: wall time cap'), dict(sampled_peak_group_rss_bytes=limit),
+                       dict(policy=policy | dict(rss_cap_bytes=limit-1)),
+                       dict(policy=policy | dict(timeout_seconds=301)), dict(outputs={'unexpected.vo': 'a'})]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'wrong .*stop'):
+                verify(**change)
+
+    def test_worker_origin_coverage(self):
+        base = self.root / 'main-stop-selected-v2/plan.json'
+        base.parent.mkdir()
+        base.write_bytes(b'base')
+        names = [*r.TARGETS['main'], *r.MORE_MAIN]
+        for name in names:
+            folder = self.stage / name
+            folder.mkdir()
+            (folder / 'source-plan.json').write_text(json.dumps(dict(modules={'0': {}})))
+        race = list(map(str, range(1747)))
+        drain = list(map(str, range(8, 1762)))
+
+        def markers(folder, m):
+            return dict(source_sha256=m, object_sha256=m, dependencies={}, receipt=m, receipt_sha256=m)
+
+        sources = {r.WORKERS[0]: race, r.DRAIN: drain}
+        with patch.object(r, 'EV', self.root), patch.object(r, 'delta_plan') as plan, \
+                patch.object(r, 'driver_marker', side_effect=markers) as marked, \
+                patch.object(r, 'source_successes', side_effect=lambda stage, n: sources[n]):
+            self.assertEqual(r.worker_origins(self.stage), sources)
+            plan.assert_called_once_with(self.stage / r.DRAIN, b'base')
+            sources[r.DRAIN] = drain[1:]
+            with self.assertRaisesRegex(ValueError, 'worker coverage'):
+                r.worker_origins(self.stage)
+            sources[r.DRAIN] = drain[:-1] + ['0']
+            with self.assertRaisesRegex(ValueError, 'worker coverage'):
+                r.worker_origins(self.stage)
+            sources[r.DRAIN] = drain
+            marked.side_effect = lambda folder, m: markers(folder, m if folder.name != names[0] else 'new')
+            with self.assertRaisesRegex(ValueError, 'different worker ancestor'):
+                r.worker_origins(self.stage)
+            (self.stage / names[0] / 'source-plan.json').write_text(json.dumps(dict(modules={'Other': {}})))
+            with self.assertRaisesRegex(ValueError, 'missing worker ancestor'):
+                r.worker_origins(self.stage)
 
     def test_operator_stop_bound_to_worker_and_log(self):
         folder, _ = self.source_fixture()
