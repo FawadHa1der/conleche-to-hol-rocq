@@ -123,6 +123,12 @@ passed all ten targets in 6,651 seconds. All four assumption categories
 are empty. This covers a service-conditional return and an uninterrupted
 example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
+The [2,136-module build](cloud/evidence/agua-pending-block-stores-v1/README.md)
+includes the EREC copy loops and [job option comparison](cloud/evidence/agua-pending-ind-residual-v1/README.md)
+through the conditional open request. Together with the 2,722-module
+source selection below, 2,851 distinct modules have compiled. The
+expanded set still needs recursive checking.
+
 The [2,117-module build](cloud/evidence/agua-pending-erec-suffix-v9/README.md)
 compiled all 22 targets, including the prepared tail, the queue
 history, physical promotion bounds, both prologue proofs and argument
