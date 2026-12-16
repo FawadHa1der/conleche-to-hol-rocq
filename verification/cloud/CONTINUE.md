@@ -38,6 +38,24 @@ Twenty-four further recursive checks passed. The closures overlap.
 | [x64 read, resize and region chains](evidence/x64-main-read-local-v4/README.md) | 506 | Conditional service frames and modeled reads, separate entry points |
 | [Ordered worker and linked x64 audit](evidence/agua-ordered-audit-v1/README.md) | 6,002 | Original worker state is incompatible with an open scratch visit. Call correspondence and services remain conditional. |
 
+The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
+verified 6,199 modules, including 53 revised ordered inputs.
+The [joint retry](evidence/agua-open-combined-v2/README.md) compiled all
+6,204 modules. It uses the closed graph at setup and open scratch at
+a live worker entry. The caller uses the returned empty slot from
+`nanon_find` for the anonymous-name insertion. Seven further pin updates,
+installation effects, reachable cursor bounds and worker calls remain
+open. The buffered control-flow proof reaches the caller's return with
+a suitable foreign execution prefix. Redirected returns alone establish
+no output. The [71-target recursive request](evidence/agua-open-combined-audit-v1/README.md)
+covers all 6,204 modules, including the new files. Check its receipt and
+[progress](evidence/agua-open-combined-audit-v1/progress/index.jsonl)
+before launching a replacement. A saved prefix grants no kernel credit.
+The [startup trial](evidence/agua-startup-recovery-v1/README.md) verified
+the 23 compact archive parts. On the current instance the older failed
+retries have a [reversible cache](evidence/agua-startup-copies-v1/README.md).
+The successful twelfth build and the combined compiler origin stay live.
+
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
 the archived HOL and layout inputs. It preserves the initial Topkg
@@ -144,7 +162,11 @@ passed all 17 proofs in rows 115 and 116 in isolation. The
 passed all six proofs in row 118. The [next diagnostic](evidence/hol-post-116-focus-v1/README.md)
 passed all four row 117 and six row 118 exports, then stopped at the row 119
 tower definition. The [batched diagnosis](evidence/hol-major-focus-v1/README.md)
-passed all nine row 119 exports on the third trial. Registration remains at row 110.
+passed all nine row 119 exports on the third trial. The
+[iota diagnostic](evidence/hol-iota-focus-v1/README.md) then passed all
+24 exports in rows 120 to 122. The [core replay](evidence/hol-core-focus-v1/README.md)
+reached the third target of row 123 before the automated search timed out.
+These are focused replays. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
