@@ -182,9 +182,22 @@ and the 15-field datatype at row 534.
 There is no execution path in this preview. Append it to a verified
 row 166 build using the same object, input and command checks as
 rows 111–166. Match all prior observations, then check the added
-PINS and HABS records and the full registration delta. Row 568 needs
-an inductive definition audit. The preview grants no additional HOL
-prefix credit.
+PINS and HABS records and the full registration delta.
+
+The [inductive preview](hol_knot_inductive.py) for rows 568–1350
+covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
+definitions and the split pending datatype. Its [typed audit](hol_knot_inductive_audit.py)
+reconstructs the four least relations and the rules, induction and
+cases theorems for each. It checks their registry positions and the
+distinction between fresh and shared fuel. The 14 witnesses also
+include the two datatype theorems. Ten units from row 1275 use
+[arithmetic proofs](hol_knot_install_arithmetic.ml).
+
+Run `python3 -B verification/cloud/hol_knot_inductive.py --last 1350`
+to preview the full segment. The default stops at row 573. The tests
+use source bytes, generated terms and sample traces. ML compilation,
+integrated replay and registration review remain open. Both previews
+give no additional HOL prefix credit.
 
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),

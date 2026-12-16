@@ -1,4 +1,4 @@
-"""Exact HOL parser abbreviation audit for the source segment through 567.
+"""Exact HOL parser abbreviation audit for the source segments through 1350.
 
 Instrument the existing Dynlink continuation with instrument(). Include HABS_
 in the surrounding protocol filter. Pass the raw ordered records through
@@ -60,7 +60,8 @@ def instrument(control, tag='NEXT_'):
 
 def _check_plan(plan):
     first, last = plan['first'], plan['last']
-    require(65 <= first <= last <= 567, 'outside abbreviation review')
+    require(65 <= first <= last <= 567 or 568 <= first <= last <= 1350,
+            'outside abbreviation review')
     rows = plan['expected_abbreviations']
     changes = first <= 167 <= last
     require(len(rows) == int(changes), 'wrong number of abbreviation declarations')
