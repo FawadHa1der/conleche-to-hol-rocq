@@ -222,9 +222,10 @@ passing tactics and the outstanding WHNF memo proof. The disk guard
 stopped staging before the first proof command. The two Lean
 distributions are temporarily stored as their verified local archives.
 Run `python3 -B verification/cloud/install-native-tools.py` before native
-compilation to restore both original inventories. Check the [new HOL
-attempt](evidence/hol-rows-111-166-v2/) before scheduling another job.
-These are focused replays. Registration remains at row 110.
+compilation to restore both original inventories. The [full retry](evidence/hol-rows-111-166-v2/README.md)
+loaded the repaired modules through row 126 and stopped in the
+initializer for row 127 with `find_term`. The [core loop diagnostic](evidence/hol-loop-focus-v1/README.md)
+passed all three projection fuel proofs. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
