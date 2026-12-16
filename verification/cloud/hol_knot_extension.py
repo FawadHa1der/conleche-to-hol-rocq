@@ -14,6 +14,7 @@ import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
 import hol_cache_tactics
 import hol_comparison_tactics
+import hol_core_option_tactics
 import hol_irrelevance_tactics
 import hol_projection_tactics
 import hol_fabrication_tactics
@@ -29,6 +30,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_core_option_tactics.__file__).resolve(): '195e46b23610cf8abe4fe710a058103ec26bbe11c5d8251dd71a928ffd759763',
     Path(hol_comparison_tactics.__file__).resolve(): '0d5473782b0c91945194469b61dc4d3f3cf421d4b4495f819d0f143e4d0218a7',
     Path(hol_irrelevance_tactics.__file__).resolve(): 'b68e913dfa3071bca7a959b5a90f4be9ca31da7f58bb0ec1c667ecb54dfdeee6',
     Path(hol_projection_tactics.__file__).resolve(): 'c942bf0626fbbdff0ec8e1f5ecb0fe849d662bda23907547994d7bedff8db773',
@@ -64,6 +66,7 @@ STAGED_TACTICS = {
     **hol_cache_tactics.TACTICS,
     **hol_whnf_tactics.TACTICS,
     **hol_comparison_tactics.TACTICS,
+    **hol_core_option_tactics.TACTICS,
     **hol_irrelevance_tactics.TACTICS,
     **hol_projection_tactics.TACTICS,
     **hol_fabrication_tactics.TACTICS,
