@@ -179,10 +179,22 @@ a reversible map of the 25 distinct generated variables. The selector
 also handles four direct exports outside arrays, five name collisions
 and the 15-field datatype at row 534.
 
-There is no execution path in this preview. Append it to a verified
-row 166 build using the same object, input and command checks as
-rows 111–166. Match all prior observations, then check the added
-PINS and HABS records and the full registration delta.
+The [pin replay runner](hol_knot_pins.py) reconstructs both earlier
+command chains and checks the exact bootstrap and 182 loaded pairs
+before appending this segment. The full preview has 407 commands
+and 401 new sources. No earlier proof initializer is skipped.
+The audit compares all prior observations, retains the HABS records
+and checks the adjacent NEXT and PINS states. The default end is
+row 197. For the full command preview use
+
+```sh
+python3 -B verification/cloud/hol_knot_pins.py --build /workspace/.proof-native/hol-pins-preview --last 567
+```
+
+Only after reviewing both predecessors, supply `--through110 BUILD SHA256`
+and `--through166 BUILD SHA256` with each reviewed result digest.
+Use `--execute` in a fresh directory and `--check` on the completed
+build. No replay of this range has yet run.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
