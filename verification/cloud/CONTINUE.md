@@ -213,8 +213,8 @@ For execution add `--predecessor` with the reviewed row 110 build
 directory and `--result-sha256` with its verified result digest, then
 `--execute`. For independent reconstruction use `--check` instead of
 `--execute` with the same remaining arguments. Use a fresh directory
-for each execution. The main branch of the replay still requires a
-successful row 110 run and registration review.
+for each execution. The [row 166 preview](evidence/hol-linux-knot-65-110-v9/next-preflight.json)
+validated the reviewed row 110 result as its predecessor.
 
 The [source preview after row 166](hol_knot_after.py) covers up to
 401 further sources. Run `python3 -B verification/cloud/hol_knot_after.py --last 567`
@@ -325,8 +325,10 @@ workers ready for a final stop read. The
 [installer extension](evidence/main-stop-install-drain-v1/README.md)
 joins the shutdown history to controlled installations that return
 no retained key, then waits on stored handles. Use all 1,789 modules
-together. General progress, native identity, compilation and
-recursive checking remain open.
+together. The [first build](evidence/main-stop-install-drain-v1/diagnostics.json)
+verified 1,739 reused compiles and added 15 before the next module
+reached the 12 GiB RSS limit. General progress, native identity,
+completion of the build and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux

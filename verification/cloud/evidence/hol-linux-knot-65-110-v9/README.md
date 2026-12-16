@@ -33,3 +33,13 @@ python3 -B review.py | cmp - component-review.json
 
 Use the result digest in [checked-replay.json](checked-replay.json)
 for the next extension. `full_port_complete=false`.
+
+The [next preview](next-preflight.json) authenticated this result
+and selected rows 111–166 with 23 commands. Repeat from the
+repository root with
+
+```sh
+python3 -B verification/cloud/hol_knot_extension.py --build /workspace/.proof-native/hol-linux-knot-111-166-v1 --predecessor /workspace/.proof-native/hol-linux-knot-65-110-v9 --result-sha256 a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9
+```
+
+The preview does not execute those commands.
