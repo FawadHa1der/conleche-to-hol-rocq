@@ -54,7 +54,11 @@ def review(case, expected):
         assert str(build / 'trial.json') in r['inputs']
         previous = r['inputs'] | r.get('outputs', {})
         for name, digest in previous.items():
-            assert sha(name) == digest, name
+            # The runner has since adopted the checked trial. Its original
+            # bytes are preserved with the failed full replay.
+            old = HERE.parent / 'hol-linux-knot-111-166-v2' / 'hol_knot_extension.py.orig'
+            source = old if Path(name) == CLOUD / 'hol_knot_extension.py' else name
+            assert sha(source) == digest, name
     assert not trial['full_port_complete'] and not trial['proof_acceptance']
     passed = expected == 'command_passed_not_proof_accepted'
     assert (terminal['result']['exit_code'] == 0) == passed == (r['exit_code'] == 0)

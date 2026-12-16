@@ -51,3 +51,7 @@ in the authenticated order. The check verifies the source and object
 digests and the dependent object pins. It runs no proof process.
 The [92 tests](batch-tests.log) include missing, reordered and mixed
 parts and protect the existing coqdep pins.
+
+The [third batch](compiled-2931-3100.json) adds 168 fresh compiles
+and two reuses. The [restore](restore-3100.log) checked all 3,100
+records through AguaLInputPhysicalReadback.

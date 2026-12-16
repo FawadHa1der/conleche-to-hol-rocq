@@ -102,6 +102,25 @@ class Extension(unittest.TestCase):
         self.assertIn('Source_cached_instantiation_cache', seen)
         self.assertIn('Source_cached_comparison_lists', seen)
 
+    def test_whnf_replay_uses_the_verified_diagnostic_candidate(self):
+        row, = select(114, 114)['ordered_sources']
+        folder = Path(__file__).resolve().parent / 'evidence/hol-whnf-trials-v1'
+        with tarfile.open(folder / 'trials.tar.gz') as trials:
+            candidate = trials.extractfile('candidate-f/source_cached_whnf_loop.ml').read()
+            trial = json.load(trials.extractfile('tmppk75ltdh/trial.json'))
+            receipts = [json.load(trials.extractfile(p)) for p in trials.getnames()
+                        if p.startswith('tmppk75ltdh/evidence/') and p.endswith('/receipt.json')]
+        self.assertEqual(len(receipts), 2)
+        self.assertEqual(len(trial['targets']), 17)
+        self.assertEqual(len(trial['omitted_114']), 1)
+        for receipt in receipts:
+            self.assertEqual(receipt['exit_code'], 0)
+            self.assertEqual(receipt['status'], 'command_passed_not_proof_accepted')
+            hashes = [v for p,v in receipt['inputs'].items()
+                      if p.endswith('/candidate-f/source_cached_whnf_loop.ml')]
+            self.assertEqual(hashes, [hashlib.sha256(candidate).hexdigest()])
+        self.assertEqual(ext.stage_source(row), candidate)
+
     def test_omitted_tactic_or_changed_statement(self):
         row, = select(111, 111)['ordered_sources']
         name = row['unit']

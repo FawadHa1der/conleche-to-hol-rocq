@@ -13,6 +13,7 @@ import sys
 import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
 import hol_cache_tactics
+import hol_whnf_tactics
 import hol_restore
 import hol_knot_wildcards as wildcards
 import hol_set_audit as sets
@@ -24,6 +25,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
     Path(wildcards.__file__).resolve(): '15c925432c4e68077e961978c921d13a1577f143e71e1e7c06e3c16e5e30e771',
     CACHE: '89aff9c0485819460c9b9ea2181af4afb3bf85f0bb129233e47137d4939b6efd',
@@ -52,6 +54,7 @@ def bind(inputs, pins):
 # Each edit is (staged tactic, archived tactic), as in SOURCE_EDITS.
 STAGED_TACTICS = {
     **hol_cache_tactics.TACTICS,
+    **hol_whnf_tactics.TACTICS,
     'Source_cached_comparison_lists': (
         '889d96154d5c2185b95ff21fe02ee94a9747fcffc80bac04e61bc793a4af1442',
         [(br'''    STRIP_ASSUME_TAC THENL

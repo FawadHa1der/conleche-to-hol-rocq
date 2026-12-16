@@ -25,3 +25,11 @@ stopping points. The [archive](trials.tar.gz) contains the trial
 builds, candidate ML, diagnostic drivers and static tests. It was
 compared against the originals with GNU tar and [hashed](trials.tar.gz.sha256).
 The certified prefix remains at row 110. `full_port_complete=false`.
+
+The [extension](../../hol_whnf_tactics.py) now stages trial f by five
+reversible tactic edits. The [48 tests](extension-tests.log) include
+comparison to both archived receipt inputs, reversal to the original
+file and preservation of theorem and definition bindings. The
+[preview](preflight.json) prepared all 56 source rows without loading
+a predecessor. The next full run still requires the verified row 110
+predecessor, all proofs and an independent registration review.
