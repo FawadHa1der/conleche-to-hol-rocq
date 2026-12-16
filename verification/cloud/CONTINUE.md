@@ -157,6 +157,11 @@ the 23 compact archive parts. On the current instance the older failed
 retries have a [reversible cache](evidence/agua-startup-copies-v1/README.md).
 The successful twelfth build and the combined compiler origin stay live.
 
+For the seven superseded HOL failures on this instance, see the
+[verified log recovery instructions](evidence/hol-log-storage-v1/README.md)
+before rechecking their original directories. The complete logs remain
+in their tracked archives.
+
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
 the archived HOL and layout inputs. It preserves the initial Topkg
