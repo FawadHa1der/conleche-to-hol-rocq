@@ -38,7 +38,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
-    Path(hol_walk_field_tactics.__file__).resolve(): '21c4b7e2ad9f0b745b153dc1afb18f1faa9b629bee2ae10e408ddcefe5a75379',
+    Path(hol_walk_field_tactics.__file__).resolve(): 'b61c656170ee3a1783af66f33a87f01458515d04d5f1dfc3adc2ce8dc2d0f8cf',
     Path(hol_equality_knot_tactics.__file__).resolve(): '5796a85b562ef13cf7b9534fe5c5dedad2fc011a259ae4a1b55e188b2baa53a3',
     Path(hol_ordered_comparison_tactics.__file__).resolve(): '412049212301a6cdb8f850979d0cc5e77a25ca5f055d62aae8bfe3b1b2f37ff1',
     Path(hol_core_loop_tactics.__file__).resolve(): '590a5cf2eafc56f53c34381340351a01b291c44bcb2a0472e67009ed10714293',

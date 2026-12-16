@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import tarfile
 import unittest
@@ -38,6 +39,17 @@ def bodies(data):
     return fixed, result
 
 
+def after_knot_specialization(case, row, archived):
+    """The retained diagnostics predate the correction in untested proof bodies."""
+    old = b'SPEC `fuel:num` (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION'
+    new = b'SPECL [`fuel:num`;`mode:source_mode`] (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION'
+    case.assertEqual(archived.count(old), {145: 2, 146: 1}.get(row, 0))
+    case.assertNotIn(new, archived)
+    changed = archived.replace(old, new)
+    case.assertEqual(changed.replace(new, old), archived)
+    return changed
+
+
 class WalkField(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -48,6 +60,59 @@ class WalkField(unittest.TestCase):
         cls.before = {r['unit']: ext.stage_source(r) for r in cls.rows.values()}
         cls.files = {unit.lower() + '.ml': data for unit, data in cls.before.items()}
         ext.wildcards.stage(cls.plan, cls.files)
+
+    def test_knot_match_specializations(self):
+        """Check the exact premise and mode specialization at all four structural uses."""
+        # In the pinned HOL kernel library, MATCH_MP re-generalizes the
+        # outer quantified variables not free in its premise, in order.
+        core = sources.ROOT.parent / '.proof-native/hol-linux-core-build-v3/hol_fast_inlined.ml'
+        if core.is_file():
+            code = sources.read(core, 'e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e', {})
+            match = code.split(b'let MATCH_MP ith =', 1)[1].split(b';;', 1)[0]
+            self.assertIn(b'let svs,pvs = partition (C vfree_in ant) avs', match)
+            self.assertIn(b'GENL svs (DISCH ant (GENL pvs (UNDISCH th1)))', match)
+
+        def quote(data, name):
+            statement, = (m[3] for m in sources.QUOTED.finditer(data.decode('ascii')) if m[1] == name)
+            return ' '.join(statement.split())
+
+        key = 'SOURCE_ACTUAL_CACHED_KNOT_SIMULATION'
+        knot = ext.stage_source(select(137, 137)['ordered_sources'][0])
+        self.assertEqual(digest(knot), '53b451419c63397d2fbdc6bcf494b0067dc7ea52ea6e5278c45cfed7d775b6ea')
+        binders, body = quote(knot, key).split('.', 1)
+        premise, conclusion = body.strip().split(' ==> ')
+        self.assertEqual(binders, '!fuel mode env fe')
+        self.assertEqual(premise.count('/\\'), 5)
+        # The premise contains two local name/field binders, disjoint
+        # from the four outer variables. No general HOL parser is needed.
+        free = set(re.findall(sources.IDENT, premise))
+        self.assertEqual([v for v in binders[1:].split() if v not in free], ['fuel', 'mode'])
+        self.assertEqual(conclusion, 'source_cachedCallsSim mode env(source_actualCachedKnot fuel mode fe)'
+                                     '(source_pureKnot mode)')
+        receivers = {
+            145: ('call_composition', 'INFER', '8e7100f174234d1891343ffd0d95f5192f6bab4db49dcfb1c9deb24f04a2edb9'),
+            146: ('bulk_leaf_simulation', 'WHNF', 'a4ae0098812e277283e51d17bb9e69ef855aa8f96b48a98a7b0f232683d90d1e'),
+            152: ('comparison_lists', 'DEFEQ', 'bef4bdf339b683dd25e552b6b34ca2208497daa3270baed858519a45b7fc2f86'),
+        }
+        seen = []
+        for i, (module, operation, pin) in receivers.items():
+            rule = 'SOURCE_CACHED_' + operation + '_RUN_LOCAL'
+            provider = sources.read(sources.ROOT / ('hol-light/source_cached_' + module + '.ml'), pin, {})
+            first = quote(provider, rule).split('. ', 1)[1].split(' /\\ ', 1)[0]
+            self.assertEqual(first, 'source_cachedCallsSim mode env r(source_pureKnot mode)')
+            self.assertEqual(first.replace(' r(', '(source_actualCachedKnot fuel mode fe)('), conclusion)
+            staged = self.files[self.rows[i]['unit'].lower() + '.ml']
+            for j, (name, tactic) in enumerate(bodies(staged)[1].items(), 1):
+                if key.encode() not in tactic:
+                    continue
+                seen.append((i, j))
+                self.assertTrue(quote(staged, name).split('. ', 1)[1].startswith(premise + ' /\\ '))
+                compact = ' '.join(tactic.decode('ascii').split())
+                self.assertEqual(compact.count(key), 1)
+                self.assertIn('SPECL [`fuel:num`;`mode:source_mode`] (MATCH_MP ' + key, compact)
+                self.assertIn('[f 0;f 1;f 2;f 3;f 4;f 5]', compact)
+                self.assertIn('MATCH_MP ' + rule, compact)
+        self.assertEqual(seen, [(145, 3), (145, 4), (146, 4), (152, 6)])
 
     def test_reversible_proof_bodies(self):
         self.assertEqual(len(self.plan['expected_exact_exports']), 98)
@@ -126,7 +191,14 @@ class WalkField(unittest.TestCase):
             self.assertEqual(len(copies), 1)
             data = archive.extractfile(copies[0]).read()
             self.assertEqual(digest(data), trial['candidate_inputs'][unit])
-            self.assertEqual(data, self.files[key])
+            row = next(i for i, _ in selected if self.rows[i]['unit'] == unit)
+            revised = after_knot_specialization(self, row, data)
+            self.assertEqual(revised, self.files[key])
+            before, after = bodies(data)[1], bodies(revised)[1]
+            for i, j in selected:
+                if i == row:
+                    name = list(before)[j - 1]
+                    self.assertEqual(before[name], after[name])
 
     def test_walk_b(self):
         selected = [(i, j) for i, n in enumerate((8, 4, 4, 2, 5, 8, 6), 138)
@@ -145,7 +217,8 @@ class WalkField(unittest.TestCase):
         for i in (145, 150, 151, 153, 155, 156):
             key = self.rows[i]['unit'].lower() + '.ml'
             root = 'hol-walk-145' if i < 151 else 'hol-guard-151'
-            self.assertEqual(self.files[key], archive.extractfile(root + '/' + key).read())
+            data = archive.extractfile(root + '/' + key).read()
+            self.assertEqual(self.files[key], after_knot_specialization(self, i, data))
 
     def test_reject_early_lexer_edit(self):
         row = copy.deepcopy(self.rows[147])

@@ -451,7 +451,7 @@ TACTICS = {
         ],
     ),
     'Source_actual_cached_decl_common': (
-        '7ef0140d9e332caa5479d9087d787fb55cea59c9543692e4ade056175c8118ec',
+        '38ddce9d8716b1ebe24b617084271fd93267c20349db014d5dde087c476c423b',
         [
             # SOURCE_ACTUAL_CACHED_CONSTANT_TRACE
             (br'''
@@ -492,7 +492,7 @@ TACTICS = {
   let join = end_itlist CONJ in
   REPEAT GEN_TAC THEN DISCH_THEN(fun inputs ->
     let f = List.nth(CONJUNCTS inputs) in
-    let calls = SPEC `fuel:num` (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
+    let calls = SPECL [`fuel:num`;`mode:source_mode`] (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
       (join [f 0;f 1;f 2;f 3;f 4;f 5])) in
     let result,trace = CONJ_PAIR(GEN_REWRITE_RULE I [SOURCE_ACTUAL_CACHED_CONSTANT_TRACE](f 7)) in
     EVERY_TCL (map X_CHOOSE_THEN
@@ -551,7 +551,7 @@ TACTICS = {
   let join = end_itlist CONJ in
   REPEAT GEN_TAC THEN DISCH_THEN(fun inputs ->
     let f = List.nth(CONJUNCTS inputs) in
-    let calls = SPEC `fuel:num` (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
+    let calls = SPECL [`fuel:num`;`mode:source_mode`] (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
       (join [f 0;f 1;f 2;f 3;f 4;f 5])) in
     let result,trace = CONJ_PAIR(GEN_REWRITE_RULE I [SOURCE_ACTUAL_CACHED_VALUE_TRACE](f 8)) in
     EVERY_TCL (map X_CHOOSE_THEN
@@ -640,7 +640,7 @@ TACTICS = {
         ],
     ),
     'Source_actual_cached_block_telescope': (
-        'f66af9990aa3740b4c4bde9540164a669cdb7f770898a52c6d7613358dc3aa83',
+        '5687a6f05144f67ebbba5e42c4e60c62574ff2f6b788d987e46e5c5cbe144c13',
         [
             # SOURCE_ORIGINAL_WHNF_TELESCOPE_MONOTONE
             (br'''
@@ -727,7 +727,7 @@ TACTICS = {
             # SOURCE_ACTUAL_CACHED_WHNF_TELESCOPE_SIMULATION
             (br'''
   let join = end_itlist CONJ in
-  let calls f = SPEC `fuel:num` (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
+  let calls f = SPECL [`fuel:num`;`mode:source_mode`] (MATCH_MP SOURCE_ACTUAL_CACHED_KNOT_SIMULATION
     (join [f 0;f 1;f 2;f 3;f 4;f 5])) in
   let reduce f run = List.nth(CONJUNCTS(MATCH_MP SOURCE_CACHED_WHNF_RUN_LOCAL
     (join [calls f;f 7;f 6;run]))) in

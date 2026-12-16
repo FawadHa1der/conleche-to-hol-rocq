@@ -143,8 +143,18 @@ worker draft](evidence/agua-worker-joint-params-v1/README.md) reduces
 the two remaining parameter routes to initial invariants and temporary
 reads. Its 20-root compiler diagnostic verified 3,949 successes, with
 seven source errors, one timeout and 43 blocked modules. Lambda
-workers also write array 145. The live prefix needs preservation
-across nested calls. These drafts are outside the 94-target audit.
+workers also write array 145. The [second trial](evidence/agua-worker-joint-params-v2/README.md)
+introduced a live prefix and checked 58 more bytes of the reader.
+The [third trial](evidence/agua-worker-joint-params-v3/README.md) passed
+the revised array check. The [fourth](evidence/agua-worker-joint-params-v4/README.md)
+compiled all six stack modules and verified 3,983 compiles. Two worker
+errors, a timed-out reader comparison and 26 blocked modules remain.
+These drafts are outside the 94-target audit.
+
+Restore working copies when reviewing historical builds. See the
+[refused audit](evidence/agua-effects-working-copies-v1/README.md),
+[worker retries](evidence/agua-worker-copies-v1/README.md) and
+[HOL replay](evidence/hol-log-storage-v2/README.md).
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
@@ -305,9 +315,9 @@ seconds combined. The same extension now includes 75 reversible
 tactic edits in rows 138–156. Its [integrated replay](evidence/hol-rows-111-166-v4/README.md)
 loaded rows 111–144 and stopped at row 145. The driver monitor
 recorded the exit across a disconnect, and the independent review
-verified 23 receipts and 3,245 inputs. Check the three applications
-of the shared simulation theorem in rows 145–146. Registration
-remains at row 110.
+verified 23 receipts and 3,245 inputs. The [next replay](evidence/hol-rows-111-166-v5/README.md)
+supplies both arguments in three applications of the shared simulation
+theorem in rows 145–146. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
