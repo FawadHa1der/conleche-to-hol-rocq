@@ -112,3 +112,39 @@ and 93,426 file checks respectively and three matching pre-existing
 directories. The trial used 3,700 linked entries. It did not modify
 the original builds. The [3,850-module check](restore-3850.log) adds
 150 fresh compiles through AguaLArenaLiteralKindFindCall.
+
+## Terminal evidence
+
+Wait for both the compiler and checkpoint writer to exit. The
+[terminal archive tool](../../rocq_terminal.py) fills gaps between the
+batches and the final build. It checks each batch against its digest,
+build identity, coqdep order, module markers and objects. It stores
+the missing non-object evidence and directory entries only. A normal
+save also validates command receipts and diagnostic accounting.
+The [134 tests](terminal-tests.log) include source failures, blocked
+modules, a resource stop, split archives and interrupted publication.
+
+```sh
+name=agua-elf-linked-queue-v2
+build="/workspace/.proof-native/$name"
+out="verification/cloud/evidence/$name"
+tool=verification/cloud/rocq_terminal.py
+python3 -B "$tool" save "$build" "$out"
+```
+
+Use the returned `manifest_sha256` as `pin`. Retain it independently.
+Restore to a new, private staging directory. This also checks every
+non-object file against the original and reads back the restored copy.
+
+```sh
+stage=$(mktemp -d)
+python3 -B "$tool" restore "$out" --sha256 "$pin" --into "$stage" --compare "$build"
+```
+
+A nonzero `unbatched_markers` count requires separate preservation of
+the remaining objects for reuse. Restore the ordinary compiler origins
+separately. This comparison covers contents, relative paths and modes.
+It excludes timestamps and ownership. A missing result cannot be
+published. Only use `--preserve-failure` to retain a failed result outside
+normal diagnostic accounting. That option makes no accounting claim.
+Neither operation confers proof credit.
