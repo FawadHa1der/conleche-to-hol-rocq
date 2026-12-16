@@ -15,3 +15,18 @@ All [34 tests](tests.log) passed. The observer checks cover all 23
 exports and 13 declarations in the four edited units. The previous
 three diagnostic reviews reproduced their stored output. The
 registration boundary remains row 110. `full_port_complete=false`.
+
+## Cached walks and fields
+
+The next group contributes 75 tactic edits in 18 units between 138
+and 156. Row 154 stays unchanged. The [40 tests](walk-tests.log)
+check reversal and proof boundaries, including the earlier edits.
+The new group covers 98 exports, 46 declarations and two types.
+The separate row 147 lexer correction follows tactic staging.
+Both focused review scripts reproduced their stored reports.
+
+[Walk B](../hol-walk-focus-v1/README.md) checked 37 selected goals
+in 20.386 seconds and [fields C](../hol-fields-focus-v1/README.md)
+checked 14 in 28.373 seconds. These diagnostics share prerequisites
+within each selection. Only the integrated run can establish that
+the structural proofs and full dependency sequence also work.
