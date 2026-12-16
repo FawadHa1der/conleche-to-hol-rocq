@@ -42,7 +42,8 @@ Proof.
   destruct k as [|k];[rewrite exec_zero in Body;discriminate|]. rewrite exec_unroll in Body.
   cbn [body AguaCheckerSourceFn0718 step setHeap evalC evalCmp evalE evalBin evalArgs bind heap] in Body.
   destruct (ld64 (heap s) (tier0 1) (W 56)) as [x|err] eqn:Read;cbn [bind] in Body;[|discriminate].
-  destruct (X64Words.eqb (add x (W 2)) (W 0)) eqn:Test;cbn [bind] in Body;[discriminate|].
+  destruct (X64Words.eqb (add x (W 2)) (W 0)) eqn:Test;cbn [step evalE evalArgs evalBin bind] in Body;[discriminate|].
+  rewrite ?Read in Body. cbn [bind] in Body.
   destruct (bound (W 56) (words (heap s) (tier0 1))) eqn:Inside;cbn [bind heap setHeap] in Body;[|discriminate].
   destruct (bound (W 57) (words (set64 (heap s) (tier0 1) (W 56) (add x (W 1))) (tier0 1)));
     cbn [bind] in Body;[|discriminate].

@@ -24,11 +24,20 @@ Open Scope list_scope.
 Unset Implicit Arguments.
 Module X64RomParentSteps.
 
+Local Opaque load checkerTable presized AguaCheckerInlinedData0001.
+
+Local Lemma bytes_set64 m a i v n :
+  AguaL.bytes (AguaL.set64 m a i v) n = AguaL.bytes m n.
+Proof. reflexivity. Qed.
+
 Lemma pushed_bytes input pins :
   AguaL.bytes (nanonPushed input pins) pinsArray = pins.
-Proof. exact (presized_pins input pins). Qed.
+Proof.
+  unfold nanonPushed, pinsArray. rewrite !bytes_set64.
+  exact (presized_pins input pins).
+Qed.
 
-Local Opaque load checkerTable presized nanonPushed AguaCheckerInlinedData0001.
+Local Opaque nanonPushed.
 
 Lemma parent_length b G input pins extra origin d :
   LayoutOk G -> layoutTable G = checkerTable ->

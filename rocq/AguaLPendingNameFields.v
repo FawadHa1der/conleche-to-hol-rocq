@@ -89,12 +89,12 @@ Proof.
       destruct (X64Words.eqb x y);reduce H
   end;try discriminate H.
   all: match type of H with
-  | context [ld64 ?m' (tier0 ?a) (offset h)] =>
-      destruct (ld64 m' (tier0 a) (offset h)) as [stamp|err] eqn:S;reduce H;[|discriminate H];
-      destruct (ld64 m' (tier0 a) (add (offset h) (W 1))) as [p|err] eqn:Ptr;
+  | context [ld64 ?m' (tier0 ?a) (offset ?key)] =>
+      destruct (ld64 m' (tier0 a) (offset key)) as [stamp|err] eqn:S;reduce H;[|discriminate H];
+      destruct (ld64 m' (tier0 a) (add (offset key) (W 1))) as [p|err] eqn:Ptr;
         reduce H;[|discriminate H];
       returned H Values;subst vs;apply (row_transfer _ _ _ Keep);
-      exists a,h,stamp;split;[cbn [banks In];auto 8|exact (conj S (conj Live Ptr))]
+      exists a,key,stamp;split;[cbn [banks In];auto 8|exact (conj S (conj Live Ptr))]
   end.
 Qed.
 Lemma found k a b m vs t :

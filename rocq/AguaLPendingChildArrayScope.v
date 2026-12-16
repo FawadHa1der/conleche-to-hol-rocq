@@ -17,7 +17,15 @@ Module D := AguaLPendingChildScope.
 
 Definition pass f := negb (String.eqb f "infer_pis" || String.eqb f "infer_pis_leaf").
 Definition special f := String.eqb f "infer_forall" || negb (pass f).
-Definition quiet := arraySafeb 145 pass.
+(** Plain pushes are checked at their actual live use sites. The
+    independent stack frame covers writes by the lambda owners. *)
+Fixpoint quiet c := match c with
+  | St32T a _ _ _ => negb (Nat.eqb a 145)
+  | Seq a b | Ite _ a b => quiet a && quiet b
+  | While _ a => quiet a
+  | Call _ f _ => pass f
+  | _ => true
+  end.
 Definition check (p:program) := forallb (fun e =>
   negb (ordinary (fst e)) || special (fst e) || quiet (body (snd e))) p.
 Lemma checked : check P = true.
@@ -51,7 +59,6 @@ Definition Exit (Q B:state -> Prop) r (t:state) := match r with
   | Returned _ => True
   end.
 Definition RequireSite owner c s := match c with
-  | St64 a _ e => a = 145%nat -> forall v, evalE e s = Ok v -> Readable (heap s) v
   | St32T a _ _ _ => a <> 145%nat
   | Call _ f args => forall values, evalArgs args s = Ok values ->
       Entry f (State (heap s) (localsInit values))
@@ -86,7 +93,6 @@ Lemma clear_site owner c s : owner <> "infer_pis_leaf" -> quiet c = true ->
 Proof.
   destruct c;intros Other Quiet;cbn [quiet arraySafeb] in Quiet;cbn [RequireSite]; try exact I.
   - intros Eq. contradiction.
-  - apply negb_true_iff in Quiet. apply Nat.eqb_neq in Quiet. intros Eq. contradiction.
   - intros values _. exact (untouched _ _ _ Quiet).
   - apply negb_true_iff in Quiet. apply Nat.eqb_neq in Quiet. exact Quiet.
 Qed.

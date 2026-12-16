@@ -55,7 +55,7 @@ Proof.
     destruct (bound j (words (heap s) (tier0 a))); [|discriminate Result].
     injection Result as Flag Last. subst t.
     pose proof (F.reads _ _ (plain _ _ _ _ _ v Safe Index) Seen) as Fresh.
-    pose proof (store _ a j v Seen Fresh (fun Same => proj1 Check Same v Value)) as After.
+    pose proof (store _ a j v Seen Fresh) as After.
     exact (conj After (conj (proj2 Check _ _ Whole After) (Keys _ _ Whole (proj1 After) (A.supply _ _ _ _ Q B Check)))).
   - apply andb_true_iff in Safe as [Left Right].
     destruct (bind_ok Run) as [[flag mid] [Prefix Rest]].

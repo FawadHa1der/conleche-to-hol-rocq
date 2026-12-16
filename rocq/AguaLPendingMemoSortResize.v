@@ -53,7 +53,7 @@ Proof.
   destruct (B.assign _ _ _ _ _ D) as (y & _ & Eq). subst b.
   destruct (B.search _ _ _ Search) as [Same Keep].
   assert (K : R.Kept s t).
-  { unfold R.Kept. rewrite (Keep 6 eq_refl),(Keep 8 eq_refl),(Keep 2 eq_refl).
+  { unfold R.Kept. rewrite (Keep 6%nat eq_refl),(Keep 8%nat eq_refl),(Keep 2%nat eq_refl).
     cbn [setLoc locals Nat.eqb]. rewrite Loc,U2,U1,U0. repeat split. }
   split;[exact K|]. unfold R.Ready. rewrite (proj1 K).
   exact (transport _ _ _ _ Fields (eq_trans Same Mem)).

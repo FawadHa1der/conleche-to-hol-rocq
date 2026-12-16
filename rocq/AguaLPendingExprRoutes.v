@@ -104,7 +104,7 @@ Proof.
   - intros mid Run. cbn [step] in Run.
     destruct (evalC test s) as [[|]|err] eqn:Test; cbn [bind] in Run.
     + exact (False_rect _ (M.no_normal _ _ _ _ Out Run)).
-    + injection Run as Last. subst mid. exact (Next Test).
+    + injection Run as Last. subst mid. exact (Next eq_refl).
     + discriminate.
 Qed.
 Local Ltac any_call := apply call; [reflexivity|intros ? ? ? _ _].

@@ -73,15 +73,15 @@ Proof.
   destruct (write _ _ _ _ _ (locals y 4) 3 (locals y 12) Payload eq_refl eq_refl) as [V3 F].
   destruct (B.assign _ _ _ _ _ Inc) as (counter & _ & Last). subst t.
   rewrite V0 in D. rewrite V1,V0 in E. rewrite V2,V1,V0 in F.
-  change (heap u = heap s) in Same. rewrite Same,(Keep 6 eq_refl) in A.
-  rewrite (Keep 11 eq_refl) in E. rewrite (Keep 12 eq_refl) in F.
+  change (heap u = heap s) in Same. rewrite Same,(Keep 6%nat eq_refl) in A.
+  rewrite (Keep 11%nat eq_refl) in E. rewrite (Keep 12%nat eq_refl) in F.
   assert (Result : Rows source (locals s 6) (heap z)).
   { refine (install source (locals s 6) (heap s) (heap z) (heap y) (locals u 4)
       (locals u 10) b x Before _ F Read).
     exists (heap v),(heap w). exact (conj A (conj D E)). }
   assert (K : Kept s (setLoc z 5 counter)).
   { unfold Kept. cbn [setLoc locals Nat.eqb]. rewrite V3,V2,V1,V0.
-    exact (conj (Keep 6 eq_refl) (conj (Keep 8 eq_refl) (Keep 2 eq_refl))). }
+    exact (conj (Keep 6%nat eq_refl) (conj (Keep 8%nat eq_refl) (Keep 2%nat eq_refl))). }
   split;[exact K|]. unfold Ready. rewrite (proj1 K). exact Result.
 Qed.
 Lemma scan source k s t : B.runs k B.scan s t -> Ready source s -> Stable source s t.

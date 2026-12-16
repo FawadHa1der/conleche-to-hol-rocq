@@ -57,7 +57,7 @@ Proof.
   intro Next. split;[apply free;reflexivity|].
   intros mid Run _ _. cbn [step evalE] in Run.
   destruct (evalC test s) as [[|]|err] eqn:Test;cbn [bind] in Run;try discriminate.
-  injection Run as Last. subst mid. exact (Next Test).
+  injection Run as Last. subst mid. exact (Next eq_refl).
 Qed.
 Lemma ensured k xs m vs t :
   run P k "ensure_sort" xs m = Ok (vs,t) -> C.Post m t -> Readable t (hd (W 0) vs).

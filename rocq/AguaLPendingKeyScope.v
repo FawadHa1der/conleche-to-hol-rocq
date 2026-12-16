@@ -50,7 +50,7 @@ Proof.
   - exact (IH Tail owner fd Lookup).
 Qed.
 
-Lemma leaf_returns f : leaf f = true -> returns f = false.
+Lemma leaf_returns f : AguaLPendingWorkerGraphCode.leaf f = true -> returns f = false.
 Proof.
   intro Main. destruct (returns f) eqn:E;[|reflexivity].
   unfold returns in E. apply orb_true_iff in E as [Pair|Memo].

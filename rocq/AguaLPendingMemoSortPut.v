@@ -78,12 +78,12 @@ Proof.
     rewrite (front_id_ld64 _ _ _ _ Load). reflexivity. }
   destruct (B.seq _ _ _ _ _ N1) as (w & Region & N2).
   destruct (B.read_region _ _ _ Region) as [Mem Keep].
-  assert (Stamp : locals w 6 = memoStamp S (heap s)) by (rewrite (Keep 6 eq_refl);exact Epoch).
+  assert (Stamp : locals w 6 = memoStamp S (heap s)) by (rewrite (Keep 6%nat eq_refl);exact Epoch).
   assert (Ready : R.Ready (heap s) w) by (unfold R.Ready;rewrite Stamp,Mem;exact Before).
   destruct (B.seq _ _ _ _ _ N2) as (y & Reserve & Insert).
   destruct (D.reserve _ _ _ _ Reserve Ready) as (After & Same & Value).
   rewrite <- Stamp,<- Same. apply (insert _ _ _ _ Insert After).
-  rewrite Value,(Keep 2 eq_refl). exact Read.
+  rewrite Value,(Keep 2%nat eq_refl). exact Read.
 Qed.
 Lemma save k s r t : step P (exec P k) B.save s = Ok (r,t) ->
   Put (heap s) (heap t) (locals s 4) 3 (locals s 2).

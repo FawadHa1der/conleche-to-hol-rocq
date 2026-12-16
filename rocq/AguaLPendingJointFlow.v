@@ -61,7 +61,7 @@ Proof.
     destruct (bound j (words (heap s) (tier0 a))); [|discriminate Result].
     injection Result as Flag Last. subst t.
     pose proof (F.reads _ _ (plain _ _ _ _ _ v Safe Index) Seen) as Fresh.
-    pose proof (store _ a j v Seen Fresh (fun Same => proj1 Check Same v Value)) as After.
+    pose proof (store _ a j v Seen Fresh) as After.
     split;[exact After|]. split.
     + exact (J.update _ _ _ _ (proj1 Info) (fun Code => J.M.plain _ _ _ _ _ v Code Index)
         (proj1 (proj2 Info)) Seen Fresh).

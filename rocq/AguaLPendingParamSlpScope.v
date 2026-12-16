@@ -107,7 +107,7 @@ Proof.
   intro Next. split;[exact (conj I I)|]. intros mid _ Run. cbn [step] in Run.
   destruct (evalC test s) as [[|]|err] eqn:Cond;cbn [bind] in Run;try discriminate.
   - destruct (bind_ok Run) as [vs [_ Impossible]]. discriminate Impossible.
-  - injection Run as Eq. subst mid. exact (Next Cond).
+  - injection Run as Eq. subst mid. exact (Next eq_refl).
 Qed.
 Lemma store m o k a i e rest s :
   (forall t, Scope m o k rest (State t (locals s))) ->

@@ -136,7 +136,7 @@ Lemma guard m o k test rest s :
 Proof.
   intro Next. split;[exact (conj I I)|]. intros mid _ Run. cbn [step] in Run.
   destruct (evalC test s) as [[|]|err] eqn:Cond;cbn [bind evalArgs evalE] in Run;try discriminate.
-  injection Run as Eq. subst mid. exact (Next Cond).
+  injection Run as Eq. subst mid. exact (Next eq_refl).
 Qed.
 Lemma list_check m o k rest s :
   (locals s 0 <> W 0 -> Row m (locals s 1)) -> usual o rest = true ->
