@@ -65,6 +65,11 @@ return trace and the corrected pin and boot proofs. Inspect the terminal
 result before starting another check. Compiler successes and saved
 progress alone do not constitute a recursive result.
 
+For the next diagnostic, the [output and report selection](evidence/agua-output-report-v1/README.md)
+includes the entire [source report draft](evidence/agua-source-report-v1/README.md).
+Compile the larger selection once. Its new sources are outside the
+75-target request.
+
 For the older failed compiles see the [second reversible
 cache](evidence/agua-branch-copies-v1/README.md) before checking
 intermediate object paths.
@@ -182,8 +187,10 @@ passed all four row 117 and six row 118 exports, then stopped at the row 119
 tower definition. The [batched diagnosis](evidence/hol-major-focus-v1/README.md)
 passed all nine row 119 exports on the third trial. The
 [iota diagnostic](evidence/hol-iota-focus-v1/README.md) then passed all
-24 exports in rows 120 to 122. The [core replay](evidence/hol-core-focus-v1/README.md)
-reached the third target of row 123 before the automated search timed out.
+24 exports in rows 120 to 122. The [core trials](evidence/hol-core-focus-v1/README.md)
+then passed the selected and prepared iota simulations, exact arity and
+application join. Trial C had two failures in rows 124 and 125, three
+blocked targets and an unfinished row 126 search at the time limit.
 These are focused replays. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
