@@ -137,7 +137,9 @@ cover nine proofs in row 114. The [comparison trials](evidence/hol-comparison-fo
 passed all six proofs in row 115 and reached SOURCE_KNOT_PROOF_TYPE_MONOTONE
 in row 116. The registered prefix remains at row 110.
 
-The next compiler diagnostic should include the
+The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
+selects nine targets together. The forecast found 5,836 matching receipts
+and 146 modules for compilation. The selection includes the
 [whole queue selection](evidence/agua-elf-worker-selection-v1/README.md),
 [pending visibility](evidence/agua-visibility-v1/README.md),
 [open level comparison](evidence/agua-guard-open-levels-v1/README.md),
