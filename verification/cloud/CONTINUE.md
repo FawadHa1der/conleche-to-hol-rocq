@@ -174,8 +174,13 @@ The [eighth run](evidence/hol-linux-knot-65-110-v8/README.md)
 passed all four memo proofs and continued through row 103.
 It stopped with unsolved goals in Source_bulk_inference_frames.
 The [isolated repair](evidence/hol-chained-frames-trials-v1/README.md)
-passed all 36 statements. Combined replay and registration checking
-remain open.
+passed all 36 statements. The [ninth replay and review](evidence/hol-linux-knot-65-110-v9/README.md)
+passed through row 110. All 288 exports, 102 declaration equations,
+four new types and eight witnesses matched. This gives a checked
+mathematical prefix of **451** and leaves 1,307 rows in this sequence.
+For the next run use the reviewed result digest
+`a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9`
+with `/workspace/.proof-native/hol-linux-knot-65-110-v9`.
 
 [OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
 files with identical arguments, including all opens, search paths
