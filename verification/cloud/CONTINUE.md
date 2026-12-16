@@ -288,8 +288,11 @@ adds a schedule where actor 1 resumes after cleanup and releases its
 claim. The [packet extension](evidence/main-stop-selected-v3/README.md)
 adds final packet equality. The [worker histories](evidence/main-stop-selected-v4/README.md)
 tie both control traces to the original task births and stored replies.
-Reconstruct this 1,787-module selection for the next compiler run.
-General schedules, compilation and recursive checking remain open.
+The [general registration draft](evidence/main-stop-registered-v1/README.md)
+covers arbitrary handle counts and a mix of returning workers and
+workers ready for a final stop read. Use its 1,788-module selection
+for the next compiler run. Workers still installing, general progress,
+native identity, compilation and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
