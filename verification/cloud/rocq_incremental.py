@@ -24,6 +24,12 @@ VERDICT_TARGETS = frozenset({
     'AguaLELFVerdict', 'AguaLInstallationCount', 'AguaLPendingDecodedCalls',
     'AguaLPendingAppendCall', 'AguaLPendingLoaded', 'AguaLEnvInstallValue', 'AguaLPendingPromoted',
 })
+RETURN_TARGETS = (VERDICT_TARGETS - {'AguaLELFVerdict'}) | {
+    'AguaLELFRequestImage', 'AguaLELFRequestAssumptions', 'AguaLELFMainReturn',
+}
+# All 2,060 hashes and direct imports of the linked main-return-v5 build.
+RETURN_CLOSURE_SHA256 = '09de9efa5967b07a43676589ff37e0209149fbc326aeae9e4406a58dbb08eb81'
+TRACED_PROFILES = ('agua-verdict', 'agua-return')
 # The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
 # evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
 # independently of any changes to the source-level verdict proofs above it.
@@ -56,7 +62,7 @@ def policies(profile, name=None, digest=None):
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
     if profile == 'agua-elf':
         return fresh.runner_policy(10800, 8 * GIB)
-    if profile == 'agua-verdict':
+    if profile in TRACED_PROFILES:
         return fresh.runner_policy(14400, 10 * GIB)
     return fresh.runner_policy(3600, (16 if profile == 'main' else 4) * GIB)
 
@@ -64,7 +70,7 @@ def policies(profile, name=None, digest=None):
 def resource_contract(profile):
     kernel = policies(profile)
     compiler = fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.resource_contract()
-    if profile in ('agua-elf', 'agua-verdict'):
+    if profile == 'agua-elf' or profile in TRACED_PROFILES:
         # The inherited compiler description also records the audit limits.
         # Update the build-local copy so it agrees with the kernel receipt.
         compiler['schema'] = 'rocq_incremental_' + profile.replace('-', '_') + '_profile_v1'
@@ -104,15 +110,23 @@ def validate_plan(plan, pins):
     return order, entries, targets
 
 
-def elf_closure_digest(entries):
+def closure_digest(entries, targets):
     rows = {name: [entries[name]['sha256'], entries[name]['imports']]
-            for name in closure(entries, ['AguaLELFChecker'])}
+            for name in closure(entries, targets)}
     return hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def elf_closure_digest(entries):
+    return closure_digest(entries, ['AguaLELFChecker'])
 
 
 def validate_profile(profile, entries, targets):
     if profile == 'agua-elf':
         need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
+    elif profile == 'agua-return':
+        need(set(targets) == RETURN_TARGETS, 'agua-return requires the nine return targets')
+        need(closure_digest(entries, targets) == RETURN_CLOSURE_SHA256,
+             'reviewed return dependency closure changed')
     elif profile == 'agua-verdict':
         need(set(targets) == VERDICT_TARGETS, 'agua-verdict requires the seven verdict targets')
         need('AguaLELFChecker' in closure(entries, ['AguaLELFVerdict']),
@@ -445,7 +459,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
             inputs = [build / (name + suffix) for name in order for suffix in ('.v', '.vo')]
             # Keep the constant trace in the ordinary, hashed command log for
             # long integrated runs. Verbosity grants no partial audit credit.
-            flags = [] if args.profile == 'agua-verdict' else ['-silent']
+            flags = [] if args.profile in TRACED_PROFILES else ['-silent']
             attempt, ref = execute([str(tools['coqchk']), *flags, '-o', '-R', '.', 'ConLeche'] +
                                    ['ConLeche.' + name for name in targets], inputs, [], policies(args.profile))
             summary = fresh.kernel_summary((attempt / 'command.log').read_text())
@@ -479,7 +493,7 @@ def main():
     parser.add_argument('--source-pins', type=Path)
     parser.add_argument('--source-root', type=Path, action='append', default=[])
     parser.add_argument('--build', type=Path)
-    parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', 'agua-verdict'))
+    parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', *TRACED_PROFILES))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--keep-going', action='store_true',
                         help='With --compile-only, time proof commands, finish independent modules after source errors and exit nonzero')

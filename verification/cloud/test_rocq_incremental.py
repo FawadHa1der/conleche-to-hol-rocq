@@ -365,6 +365,52 @@ class IncrementalTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'seven verdict targets'):
                 inc.validate_profile('agua-verdict', *read(plan))
 
+    def test_linked_return_audit_matches_compiled_revision(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+        base = (evidence / 'agua-elf-print-request-v1/plan.json').read_bytes()
+        change = json.loads((evidence / 'agua-elf-main-return-v5/delta.json').read_bytes())
+        plan, pins = unpack(base, change)
+        order, entries, targets = inc.validate_plan(json.loads(plan), json.loads(pins))
+        self.assertEqual(len(order), 2060)
+        inc.validate_profile('agua-return', entries, targets)
+        previous = json.loads((evidence / 'agua-pending-verdict-v10/plan.json').read_bytes())
+        self.assertEqual({n: entries[n] for n in previous['order']}, previous['modules'])
+        self.assertEqual(inc.closure(entries, previous['targets']), set(previous['order']))
+        self.assertEqual(inc.elf_closure_digest(entries), inc.ELF_CLOSURE_SHA256)
+        for bad in [targets[:-1], targets + ['AguaLELFVerdict'], previous['targets']]:
+            with self.assertRaisesRegex(RuntimeError, 'nine return targets'):
+                inc.validate_profile('agua-return', entries, bad)
+        for name, delta in [('AguaLELFMainReturn', {'imports': []}),
+                            ('X64OutputService', {'sha256': '0' * 64}),
+                            ('AguaLELFChecker', {'sha256': '0' * 64})]:
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'return dependency'):
+                inc.validate_profile('agua-return', {**entries, name: {**entries[name], **delta}}, targets)
+
+    def test_return_single_recursive_command_and_resource_policy(self):
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        for name in sorted(inc.RETURN_TARGETS):
+            source = self.root / (name + '.v')
+            source.write_text('fixture ' + name)
+            self.plan['order'].append(name)
+            self.plan['module_count'] += 1
+            self.plan['modules'][name] = dict(path=str(source), sha256=inc.sha(source), imports=['B'])
+        self.plan['targets'] = sorted(inc.RETURN_TARGETS)
+        digest = inc.closure_digest(self.plan['modules'], self.plan['targets'])
+        with patch.object(inc, 'RETURN_CLOSURE_SHA256', digest):
+            result, calls = self.fixture_build(profile='agua-return', kernel_log=log)
+        commands = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(commands, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche',
+                                    *['ConLeche.' + name for name in self.plan['targets']]]])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        receipt = json.loads(Path(result['kernel_receipt']['receipt']).read_bytes())
+        kernel = inc.policies('agua-verdict')
+        self.assertEqual(receipt['policy'], kernel)
+        self.assertEqual(inc.resource_contract('agua-return')['compile']['recursive_kernel_policy'], kernel)
+        source_hash = self.plan['modules']['B']['sha256']
+        self.assertEqual(inc.policies('agua-return', 'B', source_hash), inc.policies('agua', 'B', source_hash))
+
     def verdict_fixture(self, log):
         self.add_elf_target()
         for name in sorted(inc.VERDICT_TARGETS):
