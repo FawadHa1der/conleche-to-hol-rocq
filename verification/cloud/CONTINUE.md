@@ -240,6 +240,16 @@ python3 -B hol_knot_final.py
 python3 -B -m unittest test_hol_knot_final
 ```
 
+The [prelude comparison](hol_knot_prelude.py) reconstructs the row
+1368 declaration from the upstream NDJSON file. Its 253 lines have
+15,447 payload bytes and 253 line feeds. The generated line equation
+uses 5,630,365 bytes in the HOL term encoding. The second equation
+appends byte 10 to each line. Run `python3 -B hol_knot_prelude.py`
+and `python3 -B -m unittest test_hol_knot_prelude`. To check the
+actual declarations, include the generated observer, retain both
+HBYTES_ records and check both primitive bodies from the adjacent
+kernel states. This load has yet to run in the full replay.
+
 The tests use synthetic traces. To use the observer on a replay,
 authenticate the prefix through row 1404, compare all previous
 observations and both complete states, and retain FINAL_ and HABS_
