@@ -97,7 +97,7 @@ Proof.
       [add (locals s 0) (W 1);sub (locals s 1) (W 1)] s)
       as [[values last]|err] eqn:Call; cbn [bind step evalArgs evalE] in Run; [|discriminate].
     injection Run as Signal Final. subst sig. split; [reflexivity|].
-    exists values,last. split; [exact Call|exact Miss].
+    exists values,last. split; [reflexivity|exact Miss].
 Qed.
 
 Definition named infos :=

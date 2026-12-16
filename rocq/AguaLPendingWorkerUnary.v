@@ -27,7 +27,7 @@ Proof. reflexivity. Qed.
 Local Lemma tier1 : tierA 0 (W 1) = Tiered 0 true.
 Proof. reflexivity. Qed.
 Local Opaque AguaCheckerSourceProgram exec invoke run ld64 W U add set64 len64
-  bound poolTier poolIndex.
+  poolTier poolIndex.
 Local Ltac reduce_body H :=
   cbn [step evalC evalCmp evalE evalArgs bind heap locals localsInit nth
        setHeap setLocs setLoc Nat.eqb hd tl negb] in H;
@@ -61,6 +61,7 @@ Proof.
     rewrite (pool_slice_add_unsigned _ _ Fits),one_unsigned. reflexivity.
 Qed.
 
+Local Opaque bound.
 Lemma lift op name a b m t k ws h q rs :
   AguaLPendingWorkerLimb.Shape op name ->
   Upper m -> High m ->

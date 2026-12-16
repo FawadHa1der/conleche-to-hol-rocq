@@ -68,7 +68,7 @@ Proof.
   change (W (U (regs d R15) + 43072 + 8 * U (regs d r)) = cell G 1 34).
   rewrite Base, Index. change (U (W 34)) with 34.
   unfold cell, headerBase. rewrite address_offset, (@layout_relative G Layout _ _ Dom Off).
-  unfold address. rewrite !Nat2Z.inj_add, Z2Nat.id by lia. f_equal. lia.
+  unfold address. rewrite !Nat2Z.inj_add, Z2Nat.id by lia. now f_equal.
 Qed.
 
 Lemma record_addr G d :

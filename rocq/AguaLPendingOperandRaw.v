@@ -83,7 +83,7 @@ Lemma assign m k x e b s :
   Reports m k (Seq (Assign x e) b) s.
 Proof.
   intros Next r t Run. cbn [step] in Run. destruct (evalE e s) as [v|err] eqn:Value; [|discriminate].
-  exact (Next _ Value r t Run).
+  exact (Next v eq_refl r t Run).
 Qed.
 Lemma mask a : U (evalBin BAnd a (W 1)) < 2.
 Proof.

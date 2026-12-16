@@ -83,5 +83,5 @@ Proof.
 Qed.
 Lemma one m v : Rows m
   (set64 (poolStore m (poolTop m) v) (tier0 1) (W 0) (add (poolTop m) (W 1))).
-Proof. exact (chain _ _ _ (pool _ _ _) (publish _ _ _)). Qed.
+Proof. exact (chain _ _ _ (pool _ _ _) (publish _ _)). Qed.
 End AguaLPendingHighFrame.
