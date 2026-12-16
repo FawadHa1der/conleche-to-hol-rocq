@@ -107,9 +107,13 @@ adds five files to that selection. It gives the output bytes and
 return statuses under an explicit external service contract. The
 [first compile](evidence/agua-elf-main-return-v1/diagnostics.json) added
 15 modules and exposed a branch rewrite that blocked another 31.
-[Retry](evidence/agua-elf-main-return-v2/delta.json) with a separate
-test equality before refreshing the larger installer selection. These extensions and full checker correspondence
-remain unverified.
+[Retry](evidence/agua-elf-main-return-v2/README.md) confirmed the
+test equality and timed out in the low-word proof. The
+[diagnostic plan](evidence/agua-elf-output-local-v1/README.md)
+separates the 32 extensions independent of AguaLNumericChecker
+from the 15 needing it. Return to all nine original targets for
+the linked check before refreshing the larger installer selection.
+Full checker correspondence remains unverified.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
