@@ -351,6 +351,84 @@ class Extension(unittest.TestCase):
             self.assertEqual([s.split(':')[-1] for s in observed if s.startswith('B113_OK ' + row['unit'] + ':')
                               and s.split(':')[-1] in names], names)
 
+    def test_iota_replay_matches_all_24_passing_proofs_without_tracing(self):
+        plan = select(120, 122)
+        files = {r['unit'].lower() + '.ml': ext.stage_source(r) for r in plan['ordered_sources']}
+        ext.wildcards.stage(plan, files)
+        build = 'hol-120-b/tmpvlwx4x2w'
+        archive = Path(__file__).resolve().parent / 'evidence/hol-iota-focus-v1/trial-iota-g.tar.gz'
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),
+                         '6c5a4c3c3f99742bc7c94ef8789e4a9995870047ffb1d5a182193ff8c8fa70f6')
+        with tarfile.open(archive) as trials:
+            inputs = {}
+
+            def read_input(path):
+                data = trials.extractfile(path).read()
+                inputs[path] = hashlib.sha256(data).hexdigest()
+                return data.decode()
+
+            trial = json.loads(read_input(build + '/trial.json'))
+            self.assertFalse(trial['proof_acceptance'] or trial['full_port_complete'])
+            self.assertTrue(trial['independent'] and trial['trace'])
+            self.assertEqual(trial['targets'], [e['name'] for e in plan['expected_exact_exports']])
+            self.assertEqual(len(trial['targets']), 24)
+            self.assertEqual(len(trial['events']), 568)
+            self.assertEqual(trial['prerequisite_proofs'], 150)
+            selected = []
+            for row in plan['ordered_sources']:
+                unit = row['unit']
+                name = unit.lower() + '.ml'
+                candidate = read_input('hol-120-g/candidates/' + name)
+                generated = read_input(build + '/' + name)
+                cleaned = candidate
+                if row['order'] == 120:
+                    # Keep NO_TAC inside the local "pure" tactic. TRY uses it to
+                    # detect an unsolved goal and dispatch the non-pure cases.
+                    for old, new, n in [
+                        (' THEN PRINT_GOAL_TAC THEN NO_TAC);;', ');;', 2),
+                        ('(FIRST_ASSUM ACCEPT_TAC ORELSE (PRINT_GOAL_TAC THEN NO_TAC))',
+                         'FIRST_ASSUM ACCEPT_TAC', 1),
+                        (' THEN PRINT_GOAL_TAC', '', 6),
+                    ]:
+                        self.assertEqual(cleaned.count(old), n)
+                        cleaned = cleaned.replace(old, new)
+                self.assertNotIn('PRINT_GOAL_TAC', cleaned)
+                self.assertEqual(files[name], cleaned.encode())
+                # The diagnostic driver wraps individual MESON calls in a logger.
+                # Compare each compiled proof and its independent conclusion check.
+                for i, line in enumerate(candidate.splitlines(), 1):
+                    if 'MESON_TAC' in line:
+                        step = f'(lane_search "{name}:{i} MESON_TAC" MESON_TAC)'
+                        self.assertEqual(generated.count(step), 1)
+                        generated = generated.replace(step, 'MESON_TAC')
+                self.assertNotIn('lane_search', generated)
+                for m in ext.knot.sources.QUOTED.finditer(candidate):
+                    tag = unit + ':' + str(candidate.count('\n', 0, m.start()) + 1) + ':' + m[1]
+                    selected.append(tag)
+                    body = candidate[m.start():candidate.index(';;', m.end())]
+                    if m[2].startswith('prove'):
+                        check = f' in\n       let () = chained_check "{tag}" `{m[3]}` {m[1]} in'
+                        self.assertEqual(generated.count(body + check), 1)
+                    else:
+                        self.assertEqual(generated.count(body + ';;'), 1)
+            self.assertEqual(len(selected), 39)
+            self.assertEqual(trial['events'][-len(selected):], selected)
+            receipts = sorted(p for p in trials.getnames() if p.startswith(build + '/evidence/')
+                              and p.endswith('/receipt.json'))
+            self.assertEqual(len(receipts), 2)
+            for path in receipts:
+                receipt = json.load(trials.extractfile(path))
+                self.assertEqual(receipt['status'], 'command_passed_not_proof_accepted')
+                self.assertEqual(receipt['exit_code'], 0)
+                self.assertFalse(receipt['proof_acceptance'] or receipt['full_port_complete'])
+                for rel, expected in inputs.items():
+                    self.assertEqual([v for k, v in receipt['inputs'].items() if k.endswith('/' + rel)], [expected])
+                log = trials.extractfile(path.replace('receipt.json', 'command.log')).read()
+                self.assertEqual(hashlib.sha256(log).hexdigest(), receipt['evidence_files']['command.log'])
+            observed = [s for s in log.decode(errors='replace').splitlines() if s.startswith('B113_')]
+            expected = ['B113_' + op + ' ' + tag for tag in trial['events'] for op in ('TRY', 'OK')]
+            self.assertEqual(observed, expected + ['B113_END'])
+
     def test_projection_replay_matches_all_six_passing_proofs(self):
         plan = select(118, 118)
         row, = plan['ordered_sources']

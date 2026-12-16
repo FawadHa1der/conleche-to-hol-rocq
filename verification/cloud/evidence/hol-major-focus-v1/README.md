@@ -45,3 +45,8 @@ The [extension tests](../../test_hol_knot_extension.py) compare the
 clean row 119 proofs against the successful archived trial after removal
 of tracing. All 25 tests passed with the [pinned replacements](../../hol_major_tactics.py).
 The clean version still requires the full replay.
+
+The [extension snapshot](hol_knot_extension.py.gz) contains the exact
+Python input from `ca72423a3`. The review checks the uncompressed
+bytes against the original receipt. After staging later proofs, the
+review reproduced the saved JSON report byte for byte.

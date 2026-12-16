@@ -62,3 +62,14 @@ The [archive](trial-iota-g.tar.gz) retains the candidate, generated
 modules and evidence from this 30.716-second replay. The seven trials
 together accounted for 1,931 distinct files in the review. The
 registered prefix still ends at row 110.
+
+The [extension snapshot](hol_knot_extension.py.gz) contains the exact
+Python input from `59efcbea0`. The review checks the uncompressed
+bytes against the original receipt. After staging later proofs, the
+review reproduced the saved JSON report byte for byte.
+
+The [clean tactics](../../hol_iota_tactics.py) remove diagnostic printing.
+The [regression test](../../test_hol_knot_extension.py) compares
+them against all three candidates from the seventh trial, including
+the generated proof checks. All 26 extension tests passed. The clean
+extension still needs the full replay and independent review.
