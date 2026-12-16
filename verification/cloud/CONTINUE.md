@@ -302,7 +302,12 @@ proofs for full replay. Two more diagnostics passed all 37
 [walk targets](evidence/hol-walk-focus-v1/README.md) and all 14
 [field targets](evidence/hol-fields-focus-v1/README.md) in 48.759
 seconds combined. The same extension now includes 75 reversible
-tactic edits in rows 138–156. Registration remains at row 110.
+tactic edits in rows 138–156. Its [integrated replay](evidence/hol-rows-111-166-v4/README.md)
+loaded rows 111–144 and stopped at row 145. The driver monitor
+recorded the exit across a disconnect, and the independent review
+verified 23 receipts and 3,245 inputs. Check the three applications
+of the shared simulation theorem in rows 145–146. Registration
+remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts

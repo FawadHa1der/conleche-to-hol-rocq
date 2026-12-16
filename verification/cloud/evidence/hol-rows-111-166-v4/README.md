@@ -30,3 +30,26 @@ in 20.386 seconds and [fields C](../hol-fields-focus-v1/README.md)
 checked 14 in 28.373 seconds. These diagnostics share prerequisites
 within each selection. Only the integrated run can establish that
 the structural proofs and full dependency sequence also work.
+
+## Integrated replay stopped at row 145
+
+The [driver exit](driver-exit.json) records wait status 256, or exit 1.
+The terminal session disconnected. No terminal tool return was recovered.
+The [monitor review](verify-driver.log) verifies the exact launch, child
+identity, observed exit, driver log and result. The HOL process exited 2
+after 592.906 seconds. The [failure review](review_failed.py) reproduced
+the staged sources, predecessor trace, 23 command receipts and 3,245
+inputs. See the [diagnosis](diagnosis.json) and [compared archive](build.tar.gz).
+Use the pinned Python 3.12 executable in [the launch](launch-tool-return.json)
+with `-B -u` from the repository root for the review. The first review
+invocation through the python3 alias failed the exact interpreter check.
+Rerunning with the original path passed.
+
+The replay loaded rows 111–144, including the new structural proofs.
+Loading `Source_actual_cached_decl_common` raised `MATCH_MP: No match`.
+The log isolates the unit, without identifying the individual tactic.
+The simulation theorem quantifies over both fuel and mode outside
+the implication. Neither occurs in its antecedent. Three applications
+in rows 145–146 specialize only fuel after matching the antecedent.
+These are candidates for the next trial. There was no registration
+audit. The checked boundary stays at row 110. `full_port_complete=false`.
