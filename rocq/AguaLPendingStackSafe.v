@@ -54,7 +54,7 @@ Proof.
   - destruct (bind_ok Run) as [j [Index Rest]]. destruct (bind_ok Rest) as [v [_ Result]].
     destruct (bound j (words (heap s) (tier0 a)));[|discriminate Result].
     injection Result as Signal Last. subst t.
-    exact (fixed _ _ (F.plain _ _ _ _ _ v Checked Index)).
+    exact (fixed _ _ (F.plain s a i e j v Checked Index)).
   - apply andb_true_iff in Checked as [A B]. destruct (bind_ok Run) as [[flag mid] [First Rest]].
     assert (After : Frame (heap s) (heap mid)).
     { refine (IHc s flag mid A _). rewrite exec_unroll. exact First. }

@@ -42,11 +42,12 @@ Lemma level k s :
     (Tail "lv_intern") (Tail "lv_intern").
 Proof.
   cbn [body AguaCheckerSourceFn0982].
-  do_call. intros ? ? m _ _ After _ _.
+  do_call. intros nodeArgs nodeValues m _ _ After _ _.
   do_branch.
   { intros _. do_call. intros values vs t Eval Run Done _ _.
     change (Ok [] = Ok values) in Eval. injection Eval as Eq. subst values.
-    pose proof (V.zero _ _ _ _ (proj1 After) Done
+    pose proof (V.zero k (State m (localsInit [])) vs (State t (localsInit []))
+      (proj1 After) Done
       (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run)) as Read. do_finish Read. }
   intros _. do_branch.
   { intros _. sequence. apply param;[right;reflexivity|exact (proj1 After)|].
@@ -73,7 +74,7 @@ Proof.
   cbn [step evalE bind] in Run.
   destruct (bound (W 192) (words (heap s) (tier0 1)));[|discriminate].
   injection Run as Eq Last. subst flag t. cbn [Exit].
-  do_call. intros ? ? ? _ _ _ _ _.
+  do_call. intros lpArgs lpResult lpHeap _ _ _ _ _.
   do_output. intros vs m _ Read. apply result_var. exact Read.
 Qed.
 
@@ -107,7 +108,7 @@ Lemma lp k s :
   Scope "lp_go" k (body AguaCheckerSourceFn0941) s (Tail "lp_go") (Tail "lp_go").
 Proof.
   cbn [body AguaCheckerSourceFn0941].
-  do_guard. intros _. do_call. intros ? ? ? _ _ _ _ _. do_leave.
+  do_guard. intros _. do_call. intros seedArgs seedResult seedHeap _ _ _ _ _. do_leave.
   do_assign. intros ? _ _. do_assign. intros ? _ _. do_assign. intros ? _ _.
   do_guard. intros _.
   sequence. apply other_guard;[reflexivity|cbv beta].

@@ -52,7 +52,7 @@ Lemma forall_io k s :
     (Tail "infer_forall_io") (Tail "infer_forall_io").
 Proof.
   cbn [body AguaCheckerSourceFn0761].
-  do_guard. intros _. do_call. intros ? ? ? _ _ _ _ _.
+  do_guard. intros _. do_call. intros firstArgs firstReply firstHeap _ _ _ _ _.
   do_call. intros ? vs m _ _ After _ _.
   do_guard. intros _. do_assign. intros u Tier _.
   change (Ok (R.Tier (hd (W 0) vs)) = Ok u) in Tier. injection Tier as T. subst u.
@@ -86,11 +86,12 @@ Proof.
   unfold F.Dec. apply assign. intros v Dec _.
   change (Ok (F.index s) = Ok v) in Dec. injection Dec as Same. subst v.
   apply call;[discriminate|]. intros values replies t Eval Run After _ _.
-  destruct (F.read _ _ Eval) as (x & Load & Eq). subst values.
+  destruct (F.read s _ Eval) as (x & Load & Eq). subst values.
   pose proof (F.decrease _ Test) as Small.
   change (run P k "intern_imax" [x;locals s 9] (heap s) = Ok (replies,t)) in Run.
   pose proof (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run) as Call.
-  pose proof (V.imax _ _ _ _ _ _ Before After (Fields _ _ Small Load) Acc Call) as Next.
+  pose proof (V.imax k (State (heap s) (localsInit [])) x (locals s 9) replies
+    (State t (localsInit [])) Before After (Fields _ _ Small Load) Acc Call) as Next.
   pose proof (AguaLPendingWorkerInternerFrame.frame CIMax k _ _ _ _ eq_refl Call) as Frame.
   assert (Arr : words t (tier0 145) = words (heap s) (tier0 145)).
   { apply (extra_arrays _ _ _ _ Frame);discriminate. }
@@ -107,8 +108,8 @@ Lemma pis k s :
     (Tail "infer_pis_leaf") (Tail "infer_pis_leaf").
 Proof.
   cbn [body AguaCheckerSourceFn0771].
-  do_call. intros ? ? ? _ _ _ _ _.
-  do_call. intros ? ? ? _ _ _ _ _.
+  do_call. intros firstArgs firstReply firstHeap _ _ _ _ _.
+  do_call. intros nextArgs nextReply nextHeap _ _ _ _ _.
   do_call. intros xs vs t _ Ensure After _ _.
   pose proof (L.ensured _ _ _ _ _ Ensure After) as Acc.
   do_assign. intros v Eval Supply.

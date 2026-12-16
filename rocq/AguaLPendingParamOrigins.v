@@ -114,7 +114,8 @@ Proof.
   unfold special in Special. apply orb_true_iff in Special as [Pair|Slp].
   - apply orb_true_iff in Pair as [Level|StringP].
     + apply String.eqb_eq in Level. subst f. rewrite L.code in Find. injection Find as Eq. subst fd.
-      right. right. apply level. exact (Values k s (@First _ _ _ _ _ _ _ _ _ Path)).
+      right. right. apply level. intros x Temp.
+      exact (Values k s x (@First _ _ _ _ _ _ _ _ _ Path) Temp).
     + left. now apply String.eqb_eq.
   - right. left. now apply String.eqb_eq.
 Qed.

@@ -75,6 +75,9 @@ Definition compared d limit :=
 Definition checked d limit := compared (compared (savedIndex d) limit) (W 2).
 Definition parentState b d limit := State (checked d limit) (romNameOffset b 209).
 
+Local Lemma resume_done (Q : X64.state -> Prop) s : Q s -> resume 0 Q s.
+Proof. exact (fun H => H). Qed.
+Local Opaque resume.
 Lemma twelve_steps b d limit :
   ParentImage b (dmem d) -> regs d RAX = W 0 -> regs d RDI = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 16) = Some old) ->
@@ -90,45 +93,47 @@ Lemma twelve_steps b d limit :
   resume 12 (fun s => s = parentState b d limit) (State d (afterParentCall b)).
 Proof.
   intros Image Zero Two Own16 x X Own24 y Y Cursor Own48 z Z Index Length Fit.
-  eapply (parent_step b _ _ d _ _ _ _ (op_148 b)); [exact Image|].
+  refine (parent_step b 11%nat (fun s => s = parentState b d limit) d _ _ _ _ (op_148 b) Image _).
   cbn [interp readOp]. rewrite readReg64, Zero. cbn [writeRM]. rewrite pin_sp16.
   apply writeMem_wp. split; [exact Own16|].
-  eapply (parent_step b _ _ x _ _ _ _ (op_153 b)); [exact X|].
+  refine (parent_step b 10%nat (fun s => s = parentState b d limit) x _ _ _ _ (op_153 b) X _).
   cbn [interp readOp]. rewrite readReg64. change (regs x RDI) with (regs d RDI).
   rewrite Two. cbn [writeRM]. rewrite name_sp24.
   apply writeMem_wp. split; [exact Own24|].
-  eapply (parent_step b _ _ y _ _ _ _ (op_158 b)); [exact Y|].
+  refine (parent_step b 9%nat (fun s => s = parentState b d limit) y _ _ _ _ (op_158 b) Y _).
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
   split; [rewrite name_sp24; exact Cursor|]. rewrite W_U, writeReg64. cbn [All].
-  eapply (parent_step b _ _ (setReg y RAX (W 2)) _ _ _ _ (op_163 b)); [exact Y|].
+  refine (parent_step b 8%nat (fun s => s = parentState b d limit) (setReg y RAX (W 2)) _ _ _ _ (op_163 b) Y _).
   cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite parent_sp48.
   apply writeMem_wp. split; [exact Own48|].
-  eapply (parent_step b _ _ z _ _ _ _ (op_168 b)); [exact Z|].
+  refine (parent_step b 7%nat (fun s => s = parentState b d limit) z _ _ _ _ (op_168 b) Z _).
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
   split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
-  eapply (parent_step b _ _ (setReg z RAX (W 2)) _ _ _ _ (op_173 b)); [exact Z|].
+  refine (parent_step b 6%nat (fun s => s = parentState b d limit) (setReg z RAX (W 2)) _ _ _ _ (op_173 b) Z _).
   cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
-  eapply (parent_step b _ _ (plusEight z) _ _ _ _ (op_177 b)); [exact Z|].
+  refine (parent_step b 5%nat (fun s => s = parentState b d limit) (plusEight z) _ _ _ _ (op_177 b) Z _).
   cbn [interp]. rewrite readReg64. cbn [readOp readRM].
   apply readMem_wp. exists (U limit). split; [exact Length|]. rewrite W_U. cbn [All].
   pose (t := compared z limit).
-  eapply (parent_step b _ _ t _ _ _ _ (op_184 b)); [exact Z|].
+  refine (parent_step b 4%nat (fun s => s = parentState b d limit) t _ _ _ _ (op_184 b) Z _).
   cbn [interp].
   assert (Fall : test CA (status t) = false) by exact (at_most_length limit Fit).
   rewrite Fall. cbn [All].
-  eapply (parent_step b _ _ t _ _ _ _ (op_186 b)); [exact Z|].
+  refine (parent_step b 3%nat (fun s => s = parentState b d limit) t _ _ _ _ (op_186 b) Z _).
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
   split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
-  eapply (parent_step b _ _ (setReg t RAX (W 2)) _ _ _ _ (op_191 b)); [exact Z|].
+  refine (parent_step b 2%nat (fun s => s = parentState b d limit) (setReg t RAX (W 2)) _ _ _ _ (op_191 b) Z _).
   cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
-  eapply (parent_step b _ _ (plusEight t) _ _ _ _ (op_195 b)); [exact Z|].
+  refine (parent_step b 1%nat (fun s => s = parentState b d limit) (plusEight t) _ _ _ _ (op_195 b) Z _).
   cbn [interp]. rewrite readReg64. cbn [readOp readRM].
   apply readMem_wp. exists (U (W 2)).
   split; [rewrite parent_sp48; exact Index|]. rewrite W_U. cbn [All].
-  eapply (parent_step b _ _ (checked d limit) _ _ _ _ (op_200 b)); [exact Z|].
-  cbn [interp]. change (test CAE (status (checked d limit))) with true. reflexivity.
+  refine (parent_step b 0%nat (fun s => s = parentState b d limit) (checked d limit) _ _ _ _ (op_200 b) Z _).
+  cbn [interp]. change (test CAE (status (checked d limit))) with true.
+  cbn [All]. apply resume_done. reflexivity.
 Qed.
 
+Local Transparent resume.
 Lemma compared_frame b G input pins origin d limit :
   ParentFrame b G input pins origin d ->
   ParentFrame b G input pins origin (compared d limit).

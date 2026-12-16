@@ -112,8 +112,9 @@ Local Ltac any_guard := apply guard; [reflexivity|reflexivity|intros _].
 Local Ltac done_row Evidence :=
   split;[|intros;apply plain;reflexivity];
   let vs := fresh "args" in let A := fresh "Actual" in
+  let Eq := fresh "SameArgs" in
   intros vs A; cbn [evalArgs evalE bind] in A;injection A as Eq;subst vs;
-  split;[intro No;discriminate No|intro;exact Evidence].
+  split;[intro;discriminate|intro;exact Evidence].
 
 Lemma proof_site k s : Scope "proof_irrel_half" k (body AguaCheckerSourceFn1359) s.
 Proof.

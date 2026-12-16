@@ -56,7 +56,7 @@ Proof.
   { unfold R.Kept. rewrite (Keep 6%nat eq_refl),(Keep 8%nat eq_refl),(Keep 2%nat eq_refl).
     cbn [setLoc locals Nat.eqb]. rewrite Loc,U2,U1,U0. repeat split. }
   split;[exact K|]. unfold R.Ready. rewrite (proj1 K).
-  exact (transport _ _ _ _ Fields (eq_trans Same Mem)).
+  refine (transport _ _ _ (heap t) Fields _). rewrite Same. exact Mem.
 Qed.
 
 Lemma reserve source k s t :

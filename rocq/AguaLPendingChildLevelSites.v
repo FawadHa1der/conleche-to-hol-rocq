@@ -94,17 +94,17 @@ Qed.
 Lemma forall_io k s : Scope "infer_forall_io" k (body AguaCheckerSourceFn0761) s.
 Proof.
   cbn [body AguaCheckerSourceFn0761].
-  apply guard. intros _. apply call;[reflexivity|]. intros ? ? ? _ _ _.
-  apply call;[reflexivity|]. intros ? vs m _ _ After.
+  apply guard. intros _. apply call;[reflexivity|]. intros a0 r0 t0 _ _ _.
+  apply call;[reflexivity|]. intros whargs vs m _ _ After.
   apply guard. intros _. apply assign. intros u Tier.
   change (Ok (R.Tier (hd (W 0) vs)) = Ok u) in Tier. injection Tier as T. subst u.
   apply assign. intros i _. apply guard. intros Open. apply guard. intros Count.
   apply assign. intros x Load.
   pose proof (R.row m (hd (W 0) vs) i x Open Count Load) as Row.
   pose proof (proj1 (proj1 After) _ _ _ Row) as A.
-  apply call;[reflexivity|]. intros ? ? a _ _ Fvar.
-  apply call;[reflexivity|]. intros ? ? b _ _ Inst.
-  apply call;[reflexivity|]. intros ? ? c _ _ Infer.
+  apply call;[reflexivity|]. intros fa fr a _ _ Fvar.
+  apply call;[reflexivity|]. intros ia ir b _ _ Inst.
+  apply call;[reflexivity|]. intros na nr c _ _ Infer.
   apply call;[reflexivity|]. intros args replies t _ Ensure Final.
   pose proof (C.chain m b t (C.chain m a b Fvar Inst) (C.chain b c t Infer Final)) as Keep.
   pose proof (C.preserve _ _ _ (proj1 After) Keep A) as First.
@@ -133,8 +133,8 @@ Qed.
 Lemma pis k s : Scope "infer_pis_leaf" k (body AguaCheckerSourceFn0771) s.
 Proof.
   cbn [body AguaCheckerSourceFn0771].
-  apply call;[reflexivity|]. intros ? ? ? _ _ _.
-  apply call;[reflexivity|]. intros ? ? ? _ _ _.
+  apply call;[reflexivity|]. intros a0 r0 t0 _ _ _.
+  apply call;[reflexivity|]. intros a1 r1 t1 _ _ _.
   apply call;[reflexivity|]. intros xs vs t _ Ensure After.
   apply fold;[reflexivity|exact (proj1 After)|exact (ensured _ _ _ _ _ Ensure After)].
 Qed.

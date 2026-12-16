@@ -99,7 +99,8 @@ Proof.
   intros Origin Before Next. apply call;[discriminate|].
   intros values vs t Eval Run After _ Name.
   change (Ok [locals s x] = Ok values) in Eval. injection Eval as Eq. subst values.
-  exact (Next _ _ After (V.param _ _ _ _ _ Before After (Name eq_refl Origin _ eq_refl)
+  exact (Next vs t After (V.param k (State (heap s) (localsInit [])) (locals s x) vs
+      (State t (localsInit [])) Before After (Name eq_refl Origin (locals s x) eq_refl)
     (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run))).
 Qed.
 Lemma succ o k xs x s (Q B:state -> Prop) :
@@ -111,7 +112,8 @@ Proof.
   intros Before Read Next. apply call;[discriminate|].
   intros values vs t Eval Run After _ _.
   change (Ok [locals s x] = Ok values) in Eval. injection Eval as Eq. subst values.
-  exact (Next _ _ After (V.succ _ _ _ _ _ Before After Read
+  exact (Next vs t After (V.succ k (State (heap s) (localsInit [])) (locals s x) vs
+      (State t (localsInit [])) Before After Read
     (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run))).
 Qed.
 Lemma pair o k xs f x y s (Q B:state -> Prop) :
@@ -125,8 +127,10 @@ Proof.
   intros values vs t Eval Run After _ _.
   change (Ok [locals s x;locals s y] = Ok values) in Eval. injection Eval as Eq. subst values.
   apply (Next vs t After). destruct Kind as [Eq|Eq];subst f.
-  - exact (V.max _ _ _ _ _ _ Before After A D (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run)).
-  - exact (V.imax _ _ _ _ _ _ Before After A D (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run)).
+  - exact (V.max k (State (heap s) (localsInit [])) (locals s x) (locals s y) vs
+      (State t (localsInit [])) Before After A D (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run)).
+  - exact (V.imax k (State (heap s) (localsInit [])) (locals s x) (locals s y) vs
+      (State t (localsInit [])) Before After A D (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run)).
 Qed.
 
 Ltac sequence :=
