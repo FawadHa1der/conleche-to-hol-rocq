@@ -76,6 +76,42 @@ class DeltaTest(unittest.TestCase):
         self.assertEqual((out / 'plan.json').read_bytes(), self.plan)
         self.assertEqual((out / 'pins.json').read_bytes(), self.pins)
 
+    def test_shared_delta_preserves_byte_identity_and_rejects_corruption(self):
+        sources = self.root / 'rocq'
+        (sources / 'End.v').write_text('From ConLeche Require Import New.')
+        target = plan(['End'], self.root)
+        data = encode(target)
+        pins = encode({n: e['sha256'] for n, e in target['modules'].items()})
+        base, via, leaf, out = (self.root / n for n in ('base', 'via', 'leaf', 'out'))
+        base.write_bytes(self.base)
+        via.write_bytes(encode(self.delta))
+        (self.root / 'plan.json').write_bytes(data)
+        (self.root / 'pins.json').write_bytes(pins)
+        def run(action, directory):
+            with patch('sys.argv', ['tool', action, str(base), str(directory),
+                                    str(leaf), '--via', str(via)]):
+                main()
+        run('pack', self.root)
+        record = json.loads(leaf.read_bytes())
+        self.assertEqual(set(record['changed']), {'End'})
+        self.assertEqual(record['base_sha256'], digest(self.plan))
+        for key in ('pins_sha256', 'plan_sha256', 'base_sha256'):
+            via.write_bytes(encode({**self.delta, key: 'a' * 64}))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                run('unpack', out)
+            self.assertFalse(out.exists())
+        via.write_bytes(encode(self.delta))
+        leaf.write_bytes(encode({**record, 'pins_sha256': '0' * 64}))
+        with self.assertRaises(ValueError):
+            run('unpack', out)
+        self.assertFalse(out.exists())
+        leaf.write_bytes(encode(record))
+        run('unpack', out)
+        self.assertEqual((out / 'plan.json').read_bytes(), data)
+        self.assertEqual((out / 'pins.json').read_bytes(), pins)
+        with self.assertRaises(FileExistsError):
+            run('unpack', out)
+
 
 if __name__ == '__main__':
     unittest.main()

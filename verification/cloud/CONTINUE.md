@@ -65,10 +65,11 @@ return trace and the corrected pin and boot proofs. Inspect the terminal
 result before starting another check. Compiler successes and saved
 progress alone do not constitute a recursive result.
 
-For the next diagnostic, the [output and report selection](evidence/agua-output-report-v1/README.md)
-includes the entire [source report draft](evidence/agua-source-report-v1/README.md).
-Compile the larger selection once. Its new sources are outside the
-75-target request.
+The [installation case selection](evidence/agua-install-report-v1/README.md)
+includes the [output report](evidence/agua-output-report-v1/README.md)
+and the [source report draft](evidence/agua-source-report-v1/README.md).
+Use the largest selection for one diagnostic. Its new sources are outside
+the 75-target request. See the shared delta instructions for expansion.
 
 For the older failed compiles see the [second reversible
 cache](evidence/agua-branch-copies-v1/README.md) before checking

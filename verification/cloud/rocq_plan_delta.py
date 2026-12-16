@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Store small provisional plan changes and recover both original JSON files.
 
-Use a full, previously committed plan as the base. No compiler dependencies
-or proof results are inferred here. The incremental driver still verifies
+Use a committed plan and optionally one verified shared delta as the base.
+No compiler dependencies or proof results are inferred here. The incremental driver still verifies
 the selected sources, both coqdep reports and the compiler receipts.
 """
 import argparse
@@ -76,8 +76,14 @@ def main():
     parser.add_argument('base_plan', type=Path, help='Earlier full plan.json')
     parser.add_argument('directory', type=Path, help='Full plan.json and pins.json directory')
     parser.add_argument('delta', type=Path)
+    parser.add_argument('--via', type=Path, help='One fixed shared delta to expand before this one')
     args = parser.parse_args()
     base = args.base_plan.read_bytes()
+    if args.via is not None:
+        # Validate both digests, pins and the complete graph of the common
+        # prefix before using its plan as the byte-for-byte base. No search
+        # for parent paths in the supplied data or unbounded delta chains.
+        base, _ = unpack(base, json.loads(args.via.read_bytes()))
     plan, pins = args.directory / 'plan.json', args.directory / 'pins.json'
     if args.action == 'pack':
         delta = pack(base, plan.read_bytes(), pins.read_bytes())
