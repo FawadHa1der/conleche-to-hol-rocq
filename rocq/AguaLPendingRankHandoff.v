@@ -43,7 +43,7 @@ Proof.
     exact (conj (proj1 (proj1 (proj2 RowsAt) j d) Here)
       (conj Stores (conj Flag Pins))). }
   pose proof (AguaLPendingInstallFrame.keep "intern_all_pins" _ _ _ _ _ (heap first)
-    eq_refl eq_refl Intern (conj (conj eq_refl eq_refl) eq_refl)) as FrameAt.
+    eq_refl eq_refl Intern (conj (conj eq_refl eq_refl) (conj eq_refl eq_refl))) as FrameAt.
   destruct (unchanged_call "intern_all_pins" _ _ _ _ _ eq_refl Intern) as [Before _].
   assert (Empty : AtRank (preparedDecls user) (heap pinned)).
   { intros j Inside. rewrite Before, Zero in Inside. lia. }

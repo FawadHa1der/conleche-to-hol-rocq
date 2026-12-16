@@ -13,7 +13,7 @@ Module AguaLPendingEnvPush.
 
 Lemma lookup_push :
   lookup AguaCheckerSourceProgram "env_push" = Some AguaCheckerSourceFn0455.
-Proof. vm_compute. reflexivity. Qed.
+Proof. reflexivity. Qed.
 
 Local Opaque AguaCheckerSourceProgram exec invoke run W U add X64Words.eqb ld64 bound.
 
