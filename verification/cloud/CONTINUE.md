@@ -328,7 +328,12 @@ no retained key, then waits on stored handles. Use all 1,789 modules
 together. The [first build](evidence/main-stop-install-drain-v1/diagnostics.json)
 verified 1,739 reused compiles and added 15 before the next module
 reached the 12 GiB RSS limit. The [retry](evidence/main-stop-install-drain-v2/README.md)
-expands 274 aliases in pending files and checks two origins for reuse.
+expands 274 aliases in pending files. The [recovery trial](evidence/main-stop-install-drain-v1/restore-trial.log)
+located the inputs for 1,762 distinct compiles in two origins.
+Use the [extended selection](evidence/main-stop-early-drain-v1/README.md)
+to compile those changes with a mark-free gate-zero schedule.
+One worker claims key zero before all other tasks are created.
+After Main's first report fails, cleanup wins the resolver race.
 General progress, native identity,
 completion of the build and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
