@@ -1,5 +1,8 @@
 """Synthetic cache tests. No live proof inputs or evidence."""
 import os
+import argparse
+import contextlib
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -146,6 +149,108 @@ class Copies(unittest.TestCase):
         put('compiled/Dup.json', {'kind': 'compiled'})
         with self.assertRaisesRegex(ValueError, 'unexpected copy'):
             cache.select(name, tree)
+
+    def test_disjoint_pins_and_earlier_retries(self):
+        self.assertEqual((len(cache.RUNS),len(cache.BRANCHES),len(cache.HISTORY)), (11,18,7))
+        self.assertEqual(cache.archive_pins('startup'), cache.origins.startup_archives())
+        names = set()
+        for batch, runs in cache.BATCHES.items():
+            self.assertTrue(names.isdisjoint(runs))
+            names.update(runs)
+            pins = cache.archive_pins(batch)
+            for name in runs:
+                self.assertFalse(name.startswith(('agua-open-', 'agua-concrete-', 'agua-pin-')))
+                ext = 'build.tar.gz' if batch == 'history' else 'build.retry.xz'
+                self.assertRegex(pins[name+'/'+ext], '^[a-f0-9]{64}$')
+        self.assertTrue(names.isdisjoint([cache.origins.STARTUP, cache.origins.ORDERED,
+                                          cache.origins.QUEUE, *cache.origins.AUDIT_ORIGINS]))
+        for batch in ['branches','history']:
+            with patch.dict(cache.PINS,{batch:'0'*64}), self.assertRaisesRegex(ValueError,'archive selection'):
+                cache.archive_pins(batch)
+
+    def test_batch_routes_preflight_and_index_separately(self):
+        paths = []
+        for batch in cache.BATCHES:
+            extra = [] if batch=='startup' else ['--batch',batch]
+            with patch('sys.argv',['cache','compact','--index-sha256',self.key,*extra]), \
+                    patch.object(cache,'run') as run:
+                cache.main()
+                self.assertEqual([c.args[0].action for c in run.call_args_list],['check','compact'])
+                self.assertEqual([c.args[0].batch for c in run.call_args_list],[batch]*2)
+                self.assertEqual([c.args[0].index_sha256 for c in run.call_args_list],[self.key]*2)
+                self.assertEqual(run.call_args_list[0].args[1], run.call_args_list[1].args[1])
+                paths.append(run.call_args_list[0].args[1])
+        self.assertEqual(len(set(paths)),3)
+        self.assertEqual(paths[0],cache.STORE)
+
+    def test_full_archive_metadata_precision_and_pinned_times(self):
+        sec = 10**9
+        tree = {'':retry.Entry(0o700,sec,None),'source':retry.Entry(0o440,2*sec+7500,b'proof')}
+        actual = {'':retry.Entry(0o700,sec+7654321,None),
+                  'source':retry.Entry(0o440,2*sec+7580,b'proof')}
+        saved = cache.history_times(tree,actual,'save')
+        self.assertEqual(saved['root_ns'],actual[''].mtime)
+        cache.history_times(tree,actual,'compact',saved)
+        root = dict(actual)
+        root[''] = retry.Entry(0o700,4*sec,None)
+        with self.assertRaisesRegex(ValueError,'historical tree'):
+            cache.history_times(tree,root,'compact',saved)
+        cache.history_times(tree,root,'restore',saved)
+        for replacement in [retry.Entry(0o400,2*sec+7580,b'proof'),retry.Entry(0o440,2*sec+7580,b'other'),
+                            retry.Entry(0o440,2*sec+7581,b'proof'),retry.Entry(0o440,3*sec,b'proof')]:
+            with self.assertRaises(ValueError):
+                cache.history_times(tree,dict(actual,source=replacement),'restore',saved)
+        with self.assertRaisesRegex(ValueError,'paths'):
+            cache.history_times(tree,dict(actual,extra=tree['source']),'save')
+
+    def test_private_round_trip_both_new_batches(self):
+        for batch in ('branches','history'):
+            with self.subTest(batch=batch):
+                self.fixture_round_trip(batch)
+
+    def fixture_round_trip(self,batch):
+        name = cache.BATCHES[batch][0]
+        build, store = self.folder/name, self.folder/(batch+'-cache')
+        build.mkdir()
+        (build/'compiled').mkdir()
+        command = build/'failed.json'
+        def save(path,doc):
+            path.write_bytes(retry.encode(doc))
+        save(command, dict(inputs={str(build/'Keep.vo'):self.key},expected_outputs=[str(build/'Out.vo')]))
+        result = dict(status='failed',compile_only=True,recursive_kernel_checked=False,
+                      compiled_modules=['New'], reused_modules=['Keep','Dup','Out'],
+                      commands=[dict(receipt=str(command))])
+        save(build/'result.json',result)
+        for module in ('Keep','Dup','Out','New'):
+            (build/(module+'.vo')).write_bytes(self.payload)
+            kind = 'compiled' if module=='New' else 'reused_successful_linux_compile'
+            save(build/'compiled'/(module+'.json'),dict(module=module,kind=kind,object_sha256=self.key))
+        # Private fixture only. Substitute archive and validation to exercise
+        # the complete live inventory, save, interrupted recovery and checks.
+        tree, expected = retry.scan(build,objects=True)
+        for wrongly in [cache.origins.ORDERED,cache.origins.STARTUP]:
+            with self.assertRaisesRegex(ValueError,'not a failed'):
+                cache.select(wrongly,tree,batch)
+        with patch.object(cache.origins,'BASE',self.folder), patch.dict(cache.BATCHES,{batch:(name,)}), \
+                patch.object(cache,'archive_pins',return_value={}), patch.object(cache,'archived',return_value=tree), \
+                patch.object(retry,'read_base',return_value=('base',{})), \
+                patch.object(retry,'read_path',side_effect=lambda p,h:p.read_bytes() if p.name=='index.json' else b''), \
+                patch.object(retry,'validate') as validate, contextlib.redirect_stdout(io.StringIO()):
+            def run(action,checksum=None):
+                cache.run(argparse.Namespace(action=action,index_sha256=checksum,batch=batch),store)
+            run('save')
+            raw = (store/'index.json').read_bytes()
+            index = retry.parse(raw)
+            self.assertEqual(set(index[name]), {'Dup.vo'})
+            self.assertEqual('times' in index,batch=='history')
+            for action in ('check','compact','check','restore','restore'):
+                run(action,retry.digest(raw))
+                self.assertEqual(validate.call_args.args[2],expected)
+                if action == 'compact':
+                    self.assertFalse((build/'Dup.vo').exists())
+                    for m in ('New','Keep','Out'):
+                        self.assertEqual((build/(m+'.vo')).read_bytes(), self.payload)
+            self.assertEqual(retry.scan(build,objects=True),(tree,expected))
 
 
 if __name__ == '__main__':

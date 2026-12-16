@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reversible storage for redundant .vo copies from closed startup retries.
+"""Reversible storage for redundant .vo copies from closed failed retries.
 
 Never touch the final compiler origin, a newly compiled file, a direct
 compiler input, or any archived evidence. Run outside all proof jobs.
@@ -18,12 +18,51 @@ from rocq_diagnostic_archive import digest, need, parse
 
 RUNS = tuple(origins.STARTUP_RUNS[:-1])
 STORE = origins.BASE / 'recovery' / 'startup-copies-v1'
+# Explicit lists, never infer eligibility from the set of working directories.
+# The two additional batches have independent cache generations and indexes.
+BRANCHES = (
+    'agua-guards-and-map-v2', 'agua-guards-and-map-v3',
+    'agua-ordered-workers-v1', 'agua-ordered-workers-v2',
+    'agua-pending-block-check-v1', *(f'agua-pending-erec-suffix-v{i}' for i in range(5, 9)),
+    'agua-pending-rich-queue-v1', 'agua-pending-two-writers-v1',
+    'agua-pending-value-calls-v1', 'agua-pending-worker-v1',
+    'agua-worker-block-local-v1', 'agua-worker-core-local-v2', 'agua-worker-core-local-v3',
+    'x64-main-read-local-v1', 'x64-main-read-local-v2',
+)
+HISTORY = ('agua-elf-tail-queue-v1', *(f'agua-pending-erec-suffix-v{i}' for i in (2, 3, 4)),
+           *(f'agua-elf-main-return-v{i}' for i in (1, 3, 4)))
+BATCHES = {'startup': RUNS, 'branches': BRANCHES, 'history': HISTORY}
+PINS = {
+    'branches': '14018ebe9171c9fa9aae3e2b972472a6ec7d4a3a0ac89cadead2a5fcca9c2353',
+    'history': '9215a853292e91fd71f9c4b0ff25cc49fd47cc94b80fadc26972dc776a1960b7',
+}
 
 
-def select(name, tree):
+def archive_pins(batch):
+    if batch == 'startup':
+        return origins.startup_archives()
+    if batch == 'history':
+        keys = [n + '/build.tar.gz' for n in HISTORY]
+        pins = {k: (origins.EV / (k + '.sha256')).read_text().split()[0] for k in keys}
+    else:
+        # v7 and three other copy-only retries are absent from the cold
+        # recovery catalog. Bind all eighteen directly to the reviewed pins.
+        retries = parse((origins.EV / 'rocq-retry-archive-v1/summary.json').read_bytes())['retries']
+        early = {row['build']:row for row in retries}
+        pins = {}
+        for name in BRANCHES:
+            record = early[name] if name in early else parse((origins.EV / name / 'archive.json').read_bytes())
+            need(record['build'] == name, 'archive name mismatch')
+            pins[name + '/build.retry.xz'] = record['archive_sha256']
+    raw = ''.join(f'{k} {pins[k]}\n' for k in sorted(pins)).encode()
+    need(digest(raw) == PINS[batch], 'changed closed archive selection')
+    return pins
+
+
+def select(name, tree, batch='startup'):
     result = parse(tree['result.json'].data)
-    need(name in RUNS and result['status'] == 'failed' and result['compile_only'] is True
-         and result['recursive_kernel_checked'] is False, 'not a failed startup diagnostic')
+    need(name in BATCHES[batch] and result['status'] == 'failed' and result['compile_only'] is True
+         and result['recursive_kernel_checked'] is False, 'not a failed diagnostic in this batch')
     folder = origins.BASE / name
     protected = set()
     for ref in result['commands']:
@@ -110,6 +149,30 @@ def matches(tree, actual, action):
     need(tree == actual, 'non-object tree changed')
 
 
+def history_times(tree, actual, action, saved=None):
+    """Legacy tar timestamps can be whole seconds or pass through a float.
+
+    Bind the original nanoseconds in the trusted index. All paths, contents
+    and modes must still match the pinned full archive exactly. After save,
+    only restore can repair a changed root time, just as with compact retries.
+    """
+    need(tree.keys() == actual.keys(), 'different historical paths')
+    stamp = actual[''].mtime if saved is None else saved['root_ns']
+    need(type(stamp) is int and 0 <= stamp < 2**63, 'invalid historical root time')
+    times = {}
+    for key, archived_entry in tree.items():
+        item = actual[key]
+        mt = stamp if key == '' and action == 'restore' else item.mtime
+        old = archived_entry.mtime
+        need((item.mode, item.data) == (archived_entry.mode, archived_entry.data)
+             and (abs(mt - old) <= 256 or (old % 10**9 == 0 and old <= mt < old + 10**9)),
+             'historical tree differs: ' + key)
+        times[key] = mt
+    record = {'root_ns': times[''], 'times_sha256': digest(retry.encode(times))}
+    need(saved is None or record == saved, 'historical times changed')
+    return record
+
+
 def publish(source, store, leaf, key, mode, mtime, size):
     # A partial write must not occupy a real object name. Keep the scratch
     # file in the cache until the entire write is durable and verified.
@@ -160,8 +223,12 @@ def update(source, store, rows, action, stamp):
 
 
 def archived(base, pins, name):
-    key = name + '/build.retry.xz'
-    root, tree = retry.decode(base, retry.V4, retry.read_path(origins.EV / key, pins[key]))
+    if name in HISTORY:
+        key = name + '/build.tar.gz'
+        root, tree = retry.read_base(retry.read_path(origins.EV / key, pins[key]))
+    else:
+        key = name + '/build.retry.xz'
+        root, tree = retry.decode(base, retry.V4, retry.read_path(origins.EV / key, pins[key]))
     need(root == name, 'archive root mismatch')
     retry.validate(name, tree)
     return tree
@@ -170,9 +237,13 @@ def archived(base, pins, name):
 def run(args, store_path):
     saving = args.action == 'save'
     need(saving == (args.index_sha256 is None), 'supply the saved index hash except for save')
-    pins = origins.startup_archives()
-    _, base = retry.read_base(retry.read_path(
-        origins.EV / 'agua-pending-erec-suffix-v4/build.tar.gz', retry.V4))
+    batch, names = args.batch, BATCHES[args.batch]
+    pins = archive_pins(batch)
+    base = None
+    if batch != 'history':
+        _, base = retry.read_base(retry.read_path(
+            origins.EV / 'agua-pending-erec-suffix-v4/build.tar.gz', retry.V4))
+    times = {}
     if saving:
         store_path.mkdir(mode=0o700)
         with retry.directory(store_path.parent) as parent:
@@ -180,15 +251,23 @@ def run(args, store_path):
         index = {}
     else:
         index = parse(retry.read_path(store_path / 'index.json', args.index_sha256))
-        need(set(index) == set(RUNS), 'different startup selection')
+        if batch == 'history':
+            times = index.pop('times')
+            need(set(times) == set(names), 'different historical time roster')
+        need(set(index) == set(names), 'different cache selection')
     seen, checked = set(), {}
     with retry.directory(store_path) as store:
-        for name in RUNS:
+        for name in names:
             tree = archived(base, pins, name)
-            candidates = select(name, tree)
+            candidates = select(name, tree, batch)
             with retry.directory(origins.BASE / name) as source:
                 actual, objects = retry.scan_fd(source, objects=True)
-                matches(tree, actual, args.action)
+                if batch == 'history':
+                    times[name] = history_times(tree, actual, args.action, None if saving else times[name])
+                    stamp = times[name]['root_ns']
+                else:
+                    matches(tree, actual, args.action)
+                    stamp = tree[''].mtime
                 if not saving:
                     objects = {**candidates, **objects}
                 retry.validate(name, actual, objects)
@@ -198,10 +277,13 @@ def run(args, store_path):
                 rows = index[name]
                 check_rows(rows, candidates)
                 verify(source, store, rows, args.action, checked)
-                update(source, store, rows, args.action, tree[''].mtime)
+                update(source, store, rows, args.action, stamp)
                 if args.action in ('restore', 'compact'):
                     actual, objects = retry.scan_fd(source, objects=True)
-                    need(actual == tree, 'changed non-object tree')
+                    if batch == 'history':
+                        history_times(tree, actual, 'check', times[name])
+                    else:
+                        need(actual == tree, 'changed non-object tree')
                     if args.action == 'compact':
                         need(not objects.keys() & candidates.keys(), 'unexpected remaining copy')
                         objects.update(candidates)
@@ -210,7 +292,7 @@ def run(args, store_path):
             print(name, len(rows), sum(v[-1] for v in rows.values()), flush=True)
             del tree
         if saving:
-            raw = retry.encode(index)
+            raw = retry.encode(dict(index, times=times) if batch == 'history' else index)
             save(store, 'index.json', raw)
             os.fsync(store)
             print('Index SHA256', digest(raw))
@@ -223,13 +305,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['save', 'check', 'compact', 'restore'])
     parser.add_argument('--index-sha256')
+    parser.add_argument('--batch', choices=BATCHES, default='startup',
+                        help='fixed failed retry group with a separate recovery directory')
     parser.add_argument('--generation', type=int, default=1,
                         help='use a fresh positive integer to retry an interrupted save')
     args = parser.parse_args()
     need(0 < args.generation < 10000, 'invalid generation')
-    store_path = STORE.with_name('startup-copies-v' + str(args.generation))
+    store_path = STORE.with_name(args.batch + '-copies-v' + str(args.generation))
     if args.action == 'compact':
-        run(argparse.Namespace(action='check', index_sha256=args.index_sha256), store_path)
+        run(argparse.Namespace(action='check', index_sha256=args.index_sha256, batch=args.batch), store_path)
     run(args, store_path)
 
 
