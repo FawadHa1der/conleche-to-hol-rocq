@@ -127,9 +127,12 @@ seven earlier failed runs.
 The [parent reader and worker draft](evidence/agua-parent-effects-v1/README.md)
 adds 12 numeric ticks and reduces both remaining expression memo sites
 and four worker cases to sort and array conditions. The [extended draft](evidence/agua-parent-arrays-v1/README.md)
-uses the array writes to supply the array condition. Use its 11 roots
-for the next compiler attempt, with 3,927 predecessor modules and 22
-new ones. These drafts are outside the running audit.
+uses the array writes to supply the array condition. The [word read
+draft](evidence/agua-parent-word-v1/README.md) adds 14 numeric ticks
+through the tag dispatch. The two byte comparisons matched all 124
+bytes in the two new segments. Use the 12-root word read selection
+for the next compiler attempt, with 3,927 predecessor modules and 26
+new ones. These drafts are outside the 94-target audit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).

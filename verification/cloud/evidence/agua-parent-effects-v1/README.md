@@ -5,7 +5,9 @@ This [provisional selection](draft.log) extends the seven roots of the
 with three new ones. The [delta](delta.json) includes all 3,927
 previous module entries and 16 additional sources. It uses the same
 shared base as the [first effects plan](../agua-ordered-effects-v1/README.md).
-Independent source planning and compilation are pending.
+The [independent traversal](../agua-parent-arrays-v1/independent.log)
+reproduced this source selection and the [comparison](comparison.log)
+matched 54 bytes and both branch destinations. Compilation is pending.
 
 * `X64DriverRomParent` sequences 12 further numeric ticks from the child
   return at `rom_name + 148`. The proposed 110-tick suffix from the

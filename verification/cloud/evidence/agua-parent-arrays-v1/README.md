@@ -22,6 +22,9 @@ earlier paths, source digests and direct imports match. Grouping
 these worker proofs avoids repeated visits to the same generated
 code, inlining and linked segments in separate checks.
 
-This plan is provisional. The independent planner, byte check, compiler
-and recursive kernel have not checked the new modules.
+The [independent source traversal](prefixes.py) reproduced the
+[plans and pins](independent.log) of all three selections. The
+[extended plan](../agua-parent-word-v1/README.md) adds four reader
+modules. Use its compiler selection. Coqdep, compilation and
+recursive checking are pending.
 `full_port_complete=false`.
