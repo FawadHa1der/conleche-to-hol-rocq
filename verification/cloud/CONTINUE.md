@@ -133,8 +133,9 @@ to trial the queue and return origins together. See the
 [restore instructions](evidence/agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
 before publishing the recovered files or reusing any objects.
 The [HOL diagnostics](evidence/hol-whnf-trials-v1/README.md)
-cover nine proofs in row 114 and reached the spine proof in row 115.
-The registered prefix remains at row 110.
+cover nine proofs in row 114. The [comparison trials](evidence/hol-comparison-focus-v1/README.md)
+passed all six proofs in row 115 and reached SOURCE_KNOT_PROOF_TYPE_MONOTONE
+in row 116. The registered prefix remains at row 110.
 
 The [3,023-module build](evidence/agua-pending-worker-v2/README.md)
 compiles the [unique typed queue](evidence/agua-pending-block-check-v2/README.md)
