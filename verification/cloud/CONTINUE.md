@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-four further recursive checks passed. The closures overlap.
+Twenty-five further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -37,6 +37,7 @@ Twenty-four further recursive checks passed. The closures overlap.
 | [Linked queue, guards and x64 mapping](evidence/agua-linked-audit-v1/README.md) | 5,535 | Typed queue and actual worker calls, open call simulations and service premises |
 | [x64 read, resize and region chains](evidence/x64-main-read-local-v4/README.md) | 506 | Conditional service frames and modeled reads, separate entry points |
 | [Ordered worker and linked x64 audit](evidence/agua-ordered-audit-v1/README.md) | 6,002 | Original worker state is incompatible with an open scratch visit. Call correspondence and services remain conditional. |
+| [Open worker, pins and mapped main](evidence/agua-boot-audit-v1/README.md) | 6,237 | Open scratch at worker entry, mapped fallback and return with modeled services. Worker and installation premises remain. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -51,7 +52,7 @@ no output. The [71-target recursive request](evidence/agua-open-combined-audit-v
 covered all 6,204 modules. The runner [stopped the kernel](evidence/agua-open-combined-audit-v1/inspect-stop-v3.log)
 at the live memory reserve after 512.524 seconds and 645 library starts.
 The 4,827 samples and two checkpoints were verified. There was no kernel
-summary. Include all these modules in the next recursive check.
+summary. The next recursive check covered that entire selection.
 The [6,210-module retry](evidence/agua-pin-calls-v4/README.md) compiled
 the mapped main path through fallback and return, preserving the actual
 saved registers. Read [the exact service assumptions](evidence/agua-pin-calls-v2/README.md)
@@ -61,9 +62,10 @@ level constructors, and the slice proofs leave twenty cursor writers
 and two arithmetic return pairs. Installation effects and worker-call
 simulation are still needed. The [joint 75-target audit](evidence/agua-boot-audit-v1/README.md)
 includes all 6,204 modules from the stopped request, the concrete
-return trace and the corrected pin and boot proofs. Inspect the terminal
-result before starting another check. Compiler successes and saved
-progress alone do not constitute a recursive result.
+return trace and the corrected pin and boot proofs. It passed in
+6,591.084 seconds. Every one of the 6,237 project libraries was visited
+once and the [kernel summary](evidence/agua-boot-audit-v1/kernel-summary.txt)
+has all four assumption categories empty.
 
 The [live row selection](evidence/agua-live-rows-v1/README.md)
 includes the [pool proofs](evidence/agua-worker-pool-v1/README.md),

@@ -23,7 +23,30 @@ The [launch](launch-tool-return.json) retains the 14 GiB RSS limit,
 coqchk -o. The [progress records](progress/index.jsonl) preserve
 cumulative log and sample prefixes. They grant no recursive credit.
 
-Even an empty context summary would only cover the selected theorems
-with their stated premises. See the pin and boot retry for the remaining
-worker, resource, installation and service assumptions.
+## Recursive audit passed
+
+The [terminal tool return](terminal-tool-return.json) and [kernel
+receipt](kernel-receipt.json) record exit zero. The [input and output
+check](inspect-finish.log) verified all 12,482 inputs and the matching
+compiler markers. Each of the 6,237 project libraries started exactly
+once, with no extra project libraries. The final [context
+summary](kernel-summary.txt) has all four assumption categories empty.
+[All eight prefixes](inspect-prefixes.log) match the completed attempt.
+The [separate origin pass](check-origins.log) hashed 76,643 files and
+verified 6,237 original successful compiles.
+
+The [run](inspect-kernel.log) took 6,591.084 seconds. Across 62,240
+samples the group peaked at 11,573,669,888 bytes of resident memory
+and headroom never fell below 9,819,443,200 bytes. The [cache
+measurements](idle-cache/measurements.log) record file counts, bytes
+and cgroup usage before and after advisory releases of idle file cache.
+The live build and the installed toolchain were excluded during the
+run. The [archive](build.tar.gz) was compared with the completed
+build, excluding reproducible object copies. Verify its [SHA256](build.tar.gz.sha256)
+from the repository root.
+
+This covers the open scratch repair and supersedes the stopped
+6,204-module request. It leaves the actual installation, worker calls,
+external service behavior and full correspondence conditional. The later
+live-row, CLI and output drafts are outside this audit.
 `full_port_complete=false`.
