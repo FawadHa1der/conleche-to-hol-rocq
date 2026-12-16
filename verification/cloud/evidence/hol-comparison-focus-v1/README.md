@@ -39,3 +39,15 @@ checked after GNU tar compared it to the originals. Restore under
 environment and checkout from this evidence commit for a fresh review.
 The extension driver at the time of the trials is also available at
 commit `319e568461d9a735f88e602d67ac979d0a3734ba`.
+
+## Combined replay preparation
+
+The four [comparison tactic edits](../../hol_comparison_tactics.py)
+are reversible to the original row 115 ML before the existing wildcard
+spacing fix. [49 tests](extension-tests.log) include comparing the
+result byte for byte with both archived candidates and matching
+all six proof markers and all four receipt inputs. A [dry run](preflight.json)
+prepared the unchanged selection of 56 rows, 320 exports and 154
+declaration bindings. It did not execute HOL or check the predecessor.
+Use commit `cf43301aa6b47ec9d1291925b1ec6952d2fdf319` for review of
+the pre-integration diagnostic receipts.

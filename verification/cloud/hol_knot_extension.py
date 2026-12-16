@@ -13,6 +13,7 @@ import sys
 import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
 import hol_cache_tactics
+import hol_comparison_tactics
 import hol_whnf_tactics
 import hol_restore
 import hol_knot_wildcards as wildcards
@@ -25,6 +26,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_comparison_tactics.__file__).resolve(): '0d5473782b0c91945194469b61dc4d3f3cf421d4b4495f819d0f143e4d0218a7',
     Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
     Path(wildcards.__file__).resolve(): '15c925432c4e68077e961978c921d13a1577f143e71e1e7c06e3c16e5e30e771',
@@ -55,20 +57,7 @@ def bind(inputs, pins):
 STAGED_TACTICS = {
     **hol_cache_tactics.TACTICS,
     **hol_whnf_tactics.TACTICS,
-    'Source_cached_comparison_lists': (
-        '889d96154d5c2185b95ff21fe02ee94a9747fcffc80bac04e61bc793a4af1442',
-        [(br'''    STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `!P (l:kexpr list). ALL P (REVERSE l) <=> ALL P l`
-      (fun th -> REWRITE_TAC[th]) THENL
-     [GEN_TAC THEN LIST_INDUCT_TAC THEN
-      ASM_REWRITE_TAC[REVERSE;ALL_APPEND;ALL] THEN MATCH_ACCEPT_TAC CONJ_SYM;
-      CONJ_TAC THENL
-       [MP_TAC(SPECL[`getAppArgs a`;`d:num`;`getAppFn a`] SOURCE_FRAME_MKAPPN);
-        MP_TAC(SPECL[`getAppArgs b`;`d:num`;`getAppFn b`] SOURCE_FRAME_MKAPPN)] THEN
-      ASM_REWRITE_TAC[MKAPPN_GETAPP] THEN ITAUT_TAC];
-    ALL_TAC] THEN''',
-        br'''    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_FRAME_MKAPPN;MKAPPN_GETAPP;ALL_MEM;MEM_REVERSE];ALL_TAC] THEN'''),
-         (b'ASM_MESON_TAC[cases "option"]', b'ASM_MESON_TAC[option_CASES]')]),
+    **hol_comparison_tactics.TACTICS,
 }
 
 

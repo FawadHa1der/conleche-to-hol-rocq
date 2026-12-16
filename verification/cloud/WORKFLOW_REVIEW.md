@@ -338,7 +338,8 @@ HOL stage 2 passed its 146 export checks and independent registration review.
 [Stage 3](evidence/hol-linux-stage3-single-v1/README.md) passed all 129 new
 exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
 recorded 1,353 pending entries at that point. The next 46 rows passed,
-leaving 1,307 in the plan. Row 114 diagnostic successes still require
+leaving 1,307 in the plan. The [row 115 proof changes](evidence/hol-comparison-focus-v1/README.md)
+passed six focused proofs in both runs. Rows 114 and 115 still require
 a full extension replay and registration review.
 The actual x64 unified run covers eight kernels and 22 bounded properties.
 The checked matching path reaches ca_f_intern_nanon after both initial

@@ -135,14 +135,43 @@ class Extension(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'quoted statement'):
                 ext.stage_source(row)
 
+    def test_comparison_replay_matches_both_row_115_diagnostics(self):
+        plan = select(115, 115)
+        row, = plan['ordered_sources']
+        filename = row['unit'].lower() + '.ml'
+        files = {filename: ext.stage_source(row)}
+        ext.wildcards.stage(plan, files)
+        digest = hashlib.sha256(files[filename]).hexdigest()
+        folder = Path(__file__).resolve().parent / 'evidence/hol-comparison-focus-v1'
+        with tarfile.open(folder / 'trials.tar.gz') as trials:
+            for build, directory in [('tmpht81x3rm', 'cmp-proposed/spine'), ('tmp3ysiic73', 'irrel-a')]:
+                path = directory + '/' + filename
+                self.assertEqual(files[filename], trials.extractfile(path).read())
+                trial = json.load(trials.extractfile(build + '/trial.json'))
+                names = [t.split('.')[1] for t in trial['targets'] if t.startswith(row['unit'] + '.')]
+                self.assertEqual(names, [e['local_name'] for e in plan['expected_exact_exports']])
+                self.assertEqual(len(names), 6)
+                receipts = sorted(p for p in trials.getnames() if p.startswith(build + '/evidence/')
+                                  and p.endswith('/receipt.json'))
+                self.assertEqual(len(receipts), 2)
+                for p in receipts:
+                    r = json.load(trials.extractfile(p))
+                    self.assertEqual([v for k,v in r['inputs'].items() if k.endswith('/' + path)], [digest])
+                self.assertEqual(r['status'], 'command_failed')
+                log = trials.extractfile(receipts[-1].replace('receipt.json','command.log')).read()
+                self.assertEqual(hashlib.sha256(log).hexdigest(), r['evidence_files']['command.log'])
+                found = [s.split(':')[-1] for s in log.decode(errors='replace').splitlines()
+                         if s.startswith('B113_OK ' + row['unit'] + ':') and s.split(':')[-1] in names]
+                self.assertEqual(found, names)
+
     def test_comparison_list_bad_tactics(self):
         row, = select(115, 115)['ordered_sources']
         name = row['unit']
-        digest, [(new, old), option] = ext.STAGED_TACTICS[name]
+        digest, [(new, old), *remaining] = ext.STAGED_TACTICS[name]
         for pair, error in [((new, old + b'x'), 'historical tactic'),
                             ((b'ALL_TAC', old), 'ambiguous tactic inverse'),
                             ((new + b' ', old), 'wrong staged source')]:
-            with patch.dict(ext.STAGED_TACTICS, {name: (digest, [pair, option])}):
+            with patch.dict(ext.STAGED_TACTICS, {name: (digest, [pair, *remaining])}):
                 with self.assertRaisesRegex(ValueError, error):
                     ext.stage_source(row)
 
