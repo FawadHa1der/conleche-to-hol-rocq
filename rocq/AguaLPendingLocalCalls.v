@@ -16,7 +16,7 @@ From ConLeche Require Import Syntax CachedBinderInference BlockInstall SourceInd
   AguaLPendingGuardBounds AguaLPendingGraphWalk AguaLPendingBoundCalls
   AguaLPendingWorkerGraphCode AguaLPendingWorkerGraphEffects
   AguaLPendingWorkerInterns AguaLPendingWorkerPoolEntry AguaLPendingWorkerPoolVisit
-  AguaLPendingWorkerPoolAccess AguaLPendingSliceClosed.
+  AguaLPendingWorkerPoolAccess AguaLPendingWorkerPoolPayload AguaLPendingSliceClosed.
 Import ListNotations X64Words AguaL AguaLEnvRec
   AguaLIwReset AguaLPreparedSourceRows AguaLPendingDecode AguaLPendingLoaded
   AguaLPendingRichQueue AguaLPendingWorker AguaLPendingValueCalls AguaLPendingCoreCalls
@@ -35,7 +35,8 @@ Local Opaque AguaCheckerSourceProgram W U add run exec invoke
     slices and empty scratch strings follow from the ordered prefix. *)
 Definition Effects root fuel args initial base :=
   AguaLPendingWorkerInterns.Children root fuel args initial /\
-  AguaLPendingWorkerPoolAccess.Scratch root fuel args initial /\
+  AguaLPendingWorkerPoolPayload.Bounds root fuel args initial /\
+  AguaLPendingWorkerPoolPayload.Arithmetic root fuel args initial /\
   AguaLPendingWorkerGraphEffects.Misses root fuel args initial base.
 
 Lemma effects root fuel args initial base :
@@ -44,8 +45,8 @@ Lemma effects root fuel args initial base :
   Effects root fuel args initial base ->
   AguaLPendingWorkerGraphEffects.Required root fuel args initial base.
 Proof.
-  intros Node AtCall (Child & Old & Memo).
-  exact (AguaLPendingWorkerPoolAccess.required _ _ _ _ _ Node AtCall Child Old Memo).
+  intros Node AtCall (Child & Fits & Math & Memo).
+  exact (AguaLPendingWorkerPoolPayload.required _ _ _ _ _ Node AtCall Child Fits Math Memo).
 Qed.
 
 Definition Required mode fe entry group k v levels base m t f :=

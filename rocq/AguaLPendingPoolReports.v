@@ -6,6 +6,7 @@ From ConLeche Require Import
   AguaLPendingWorkerPoolCursor
   AguaLPendingWorkerPoolAccess
   AguaLPendingWorkerPoolVisit
+  AguaLPendingWorkerPoolPrefix AguaLPendingWorkerPoolPayload
   AguaLPendingLocalCalls.
 
 Print Assumptions
@@ -18,4 +19,9 @@ Print Assumptions
   AguaLPendingWorkerPoolAccess.live
   AguaLPendingWorkerPoolAccess.required
   AguaLPendingWorkerPoolVisit.both
+  AguaLPendingWorkerPoolPrefix.many_prefix
+  AguaLPendingWorkerPoolPrefix.rom_prefix
+  AguaLPendingWorkerPoolPrefix.str_prefix
+  AguaLPendingWorkerPoolPayload.scratch
+  AguaLPendingWorkerPoolPayload.required
   AguaLPendingLocalCalls.effects.
