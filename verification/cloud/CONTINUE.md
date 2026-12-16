@@ -139,7 +139,9 @@ in row 116. The registered prefix remains at row 110.
 
 The next compiler diagnostic should include the
 [whole queue selection](evidence/agua-elf-worker-selection-v1/README.md),
-[open level comparison](evidence/agua-guard-open-levels-v1/README.md)
+[pending visibility](evidence/agua-visibility-v1/README.md),
+[open level comparison](evidence/agua-guard-open-levels-v1/README.md),
+[level cache](evidence/agua-level-cache-v1/README.md)
 and [shared region setup](evidence/x64-main-region-v1/README.md).
 These sources were prepared after launching the 5,535-module audit
 and are outside that kernel request.
