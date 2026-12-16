@@ -85,15 +85,30 @@ Definition Positions m count :=
     (forall final, PendingRun m count final ->
       forall j g i v, j < Z.to_nat (U count) -> Stored m j g i v -> Called m g v).
 
+(** Project the list head directly. Generic constructor injection can
+    normalize the representation of a 64-bit word before it projects. *)
+Lemma marker_distinct m n :
+  pending m n -> marker n <> W 1.
+Proof.
+  intros [_ Small] Same.
+  pose proof (proj1 (marker_spec n Small)) as Value.
+  assert (High : (U (marker n) <? halfModulus)%Z = false).
+  { apply Z.ltb_ge. rewrite Value. clear - n. pose proof (U_range n). lia. }
+  rewrite Same, one_low in High. discriminate.
+Qed.
+
+Lemma marker_list_distinct m n :
+  pending m n -> [marker n] <> [W 1].
+Proof.
+  intros Count Eq.
+  exact (marker_distinct m n Count (f_equal (List.hd (W 0)) Eq)).
+Qed.
+
 Theorem positions input pins m count :
   Handoff input pins m count -> Positions m count.
 Proof.
   intros [Phase [_ [Header Small]]].
-  assert (Accepted : [marker count] <> [W 1]).
-  { intro Eq. injection Eq as Same.
-    pose proof (proj1 (marker_spec _ Small)) as High. rewrite Same in High.
-    assert (One : U (W 1) = 1%Z) by (rewrite U_W; reflexivity).
-    rewrite One in High. pose proof (U_range count). unfold halfModulus in *. lia. }
+  pose proof (marker_list_distinct m count (conj Header Small)) as Accepted.
   unfold phaseA in Phase.
   destruct (checker_arena_entry _ _ _ _ _ _ _ _ Phase)
     as (_ & _ & k & sig & last & next & Fuel & Values & Final & _ & Frame & _ & Arena).

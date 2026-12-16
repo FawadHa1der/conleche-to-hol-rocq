@@ -141,7 +141,7 @@ Proof.
   split; [exact (source_reads user levels ds k (setLocs start [2%nat] [W 0]) last Rows Trace)|].
   destruct (proj2 (AguaLPendingMarker.tail _ _ _ _ Rest)) as (n & Header & ReturnedAt).
   rewrite ReturnedAt in Word. change ([marker count] = [marker n]) in Word.
-  injection Word as Same.
+  assert (Same : marker count = marker n) by exact (f_equal (List.hd (W 0)) Word).
   apply (f_equal marker) in Same. rewrite !unmark in Same. subst n.
   rewrite Heap. exact (addresses user levels start ds (heap last) count Rows Header Ordered).
 Qed.

@@ -36,4 +36,16 @@ python3 -B inspect_x64_main_callee_saves.py --elf "$X64_CHECKER_ELF"
 python3 -B -m unittest -v test_inspect_x64_main_callee_saves test_inspect_x64_main_return test_inspect_x64_caller
 ```
 
-Compilation and recursive checking are pending. `full_port_complete=false`.
+The compiler [stopped](diagnostics.json) at the five-minute limit while
+extracting equality of singleton heads in AguaLPendingOriginDriver.
+The eight new compiles and 1,676 reused compiles passed a separate
+[origin check](check-origins.log) of 20,707 files. The timeout and
+subsequent modules have no marker here. The build archive has the
+original inputs, timed log, command receipts and samples. Run review.py
+on the native build directory to reproduce the diagnostic.
+
+The [retry](../agua-pending-erec-suffix-v2/delta.json) projects the
+head with f_equal and uses the marker bound directly. This shares a
+single lemma across both drivers and the prepared frontend. No timeout
+or memory policy changed. No kernel audit ran for this diagnostic.
+`full_port_complete=false`.

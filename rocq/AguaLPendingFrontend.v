@@ -118,12 +118,8 @@ Corollary handoff_zero input pins m count :
   Z.of_nat (List.length input) < halfModulus ->
   Handoff input pins m count -> FrontendZero input pins [marker count] m.
 Proof.
-  intros Size [First [_ [_ Small]]].
-  assert (Marked : hd (W 0) [marker count] <> W 1).
-  { cbn [hd]. intro Word.
-    pose proof (proj1 (marker_spec _ Small)) as High. rewrite Word in High.
-    assert (One : U (W 1) = 1) by (rewrite U_W, Z.mod_small; unfold wordModulus; lia).
-    pose proof (U_range count). unfold halfModulus in *. lia. }
+  intros Size [First [_ Pending]].
+  pose proof (AguaLPendingOriginDriver.marker_distinct m count Pending) as Marked.
   exact (proj2 (prepared_frontend_zero _ _ _ _ Size First Marked)).
 Qed.
 

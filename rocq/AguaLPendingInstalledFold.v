@@ -120,11 +120,7 @@ Theorem history input pins m count :
 Proof.
   intro Hand. pose proof (handoff_size _ _ _ _ Hand) as Capacity.
   destruct Hand as [Phase [_ [Header Small]]].
-  assert (Accepted : [marker count] <> [W 1]).
-  { intro Eq. injection Eq as Same.
-    pose proof (proj1 (marker_spec _ Small)) as High. rewrite Same in High.
-    assert (One : U (W 1) = 1%Z) by (rewrite U_W; reflexivity).
-    rewrite One in High. pose proof (U_range count). unfold halfModulus in *. lia. }
+  pose proof (marker_list_distinct m count (conj Header Small)) as Accepted.
   unfold phaseA in Phase.
   destruct (checker_arena_entry _ _ _ _ _ _ _ _ Phase)
     as (_ & _ & k & sig & last & next & Fuel & Values & Final & _ & Frame & _ & Arena).

@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "set -eo noclobber\n{\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u - <<'PY'\nimport hashlib,json,os,select,sys\nfrom pathlib import Path\np=Path(\"/workspace/.proof-native/agua-elf-return-trace-v2\")\npid=80911\nfd=os.pidfd_open(pid)\ntry:\n proc=Path('/proc')/str(pid)\n fields=(proc/'stat').read_text().rsplit(')',1)[1].split()\n cmd=(proc/'cmdline').read_bytes().decode().rstrip('\\0').split('\\0')\n assert int(fields[19])==2970616 and cmd[-2:]==['--build',str(p)] and Path(cmd[3]).resolve(strict=True)==Path(\"verification/cloud/rocq_incremental.py\").resolve(strict=True)\n assert hashlib.sha256((p/'identity.json').read_bytes()).hexdigest()==\"74ce6e3cbcd35879e3bb78edd838b2ea0f76b8246802d079c1c9ede438286cc1\"\n print('Waiting for',p.name,'pid',pid,fields[19],flush=True)\n poll=select.poll()\n poll.register(fd,select.POLLIN)\n poll.poll()\nfinally:\n os.close(fd)\nresult=json.loads((p/'result.json').read_bytes())\nassert result['full_port_complete'] is False and result['proof_acceptance'] is False\nprint('Previous driver exited',p.name,result['status'],flush=True)\nfor f,expected in {\"verification/cloud/evidence/agua-elf-tail-queue-v1/inputs/pins.json\":\"d00f14b9f56b25cc4347dba565733775399a6559e4ae21af4b603754625ec40e\",\"verification/cloud/evidence/agua-elf-tail-queue-v1/inputs/plan.json\":\"2362bea90ed17bcf09ab7bdcdc574c22b31a49d59a18f5c39486b68fa163cc55\",\"verification/cloud/rocq_incremental.py\":\"e884bf82bd5d26f8e2f457d89b0abb39f128b4e06a6d708da5214b354e146db8\",\"/workspace/.proof-native/agua-elf-return-trace-v1/identity.json\":\"b0d0271957be568e3f9778a2290257686779715c1c91616b417dd64d6403e122\"}.items():\n assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==expected,f\nPY\nexec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u verification/cloud/rocq_incremental.py --plan verification/cloud/evidence/agua-elf-tail-queue-v1/inputs/plan.json --source-pins verification/cloud/evidence/agua-elf-tail-queue-v1/inputs/pins.json --prefix /workspace/.proof-native/opam/conleche-linux --profile agua --source-root /workspace/.proof-native/linux-generated --source-root /workspace/.proof-native/checker-byte-groups-v1 --source-root /workspace/.proof-native/checker-link-segments-v3 --compile-only --keep-going --origin /workspace/.proof-native/agua-elf-return-trace-v1 --build /workspace/.proof-native/agua-elf-tail-queue-v1\n} > verification/cloud/evidence/agua-elf-tail-queue-v1/driver.log 2>&1",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1200,
+    "max_output_tokens": 200
+  },
+  "result": {
+    "chunk_id": "30d5e4",
+    "wall_time_seconds": 1.200440382,
+    "session_id": 95304,
+    "original_token_count": 0,
+    "output": ""
+  }
+}
