@@ -72,7 +72,28 @@ BOOT_TARGETS = COMBINED_TARGETS + (
     'AguaLELFConcreteTrace', 'AguaLELFChildSource', 'AguaLELFBootTrace', 'AguaLPendingSliceSingle',
 )
 BOOT_CLOSURE_SHA256 = '49ac83f744f57f386beb189cafedb8a9a2d5f1276dcc390cdad2d7dfd5729731'
-TRACED_PROFILES = ('agua-verdict', 'agua-return', 'agua-linked', 'agua-ordered', 'agua-open-combined', 'agua-boot')
+# Retain the complete recursive boot selection and add all live-row reports.
+ROWS_TARGETS = BOOT_TARGETS + (
+    'AguaLELFBootReport', 'AguaLELFCliOutput', 'AguaLPendingFailedSite',
+    'AguaLPendingWorkerLeafEffects', 'AguaLPendingSliceReports', 'AguaLPendingFoldReports',
+    'AguaLPendingCallReports', 'AguaLPendingGuardReports', 'AguaLELFReportAssumptions',
+    'AguaLPendingPushReports', 'AguaLPendingPoolReports', 'AguaLPendingPromoteReports',
+)
+ROWS_CLOSURE_SHA256 = '912c13c07847bea266590bde17787e189e9734dc97e268d6d589ab64fc5a4f05'
+
+
+def joint_profiles():
+    # These audits all pin an ordered target list and its entire dependency graph.
+    return {
+        'agua-linked': ('linked', LINKED_TARGETS, LINKED_CLOSURE_SHA256),
+        'agua-ordered': ('ordered', ORDERED_TARGETS, ORDERED_CLOSURE_SHA256),
+        'agua-open-combined': ('combined', COMBINED_TARGETS, COMBINED_CLOSURE_SHA256),
+        'agua-boot': ('boot', BOOT_TARGETS, BOOT_CLOSURE_SHA256),
+        'agua-rows': ('rows', ROWS_TARGETS, ROWS_CLOSURE_SHA256),
+    }
+
+
+TRACED_PROFILES = ('agua-verdict', 'agua-return', *joint_profiles())
 # The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
 # evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
 # independently of any changes to the source-level verdict proofs above it.
@@ -105,7 +126,7 @@ def policies(profile, name=None, digest=None):
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
     if profile == 'agua-elf':
         return fresh.runner_policy(10800, 8 * GIB)
-    if profile in ('agua-linked', 'agua-ordered', 'agua-open-combined', 'agua-boot'):
+    if profile in joint_profiles():
         return fresh.runner_policy(21600, 14 * GIB)
     if profile in TRACED_PROFILES:
         return fresh.runner_policy(14400, 10 * GIB)
@@ -166,24 +187,13 @@ def elf_closure_digest(entries):
 
 
 def validate_profile(profile, entries, targets):
+    joint = joint_profiles()
     if profile == 'agua-elf':
         need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
-    elif profile == 'agua-boot':
-        need(tuple(targets) == BOOT_TARGETS, 'agua-boot requires the reviewed boot targets in order')
-        need(closure_digest(entries, targets) == BOOT_CLOSURE_SHA256,
-             'reviewed boot dependency closure changed')
-    elif profile == 'agua-open-combined':
-        need(tuple(targets) == COMBINED_TARGETS, 'agua-open-combined requires the reviewed combined targets in order')
-        need(closure_digest(entries, targets) == COMBINED_CLOSURE_SHA256,
-             'reviewed combined dependency closure changed')
-    elif profile == 'agua-ordered':
-        need(tuple(targets) == ORDERED_TARGETS, 'agua-ordered requires the reviewed ordered targets in order')
-        need(closure_digest(entries, targets) == ORDERED_CLOSURE_SHA256,
-             'reviewed ordered dependency closure changed')
-    elif profile == 'agua-linked':
-        need(tuple(targets) == LINKED_TARGETS, 'agua-linked requires the reviewed linked targets in order')
-        need(closure_digest(entries, targets) == LINKED_CLOSURE_SHA256,
-             'reviewed linked dependency closure changed')
+    elif profile in joint:
+        label, roots, digest = joint[profile]
+        need(tuple(targets) == roots, f'{profile} requires the reviewed {label} targets in order')
+        need(closure_digest(entries, targets) == digest, f'reviewed {label} dependency closure changed')
     elif profile == 'agua-return':
         need(set(targets) == RETURN_TARGETS, 'agua-return requires the ten return targets')
         need(closure_digest(entries, targets) == RETURN_CLOSURE_SHA256,
