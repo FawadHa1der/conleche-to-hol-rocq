@@ -95,7 +95,7 @@ Proof.
     rewrite Which in Prefix, Visibility.
     cbn [CachedPending.position] in Prefix. rewrite Earlier in Prefix.
     injection Prefix as Same. subst before. exact Visibility.
-  - intro All. apply (equal_records immediate ds p Run (eq_trans Positions Order)).
+  - intro All. apply (equal_records immediate ds p entries Run (eq_trans Positions Order)).
     apply Forall_forall. intros e Inside.
     destruct (@In_nth_error _ _ _ Inside) as [j E].
     assert (Bound : j < List.length queue).

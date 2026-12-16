@@ -174,17 +174,18 @@ Proof.
   destruct (@invoke_body _ _ _ _ _ _ _ _ pin_code (AguaLEnvPromoteCv.from_run _ _ _ _ _ _ Run))
     as (sig & last & Body & Result & _).
   destruct fuel as [|k]; [rewrite exec_zero in Body; discriminate|].
-  rewrite exec_unroll in Body. cbn [body pinBody] in Body. reduce_body Body.
-  match type of Body with
-  | context [step ?p ?e search ?start] =>
-      destruct (step p e search start) as [[r middle]|err] eqn:Walk;
-        cbn [bind] in Body; [|discriminate]
-  end.
-  pose proof (search_outcome k (setLoc (State m (localsInit [src;n])) 2 (W 0))
-    r middle Pins Walk) as Out.
+  rewrite exec_unroll in Body.
+  pose (seed := setLoc (State m (localsInit [src;n])) 2 (W 0)).
+  change (bind (step AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k) search seed)
+    (fun rt => let '(r,t) := rt in match r with
+      | Normal => Ok (Returned [W 0;W 0],t)
+      | _ => Ok (r,t)
+      end) = Ok (sig,last)) in Body.
+  destruct (step AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k) search seed)
+    as [[r middle]|err] eqn:Walk; cbn [bind] in Body; [|discriminate].
+  pose proof (search_outcome k seed r middle Pins Walk) as Out.
   destruct r as [| |vs].
-  - unfold miss in Body. reduce_body Body.
-    injection Body as Signal Final. subst sig. rewrite Result. apply bad.
+  - injection Body as Signal Final. subst sig. rewrite Result. apply bad.
   - injection Body as Signal Final. subst sig. rewrite Result.
     intro Test. cbn [retVal hd] in Test. rewrite X64Words.eqb_refl in Test. discriminate.
   - injection Body as Signal Final. subst sig. rewrite Result. exact Out.

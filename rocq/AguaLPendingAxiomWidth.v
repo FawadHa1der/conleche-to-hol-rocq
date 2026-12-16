@@ -83,7 +83,8 @@ Proof.
   destruct (ld64 m1 (tier0 136) (add ptr (W 1))) as [name|err] eqn:Load;
     reduce_body H; [|discriminate].
   assert (Key : name = key base i) by
-    exact (AguaLPendingAxiomRecord.loaded base _ _ _ _ _ _ _ Before CiCall Load).
+    exact (AguaLPendingAxiomRecord.loaded base k (W (Z.of_nat i)) (W 0)
+      (State (heap s) (localsInit [])) ci (State m1 (localsInit [])) name Before CiCall Load).
   subst name.
   rewrite invoke_from_run in H. cbn [heap setLoc] in H.
   destruct (run AguaCheckerSourceProgram k "pin_at" [W 4] m1)
