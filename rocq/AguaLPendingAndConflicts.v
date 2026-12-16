@@ -6,7 +6,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat.
 From ConLeche Require Import Syntax SourceCanon SourcePins BlockInstall CachedState CachedPending CachedInstallDriver
   SourceValueInstall SourceRecordInstall AguaLPreparedSourceRows AguaLPendingReady AguaLPendingSourceFailure
-  AguaLPendingRowFailure AguaLPendingAndVector AguaLPendingAndRows.
+  AguaLPendingRowFailure AguaLPendingAndNames AguaLPendingAndVector
+  AguaLPendingAndCompare AguaLPendingAndRows.
 Import ListNotations BlockInstallation CachedInstallDriver AguaLPreparedSourceRows.
 Open Scope nat_scope.
 Unset Implicit Arguments.

@@ -9,7 +9,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path('/workspace/.proof-native/hol-speed-next')
 CLOUD = HERE.parents[1]
 CASES = {
-    "joint-a": "resource_stopped"
+    "joint-a": "resource_stopped",
+    "joint-b": "compile_failed",
+    "joint-c": "resource_stopped"
 }
 
 

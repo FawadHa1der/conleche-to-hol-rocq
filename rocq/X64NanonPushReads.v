@@ -176,14 +176,21 @@ Proof.
       (proj1 (nanon_record_reads input pins)))).
 Qed.
 
+(* Keep the frame argument abstract while reducing the tier comparison.
+   Specializing first can normalize the presized vectors during conversion. *)
+Local Lemma record_cells m : ProbeCells m ->
+  ProbeCells (AguaL.set64 m (AguaL.tier0 33) (W 0) (W 0)).
+Proof.
+  intros [Cap Off Gen Old]. constructor; [exact Cap|exact Off|exact Gen|exact Old].
+Qed.
+
 Lemma generation b G input pins origin n d :
   Live b G (recorded input pins) origin n d ->
   load 8 (dmem d) (addr d (slot R15 43568)) = Some (U (W 0)).
 Proof.
   intros [L Tab _ M _ _ _ Base _ _ _ _ _ _ _].
   apply (probe_generation G (recorded input pins) d L Tab M Base).
-  destruct (probe_cells input pins) as [Cap Off Gen Old].
-  constructor; [exact Cap|exact Off|exact Gen|exact Old].
+  exact (record_cells _ (probe_cells input pins)).
 Qed.
 
 End X64NanonPushReads.

@@ -46,7 +46,7 @@ Proof.
     as (sig & u & Body & Values & Last).
   destruct k as [|j]; [rewrite exec_zero in Body; discriminate|].
   injection Last as Same. subst t vs. rewrite exec_unroll in Body.
-  cbn [body next] in Body. reduce Body. rewrite invoke_from_run in Body. reduce Body.
+  cbn [body] in Body. unfold next in Body. reduce Body. rewrite invoke_from_run in Body. reduce Body.
   destruct (run P j "nat_divmod" [c;d;a;b] m) as [[ws out]|err] eqn:Division;
     reduce Body;[|discriminate].
   injection Body as Signal End. subst sig u.

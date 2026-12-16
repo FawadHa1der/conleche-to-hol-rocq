@@ -45,6 +45,12 @@ Proof.
     rewrite New,Fits. pose proof (U_range n). lia.
 Qed.
 
+Local Lemma high_tier : tierA 0 (W 1) = Tiered 0 true.
+Proof. reflexivity. Qed.
+Local Lemma next_fits (i cap : Z) : i < cap -> cap < 1099511627776 ->
+  i + U (W 1) < 1099511627776.
+Proof. rewrite one_unsigned. lia. Qed.
+Local Opaque W U.
 Lemma single c k m a vs t :
   Family c -> Upper m -> High m ->
   bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m)))) = true ->
@@ -55,9 +61,9 @@ Lemma single c k m a vs t :
 Proof.
   intros Kind Small Hot Room Slot Run.
   refine (allocated c k (W 1) m _ vs t Kind (F.pool m (poolTop m) a) Slot _ Run).
-  rewrite (proj1 Hot) in Room. unfold bound in Room. apply Z.ltb_lt in Room.
+  rewrite (proj1 Hot),high_tier in Room. unfold bound in Room. apply Z.ltb_lt in Room.
   change (U (poolIndex (poolTop m)) < capacity m) in Room.
-  change (capacity m < 1099511627776) in Small. rewrite one_unsigned. lia.
+  exact (next_fits _ _ Room Small).
 Qed.
 
 Local Opaque exec invoke run ld64 add sub X64Words.eqb set64 len64 bound.

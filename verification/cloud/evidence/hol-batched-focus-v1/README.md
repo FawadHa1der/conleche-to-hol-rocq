@@ -47,3 +47,16 @@ under the native root. The [complete archive](trial-joint-a.tar.gz)
 includes both candidate directories, command inputs, logs, original
 receipts and source tests. It was compared with the build. Use only
 its [sidecar](trial-joint-a.tar.gz.sha256) to verify the complete file.
+
+## Trials B and C
+
+[Trial B](joint-b.log) failed to compile. A closing parenthesis was
+missing in the new proof of `SOURCE_CACHED_DELTA_BOTH_TRACE`. See the
+[receipt review](review-joint-b.json). It checked 1,695 inputs.
+[Trial C](joint-c.log) used the same candidates with this syntax fix.
+Both the inner lambda simulation and the two-sided delta trace passed.
+The outer lambda simulation failed with `CHOOSE` and blocked six
+dependent proofs. The runtime reached the 120-second cap in the lazy
+delta trace search. The [review](review-joint-c.json) checked the two
+receipts, 1,730 runtime inputs and 655 successful events. Both trial
+archives compared with their build trees. No registry credit.
