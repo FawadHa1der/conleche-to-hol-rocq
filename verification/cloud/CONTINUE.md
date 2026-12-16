@@ -111,7 +111,15 @@ adds recursive return to the parent name reader, interner child
 and memo-table cases. It verifies 3,897 of 3,927 compiler results.
 Two arithmetic and memory conversions formerly stopped at 300 seconds
 now compile in under five seconds each, with matching object inputs.
-The 98-step target is still under development and has no kernel credit.
+The [eighth attempt](evidence/agua-ordered-effects-v8/README.md)
+compiled all 3,927, including the 98 numeric instructions through
+the parent reader return, the ordered interner child cases and the
+two table-backed memo sites. No kernel credit yet. Use that origin
+with the 6,868-module audit for the next joint request. The closed
+diagnostics have [first](evidence/agua-effects-copies-v1/README.md)
+and [second](evidence/agua-effects-copies-v2/README.md) recovery indexes.
+The [history store](evidence/agua-history-copies-v1/README.md) covers
+seven earlier failed runs.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).

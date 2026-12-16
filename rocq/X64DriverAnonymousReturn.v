@@ -72,7 +72,7 @@ Proof.
   - exists t, mid. exact (conj Push Steps).
   - exact Returned.
   - rewrite (anon_pc _ _ _ _ _ _ Returned). unfold afterAnonCall.
-    rewrite (proj2 (rom_name_addresses b Fits) 79 ltac:(lia)). lia.
+    rewrite (proj2 (rom_name_addresses b Fits) 79%nat ltac:(lia)). lia.
   - pose proof (push_distance _ _ _ _ _ _ (push_entry _ _ _ _ _ _ Entry)) as Distance.
     pose proof (push_stack _ _ _ _ _ _ Entry) as Stack.
     rewrite (anon_unsigned _ _ _ _ _ _ Returned). lia.

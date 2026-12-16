@@ -184,7 +184,7 @@ Proof.
     - exists s, mid88. exact (conj Done88 Last).
     - exact Result.
     - rewrite (cr_pc _ _ _ _ _ _ Result). unfold afterParentCall.
-      rewrite (proj2 (rom_name_addresses b (rom_name_fits b Fits)) 148 ltac:(lia)). lia.
+      rewrite (proj2 (rom_name_addresses b (rom_name_fits b Fits)) 148%nat ltac:(lia)). lia.
     - pose proof (tc_distance _ _ _ _ _ _ _ _ Anon) as Dist.
       pose proof (anon_unsigned _ _ _ _ _ _ Interner) as SP.
       pose proof (anon_stack _ _ _ _ _ _ _ _ _ Done88) as Stack.
