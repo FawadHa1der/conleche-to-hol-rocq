@@ -91,6 +91,12 @@ check verified 13,744 inputs. Check the status of the original
 kernel job before launching another. The four failed live-row
 retries have a [reversible cache](evidence/agua-rows-copies-v1/README.md).
 
+The [next compiler selection](evidence/agua-worker-nanon-v1/README.md)
+has five roots with 38 additional modules. It includes a native
+fourteen-instruction path to the first anonymous-name push, arithmetic
+and cursor cases, and installation guards. These drafts are outside
+the joint recursive request.
+
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
 The complete 6,237-module audit remains available as a compiler origin.
