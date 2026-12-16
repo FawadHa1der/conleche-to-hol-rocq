@@ -29,7 +29,28 @@ RETURN_TARGETS = (VERDICT_TARGETS - {'AguaLELFVerdict'}) | {
 }
 # All 2,062 hashes and direct imports of the linked return-trace-v1 build.
 RETURN_CLOSURE_SHA256 = '9cb0f0871af9890083c0652f52ddeb5635bd7640df4fe5a5005b988ae0f0de79'
-TRACED_PROFILES = ('agua-verdict', 'agua-return')
+# Joint recursive audit of the linked queue, pending guards and map return.
+# Bind the complete source graph and the exact checker argument order.
+LINKED_TARGETS = (
+    'X64MainLoopRun', 'AguaLELFMainArgv', 'AguaLELFMainSetupWitness',
+    'AguaLELFRequestImage', 'AguaLInstallationCount', 'AguaLPendingDecodedCalls',
+    'AguaLPendingAppendCall', 'AguaLPendingLoaded', 'AguaLEnvInstallValue',
+    'AguaLPendingPromoted', 'AguaLELFRequestAssumptions', 'AguaLELFMainReturn',
+    'AguaLELFReturnTrace', 'AguaLPendingLoss', 'AguaLELFTailABI',
+    'X64MainArgvReturn', 'AguaLPendingPromotionBounds', 'AguaLPendingPhysicalBounds',
+    'AguaLPendingPinGuard', 'AguaLPendingPinRom', 'AguaLPendingAppending',
+    'AguaLPendingDeclSafe', 'AguaLPendingTwoCalls', 'AguaLPendingRuleRoom',
+    'AguaLELFMainCompare', 'X64MainStrtolReturn', 'AguaLPendingIndResidual',
+    'AguaLPendingBlockRules', 'AguaLPendingBlockCopy', 'AguaLPendingPrepared',
+    'AguaLPendingLinked', 'X64MainFstat', 'AguaLPendingSyntax',
+    'X64MainOpenReturn', 'AguaLPendingRichQueue', 'AguaLPendingValueCalls',
+    'AguaLPendingWorker', 'AguaLELFQueuedRows', 'AguaLELFOutputRows',
+    'AguaLPendingReady', 'AguaLPendingVisits', 'AguaLPendingCoreCalls',
+    'AguaLPendingReadbackGrowth', 'AguaLPendingGuardReachable', 'AguaLPendingGuardWrites',
+    'AguaLPendingGuardGraphs', 'AguaLPendingGuardIntegration', 'X64MainMapReturn',
+)
+LINKED_CLOSURE_SHA256 = 'fe2b3844564753325005a8ecaa8cb01122a3495c4359dc096ee04763e529368e'
+TRACED_PROFILES = ('agua-verdict', 'agua-return', 'agua-linked')
 # The 1,333 source hashes and direct import lists rooted at AguaLELFChecker in
 # evidence/agua-loaded-elf-driver-v7/plan.json. This binds the costly subgraph
 # independently of any changes to the source-level verdict proofs above it.
@@ -62,6 +83,8 @@ def policies(profile, name=None, digest=None):
         return fresh.runner_policy(300, 12 * GIB) if profile == 'main' else fresh.compile_policy(name, digest)
     if profile == 'agua-elf':
         return fresh.runner_policy(10800, 8 * GIB)
+    if profile == 'agua-linked':
+        return fresh.runner_policy(21600, 14 * GIB)
     if profile in TRACED_PROFILES:
         return fresh.runner_policy(14400, 10 * GIB)
     return fresh.runner_policy(3600, (16 if profile == 'main' else 4) * GIB)
@@ -123,6 +146,10 @@ def elf_closure_digest(entries):
 def validate_profile(profile, entries, targets):
     if profile == 'agua-elf':
         need(targets == ['AguaLELFChecker'], 'agua-elf requires AguaLELFChecker as the sole target')
+    elif profile == 'agua-linked':
+        need(tuple(targets) == LINKED_TARGETS, 'agua-linked requires the reviewed linked targets in order')
+        need(closure_digest(entries, targets) == LINKED_CLOSURE_SHA256,
+             'reviewed linked dependency closure changed')
     elif profile == 'agua-return':
         need(set(targets) == RETURN_TARGETS, 'agua-return requires the ten return targets')
         need(closure_digest(entries, targets) == RETURN_CLOSURE_SHA256,

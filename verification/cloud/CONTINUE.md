@@ -149,9 +149,12 @@ The [reachable calls](evidence/agua-pending-core-calls-v1/README.md),
 are covered together by the [combined compiler selection](evidence/agua-guards-and-map-v1/README.md).
 It includes the later guard frames and tracking of the live decode.
 [The register rewrite](evidence/agua-guards-and-map-v3/README.md)
-follows the 300-second stop. Check the latest terminal record before
-counting any new compiles.
-The latest recursive check is still the 2,062-module audit.
+cut the timed out flag proof to 1.859 seconds. The
+[guard retry](evidence/agua-guards-and-map-v4/README.md) compiled
+all 3,200 modules with 3,193 reuses. The
+[combined recursive audit](evidence/agua-linked-audit-v1/README.md)
+launched with all 5,535 distinct compiler receipts. Until its terminal
+record and review pass, the latest recursive success covers 2,062 modules.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)

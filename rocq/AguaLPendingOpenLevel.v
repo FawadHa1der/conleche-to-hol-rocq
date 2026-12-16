@@ -179,10 +179,13 @@ Proof.
   destruct (temporary_level_reset_step _ _ _ _ _ _ Body) as [_ Tail].
   clear Body. rename Tail into Body.
   cbn [step evalArgs evalE bind setHeap heap locals localsInit nth] in Body.
-  rewrite invoke_from_run in Body. cbn [heap] in Body.
-  destruct (run AguaCheckerSourceProgram k "lv_equiv" [input;zero] (temporaryLevelReset m))
-    as [[answers after]|err] eqn:Equiv;
-    cbn [bind setLocs setLoc locals hd tl Nat.eqb] in Body; [|discriminate].
+  rewrite invoke_from_run in Body. cbn [heap setHeap] in Body.
+  lazymatch type of Body with
+  | context [run AguaCheckerSourceProgram k "lv_equiv" ?args ?mem] =>
+      destruct (run AguaCheckerSourceProgram k "lv_equiv" args mem)
+        as [[answers after]|err] eqn:Equiv
+  end; cbn [step evalArgs evalE bind setLocs setLoc locals localsInit nth hd tl Nat.eqb] in Body;
+    [|discriminate Body].
   injection Body as Result EndHeap. subst sig.
   rewrite Values in Answer.
   exact (equivalence k names levels (temporaryLevelReset m) input zero value answers after

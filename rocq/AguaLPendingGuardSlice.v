@@ -29,7 +29,7 @@ Lemma iw_code : lookup AguaCheckerSourceProgram "er_to_iw" = Some AguaCheckerSou
 Proof. reflexivity. Qed.
 
 Local Opaque AguaCheckerSourceProgram W U add sub set64 ld64 invoke run bound
-  X64Words.eqb readWord encode decode.
+  X64Words.eqb encode decode.
 
 Lemma header m g group :
   decVG (active m) (Z.to_nat (U g)) = Some group ->

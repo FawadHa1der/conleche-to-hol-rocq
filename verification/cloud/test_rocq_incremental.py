@@ -411,6 +411,84 @@ class IncrementalTests(unittest.TestCase):
         source_hash = self.plan['modules']['B']['sha256']
         self.assertEqual(inc.policies('agua-return', 'B', source_hash), inc.policies('agua', 'B', source_hash))
 
+    def test_joint_queue_profile_pins_sources_imports_and_targets(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+
+        def selection(base, revision):
+            raw, pins = unpack((evidence / base / 'plan.json').read_bytes(),
+                               json.loads((evidence / revision / 'delta.json').read_bytes()))
+            return inc.validate_plan(json.loads(raw), json.loads(pins))
+
+        left, linked, first = selection('agua-elf-request-rows-v1', 'agua-elf-linked-queue-v3')
+        right, mixed, second = selection('agua-elf-print-request-v1', 'agua-guards-and-map-v4')
+        self.assertEqual((len(left), len(right)), (5511, 3200))
+        shared = linked.keys() & mixed.keys()
+        self.assertEqual(len(shared), 3176)
+        self.assertTrue(all(linked[n] == mixed[n] for n in shared))
+        self.assertEqual(second[:37], first[:37])
+        self.assertEqual(second[41:], ['AguaLPendingGuardReachable', 'AguaLPendingGuardWrites',
+                                      'AguaLPendingGuardGraphs', 'AguaLPendingGuardIntegration',
+                                      'X64MainMapReturn'])
+        entries = linked | mixed
+        targets = list(dict.fromkeys(first + second))
+        self.assertEqual(tuple(targets), inc.LINKED_TARGETS)
+        self.assertEqual(sum(len(row['imports']) for row in entries.values()), 70743)
+        self.assertEqual((len(entries), len(targets)), (5535, 48))
+        self.assertEqual(inc.closure(entries, targets), set(entries))
+        self.assertEqual(inc.elf_closure_digest(entries), inc.ELF_CLOSURE_SHA256)
+        self.assertEqual(inc.closure_digest(entries, inc.RETURN_TARGETS), inc.RETURN_CLOSURE_SHA256)
+        inc.validate_profile('agua-linked', entries, targets)
+        for bad in (first, second, targets[:-1], targets + targets[:1], targets[::-1]):
+            with self.assertRaisesRegex(RuntimeError, 'linked targets'):
+                inc.validate_profile('agua-linked', entries, bad)
+        for name, change in (
+                ('AguaLELFChecker', {'sha256': '0' * 64}),
+                ('AguaLELFQueuedRows', {'imports': []}),
+                ('AguaLPendingGuardReachable', {'sha256': '0' * 64}),
+                ('AguaLPendingGuardWrites', {'imports': []}),
+                ('AguaLPendingGuardGraphs', {'sha256': '0' * 64}),
+                ('AguaLPendingGuardIntegration', {'imports': []}),
+                ('AguaLPendingGuardSound', {'sha256': '0' * 64}),
+                ('AguaLPendingGuardFrame', {'imports': []}),
+                ('X64MainMapReturn', {'sha256': '0' * 64}),
+                ('X64MainMapGuard', {'imports': []}),
+                ('AguaLPendingCoreCalls', {'sha256': '0' * 64}),
+                ('AguaLPendingReadbackGrowth', {'imports': []})):
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'linked dependency'):
+                inc.validate_profile('agua-linked', changed, targets)
+
+    def test_joint_queue_preserves_resource_guards_and_traced_command(self):
+        kernel = inc.fresh.runner_policy(21600, 14 * inc.GIB)
+        self.assertEqual(inc.policies('agua-linked'), kernel)
+        self.assertEqual(kernel['reserve_bytes'], 7 * inc.GIB)
+        self.assertEqual(kernel['sampling_seconds'], 0.1)
+        self.assertEqual(inc.policies('agua-return'), inc.fresh.runner_policy(14400, 10 * inc.GIB))
+        self.assertEqual(inc.policies('agua-verdict'), inc.policies('agua-return'))
+        for name, digest in [('B', self.plan['modules']['B']['sha256']),
+                             *inc.fresh.LINUX_PENDING_SOURCE_PINS.items()]:
+            self.assertEqual(inc.policies('agua-linked', name, digest), inc.policies('agua', name, digest))
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        digest = inc.closure_digest(self.plan['modules'], self.plan['targets'])
+        with patch.object(inc, 'LINKED_TARGETS', ('B',)), patch.object(inc, 'LINKED_CLOSURE_SHA256', digest):
+            result, calls = self.fixture_build(profile='agua-linked', kernel_log=log)
+            with self.assertRaisesRegex(RuntimeError, 'assumption category'):
+                self.fixture_build(profile='agua-linked', build_name='unsafe',
+                                   kernel_log='CONTEXT SUMMARY\n* Axioms: unsafe\n')
+        commands = [c for c in calls if c[0] == str(self.tools['coqchk'])]
+        self.assertEqual(commands, [[str(self.tools['coqchk']), '-o', '-R', '.', 'ConLeche', 'ConLeche.B']])
+        self.assertTrue(result['recursive_kernel_checked'])
+        self.assertFalse(result['proof_acceptance'] or result['full_port_complete'])
+        self.assertFalse(json.loads((self.root / 'unsafe/result.json').read_bytes())['recursive_kernel_checked'])
+        receipt = json.loads(Path(result['kernel_receipt']['receipt']).read_bytes())
+        self.assertEqual(receipt['policy'], kernel)
+        contract = json.loads((self.root / 'build/identity.json').read_bytes())['resource_contract']
+        self.assertEqual(contract['kernel'], kernel)
+        self.assertEqual(contract['compile']['recursive_kernel_policy'], kernel)
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_seconds'], 21600)
+        self.assertEqual(contract['compile']['fixed_arguments']['audit_rss_gib'], 14)
+
     def verdict_fixture(self, log):
         self.add_elf_target()
         for name in sorted(inc.VERDICT_TARGETS):

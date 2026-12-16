@@ -306,6 +306,19 @@ for validating recovery changes or rebuilding on a new machine.
 Check the actual available headroom again before admitting a kernel job.
 Never count potentially reclaimable cache as available.
 
+The [compiler timings](evidence/agua-elf-linked-queue-v2/report-timing.json)
+recorded 3,609.208 of 6,337.664 seconds in 2,697 Print Assumptions
+commands. The 359 files with repeated reports accounted for 1,280.041
+of those seconds. Group the names within each new file where possible.
+The [guard batch](evidence/agua-guards-and-map-v3/README.md) preserved
+41 names in 13 files and checked that proof bodies were identical.
+Leave accepted files intact to keep their dependent receipts reusable.
+
+The [combined audit](evidence/agua-linked-audit-v1/README.md) shares
+3,176 modules between the two selections. It reused all 5,535 compiler
+results. This avoids duplicate compilation and a second traversal of the
+shared prerequisites.
+
 Prefer a single recursive audit of the compiled union when its exact
 profile, memory and time budget permit it. The last [2,062-module audit](evidence/agua-elf-return-trace-v2/README.md)
 spent over 6,650 seconds in the recursive checker. Checking separately
