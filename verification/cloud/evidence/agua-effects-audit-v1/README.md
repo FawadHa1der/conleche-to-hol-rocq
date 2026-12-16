@@ -36,3 +36,21 @@ The [forecast](forecast.json) checked 88,150 origin files and found
 a complete compiler receipt for each selected module, with the exact
 two origin counts above. The actual driver repeats the checks before
 reuse and the recursive kernel still checks every selected library.
+
+## First attempt refused before the kernel started
+
+The driver rechecked and selected all 7,032 original compiles. The
+[start check](inspect-start.log) matched 14,072 request inputs. As the
+driver staged its inputs and verified the origins, effective headroom
+went from [25,062,436,864 bytes](preflight.json) to 20,662,931,456
+bytes. That was 1,885,646,848 bytes short of the 14 GiB cap plus
+the 7 GiB reserve. No kernel process started.
+
+The first [review](inspect-stop.py) incorrectly required the original
+null failure value after refusal. The [revised review](inspect-stop-v2.py)
+requires that initial state and the exact admission failure at the
+end. It [checked](inspect-stop-v2.log) all six receipts. The [origin
+review](check-origins.log) verified all compiler markers and 87,946 files.
+The [archive](build.tar.gz) compared exactly, excluding object files
+retained with the original compiles. The [retry](../agua-effects-audit-v2/README.md)
+uses the same two original compiler sources and the identical graph.
