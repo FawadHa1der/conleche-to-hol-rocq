@@ -1,4 +1,4 @@
-"""Exact HOL parser abbreviation audit for the source segments through 1350.
+"""Exact HOL parser abbreviation audit for the source segments through 1350 and final targets.
 
 Instrument the existing Dynlink continuation with instrument(). Include HABS_
 in the surrounding protocol filter. Pass the raw ordered records through
@@ -13,6 +13,8 @@ from hol_stage2_inductives import _fun, _nested, _type
 from hol_stage2_linux_audit_v1 import Decoder, require, unhex
 from hol_knot_after_sources import PIN_SHA, PIN_UNIT
 
+PACKET = 'source_pub_packet'
+PACKET_TYPE = _nested('prod', _type('num'), _type('source_pub_result'), _type('bool'))
 PIN = 'nat_pin_set'
 OPS = ('div', 'mod', 'gcd', 'land', 'lor', 'xor', 'shiftLeft', 'shiftRight')
 NUM, EXPR, NAME = map(_type, ('num', 'kexpr', 'kname'))
@@ -60,7 +62,8 @@ def instrument(control, tag='NEXT_'):
 
 def _check_plan(plan):
     first, last = plan['first'], plan['last']
-    require(65 <= first <= last <= 567 or 568 <= first <= last <= 1350,
+    require(65 <= first <= last <= 567 or 568 <= first <= last <= 1350
+            or (first, last) == (1405, 1417),
             'outside abbreviation review')
     rows = plan['expected_abbreviations']
     changes = first <= 167 <= last
@@ -116,6 +119,10 @@ def audit(records, old, new, units, plan, tag='NEXT_'):
     require(PIN not in old['types'] and PIN not in new['types'],
             'parser abbreviation unexpectedly registered as kernel type')
     table = dict(PRIOR)
+    if plan['first'] == 1405:
+        require(PACKET not in old['types'] and PACKET not in new['types'],
+                'publication abbreviation registered as kernel type')
+        table[PACKET] = PACKET_TYPE
     if plan['first'] > 167:
         table[PIN] = PIN_TYPE
         check_accessors(old)

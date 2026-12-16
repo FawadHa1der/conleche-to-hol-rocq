@@ -213,6 +213,28 @@ use source bytes, generated terms and sample traces. ML compilation,
 integrated replay and registration review remain open. Both previews
 give no additional HOL prefix credit.
 
+The [tail inventory](hol_knot_tail_sources.py) accounts for the last
+67 sources. The 54 prerequisites include 22 directly named proofs,
+the generated 15,700-byte prelude, nested scan types, the committed
+relation and a publication packet abbreviation. Their complete
+registration checks still need to be integrated. The [target preview](hol_knot_final.py)
+checks all 77 original quotations and the 67 declaration bindings at
+rows 1405–1417. It generates checks for the callback datatype,
+both witnesses and the order of all six projections, including
+fields of the same type. Run both previews from this directory with
+
+```sh
+python3 -B hol_knot_tail_sources.py
+python3 -B hol_knot_final.py
+python3 -B -m unittest test_hol_knot_final
+```
+
+The tests use synthetic traces. To use the observer on a replay,
+authenticate the prefix through row 1404, compare all previous
+observations and both complete states, and retain FINAL_ and HABS_
+events in order. The extra relation registry check runs at each
+load. No final target is accepted from a preview.
+
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
 [880](evidence/agua-checker-reset-guards-v7/README.md),
