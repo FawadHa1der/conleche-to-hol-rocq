@@ -137,6 +137,13 @@ cover nine proofs in row 114. The [comparison trials](evidence/hol-comparison-fo
 passed all six proofs in row 115 and reached SOURCE_KNOT_PROOF_TYPE_MONOTONE
 in row 116. The registered prefix remains at row 110.
 
+The next compiler diagnostic should include the
+[whole queue selection](evidence/agua-elf-worker-selection-v1/README.md),
+[open level comparison](evidence/agua-guard-open-levels-v1/README.md)
+and [shared region setup](evidence/x64-main-region-v1/README.md).
+These sources were prepared after launching the 5,535-module audit
+and are outside that kernel request.
+
 The [3,023-module build](evidence/agua-pending-worker-v2/README.md)
 compiles the [unique typed queue](evidence/agua-pending-block-check-v2/README.md)
 given Handoff and OrderedChecks, its [source translation](evidence/agua-pending-rich-queue-v2/README.md),
