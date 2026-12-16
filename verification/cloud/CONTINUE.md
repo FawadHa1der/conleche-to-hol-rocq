@@ -249,7 +249,10 @@ compilation to restore both original inventories. The [full retry](evidence/hol-
 loaded the repaired modules through row 126 and stopped in the
 initializer for row 127 with `find_term`. The [core loop diagnostic](evidence/hol-loop-focus-v1/README.md)
 passed the first seven row 127 exports. The structural memo wrapper
-still requires complete replay. Registration remains at row 110.
+still requires complete replay. The [batched diagnostic](evidence/hol-batched-focus-v1/README.md)
+shares 191 prerequisites across 40 targets in rows 128–133. Trial E
+ran to the end of the selection with 27 focused successes, six failures
+and seven blocked targets. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts

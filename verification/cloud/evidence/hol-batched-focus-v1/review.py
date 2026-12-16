@@ -11,7 +11,9 @@ CLOUD = HERE.parents[1]
 CASES = {
     "joint-a": "resource_stopped",
     "joint-b": "compile_failed",
-    "joint-c": "resource_stopped"
+    "joint-c": "resource_stopped",
+    "joint-d": "resource_stopped",
+    "joint-e": "command_failed"
 }
 
 

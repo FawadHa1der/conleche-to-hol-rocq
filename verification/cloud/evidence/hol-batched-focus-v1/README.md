@@ -60,3 +60,32 @@ dependent proofs. The runtime reached the 120-second cap in the lazy
 delta trace search. The [review](review-joint-c.json) checked the two
 receipts, 1,730 runtime inputs and 655 successful events. Both trial
 archives compared with their build trees. No registry credit.
+
+## Trials D and E
+
+[Trial D](joint-d.log) passed the outer lambda proof. The quick simulation
+and lazy delta trace failed, blocking eight targets. It timed out on the
+eta comparand frames. The [review](review-joint-d.json) matched 1,731
+runtime inputs and 659 successful events.
+
+[Trial E](joint-e.log) fixed both errors and used explicit frame lemmas
+for eta. The runtime reached the end of the selection in 66.579 seconds
+within the same 120-second bound. The [review](review-joint-e.json)
+verified 1,732 runtime inputs, 674 successful events, six direct failures
+and seven blocked dependents. Among the 40 targets, 27 passed this focused
+diagnostic. The command exited nonzero. The direct failures remain in
+the three delta simulations, eta simulation, structural frame and unit
+simulation. No accepted registry changes.
+
+Both archives compared with the builds. For the latest diagnostic,
+restore the [trial](trial-joint-e.tar.gz) at the original native root and
+use the following candidate arguments with the same selector and flags
+as above.
+
+```sh
+  --candidates "$root/hol-joint-e" \
+  --candidates "$root/hol-batch-delta-c" \
+  --candidates "$root/hol-batch-loops-e" \
+  --candidates "$root/hol-batch-eta-e" \
+  --candidates "$root/hol-beyond-110/structural133/candidate"
+```
