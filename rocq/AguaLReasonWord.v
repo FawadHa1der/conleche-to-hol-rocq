@@ -39,7 +39,9 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   change (U (W (U code / 4)) = U code / 4).
   rewrite U_W. apply Z.mod_small.
-  pose proof (U_range code). unfold wordModulus in *. lia.
+  pose proof (U_range code). split.
+  - apply Z.div_pos; lia.
+  - apply Z.div_lt_upper_bound; [lia|]. unfold wordModulus in *. lia.
 Qed.
 
 Lemma source_mask code : U (checker_error_tag code) = tag code.
@@ -72,7 +74,9 @@ Proof.
   assert (Why : 0 <= why code < 160).
   { rewrite <- source_shift. lia. }
   split.
-  - clear - Why. unfold why in Why. lia.
+  - clear - Why. unfold why in Why.
+    pose proof (Z.div_mod (U code) 4 ltac:(lia)).
+    pose proof (Z.mod_pos_bound (U code) 4 ltac:(lia)). lia.
   - split; [exact Why|]. split; [exact Range|]. split; [exact At|].
     intro Nonzero.
     assert (Pos : reason code <> O).

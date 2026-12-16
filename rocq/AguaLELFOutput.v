@@ -58,6 +58,16 @@ Qed.
 
 Local Opaque heapBase heapSize stackPointer checkerText filePins outputExecute numericExecute.
 
+(** Keep the stack pointer symbolic during address conversion. *)
+Local Lemma output_slot (sp : nat) branch :
+  regs branch RSP = address (sp + 376) -> callSP branch = address (sp + 368).
+Proof.
+  intro Stack. unfold callSP. rewrite Stack.
+  replace (address (sp+376)) with (add (address (sp+368)) (W 8)).
+  - apply add_sub_restore.
+  - unfold address. rewrite W_add_W. apply (f_equal W). lia.
+Qed.
+
 Lemma output_image image branch out :
   ImageAt image 4194304 (dmem branch) ->
   regs branch RSP = address (stackPointer + 376) ->
@@ -65,11 +75,7 @@ Lemma output_image image branch out :
   ImageAt image 4194304 (dmem (machine out)).
 Proof.
   intros Image Stack Send.
-  assert (Slot : callSP branch = address (stackPointer + 368)).
-  { unfold callSP. rewrite Stack.
-    replace (address (stackPointer+376)) with (add (address (stackPointer+368)) (W 8)).
-    - apply add_sub_restore.
-    - unfold address. rewrite W_add_W. apply (f_equal W). lia. }
+  pose proof (output_slot stackPointer branch Stack) as Slot.
   rewrite (output_frame _ _ _ Send), Slot. apply keep_store.
   - lia.
   - rewrite Nat2Z.inj_add, stack_address. lia.
