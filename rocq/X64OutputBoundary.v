@@ -75,16 +75,26 @@ Definition expectedStatus d :=
   else if tag (regs d RDI) =? 2 then 2
   else if tag (regs d RDI) =? 1 then 1 else 3.
 
+Lemma output_frame b d after :
+  Output b d after ->
+  dmem (machine after) = store 8 (dmem d) (callSP d) (U (returnPoint b d)).
+Proof.
+  unfold Output,returnPoint.
+  destruct (accepted (regs d RDI) (regs d RSI)); [intros [_ [_ [_ [_ Mem]]]];exact Mem|].
+  destruct (X64Words.eqb (regs d RSI) (W 1)); [intros [_ [_ [_ [_ Mem]]]];exact Mem|].
+  destruct (X64Words.eqb (regs d RSI) (W 0)); intros [[_ [_ [_ [_ Mem]]]] _]; exact Mem.
+Qed.
+
 Lemma next_return b d after :
   Output b d after ->
   regs (machine after) RSP = callSP d /\
   load 8 (dmem (machine after)) (callSP d) = Some (U (returnPoint b d)).
 Proof.
   unfold Output,returnPoint.
-  destruct (accepted (regs d RDI) (regs d RSI)); [intros [_ [_ Rest]];exact Rest|].
-  destruct (X64Words.eqb (regs d RSI) (W 1)); [intros [_ [_ Rest]];exact Rest|].
-  destruct (X64Words.eqb (regs d RSI) (W 0)); intros [[_ [_ Rest]] _]; exact Rest.
+  destruct (accepted (regs d RDI) (regs d RSI)); [intros [_ [_ [SP [Read _]]]];exact (conj SP Read)|].
+  destruct (X64Words.eqb (regs d RSI) (W 1)); [intros [_ [_ [SP [Read _]]]];exact (conj SP Read)|].
+  destruct (X64Words.eqb (regs d RSI) (W 0)); intros [[_ [_ [SP [Read _]]]] _]; exact (conj SP Read).
 Qed.
 
 End X64OutputBoundary.
-Print Assumptions X64OutputBoundary.print_output X64OutputBoundary.next_return.
+Print Assumptions X64OutputBoundary.print_output X64OutputBoundary.next_return X64OutputBoundary.output_frame.

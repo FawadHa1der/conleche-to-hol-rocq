@@ -28,8 +28,10 @@ Import X64PrintGuardMemory AguaLELFVerdict.
 Module AguaLELFWholeGuard.
 Local Opaque checkerText heapBase heapSize stackPointer.
 
-Definition GuardExecution image value input pins save d :=
-  let before := prior image 4194304 value heapBase heapSize inputBase stackPointer input (framed stackPointer save d) in
+(** The concrete argument setup reaches a nested sequence of register
+    writes. The old helper used a match on the register index. Use the
+    actual machine state directly, without function extensionality. *)
+Definition GuardFrom image input pins before :=
   let initial := callState before (returnPC 4194304) in
   exists bound, forall bits, exists steps final rest after branch,
     (steps <= bound)%nat /\
@@ -65,16 +67,27 @@ Definition GuardExecution image value input pins save d :=
       (AguaLDriverPhases.phaseA input pins = AguaL.Error (AguaL.Aborted (regs (machine final) RAX)) \/
        AguaLPendingFailedReads.FailureTrace input pins (regs (machine final) RAX))).
 
-Local Lemma file_guard_status image value input pins save gap d :
+Definition GuardExecution image value input pins save d :=
+  GuardFrom image input pins
+    (prior image 4194304 value heapBase heapSize inputBase stackPointer input
+      (framed stackPointer save d)).
+
+Theorem guard_from image value input pins save gap d before :
   Z.of_nat (List.length input) <= 64110976827376 ->
   (List.length save = 48)%nat ->
   Z.of_nat (List.length gap) = 731 ->
   MainFile image checkerText pins ->
   FileAt image 1494953 (entryWindow gap) ->
-  GuardExecution image value input pins save d.
+  AguaLELFMainCall.Ready 4194304 heapBase heapSize inputBase stackPointer
+    input pins checkerText before ->
+  dmem (callState before (returnPC 4194304)) =
+    dmem (callState (prior image 4194304 value heapBase heapSize inputBase
+      stackPointer input (framed stackPointer save d)) (returnPC 4194304)) ->
+  GuardFrom image input pins before.
 Proof.
-  intros Space Saved Width Image Window.
-  cbv beta delta [GuardExecution]. intros before initial.
+  intros Space Saved Width Image Window [Step Text Apart Call] Memory.
+  cbv beta delta [GuardFrom]. intro initial.
+  fold initial in Text,Call,Memory.
   assert (Above : 2642696 + 4194304 <= Z.of_nat heapBase) by (rewrite heap_address; lia).
   assert (Top : Z.of_nat (stackPointer + 8) < wordModulus).
   { rewrite Nat2Z.inj_add, stack_address. unfold wordModulus. lia. }
@@ -83,18 +96,15 @@ Proof.
   assert (Room : (inputBase + List.length input + 24 <= stackPointer)%nat).
   { apply Nat2Z.inj_le. unfold inputBase.
     rewrite !Nat2Z.inj_add, heap_address, allocation_size, stack_address. lia. }
-  destruct (AguaLELFMainCall.prepare image checkerText pins 4194304 value
-    heapBase heapSize inputBase stackPointer input (framed stackPointer save d)
-    Image ltac:(lia) Above
-    (Nat.le_refl _) Room Top) as [Step Text Apart Call].
   destruct (loaded_guard image checkerText pins 4194304 value heapBase heapSize
     inputBase stackPointer input (framed stackPointer save d) gap Width Image Window
     ltac:(lia) Above (Nat.le_refl _) Room Top) as [Moves Separate].
   destruct (loaded_save image checkerText pins 4194304 value heapBase heapSize
     inputBase stackPointer input save d Image Saved ltac:(lia) Above
     (Nat.le_refl _) Room StackTop) as [SaveData SaveApart].
+  rewrite <- Memory in Moves, SaveData.
   assert (InitialImage : ImageAt image 4194304 (dmem initial)).
-  { exact (image_initial image checkerText 4194304 value heapBase heapSize inputBase stackPointer
+  { rewrite Memory. exact (image_initial image checkerText 4194304 value heapBase heapSize inputBase stackPointer
       input (framed stackPointer save d) (AguaLELFMainCall.binary _ _ _ Image)
       ltac:(lia) ltac:(rewrite stack_address; lia) Top). }
   pose proof (protected_triple 4194304 heapBase heapSize inputBase
@@ -181,8 +191,16 @@ Theorem whole_guard_status image value input save d :
 Proof.
   intros FileOK Space Saved.
   destruct (whole_slices image checkerText FileOK checker_extent) as [Image Window].
-  exact (file_guard_status image value input (filePins image) save (fileGap image) d
-    Space Saved (file_gap_size image) Image Window).
+  refine (guard_from image value input (filePins image) save (fileGap image) d _
+    Space Saved (file_gap_size image) Image Window _ eq_refl).
+  apply (AguaLELFMainCall.prepare image checkerText (filePins image) 4194304 value
+    heapBase heapSize inputBase stackPointer input (framed stackPointer save d) Image).
+  - lia.
+  - rewrite heap_address. lia.
+  - exact (Nat.le_refl _).
+  - apply Nat2Z.inj_le. unfold inputBase.
+    rewrite !Nat2Z.inj_add, heap_address, allocation_size, stack_address. lia.
+  - rewrite Nat2Z.inj_add, stack_address. unfold wordModulus. lia.
 Qed.
 
 End AguaLELFWholeGuard.

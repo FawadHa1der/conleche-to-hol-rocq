@@ -17,6 +17,8 @@ Import ListNotations X64Words X64 X64Memory X64MemoryFrames X64Proofs X64CallHoa
 Open Scope Z_scope.
 Open Scope list_scope.
 Unset Implicit Arguments.
+From ConLeche Require Import AguaLPhysicalLayout AguaLStackFrames AguaLGenLea.
+Import AguaLPhysicalLayout AguaLStackFrames AguaLGenLea.
 Module AguaLELFOutput.
 
 Lemma class_tag x : checker_error_tag x = W (tag x).
@@ -52,10 +54,27 @@ Qed.
 
 Local Opaque heapBase heapSize stackPointer checkerText filePins outputExecute numericExecute.
 
-Definition OutputExecution image value input save d :=
+Lemma output_image image branch out :
+  ImageAt image 4194304 (dmem branch) ->
+  regs branch RSP = address (stackPointer + 376) ->
+  Output 4194304 branch out ->
+  ImageAt image 4194304 (dmem (machine out)).
+Proof.
+  intros Image Stack Send.
+  assert (Slot : callSP branch = address (stackPointer + 368)).
+  { unfold callSP. rewrite Stack.
+    replace (address (stackPointer+376)) with (add (address (stackPointer+368)) (W 8)).
+    - apply add_sub_restore.
+    - unfold address. rewrite W_add_W. apply (f_equal W). lia. }
+  rewrite (output_frame _ _ _ Send), Slot. apply keep_store.
+  - lia.
+  - rewrite Nat2Z.inj_add, stack_address. lia.
+  - rewrite !Nat2Z.inj_add, stack_address. unfold wordModulus. lia.
+  - exact Image.
+Qed.
+
+Definition OutputFrom image input before :=
   let pins := filePins image in
-  let before := prior image 4194304 value heapBase heapSize inputBase stackPointer input
-    (framed stackPointer save d) in
   let initial := callState before (returnPC 4194304) in
   exists bound, forall bits, exists steps final rest branch n out last,
     (steps <= bound)%nat /\ (n <= 25)%nat /\
@@ -74,6 +93,8 @@ Definition OutputExecution image value input save d :=
     regs (machine branch) RDI = regs (machine final) RAX /\
     regs (machine branch) RSI = regs (machine final) RDX /\
     expectedStatus (machine branch) = exitCode (machine final) /\
+    ImageAt image 4194304 (dmem (machine branch)) /\
+    ImageAt image 4194304 (dmem (machine out)) /\
     Output 4194304 (machine branch) out /\
     regs (machine out) RSP = callSP (machine branch) /\
     load 8 (dmem (machine out)) (callSP (machine branch)) =
@@ -85,20 +106,23 @@ Definition OutputExecution image value input save d :=
         regs e RSP = add (add (regs (machine branch) RSP) (W 8)) (W 8) /\
         dmem e = dmem (machine resumed)).
 
-Theorem whole_output image value input save d :
-  GuardFile image checkerText -> FileAt image 1495731 outputText ->
-  Z.of_nat (List.length input) <= 64110976827376 ->
-  (List.length save = 48)%nat ->
-  OutputExecution image value input save d.
+Definition OutputExecution image value input save d :=
+  OutputFrom image input
+    (prior image 4194304 value heapBase heapSize inputBase stackPointer input
+      (framed stackPointer save d)).
+
+Theorem output_from_guard image input before :
+  FileAt image 1495731 outputText ->
+  GuardFrom image input (filePins image) before ->
+  OutputFrom image input before.
 Proof.
-  intros FileOK Slice Space Saved.
-  pose proof (whole_guard_status image value input save d FileOK Space Saved) as Guard.
-  unfold GuardExecution in Guard. cbv beta zeta in Guard.
-  unfold OutputExecution. cbv beta zeta.
+  intros Slice Guard.
+  unfold GuardFrom in Guard. cbv beta zeta in Guard.
+  unfold OutputFrom. cbv beta zeta.
   destruct Guard as [bound Run]. exists bound. intro bits.
   destruct (Run bits) as
     (steps & final & rest & after & branch & Limit & Check & _ & Reach & Accept & _ &
-      _ & _ & _ & _ & _ & _ & Return & _ & EvidenceOK & Status & PC & Arg1 & Arg2 &
+      SP & _ & _ & _ & _ & _ & Return & _ & EvidenceOK & Status & PC & Arg1 & Arg2 &
       Image & Slot & _).
   destruct (print_output image 4194304 branch (skip (skip rest)) PC Image Slot Slice)
     as (n & out & last & Cost & Send & Result).
@@ -107,11 +131,23 @@ Proof.
   split; [exact (drive_more _ _ _ _ _ _ _ _ _ (lift_drive _ _ _ _ Reach) Send)|].
   split; [exact Accept|]. split; [exact Return|]. split; [exact EvidenceOK|].
   split; [exact Status|]. split; [exact Arg1|]. split; [exact Arg2|].
-  split; [exact (output_status _ _ Arg1 Arg2)|]. split; [exact Result|].
+  split; [exact (output_status _ _ Arg1 Arg2)|]. split; [exact Image|].
+  split; [exact (output_image _ _ _ Image SP Result)|]. split; [exact Result|].
   destruct (next_return _ _ _ Result) as [Stack Address].
   split; [exact Stack|]. split; [exact Address|]. intros resumed target choices Library.
   rewrite <- (output_status _ _ Arg1 Arg2).
   exact (finish_output 4194304 (machine branch) out resumed target choices Result Library).
+Qed.
+
+Theorem whole_output image value input save d :
+  GuardFile image checkerText -> FileAt image 1495731 outputText ->
+  Z.of_nat (List.length input) <= 64110976827376 ->
+  (List.length save = 48)%nat ->
+  OutputExecution image value input save d.
+Proof.
+  intros FileOK Slice Space Saved.
+  exact (output_from_guard image input _ Slice
+    (whole_guard_status image value input save d FileOK Space Saved)).
 Qed.
 
 End AguaLELFOutput.

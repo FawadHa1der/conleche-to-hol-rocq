@@ -140,7 +140,8 @@ Proof.
   - unfold TaggedOutput. cbn beta iota zeta. split.
     + unfold OutputAt in Output |- *. unfold callSP in Output |- *.
       change (regs (separated b u rest) RSP) with (regs u RSP) in Output.
-      rewrite SP in Output. exact Output.
+      change (dmem (separated b u rest)) with (dmem u) in Output.
+      rewrite SP, Mem in Output. exact Output.
     + split; [exact Zero|]. split; [exact (eq_trans Arg Separator)|].
       rewrite Ptr. exact MessageOK.
 Qed.

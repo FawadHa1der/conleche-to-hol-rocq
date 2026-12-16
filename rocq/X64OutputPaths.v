@@ -82,17 +82,21 @@ Qed.
 Definition OutputAt b target ret fmt before after :=
   pc after = site b target /\ regs (machine after) RDI = site b fmt /\
   regs (machine after) RSP = callSP before /\
-  load 8 (dmem (machine after)) (callSP before) = Some (U (site b ret)).
+  load 8 (dmem (machine after)) (callSP before) = Some (U (site b ret)) /\
+  dmem (machine after) = store 8 (dmem before) (callSP before) (U (site b ret)).
 
 Lemma output_at b target ret fmt d args :
-  regs args RDI = site b fmt -> regs args RSP = regs d RSP ->
+  regs args RDI = site b fmt -> regs args RSP = regs d RSP -> dmem args = dmem d ->
   OutputAt b target ret fmt d (State (callState args (site b ret)) (site b target)).
 Proof.
-  intros Arg Stack. unfold OutputAt. cbn [machine pc]. split; [reflexivity|].
+  intros Arg Stack Mem. unfold OutputAt. cbn [machine pc]. split; [reflexivity|].
   split; [rewrite call_register by discriminate; exact Arg|].
   assert (SP : regs (callState args (site b ret)) RSP = callSP d).
   { rewrite call_stack. unfold callSP. now rewrite Stack. }
-  split; [exact SP|]. rewrite <- SP. apply call_return_word.
+  split; [exact SP|]. split.
+  - rewrite <- SP. apply call_return_word.
+  - change (store 8 (dmem args) (callSP args) (U (site b ret)) = store 8 (dmem d) (callSP d) (U (site b ret))).
+    unfold callSP. now rewrite Stack,Mem.
 Qed.
 
 Theorem accept_output b d bits :
