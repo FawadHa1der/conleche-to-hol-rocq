@@ -55,3 +55,20 @@ parts and protect the existing coqdep pins.
 The [third batch](compiled-2931-3100.json) adds 168 fresh compiles
 and two reuses. The [restore](restore-3100.log) checked all 3,100
 records through AguaLInputPhysicalReadback.
+
+The first automatically saved [batch](compiled-3101-3250.json) was
+included in the [3,250-module restore](restore-3250.log). To continue
+saving a live build, use the following command once the coqdep and
+driver files exist and previous batches have been checked.
+
+```sh
+name=agua-elf-linked-queue-v2
+python3 -B -u verification/cloud/rocq_save_batch.py \
+  "/workspace/.proof-native/$name" "verification/cloud/evidence/$name" --follow 150
+```
+
+The writer reads complete progress lines in coqdep order and checks
+the receipts before saving a new batch. It never starts Rocq or pushes
+files. It stops at the first failure or gap and can save a short final
+batch. A successful checkpoint does not imply successful compilation
+of the remaining targets. See the [99 tests](follow-tests.log).
