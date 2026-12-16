@@ -269,8 +269,9 @@ loaded the WHNF memo wrapper and equality units through row 133.
 It stopped in row 134 with unsolved goals. The failure review
 verified all 23 receipts and 3,243 inputs. The [equality trials](evidence/hol-equality-focus-v1/README.md)
 then tested 17 targets in rows 134–137. Trial D passed all 716
-events in 67.393 seconds. The structural memo and dependent knot
-proofs still need the full replay. Registration remains at row 110.
+events in 67.393 seconds. The [next extension](evidence/hol-rows-111-166-v4/README.md)
+retains those passing tactics and adds six structural memo and knot
+proofs for full replay. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
