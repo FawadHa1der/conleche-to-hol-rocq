@@ -166,7 +166,12 @@ and replaces the two FROM_BODY tactics with direct applications
 of the cache hit and store equations. The theorem quotations are
 unchanged. All 92 static tests passed and preparation reproduced
 46 sources, 288 exports, 102 declarations, four types and 26 commands.
-Combined replay and registration checking remain open.
+The [eighth run](evidence/hol-linux-knot-65-110-v8/README.md)
+passed all four memo proofs and continued through row 103.
+It stopped with unsolved goals in Source_bulk_inference_frames.
+The [isolated repair](evidence/hol-chained-frames-trials-v1/README.md)
+passed all 36 statements. Combined replay and registration checking
+remain open.
 
 [OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
 files with identical arguments, including all opens, search paths

@@ -245,7 +245,16 @@ EFFECT_TAIL = {
     'Source_indexed_literal_guards': [(7, 35)],
     'Source_cached_inference_body': [(13, 84), (120, 122)],
 }
+FRAME_TAIL = {
+    'Level_compare': [(168, 170)],
+    'Source_syntax': [(38, 81), (106, 108), (116, 118), (146, 148)],
+    'Source_frame': [(22, 35), (46, 52)],
+    'Source_abstract_range': [(5, 39)],
+    'Source_bulk_instantiation': [(66, 73)],
+    'Source_bulk_inference_frames': [(35, 65)],
+}
 CASES = {
+    'frames': [INST_TYPES, INST, FRAME_TAIL],
     'effects': [reads.STATE, reads.INVARIANT, EFFECTS, EFFECT_TAIL],
     'indexed': [SPLIT, INDEXED],
     'split': [SPLIT],
@@ -264,6 +273,9 @@ CASES = {
     'binder': [reads.STATE, reads.INVARIANT, INST, KNOT, BINDERS, CHAINED],
 }
 TARGETS = {
+    'frames': ['SOURCE_BULK_PI_STEP', 'SOURCE_ABSTRACT_RANGE_SCOPED',
+               'SOURCE_ABSTRACT_RANGE_BOUND', 'SOURCE_ABSTRACT_RANGE_LEAVES',
+               'SOURCE_BULK_LEAF_CLOSE_FRAME'],
     'effects': ['SOURCE_CACHED_SPINE_EMPTY', 'SOURCE_CACHED_LAMS_EXHAUSTED',
                 'SOURCE_CACHED_PIS_EXHAUSTED', 'SOURCE_CACHED_PIS_OUT_STATE',
                 'SOURCE_CACHED_LAMS_OUT_STATE', 'SOURCE_CACHED_READ_UPDATES_RESIDUE',
@@ -354,6 +366,7 @@ REVISED = {
     'Source_fuel_run_composition': 1,
     'Source_cached_memo_wrappers': 2,
     'Source_cached_inference_loops': 1,
+    'Source_bulk_inference_frames': 2,
 }
 
 
