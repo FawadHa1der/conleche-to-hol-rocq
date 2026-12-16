@@ -26,3 +26,13 @@ the exact arity proof. Thirteen dependent targets were blocked. Search
 in SOURCE_BETA_PEEL_TERM_FRAME hit the wall time limit. The
 [trial archive](trial-core-b.tar.gz) includes the replacement and its
 source generator. The earlier registry and completion flags stand.
+
+The [third run](core-c.log) retains the selected simulation and
+passes the prepared simulation, exact arity and application join.
+The [review](review-c.json) verifies the new 1,716 inputs, 689 completed
+events, two failures and three blocked targets. The active iota
+simulation failed when introducing an existential witness, and the
+spine expansion generated an unexpected number of subgoals. The
+unguarded application search hit the 120-second limit before the
+new beta frame proof could run. See the [trial archive](trial-core-c.tar.gz).
+No change to the registered prefix or completion status.
