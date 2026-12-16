@@ -73,8 +73,16 @@ Proof.
       rewrite !address_value in Eq by lia. lia.
 Qed.
 
+(** Only the six push slots can change. This preserves code,
+    the option literal, the caller's argument vector and the next
+    CALL slot under their bytewise disjointness conditions. *)
+Definition Outside sp (q : word) :=
+  forall n, (sp+336 <= n < sp+384)%nat -> q <> address n.
+Definition Retained sp (old new : memory) :=
+  forall q, Outside sp q -> new q = old q.
+
 Record Frame (sp : nat) (rs : registers) (target : word) (d : data)
-    (p : word) (code : list byte) (k : nat) (xs : list byte) : Prop := {
+    (p : word) (code : list byte) (k : nat) (xs : list byte) (old : memory) : Prop := {
   source_regs : forall r, r <> RSP -> regs d r = rs r;
   stack_head : regs d RSP = address k;
   stack_end : (k + List.length xs = sp + 384)%nat;
@@ -82,23 +90,24 @@ Record Frame (sp : nat) (rs : registers) (target : word) (d : data)
   caller_word : Incoming sp (dmem d) target;
   writable : Saves (dmem d) sp;
   instructions : BytesAt (dmem d) p code;
-  below : forall i, (i < List.length code)%nat -> U (offset p i) < Z.of_nat sp
+  below : forall i, (i < List.length code)%nat -> U (offset p i) < Z.of_nat sp;
+  unchanged : Retained sp old (dmem d)
 }.
 
 Local Opaque offset.
 Local Transparent numericExecute choose.
-Lemma push_step sp rs target d p op tail k xs r bits :
+Lemma push_step sp rs target d p op tail k xs r bits old :
   Z.of_nat (sp+392) < wordModulus -> (sp+336 <= k)%nat ->
-  Frame sp rs target d p (op ++ tail) (k+8)%nat xs ->
+  Frame sp rs target d p (op ++ tail) (k+8)%nat xs old ->
   r <> RSP -> (List.length op <= 15)%nat ->
   (forall suffix, numericDecode p (op ++ suffix) =
     Some (Push (RM (Reg r)),List.length op)) ->
   exists next,
     choose (numericExecute (State d p)) bits =
       Some (State next (offset p (List.length op)),bits) /\
-    Frame sp rs target next (offset p (List.length op)) tail k (savedWord (rs r) ++ xs).
+    Frame sp rs target next (offset p (List.length op)) tail k (savedWord (rs r) ++ xs) old.
 Proof.
-  intros Fit Low [Regs Head Size Live Word Owned Code Below] Other Width Decode.
+  intros Fit Low [Regs Head Size Live Word Owned Code Below Keep] Other Width Decode.
   destruct (bytes_split _ _ _ _ Code) as [Op More].
   destruct (current_prefix 15 _ _ _ Op Width) as [suffix Window].
   assert (Readable : exists x, load 8 (dmem d) (address k) = Some x).
@@ -124,6 +133,8 @@ Proof.
       specialize (Below (List.length op+i)%nat ltac:(rewrite List.app_length; lia)).
       rewrite Eq, address_value in Below by lia. lia.
     + intros i I. rewrite offset_add. apply Below. rewrite List.app_length. lia.
+    + intros q Disjoint. rewrite store_word_frame; [exact (Keep q Disjoint)|].
+      intros i I. rewrite address_offset. apply Disjoint. lia.
 Qed.
 
 Definition reserved d :=
@@ -167,39 +178,40 @@ Theorem run bias sp target d bits :
     regs after RSP = address (sp+8) /\
     (forall r, r <> RSP -> regs after r = regs d r) /\
     BytesAt (dmem after) (address (sp+336)) (savedWords (regs d)) /\
-    Incoming sp (dmem after) target.
+    Incoming sp (dmem after) target /\
+    Retained sp (dmem d) (dmem after).
 Proof.
   intros Low Image Top SP Word Room Code.
-  assert (S0 : Frame sp (regs d) target d (mainPC bias) prologue (sp+384)%nat []).
+  assert (S0 : Frame sp (regs d) target d (mainPC bias) prologue (sp+384)%nat [] (dmem d)).
   { constructor; [intros; reflexivity|exact SP|rewrite Nat.add_0_r; reflexivity|
       intros [|i] b At; discriminate|exact Word|exact Room|exact Code|
-      exact (below_stack bias sp Low Image Top)]. }
+      exact (below_stack bias sp Low Image Top)|intros; reflexivity]. }
   unfold prologue in S0.
   replace (sp+384)%nat with (sp+376+8)%nat in S0 by lia.
-  destruct (push_step sp (regs d) target _ _ pushBP _ (sp+376)%nat _ RBP bits
+  destruct (push_step sp (regs d) target _ _ pushBP _ (sp+376)%nat _ RBP bits (dmem d)
     Top ltac:(lia) S0 ltac:(discriminate) ltac:(cbn [pushBP List.length]; lia)
     ltac:(intro; reflexivity)) as (d1 & P1 & S1).
   replace (sp+376)%nat with (sp+368+8)%nat in S1 by lia.
-  destruct (push_step sp (regs d) target _ _ push15 _ (sp+368)%nat _ R15 bits
+  destruct (push_step sp (regs d) target _ _ push15 _ (sp+368)%nat _ R15 bits (dmem d)
     Top ltac:(lia) S1 ltac:(discriminate) ltac:(cbn [push15 List.length]; lia)
     ltac:(intro; reflexivity)) as (d2 & P2 & S2).
   replace (sp+368)%nat with (sp+360+8)%nat in S2 by lia.
-  destruct (push_step sp (regs d) target _ _ push14 _ (sp+360)%nat _ R14 bits
+  destruct (push_step sp (regs d) target _ _ push14 _ (sp+360)%nat _ R14 bits (dmem d)
     Top ltac:(lia) S2 ltac:(discriminate) ltac:(cbn [push14 List.length]; lia)
     ltac:(intro; reflexivity)) as (d3 & P3 & S3).
   replace (sp+360)%nat with (sp+352+8)%nat in S3 by lia.
-  destruct (push_step sp (regs d) target _ _ push13 _ (sp+352)%nat _ R13 bits
+  destruct (push_step sp (regs d) target _ _ push13 _ (sp+352)%nat _ R13 bits (dmem d)
     Top ltac:(lia) S3 ltac:(discriminate) ltac:(cbn [push13 List.length]; lia)
     ltac:(intro; reflexivity)) as (d4 & P4 & S4).
   replace (sp+352)%nat with (sp+344+8)%nat in S4 by lia.
-  destruct (push_step sp (regs d) target _ _ push12 _ (sp+344)%nat _ R12 bits
+  destruct (push_step sp (regs d) target _ _ push12 _ (sp+344)%nat _ R12 bits (dmem d)
     Top ltac:(lia) S4 ltac:(discriminate) ltac:(cbn [push12 List.length]; lia)
     ltac:(intro; reflexivity)) as (d5 & P5 & S5).
   replace (sp+344)%nat with (sp+336+8)%nat in S5 by lia.
-  destruct (push_step sp (regs d) target _ _ pushBX _ (sp+336)%nat _ RBX bits
+  destruct (push_step sp (regs d) target _ _ pushBX _ (sp+336)%nat _ RBX bits (dmem d)
     Top ltac:(lia) S5 ltac:(discriminate) ltac:(cbn [pushBX List.length]; lia)
     ltac:(intro; reflexivity)) as (d6 & P6 & S6).
-  destruct S6 as [Same Head _ Slots Caller _ Tail _].
+  destruct S6 as [Same Head _ Slots Caller _ Tail _ Keep].
   pose proof (reserve_step _ _ bits Tail) as Last.
   assert (Dest : offset (mainPC bias) 17 = setupPC bias).
   { unfold offset,mainPC,setupPC. rewrite U_W,W_add_mod. apply (f_equal W).
@@ -212,7 +224,7 @@ Proof.
   - split; [exact (reserve_stack d6 sp Head)|]. split.
     + intros r Other. unfold reserved. cbn [regs setFlags setReg].
       rewrite putReg_other by exact Other. exact (Same r Other).
-    + exact (conj Slots Caller).
+    + exact (conj Slots (conj Caller Keep)).
 Qed.
 
 End X64MainPrologue.

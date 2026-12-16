@@ -91,14 +91,15 @@ Definition AtSetup d target after :=
   BytesAt (dmem after) (address (stackPointer+336)) (savedWords (regs d)) /\
   Incoming stackPointer (dmem after) target.
 
-Theorem enter f value d target :
+Theorem enter_frame f value d target :
   FileAt f 1494160 prologue ->
   regs d RSP = address (stackPointer+384) ->
   Incoming stackPointer (dmem d) target -> Saves (dmem d) stackPointer ->
   forall bits, exists after,
     drive pltExecute 7 (atMain f value d) bits =
       Some (State after (setupPC 4194304),bits) /\
-    AtSetup d target after.
+    AtSetup d target after /\
+    Retained stackPointer (install (linked (octet f)) 4194304 value (dmem d)) (dmem after).
 Proof.
   intros Slice Head Word Rooms bits.
   set (img := linked (octet f)).
@@ -122,9 +123,23 @@ Proof.
   pose proof (installed_prologue img checkerText 4194304 value (dmem d)
     Image (linked_prologue f Slice) ltac:(lia) ltac:(unfold wordModulus; lia)) as Code.
   destruct (X64MainPrologue.run 4194304 stackPointer target first bits
-    ltac:(lia) Above Top Head Ret Free Code) as (after & Steps & Facts).
-  exists after. split; [|exact Facts].
+    ltac:(lia) Above Top Head Ret Free Code) as (after & Steps & SP & Regs & Saved & Caller & Keep).
+  exists after. split; [|exact (conj (conj SP (conj Regs (conj Saved Caller))) Keep)].
   exact (lift_caller _ _ _ _ (lift_output _ _ _ _ (lift_drive _ _ _ _ Steps))).
+Qed.
+
+Theorem enter f value d target :
+  FileAt f 1494160 prologue ->
+  regs d RSP = address (stackPointer+384) ->
+  Incoming stackPointer (dmem d) target -> Saves (dmem d) stackPointer ->
+  forall bits, exists after,
+    drive pltExecute 7 (atMain f value d) bits =
+      Some (State after (setupPC 4194304),bits) /\
+    AtSetup d target after.
+Proof.
+  intros Slice Head Word Rooms bits.
+  destruct (enter_frame f value d target Slice Head Word Rooms bits) as (after & Steps & Facts & _).
+  exists after. exact (conj Steps Facts).
 Qed.
 
 End AguaLELFMainPrologue.
