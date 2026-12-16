@@ -25,6 +25,16 @@ Definition shifted d (bits : Bits) :=
   let v := W (Z.shiftr x 2) in
   setReg (setFlags d (fromResult v (Z.testbit x 1) (bits 0%nat) (bits 1%nat))) RCX v.
 
+(** Do not unfold the 64 nested pairs in a word while converting
+    the register result. Reduce just its low 32 bits. *)
+Local Opaque W U.
+Local Lemma rounded v :
+  U (W (v mod 4294967296)) mod 4294967296 = v mod 4294967296.
+Proof.
+  rewrite U_W, Z.mod_mod_divide by (exists 4294967296; reflexivity).
+  apply Z.mod_mod. lia.
+Qed.
+
 Lemma copy_step b d bits : Loaded (dmem d) b ->
   Step b 1499896 d bits 1499898 (copy32 d) bits.
 Proof.
@@ -33,13 +43,8 @@ Proof.
   - cbn [copyCode List.length]. lia.
   - intro. reflexivity.
   - intro. cbn [interp readRM]. rewrite writeReg32_zero_extends.
-    change (Some (State (setReg d RAX (W (lo32 (U (W (lo32 (U (regs d RDI))))))))
-      (site b 1499898),bits) = Some (State (copy32 d) (site b 1499898),bits)).
-    unfold lo32. rewrite U_W.
-    rewrite (Z.mod_small (_ mod 4294967296) wordModulus).
-    + rewrite Z.mod_mod by lia. reflexivity.
-    + pose proof (Z.mod_pos_bound (U (regs d RDI)) 4294967296 ltac:(lia)).
-      unfold wordModulus. lia.
+    change (2 ^ (8 * Z.of_nat 4)) with 4294967296.
+    rewrite rounded. reflexivity.
 Qed.
 
 Lemma mask_step b d bits : Loaded (dmem d) b ->
@@ -67,19 +72,16 @@ Qed.
 
 Lemma mask_value d bits : regs (masked (copy32 d) bits) RAX = W (tag (regs d RDI)).
 Proof.
-  change (W (Z.land (lo32 (U (W (lo32 (U (regs d RDI)))))) (Z.ones 2)) =
-          W (U (regs d RDI) mod 4)).
-  unfold lo32. rewrite U_W, Z.land_ones by lia.
-  rewrite (Z.mod_small (_ mod 4294967296) wordModulus).
-  - rewrite Z.mod_mod by lia.
-    change (2^2) with 4. rewrite Z.mod_mod_divide by (exists 1073741824; reflexivity). reflexivity.
-  - pose proof (Z.mod_pos_bound (U (regs d RDI)) 4294967296 ltac:(lia)).
-    unfold wordModulus. lia.
+  unfold masked,narrowResult,copy32,tag. cbn [regs setReg].
+  rewrite !putReg_same. unfold lo32. rewrite rounded.
+  change (3 mod 4294967296) with (Z.ones 2).
+  rewrite Z.land_ones by lia. change (2^2) with 4.
+  apply (f_equal W). apply Z.mod_mod_divide. exists 1073741824. reflexivity.
 Qed.
 
 Lemma shift_value d bits : U (regs (shifted d bits) RCX) = why (regs d RCX).
 Proof.
-  change (U (W (Z.shiftr (U (regs d RCX)) 2)) = why (regs d RCX)).
+  unfold shifted. cbn [regs setReg]. rewrite putReg_same.
   rewrite Z.shiftr_div_pow2 by lia. unfold why. rewrite U_W, Z.mod_small; [reflexivity|].
   change (0 <= U (regs d RCX) / 4 < wordModulus).
   pose proof (U_range (regs d RCX)). unfold wordModulus in *. lia.
@@ -93,12 +95,12 @@ Lemma above x :
   test CA (subFlags x (W 639) (sub x (W 639))) = (639 <? U x).
 Proof.
   cbn [test]. rewrite sub_carry_unsigned, sub_zero_equal.
-  change (negb (U x <? 639) && negb (U x =? 639) = (639 <? U x)).
+  rewrite U_W, (Z.mod_small 639 wordModulus) by (unfold wordModulus; lia).
   apply Bool.eq_true_iff_eq.
   rewrite Bool.andb_true_iff, !Bool.negb_true_iff, Z.ltb_ge, Z.eqb_neq, Z.ltb_lt. lia.
 Qed.
 
-Local Opaque U W sub add numericExecute outputExecute choose.
+Local Opaque sub add numericExecute outputExecute choose.
 Theorem index_run b d bits :
   Loaded (dmem d) b ->
   drive outputExecute 6 (State d (site b 1499896)) bits =

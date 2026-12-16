@@ -31,7 +31,7 @@ Lemma read_table f m b i :
   exists raw, load 4 m (tableEntry b i) = Some raw.
 Proof.
   intros Image Range. apply load_owned. intros j J.
-  unfold tableEntry. rewrite (advance b _ _ _ eq_refl).
+  unfold tableEntry. rewrite (advance b (1454308+4*i) j _ eq_refl).
   exists (X64ELFMapping.octet f (1454308+4*i+Z.of_nat j)).
   apply Image. unfold Offsets. lia.
 Qed.
