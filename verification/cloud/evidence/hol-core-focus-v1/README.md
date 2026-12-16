@@ -1,0 +1,17 @@
+# Cached iota selection through the core spine
+
+The [diagnostic](diagnose_core.py) selects 24 original propositions from
+rows 123 through 126. It replays 224 prerequisite proofs and checks a
+701-event sequence. Independent failure handlers still require exact
+statements and completed predecessors. All [seven preparation tests](tests.log)
+passed. Use the [frozen extension](hol_knot_extension.py.gz) when checking
+the original replay inputs.
+
+The [first run](core-a.log) compiled the ML and passed the first two
+row 123 targets. It reached the 120-second limit during the automated
+search at line 66 of SOURCE_CACHED_IOTA_SELECTED_SIMULATION. The
+[review](review.json) checked both receipts, the 1,712 inputs,
+671 successful events and the final unfinished attempt. The
+[archive](trial-core-a.tar.gz) includes the generated sources, receipts,
+driver and tests. The registered prefix remains at row 110.
+`full_port_complete=false`.
