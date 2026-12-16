@@ -97,7 +97,7 @@ Proof.
   assert (OpenStart : Opened x (heap initial)) by (rewrite Start; exact Current).
   pose proof (counted _ _ _ _ _ _ OpenStart Table) as Before.
   pose proof (Rule _ _ _ eq_refl Table _ _ Before Copy) as Kept.
-  exact (close x original k _ _ _ Old Off Kept Drop).
+  exact (close x original k (setLocs copied [5%nat] copies) _ _ Old Off Kept Drop).
 Qed.
 
 Definition Deferred x fuel i v next nt g m :=
@@ -132,7 +132,7 @@ Proof.
   assert (Sent : Opened x (heap pushed)).
   { rewrite Payload. exact (queued _ _ _ _ _ Seen). }
   pose proof (Next _ _ _ Promote Push _ _ Sent Copy) as Kept.
-  rewrite Final. exact (close x original k _ _ _ Old Off Kept Drop).
+  rewrite Final. exact (close x original k (setLocs copied [7%nat] copies) _ _ Old Off Kept Drop).
 Qed.
 
 End AguaLPendingGraphPromote.

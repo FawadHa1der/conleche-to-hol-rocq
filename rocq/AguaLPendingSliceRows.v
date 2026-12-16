@@ -73,13 +73,45 @@ Proof.
     (add (countAddress (layout g)) (W 0)) (constructor_schema_wf (family f)) T),C in Live.
   split; [exact Live|].
   assert (D : tierA (recordArray (layout g)) (W 0) <> tierA (recordArray (layout f)) u).
-  { destruct Tier as [Zero|One];subst u;destruct f,g;try discriminate;
-      destruct Different as [Bad|Bad];first [discriminate Bad | exfalso;apply Bad;reflexivity]. }
+  { intro Same. destruct Different as [High|Apart].
+    - subst u. apply (f_equal AguaL.hi) in Same. change (false = true) in Same. discriminate Same.
+    - apply (f_equal arr) in Same.
+      change (recordArray (layout g) = recordArray (layout f)) in Same.
+      apply Apart. destruct f,g;first [reflexivity | discriminate Same]. }
+  assert (Slot : tierA (recordArray (layout g)) (W 0) <> tierA (slotArray (layout f)) u).
+  { intro Same. apply (f_equal arr) in Same.
+    change (recordArray (layout g) = slotArray (layout f)) in Same.
+    destruct f,g;discriminate Same. }
+  assert (Ctl : tierA (recordArray (layout g)) (W 0) <> tier0 1).
+  { intro Same. apply (f_equal arr) in Same.
+    change (recordArray (layout g) = 1%nat) in Same. destruct g;discriminate Same. }
   unfold field,readWord in Start,Size.
-  rewrite append_array_frame in Start,Size by
-    (first [exact D | destruct f,g;discriminate]).
+  rewrite (append_array_frame (layout f) m u vs j (count (layout f) m u) hash _ D Slot Ctl) in Start,Size.
   exact (conj Start Size).
 Qed.
+Lemma upper i c (flag : bool) :
+  U c < 67108864 -> U i < U (if flag then add c (W 1) else c) -> U i <= U c.
+Proof.
+  intros Cap Live. destruct flag; cbn [andb] in Live; [|lia].
+  rewrite add_unsigned in Live. change (U (W 1)) with 1 in Live.
+  rewrite Z.mod_small in Live by (pose proof (U_range c); unfold wordModulus;lia).
+  lia.
+Qed.
+Lemma active m f vs j hash i :
+  U (count (layout f) m (W 0)) < 67108864 ->
+  U i < U (count (layout f)
+    (appendRecord (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash) (W 0)) ->
+  U i <= U (count (layout f) m (W 0)).
+Proof.
+  intros Cap Live. unfold count at 1 in Live.
+  rewrite (append_control (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash
+    (add (countAddress (layout f)) (W 0)) (constructor_schema_wf (family f)) eq_refl),
+    X64Words.eqb_refl in Live.
+  exact (upper i (count (layout f) m (W 0)) (bound (add (countAddress (layout f)) (W 0)) (words m (tier0 1))) Cap Live).
+Qed.
+Lemma older i c : U c < 67108864 -> U i <= U c -> U i <> U c ->
+  U c < 1073741824 /\ U i < 1073741824 /\ U i < U c /\ i <> c.
+Proof. intros Cap Upper Different. repeat split;first [lia|congruence]. Qed.
 Lemma append m f u vs j hash :
   (u = W 0 \/ u = W 1) -> PushRoom (layout f) m u ->
   Z.of_nat (List.length vs) = U (recordWidth (layout f)) ->
@@ -94,19 +126,7 @@ Proof.
   2: exact (Before _ _ _ _ (kept m f _ vs j hash g i o n (or_introl eq_refl) (or_intror Other) Row)).
   subst g. destruct Row as [Live [Start Size]].
   assert (Cap : U (count (layout f) m (W 0)) < 67108864) by (destruct f;exact (proj1 Room)).
-  assert (Upper : U i <= U (count (layout f) m (W 0))).
-  { unfold count at 1 in Live.
-    rewrite (append_control (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash
-      (add (countAddress (layout f)) (W 0)) (constructor_schema_wf (family f)) eq_refl),
-      X64Words.eqb_refl in Live.
-    cbn [andb] in Live.
-    destruct (bound (add (countAddress (layout f)) (W 0)) (words m (tier0 1))) eqn:Bound;
-      try rewrite Bound in Live.
-    - rewrite add_unsigned in Live. change (U (W 1)) with 1 in Live.
-      rewrite Z.mod_small in Live by
-        (pose proof (U_range (count (layout f) m (W 0))); unfold wordModulus;lia).
-      lia.
-    - change (U i < U (count (layout f) m (W 0))) in Live. lia. }
+  pose proof (active m f vs j hash i Cap Live) as Upper.
   assert (StartBound : U (startCol f) < U (recordWidth (layout f))) by (destruct f;reflexivity).
   assert (SizeBound : U (sizeCol f) < U (recordWidth (layout f))) by (destruct f;reflexivity).
   destruct (Z.eq_dec (U i) (U (count (layout f) m (W 0)))) as [Same|Other].
@@ -116,20 +136,21 @@ Proof.
     rewrite (append_complete_field (layout f) m (W 0) vs j hash _ (constructor_schema_wf (family f)) Room
       SizeBound Len) in Size.
     rewrite <- Start, <- Size. exact (Fresh eq_refl).
-  - assert (Old : forall col, U col < U (recordWidth (layout f)) ->
+  - destruct (older _ _ Cap Upper Other) as (CapC & CapI & Less & Apart).
+    assert (Old : forall col, U col < U (recordWidth (layout f)) ->
         field (layout f) (appendRecord (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash)
           (W 0) i col = field (layout f) m (W 0) i col).
     { intros col Small. apply append_field_old.
       - exact (constructor_schema_wf (family f)).
       - reflexivity.
       - reflexivity.
-      - lia.
-      - lia.
+      - exact CapC.
+      - exact CapI.
       - exact Small.
-      - lia.
-      - right;congruence. }
+      - rewrite Len. apply Z.le_refl.
+      - right;exact Apart. }
     rewrite (Old _ StartBound) in Start. rewrite (Old _ SizeBound) in Size.
-    apply Before. split; [lia|exact (conj Start Size)].
+    exact (Before f i o n (conj Less (conj Start Size))).
 Qed.
 End Provenance.
 End AguaLPendingSliceRows.

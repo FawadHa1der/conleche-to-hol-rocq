@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path('/workspace/.proof-native/hol-batch-next')
 CLOUD = HERE.parents[1]
-CASES = {"major-119-a":"command_failed","major-119-b":"command_failed"}
+CASES = {"major-119-a":"command_failed","major-119-b":"command_failed","major-119-c":"command_passed_not_proof_accepted"}
 
 
 def read(path):

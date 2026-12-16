@@ -143,8 +143,8 @@ passed all 17 proofs in rows 115 and 116 in isolation. The
 [projection diagnostic](evidence/hol-structural-focus-v1/README.md) also
 passed all six proofs in row 118. The [next diagnostic](evidence/hol-post-116-focus-v1/README.md)
 passed all four row 117 and six row 118 exports, then stopped at the row 119
-tower definition. Six reversible lexer repairs await a live replay.
-Registration remains at row 110.
+tower definition. The [batched diagnosis](evidence/hol-major-focus-v1/README.md)
+passed all nine row 119 exports on the third trial. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts

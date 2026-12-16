@@ -64,7 +64,8 @@ Proof.
   - intros address Before. rewrite pool_read_control.
     exact (pool_prefix_from_tier _ _ _ (pool_ok_top _ OK) Frame Old address Before).
   - unfold poolTop at 1. apply read_word_here. unfold bound.
-    rewrite zero_unsigned,(growth_sizes _ _ _ Frame). apply Z.ltb_lt. exact (proj1 OK).
+    rewrite (U_W 0),(growth_sizes _ _ _ Frame). change (0 mod wordModulus) with 0.
+    apply Z.ltb_lt. exact (proj1 OK).
 Qed.
 
 Theorem put x k s start count vs t :
@@ -85,9 +86,9 @@ Theorem literal x m value :
   bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m)))) = true ->
   Current x (set64 (poolStore m (poolTop m) value) (tier0 1) (W 0) (add (poolTop m) (W 1))).
 Proof.
-  intros Live Room. apply Z.ltb_lt in Room.
+  intros Live Room. unfold bound in Room. apply Z.ltb_lt in Room.
   apply (finish _ _ _ _ Live).
-  - unfold PoolRoom. rewrite U_W. change (1 mod wordModulus) with 1. lia.
+  - unfold PoolRoom. rewrite (U_W 1). change (1 mod wordModulus) with 1. lia.
   - apply written. apply Z.le_refl.
 Qed.
 

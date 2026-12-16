@@ -121,7 +121,7 @@ Lemma impossible x s test :
   Current x (heap s) -> evalC test s = Ok true -> scratch test = true -> False.
 Proof.
   intros [_ (y & [NL _] & Off & _)] Test Kind.
-  rewrite (test_shape _ Kind) in Test. cbn [evalC evalE] in Test.
+  rewrite (test_shape _ Kind) in Test. cbn [evalC evalE bind] in Test.
   destruct (ld64 (heap s) (tier0 1) (W 1)) as [v|err] eqn:Read;
     cbn [bind evalCmp] in Test; [|discriminate].
   pose proof (proj1 (level_stores_observed _ _ (invariant_levels _ _ _ NL))) as Flag.
@@ -148,7 +148,8 @@ Proof.
     split; [|split; [|split]].
     all: intro u; apply (hoist_frame_arrays _ _ F);
       [cbn [arr tierA]; lia|intro Same; apply (f_equal arr) in Same; discriminate].
-  - apply (hoist_frame_low _ _ F). reflexivity.
+  - unfold poolTop. apply (hoist_frame_low _ _ F).
+    rewrite (U_W 0). change (0 mod wordModulus) with 0. lia.
   - unfold poolSavedTop,readWord. rewrite (hoist_frame_arrays _ _ F (tier0 62));
       [reflexivity|cbn [arr tier0];lia|discriminate].
 Qed.
@@ -156,12 +157,12 @@ Qed.
 Lemma column x m a u i v :
   (42 <= a <= 46)%nat -> Current x m -> Current x (set32 m (tierA a u) i v).
 Proof.
-  intro Bounds. refine (stable x m (set32 m (tierA a u) i v) _ _ _).
+  intro Bounds.
   assert (Other : forall b, ((arr b < 42)%nat \/ (46 < arr b)%nat) ->
     words (set32 m (tierA a u) i v) b = words m b).
   { intros b Outside. unfold set32. apply words_set64_other.
     intro Same. subst b. cbn [arr tierA] in Outside. lia. }
-  apply (stable x m (set32 m (tierA a u) i v)).
+  refine (stable x m (set32 m (tierA a u) i v) _ _ _).
   - split.
     + intro c. constructor.
       * unfold set32. apply size_set64.

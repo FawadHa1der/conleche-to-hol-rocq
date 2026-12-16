@@ -49,9 +49,11 @@ Proof.
     as [row|err]; reduce_body Body; [|discriminate].
   all: destruct (ld64 (heap s) (tier0 200) row) as [key|err]; reduce_body Body; [|discriminate].
   all: destruct (X64Words.eqb key (locals s 2%nat)); reduce_body Body.
-  1,3: destruct (bound (add (locals s 3%nat) (locals s 6%nat)) (words (heap s) (tier0 200)));
-    reduce_body Body; [|discriminate].
-  1,2: rewrite exec_zero in Body; discriminate.
+  all: try match type of Body with
+  | context[bound ?i ?w] =>
+      destruct (bound i w); reduce_body Body; [|discriminate]
+  end.
+  all: try solve [rewrite exec_zero in Body; discriminate].
   all: rewrite exec_unroll in Body; apply Z.ltb_lt in Inside.
   all: pose proof (U_range (locals s 1%nat)).
   all: match type of Body with

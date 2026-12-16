@@ -31,3 +31,12 @@ The [second trial](major-119-b.log) corrected the substitution direction
 in the third export and passed seven out of nine. Export 7 exceeded the
 proof search depth and export 9 was blocked. The two receipts and target
 event sequence are preserved with the trial.
+
+The [third trial](major-119-c.log) passed all **nine** selected row
+119 exports using explicit typed-call and fuel-bind witnesses. The
+review matched all 526 events and the end marker. It checked 1,713
+distinct files across the three attempts, including all 1,653 inputs
+of each execution. The successful attempt took 27.807 seconds. The
+[archive](trial-major-119-c.tar.gz) preserves the candidate, generated
+modules, command logs, receipts and exact prerequisite selection.
+No full extension replay or registration follows from this diagnostic.

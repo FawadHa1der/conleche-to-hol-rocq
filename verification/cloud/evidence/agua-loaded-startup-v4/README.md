@@ -13,3 +13,11 @@ The compiler verifies every original receipt and transitive input as
 before. A second preliminary forecast pass was omitted on this retry.
 The delta uses the [request plan](../agua-elf-request-rows-v1/plan.json).
 No kernel or correspondence acceptance is implied.
+
+The [buffered review](buffered.log) verifies the two grouped compiler
+queries and their closed assumption reports. This covers the earlier
+serial path with the byte-addressed model, before page rounding. Both
+groups still need recursive checking. The [archive review](verify.json)
+covers 3,635 reuses and 67 fresh compiles. Five source errors blocked
+32 dependent modules, and SliceRows hit the 300-second limit. The
+[retry](../agua-loaded-startup-v5/README.md) addresses all six.

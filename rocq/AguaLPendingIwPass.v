@@ -68,7 +68,7 @@ Proof.
   destruct (allocated _ _ _ _ _ Alloc) as (_ & Base & Small & _).
   assert (Nineteen : U (W (Z.of_nat 19)) = 19) by (rewrite U_W; reflexivity).
   change (top m + U (W (Z.of_nat 19)) < wordModulus) in Small. rewrite Nineteen in Small.
-  assert (Room : U (hd (W 0) ptr) + Z.of_nat 19 < wordModulus) by (cbn; lia).
+  assert (Room : U (hd (W 0) ptr) + Z.of_nat 19 < wordModulus) by (rewrite Base; exact Small).
   destruct (bound (hd (W 0) ptr) (words next (tier0 200)));
     reduce_body Body; [|discriminate].
   assert (Indices : Forall (fun i => (i < 19)%nat) (seq 1 18)).
