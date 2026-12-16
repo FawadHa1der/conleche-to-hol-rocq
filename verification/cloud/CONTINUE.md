@@ -252,7 +252,9 @@ passed the first seven row 127 exports. The structural memo wrapper
 still requires complete replay. The [batched diagnostic](evidence/hol-batched-focus-v1/README.md)
 shares 191 prerequisites across 40 targets in rows 128–133. Trial E
 ran to the end of the selection with 27 focused successes, six failures
-and seven blocked targets. Registration remains at row 110.
+and seven blocked targets. Trial G passed all 40 and all 687 events
+in 64.790 seconds. Full replay remains necessary. Registration remains
+at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts

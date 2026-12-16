@@ -13,7 +13,9 @@ CASES = {
     "joint-b": "compile_failed",
     "joint-c": "resource_stopped",
     "joint-d": "resource_stopped",
-    "joint-e": "command_failed"
+    "joint-e": "command_failed",
+    "joint-f": "resource_stopped",
+    "joint-g": "command_passed_not_proof_accepted"
 }
 
 

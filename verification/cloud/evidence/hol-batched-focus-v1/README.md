@@ -89,3 +89,28 @@ as above.
   --candidates "$root/hol-batch-eta-e" \
   --candidates "$root/hol-beyond-110/structural133/candidate"
 ```
+
+## Trials F and G
+
+[Trial F](joint-f.log) passed the delta, loop, eta and structural frame
+repairs before timing out at the next structural simulation. Its
+[review](review-joint-f.json) checked 682 successful events and no failed
+or blocked proofs. The remaining five targets had no completed result.
+
+[Trial G](joint-g.log) passed all 40 selected proofs and 191 prerequisite
+proofs in one process. The [review](review-joint-g.json) checked both
+commands, 1,732 runtime inputs and all 687 ordered events through
+`B113_END`. The runtime took 64.790 seconds. Both trial archives were
+compared with their builds. The [passing trial](trial-joint-g.tar.gz)
+used these candidate paths with the same selection as Trial E.
+
+```sh
+  --candidates "$root/hol-joint-e" \
+  --candidates "$root/hol-batch-delta-f" \
+  --candidates "$root/hol-batch-loops-e" \
+  --candidates "$root/hol-batch-eta-f" \
+  --candidates "$root/hol-structural-g"
+```
+
+Full replay, dependency checks and registration are separate requirements.
+`full_port_complete=false`.
