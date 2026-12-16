@@ -248,8 +248,8 @@ For the [next HOL range](hol_knot_extension.py), the reviewed prefix
 can supply 49 pairs of compiler outputs. Verify all 49 before reuse,
 execute the initializers in order and compare the earlier audit stream.
 That removes 49 compile commands while preserving the kernel run. The
-first extension still requires a successful replay through row 110
-and independent registration review.
+[first extension](evidence/hol-linux-knot-65-110-v9/README.md)
+passed replay and independent registration review through row 110.
 
 ### Measured costs of suffix retries
 
@@ -291,6 +291,27 @@ could erase the hypotheses later searches needed. Explicit option cases,
 witnesses and specialization passed the first nine proofs. Each
 diagnostic still needs a complete replay and registration review.
 
+### Measured cost of the linked frontend build
+
+Keep the live [150-entry checkpoints](evidence/agua-elf-linked-queue-v2/README.md).
+The first 1,028 new compiles used about 2,366 seconds in supervised
+commands and 23 seconds between commands. The original command
+receipts remain required. Removing a second hash check would save
+little time and lose an opportunity to catch a changed file.
+
+Use the prefix check for each new batch. The [full recovery trial](evidence/agua-elf-linked-queue-v2/trial-shared.log)
+also rehearses the historical dependency chains and temporarily used
+about 8 GiB of disk and 9 GiB of cgroup headroom. Reserve that trial
+for validating recovery changes or rebuilding on a new machine.
+Check the actual available headroom again before admitting a kernel job.
+Never count potentially reclaimable cache as available.
+
+Prefer a single recursive audit of the compiled union when its exact
+profile, memory and time budget permit it. The last [2,062-module audit](evidence/agua-elf-return-trace-v2/README.md)
+spent over 6,650 seconds in the recursive checker. Checking separately
+would traverse the same expensive prerequisites more than once.
+Any interrupted run still requires a complete recursive check.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
@@ -303,7 +324,9 @@ and final integrated audits. See [remaining obligations](../STATUS.md#remaining-
 HOL stage 2 passed its 146 export checks and independent registration review.
 [Stage 3](evidence/hol-linux-stage3-single-v1/README.md) passed all 129 new
 exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-stage3-single-v1/knot-inventory.json)
-records the 1,353 pending entries in the recursive promise plan.
+recorded 1,353 pending entries at that point. The next 46 rows passed,
+leaving 1,307 in the plan. Row 114 diagnostic successes still require
+a full extension replay and registration review.
 The actual x64 unified run covers eight kernels and 22 bounded properties.
 The checked matching path reaches ca_f_intern_nanon after both initial
 ROM tags. The complete checker machine theorem remains open. These partial and overlapping counts cannot establish an
