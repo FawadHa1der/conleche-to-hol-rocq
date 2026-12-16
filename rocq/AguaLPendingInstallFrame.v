@@ -13,7 +13,7 @@ Lemma preserved k name args s vals t :
   invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k) name args s = Ok (vals,t) ->
   bytes (heap t) 244 = bytes (heap s) 244.
 Proof.
-  intro Run. exact (checker_source_byte_frame k name args s vals t Run 244).
+  intro Run. exact (checker_source_byte_frame k name args s vals t Run 244%nat).
 Qed.
 
 Definition Live base m := Frame base m /\ bytes m 244 = bytes base 244 /\

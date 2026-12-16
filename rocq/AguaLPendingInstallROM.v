@@ -27,7 +27,7 @@ Proof.
     "check_a" [W 0] (State (setGlobal (initialHeap checkerTable input pins) checkerMode
       (W 3)) (localsInit []))) as [[values final]|error] eqn:Call; [|discriminate].
   cbn [bind] in Phase. injection Phase as _ Heap. subst m.
-  rewrite (checker_source_byte_frame _ _ _ _ _ _ Call 244).
+  rewrite (checker_source_byte_frame _ _ _ _ _ _ Call 244%nat).
   exact (eq_trans (initial_heap_bytes_pins checkerTable input pins) Prefix).
 Qed.
 
@@ -43,7 +43,7 @@ Proof.
     _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Start & Finish & Run).
   pose proof (@step_no_byte_writes AguaCheckerSourceProgram (exec AguaCheckerSourceProgram k)
     checker_source_no_byte_writes (@exec_no_byte_writes AguaCheckerSourceProgram k
-      checker_source_no_byte_writes) checkerAfterPreparation first signal last unchanged Run 244)
+      checker_source_no_byte_writes) checkerAfterPreparation first signal last unchanged Run 244%nat)
     as Same.
   rewrite Start, Finish in Same.
   exists (skipn (List.length checkerPinROM) pins).

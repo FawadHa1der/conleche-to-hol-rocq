@@ -4,7 +4,7 @@
 From Stdlib Require Import Lists.List ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64 X64Memory X64MemoryFrames X64LoadRange
   X64CallHoare X64SetupStoreBytes X64ExecutionBound X64MainMoves X64PrintGuard
-  X64ELFMapping X64OutputSteps X64OutputFrame X64OutputCalls X64OutputPaths
+  X64ELFMapping X64OutputSteps X64OutputFrame X64OutputCalls X64OutputPaths X64OutputDispatch
   X64OutputReturn X64CallerSelect X64MainArgvReturn X64MainTest32 X64MainDec32
   X64MainOpenReturn X64MainMapDecode X64MainCloseDecode X64MainReadFallback
   X64MainReadSize AguaLPhysicalLayout AguaLPhysicalMemory.
@@ -53,6 +53,61 @@ Proof.
   replace (sp+8+232)%nat with (sp+240)%nat by lia. exact Field.
 Qed.
 
+(** Keep the capacity calculation out of the CALL conversion. Its
+    MOV, LEA and CMOV instructions write only RCX and R13. *)
+Definition CapacityFrame (d a : data) :=
+  dmem a = dmem d /\
+  forall r, r <> RCX -> r <> R13 -> regs a r = regs d r.
+
+Lemma kept_set d a r v :
+  r = RCX \/ r = R13 -> CapacityFrame d a -> CapacityFrame d (setReg a r v).
+Proof.
+  intros Which [Mem Regs]. split; [exact Mem|].
+  intros q C N. cbn [regs setReg]. rewrite putReg_other by (destruct Which; congruence).
+  exact (Regs q C N).
+Qed.
+
+Lemma kept_flags d a f :
+  CapacityFrame d a -> CapacityFrame d (setFlags a f).
+Proof. exact (fun H => H). Qed.
+
+Lemma kept_select d a c :
+  CapacityFrame d a -> CapacityFrame d (selectDefault a c).
+Proof. intro H. unfold selectDefault. apply kept_set; [right; reflexivity|exact H]. Qed.
+
+Lemma kept_choice d size bits : CapacityFrame d (chosen d size bits).
+Proof.
+  unfold chosen, errorChoice. apply kept_select. unfold tested32. apply kept_flags.
+  unfold sizeChoice. apply kept_select.
+  unfold seeded. apply kept_set; [left; reflexivity|].
+  unfold X64OutputDispatch.tested. apply kept_flags.
+  unfold candidate. apply kept_set; [right; reflexivity|].
+  apply kept_set; [left; reflexivity|].
+  split; [reflexivity|]. intros. reflexivity.
+Qed.
+
+Lemma malloc_request f b sp jobs path desc cap a :
+  0 <= b -> 2642696+b <= Z.of_nat sp -> Z.of_nat (sp+48) < wordModulus ->
+  callSP a = address sp -> regs a R13 = cap -> 1 <= U cap <= halfModulus ->
+  regs a RBX = path -> regs a RBP = desc ->
+  load 8 (dmem a) (address (sp+40)) = Some (U jobs) -> ImageAt f b (dmem a) ->
+  MallocRequest f b sp jobs path desc cap (mallocCall b a) /\
+  dmem (mallocCall b a) = store 8 (dmem a) (address sp) (U (site b 1498554)).
+Proof.
+  intros Low Above Fit SP Cap Bound Path FD Jobs Image.
+  assert (Write : dmem (mallocCall b a) =
+    store 8 (dmem a) (address sp) (U (site b 1498554))) by (rewrite <- SP; reflexivity).
+  split; [|exact Write].
+  split; [exact Cap|]. split; [exact Cap|]. split; [exact Bound|].
+  split; [exact Path|]. split; [exact FD|].
+  split; [exact SP|]. split; [exact (@call_return_word (mallocArgs a) (site b 1498554))|].
+  split.
+  - rewrite Write, store_preserves_disjoint_word by exact (apart sp Fit). exact Jobs.
+  - rewrite Write. apply keep_store; [exact Low|exact Above|lia|exact Image].
+Qed.
+
+Local Opaque chosen mallocCall.
+
 Theorem second_return f b sp jobs path desc sent stop p bits :
   0 <= b -> 2642696+b <= Z.of_nat sp -> Z.of_nat (sp+48) < wordModulus ->
   FileAt f 1494420 sizeText -> SecondRequest f b sp jobs path desc sent ->
@@ -73,27 +128,30 @@ Proof.
   pose proof (size_loaded _ _ _ Loaded File) as Code.
   pose proof (choose_capacity b d bits size Code
     (size_field d sp size (eq_trans Push Pos) Read)) as Choose.
-  set (a := chosen d size bits).
+  destruct (kept_choice d size bits) as [Mem Regs].
+  set (a := chosen d size bits) in *.
+  change (dmem a = dmem stop) in Mem.
+  assert (SP : callSP a = address sp).
+  { unfold callSP. rewrite (Regs RSP ltac:(discriminate) ltac:(discriminate)).
+    exact (eq_trans Push Pos). }
   assert (Free : Ready a).
-  { change (exists v, load 8 (dmem stop) (callSP (retData stop)) = Some v).
-    rewrite Push. exists (U (site b 1498516)). exact Word. }
-  assert (SP : callSP a = address sp) by exact (eq_trans Push Pos).
-  assert (Write : dmem (mallocCall b a) =
-    store 8 (dmem stop) (address sp) (U (site b 1498554))) by (rewrite <- SP; reflexivity).
+  { unfold Ready. rewrite SP, Mem, <- Pos. exists (U (site b 1498516)). exact Word. }
+  assert (Text : SizeAt (dmem a) b) by (rewrite Mem; exact Code).
   pose proof (X64MainMoves.drive_more closeExecute 1 7 _ _ _ _ _ _
     (lift_map _ _ _ _ (lift_argv _ _ _ _ (lift_test _ _ _ _ Ret))) Choose) as Steps.
   exists size,(mallocCall b a). split; [exact Read|]. split.
   - exact (X64MainMoves.drive_more closeExecute 8 2 _ _ _ _ _ _ Steps
-      (malloc_run b a (skip (skip bits)) Code Free)).
-  - split; [|exact Write].
-    pose proof (chosen_capacity d size bits) as Cap.
-    split; [exact Cap|]. split; [exact Cap|]. split; [apply capacity_range|].
-    split; [exact (eq_trans KeepPath Path)|]. split; [exact (eq_trans KeepFD FD)|].
-    split; [exact SP|]. split; [exact (@call_return_word (mallocArgs a) (site b 1498554))|].
-    split.
-    + rewrite Write, store_preserves_disjoint_word by exact (apart sp Fit).
-      exact (eq_trans KeepJobs Jobs).
-    + rewrite Write. apply keep_store; [exact Low|exact Above|lia|exact Loaded].
+      (malloc_run b a (skip (skip bits)) Text Free)).
+  - assert (PathA : regs a RBX = path).
+    { rewrite (Regs RBX ltac:(discriminate) ltac:(discriminate)). exact (eq_trans KeepPath Path). }
+    assert (FdA : regs a RBP = desc).
+    { rewrite (Regs RBP ltac:(discriminate) ltac:(discriminate)). exact (eq_trans KeepFD FD). }
+    assert (JobsA : load 8 (dmem a) (address (sp+40)) = Some (U jobs)).
+    { rewrite Mem. exact (eq_trans KeepJobs Jobs). }
+    assert (ImageA : ImageAt f b (dmem a)) by (rewrite Mem; exact Loaded).
+    rewrite <- Mem.
+    exact (malloc_request f b sp jobs path desc (wanted (low stop RAX) size) a
+      Low Above Fit SP (chosen_capacity d size bits) (capacity_range _ _) PathA FdA JobsA ImageA).
 Qed.
 
 End X64MainReadMalloc.

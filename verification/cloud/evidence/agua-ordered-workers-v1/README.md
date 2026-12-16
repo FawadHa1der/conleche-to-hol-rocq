@@ -40,3 +40,19 @@ python3 -B inspect_writers.py
 
 The 18 new drafts await compilation and recursive checking.
 `full_port_complete=false`.
+
+## First diagnostic
+
+The [archive inspection](verify.json) confirms 18 commands, 3,008
+reused objects and ten new compiles. Two source errors blocked nine
+modules before a 300-second timeout in X64MainReadMalloc. The
+[compiler record check](check-origins.log) verified all 3,018
+successful modules across 36,536 files. The [driver](driver.log)
+stopped with failure and did not attempt the remaining 2,952 modules.
+The timeout came after the stack pointer equality and before the
+memory write assertion completed.
+
+Use the [retry archive](build.retry.xz) with the diagnostic base
+`agua-pending-erec-suffix-v4/build.tar.gz` and [archive digest](archive.json).
+[New objects](new-compiler-outputs.tar.gz) are preserved separately.
+No recursive check ran. `full_port_complete=false`.

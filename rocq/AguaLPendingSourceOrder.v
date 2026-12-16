@@ -83,11 +83,8 @@ Definition added i fe d :=
 Lemma added_positions i fe d :
   map CachedPending.position (added i fe d) = if eligible d then [i] else [].
 Proof.
-  destruct d as [cv|cv v hint|cv v|cv v|kind|block np|kind cv];
-    cbn [added eligible AguaLPendingRichQueue.from_declaration]; try reflexivity.
-  - destruct (Name_mem (cv_name cv) CoreNative.CoreNative.natOpNames ||
-              Name_mem (cv_name cv) CoreNative.CoreNative.natDivModNames); reflexivity.
-  - destruct (Name_mem (cv_name cv) SourceTrustStage.SourceTrustStage.reduceOpNames); reflexivity.
+  unfold added. destruct (eligible d) eqn:Active; [|reflexivity].
+  destruct d; try reflexivity; discriminate Active.
 Qed.
 
 Lemma added_entry i fe d entry :
@@ -110,8 +107,9 @@ Proof.
   { intros decl Kept. unfold keep in Kept.
     apply CachedDeclarationChecks.bind_run in Kept as [after [st [_ Result]]].
     rewrite app_nil_r. inversion Result. reflexivity. }
+  unfold added.
   destruct d as [cv|cv v hint|cv v|cv v|kind|block np|kind cv];
-    cbn [step] in Run; cbn [added eligible AguaLPendingRichQueue.from_declaration].
+    cbn [step] in Run; cbn [eligible AguaLPendingRichQueue.from_declaration].
   - exact (Keep _ Run).
   - destruct (Name_mem (cv_name cv) CoreNative.CoreNative.natOpNames ||
               Name_mem (cv_name cv) CoreNative.CoreNative.natDivModNames).
