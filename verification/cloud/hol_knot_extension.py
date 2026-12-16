@@ -14,6 +14,7 @@ import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
 import hol_core_spine_tactics
 import hol_core_loop_tactics
+import hol_ordered_comparison_tactics
 import hol_cache_tactics
 import hol_comparison_tactics
 import hol_core_option_tactics
@@ -35,6 +36,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_ordered_comparison_tactics.__file__).resolve(): '412049212301a6cdb8f850979d0cc5e77a25ca5f055d62aae8bfe3b1b2f37ff1',
     Path(hol_core_loop_tactics.__file__).resolve(): '590a5cf2eafc56f53c34381340351a01b291c44bcb2a0472e67009ed10714293',
     Path(hol_core_spine_tactics.__file__).resolve(): '9d88b929a163fda2a78287da7bef8fbcb2975ea73b1639b9d68548915a1d3dd0',
     Path(hol_iota_tactics.__file__).resolve(): '9622b7339dfeea73a558fc6ccf11e08c98b2cf1eddf31152c6f2a95d5ab0f243',
@@ -47,7 +49,7 @@ PINS = {
     Path(hol_whnf_memo_tactic.__file__).resolve(): '916214ac2df254d750375ad5f13da7441d7d9e9d2c18c5720b566c17ee81a225',
     Path(hol_whnf_tactics.__file__).resolve(): 'b15d9ce9d0d62890afade0d8be28ec019cf3dbd5d69d3ebaf9c736b9a496d92f',
     Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
-    Path(wildcards.__file__).resolve(): '7b434b20ac12111dcdc2ee1e712645bf10a7730d25b02b8443c20b29489074ac',
+    Path(wildcards.__file__).resolve(): '5ba48f470060fa018fb8e52645f1363bcce9df0b67774f0fad4c26cb80c61a46',
     CACHE: '89aff9c0485819460c9b9ea2181af4afb3bf85f0bb129233e47137d4939b6efd',
     CLOUD / 'hol_set_sources.py': '2b350d6cde3ee1259211c4cbe76dcda88aac4f2d1e42d8fc1a5e13a1069fbf09',
     CLOUD / 'hol_set_audit.py': '9ac4bbc831032ea22e501469f2accd18f7c0549ff93ce638a3317d3fd7855318',
@@ -80,6 +82,7 @@ STAGED_TACTICS = {
     **hol_core_option_tactics.TACTICS,
     **hol_core_spine_tactics.TACTICS,
     **hol_core_loop_tactics.TACTICS,
+    **hol_ordered_comparison_tactics.TACTICS,
     **hol_irrelevance_tactics.TACTICS,
     **hol_projection_tactics.TACTICS,
     **hol_fabrication_tactics.TACTICS,

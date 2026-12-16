@@ -27,6 +27,9 @@ def read(path):
 def sha(path):
     # Pin the exact extension used to generate this trial. The receipt
     # still supplies the required digest for the uncompressed bytes.
+    if Path(path) == CLOUD / 'hol_knot_wildcards.py':
+        snapshot = HERE.parent / 'hol-batched-focus-v1/hol_knot_wildcards.py.gz'
+        return hashlib.sha256(gzip.decompress(snapshot.read_bytes())).hexdigest()
     if Path(path) == CLOUD / 'hol_knot_extension.py':
         return hashlib.sha256(gzip.decompress((HERE / 'hol_knot_extension.py.gz').read_bytes())).hexdigest()
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()

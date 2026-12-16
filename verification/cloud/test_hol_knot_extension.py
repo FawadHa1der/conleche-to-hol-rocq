@@ -118,7 +118,8 @@ class WildcardEdits(unittest.TestCase):
             self.assertEqual(ext.wildcards.restore(staged, offsets), previous[path])
             self.assertEqual(hashlib.sha256(files[path]).hexdigest(), data.get('staged_sha256', data['sha256']))
             total += len(offsets)
-        self.assertEqual(total, 62)
+        # The new eta proof removes one tactic-local match in row 132.
+        self.assertEqual(total, 61)
         code = ext.knot.render(plan, 'NEXT_')
         for table, count in [('expected_exact_exports', 7), ('expected_exact_declaration_bindings', 38)]:
             changed = [row for row in plan[table] if 'historical_quotation' in row]
