@@ -1,4 +1,4 @@
-"""Independent checks for the nonrecursive HOL datatypes in knot rows 65–166.
+"""Independent checks for the nonrecursive HOL datatypes in knot rows 65–567.
 
 The source determines the typed models and the standard define_type witnesses.
 Only generated constructor names are recovered from the runtime. The caller
@@ -31,6 +31,14 @@ def _schemas():
     indexed = (_type('source_full_env'), _fun(name, _type('option', _type('prod', NUM, info))),
                NUM, _type('source_frozen_base'), _type('list', info),
                _fun(name, _type('option', table)))
+    # Row 534. V is a registered arity-zero type from checker_foundation.ml.
+    value, names, exprs = _type('V'), _type('list', name), _type('list', expr)
+    nat_names, values = _fun(name, NUM), _fun(NUM, value)
+    group = _fun(NUM, _type('list', exprs))
+    datum = (names, names, NUM, _type('klevel'), exprs, _fun(NUM, exprs), _fun(NUM, exprs),
+             _fun(nat_names, NUM, NUM), group, group, _fun(NUM, names), _type('kenv'),
+             _fun(name, nat_names, value), _fun(nat_names, values, values, NUM, value),
+             _fun(nat_names, NUM, NUM, _type('list', value), value))
     return {
         'source_memo_lane': (
             70, 'Source_cached_memo_lanes',
@@ -61,6 +69,10 @@ def _schemas():
             142, 'Source_split_checks',
             'b5b6da1a1924315522c8ed601aee4f18b60e2ba15f3ed04c866b680901e24d5e',
             [('SourceSplitGroup', (_type('source_split_kind'), _type('constant_val'), expr))]),
+        'source_lfp_datum': (
+            534, 'Source_stored_lfp_data',
+            'f10c137a3cba89da0eecdc5c2059d64cb68d8d8ea46645b49b0e9d345dbe09e8',
+            [('SourceLfpDatum', datum)]),
     }
 
 

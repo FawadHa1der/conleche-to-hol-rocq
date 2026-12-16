@@ -20,6 +20,7 @@ _BEFORE = {
     'source_cached_whnf_step': 'source_betaPeelTerm',
     'source_split_kind': 'source_splitGroupKind',
     'source_split_group': 'source_splitGroupKind',
+    'source_lfp_datum': 'source_lfpNames',
 }
 
 

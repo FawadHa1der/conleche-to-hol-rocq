@@ -1677,7 +1677,7 @@ def visibility(row, plain, names):
             'status': 'source visibility candidates pending compilation'}
 
 
-def select(first, last, available, inputs=None):
+def select(first, last, available, inputs=None, *, segment=None):
     """Build a source plan for inclusive 1-based rows after a verified registry.
 
     The caller supplies the actual prior unit names. Supplying an inputs mapping
@@ -1686,6 +1686,9 @@ def select(first, last, available, inputs=None):
     pins = {}
     path = Path(__file__).resolve()
     pins[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if segment is not None:
+        helper = Path(segment.__file__).resolve()
+        pins[str(helper)] = hashlib.sha256(helper.read_bytes()).hexdigest()
     plan = json.loads(read(PLAN, PLAN_SHA256, pins))
     rows = plan['ordered_units']
     order = [r['unit'] for r in rows]
@@ -1718,6 +1721,7 @@ def select(first, last, available, inputs=None):
         return cached[unit]
 
     ordered, candidates, exports, declarations, types = [], {}, [], [], []
+    abbreviations = []
     for row in rows[first - 1:last]:
         unit = row['unit']
         deps = row['dependencies']
@@ -1736,8 +1740,15 @@ def select(first, last, available, inputs=None):
         names[unit] = local_names
         require(len(re.findall(r'\bopen\b', plain)) == len(deps['current_source_open_order']),
                 'unrecorded open in ' + unit)
-        candidates[unit] = visibility(row, plain, names)
-        exp, dec, ty = bindings(row, source, plain)
+        if segment is None:
+            candidates[unit] = visibility(row, plain, names)
+            exp, dec, ty = bindings(row, source, plain)
+        else:
+            candidates[unit] = segment.visibility(row, plain, names, get)
+            exp, dec, ty = segment.bindings(row, source, plain)
+            if unit == segment.PIN_UNIT:
+                require(row['order'] == 167, 'unexpected pin unit position')
+                abbreviations.append(segment.abbreviation(source))
         exports.extend(exp)
         declarations.extend(dec)
         types.extend(ty)
@@ -1760,7 +1771,8 @@ def select(first, last, available, inputs=None):
     if inputs is not None:
         require(all(inputs.get(p, h) == h for p, h in pins.items()), 'conflicting runner input')
         inputs.update(pins)
-    return {'first': first, 'last': last, 'ordered_sources': ordered,
+    return {**({'expected_abbreviations': abbreviations} if segment is not None else {}),
+            'first': first, 'last': last, 'ordered_sources': ordered,
             'expected_exact_exports': exports, 'expected_exact_declaration_bindings': declarations,
             'expected_type_bindings': types, 'expected_type_witnesses': witnesses,
             'interface_plan': {'source_visibility_candidates': candidates},

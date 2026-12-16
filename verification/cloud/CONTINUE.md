@@ -161,6 +161,25 @@ directory and `--result-sha256` with its verified result digest, then
 for each execution. The main branch of the replay still requires a
 successful row 110 run and registration review.
 
+The [source preview after row 166](hol_knot_after.py) covers up to
+401 further sources. Run `python3 -B verification/cloud/hol_knot_after.py --last 567`
+to check 1,580 exports and 222 declarations against the planned
+predecessor and generate the observer in memory. The default last
+row of 197 selects 31 sources. Row 167 adds a parser abbreviation.
+Its [observer](hol_knot_abbrevs.py) checks the entire abbreviation
+registry after each load, all 25 accessors and the constructor's
+product layout. The [parser check](hol_knot_after_render.py) requires
+a reversible map of the 25 distinct generated variables. The selector
+also handles four direct exports outside arrays, five name collisions
+and the 15-field datatype at row 534.
+
+There is no execution path in this preview. Append it to a verified
+row 166 build using the same object, input and command checks as
+rows 111–166. Match all prior observations, then check the added
+PINS and HABS records and the full registration delta. Row 568 needs
+an inductive definition audit. The preview grants no additional HOL
+prefix credit.
+
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
 [880](evidence/agua-checker-reset-guards-v7/README.md),
