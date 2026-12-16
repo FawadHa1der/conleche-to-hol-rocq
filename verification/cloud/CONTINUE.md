@@ -145,9 +145,10 @@ follow compatible open and fstat returns. The real services remain open.
 The [reachable calls](evidence/agua-pending-core-calls-v1/README.md),
 [guard drafts](evidence/agua-pending-guards-v1/README.md) and
 [mmap return path](evidence/x64-main-map-return-v1/README.md)
-are separate compiler selections. Check their terminal records before
-counting any new compiles. The latest recursive check is still the
-2,062-module audit.
+are covered together by the [combined compiler selection](evidence/agua-guards-and-map-v1/README.md).
+It includes the later guard frames and the tracking of the live decode.
+Check the combined terminal record before counting any new compiles.
+The latest recursive check is still the 2,062-module audit.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)
