@@ -48,7 +48,7 @@ Proof.
 Qed.
 Definition remaining name := existsb (String.eqb name)
   ["ls_put";"nat_dec";"pls_arm";"pre_ls_put";"pre_nat_dec";"pre_str_put_esc";"str_put_esc"].
-Lemma classify owner : writer owner = true -> single owner = false ->
+Lemma classify owner : writer owner = true -> AguaLPendingSliceSingle.single owner = false ->
   copies owner = false -> inside owner = false -> remaining owner = true.
 Proof.
   unfold writer. intros Pick NotSingle NotCopy NotScratch.

@@ -105,7 +105,7 @@ Proof.
     lazymatch type of Run with
     | context[evalC ?cond ?st] => destruct (evalC cond st) as [[|]|err]
     end; cbn [step bind evalE] in Run;[| |discriminate Run];
-    injection Run as Last; subst u; apply checked;[exact Clean|reflexivity|reflexivity|reflexivity].
+    injection Run as Last; subst u; (apply checked; [exact Clean|reflexivity|reflexivity|reflexivity]).
 Qed.
 Lemma multiply fd k s :
   lookup P "nat_mul" = Some fd -> Safe k (body fd) s.

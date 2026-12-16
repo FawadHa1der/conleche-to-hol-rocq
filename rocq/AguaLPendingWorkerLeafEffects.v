@@ -79,7 +79,7 @@ Proof.
     rewrite (read_frame_count _ _ _ R u Small) in Inside.
     rewrite (expr_literal_read_frame _ _ R (Uc.pool_words _ _ _ Frame) u i).
     exact (Before i Inside). }
-  exact (conj (Keep _ eq_refl Low) (Keep _ eq_refl High)).
+  exact (conj (Keep (W 0) eq_refl Low) (Keep (W 1) eq_refl High)).
 Qed.
 
 Lemma expression c m t values :

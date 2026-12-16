@@ -2,7 +2,7 @@
     the selected table an existing record keeps its fields. The new
     literal tag is zero. Every other table follows from the footprint. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat ZArith.ZArith micromega.Lia.
-From ConLeche Require Import X64Words AguaL AguaLStage AguaLArenaMemory AguaLArenaHandle
+From ConLeche Require Import X64Words AguaL AguaLStage AguaLArenaMemory AguaLArenaSlots AguaLArenaHandle
   AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays AguaLArenaStoreReadFrame
   AguaLArenaExprPhysical AguaLArenaExprReadFrame AguaLArenaPool
   AguaLPendingPinPushes AguaLPendingPinWrites AguaLPendingWorkerReadback
@@ -48,7 +48,7 @@ Proof.
   - intros i Live.
     assert (Equal : i = count (constructorSchema c) m u).
     { apply U_injective. change (U i = n c m u). lia. }
-    subst i. rewrite Written by (destruct c;reflexivity). now rewrite zero_unsigned.
+    subst i. rewrite Written by (destruct c;reflexivity). now rewrite AguaLArenaSlots.zero_unsigned.
 Qed.
 
 Lemma same c m t u vs :
