@@ -41,6 +41,10 @@ bytes peak group RSS. Specializing two byte-frame rewrites cut
 AguaLELFMainArgv from 60.941 to 11.349 seconds. These are observations
 from v5 and v6 on the same Linux instance, including assumption output.
 
+Builds v5 through v9 each have an independent build.retry.xz against
+the full v4 archive. [Restoration instructions and verification](../rocq-retry-archive-v1/README.md)
+include all file and receipt checks.
+
 All builds here used compile-only mode. The most recent completed
 [recursive audit](../agua-elf-return-trace-v2/README.md) still covers
 2,062 modules. No new kernel result is claimed. `full_port_complete=false`.

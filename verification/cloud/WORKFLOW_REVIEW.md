@@ -251,6 +251,23 @@ That removes 49 compile commands while preserving the kernel run. The
 first extension still requires a successful replay through row 110
 and independent registration review.
 
+### Measured costs of suffix retries
+
+The five [suffix retries](evidence/agua-pending-erec-suffix-v9/README.md)
+shared source bytes and much of their receipt metadata. One existing
+base and five [independent archives](evidence/rocq-retry-archive-v1/README.md)
+preserve every non-object file. All five filesystem restorations
+matched the prior archives. This saved 39,448,451 bytes across five
+retries. The separate object archives and origin rechecks still apply.
+
+In proof development, the timed logs also pinpointed avoidable
+conversions. Projecting the saved R15 value before comparing complete
+states turned a timeout into a one-second compile. Generalizing the
+frame calculation over the image and addresses resolved the 4 GiB
+stop. Directly applying the retained-byte equation at each address cut
+the argument module from 60.941 to 11.349 seconds. All three changes
+kept the resource limits and the kernel-audit requirements intact.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
