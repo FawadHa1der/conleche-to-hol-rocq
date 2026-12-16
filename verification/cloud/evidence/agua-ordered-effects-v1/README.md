@@ -35,3 +35,10 @@ python3 -B verification/cloud/rocq_plan_delta.py unpack \
 
 The new drafts await compilation and recursive checking.
 `full_port_complete=false`.
+
+The driver exited 1 with 39 new successes, 3,760 reused modules, five
+source errors and 32 blocked modules. The errors concern opacity of
+`bound`, arity of `publish`, two equations reduced by case analysis
+and a tactic after the address equality had already closed. The
+8,024-file archive compared exactly. The origin check verified all
+3,799 successes. This is a failed diagnostic with no audit credit.
