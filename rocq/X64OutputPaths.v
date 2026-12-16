@@ -147,7 +147,9 @@ Theorem ok_output b d bits :
 Proof.
   intros Code Slot NotAccept Live Ok.
   pose proof (nonresource b d bits Code NotAccept Live) as First.
-  rewrite Ok, X64Words.eqb_refl in First.
+  assert (Take : X64Words.eqb (regs d RSI) (W 0) = true)
+    by (rewrite Ok; apply X64Words.eqb_refl).
+  rewrite Take in First.
   pose proof (send_Ok b (otherStart d bits) (skip bits) Code Slot) as Last.
   eexists. split; [exact (drive_more _ _ _ _ _ _ _ _ _ First Last)|].
   split; [apply output_at; reflexivity|split; reflexivity].

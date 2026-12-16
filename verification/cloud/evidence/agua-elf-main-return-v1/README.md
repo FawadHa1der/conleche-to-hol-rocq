@@ -43,5 +43,12 @@ export X64_CHECKER_GROUPS=/workspace/.proof-native/agua-pending-verdict-v9
 python3 -B -m unittest -v test_x64_output_service test_inspect_x64_request_image test_inspect_x64_whole_guard test_inspect_x64_output test_inspect_x64_caller test_inspect_x64_plt test_x64_output_literals test_inspect_x64_main_return
 ```
 
-Compilation and recursive checking remain pending.
+[Compilation](diagnostics.json) reused all 2,013 checked dependencies
+and added 15 successful compiles. X64OutputPaths line 152 rewrote
+the register value in the starting state as well as in the test,
+blocking 31 further modules. [Origin validation](check-origins.log)
+checked 24,295 files for the 2,028 successful compiles.
+[Retry](../agua-elf-main-return-v2/delta.json) with the test proved
+separately. The full plan and pins are also in build.tar.gz.
+The return theorem and recursive checking remain pending.
 `full_port_complete=false`.

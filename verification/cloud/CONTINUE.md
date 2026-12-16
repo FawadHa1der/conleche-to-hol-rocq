@@ -104,9 +104,11 @@ and unchanged background bytes. All 2,711,704 bytes matched. The
 all 21 theorem names in a single assumptions query over the linked
 checker. The [sequential return draft](evidence/agua-elf-main-return-v1/README.md)
 adds five files to that selection. It gives the output bytes and
-return statuses under an explicit external service contract. Use
-this 2,060-module plan for the first compile, then refresh the larger
-installer selection. These extensions and full checker correspondence
+return statuses under an explicit external service contract. The
+[first compile](evidence/agua-elf-main-return-v1/diagnostics.json) added
+15 modules and exposed a branch rewrite that blocked another 31.
+[Retry](evidence/agua-elf-main-return-v2/delta.json) with a separate
+test equality before refreshing the larger installer selection. These extensions and full checker correspondence
 remain unverified.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
