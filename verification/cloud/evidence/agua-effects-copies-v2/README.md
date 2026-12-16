@@ -19,7 +19,7 @@ outside proof jobs from the repository root.
 
 ```sh
 python3 -B verification/cloud/rocq_startup_copies.py restore \
-  --batch history \
+  --manifest-sha256 7dcd3d45cbc26cf9e31faebc5a3ea4f972b6d180015552c8c6023f87afb1bf87 \
   --index-sha256 890ce448510a7ceb01bcf4bdf11038c365ce469ec271bfb4ef0008ccb4cae9a0
 ```
 
