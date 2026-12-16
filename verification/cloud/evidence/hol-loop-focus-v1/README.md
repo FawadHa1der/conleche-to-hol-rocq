@@ -35,3 +35,11 @@ inputs and all 723 events. Execution took 40.745 seconds after compilation.
 The [exact candidate](trial-loop-f.tar.gz) also contains a proposed
 eighth proof. That structural memo theorem was omitted from the
 diagnostic and still requires the full replay. No new registry credit.
+
+## Staged for the next full replay
+
+All [ten source checks](adoption-tests.log) passed. They reconstruct
+the trial F bytes by restoring three logging calls and the marker,
+verify the original quotations, check the inverse edits and compare
+the final memo specialization with its two dependencies. These
+checks preserve the eighth proof as an unexecuted candidate.
