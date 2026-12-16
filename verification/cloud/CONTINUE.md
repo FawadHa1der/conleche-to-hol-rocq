@@ -48,9 +48,10 @@ installation effects, reachable cursor bounds and worker calls remain
 open. The buffered control-flow proof reaches the caller's return with
 a suitable foreign execution prefix. Redirected returns alone establish
 no output. The [71-target recursive request](evidence/agua-open-combined-audit-v1/README.md)
-covers all 6,204 modules, including the new files. Check its receipt and
-[progress](evidence/agua-open-combined-audit-v1/progress/index.jsonl)
-before launching a replacement. A saved prefix grants no kernel credit.
+covered all 6,204 modules. The runner [stopped the kernel](evidence/agua-open-combined-audit-v1/inspect-stop-v3.log)
+at the live memory reserve after 512.524 seconds and 645 library starts.
+The 4,827 samples and two checkpoints were verified. There was no kernel
+summary. Include all these modules in the next recursive check.
 The [startup trial](evidence/agua-startup-recovery-v1/README.md) verified
 the 23 compact archive parts. On the current instance the older failed
 retries have a [reversible cache](evidence/agua-startup-copies-v1/README.md).
