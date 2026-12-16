@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Nineteen further recursive checks passed. The closures overlap.
+Twenty further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -32,6 +32,7 @@ Nineteen further recursive checks passed. The closures overlap.
 | [Worker shutdown and cleanup](evidence/main-stop-cleanup-v9/README.md) | 1,738 | No missed sleepers and conditional cleanup for completed shutdown histories |
 | [Worker shutdown after acquisition](evidence/main-stop-acquired-v4/README.md) | 1,743 | Completed commit loop, uncontended scheduler, conditional normal and exceptional paths |
 | [Source error classes](evidence/agua-source-aborts-v2/README.md) | 395 | Reason table and class zero for errors from the 1,520 no-verdict functions |
+| [Loaded x64 acceptance branch](evidence/agua-pending-verdict-v10/README.md) | 2,013 | Prepared caller through checker return and print guard, conditional on live resources |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -58,8 +59,8 @@ checked all 453 chunks separately. The [literal comparison](evidence/x64-elf-met
 matched the 1,132,694 text bytes and three metadata slices with the ELF.
 The [569-module link build](evidence/x64-linked-checker-v1/README.md)
 compiled the global index, ca_start address, exact ordered chunks,
-relocation, numeric execution and ELF mapping. Recursive checking of
-those results and integration with the whole driver remain open.
+relocation, numeric execution and ELF mapping. The later verdict
+audit includes that entire selection. Whole-driver integration remains open.
 The separate matching trace stops before the body of intern_nanon.
 The [combined driver build](evidence/agua-loaded-elf-driver-v4/README.md)
 compiled the first 1,323 modules, including all 57 code batches,
@@ -70,22 +71,23 @@ then compiled in 3.16 seconds. All 1,333 [compiler records](evidence/agua-loaded
 passed inspection. The [recursive check](evidence/agua-loaded-elf-driver-v7/README.md)
 was interrupted after at least 4,700 seconds. Its 46,242 saved samples
 and all 2,673 requested inputs were checked after reconnection. The
-kernel receipt and final result are absent. Reuse the compiler receipts
-and keep the full recursive audit open.
+kernel receipt and final result are absent for that attempt. The
+larger verdict audit below covers the same 1,333 modules.
 The [source error audit](evidence/agua-source-aborts-v2/README.md)
 checked all abort sites and the 1,520-function no-verdict set.
 The [pending source build](evidence/agua-source-pending-v4/README.md)
 compiled all 1,040 modules and the [main CALL build](evidence/x64-main-call-v2/README.md)
-compiled 423, including the embedded ELF pin layout. Both still need
-recursive checking. The [combined plan](evidence/agua-pending-verdict-v5/README.md)
+compiled 423, including the embedded ELF pin layout. Both selections
+are covered by the later verdict audit. The [combined plan](evidence/agua-pending-verdict-v5/README.md)
 adds preservation and execution of the two register moves following
 the return from the checker. The [extended build](evidence/agua-pending-verdict-v9/README.md)
 compiled all 2,013 modules through the JE in print_verdict. With the
 constructed pre-call state, the accept branch is taken exactly when
 RDX differs from W 1 at checker return and CompletedPending holds.
 All 47 instruction bytes after return match the ELF. The [recursive
-audit](evidence/agua-pending-verdict-v10/README.md) covers all seven
-targets and is pending. Startup, output and exit remain open.
+audit](evidence/agua-pending-verdict-v10/README.md) passed all seven
+targets and all 2,013 modules in 6,245 seconds. The four assumption
+categories are empty. Startup, output and exit remain open.
 The [output request plan](evidence/agua-elf-print-request-v2/README.md)
 adds 37 modules to the verdict selection. It follows the signed job
 test, sequential path, checker reply, output CALL and indirect jump.
