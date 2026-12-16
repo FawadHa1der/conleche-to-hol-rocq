@@ -105,7 +105,13 @@ join to both worker calls. The [push return draft](evidence/x64-nanon-return-v1/
 now includes that entire selection and the 68 native steps of the
 non-growing push. The [combined return and worker draft](evidence/agua-ordered-effects-v1/README.md)
 extends the native path to 88 instructions and derives the input
-bounds at both worker roots. Use that last selection for compilation.
+bounds at both worker roots. The [second attempt](evidence/agua-ordered-effects-v2/README.md)
+retains 3,813 successful compiles. The [third attempt](evidence/agua-ordered-effects-v3/README.md)
+adds recursive return to the parent name reader, interner child
+and memo-table cases. It verifies 3,897 of 3,927 compiler results.
+Two arithmetic and memory conversions formerly stopped at 300 seconds
+now compile in under five seconds each, with matching object inputs.
+The 98-step target is still under development and has no kernel credit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).

@@ -31,3 +31,25 @@ Expand as in the [first combined diagnostic](../agua-ordered-effects-v1/README.m
 See the [plan selection](selection.log) and [tests](plan-tests.log).
 
 `full_port_complete=false`.
+
+The driver exited 1 with one timeout, six source errors and 23 blocked
+modules. It reused 3,888 successful compiles and added nine. The
+7,987-file archive compared exactly. The [origin check](check-origins.log)
+verified all 3,897 successful results. No kernel credit.
+
+## Two bounded proof repairs
+
+Rerun `python3 -B verification/cloud/evidence/agua-ordered-effects-v3/compare_timings.py`
+from the repository root. It checks both archived retries, the exact
+compiler commands and executable, runner, policy, imported objects
+and five control files. The two plans, source pins and build identities
+differ. The [command times](timings.json) include process startup.
+
+| Module | Earlier stop (s) | Successful compile (s) | Identical .vo inputs |
+| --- | ---: | ---: | ---: |
+| AguaLPendingHighShort | 300.152 | 4.495 | 30 |
+| X64NanonPushReads | 300.066 | 0.659 | 51 |
+
+The stops were timeouts. Neither gives the time the original proof
+would have taken to finish. In this run the same 300-second bound
+stopped a different frame conversion in `X64NanonPushHead`.
