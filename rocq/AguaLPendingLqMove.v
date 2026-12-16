@@ -64,7 +64,9 @@ Proof.
   assert (Source : New names levels z (memoKey1 schema m cursor)
       (memoKey2 schema m cursor) (memoValue schema m cursor)).
   { pose proof (proj1 (proj2 Range)) as Positive.
-    destruct (Outside cursor (Physical _ ltac:(lia)) (or_introl Before))
+    assert (Here : U cursor < memoSlots schema old).
+    { apply Physical. lia. }
+    destruct (Outside cursor Here (or_introl Before))
       as (S & K1 & K2 & V).
     rewrite S in Live. rewrite K1,K2,V.
     exact (Old cursor ltac:(unfold InRegion; lia) Live). }

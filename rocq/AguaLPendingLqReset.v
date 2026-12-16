@@ -214,7 +214,7 @@ Proof.
            readWord (heap s) (tier0 105) (W 0)).
       { unfold readWord. rewrite memo_clear_arrays by discriminate. reflexivity. }
       rewrite Growth,Kept. lia.
-    + intros j InBounds. rewrite memo_clear_slots in InBounds.
+    + intros j InBounds. rewrite memo_clear_slots in InBounds by discriminate.
       rewrite memo_clear_slot_stamp by discriminate. rewrite Growth.
       pose proof (Slots _ InBounds). lia.
 Qed.

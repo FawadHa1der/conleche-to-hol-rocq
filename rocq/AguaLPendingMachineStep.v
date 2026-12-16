@@ -109,7 +109,7 @@ Proof.
   pose proof (AguaLPendingInstallFrame.keep "tbl_cnt" _ _ _ _ _ base eq_refl eq_refl Count First) as F1.
   pose proof (AguaLPendingInstallFrame.keep "flush_caches" _ _ _ _ _ base eq_refl eq_refl Flush F1) as F2.
   pose proof (AguaLPendingInstallFrame.keep "scratch_enter" _ _ _ _ _ base eq_refl eq_refl Scratch F2) as F3.
-  rewrite Values. exact (dispatch base i d v k _ results acted Source F3 Other Go).
+  rewrite Values. exact (dispatch base i d v k (setLocs opened [6%nat] scratch) results acted Source F3 Other Go).
 Qed.
 
 Theorem increment base i d v fuel s values last :

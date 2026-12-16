@@ -73,9 +73,9 @@ Proof.
   destruct (nth_error (nodes (zeroRows (persistentLevels levels)))
     (Z.to_nat (index (@decode LevelKind h)))) as [[]|] eqn:Row; [|discriminate].
   assert (First : nth_error (nodes (zeroRows (persistentLevels levels))) 0%nat = Some tt).
-  { destruct (nodes (zeroRows (persistentLevels levels))) as [|[] rest] eqn:Cells.
-    - rewrite Cells,nth_error_nil in Row. discriminate.
-    - reflexivity. }
+  { revert Row. destruct (nodes (zeroRows (persistentLevels levels))) as [|[] rest].
+    - intro Impossible. rewrite nth_error_nil in Impossible. discriminate.
+    - intro Any. reflexivity. }
   destruct Persistent as [_ [_ [_ [_ [Forward _]]]]].
   pose proof (Forward (W (index (@decode LevelKind h))) tt
     ltac:(rewrite IW; exact Row)) as Here.

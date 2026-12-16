@@ -152,8 +152,8 @@ Proof.
   all: destruct (U (locals s 2%nat) <? U (W 4)) eqn:Inside; reduce_body Run;
     [|injection Run as Signal Final; subst sig; exact I].
   all: match type of Run with
-    | context [step ?p ?e trial s] =>
-        destruct (step p e trial s) as [[r mid]|err] eqn:Visit;
+    | context [step ?p ?e trial ?start] =>
+        destruct (step p e trial start) as [[r mid]|err] eqn:Visit;
         cbn [bind] in Run; [|discriminate]
     end.
   all: pose proof (iteration _ _ _ _ Pins Inside Visit) as Out.

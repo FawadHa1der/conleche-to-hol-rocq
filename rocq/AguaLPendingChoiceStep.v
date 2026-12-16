@@ -30,7 +30,7 @@ Proof.
   pose proof (preserve "tbl_cnt" _ _ _ _ _ base eq_refl eq_refl Count First) as F1.
   pose proof (preserve "flush_caches" _ _ _ _ _ base eq_refl eq_refl Flush F1) as F2.
   pose proof (preserve "scratch_enter" _ _ _ _ _ base eq_refl eq_refl Scratch F2) as F3.
-  pose proof (AguaLPendingChoice.result _ _ _ _ _ _ _ _ Source F3 Go) as Selected.
+  pose proof (AguaLPendingChoice.result base i d v k (setLocs opened [6%nat] scratch) results acted Source F3 Go) as Selected.
   assert (SameCount : pendCount (heap acted) = pendCount (heap s)).
   { exact (eq_trans (proj1 (unchanged_call "install_step_go" _ _ _ _ _ eq_refl Go))
       (eq_trans (proj1 (unchanged_call "scratch_enter" _ _ _ _ _ eq_refl Scratch))

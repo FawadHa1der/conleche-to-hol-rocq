@@ -17,3 +17,13 @@ both the final count and group pairing targets. Twelve of the original
 The [base](../agua-elf-request-rows-v1/plan.json) is unchanged. The
 drafts still require compilation and recursive checking.
 `full_port_complete=false`.
+
+## Diagnostic result
+
+The [archive comparison](verify.json) confirmed 3,196 reuses, ten new
+compiles and seven blocked dependents. BlockRecord compiled in 2.484
+seconds after the previous timeout. All local block proofs except
+BlockFinal compiled. Its prerequisites include the same two failures
+in BasisPin and MachineStep as the [worker diagnostic](../agua-worker-core-local-v2/README.md).
+[Review](check-origins.log) checked 38,524 files for all 3,206
+successes. No kernel ran. `full_port_complete=false`.
