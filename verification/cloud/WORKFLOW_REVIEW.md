@@ -227,6 +227,30 @@ ELF selection separately would repeat its most expensive work. The new
 command retains the constant trace to distinguish active checking from
 an unresponsive job. A progress trace cannot certify a partial audit.
 
+## Reusing plans and HOL preparation
+
+For a new draft, [rocq_plan_delta.py](rocq_plan_delta.py) records the
+changed source records, ordered roots and SHA-256 of the full base,
+result and pins. Use a full plan for the base so recovery from Git is
+a single step. The command reconstructs the recursive order and checks
+both byte strings before it creates the output directory. A mismatched
+base, missing record or changed pin fails. Never replace an existing
+launch. The compiler runner takes the full inputs and verifies the
+sources and both coqdep reports exactly as before. The build archive
+retains both full input files.
+
+Three initial round trips reproduced 6,387,491 bytes of provisional
+plans and pins from 7,985 bytes of changes plus their existing bases.
+These are uncompressed sizes. This saves repeated review of thousands
+of identical records. It does not shorten kernel checking.
+
+For the [next HOL range](hol_knot_extension.py), the reviewed prefix
+can supply 49 pairs of compiler outputs. Verify all 49 before reuse,
+execute the initializers in order and compare the earlier audit stream.
+That removes 49 compile commands while preserving the kernel run. The
+first extension still requires a successful replay through row 110
+and independent registration review.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

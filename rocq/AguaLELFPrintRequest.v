@@ -3,7 +3,7 @@
     without identifying the implementation provided by the resolver. *)
 From Stdlib Require Import Lists.List ZArith.ZArith Bool.Bool.
 From ConLeche Require Import X64Words X64 X64ExecutionBound X64CallHoare
-  X64ELFMainCall X64ELFMapping X64OutputSteps X64OutputBytes X64OutputPaths
+  X64ELFMainCall X64ELFMapping X64PrintGuard X64OutputSteps X64OutputBytes X64OutputPaths
   X64OutputReturn X64CallerExecution X64CallerBytes X64OutputData
   X64PLTImage X64PLTExecution X64PLTDispatch X64PLTSymbols
   AguaLELFMainCall AguaLELFCallerStack AguaLELFCallerReady AguaLELFChecker
@@ -11,7 +11,7 @@ From ConLeche Require Import X64Words X64 X64ExecutionBound X64CallHoare
   AguaLProcessStatus AguaLPendingDriver AguaLDriverPhaseHeap AguaLSourceOutput
   AguaLELFSourceOutput AguaLPrintedArgs.
 Import X64Words X64 X64ExecutionBound X64CallHoare
-  X64ELFMainCall X64ELFMapping X64OutputSteps X64OutputBytes X64OutputPaths
+  X64ELFMainCall X64ELFMapping X64PrintGuard X64OutputSteps X64OutputBytes X64OutputPaths
   X64OutputReturn X64CallerExecution X64CallerBytes X64OutputData
   X64PLTImage X64PLTExecution X64PLTDispatch X64PLTSymbols
   AguaLELFMainCall AguaLELFCallerStack AguaLELFCallerReady AguaLELFChecker

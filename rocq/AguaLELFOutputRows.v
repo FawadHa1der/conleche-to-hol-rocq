@@ -124,9 +124,11 @@ Theorem caller_rows image value input mode rs d :
     (fun _ final _ out l => RowReport input (filePins image) final out l).
 Proof.
   intros FileOK Space Few.
+  assert (Small : Z.of_nat (List.length input) < halfModulus)
+    by (unfold halfModulus; lia).
   refine (AguaLELFPrintRequest.request image value input mode rs d _ FileOK Space Few _).
   intros initial final branch out l Seen.
-  exact (row_report _ _ _ _ _ _ _ ltac:(unfold halfModulus; lia) Seen).
+  exact (row_report input (filePins image) initial final branch out l Small Seen).
 Qed.
 
 End AguaLELFOutputRows.
