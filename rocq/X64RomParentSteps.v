@@ -1,0 +1,194 @@
+(** Execute the outer reader's actual return-value spills and both unsigned
+    bounds guards. The pin length is re-read at R15+1488 from the heap
+    after the four interner writes and the three local stores. *)
+From Stdlib Require Import Lists.List Strings.String Arith.PeanoNat ZArith.ZArith micromega.Lia.
+From ConLeche Require Import X64Words X64 X64Proofs X64Memory X64MemoryFrames
+  X64CheckAPinStart X64RomNamesBytes X64RomNamesHead X64RomNameBytes X64RomNameHead
+  X64RomNameDispatch X64RomChildReturn X64RomParentBytes X64RomParentFrame
+  X64NanonResumeNumeric X64NumericExecution X64ExecutionBound
+  AguaL AguaLCompilerLeaf AguaLPhysicalLayout AguaLPhysicalMemory
+  AguaLStatementPost AguaLPhysicalFrame AguaLStackOwnership
+  AguaLAbiInitialHeap AguaLCheckLoadedPresize AguaLCheckLoadedNanonPush
+  AguaLCheckLoadedReader AguaLCheckLoadedPins AguaCheckerInlinedData AguaCheckerTable.
+Import ListNotations X64Words X64 X64Proofs X64Memory X64MemoryFrames
+  X64CheckAPinStart X64RomNamesBytes X64RomNamesHead X64RomNameBytes X64RomNameHead
+  X64RomNameDispatch X64RomChildReturn X64RomParentBytes X64RomParentFrame
+  X64NanonResumeNumeric X64NumericExecution X64ExecutionBound
+  AguaLCompilerLeaf AguaLPhysicalLayout AguaLPhysicalMemory
+  AguaLStatementPost AguaLPhysicalFrame AguaLStackOwnership
+  AguaLAbiInitialHeap AguaLCheckLoadedPresize AguaLCheckLoadedNanonPush
+  AguaLCheckLoadedReader.
+Open Scope string_scope.
+Open Scope Z_scope.
+Open Scope list_scope.
+Unset Implicit Arguments.
+Module X64RomParentSteps.
+
+Lemma pushed_bytes input pins :
+  AguaL.bytes (nanonPushed input pins) pinsArray = pins.
+Proof. exact (presized_pins input pins). Qed.
+
+Local Opaque load checkerTable presized nanonPushed AguaCheckerInlinedData0001.
+
+Lemma parent_length b G input pins extra origin d :
+  LayoutOk G -> layoutTable G = checkerTable ->
+  pins = AguaCheckerInlinedData0001 ++ extra -> ParentFrame b G input pins origin d ->
+  load 8 (dmem d) (addr d (slot R15 1488)) = Some (U (address (List.length pins))) /\
+  10 <= U (address (List.length pins)).
+Proof.
+  intros Layout Table Match Frame.
+  destruct (reader_length G (nanonPushed input pins) d Layout Table
+    (pf_memory _ _ _ _ _ _ Frame) (pf_table _ _ _ _ _ _ Frame)) as [Read Size].
+  rewrite pushed_bytes in Read, Size. split; [exact Read|].
+  rewrite Size, Match, List.length_app, Nat2Z.inj_add,
+    AguaLCheckLoadedPins.pin_rom_size. lia.
+Qed.
+
+Lemma at_most_length length :
+  10 <= U length -> test CA (subFlags (W 10) length (sub (W 10) length)) = false.
+Proof.
+  intro Bound. cbn [test]. rewrite sub_carry_unsigned, sub_zero_equal.
+  change (U (W 10)) with 10.
+  destruct (10 <? U length) eqn:C; [reflexivity|].
+  apply Z.ltb_ge in C. rewrite (proj2 (Z.eqb_eq 10 (U length)) ltac:(lia)). reflexivity.
+Qed.
+
+Lemma parent_sp48 d : addr d (slot RSP 48) = offset (regs d RSP) 48.
+Proof. exact (pin_sp_address d 48). Qed.
+
+Definition savedHandle d := pinWrite d 16 (W 0).
+Definition savedCursor d := pinWrite (savedHandle d) 24 (W 2).
+Definition savedIndex d := pinWrite (setReg (savedCursor d) RAX (W 2)) 48 (W 2).
+Definition plusEight d :=
+  setReg (setFlags (setReg d RAX (W 2)) (addFlags (W 8) (W 2) (W 10))) RAX (W 10).
+Definition compared d limit :=
+  setFlags (plusEight d) (subFlags (W 10) limit (sub (W 10) limit)).
+Definition checked d limit := compared (compared (savedIndex d) limit) (W 2).
+Definition parentState b d limit := State (checked d limit) (romNameOffset b 209).
+
+Lemma twelve_steps b d limit :
+  ParentImage b (dmem d) -> regs d RAX = W 0 -> regs d RDI = W 2 ->
+  (exists old, load 8 (dmem d) (offset (regs d RSP) 16) = Some old) ->
+  let x := savedHandle d in
+  ParentImage b (dmem x) ->
+  (exists old, load 8 (dmem x) (offset (regs x RSP) 24) = Some old) ->
+  let y := savedCursor d in
+  ParentImage b (dmem y) -> NameSlot y 3 (W 2) ->
+  (exists old, load 8 (dmem y) (offset (regs y RSP) 48) = Some old) ->
+  let z := savedIndex d in
+  ParentImage b (dmem z) -> NameSlot z 6 (W 2) ->
+  load 8 (dmem z) (addr z (slot R15 1488)) = Some (U limit) -> 10 <= U limit ->
+  resume 12 (fun s => s = parentState b d limit) (State d (afterParentCall b)).
+Proof.
+  intros Image Zero Two Own16 x X Own24 y Y Cursor Own48 z Z Index Length Fit.
+  eapply (parent_step b _ _ d _ _ _ _ (op_148 b)); [exact Image|].
+  cbn [interp readOp]. rewrite readReg64, Zero. cbn [writeRM]. rewrite pin_sp16.
+  apply writeMem_wp. split; [exact Own16|].
+  eapply (parent_step b _ _ x _ _ _ _ (op_153 b)); [exact X|].
+  cbn [interp readOp]. rewrite readReg64. change (regs x RDI) with (regs d RDI).
+  rewrite Two. cbn [writeRM]. rewrite name_sp24.
+  apply writeMem_wp. split; [exact Own24|].
+  eapply (parent_step b _ _ y _ _ _ _ (op_158 b)); [exact Y|].
+  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
+  split; [rewrite name_sp24; exact Cursor|]. rewrite W_U, writeReg64. cbn [All].
+  eapply (parent_step b _ _ (setReg y RAX (W 2)) _ _ _ _ (op_163 b)); [exact Y|].
+  cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite parent_sp48.
+  apply writeMem_wp. split; [exact Own48|].
+  eapply (parent_step b _ _ z _ _ _ _ (op_168 b)); [exact Z|].
+  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
+  split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
+  eapply (parent_step b _ _ (setReg z RAX (W 2)) _ _ _ _ (op_173 b)); [exact Z|].
+  cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
+  eapply (parent_step b _ _ (plusEight z) _ _ _ _ (op_177 b)); [exact Z|].
+  cbn [interp]. rewrite readReg64. cbn [readOp readRM].
+  apply readMem_wp. exists (U limit). split; [exact Length|]. rewrite W_U. cbn [All].
+  pose (t := compared z limit).
+  eapply (parent_step b _ _ t _ _ _ _ (op_184 b)); [exact Z|].
+  cbn [interp].
+  assert (Fall : test CA (status t) = false) by exact (at_most_length limit Fit).
+  rewrite Fall. cbn [All].
+  eapply (parent_step b _ _ t _ _ _ _ (op_186 b)); [exact Z|].
+  cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
+  split; [rewrite parent_sp48; exact Index|]. rewrite W_U, writeReg64. cbn [All].
+  eapply (parent_step b _ _ (setReg t RAX (W 2)) _ _ _ _ (op_191 b)); [exact Z|].
+  cbn [interp readOp]. rewrite readReg64, writeReg64. cbn [All].
+  eapply (parent_step b _ _ (plusEight t) _ _ _ _ (op_195 b)); [exact Z|].
+  cbn [interp]. rewrite readReg64. cbn [readOp readRM].
+  apply readMem_wp. exists (U (W 2)).
+  split; [rewrite parent_sp48; exact Index|]. rewrite W_U. cbn [All].
+  eapply (parent_step b _ _ (checked d limit) _ _ _ _ (op_200 b)); [exact Z|].
+  cbn [interp]. change (test CAE (status (checked d limit))) with true. reflexivity.
+Qed.
+
+Lemma compared_frame b G input pins origin d limit :
+  ParentFrame b G input pins origin d ->
+  ParentFrame b G input pins origin (compared d limit).
+Proof.
+  intro Frame. unfold compared, plusEight.
+  apply parent_flags, parent_rax, parent_flags, parent_rax. exact Frame.
+Qed.
+
+Record ParentResult b G input pins origin v : Prop := {
+  pr_pc : pc v = romNameOffset b 209;
+  pr_frame : ParentFrame b G input pins origin (machine v);
+  pr_handle : NameSlot (machine v) 2 (W 0);
+  pr_cursor : NameSlot (machine v) 3 (W 2);
+  pr_index : NameSlot (machine v) 6 (W 2);
+  pr_end : regs (machine v) RAX = W 10;
+  pr_next : regs (machine v) RDI = W 2;
+  pr_length : 10 <= U (address (List.length pins))
+}.
+
+Theorem check_parent b G input pins extra origin r u :
+  LayoutOk G -> layoutTable G = checkerTable ->
+  pins = AguaCheckerInlinedData0001 ++ extra -> ParentOffStack b G ->
+  FrameBounds G (machine u) 14 ->
+  AtTagCall b G (presized input pins) (W 0) (afterRomNameCall b) (B 1) origin r ->
+  ChildResult b G input pins r u -> ParentImage b (dmem (machine u)) ->
+  forall bits, exists v rest, drive numericExecute 12 u bits = Some (v,rest) /\
+    ParentResult b G input pins origin v /\
+    (forall q, ~ InStack G (Z.to_nat (U q)) -> dmem (machine v) q = dmem (machine u) q).
+Proof.
+  intros Layout Table Match Apart Bounds Call Result Image bits.
+  pose (d := machine u).
+  pose (x := savedHandle d). pose (y := savedCursor d).
+  pose (a := setReg y RAX (W 2)). pose (z := savedIndex d).
+  pose (limit := address (List.length pins)).
+  pose proof (recover_parent b G input pins origin r u Layout Table Bounds Call Result Image) as F.
+  destruct (parent_store b G input pins origin d 2 (W 0) Layout Apart F ltac:(lia))
+    as [Own16 [X Same16]].
+  destruct (parent_store b G input pins origin x 3 (W 2) Layout Apart X ltac:(lia))
+    as [Own24 [Y Same24]].
+  pose proof (parent_rax b G input pins origin y (W 2) Y) as A.
+  destruct (parent_store b G input pins origin a 6 (W 2) Layout Apart A ltac:(lia))
+    as [Own48 [Z Same48]].
+  assert (Handle : NameSlot z 2 (W 0)).
+  { apply (reader_slot_other a 6 2 (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
+    change (NameSlot y 2 (W 0)).
+    apply (reader_slot_other x 3 2 (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
+    exact (name_slot_store d 2 (W 0)). }
+  assert (Cursor : NameSlot y 3 (W 2)) by exact (name_slot_store x 3 (W 2)).
+  assert (Index : NameSlot z 6 (W 2)) by exact (name_slot_store a 6 (W 2)).
+  destruct (parent_length b G input pins extra origin z Layout Table Match Z) as [Length Fit].
+  pose proof (twelve_steps b d limit Image (cr_handle _ _ _ _ _ _ Result)
+    (cr_cursor _ _ _ _ _ _ Result) Own16 (pf_image _ _ _ _ _ _ X) Own24
+    (pf_image _ _ _ _ _ _ Y) Cursor Own48 (pf_image _ _ _ _ _ _ Z) Index Length Fit) as Steps.
+  assert (Run : resume 12 (fun v => v = parentState b d limit) u).
+  { rewrite <- (cr_pc _ _ _ _ _ _ Result) in Steps. destruct u. exact Steps. }
+  destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
+  change (v = parentState b d limit) in Eq. subst v.
+  exists (parentState b d limit),rest. split; [exact Exec|]. split.
+  - constructor.
+    + reflexivity.
+    + change (ParentFrame b G input pins origin (compared (compared z limit) (W 2))).
+      apply compared_frame, compared_frame. exact Z.
+    + exact Handle.
+    + exact (reader_slot_other a 6 3 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia) Cursor).
+    + exact Index.
+    + reflexivity.
+    + exact (cr_cursor _ _ _ _ _ _ Result).
+    + exact Fit.
+  - intros q Off. exact (eq_trans (Same48 q Off) (eq_trans (Same24 q Off) (Same16 q Off))).
+Qed.
+
+End X64RomParentSteps.
