@@ -7,7 +7,7 @@ and 70,743 direct imports. [The plan](delta.json) uses the
 reuses from the [linked frontend](../agua-elf-linked-queue-v3/README.md)
 and 24 additional entries from the [guards and mapping selection](../agua-guards-and-map-v4/README.md).
 The [request check](inspect-start.log) matched all 11,077 inputs.
-This records a launch. Inspect the terminal result separately.
+The terminal review follows below.
 
 The dedicated `agua-linked` profile binds the complete target order and
 the hash of every source digest and direct import list. It preserves
@@ -26,7 +26,33 @@ The frozen memory review and earlier historical limits remain unchanged.
 This selection connects the prepared entry and print arguments to
 source rows and a typed queue. The mapping paths retain foreign service
 frames and the worker reduction still has semantic obligations.
-Even a successful kernel check would leave `full_port_complete=false`.
+
+## Passed recursive audit
+
+The [kernel receipt](kernel-receipt.json) records exit zero on
+16 December at 10:01:57 UTC after 6,825.50 seconds. All four
+categories in the [assumption report](kernel-summary.txt) are empty.
+[Independent inspection](inspect-finish.log) checked the request and
+receipt, all 11,077 inputs and one visit to every selected library.
+[Compiler review](check-origins.log) checked 66,200 files, accounting
+for all 5,535 original compiles. The [terminal record](terminal-tool-return.json)
+matches the [launch](launch-tool-return.json).
+
+The 65,217 samples show peak RSS of 8,161,046,528 bytes. Minimum
+headroom was 14,451,834,880 bytes. The [terminal digests](inspect-kernel.log)
+bind the kernel receipt and log. All [five snapshots](inspect-prefixes.log)
+match the final evidence. The [archive](build.tar.gz) retains the result,
+sources, markers, plans, driver snapshots, commands and complete logs.
+It excludes the compiler objects already preserved at their origins.
+Check [the archive hash](build.tar.gz.sha256) from the repository root.
+
+The request preserves all 5,511 linked queue modules plus 24 from the
+guard and mmap selection. It also preserves the full return-trace audit
+and the earlier interrupted 1,333-module checker selection. Their
+original evidence and statuses remain separate. The checked theorems
+retain hypotheses about the running checker, service frames, input
+and source semantics. The later ordered worker and buffered read
+drafts fall outside this request. `full_port_complete=false`.
 
 ## Recovering the compiler inputs
 
@@ -45,7 +71,10 @@ and verifies each new path by SHA-256. On filesystems without hard links
 it copies the data. Published restorations always use independent copies.
 Shared receipts are checked once per distinct path, module, source and
 output. Every retry must still match the original compiler's input digest.
-The full disk trial for this new option remains pending.
+The [full trial](restore-trial.log) passed with 123,400 checked files
+and 5,744 distinct compiler receipts. It verified 32,657 private links,
+avoiding 2,186,367,086 bytes of duplicate data. The temporary directory
+was discarded and the live builds stayed in place.
 Do not use `--restore` over a live build. The instructions in the
 [linked recovery guide](../agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
 also apply here, with the final two compiler origins in linked-v3 and

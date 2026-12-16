@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-one further recursive checks passed. The closures overlap.
+Twenty-two further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -34,6 +34,7 @@ Twenty-one further recursive checks passed. The closures overlap.
 | [Source error classes](evidence/agua-source-aborts-v2/README.md) | 395 | Reason table and class zero for errors from the 1,520 no-verdict functions |
 | [Loaded x64 acceptance branch](evidence/agua-pending-verdict-v10/README.md) | 2,013 | Prepared caller through checker return and print guard, conditional on live resources |
 | [Prepared x64 return](evidence/agua-elf-return-trace-v2/README.md) | 2,062 | Signed job-count load to caller, conditional service or redirected RETs without output |
+| [Linked queue, guards and x64 mapping](evidence/agua-linked-audit-v1/README.md) | 5,535 | Typed queue and actual worker calls, open call simulations and service premises |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -127,7 +128,7 @@ The [linked frontend retry](evidence/agua-elf-linked-queue-v3/README.md)
 compiled all 5,511 modules, including the accepting print arguments
 with a unique typed queue and the observed phase B calls. It reused
 5,508 compiles from the [earlier build](evidence/agua-elf-linked-queue-v2/README.md).
-It still needs recursive checking. On a clean machine use
+The combined audit below covers every module. On a clean machine use
 `python3 -B verification/cloud/restore_rocq_origins.py agua --linked`
 to trial the queue and return origins together. See the
 [restore instructions](evidence/agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
@@ -165,8 +166,11 @@ cut the timed out flag proof to 1.859 seconds. The
 [guard retry](evidence/agua-guards-and-map-v4/README.md) compiled
 all 3,200 modules with 3,193 reuses. The
 [combined recursive audit](evidence/agua-linked-audit-v1/README.md)
-launched with all 5,535 distinct compiler receipts. Until its terminal
-record and review pass, the latest recursive success covers 2,062 modules.
+passed all 48 targets and 5,535 project modules in 6,825.50 seconds.
+All four assumption categories are empty. The inspection confirmed
+11,077 request inputs and 65,217 resource samples. The later
+[ordered worker and block drafts](evidence/agua-ordered-workers-v1/README.md)
+still need compilation and checking.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)
