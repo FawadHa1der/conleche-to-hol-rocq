@@ -105,3 +105,10 @@ All other destinations must be absent. Run the printed
 `rocq_incremental.py --check-origins` command separately with the
 pinned toolchain. See the [initial tests](linked-restore-tests.log)
 and [119 tests with shared inputs](linked-restore-tests-v2.log).
+
+The [combined trial](trial_shared.py) exercised Main and Agua in sequence
+with private destinations. The [log](trial-shared.log) records 21,747
+and 93,426 file checks respectively and three matching pre-existing
+directories. The trial used 3,700 linked entries. It did not modify
+the original builds. The [3,850-module check](restore-3850.log) adds
+150 fresh compiles through AguaLArenaLiteralKindFindCall.
