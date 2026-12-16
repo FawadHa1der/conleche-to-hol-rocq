@@ -100,7 +100,9 @@ for the next compile. It retains all five roots as dependencies or targets
 and adds the remaining arithmetic cases, literal call sites and their
 join to both worker calls. The [push return draft](evidence/x64-nanon-return-v1/README.md)
 now includes that entire selection and the 68 native steps of the
-non-growing push. Use only the latest selection for compilation.
+non-growing push. The [combined return and worker draft](evidence/agua-ordered-effects-v1/README.md)
+extends the native path to 88 instructions and derives the input
+bounds at both worker roots. Use that last selection for compilation.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
