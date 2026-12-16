@@ -65,8 +65,9 @@ return trace and the corrected pin and boot proofs. Inspect the terminal
 result before starting another check. Compiler successes and saved
 progress alone do not constitute a recursive result.
 
-The [installation case selection](evidence/agua-install-report-v1/README.md)
-includes the [output report](evidence/agua-output-report-v1/README.md)
+The [worker guard selection](evidence/agua-worker-guard-v1/README.md)
+includes the [installation cases](evidence/agua-install-report-v1/README.md),
+the [output report](evidence/agua-output-report-v1/README.md)
 and the [source report draft](evidence/agua-source-report-v1/README.md).
 Use the largest selection for one diagnostic. Its new sources are outside
 the 75-target request. See the shared delta instructions for expansion.
