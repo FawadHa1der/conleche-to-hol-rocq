@@ -65,8 +65,9 @@ return trace and the corrected pin and boot proofs. Inspect the terminal
 result before starting another check. Compiler successes and saved
 progress alone do not constitute a recursive result.
 
-The [grouped selection](evidence/agua-local-reports-v1/README.md)
-includes the [local failure proofs](evidence/agua-local-failure-v1/README.md),
+The [interner selection](evidence/agua-interner-reports-v1/README.md)
+includes the [grouped queries](evidence/agua-local-reports-v1/README.md),
+the [local failure proofs](evidence/agua-local-failure-v1/README.md),
 the [CLI cases](evidence/agua-cli-cases-v1/README.md),
 the [worker guards](evidence/agua-worker-guard-v1/README.md),
 [installation cases](evidence/agua-install-report-v1/README.md),

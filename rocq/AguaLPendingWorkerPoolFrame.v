@@ -152,7 +152,7 @@ Proof.
   eapply read_framed_word_store; [exact (F CParam eq_refl)|exact Param].
 Qed.
 
-Definition PoolReads m t := StringsStable m t /\ ListStable m t /\ Valid t /\ ExprStable m t.
+Definition PoolReads m t := StringsStable m t /\ ListStable m t /\ (Valid m -> Valid t) /\ ExprStable m t.
 Theorem preserved k f args s vs t :
   pool f = true -> invoke P (exec P k) f args s = Ok (vs,t) ->
   PoolReads (heap s) (heap t) -> forall y, Observed y (heap s) -> Advance y (heap t).
@@ -160,7 +160,7 @@ Proof.
   intros Member Run (Str & Lists & Tags & Expr) y [[N L Inv] [U E]].
   pose proof (frame _ _ _ _ _ _ Member Run) as F.
   destruct (list_grow _ _ _ U Lists) as (us & SeenLists & NextLists).
-  destruct (expr_grow _ _ _ E Tags Expr) as (e & SeenExpr & NextExpr).
+  destruct (expr_grow _ _ _ E (Tags (from_expr _ _ E)) Expr) as (e & SeenExpr & NextExpr).
   exists (Graphs (ng y) (lg y) us e). split.
   - split; [constructor|exact (conj SeenLists SeenExpr)].
     + exact (names _ _ _ F Str N).

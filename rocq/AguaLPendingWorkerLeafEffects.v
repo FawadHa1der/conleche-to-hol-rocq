@@ -36,7 +36,7 @@ Definition InternReads c m values t := match c with
   | CSucc => Present m (hd (W 0) values)
   | CMax | CIMax => Present m (hd (W 0) values) /\ Present m (hd (W 0) (tl values))
   | CLevels => ListStable m t
-  | CLit => Valid t /\ ExprStable m t
+  | CLit => (Valid m -> Valid t) /\ ExprStable m t
   | _ => ExprStable m t
 end.
 
@@ -87,7 +87,7 @@ Lemma expression c m t values :
   InternReads c m values t -> Valid t /\ ExprStable m t.
 Proof.
   intros Kind Frame Initial Facts. destruct (F.cases c CLit) as [Same|Other].
-  - subst c. exact Facts.
+  - subst c. exact (conj (proj1 Facts Initial) (proj2 Facts)).
   - split; [exact (tags _ _ _ Other Frame Initial)|].
     destruct c; first [discriminate Kind|exact Facts|exfalso;apply Other;reflexivity].
 Qed.
