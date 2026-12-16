@@ -37,14 +37,19 @@ Proof.
   rewrite <- (proj1 (proj1 N)),(proj1 (level_stores_observed levels m L)). exact Off.
 Qed.
 
+(** After the word-size test, reason about an arbitrary decoded handle.
+    No tier test depends on the reduction of 32-bit conversion. *)
+Local Opaque U AguaLArenaHandle.tier decode isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Lemma names_extend names on : nameScratchOpen names = false ->
   NameViewsExtend names (resetNames names on).
 Proof.
   intros Closed h node View. unfold nameView in *.
   rewrite Closed in View. destruct (U h <? hmodulus); [|discriminate].
-  destruct (isWide (@decode NameKind h)); [discriminate|].
+  cbv zeta in View |- *.
+  set (decoded := (@decode NameKind h)) in *. clearbody decoded.
+  destruct (isWide decoded); [discriminate|].
   unfold nameRowsAt in *.
-  destruct (tier (@decode NameKind h) =? 0); [exact View|discriminate].
+  destruct (tier decoded =? 0); [exact View|discriminate].
 Qed.
 
 Theorem enabled_state names levels m t :

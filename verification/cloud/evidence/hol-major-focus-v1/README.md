@@ -20,3 +20,9 @@ across 68 of the 69 exports. It omits row 114's final memo proof, which
 needs the full preceding structural frame results. Only the full replay
 and independent review can extend the registered prefix. The pins stage
 expects that replay through row 166. No registration credit is claimed.
+
+The first [row 119 trial](major-119-a.log) passed exports 1, 2, 4,
+5 and 8. The third failed in `MATCH_MP_TAC`. Exports 6, 7 and 9 were
+blocked by their dependencies. The [review](review.json) checks the
+observed success, failure and blocking events as well as both receipts
+and input hashes. The registered prefix is unchanged.

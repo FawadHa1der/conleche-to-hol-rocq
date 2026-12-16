@@ -93,13 +93,6 @@ Qed.
 
 Local Ltac reduce H :=
   cbn [step evalE evalC evalCmp bind setHeap setLoc locals heap Nat.eqb] in H.
-Local Ltac load_word H v Eq :=
-  match type of H with
-  | context [ld64 ?m ?a ?i] =>
-    unfold ld64 at 1 in H; unfold AguaL.checked at 1 in H;
-    destruct (getZ (words m a) (U i)) as [v|] eqn:Eq;
-    reduce H; [|discriminate]
-  end.
 Local Ltac store_word H :=
   match type of H with
   | context [if bound ?idx ?xs then _ else _] =>
@@ -112,15 +105,36 @@ Lemma write k rest s r t :
   Added CFVar (heap s) (heap t) [locals s 1;locals s 2].
 Proof.
   intros Tier Safe Run. unfold writeFvar in Run. reduce Run.
-  load_word Run c Count.
+  match type of Run with
+  | context [ld64 ?m ?a ?i] =>
+    unfold ld64 at 1 in Run; unfold AguaL.checked at 1 in Run;
+    destruct (getZ (words m a) (U i)) as [c|] eqn:Count;
+    reduce Run; [|discriminate]
+  end.
   destruct (U (W 67108864) <=? U c) eqn:Cap; reduce Run; [discriminate|].
   destruct (U (evalBin BShr (len64 (heap s) (tierA 25 (locals s 0))) (W 1)) <=? U c)
     eqn:Space; reduce Run; [discriminate|].
   destruct (U (len64 (heap s) (tierA 61 (locals s 0))) <=? U c);
     reduce Run; [discriminate|].
-  load_word Run slots Header.
+  match type of Run with
+  | context [ld64 ?m ?a ?i] =>
+    unfold ld64 at 1 in Run; unfold AguaL.checked at 1 in Run;
+    destruct (getZ (words m a) (U i)) as [slots|] eqn:Header;
+    reduce Run; [|discriminate]
+  end.
   store_word Run. store_word Run.
-  load_word Run offset Offset. load_word Run generation Generation.
+  match type of Run with
+  | context [ld64 ?m ?a ?i] =>
+    unfold ld64 at 1 in Run; unfold AguaL.checked at 1 in Run;
+    destruct (getZ (words m a) (U i)) as [offset|] eqn:Offset;
+    reduce Run; [|discriminate]
+  end.
+  match type of Run with
+  | context [ld64 ?m ?a ?i] =>
+    unfold ld64 at 1 in Run; unfold AguaL.checked at 1 in Run;
+    destruct (getZ (words m a) (U i)) as [generation|] eqn:Generation;
+    reduce Run; [|discriminate]
+  end.
   store_word Run. store_word Run. store_word Run.
   assert (C : count (constructorSchema CFVar) (heap s) (locals s 0) = c).
   { unfold count,readWord,getD. cbn [constructorSchema countAddress].

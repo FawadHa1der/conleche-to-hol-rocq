@@ -106,44 +106,44 @@ Lemma rows c m t tail before :
 Proof.
   intros F Add Obs.
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_bvars _ _ _ Obs)) as (new_bvar & O0 & E0).
-  { intros _. exists (field (constructorSchema CBVar) t (W 0) (count (constructorSchema CBVar) m (W 0)) (W 0)). reflexivity. }
+    (expr_bvars _ _ _ Obs)
+    ltac:(intros _; exists (field (constructorSchema CBVar) t (W 0) (count (constructorSchema CBVar) m (W 0)) (W 0)); reflexivity)) as (new_bvar & O0 & E0).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_fvars _ _ _ Obs)) as (new_fvar & O1 & E1).
-  { intros _. exists (field (constructorSchema CFVar) t (W 0) (count (constructorSchema CFVar) m (W 0)) (W 0),
-      field (constructorSchema CFVar) t (W 0) (count (constructorSchema CFVar) m (W 0)) (W 1)). reflexivity. }
+    (expr_fvars _ _ _ Obs)
+    ltac:(intros _; exists (field (constructorSchema CFVar) t (W 0) (count (constructorSchema CFVar) m (W 0)) (W 0),
+      field (constructorSchema CFVar) t (W 0) (count (constructorSchema CFVar) m (W 0)) (W 1)); reflexivity)) as (new_fvar & O1 & E1).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_sorts _ _ _ Obs)) as (new_sort & O2 & E2).
-  { intros _. exists (field (constructorSchema CSort) t (W 0) (count (constructorSchema CSort) m (W 0)) (W 0)). reflexivity. }
+    (expr_sorts _ _ _ Obs)
+    ltac:(intros _; exists (field (constructorSchema CSort) t (W 0) (count (constructorSchema CSort) m (W 0)) (W 0)); reflexivity)) as (new_sort & O2 & E2).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_consts _ _ _ Obs)) as (new_const & O3 & E3).
-  { intros _. exists (packedFieldLow (constructorSchema CConst) t (W 0) (count (constructorSchema CConst) m (W 0)),
-      packedFieldHigh (constructorSchema CConst) t (W 0) (count (constructorSchema CConst) m (W 0))). reflexivity. }
+    (expr_consts _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CConst) t (W 0) (count (constructorSchema CConst) m (W 0)),
+      packedFieldHigh (constructorSchema CConst) t (W 0) (count (constructorSchema CConst) m (W 0))); reflexivity)) as (new_const & O3 & E3).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_apps _ _ _ Obs)) as (new_app & O4 & E4).
-  { intros _. exists (packedFieldLow (constructorSchema CApp) t (W 0) (count (constructorSchema CApp) m (W 0)),
-      packedFieldHigh (constructorSchema CApp) t (W 0) (count (constructorSchema CApp) m (W 0))). reflexivity. }
+    (expr_apps _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CApp) t (W 0) (count (constructorSchema CApp) m (W 0)),
+      packedFieldHigh (constructorSchema CApp) t (W 0) (count (constructorSchema CApp) m (W 0))); reflexivity)) as (new_app & O4 & E4).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_lams _ _ _ Obs)) as (new_lam & O5 & E5).
-  { intros _. exists (packedFieldLow (constructorSchema CLam) t (W 0) (count (constructorSchema CLam) m (W 0)),
-      packedFieldHigh (constructorSchema CLam) t (W 0) (count (constructorSchema CLam) m (W 0))). reflexivity. }
+    (expr_lams _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CLam) t (W 0) (count (constructorSchema CLam) m (W 0)),
+      packedFieldHigh (constructorSchema CLam) t (W 0) (count (constructorSchema CLam) m (W 0))); reflexivity)) as (new_lam & O5 & E5).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_foralls _ _ _ Obs)) as (new_forall & O6 & E6).
-  { intros _. exists (packedFieldLow (constructorSchema CForall) t (W 0) (count (constructorSchema CForall) m (W 0)),
-      packedFieldHigh (constructorSchema CForall) t (W 0) (count (constructorSchema CForall) m (W 0))). reflexivity. }
+    (expr_foralls _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CForall) t (W 0) (count (constructorSchema CForall) m (W 0)),
+      packedFieldHigh (constructorSchema CForall) t (W 0) (count (constructorSchema CForall) m (W 0))); reflexivity)) as (new_forall & O6 & E6).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_lets _ _ _ Obs)) as (new_let & O7 & E7).
-  { intros _. exists (packedFieldLow (constructorSchema CLet) t (W 0) (count (constructorSchema CLet) m (W 0)),
+    (expr_lets _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CLet) t (W 0) (count (constructorSchema CLet) m (W 0)),
       packedFieldHigh (constructorSchema CLet) t (W 0) (count (constructorSchema CLet) m (W 0)),
-      field (constructorSchema CLet) t (W 0) (count (constructorSchema CLet) m (W 0)) (W 1)). reflexivity. }
+      field (constructorSchema CLet) t (W 0) (count (constructorSchema CLet) m (W 0)) (W 1)); reflexivity)) as (new_let & O7 & E7).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_lits _ _ _ Obs)) as (new_lit & O8 & E8).
-  { intro H. subst c. exact (literal _ _ _ Add). }
+    (expr_lits _ _ _ Obs)
+    ltac:(intro H; subst c; exact (AguaLPendingPinRows.literal _ _ _ Add))) as (new_lit & O8 & E8).
   destruct (AguaLPendingPinRows.persistent _ _ _ _ _ _ _ _ F Add
-    (expr_projs _ _ _ Obs)) as (new_proj & O9 & E9).
-  { intros _. exists (packedFieldLow (constructorSchema CProj) t (W 0) (count (constructorSchema CProj) m (W 0)),
+    (expr_projs _ _ _ Obs)
+    ltac:(intros _; exists (packedFieldLow (constructorSchema CProj) t (W 0) (count (constructorSchema CProj) m (W 0)),
       field (constructorSchema CProj) t (W 0) (count (constructorSchema CProj) m (W 0)) (W 1),
-      packedFieldHigh (constructorSchema CProj) t (W 0) (count (constructorSchema CProj) m (W 0))). reflexivity. }
+      packedFieldHigh (constructorSchema CProj) t (W 0) (count (constructorSchema CProj) m (W 0))); reflexivity)) as (new_proj & O9 & E9).
   exists (ExprTables new_bvar new_fvar new_sort new_const new_app new_lam new_forall new_let new_lit new_proj). split.
   - constructor; [exact O0|exact O1|exact O2|exact O3|exact O4|exact O5|exact O6|exact O7|exact O8|exact O9].
   - split; [exact E0|]. split; [exact E1|]. split; [exact E2|]. split; [exact E3|]. split; [exact E4|]. split; [exact E5|]. split; [exact E6|]. split; [exact E7|]. split; [exact E8|]. exact E9.

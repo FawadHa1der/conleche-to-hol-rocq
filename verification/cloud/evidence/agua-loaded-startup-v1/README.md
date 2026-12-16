@@ -16,3 +16,11 @@ slice bounds are still premises. `AguaLPendingPinResidual` reduces the
 remaining graph effects to name and level pushes and selected slice
 bounds. It does not establish their correctness. Compilation is diagnostic,
 with no correspondence or kernel acceptance. `full_port_complete=false`.
+
+The [diagnostic](verify.json) stopped at the 300-second wall limit in
+`AguaLPendingGraphSyntax`. The tier case alone took 116.878 seconds.
+The [archive](build.retry.xz) uses the diagnostic archive base
+`agua-pending-erec-suffix-v4/build.tar.gz`. All 2,041 successful receipts
+were checked, including 2,034 reuses and seven fresh compiler outputs.
+The stalled module has no success marker. The [retry](../agua-loaded-startup-v2/README.md)
+uses an abstract decoded handle after the word-size check.

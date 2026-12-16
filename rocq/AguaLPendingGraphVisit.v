@@ -21,6 +21,9 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingGraphVisit.
 
+(** After the word-size test, reason about an arbitrary decoded handle.
+    No tier test depends on the reduction of 32-bit conversion. *)
+Local Opaque U AguaLArenaHandle.tier decode isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Lemma retain x y m :
   Observed x m -> Closed x -> Grows x y -> Grows x (cleared y false).
 Proof.
@@ -34,8 +37,10 @@ Proof.
   - intros h a At. pose proof (Names _ _ At) as Fresh.
     unfold nameView,nameRowsAt in At,Fresh |- *. rewrite NamesOff in At.
     destruct (U h <? hmodulus); [|discriminate].
-    destruct (isWide (@decode NameKind h)); [discriminate|].
-    destruct (tier (@decode NameKind h) =? 0); [exact Fresh|discriminate].
+    cbv zeta in At,Fresh |- *.
+    set (decoded := (@decode NameKind h)) in *. clearbody decoded.
+    destruct (isWide decoded); [discriminate|].
+    destruct (tier decoded =? 0); [exact Fresh|discriminate].
   - split.
     + intros h a d At.
       change (levelView (resetLevelScratch (lg y) false) h = Some (a,d)).
@@ -45,11 +50,15 @@ Proof.
       * intros h a At. pose proof (Us _ _ At) as Fresh.
         unfold universeListView,universeListRowsAt in At,Fresh |- *. rewrite ListsOff in At.
         destruct (U h <? hmodulus); [|discriminate].
-        destruct (tier (@decode LevelsKind h) =? 0); [exact Fresh|discriminate].
+        cbv zeta in At,Fresh |- *.
+        set (decoded := (@decode LevelsKind h)) in *. clearbody decoded.
+        destruct (tier decoded =? 0); [exact Fresh|discriminate].
       * intros h a At. pose proof (Es _ _ At) as Fresh.
         unfold exprView,exprRowsAt in At,Fresh |- *. rewrite ExprOff in At.
         destruct (U h <? hmodulus); [|discriminate].
-        destruct (tier (@decode ExprKind h) =? 0); [exact Fresh|discriminate].
+        cbv zeta in At,Fresh |- *.
+        set (decoded := (@decode ExprKind h)) in *. clearbody decoded.
+        destruct (tier decoded =? 0); [exact Fresh|discriminate].
 Qed.
 
 Open Scope nat_scope.

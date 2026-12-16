@@ -87,19 +87,26 @@ Proof.
     + constructor; apply empty_rows; exact Room.
 Qed.
 
+(** After the word-size test, reason about an arbitrary decoded handle.
+    No tier test depends on the reduction of 32-bit conversion. *)
+Local Opaque U AguaLArenaHandle.tier decode isWide AguaLArenaHandle.tag AguaLArenaHandle.index.
 Lemma lists_extend graph on : universeListsOpen graph = false ->
   UniverseListViewsExtend graph (resetLists graph on).
 Proof.
   intros Closed h value View. unfold universeListView,universeListRowsAt in *.
   rewrite Closed in View. destruct (U h <? hmodulus); [|discriminate].
-  destruct (tier (@decode LevelsKind h) =? 0); [exact View|discriminate].
+  cbv zeta in View |- *.
+  set (decoded := (@decode LevelsKind h)) in *. clearbody decoded.
+  destruct (tier decoded =? 0); [exact View|discriminate].
 Qed.
 Lemma expr_extend graph on : exprScratchOpen graph = false ->
   ExprViewsExtend graph (resetExpr graph on).
 Proof.
   intros Closed h value View. unfold exprView,exprRowsAt in *.
   rewrite Closed in View. destruct (U h <? hmodulus); [|discriminate].
-  destruct (tier (@decode ExprKind h) =? 0); [exact View|discriminate].
+  cbv zeta in View |- *.
+  set (decoded := (@decode ExprKind h)) in *. clearbody decoded.
+  destruct (tier decoded =? 0); [exact View|discriminate].
 Qed.
 
 End AguaLPendingGraphSyntax.
