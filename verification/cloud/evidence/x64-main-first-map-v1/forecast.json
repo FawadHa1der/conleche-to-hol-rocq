@@ -1,0 +1,98 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "agua",
+  "modules": 463,
+  "selectable": 458,
+  "compile_budget": 5,
+  "definite_compile_if_reached": 5,
+  "conditional": 0,
+  "shared_new": 0,
+  "minimal_roots": [
+    "X64MainMapRoute"
+  ],
+  "profile_roots": [
+    "X64MainMapRoute"
+  ],
+  "graph_roots_with_work": [
+    "X64MainMapRoute"
+  ],
+  "targets": [
+    {
+      "target": "X64MainMapRoute",
+      "modules": 463,
+      "origins": {
+        "/workspace/.proof-native/agua-pending-worker-v2": 458
+      },
+      "selectable": 458,
+      "compile_budget": 5,
+      "conditional": 0,
+      "extra_in_order": 5,
+      "extra_conditional": 0,
+      "unique_to_target": 5
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "X64MainMapRoute"
+      ],
+      "modules": [
+        "X64MainMapDecode",
+        "X64MainMapFlags",
+        "X64MainMapGuard",
+        "X64MainMapCall",
+        "X64MainMapRoute"
+      ]
+    }
+  ],
+  "pending": {
+    "X64MainMapDecode": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "X64MainMapFlags": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainMapDecode"
+      ]
+    },
+    "X64MainMapGuard": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainMapDecode",
+        "X64MainMapFlags"
+      ]
+    },
+    "X64MainMapCall": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainMapDecode",
+        "X64MainMapGuard"
+      ]
+    },
+    "X64MainMapRoute": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainMapCall",
+        "X64MainMapDecode",
+        "X64MainMapFlags",
+        "X64MainMapGuard"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/agua-pending-worker-v2": 458
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/agua-pending-worker-v2"
+  ],
+  "origin_files_hashed": 6047,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "f6c0e8fb4c75140354bc0f63bc311e4c76a9004f30e8c0bd6532c0e8b7c27772"
+}
