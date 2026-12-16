@@ -46,10 +46,14 @@ need(verified == attempt, 'wrong kernel execution')
 receipt = json.loads((attempt / 'receipt.json').read_bytes())
 for doc in (result, receipt):
     need(doc['full_port_complete'] is False and doc['proof_acceptance'] is False, 'flags')
-terminal = json.loads((here / 'terminal-tool-return.json').read_bytes())
-started = json.loads((here / 'launch-tool-return.json').read_bytes())
-need(terminal['result']['exit_code'] == 0 and
-     terminal['arguments']['session_id'] == started['result']['session_id'], 'terminal mismatch')
+if (here / 'terminal-tool-return.json').exists():
+    terminal = json.loads((here / 'terminal-tool-return.json').read_bytes())
+    started = json.loads((here / 'launch-tool-return.json').read_bytes())
+    need(terminal['result']['exit_code'] == 0 and
+         terminal['arguments']['session_id'] == started['result']['session_id'], 'terminal mismatch')
+else:
+    from check_orphan import check
+    check(receipt['leader'], result, json.loads((here/'driver.log').read_text().splitlines()[-1]))
 expected = identity(receipt['leader'])
 elapsed = -1
 peak = 0

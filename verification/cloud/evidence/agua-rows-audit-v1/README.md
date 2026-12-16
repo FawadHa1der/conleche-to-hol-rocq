@@ -44,3 +44,21 @@ store only the newly appended portions of the log and resource samples.
 Each snapshot is individually reconstructed against the running attempt.
 Use `python3 -B progress/check.py` here to check the preserved prefixes.
 No snapshot establishes a completed proof.
+
+## Terminal session lost during the kernel run
+
+After the environment restarted the tool connection, polling the original
+session returned `Unknown process id 93756`. The original Python driver
+was still running under PID 1. The live kernel's PID, parent and start
+ticks matched its first sample and the accumulating checkpoints.
+[The observation](surviving-processes.json) binds both command vectors,
+executables, working directories and output paths to the [launch](launch-tool-return.json)
+and the kernel request. The [observer](orphan.py) reads Linux procfs.
+It does not control the driver or write any original inputs.
+
+The original terminal tool return is unavailable. The [recovery check](check_orphan.py)
+requires the same driver's retained Linux exit status, the final driver
+summary, kernel receipt, result and launch identities. Observation tool
+returns are kept separately. There is no inferred terminal tool return.
+The [finish inspector](inspect-finish.py) still requires all kernel,
+origin, trace and assumption checks. A live observation gives no proof credit.
