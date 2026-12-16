@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-three further recursive checks passed. The closures overlap.
+Twenty-four further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -36,6 +36,7 @@ Twenty-three further recursive checks passed. The closures overlap.
 | [Prepared x64 return](evidence/agua-elf-return-trace-v2/README.md) | 2,062 | Signed job-count load to caller, conditional service or redirected RETs without output |
 | [Linked queue, guards and x64 mapping](evidence/agua-linked-audit-v1/README.md) | 5,535 | Typed queue and actual worker calls, open call simulations and service premises |
 | [x64 read, resize and region chains](evidence/x64-main-read-local-v4/README.md) | 506 | Conditional service frames and modeled reads, separate entry points |
+| [Ordered worker and linked x64 audit](evidence/agua-ordered-audit-v1/README.md) | 6,002 | Original worker state is incompatible with an open scratch visit. Call correspondence and services remain conditional. |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -182,7 +183,13 @@ modules for the fallback, read and region paths. A separate
 all 3,528 modules. The [block build](evidence/agua-worker-block-local-v1/README.md)
 also compiled ten new modules. The [joint selection](evidence/agua-ordered-workers-v3/README.md)
 compiled all 5,982 modules. A [combined recursive audit](evidence/agua-ordered-audit-v1/README.md)
-started with 57 targets, 6,002 modules and 12,011 verified inputs.
+passed all 57 targets, 6,002 modules and 12,011 verified inputs with
+four empty assumption categories. A live visit starts with scratch open,
+which conflicts with the old constructed level-state premise. Do not use
+that conditional result as a proof of a worker execution. The
+[three draft patches](evidence/agua-buffered-open-draft-v1/README.md)
+and [combined compiler selection](evidence/agua-loaded-startup-v1/README.md)
+target this problem separately.
 [Ordered recovery](evidence/agua-ordered-recovery-v1/README.md) verifies
 the ten new compiler batches with their original parents. Use the
 `agua --ordered` option to include the earlier audit and main continuation.
