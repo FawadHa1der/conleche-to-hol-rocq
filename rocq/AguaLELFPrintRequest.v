@@ -18,10 +18,10 @@ Import X64Words X64 X64ExecutionBound X64CallHoare
   AguaLELFWholeImage AguaLELFPLT AguaLCheckerImage AguaLNumericChecker
   AguaLProcessStatus AguaLPendingDriver AguaLDriverPhaseHeap AguaLSourceOutput
   AguaLELFSourceOutput AguaLPrintedArgs.
-Open Scope Z_scope.
-Unset Implicit Arguments.
 From ConLeche Require Import X64OutputBoundary X64MainReturnFrame AguaLPhysicalLayout.
 Import X64OutputBoundary X64MainReturnFrame AguaLPhysicalLayout.
+Open Scope Z_scope.
+Unset Implicit Arguments.
 Module AguaLELFPrintRequest.
 
 Definition putsLine l :=

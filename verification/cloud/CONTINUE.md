@@ -113,9 +113,11 @@ test equality and timed out in the low-word proof. The
 separates the 32 extensions independent of AguaLNumericChecker
 from the 15 needing it. [All 461 modules](evidence/agua-elf-output-local-v5/README.md)
 in this selection compiled and passed origin checks. The
-[full build](evidence/agua-elf-main-return-v3/delta.json) restores
-all nine original targets before refreshing the larger installer selection.
-Full checker correspondence remains unverified.
+[full build](evidence/agua-elf-main-return-v5/README.md) now compiles
+all 2,060 modules. Both grouped compiler queries report closure for
+25 claims across the prepared sequential execution and conditional
+return to the caller. Recursive checking of these extensions and
+full checker correspondence remain open.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
