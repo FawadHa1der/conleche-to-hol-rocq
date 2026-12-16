@@ -66,6 +66,15 @@ Local Lemma zero_mask d r : regs d r = W 0 ->
   W (Z.land (U (regs d r)) (U (W 1))) = W 0.
 Proof. intro Zero. rewrite Zero. reflexivity. Qed.
 
+Local Lemma masked_regs d flags a v :
+  regs (setReg (setFlags (setReg d RSI a) flags) RSI v) RDI = regs d RDI.
+Proof. reflexivity. Qed.
+
+Local Lemma saved_index d flags a v :
+  regs (pinWrite (setReg (setFlags (setReg (reserved d) RSI a) flags) RSI v) 0 (W 0)) R8 =
+  regs d R8.
+Proof. reflexivity. Qed.
+
 Lemma enter b G input pins ret caller d n Q :
   LayoutOk G -> layoutTable G = checkerTable -> Placed b G ->
   AtNanonPush b G (presized input pins) ret caller (State d (nanonPushPC b)) ->
@@ -111,7 +120,7 @@ Proof.
   eapply (push_step b _ _ y _ _ _ _ (op_14 b));
     [exact (live_image _ _ _ _ _ _ Live0)|].
   assert (Value14 : regs y RDI = W 0).
-  { transitivity (regs x RDI); [reflexivity|exact Tier]. }
+  { unfold y. rewrite masked_regs. exact Tier. }
   cbn [interp readOp]. rewrite readReg64, Value14. cbn [writeRM]. rewrite name_sp0.
   apply writeMem_wp.
   destruct (save b G (presized input pins) origin 0 y 0 (W 0) Live0
@@ -121,7 +130,7 @@ Proof.
   eapply (push_step b _ _ p14 _ _ _ _ (op_18 b));
     [exact (live_image _ _ _ _ _ _ L14)|].
   assert (Value18 : regs p14 R8 = W 7).
-  { transitivity (regs d R8); [reflexivity|exact (push_index _ _ _ _ _ _ At)]. }
+  { unfold p14, y, x. rewrite saved_index. exact (push_index _ _ _ _ _ _ At). }
   cbn [interp readOp]. rewrite readReg64, Value18. cbn [writeRM]. rewrite name_sp8.
   apply writeMem_wp.
   destruct (save b G (presized input pins) origin 1 p14 1 (W 7) L14

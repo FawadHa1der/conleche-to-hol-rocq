@@ -62,8 +62,9 @@ Local Ltac step_assign := apply assign;intro.
 Local Ltac call_ptr Ptr :=
   split;[|intros;apply usual;reflexivity];
   let vs := fresh "values" in let A := fresh "Args" in
+  let i := fresh "i" in let R := fresh "R" in let N := fresh "NotUsed" in
   intros vs A;cbn [evalArgs evalE bind] in A;injection A as E;subst vs;
-  split;[intros i R;injection R as Eq;subst i;exact Ptr|intro No;discriminate No].
+  split;[intros i R;injection R as Eq;subst i;exact Ptr|intro N;discriminate N].
 Local Ltac produced :=
   let ptr := fresh "Ptr" in let t := fresh "after" in let vs := fresh "out" in
   apply producer;[reflexivity|reflexivity|reflexivity|intros t vs ptr];
