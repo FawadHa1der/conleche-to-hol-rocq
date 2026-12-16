@@ -76,7 +76,7 @@ Proof.
       cbn [bind] in Run; [|discriminate].
     injection Run as Last. subst t. cbn [evalArgs evalE bind] in Args.
     injection Args as OEq NEq. subst o n.
-    pose proof (Math "nat_mod_lit" "nat_divmod" [4%nat;5%nat;6%nat;7%nat] 2 p s vs u
+    pose proof (Math "nat_mod_lit" "nat_divmod" [4%nat;5%nat;6%nat;7%nat] 2%nat p s vs u
       (or_introl (conj eq_refl (conj eq_refl (conj eq_refl eq_refl)))) Path CallAt Off) as Low.
     destruct vs as [|a [|b vs]];exact Low.
   - rewrite gcd_code in Find. injection Find as Eq. subst fd.
@@ -89,7 +89,7 @@ Proof.
       cbn [bind] in Run; [|discriminate].
     injection Run as Last. subst t. cbn [evalArgs evalE bind] in Args.
     injection Args as OEq NEq. subst o n.
-    exact (Math "nat_gcd_lit" "nat_gcd" [4%nat;5%nat] 0 p s vs u
+    exact (Math "nat_gcd_lit" "nat_gcd" [4%nat;5%nat] 0%nat p s vs u
       (or_intror (conj eq_refl (conj eq_refl (conj eq_refl eq_refl)))) Path CallAt Off).
 Qed.
 Lemma reaches owner k c s :
