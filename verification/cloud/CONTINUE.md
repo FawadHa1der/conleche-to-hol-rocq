@@ -134,9 +134,12 @@ bytes in the two new segments. The [worker sort key
 draft](evidence/agua-worker-sort-keys-v1/README.md) adds proofs for
 parameter names, sort inputs and the stamped memo table. The
 [joint induction and interval draft](evidence/agua-joint-span-v1/README.md)
-includes all of those roots and 26 further numeric ticks. Use its
-19-root selection for the next compiler attempt, with 3,927 predecessor
-modules and 68 new ones. These drafts are outside the 94-target audit.
+includes all of those roots and 26 further numeric ticks. The [combined
+worker draft](evidence/agua-worker-joint-params-v1/README.md) reduces
+the two remaining parameter routes to initial invariants and temporary
+reads. Use its 20-root selection for the next compiler attempt, with
+3,927 predecessor modules and 73 new ones. These drafts are outside
+the 94-target audit.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
