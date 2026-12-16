@@ -30,3 +30,16 @@ This is a source draft. Validation against coqdep, compilation and
 recursive checking are pending. The foreign return remains conditional.
 Library effects, startup and process exit are open.
 `full_port_complete=false`.
+
+[Direct inspection](frame.json) of the archived ELF matched the
+save order and stack alignment, caller's slot, all six CALL return
+PCs, both PLT jumps, the status writes and the final POP and RET.
+All [six mutation tests](static-tests.log) passed. The inspection
+covers byte layout and does not execute the library. From
+`verification/cloud`, with the pinned file available, run
+
+```sh
+export X64_CHECKER_ELF=/workspace/.proof-native/recovery/archived-checker-v2.elf
+python3 -B inspect_x64_main_return.py --elf "$X64_CHECKER_ELF"
+python3 -B -m unittest -v test_inspect_x64_main_return
+```
