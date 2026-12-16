@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-two further recursive checks passed. The closures overlap.
+Twenty-three further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -35,6 +35,7 @@ Twenty-two further recursive checks passed. The closures overlap.
 | [Loaded x64 acceptance branch](evidence/agua-pending-verdict-v10/README.md) | 2,013 | Prepared caller through checker return and print guard, conditional on live resources |
 | [Prepared x64 return](evidence/agua-elf-return-trace-v2/README.md) | 2,062 | Signed job-count load to caller, conditional service or redirected RETs without output |
 | [Linked queue, guards and x64 mapping](evidence/agua-linked-audit-v1/README.md) | 5,535 | Typed queue and actual worker calls, open call simulations and service premises |
+| [x64 read, resize and region chains](evidence/x64-main-read-local-v4/README.md) | 506 | Conditional service frames and modeled reads, separate entry points |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -137,8 +138,9 @@ The [HOL diagnostics](evidence/hol-whnf-trials-v1/README.md)
 cover nine proofs in row 114. The [comparison trials](evidence/hol-comparison-focus-v1/README.md)
 passed all six proofs in row 115 and reached SOURCE_KNOT_PROOF_TYPE_MONOTONE
 in row 116. The [direct comparison repair](evidence/hol-irrelevance-focus-v1/README.md)
-passed all 17 proofs in rows 115 and 116 in isolation. The registered
-prefix remains at row 110.
+passed all 17 proofs in rows 115 and 116 in isolation. The
+[projection diagnostic](evidence/hol-structural-focus-v1/README.md) also
+passed all six proofs in row 118. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
@@ -170,9 +172,13 @@ all 3,200 modules with 3,193 reuses. The
 [combined recursive audit](evidence/agua-linked-audit-v1/README.md)
 passed all 48 targets and 5,535 project modules in 6,825.50 seconds.
 All four assumption categories are empty. The inspection confirmed
-11,077 request inputs and 65,217 resource samples. The later
-[ordered worker and block drafts](evidence/agua-ordered-workers-v1/README.md)
-still need compilation and checking.
+11,077 request inputs and 65,217 resource samples. The subsequent
+[x64 audit](evidence/x64-main-read-local-v4/README.md) passed all 506
+modules for the fallback, read and region paths. A separate
+[worker retry](evidence/agua-worker-core-local-v4/README.md) compiled
+all 3,528 modules. The [block build](evidence/agua-worker-block-local-v1/README.md)
+also compiled ten new modules. The [joint selection](evidence/agua-ordered-workers-v3/README.md)
+still needs the combined build and kernel review.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)
