@@ -32,8 +32,84 @@ SOURCE_EDITS = {
     SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_ABSTRACT_RANGE_RUN] THEN MESON_TAC[]);;''', 1),
         ]),
     'Source_cached_memo_wrappers': (
-        '1560a3536f25119b37e9f2f78d084d22452b3fee38f58942c8e094ca33f34964',
+        '483371d2d0960ef690984ccf637686322d3e89b272db2f53dcb030b5673eb91e',
         [
+            (br'''  REPEAT GEN_TAC THEN DISCH_THEN(fun fields ->
+    let part = List.nth (CONJUNCTS fields) in
+    let scoped th = CONJUNCT1(REWRITE_RULE[SOURCE_FRAME] th) in
+    let finish ok fuel run =
+      let frame = MATCH_MP SOURCE_CACHED_UNARY_FRAMES
+        (end_itlist CONJ [part 0;part 2;part 3;part 5;run]) in
+      REPEAT CONJ_TAC THENL [ACCEPT_TAC ok;ACCEPT_TAC frame;EXISTS_TAC fuel THEN ACCEPT_TAC run] in
+    let hit facts =
+      let found,same = CONJ_PAIR facts in
+      let active = List.nth (CONJUNCTS(REWRITE_RULE[SOURCE_CACHED_OK] (part 4))) 3 in
+      let backed = MATCH_MP SOURCE_CACHED_UNARY_HIT
+        (end_itlist CONJ [active;found;scoped(part 5)]) in
+      SUBST1_TAC same THEN X_CHOOSE_THEN `fuel:num` (finish (part 4) `fuel:num`) backed in
+    let miss facts =
+      X_CHOOSE_THEN `after:source_cached_state` (fun data ->
+        let call,stored = CONJ_PAIR data in
+        let ok,body = CONJ_PAIR (MATCH_MP (part 6) call) in
+        let updated = MATCH_MP SOURCE_CACHED_STORE_UNARY_BODY
+          (end_itlist CONJ [part 0;part 1;part 2;part 3;ok;part 5;body]) in
+        SUBST1_TAC stored THEN X_CHOOSE_THEN `fuel:num` (fun run ->
+          finish updated `SUC fuel` (REWRITE_RULE[GSYM SOURCE_CACHED_UNARY_KNOT_SUC] run)) body)
+        (CONJUNCT2 facts) in
+    DISJ_CASES_THEN2 hit miss (REWRITE_RULE[SOURCE_CACHED_MEMO_UNARY_RUN] (part 7))));;''',
+             br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `(source_modeUnary lane(source_cachedActive st)e=SOME value /\ next=st) \/
+    (source_modeUnary lane(source_cachedActive st)e=NONE /\
+     ?after. body d e st=INR(value,after) /\
+      next=source_cachedSetActive(source_modeStoreUnary lane e value(source_cachedActive after))after)`
+   DISJ_CASES_TAC THENL
+   [ASM_MESON_TAC[SOURCE_CACHED_MEMO_UNARY_RUN];
+    ASM_MESON_TAC[SOURCE_CACHED_OK;SOURCE_FRAME;SOURCE_CACHED_UNARY_HIT;SOURCE_CACHED_UNARY_FRAMES];
+    FIRST_X_ASSUM(CONJUNCTS_THEN2 ASSUME_TAC
+      (X_CHOOSE_THEN `after:source_cached_state` STRIP_ASSUME_TAC)) THEN
+    SUBGOAL_THEN `source_cachedOK mode env after /\
+      ?fuel. source_cachedUnaryBody lane mode(source_pureKnot mode fuel)env d e=INR value`
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[];ALL_TAC] THEN
+    SUBGOAL_THEN `?fuel. source_cachedUnaryPure lane(source_pureKnot mode fuel)env d e=INR value`
+      ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_CACHED_UNARY_KNOT_SUC];ALL_TAC] THEN
+    ASM_MESON_TAC[SOURCE_CACHED_STORE_UNARY_BODY;SOURCE_CACHED_UNARY_FRAMES]]);;''', 1),
+            (br'''  REPEAT GEN_TAC THEN DISCH_THEN(fun fields ->
+    let part = List.nth (CONJUNCTS fields) in
+    let scoped th = CONJUNCT1(REWRITE_RULE[SOURCE_FRAME] th) in
+    let finish ok fuel run =
+      CONJ_TAC THENL [ACCEPT_TAC ok;EXISTS_TAC fuel THEN ACCEPT_TAC run] in
+    let hit facts =
+      let found,same = CONJ_PAIR facts in
+      let active = List.nth (CONJUNCTS(REWRITE_RULE[SOURCE_CACHED_OK] (part 4))) 3 in
+      let backed = MATCH_MP SOURCE_CACHED_BINARY_HIT
+        (end_itlist CONJ [active;found;scoped(part 5);scoped(part 6)]) in
+      SUBST1_TAC same THEN X_CHOOSE_THEN `fuel:num` (finish (part 4) `fuel:num`) backed in
+    let miss facts =
+      X_CHOOSE_THEN `after:source_cached_state` (fun data ->
+        let call,stored = CONJ_PAIR data in
+        let ok,body = CONJ_PAIR (MATCH_MP (part 7) call) in
+        let updated = MATCH_MP SOURCE_CACHED_STORE_BINARY_BODY
+          (end_itlist CONJ [part 0;part 1;part 2;part 3;ok;part 5;part 6;body]) in
+        SUBST1_TAC stored THEN X_CHOOSE_THEN `fuel:num` (fun run ->
+          finish updated `SUC fuel` (REWRITE_RULE[GSYM SOURCE_KNOT_DEFEQ_SLOT] run)) body)
+        (CONJUNCT2 facts) in
+    DISJ_CASES_THEN2 hit miss (REWRITE_RULE[SOURCE_CACHED_MEMO_BINARY_RUN] (part 8))));;''',
+             br'''  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `(source_modeBinary(source_cachedActive st)(a,b)=SOME value /\ next=st) \/
+    (source_modeBinary(source_cachedActive st)(a,b)=NONE /\
+     ?after. body d a b st=INR(value,after) /\
+      next=source_cachedSetActive(source_modeStoreBinary a b value(source_cachedActive after))after)`
+   DISJ_CASES_TAC THENL
+   [ASM_MESON_TAC[SOURCE_CACHED_MEMO_BINARY_RUN];
+    ASM_MESON_TAC[SOURCE_CACHED_OK;SOURCE_FRAME;SOURCE_CACHED_BINARY_HIT];
+    FIRST_X_ASSUM(CONJUNCTS_THEN2 ASSUME_TAC
+      (X_CHOOSE_THEN `after:source_cached_state` STRIP_ASSUME_TAC)) THEN
+    SUBGOAL_THEN `source_cachedOK mode env after /\
+      ?fuel. source_defeqBody mode(source_pureKnot mode fuel)env d a b=INR value`
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[];ALL_TAC] THEN
+    ASM_MESON_TAC[SOURCE_CACHED_STORE_BINARY_BODY;SOURCE_KNOT_DEFEQ_SLOT]]);;''', 1),
             (br'''  STRUCT_CASES_TAC(ISPEC `source_modeUnary lane(source_cachedActive st)e`(cases "option")) THEN
   REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity "sum";injectivity "option";
     distinctness "option";PAIR_EQ;EXISTS_PAIR_THM;FST;SND] THEN

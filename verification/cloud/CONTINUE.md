@@ -157,6 +157,11 @@ then passed all 33 statements in 24.24 seconds. The [seventh run](evidence/hol-l
 passed the previous failure and reached row 89. A search inside
 Source_cached_memo_wrappers reached 3,935,449 inferences before
 manual stop. All 26 command receipts and the stop were checked.
+The next replay retains the first two completed RUN proofs
+and replaces the two FROM_BODY tactics with direct applications
+of the cache hit and store equations. The theorem quotations are
+unchanged. All 92 static tests passed and preparation reproduced
+46 sources, 288 exports, 102 declarations, four types and 26 commands.
 Combined replay and registration checking remain open.
 
 [OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
