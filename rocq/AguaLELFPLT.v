@@ -136,4 +136,3 @@ Proof.
 Qed.
 
 End AguaLELFPLT.
-Print Assumptions AguaLELFPLT.caller_dispatch.

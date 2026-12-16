@@ -173,4 +173,3 @@ Proof.
 Qed.
 
 End AguaLELFPrintRequest.
-Print Assumptions AguaLELFPrintRequest.sequential.

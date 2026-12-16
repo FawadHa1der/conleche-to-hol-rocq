@@ -163,4 +163,3 @@ Proof.
 Qed.
 
 End AguaLELFOutput.
-Print Assumptions AguaLELFOutput.whole_output.

@@ -218,8 +218,3 @@ Proof.
 Qed.
 
 End AguaLSourceOutput.
-Print Assumptions
-  AguaLSourceOutput.source_accept_iff
-  AguaLSourceOutput.classify_call
-  AguaLSourceOutput.accept_pointer
-  AguaLSourceOutput.fuel_exhaustion.

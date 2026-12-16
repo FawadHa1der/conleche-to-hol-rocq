@@ -153,4 +153,3 @@ Proof.
 Qed.
 
 End AguaLELFCallerOutput.
-Print Assumptions AguaLELFCallerOutput.caller_output AguaLELFCallerOutput.default_caller.

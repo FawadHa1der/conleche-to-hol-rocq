@@ -117,6 +117,3 @@ Proof.
 Qed.
 
 End AguaLELFRequestImage.
-Print Assumptions AguaLELFRequestImage.linked_image AguaLELFRequestImage.linked_exact
-  AguaLELFRequestImage.linked_pins AguaLELFRequestImage.sequential_file
-  AguaLELFRequestImage.default_file AguaLELFRequestImage.phase_a_file.

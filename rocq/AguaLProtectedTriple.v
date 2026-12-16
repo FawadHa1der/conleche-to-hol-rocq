@@ -64,4 +64,3 @@ Proof.
 Qed.
 
 End AguaLProtectedTriple.
-Print Assumptions AguaLProtectedTriple.protected_triple.

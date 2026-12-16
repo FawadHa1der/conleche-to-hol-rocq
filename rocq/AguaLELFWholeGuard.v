@@ -230,4 +230,3 @@ Proof.
 Qed.
 
 End AguaLELFWholeGuard.
-Print Assumptions AguaLELFWholeGuard.whole_guard_status.

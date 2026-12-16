@@ -135,4 +135,3 @@ Proof.
 Qed.
 
 End AguaLELFSourceOutput.
-Print Assumptions AguaLELFSourceOutput.whole_source_output.

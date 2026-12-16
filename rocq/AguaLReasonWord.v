@@ -102,4 +102,3 @@ Proof.
 Qed.
 
 End AguaLReasonWord.
-Print Assumptions AguaLReasonWord.bounded AguaLReasonWord.failure.

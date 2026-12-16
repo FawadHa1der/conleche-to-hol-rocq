@@ -90,4 +90,3 @@ Proof.
 Qed.
 
 End AguaLPrintedArgs.
-Print Assumptions AguaLPrintedArgs.read_arguments.

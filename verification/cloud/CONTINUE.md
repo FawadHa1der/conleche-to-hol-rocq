@@ -97,10 +97,12 @@ and malformed inputs. The [frame extension](evidence/agua-elf-return-slot-v1/REA
 keeps main's return address across the checker and output stack writes.
 The [new file witness](evidence/agua-elf-request-image-v1/README.md)
 reconstructs the image from the checker slices, 345 shorter pieces
-and unchanged background bytes. All 2,711,704 bytes matched. Use
-this 2,054-module selection for the first compile. Refresh the larger
-installer selection with these changes after the smaller run. These
-extensions and full checker correspondence remain unverified.
+and unchanged background bytes. All 2,711,704 bytes matched. The
+[grouped plan](evidence/agua-elf-request-group-v1/README.md) retains
+all 21 theorem names in a single assumptions query over the linked
+checker. Use that 2,055-module selection for the first compile, then
+refresh the larger installer selection. These extensions and full
+checker correspondence remain unverified.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
