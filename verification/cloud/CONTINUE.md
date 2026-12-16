@@ -93,9 +93,14 @@ The data checks matched all 160 reasons, eight strings, PLT symbols,
 versions and relocations. The [combined plan](evidence/agua-elf-request-rows-v2/README.md)
 includes the [installer branch](evidence/agua-elf-install-branch-v1/README.md)
 and links the same output request to the prepared declaration reads
-and malformed inputs. Reconstruct its plan and pins using the command
-in the README. Test the smaller request first. Neither extension has
-been compiled. The full checker correspondence remains open.
+and malformed inputs. The [frame extension](evidence/agua-elf-return-slot-v1/README.md)
+keeps main's return address across the checker and output stack writes.
+The [new file witness](evidence/agua-elf-request-image-v1/README.md)
+reconstructs the image from the checker slices, 345 shorter pieces
+and unchanged background bytes. All 2,711,704 bytes matched. Use
+this 2,054-module selection for the first compile. Refresh the larger
+installer selection with these changes after the smaller run. These
+extensions and full checker correspondence remain unverified.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
@@ -206,10 +211,10 @@ worker task table, ordered joins and Main's exit on a first heartbeat
 failure. The [selected installer](evidence/main-stop-selected-v1/README.md)
 adds a schedule where actor 1 resumes after cleanup and releases its
 claim. The [packet extension](evidence/main-stop-selected-v3/README.md)
-includes the shutdown repairs, drain and final packet equality in one
-1,785-module selection. Reconstruct it for the next compiler run.
-Earlier task history, general schedules, compilation and recursive
-checking remain open.
+adds final packet equality. The [worker histories](evidence/main-stop-selected-v4/README.md)
+tie both control traces to the original task births and stored replies.
+Reconstruct this 1,787-module selection for the next compiler run.
+General schedules, compilation and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
