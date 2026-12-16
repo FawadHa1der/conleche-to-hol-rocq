@@ -87,7 +87,8 @@ name promotion and local failed worker. The three outcomes still
 include two possible source failures on machine acceptance.
 The next recursive selection combines these twelve targets with
 the previous 75. Use the complete fifth build as the new compiler
-origin alongside the 6,237-module audit.
+origin alongside the 6,237-module audit. The four failed live-row
+retries have a [reversible cache](evidence/agua-rows-copies-v1/README.md).
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
