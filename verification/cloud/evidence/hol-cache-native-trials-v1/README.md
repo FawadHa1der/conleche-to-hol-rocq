@@ -68,5 +68,11 @@ and successor cases. Trial i stopped in SOURCE_CACHED_REDUCE_NAT_SIMULATION
 after 479 complete markers. Its trace shows that simplifying every
 assumption with itself erased the hypotheses needed for the next step.
 
-No trial completed the entire isolated run. None of these diagnostics
-registers a new checked prefix. `full_port_complete=false`.
+Trial j stopped in the same simulation. Trial k completed all 482
+markers and the isolated checks of 23 targets through row 113.
+The revised proof splits the option cases again under binders so both
+orders of NONE and SOME reduce explicitly. The [staging record](../hol-linux-knot-111-166-v1/README.md)
+preserves the candidate sources and their connection to the receipts.
+
+None of these diagnostics registers a new checked prefix.
+`full_port_complete=false`.

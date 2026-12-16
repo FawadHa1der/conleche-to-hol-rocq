@@ -12,7 +12,9 @@ import sys
 
 import check_hol_knot_replay as predecessor
 from check_hol_stage3_delta import source_bindings
+import hol_cache_tactics
 import hol_restore
+import hol_knot_wildcards as wildcards
 import hol_set_audit as sets
 from linux_job import sha
 import replay_hol_knot as knot
@@ -22,6 +24,8 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(hol_cache_tactics.__file__).resolve(): 'b9e7ee57e0a410899f3cefaee3b6e3cdfcab81e2fbe3e8fb15dcc4487a8f3eab',
+    Path(wildcards.__file__).resolve(): '15c925432c4e68077e961978c921d13a1577f143e71e1e7c06e3c16e5e30e771',
     CACHE: '89aff9c0485819460c9b9ea2181af4afb3bf85f0bb129233e47137d4939b6efd',
     CLOUD / 'hol_set_sources.py': '2b350d6cde3ee1259211c4cbe76dcda88aac4f2d1e42d8fc1a5e13a1069fbf09',
     CLOUD / 'hol_set_audit.py': '9ac4bbc831032ea22e501469f2accd18f7c0549ff93ce638a3317d3fd7855318',
@@ -47,9 +51,10 @@ def bind(inputs, pins):
 # The core lacks MEM_REVERSE. Derive reversal of ALL in the original proof.
 # Each edit is (staged tactic, archived tactic), as in SOURCE_EDITS.
 STAGED_TACTICS = {
+    **hol_cache_tactics.TACTICS,
     'Source_cached_comparison_lists': (
-        'd2e527aa3d9fc1b1ca443bec4d887871f555611df8f7705f09f73eec3e7334aa',
-        br'''    STRIP_ASSUME_TAC THENL
+        '889d96154d5c2185b95ff21fe02ee94a9747fcffc80bac04e61bc793a4af1442',
+        [(br'''    STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN `!P (l:kexpr list). ALL P (REVERSE l) <=> ALL P l`
       (fun th -> REWRITE_TAC[th]) THENL
      [GEN_TAC THEN LIST_INDUCT_TAC THEN
@@ -60,6 +65,7 @@ STAGED_TACTICS = {
       ASM_REWRITE_TAC[MKAPPN_GETAPP] THEN ITAUT_TAC];
     ALL_TAC] THEN''',
         br'''    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_FRAME_MKAPPN;MKAPPN_GETAPP;ALL_MEM;MEM_REVERSE];ALL_TAC] THEN'''),
+         (b'ASM_MESON_TAC[cases "option"]', b'ASM_MESON_TAC[option_CASES]')]),
 }
 
 
@@ -68,13 +74,22 @@ def stage_source(row):
     original = checked_bytes(knot.sources.local(src['path']), src['sha256'])
     if name not in STAGED_TACTICS:
         return original
-    digest, revised, old = STAGED_TACTICS[name]
-    require(src['sha256'] == src['historical_sha256'] and original.count(old) == 1,
-            'unexpected historical tactic ' + name)
-    staged = original.replace(old, revised)
-    require(staged.count(revised) == 1 and staged.replace(revised, old) == original,
-            'ambiguous tactic inverse ' + name)
-    require(hashlib.sha256(staged).hexdigest() == digest, 'wrong staged source ' + name)
+    digest, edits = STAGED_TACTICS[name]
+    require(src['sha256'] == src['historical_sha256'] and edits, 'wrong historical source ' + name)
+    staged = original
+    for revised, old in edits:
+        require(old and revised and old != revised and staged.count(old) == 1,
+                'unexpected historical tactic ' + name)
+        staged = staged.replace(old, revised)
+    restored = staged
+    for revised, old in reversed(edits):
+        require(restored.count(revised) == 1, 'ambiguous tactic inverse ' + name)
+        restored = restored.replace(revised, old)
+    require(restored == original and hashlib.sha256(staged).hexdigest() == digest,
+            'wrong staged source ' + name)
+    for pattern in (knot.sources.QUOTED, knot.sources.DATATYPE):
+        require(pattern.findall(staged.decode()) == pattern.findall(original.decode()),
+                'tactic changed a quoted statement ' + name)
     src['staged_sha256'] = digest
     return staged
 
@@ -91,6 +106,7 @@ def extension(prior, inputs, last):
     require(list(support) == [u.lower() for u in SUPPORT], 'changed support units')
     files = {name + '.ml': data for name, data in support.items()}
     plan = knot.sources.select(111, last, prior, inputs)
+    source_bindings(CLOUD.parents[1] / 'hol-light', plan)
     plan['finite_sets'] = set_plan
     units = SUPPORT.copy()
     # All four units use the isolated trial's Camlp5 syntax. In particular
@@ -108,7 +124,8 @@ def extension(prior, inputs, last):
             opens[name].append(knot.ARITH_UNIT)
     units.extend([AUDITOR, TERMINAL])
     require(len(set(prior + units)) == len(prior + units), 'duplicate extension unit')
-    # Replace only template labels, never any part of a source quotation.
+    # Check original bindings before staging. The observer reparses exactly the staged terms.
+    wildcards.stage(plan, files)
     files[AUDITOR.lower() + '.ml'] = knot.render(plan, 'NEXT_')
     files[TERMINAL.lower() + '.ml'] = b'let () = print_endline "NEXT_END"\n'
     return plan, files, units, opens
@@ -149,7 +166,6 @@ def prepare(build, last=166, reviewed=None):
                 inputs[str(path)] = previous['inputs'][str(path)]
                 files[path.name] = checked_bytes(path, inputs[str(path)])
     plan, extra, units, opens = extension(linked + loaded, inputs, last)
-    source_bindings(CLOUD.parents[1] / 'hol-light', plan)
     require(not files.keys() & extra.keys(), 'duplicate staged files')
     files.update(extra)
     files[BOOT] += continuation(units)

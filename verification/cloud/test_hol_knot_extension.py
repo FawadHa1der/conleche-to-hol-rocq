@@ -23,37 +23,107 @@ def registered(prior, units):
         yield '\t'.join(['NEXT_UNITS', name] + sorted(prior + units[:index+1]))
 
 
-class Extension(unittest.TestCase):
-    def test_comparison_list_tactic_and_original_statements(self):
-        plan = select(111, 115)
+class WildcardEdits(unittest.TestCase):
+    def test_only_reviewed_hol_tokens(self):
+        raw = b'(* `| _->x` *) "\x60| _->y\x60" | _->z `| _->foo | _ ->foo | ELam A body,_->bar`'
+        staged, offsets = ext.wildcards.separate(raw, 136)
+        self.assertEqual(staged, raw.replace(b'_->foo', b'_ ->foo').replace(b',_->bar', b',_ ->bar'))
+        self.assertEqual(ext.wildcards.restore(staged, offsets), raw)
+        with self.assertRaisesRegex(ValueError, 'wildcard inverse'):
+            ext.wildcards.restore(staged, [offsets[0] + 1])
+        for bad in (raw.replace(b'_->foo', b'_ ->foo'), raw + b' `| _->extra`'):
+            with self.assertRaisesRegex(ValueError, 'wrong wildcard count'):
+                ext.wildcards.separate(bad, 136)
+
+    def test_mismatched_independent_observer(self):
+        plan = select(112, 112)
+        row, = plan['ordered_sources']
+        files = {row['unit'].lower() + '.ml': ext.stage_source(row)}
+        target = plan['expected_exact_declaration_bindings'][0]
+        target['quotation'] += ' '
+        target['quotation_sha256'] = hashlib.sha256(target['quotation'].encode()).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'differs from observer'):
+            ext.wildcards.stage(plan, files)
+
+    def test_staged_sources_and_observer(self):
+        plan = select(111, 166)
+        files = {row['unit'].lower() + '.ml': ext.stage_source(row) for row in plan['ordered_sources']}
+        previous = dict(files)
+        ext.wildcards.stage(plan, files)
+        total = 0
         for row in plan['ordered_sources']:
-            src = row['source']
-            path = ext.knot.sources.local(src['path'])
-            original = path.read_bytes()
+            data = row['source']
+            path = row['unit'].lower() + '.ml'
+            offsets = data.get('wildcard_insertions', [])
+            self.assertEqual(ext.wildcards.restore(files[path], offsets), previous[path])
+            self.assertEqual(hashlib.sha256(files[path]).hexdigest(), data.get('staged_sha256', data['sha256']))
+            total += len(offsets)
+        self.assertEqual(total, 63)
+        code = ext.knot.render(plan, 'NEXT_')
+        for table, count in [('expected_exact_exports', 2), ('expected_exact_declaration_bindings', 37)]:
+            changed = [row for row in plan[table] if 'historical_quotation' in row]
+            self.assertEqual(len(changed), count)
+            for row in changed:
+                self.assertIn(json.dumps(row['quotation']).encode(), code)
+                self.assertNotIn(json.dumps(row['historical_quotation']).encode(), code)
+                self.assertEqual(row['quotation'].replace('_ ->', '_->'), row['historical_quotation'])
+                for prefix in ('', 'historical_'):
+                    self.assertEqual(hashlib.sha256(row[prefix+'quotation'].encode()).hexdigest(),
+                                     row[prefix+'quotation_sha256'])
+
+
+class Extension(unittest.TestCase):
+    def test_tactic_inverses_and_original_statements(self):
+        plan = select(111, 166)
+        seen = set()
+        for row in plan['ordered_sources']:
+            src, name = row['source'], row['unit']
+            original = ext.knot.sources.local(src['path']).read_bytes()
             staged = ext.stage_source(row)
-            if row['order'] < 115:
+            if name not in ext.STAGED_TACTICS:
                 self.assertEqual(staged, original)
                 self.assertNotIn('staged_sha256', src)
                 continue
-            self.assertEqual(row['unit'], 'Source_cached_comparison_lists')
-            digest, revised, old = ext.STAGED_TACTICS[row['unit']]
-            self.assertEqual(staged.count(revised), 1)
-            self.assertEqual(staged.replace(revised, old), original)
+            seen.add(name)
+            digest, edits = ext.STAGED_TACTICS[name]
+            restored = staged
+            for new, old in reversed(edits):
+                self.assertEqual(restored.count(new), 1)
+                restored = restored.replace(new, old)
+            self.assertEqual(restored, original)
             self.assertEqual(hashlib.sha256(original).hexdigest(), src['historical_sha256'])
             self.assertEqual(hashlib.sha256(staged).hexdigest(), digest)
             self.assertEqual(src['staged_sha256'], digest)
             self.assertNotIn(b'MEM_REVERSE', staged)
-            self.assertEqual(ext.knot.sources.QUOTED.findall(original.decode()),
-                             ext.knot.sources.QUOTED.findall(staged.decode()))
+            self.assertNotIn(b'option_CASES', staged)
+            for pattern in (ext.knot.sources.QUOTED, ext.knot.sources.DATATYPE):
+                self.assertEqual(pattern.findall(original.decode()), pattern.findall(staged.decode()))
+        self.assertEqual(seen, set(ext.STAGED_TACTICS))
+        self.assertIn('Source_cached_instantiation_cache', seen)
+        self.assertIn('Source_cached_comparison_lists', seen)
+
+    def test_omitted_tactic_or_changed_statement(self):
+        row, = select(111, 111)['ordered_sources']
+        name = row['unit']
+        digest, edits = ext.STAGED_TACTICS[name]
+        with patch.dict(ext.STAGED_TACTICS, {name: (digest, edits[:-1])}):
+            with self.assertRaisesRegex(ValueError, 'wrong staged source'):
+                ext.stage_source(row)
+        staged = ext.stage_source(row)
+        change = (b'source_cachedInstCap=32000001', b'source_cachedInstCap=32000000')
+        digest = hashlib.sha256(staged.replace(change[1], change[0])).hexdigest()
+        with patch.dict(ext.STAGED_TACTICS, {name: (digest, edits + [change])}):
+            with self.assertRaisesRegex(ValueError, 'quoted statement'):
+                ext.stage_source(row)
 
     def test_comparison_list_bad_tactics(self):
         row, = select(115, 115)['ordered_sources']
         name = row['unit']
-        digest, new, old = ext.STAGED_TACTICS[name]
-        for tactic, error in [((digest, new, old + b'x'), 'historical tactic'),
-                              ((digest, b'ALL_TAC', old), 'ambiguous tactic inverse'),
-                              ((digest, new + b' ', old), 'wrong staged source')]:
-            with patch.dict(ext.STAGED_TACTICS, {name: tactic}):
+        digest, [(new, old), option] = ext.STAGED_TACTICS[name]
+        for pair, error in [((new, old + b'x'), 'historical tactic'),
+                            ((b'ALL_TAC', old), 'ambiguous tactic inverse'),
+                            ((new + b' ', old), 'wrong staged source')]:
+            with patch.dict(ext.STAGED_TACTICS, {name: (digest, [pair, option])}):
                 with self.assertRaisesRegex(ValueError, error):
                     ext.stage_source(row)
 
