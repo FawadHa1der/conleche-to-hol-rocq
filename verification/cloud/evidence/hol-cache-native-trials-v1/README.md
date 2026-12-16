@@ -39,3 +39,34 @@ Add `--execute` to the diagnostic for the isolated proof attempt.
 The staged tactic and the component extension still need HOL replay
 and registration checks. The accepted prefix stays at 451 sources.
 `full_port_complete=false`.
+
+## Linux trials a through i
+
+[The independent review](trials-a-i.json) checks all nine terminal
+tool returns, both receipts per trial and every runtime input, plus
+the exact prefix of the 482 markers. Run `python3 -B review_trials.py`
+with the pinned Linux toolchain and source checkout. The trial archives
+include the actual staged ML, compiler output and evidence. The sources
+of the earlier diagnostic and the candidate tactics are preserved in
+[the first bundle](pre-wildcard-tools.tar.gz) and
+[the follow-up bundle](candidates-d-i.tar.gz).
+
+The unmodified instantiation proof exceeded the search depth in trial a.
+A direct proof passed that point in b, revealing that the pinned HOL
+lexer reads the wildcard and its arrow as a single identifier. The
+optional `--wildcards` flag inserts one space in four identified
+definition literals after the source and theorem checks. It verifies
+the byte-for-byte inverse. The original ML and ordinary OCaml pattern
+matches stay intact. [43 tests](tests-wildcards.log) passed.
+
+Two searches in c and d stopped at the 120-second limit. Giving the
+induction variable a distinct name and specializing the instantiation
+lemma before splitting the expression removed the search. Trial e
+passed every marked check in rows 111 and 112. The remaining trials
+advanced the natural-number simulation, including the two-argument
+and successor cases. Trial i stopped in SOURCE_CACHED_REDUCE_NAT_SIMULATION
+after 479 complete markers. Its trace shows that simplifying every
+assumption with itself erased the hypotheses needed for the next step.
+
+No trial completed the entire isolated run. None of these diagnostics
+registers a new checked prefix. `full_port_complete=false`.

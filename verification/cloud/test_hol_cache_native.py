@@ -121,6 +121,28 @@ class CacheNative(unittest.TestCase):
             with self.assertRaises(ValueError):
                 change(candidate)
 
+    def test_separate_wildcards(self):
+        units = dict(self.units)
+        unit = 'source_cached_native_reduction'
+        units[unit] += b'(* | _->F *)\nlet ignore = function Failure _->true | _->false;;\n'
+        staged, edits = diag.separate_wildcards(units)
+        self.assertEqual(len(edits), 4)
+        self.assertEqual({k for k in units if staged[k] != units[k]}, set(diag.WILDCARD_SITES))
+        for key in diag.WILDCARD_SITES:
+            restored = staged[key].decode()
+            for edit in (e for e in edits if e['unit'] == key):
+                at = edit['offset']
+                self.assertEqual(restored[at - 1:at + 3], '_ ->')
+                restored = restored[:at] + restored[at + 1:]
+            self.assertEqual(restored.encode(), units[key])
+        self.assertTrue(staged[unit].endswith(b'Failure _->true | _->false;;\n'))
+
+    def test_wildcard_drift(self):
+        unit = 'source_cached_beta_peel'
+        for pattern in (b'| _ ->mkAppN', b'| _->changed', b'| _->mkAppN | _->mkAppN'):
+            with self.subTest(pattern=pattern), self.assertRaisesRegex(ValueError, 'wildcard'):
+                diag.separate_wildcards({**self.units, unit: self.units[unit].replace(b'| _->mkAppN', pattern)})
+
     def test_failure_and_trace(self):
         events = ['First:1:LEMMA', 'Second:3:PROOF']
         lines = ['B113_TRY First:1:LEMMA', 'B113_OK First:1:LEMMA',

@@ -296,13 +296,62 @@ def prepare(root=ROOT, trace=False, overrides=None):
                              full_port_complete=False, proof_acceptance=False)
 
 
+# A bare "_->" lexes as a single Ident in the pinned HOL parser. Only
+# these four definition RHSs need a separator in this diagnostic. Perform
+# the edit after the independent source, statement and trace checks.
+WILDCARD_SITES = {
+    'source_cached_beta_peel': {
+        'SOURCE_BETA_PEEL_TERM': 'mkAppN',
+        'SOURCE_CACHED_BETA_PEEL': 'source_cachedBind',
+    },
+    'source_cached_native_reduction': {
+        'SOURCE_INDEXED_NAT_OP_STORED': 'F',
+        'SOURCE_CACHED_REDUCE_NAT': 'source_cachedPure',
+    },
+}
+
+
+def separate_wildcards(units):
+    staged, edits = dict(units), []
+    for unit, sites in WILDCARD_SITES.items():
+        text = units[unit].decode()
+        points, seen = [], set()
+        literals = {m.start() for m in src.LITERAL.finditer(text) if m[0].startswith(chr(96))}
+        for m in src.QUOTED.finditer(text):
+            name = m[1]
+            if name not in sites or m.start(3) - 1 not in literals:
+                continue
+            expected = '| _->' + sites[name]
+            src.require(name not in seen and m[2].startswith('new_')
+                        and m[3].count('_->') == m[3].count(expected) == 1,
+                        'unexpected wildcard in ' + name)
+            seen.add(name)
+            pos = m.start(3) + m[3].index(expected) + 3
+            points.append(pos)
+            edits.append(dict(unit=unit, name=name, offset=pos))
+        src.require(seen == set(sites), 'missing wildcard sites in ' + unit)
+        changed = text
+        for at in reversed(points):
+            changed = changed[:at] + ' ' + changed[at:]
+        inverse = changed
+        for at in points:
+            src.require(inverse[at-1:at+3] == '_ ->', 'wildcard inverse site')
+            inverse = inverse[:at] + inverse[at+1:]
+        src.require(inverse.encode() == units[unit], 'wildcard inverse bytes')
+        staged[unit] = changed.encode()
+    return staged, edits
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trace', action='store_true')
     parser.add_argument('--candidates', type=Path, help='directory containing tactic-only target ML variants')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--wildcards', action='store_true', help='separate four wildcard arrows in HOL definitions')
     opts = parser.parse_args()
     pins, units, trial = prepare(trace=opts.trace, overrides=opts.candidates.resolve() if opts.candidates else None)
+    if opts.wildcards:
+        units, trial['wildcard_edits'] = separate_wildcards(units)
     print(f"Prepared {len(trial['targets'])} exact targets in {len(units)} units with {len(trial['events'])} markers.", flush=True)
     if not opts.execute:
         return
