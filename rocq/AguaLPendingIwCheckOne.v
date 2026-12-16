@@ -14,7 +14,6 @@ Import AguaLPendingIwPrefix AguaLPendingIwDrivers AguaLPendingIwList
   AguaLPendingBlockPairing AguaLFrontIdGet.
 Module AguaLPendingIwCheckOne.
 
-Local Opaque AguaCheckerSourceProgram exec invoke run W U add sub mul X64Words.eqb ld64 set64 bound.
 Local Ltac reduce_body H :=
   cbn [bind step evalC evalCmp evalE evalArgs evalBin heap locals localsInit nth
        setLocs setLoc setHeap Nat.eqb hd tl negb] in H.
@@ -22,6 +21,8 @@ Local Ltac reduce_body H :=
 Lemma check_block_ctors_one_code :
   lookup AguaCheckerSourceProgram "check_block_ctors_one" = Some AguaCheckerSourceFn0189.
 Proof. reflexivity. Qed.
+
+Local Opaque AguaCheckerSourceProgram exec invoke run W U add sub mul X64Words.eqb ld64 set64 bound.
 
 Theorem one fuel v v0 shape lps nl member former m values t :
   run AguaCheckerSourceProgram fuel "check_block_ctors_one"

@@ -80,7 +80,7 @@ Proof.
   intros Bound Rows [_ Move] Read. unfold cell in Move.
   rewrite (front_id_ld64 _ _ _ _ Read) in Move.
   destruct Move as (Size & Count & Pointer & Grow). split; [exact Size|].
-  unfold cell. rewrite (Pointer Bound), (Count Bound).
+  unfold cell in Pointer, Count |- *. rewrite (Pointer Bound), (Count Bound).
   exact (AguaLPendingIwMembers.keep _ _ _ _ _ Grow Rows).
 Qed.
 
