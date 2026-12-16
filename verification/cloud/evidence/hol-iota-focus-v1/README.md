@@ -1,0 +1,22 @@
+# Iota proof replay for rows 120 through 122
+
+The [selection](static.log) includes all 24 proof targets with 150
+shared prerequisite proofs, 567 events and 1,645 pinned inputs before
+writing the generated sources. The [six tests](iota-tests.log) cover
+the selection, visibility, dependencies and changed candidates. Each
+branch checks its own exact conclusion. A failure blocks downstream
+uses and forces the diagnostic to fail. No missing proof is supplied
+as an axiom. See the [driver](diagnose_iota.py) and
+[candidate generator](make_iota.py). These files run in
+`/workspace/.proof-native/hol-120-next` alongside the restored
+`hol-beyond-110` tree with `verification/cloud` on the Python path.
+
+This replay gives no extension or registration credit. The full port
+remains incomplete.
+
+The [first diagnostic](iota-a.log) completed 481 prerequisite events
+before `SOURCE_CONSTANT_SCOPED` failed in `Source_value_scope`. None
+of the 24 targets ran. The [review](review.json) verifies both receipts,
+1,674 execution inputs and the exact event prefix. The
+[archive](trial-iota-a.tar.gz) retains generated sources, the driver,
+the candidate, the logs and receipts for this attempt.

@@ -11,11 +11,37 @@ import unittest
 from unittest.mock import patch
 
 import rocq_incremental as inc
+import rocq_diagnostic_archive as archive
 
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, sort_keys=True))
+
+
+def supervised_receipt(attempt, receipt, timed_out):
+    """Extra metadata for tests that also check the offline reader."""
+    receipt.update(schema=1, scope='command execution evidence only', started_utc='start')
+    request = {k: v for k, v in receipt.items() if k not in ('outputs', 'evidence_files')}
+    request.update(status='not_started', exit_code=None, failure=None)
+    policy = receipt['policy']
+    memory = dict(effective_headroom_bytes=policy['rss_cap_bytes'] + policy['reserve_bytes'],
+                  cgroups=[dict(path='/', events=dict(oom=0, oom_kill=0))])
+    leader = dict(pid=123, pgrp=123, start_ticks=876, rss_bytes=100, state='R')
+    seconds = policy['timeout_seconds'] + 0.01 if timed_out else 0.01
+    save(attempt / 'request.json', request)
+    save(attempt / 'admission.json', memory)
+    save(attempt / 'samples.jsonl', dict(elapsed_seconds=seconds, memory=memory, members=[leader]))
+    if timed_out:
+        (attempt / 'command.log').write_text('Chars 7086 - 7123 ...\n')
+        del receipt['outputs']
+        receipt.update(status='resource_stopped', exit_code=-15, failure='RuntimeError: wall time cap',
+                       leader=leader, stop_action=[dict(pid=123, start_ticks=876, signal=15)],
+                       elapsed_seconds=seconds + 0.05, finished_utc='finish',
+                       minimum_headroom_bytes=memory['effective_headroom_bytes'], sampled_peak_group_rss_bytes=100)
+    else:
+        save(attempt / 'final-memory.json', memory)
+    receipt['evidence_files'] = {p.name: inc.sha(p) for p in attempt.iterdir() if p.name != 'receipt.json'}
 
 
 class IncrementalTests(unittest.TestCase):
@@ -224,8 +250,10 @@ class IncrementalTests(unittest.TestCase):
 
     def fixture_build(self, change_a=False, tamper_copied_marker=False, origin_directory=None,
                       build_name='build', profile='main', kernel_log=None, library_scans=None,
-                      keep_going=False, fail_a=None):
+                      keep_going=False, fail_a=None, mutate_timeout=None):
         plan = json.loads(json.dumps(self.plan))
+        if fail_a == 'timeout':
+            plan.update(schema=1, **inc.FLAGS)
         if change_a:
             new = self.root / 'new-A.v'; new.write_text('changed source fixture A')
             plan['modules']['A'].update(path=str(new), sha256=inc.sha(new))
@@ -276,6 +304,11 @@ class IncrementalTests(unittest.TestCase):
                     outputs[0].write_text('partial object')
                 if fail_a == 'resource_stopped':
                     value.update(status=fail_a, exit_code=-15)
+                save(receipt_path, value)
+            if fail_a == 'timeout':
+                supervised_receipt(attempt, value, failed)
+                if failed and mutate_timeout:
+                    mutate_timeout(attempt, value)
                 save(receipt_path, value)
             return attempt, value
         actual_save = inc.exclusive_json
@@ -372,6 +405,103 @@ class IncrementalTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'command failed'):
             self.fixture_build(change_a=True, fail_a='source')
         self.assertFalse((self.root / 'build/C.vo').exists())
+
+    def validate_diagnostic(self, build):
+        # Exercise only the in-memory verifier. Objects remain separate.
+        tree, objects = {}, {}
+        for path in build.rglob('*'):
+            if path.suffix == '.vo':
+                objects[path.name] = inc.sha(path)
+            elif path.is_file():
+                tree[str(path.relative_to(build))] = archive.Entry(0o444, 1, path.read_bytes())
+        return archive.validate(build.name, tree, objects)
+
+    def test_keep_going_timeout_blocks_only_dependents_and_preserves_evidence(self):
+        self.add_independent_branch()
+        with self.assertRaisesRegex(RuntimeError, '1 compiler timeouts, 0 source errors, 2 blocked modules'):
+            self.fixture_build(change_a=True, keep_going=True, fail_a='timeout')
+        b = self.root / 'build'
+        result = json.loads((b / 'result.json').read_bytes())
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['failed_modules'], {'A': result['commands'][-2]})
+        self.assertEqual(result['blocked_modules'], {'B': ['A'], 'D': ['B']})
+        self.assertFalse(any(result[k] for k in ('recursive_kernel_checked', 'partial_certificate_issued', *inc.FLAGS)))
+        self.assertEqual(result['compiled_modules'], ['C'])
+        self.assertEqual(list(b.glob('*.vo')), [b / 'C.vo'])
+        self.assertEqual(list((b / 'compiled').iterdir()), [b / 'compiled/C.json'])
+        summary = self.validate_diagnostic(b)
+        self.assertEqual((summary['failed'], summary['blocked'], summary['resource_stop']), (1, 2, None))
+        retry, _ = self.fixture_build(change_a=True, origin_directory=b, build_name='retry')
+        self.assertEqual(retry['reused_modules'], ['C'])
+        self.assertEqual(retry['compiled_modules'], ['A', 'B', 'D'])
+
+        # Even rehashing the modified receipt and updating both references
+        # cannot turn a different supervised stop into a continued timeout.
+        path = Path(result['failed_modules']['A']['receipt'])
+        rc = json.loads(path.read_bytes())
+        self.assertEqual(rc['status'], 'resource_stopped')
+        for mutation in [dict(stop_action=[]), dict(failure='RuntimeError: live memory reserve')]:
+            save(path, {**rc, **mutation})
+            for ref in [result['commands'][-2], result['failed_modules']['A']]:
+                ref['receipt_sha256'] = inc.sha(path)
+            save(b / 'result.json', result)
+            with self.assertRaisesRegex(ValueError, 'unsafe compiler timeout'):
+                self.validate_diagnostic(b)
+
+    def test_default_timeout_is_terminal_and_legacy_archive_still_validates(self):
+        self.add_independent_branch()
+        with self.assertRaisesRegex(RuntimeError, 'command failed'):
+            self.fixture_build(change_a=True, fail_a='timeout')
+        b = self.root / 'build'
+        self.assertFalse((b / 'C.vo').exists())
+        summary = self.validate_diagnostic(b)
+        self.assertEqual((summary['failed'], summary['resource_stop']), (0, 'A'))
+
+    def test_timeout_rechecks_evidence_before_final_accounting(self):
+        self.add_independent_branch()
+        def late_change(*args):
+            log = self.root / 'build/evidence/6/command.log'
+            log.write_text('altered after continuation')
+            return self.libraries
+        with self.assertRaisesRegex(RuntimeError, 'compiler diagnostic changed'):
+            self.fixture_build(change_a=True, keep_going=True, fail_a='timeout', library_scans=late_change)
+        self.assertTrue((self.root / 'build/C.vo').exists())
+
+    def test_keep_going_rejects_ambiguous_timeout_or_partial_output(self):
+        self.add_independent_branch()
+        def change_sample(mutate):
+            def edit(attempt, rc):
+                path = attempt / 'samples.jsonl'
+                sample = json.loads(path.read_bytes())
+                mutate(sample)
+                save(path, sample)
+                rc['evidence_files'][path.name] = inc.sha(path)
+            return edit
+        mutations = {
+            'rss': lambda p,r: r.update(failure='RuntimeError: process-group RSS cap'),
+            'reserve': change_sample(lambda s: s['memory'].update(effective_headroom_bytes=1)),
+            'oom': change_sample(lambda s: s['memory']['cgroups'][0]['events'].update(oom=1)),
+            'over': change_sample(lambda s: s['members'][0].update(rss_bytes=100*inc.GIB)),
+            'early': change_sample(lambda s: s.update(elapsed_seconds=1)),
+            'identity': lambda p,r: r['stop_action'][0].update(start_ticks=875),
+            'emergency': lambda p,r: r.update(emergency_stop=[]),
+            'exit': lambda p,r: r.update(exit_code=-9),
+            'log': lambda p,r: (p/'command.log').write_text('changed'),
+            'samples': lambda p,r: r['evidence_files'].pop('samples.jsonl'),
+            'request': lambda p,r: r.update(started_utc='different'),
+            'policy': lambda p,r: r['policy'].update(timeout_seconds=299),
+            'source': lambda p,r: (p.parents[1]/'A.v').write_text('changed'),
+            'object': lambda p,r: (p.parents[1]/'A.vo').write_text('partial'),
+            'symlink': lambda p,r: (p.parents[1]/'A.vo').symlink_to('missing'),
+            'marker': lambda p,r: save(p.parents[1]/'compiled/A.json', {}),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                with self.assertRaises(RuntimeError):
+                    self.fixture_build(change_a=True, fail_a='timeout', keep_going=True,
+                                       build_name=name, mutate_timeout=mutate)
+                self.assertFalse((self.root / name / 'C.vo').exists())
+                self.assertFalse(json.loads((self.root / name / 'result.json').read_bytes())['failed_modules'])
 
     def test_keep_going_halts_on_unknown_failure_or_bad_evidence(self):
         self.add_independent_branch()

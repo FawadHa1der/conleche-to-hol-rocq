@@ -96,7 +96,7 @@ Proof.
     + intros i a At. rewrite (read c m t (W 1) i Pool).
       * exact (Fields _ _ At).
       * intros f _. exact (scratch_fields _ _ _ _ Add i f).
-  - exact (expr_rows_read_frame _ _ _ _ _ _ _ eq_refl
+  - exact (expr_rows_read_frame A rows d make m t (W 1) eq_refl
       (other _ _ _ _ F Different) Pool Before).
 Qed.
 
@@ -117,7 +117,7 @@ Proof.
     intros i a Live At. rewrite (read c m t (W 0) i Pool); [exact At|].
     intros f Width. exact (original _ _ _ _ Add i f Live Width).
   - exists rows. split; [|apply nodes_extend_refl].
-    exact (expr_rows_read_frame _ _ _ _ _ _ _ eq_refl
+    exact (expr_rows_read_frame A rows d make m t (W 0) eq_refl
       (other _ _ _ _ F Different) Pool Before).
 Qed.
 

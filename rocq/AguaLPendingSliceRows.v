@@ -107,7 +107,9 @@ Proof.
   rewrite (append_control (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash
     (add (countAddress (layout f)) (W 0)) (constructor_schema_wf (family f)) eq_refl),
     X64Words.eqb_refl in Live.
-  exact (upper i (count (layout f) m (W 0)) (bound (add (countAddress (layout f)) (W 0)) (words m (tier0 1))) Cap Live).
+  cbn [andb] in Live. unfold count in *.
+  exact (upper i (readWord m (tier0 1) (add (countAddress (layout f)) (W 0)))
+    (bound (add (countAddress (layout f)) (W 0)) (words m (tier0 1))) Cap Live).
 Qed.
 Lemma older i c : U c < 67108864 -> U i <= U c -> U i <> U c ->
   U c < 1073741824 /\ U i < 1073741824 /\ U i < U c /\ i <> c.

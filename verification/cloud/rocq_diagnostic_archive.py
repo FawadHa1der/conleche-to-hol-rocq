@@ -21,6 +21,8 @@ import struct
 import tarfile
 import zlib
 
+import rocq_timeout
+
 V4 = 'ef2d3892f4c04ea05c42c2ee6833526ab3d5af101e9456884374b5084a321a6e'
 FORMAT = 'rocq_compile_retry_v1'
 MAGIC = b'ROCQRETRY1\n'
@@ -464,6 +466,16 @@ def validate(name, tree, objects=None):
             if ok:
                 need(n in new and all(markers[n][k]==v for k,v in ref.items())
                      and markers[n]['resource_policy']==rc['policy'], 'compile receipt mismatch')
+            elif rc['status']=='resource_stopped' and n in failed:
+                # A supervised compiler timeout can block just its dependency
+                # subtree. Legacy terminal stops remain outside all_seen.
+                need(identity.get('keep_going') is True and identity.get('compiler_timing') is True
+                     and failed[n]==ref and n+'.vo' not in files, 'invalid continued stop')
+                try:
+                    rocq_timeout.verify_timeout(rc, rq, doc(folder+'admission.json'),
+                                                map(parse, io.BytesIO(files[folder+'samples.jsonl'])))
+                except (TypeError, KeyError, OverflowError) as error:
+                    raise ValueError('invalid continued stop') from error
             elif rc['status']=='resource_stopped':
                 need(j==len(refs)-1 and n not in all_seen and type(rc['exit_code']) is int and rc['exit_code']!=0
                      and rc.get('failure'), 'invalid resource stop')

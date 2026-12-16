@@ -19,7 +19,8 @@ from linux_job import GIB, exclusive_json, sha
 CLOUD = Path(__file__).resolve().parent
 FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
 HELPERS = {str(CLOUD / name): sha(CLOUD / name) for name in
-           ('rocq_incremental.py', 'rocq_fresh_v2.py', 'rocq_dependencies.py', 'linux_job.py')}
+           ('rocq_incremental.py', 'rocq_fresh_v2.py', 'rocq_dependencies.py', 'linux_job.py', 'rocq_timeout.py')}
+import rocq_timeout
 VERDICT_TARGETS = frozenset({
     'AguaLELFVerdict', 'AguaLInstallationCount', 'AguaLPendingDecodedCalls',
     'AguaLPendingAppendCall', 'AguaLPendingLoaded', 'AguaLEnvInstallValue', 'AguaLPendingPromoted',
@@ -361,14 +362,19 @@ def inspect_origins(origins):
     return {'origins': rows, 'hashed_files': len(origins.hashes), 'proof_job_run': False, **FLAGS}
 
 
-class SourceError(Exception):
-    """A recorded coqc diagnostic with no object."""
+class CompilerDiagnostic(Exception):
+    """A recorded source error or supervised timeout with no object."""
 
 
-def verify_source_error(attempt, receipt, command, build, inputs, obj, tool_hash):
+def verify_diagnostic(attempt, receipt, command, build, inputs, obj, tool_hash):
     """The runner skips its normal output and input checks on nonzero exit."""
-    need(json.loads((attempt / 'receipt.json').read_bytes()) == receipt, 'failed compiler receipt changed')
-    need(receipt['exit_code'] == 1 and receipt['failure'] == 'RuntimeError: nonzero command exit'
+    saved = attempt / 'receipt.json'
+    need(not saved.is_symlink() and json.loads(saved.read_bytes()) == receipt, 'failed compiler receipt changed')
+    timed_out = rocq_timeout.is_timeout(receipt)
+    if timed_out:
+        need(set(receipt['evidence_files']) == rocq_timeout.EVIDENCE, 'incomplete timeout evidence')
+    need((timed_out or (receipt['status'] == 'command_failed' and receipt['exit_code'] == 1
+                        and receipt['failure'] == 'RuntimeError: nonzero command exit'))
          and receipt['command'] == command and receipt['cwd'] == str(build)
          and receipt['runner_sha256'] == HELPERS[str(CLOUD / 'linux_job.py')]
          and all(receipt[k] is False for k in FLAGS), 'unexpected compiler failure')
@@ -376,10 +382,23 @@ def verify_source_error(attempt, receipt, command, build, inputs, obj, tool_hash
     need(receipt['executable'] == {'path': str(tool), 'sha256': tool_hash}
          and sha(tool) == tool_hash and receipt['inputs'] == {str(p.resolve()): sha(p) for p in inputs},
          'failed compiler inputs or executable changed')
+    marker = build / 'compiled' / (obj.stem + '.json')
     need(receipt['expected_outputs'] == [str(obj)] and not receipt.get('outputs')
-         and not obj.exists() and not obj.is_symlink(), 'unexpected output from failed compile')
+         and all(not p.exists() and not p.is_symlink() for p in (obj, marker)),
+         'unexpected output from failed compile')
     for name, digest in receipt['evidence_files'].items():
-        need(Path(name).name == name and sha(attempt / name) == digest, 'compiler diagnostic changed')
+        path = attempt / name
+        need(Path(name).name == name and path.is_file() and not path.is_symlink()
+             and sha(path) == digest, 'compiler diagnostic changed')
+    if timed_out:
+        try:
+            with (attempt / 'samples.jsonl').open('rb') as samples:
+                rocq_timeout.verify_timeout(receipt, json.loads((attempt / 'request.json').read_bytes()),
+                                            json.loads((attempt / 'admission.json').read_bytes()),
+                                            map(json.loads, samples))
+        except (ValueError, KeyError, TypeError, OSError, OverflowError) as error:
+            raise RuntimeError('invalid compiler timeout evidence: ' + str(error)) from error
+        return
     log = (attempt / 'command.log').read_bytes()
     need('command.log' in receipt['evidence_files'] and
          re.search(rb'^File "(?:\./)?' + re.escape(command[-1].encode()) + rb'", line \d+', log, re.M)
@@ -440,7 +459,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
               'recursive_kernel_checked': False, 'partial_certificate_issued': False,
               'reused_modules': [], 'compiled_modules': [], 'commands': [],
               'failed_modules': {}, 'blocked_modules': {}, **FLAGS}
-    objects, markers = {}, {}
+    objects, markers, timeouts = {}, {}, {}
     def guard():
         for path, digest in watched.items():
             need(sha(path) == digest, 'driver/control changed: ' + path)
@@ -453,10 +472,19 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         ref = {'receipt': str(attempt / 'receipt.json'), 'receipt_sha256': sha(attempt / 'receipt.json')}
         result['commands'].append(ref)
         fresh.verify_policy(receipt, policy)
-        if keep_going and receipt['status'] == 'command_failed' and command[0] == str(tools['coqc']) and outputs:
+        timed_out = rocq_timeout.is_timeout(receipt)
+        if (keep_going and command[0] == str(tools['coqc']) and outputs
+                and (receipt['status'] == 'command_failed' or timed_out)):
             guard()
-            verify_source_error(attempt, receipt, command, build, inputs, outputs[0], tool_hashes['coqc'])
-            raise SourceError(ref)
+            diagnostic = (attempt, receipt, command, build, inputs, outputs[0], tool_hashes['coqc'])
+            verify_diagnostic(*diagnostic)
+            if timed_out:
+                name = outputs[0].stem
+                expected = {str(build / (n + '.vo')): objects[n] for n in entries[name]['imports']}
+                expected[str(build / (name + '.v'))] = pins[name]
+                need(receipt['inputs'] == {**expected, **controls}, 'timeout source or predecessor changed')
+                timeouts[name] = diagnostic
+            raise CompilerDiagnostic(ref)
         need(receipt['status'] == 'command_passed_not_proof_accepted', 'command failed: ' + str(attempt))
         fresh.checked_receipt(ref, command, build, inputs, outputs, tool_hashes[Path(command[0]).name])
         guard()
@@ -505,7 +533,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
                 try:
                     _, ref = execute(compiler_command(tools['coqc'], name, identity),
                                      [source] + [build / (dep + '.vo') for dep in entry['imports']], [obj], policy)
-                except SourceError as error:
+                except CompilerDiagnostic as error:
                     result['failed_modules'][name] = error.args[0]
                     print(f'{index + 1}/{len(order)} {name}: failed {error.args[0]["receipt"]}', flush=True)
                     continue
@@ -548,8 +576,13 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         need(all(sha(path) == pins[name] for name, path in sources.items()), 'selected source changed during build')
         need(all(sha(build / 'compiled' / (name + '.json')) == digest for name, digest in markers.items()),
              'compiled/copied marker changed during final validation')
-        need(not result['failed_modules'],
-             f"{len(result['failed_modules'])} source errors, {len(result['blocked_modules'])} blocked modules")
+        for name, diagnostic in timeouts.items():
+            ref = result['failed_modules'][name]
+            need(sha(ref['receipt']) == ref['receipt_sha256'], 'timeout receipt changed: ' + name)
+            verify_diagnostic(*diagnostic)
+        prefix = f'{len(timeouts)} compiler timeouts, ' if timeouts else ''
+        need(not result['failed_modules'], prefix +
+             f"{len(result['failed_modules']) - len(timeouts)} source errors, {len(result['blocked_modules'])} blocked modules")
         if args.compile_only:
             result['status'] = 'compiled_diagnostic_not_kernel_checked'
         else:
@@ -575,7 +608,7 @@ def main():
     parser.add_argument('--profile', choices=('main', 'agua', 'agua-elf', *TRACED_PROFILES))
     parser.add_argument('--compile-only', action='store_true', help='Diagnostic compilation; no recursive kernel credit')
     parser.add_argument('--keep-going', action='store_true',
-                        help='With --compile-only, time proof commands, finish independent modules after source errors and exit nonzero')
+                        help='With --compile-only, time proof commands, finish independent modules after source errors or verified wall timeouts and exit nonzero')
     parser.add_argument('--check-origins', action='store_true', help='Read-only receipt/object compatibility check; no proof jobs')
     args = parser.parse_args()
     if args.keep_going and (args.check_origins or not args.compile_only):
