@@ -136,5 +136,6 @@ Proof.
 Qed.
 
 End AguaLPendingGuardFrame.
-Print Assumptions AguaLPendingGuardFrame.copy.
-Print Assumptions AguaLPendingGuardFrame.parameters.
+Print Assumptions
+  AguaLPendingGuardFrame.copy
+  AguaLPendingGuardFrame.parameters.

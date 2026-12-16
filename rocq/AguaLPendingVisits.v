@@ -135,6 +135,7 @@ Proof.
   - exact (LocalStep _ _ _ _ _ _ _ _ Inside Here There Position Event).
 Qed.
 End AguaLPendingVisits.
-Print Assumptions AguaLPendingVisits.cut.
-Print Assumptions AguaLPendingVisits.visit.
-Print Assumptions AguaLPendingVisits.walk.
+Print Assumptions
+  AguaLPendingVisits.cut
+  AguaLPendingVisits.visit
+  AguaLPendingVisits.walk.

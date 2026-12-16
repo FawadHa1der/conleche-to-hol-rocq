@@ -249,6 +249,7 @@ Proof.
   exact (resolution k _ _ _ _ _ Resolve (proj1 (X64Words.eqb_false _ _) Found)).
 Qed.
 End AguaLPendingGuardCalls.
-Print Assumptions AguaLPendingGuardCalls.levels.
-Print Assumptions AguaLPendingGuardCalls.resolution.
-Print Assumptions AguaLPendingGuardCalls.install.
+Print Assumptions
+  AguaLPendingGuardCalls.levels
+  AguaLPendingGuardCalls.resolution
+  AguaLPendingGuardCalls.install.

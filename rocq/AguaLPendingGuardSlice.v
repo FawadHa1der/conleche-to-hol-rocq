@@ -201,7 +201,8 @@ Proof.
 Qed.
 
 End AguaLPendingGuardSlice.
-Print Assumptions AguaLPendingGuardSlice.copy.
-Print Assumptions AguaLPendingGuardSlice.vector.
-Print Assumptions AguaLPendingGuardSlice.frame.
-Print Assumptions AguaLPendingGuardSlice.names.
+Print Assumptions
+  AguaLPendingGuardSlice.copy
+  AguaLPendingGuardSlice.vector
+  AguaLPendingGuardSlice.frame
+  AguaLPendingGuardSlice.names.

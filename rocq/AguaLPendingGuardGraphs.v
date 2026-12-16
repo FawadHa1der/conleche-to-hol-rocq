@@ -170,6 +170,7 @@ Proof.
   exact (conj Memo (conj All (conj CacheAt (growth _ _ _ F (proj1 Initial))))).
 Qed.
 End AguaLPendingGuardGraphs.
-Print Assumptions AguaLPendingGuardGraphs.growth.
-Print Assumptions AguaLPendingGuardGraphs.staged.
-Print Assumptions AguaLPendingGuardGraphs.required.
+Print Assumptions
+  AguaLPendingGuardGraphs.growth
+  AguaLPendingGuardGraphs.staged
+  AguaLPendingGuardGraphs.required.

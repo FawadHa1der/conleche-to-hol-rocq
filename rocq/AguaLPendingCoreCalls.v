@@ -260,7 +260,8 @@ Proof.
   - exact (operations _ _ _ _ _ _ _ _ Ops).
 Qed.
 End AguaLPendingCoreCalls.
-Print Assumptions AguaLPendingCoreCalls.sort_read.
-Print Assumptions AguaLPendingCoreCalls.physical_sort.
-Print Assumptions AguaLPendingCoreCalls.after_reset.
-Print Assumptions AguaLPendingCoreCalls.services.
+Print Assumptions
+  AguaLPendingCoreCalls.sort_read
+  AguaLPendingCoreCalls.physical_sort
+  AguaLPendingCoreCalls.after_reset
+  AguaLPendingCoreCalls.services.

@@ -223,7 +223,8 @@ Proof.
     (Rules Kind) m s x u next).
 Qed.
 End AguaLPendingGuardReachable.
-Print Assumptions AguaLPendingGuardReachable.source.
-Print Assumptions AguaLPendingGuardReachable.row_frame.
-Print Assumptions AguaLPendingGuardReachable.guard.
-Print Assumptions AguaLPendingGuardReachable.inner.
+Print Assumptions
+  AguaLPendingGuardReachable.source
+  AguaLPendingGuardReachable.row_frame
+  AguaLPendingGuardReachable.guard
+  AguaLPendingGuardReachable.inner.

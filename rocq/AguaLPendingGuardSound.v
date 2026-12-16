@@ -181,7 +181,8 @@ Proof.
 Qed.
 End TheoremGuard.
 End AguaLPendingGuardSound.
-Print Assumptions AguaLPendingGuardSound.closed.
-Print Assumptions AguaLPendingGuardSound.computed.
-Print Assumptions AguaLPendingGuardSound.check.
-Print Assumptions AguaLPendingGuardSound.inner.
+Print Assumptions
+  AguaLPendingGuardSound.closed
+  AguaLPendingGuardSound.computed
+  AguaLPendingGuardSound.check
+  AguaLPendingGuardSound.inner.

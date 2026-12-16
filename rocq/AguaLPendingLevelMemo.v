@@ -202,5 +202,6 @@ Proof.
     + exact (proj1 (X64Words.eqb_false _ _) Zero).
 Qed.
 End AguaLPendingLevelMemo.
-Print Assumptions AguaLPendingLevelMemo.pin.
-Print Assumptions AguaLPendingLevelMemo.answer.
+Print Assumptions
+  AguaLPendingLevelMemo.pin
+  AguaLPendingLevelMemo.answer.

@@ -210,6 +210,7 @@ Proof.
 Qed.
 
 End AguaLPendingReady.
-Print Assumptions AguaLPendingReady.start.
-Print Assumptions AguaLPendingReady.source.
-Print Assumptions AguaLPendingReady.reduce.
+Print Assumptions
+  AguaLPendingReady.start
+  AguaLPendingReady.source
+  AguaLPendingReady.reduce.

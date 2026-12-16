@@ -547,7 +547,36 @@ def queue_inputs(stage, archives):
           and len(result['compiled_modules']) + len(result['reused_modules']) == 3023
           and not result['recursive_kernel_checked'] and not result['proof_acceptance']
           and not result['full_port_complete'], 'incomplete queue origin')
-    return restore_batches(stage, LINKED, index_sha=LINKED_INDEX)
+    return linked_successes(stage, restore_batches(stage, LINKED, index_sha=LINKED_INDEX))
+
+
+def linked_successes(stage, prefix):
+    """Recover the exact post-failure reuses from the verified worker inputs."""
+    evidence = EV / LINKED
+    raw = (evidence / 'terminal.json').read_bytes()
+    check(digest(raw) == '5765ca63176375a386af0bfe6c76252ee3940060857fa2433f8bd81e2d7aad6b',
+          'different linked terminal manifest')
+    meta = json.loads(raw)
+    check(meta['through'] == len(prefix) == 5313 and meta['unbatched_markers'] == 195
+          and meta['status'] == 'failed' and not meta['preservation_only'],
+          'different linked prefix')
+    unpack(stage, LINKED, LINKED, [evidence / 'terminal.tar.gz'], meta['sha256'])
+    folder = stage / LINKED
+    result = json.loads((folder / 'result.json').read_bytes())
+    check(set(result['failed_modules']) == {'AguaLPendingFrontend'} and
+          result['blocked_modules'] == {'AguaLELFLinkedQueue': ['AguaLPendingFrontend'],
+                                        'AguaLELFQueuedRows': ['AguaLELFLinkedQueue']},
+          'different linked failure')
+    order = json.loads((folder / 'coqdep.json').read_bytes())['order']
+    ok = set(result['compiled_modules'] + result['reused_modules'])
+    check(len(ok) == 5508 and ok == {p.stem for p in (folder/'compiled').glob('*.json')}
+          and ok | result['failed_modules'].keys() | result['blocked_modules'].keys() == set(order)
+          and set(prefix) <= ok, 'linked marker set differs')
+    for name in order[len(prefix):]:
+        if name in ok:
+            check_copy(stage, QUEUE, name, driver_marker(folder, name))
+    # verify_inputs recovers omitted data files by exact name and hash.
+    return [name for name in order if name in ok]
 
 
 def x64_evidence(stage):

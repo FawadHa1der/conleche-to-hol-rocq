@@ -177,3 +177,9 @@ measure time spent and do not predict the savings.
 
 [The next plan](../agua-elf-linked-queue-v3/README.md) changes only
 the frontend proof. `full_port_complete=false`.
+
+The [post-failure recovery trial](linked-trial-terminal.log) located
+all 5,508 sets of compiler inputs in a private reconstruction. It
+checked 105,592 files across the supporting histories. The 195
+reuses beyond the prefix match their original worker marker, compiler
+receipt, source, object and dependency pins.

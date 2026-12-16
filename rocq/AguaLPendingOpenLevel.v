@@ -191,6 +191,7 @@ Proof.
 Qed.
 
 End AguaLPendingOpenLevel.
-Print Assumptions AguaLPendingOpenLevel.forward.
-Print Assumptions AguaLPendingOpenLevel.equivalence.
-Print Assumptions AguaLPendingOpenLevel.reset_compare.
+Print Assumptions
+  AguaLPendingOpenLevel.forward
+  AguaLPendingOpenLevel.equivalence
+  AguaLPendingOpenLevel.reset_compare.

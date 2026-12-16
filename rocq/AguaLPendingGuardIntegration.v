@@ -160,7 +160,8 @@ Proof.
   - exact (inner R mode fe entry k v g levels base (preparedDecls user) pc Rows Pos Run).
 Qed.
 End AguaLPendingGuardIntegration.
-Print Assumptions AguaLPendingGuardIntegration.initial.
-Print Assumptions AguaLPendingGuardIntegration.guard_live.
-Print Assumptions AguaLPendingGuardIntegration.inner.
-Print Assumptions AguaLPendingGuardIntegration.remaining.
+Print Assumptions
+  AguaLPendingGuardIntegration.initial
+  AguaLPendingGuardIntegration.guard_live
+  AguaLPendingGuardIntegration.inner
+  AguaLPendingGuardIntegration.remaining.

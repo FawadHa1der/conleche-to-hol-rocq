@@ -180,5 +180,6 @@ Proof.
     (trans _ _ _ (levels _ _ _ _ _ _ C) (resolution _ _ _ _ _ D)))).
 Qed.
 End AguaLPendingGuardWrites.
-Print Assumptions AguaLPendingGuardWrites.effect.
-Print Assumptions AguaLPendingGuardWrites.traversals.
+Print Assumptions
+  AguaLPendingGuardWrites.effect
+  AguaLPendingGuardWrites.traversals.

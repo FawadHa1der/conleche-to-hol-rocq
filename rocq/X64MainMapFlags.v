@@ -97,9 +97,13 @@ Theorem classified d mode size af1 af2 af3 : 0 <= mode < 4294967296 ->
     negb (eligible mode size).
 Proof.
   intro Range. unfold eligible. apply combined_flag.
-  - change (loByte (modeResult d mode af1) RAX = Z.b2z (regular mode)).
-    apply mode_flag. exact Range.
-  - exact (size_flag (setReg (modeResult d mode af1) R14 size) af2).
+  - unfold marked, sizeResult, setCondition, putLow, sizeFlags, loByte.
+    cbn [regs setReg setFlags].
+    rewrite (@putReg_other _ RCX RAX _ ltac:(discriminate)).
+    rewrite (@putReg_other _ R14 RAX _ ltac:(discriminate)).
+    exact (mode_flag d mode af1 Range).
+  - unfold marked. rewrite size_flag.
+    cbn [regs setReg]. now rewrite putReg_same.
 Qed.
 
 End X64MainMapFlags.
