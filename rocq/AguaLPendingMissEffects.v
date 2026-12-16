@@ -78,7 +78,7 @@ Proof.
   pose proof (proj2 (AguaLPendingMissRoutes.path _ _ _ _ _ _ _ _ Allowed Outside Path
     [x;pinned base] Args)) as Field.
   pose proof (AguaLPendingMissTables.preserved _ _ _ _ _ _ _ _ Allowed Path) as Keep.
-  specialize (Exprs _ _ _ _ _ _ _ _ _ Path Site).
+  specialize (Exprs owner k outputs a b s x answers after Path Site).
   destruct Site.
   - exact (grow _ _ _ _ _ Seen SeenAt More (Good x (Field eq_refl Keep))).
   - exact (grow _ _ _ _ _ Seen SeenAt More (Good x (Field eq_refl Keep))).

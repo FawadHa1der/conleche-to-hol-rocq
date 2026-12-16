@@ -19,7 +19,8 @@ From ConLeche Require Import X64Words X64 X64Memory X64Abi
   X64NanonPersistentCall AguaLCheckLoadedNanonPush X64DriverNanonPush
   X64MainMoves X64CheckerSetup X64PresizeMemory X64PresizeReads
   X64NanonPushBytes X64NanonPushFrame X64NanonPushReturn X64NanonPushRun
-  AguaLTable AguaLTableFacts AguaLProtectedMemory.
+  AguaLTable AguaLTableFacts AguaLProtectedMemory
+  X64NanonPushMemory X64NanonPushReads X64NanonPushHead X64NanonPushInsert.
 Import ListNotations X64Words X64 X64Memory X64Abi
   X64DeclineUnified X64DriverModeBytes X64SetupGuardBytes X64SetupStoreBytes
   X64SetupStoreSequence X64SetupStoreDriver X64SetupTailBytes X64CheckerStoreImage

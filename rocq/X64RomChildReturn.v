@@ -135,7 +135,8 @@ Proof.
     + reflexivity.
     + exact Memory.
     + exact Stack.
-    + rewrite Stack, add_unsigned. change (U (W 8)) with 8. apply Z.mod_small.
+    + change (U (regs (childData (machine s)) RSP) = U (regs (machine parent) RSP) + 8).
+      rewrite Stack, add_unsigned. change (U (W 8)) with 8. apply Z.mod_small.
       pose proof (layout_stack_end Layout). pose proof (U_range (regs (machine parent) RSP)).
       unfold FrameBounds,frameTop in Frame. lia.
     + exact (anon_table _ _ _ _ _ _ Anon).
