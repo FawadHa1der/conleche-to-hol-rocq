@@ -951,6 +951,52 @@ class IncrementalTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'rows dependency'):
                 inc.validate_profile('agua-rows', changed, targets)
 
+    def test_effects_profile_extends_rows_with_exact_v8_graph(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+
+        def delta(name):
+            return json.loads((evidence / name / 'delta.json').read_bytes())
+
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+        shared, _ = unpack(base, delta('agua-output-report-v1'))
+
+        def selection(name):
+            raw, pins = unpack(shared, delta(name))
+            return inc.validate_plan(json.loads(raw), json.loads(pins))
+
+        retained, rows, first = selection('agua-rows-audit-v1')
+        added, effects, second = selection('agua-ordered-effects-v8')
+        order, entries, targets = selection('agua-effects-audit-v1')
+        self.assertEqual((len(first), len(second)), (87, 7))
+        self.assertEqual((len(rows), len(effects), len(rows.keys() & effects.keys())), (6868, 3927, 3763))
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (7032, 94, 94739))
+        self.assertEqual(order, retained + [m for m in added if m not in rows])
+        self.assertEqual(targets, first + second)
+        self.assertEqual(tuple(targets), inc.EFFECTS_TARGETS)
+        self.assertEqual(entries, rows | effects)
+        self.assertEqual(entries, effects | rows)
+        self.assertEqual(inc.closure(entries, first), rows.keys())
+        self.assertEqual(inc.closure(entries, second), effects.keys())
+        inc.validate_profile('agua-rows', entries, first)
+        inc.validate_profile('agua-effects', entries, targets)
+        for bad in (first, second, second + first, targets[:-1], targets + targets[:1],
+                    first + second[::-1], first[::-1] + second):
+            with self.assertRaisesRegex(RuntimeError, 'effects targets'):
+                inc.validate_profile('agua-effects', entries, bad)
+        for name, change in [('AguaLELFChecker', {'imports': []}),
+                             ('AguaLPendingPromoteReports', {'sha256': '0' * 64}),
+                             ('X64DriverAnonymousReturn', {'imports': []}),
+                             ('X64DriverRomChild', {'sha256': '0' * 64}),
+                             ('AguaLPendingMissOrdered', {'imports': []})]:
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'effects dependency'):
+                inc.validate_profile('agua-effects', changed, targets)
+
+    def test_effects_checks_retain_full_kernel_guards(self):
+        self.check_extended_kernel_guards('agua-effects', 'EFFECTS')
+
     def test_rows_checks_retain_full_kernel_guards(self):
         self.check_extended_kernel_guards('agua-rows', 'ROWS')
 

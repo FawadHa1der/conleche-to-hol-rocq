@@ -80,6 +80,13 @@ ROWS_TARGETS = BOOT_TARGETS + (
     'AguaLPendingPushReports', 'AguaLPendingPoolReports', 'AguaLPendingPromoteReports',
 )
 ROWS_CLOSURE_SHA256 = '912c13c07847bea266590bde17787e189e9734dc97e268d6d589ab64fc5a4f05'
+# Retain the recursive rows selection and add the seven ordered effects roots.
+EFFECTS_TARGETS = ROWS_TARGETS + (
+    'X64DriverAnonymousReturn', 'AguaLPendingAndConflicts', 'AguaLPendingOrderedEffects',
+    'X64DriverRomChild', 'AguaLPendingOrderedChildren', 'AguaLPendingMissEffects',
+    'AguaLPendingMissOrdered',
+)
+EFFECTS_CLOSURE_SHA256 = '0828395e19c98d0a9b72b95849a4eac8c7361398f61e1ccbd9bb668583030851'
 
 
 def joint_profiles():
@@ -90,6 +97,7 @@ def joint_profiles():
         'agua-open-combined': ('combined', COMBINED_TARGETS, COMBINED_CLOSURE_SHA256),
         'agua-boot': ('boot', BOOT_TARGETS, BOOT_CLOSURE_SHA256),
         'agua-rows': ('rows', ROWS_TARGETS, ROWS_CLOSURE_SHA256),
+        'agua-effects': ('effects', EFFECTS_TARGETS, EFFECTS_CLOSURE_SHA256),
     }
 
 
