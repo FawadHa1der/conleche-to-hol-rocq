@@ -1,6 +1,6 @@
 # Port completion status
 
-## Current direction — 2026-12-15
+## Current direction — 2026-12-16
 
 **The full port remains incomplete.** The independent Linux rebuild passed
 all 694 fresh compiles and recursive Rocq checking of the eight targets and
@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](cloud/evidence/
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Nineteen further recursive checks passed. The closures overlap.
+Twenty-one further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -32,6 +32,8 @@ Nineteen further recursive checks passed. The closures overlap.
 | [Worker shutdown and cleanup](cloud/evidence/main-stop-cleanup-v9/README.md) | 1,738 | No missed sleepers and conditional cleanup for completed shutdown histories |
 | [Worker shutdown after acquisition](cloud/evidence/main-stop-acquired-v4/README.md) | 1,743 | Completed commit loop, uncontended scheduler, conditional normal and exceptional paths |
 | [Source error classes](cloud/evidence/agua-source-aborts-v2/README.md) | 395 | Reason table and class zero for errors from the 1,520 no-verdict functions |
+| [Loaded x64 acceptance branch](cloud/evidence/agua-pending-verdict-v10/README.md) | 2,013 | Prepared caller through checker return and print guard, conditional on live resources |
+| [Prepared x64 return](cloud/evidence/agua-elf-return-trace-v2/README.md) | 2,062 | Signed job-count load to caller, conditional service or redirected RETs without output |
 
 The [cold Linux rebuild](cloud/evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -58,8 +60,8 @@ checked all 453 chunks separately. The [literal comparison](cloud/evidence/x64-e
 matched the 1,132,694 text bytes and three metadata slices with the ELF.
 The [569-module link build](cloud/evidence/x64-linked-checker-v1/README.md)
 compiled the global index, ca_start address, exact ordered chunks,
-relocation, numeric execution and ELF mapping. Recursive checking of
-those results and integration with the whole driver remain open.
+relocation, numeric execution and ELF mapping. The later verdict
+audit includes that entire selection. Whole-driver integration remains open.
 The separate matching trace stops before the body of intern_nanon.
 The [combined driver build](cloud/evidence/agua-loaded-elf-driver-v4/README.md)
 compiled the first 1,323 modules, including all 57 code batches,
@@ -70,31 +72,76 @@ then compiled in 3.16 seconds. All 1,333 [compiler records](cloud/evidence/agua-
 passed inspection. The [recursive check](cloud/evidence/agua-loaded-elf-driver-v7/README.md)
 was interrupted after at least 4,700 seconds. Its 46,242 saved samples
 and all 2,673 requested inputs were checked after reconnection. The
-kernel receipt and final result are absent. Reuse the compiler receipts
-and keep the full recursive audit open.
+kernel receipt and final result are absent for that attempt. The
+larger verdict audit below covers the same 1,333 modules.
 The [source error audit](cloud/evidence/agua-source-aborts-v2/README.md)
 checked all abort sites and the 1,520-function no-verdict set.
 The [pending source build](cloud/evidence/agua-source-pending-v4/README.md)
 compiled all 1,040 modules and the [main CALL build](cloud/evidence/x64-main-call-v2/README.md)
-compiled 423, including the embedded ELF pin layout. Both still need
-recursive checking. The [combined plan](cloud/evidence/agua-pending-verdict-v5/README.md)
+compiled 423, including the embedded ELF pin layout. Both selections
+are covered by the later verdict audit. The [combined plan](cloud/evidence/agua-pending-verdict-v5/README.md)
 adds preservation and execution of the two register moves following
 the return from the checker. The [extended build](cloud/evidence/agua-pending-verdict-v9/README.md)
 compiled all 2,013 modules through the JE in print_verdict. With the
 constructed pre-call state, the accept branch is taken exactly when
 RDX differs from W 1 at checker return and CompletedPending holds.
 All 47 instruction bytes after return match the ELF. The [recursive
-audit](cloud/evidence/agua-pending-verdict-v10/README.md) covers all seven
-targets and is pending. Startup, output and exit remain open.
-The [output plan](cloud/evidence/agua-elf-output-v1/README.md) adds 17
-modules through the six PLT calls and a conditional library return.
-The file comparison matched the 207 additional instruction bytes and
-all 160 reasons. The [installer plan](cloud/evidence/agua-elf-install-branch-v1/README.md)
-relates the branch to the prepared rows, tag and name loads, and
-malformed inputs. Both plans still require compilation. The broader
-[installation plan](cloud/evidence/agua-elf-installation-v2/README.md)
-joins the scanner, declaration rows and pending calls in a proposed
-execution witness. The full checker correspondence remains open.
+audit](cloud/evidence/agua-pending-verdict-v10/README.md) passed all seven
+targets and all 2,013 modules in 6,245 seconds. The four assumption
+categories are empty. Startup, output and exit remain open.
+The [output request plan](cloud/evidence/agua-elf-print-request-v2/README.md)
+adds 37 modules to the verdict selection. It follows the signed job
+test, sequential path, checker reply, output CALL and indirect jump.
+The data checks matched all 160 reasons, eight strings, PLT symbols,
+versions and relocations. The [combined plan](cloud/evidence/agua-elf-request-rows-v2/README.md)
+includes the [installer branch](cloud/evidence/agua-elf-install-branch-v1/README.md)
+and links the same output request to the prepared declaration reads
+and malformed inputs. The [frame extension](cloud/evidence/agua-elf-return-slot-v1/README.md)
+keeps main's return address across the checker and output stack writes.
+The [new file witness](cloud/evidence/agua-elf-request-image-v1/README.md)
+reconstructs the image from the checker slices, 345 shorter pieces
+and unchanged background bytes. All 2,711,704 bytes matched. The
+[grouped plan](cloud/evidence/agua-elf-request-group-v1/README.md) retains
+all 21 theorem names in a single assumptions query over the linked
+checker. The [sequential return draft](cloud/evidence/agua-elf-main-return-v1/README.md)
+adds five files to that selection. It gives the output bytes and
+return statuses under an explicit external service contract. The
+[first compile](cloud/evidence/agua-elf-main-return-v1/diagnostics.json) added
+15 modules and exposed a branch rewrite that blocked another 31.
+[Retry](cloud/evidence/agua-elf-main-return-v2/README.md) confirmed the
+test equality and timed out in the low-word proof. The
+[diagnostic plan](cloud/evidence/agua-elf-output-local-v1/README.md)
+separates the 32 extensions independent of AguaLNumericChecker
+from the 15 needing it. [All 461 modules](cloud/evidence/agua-elf-output-local-v5/README.md)
+in this selection compiled and passed origin checks. The
+[full build](cloud/evidence/agua-elf-main-return-v5/README.md) now compiles
+all 2,060 modules. Both grouped compiler queries report closure for
+25 claims across the prepared sequential execution and conditional
+return to the caller. The [decoded foreign RET](cloud/evidence/agua-elf-return-trace-v1/README.md)
+extends this to 2,062 compiled modules. The [recursive audit](cloud/evidence/agua-elf-return-trace-v2/README.md)
+passed all ten targets in 6,651 seconds. All four assumption categories
+are empty. This covers a service-conditional return and an uninterrupted
+example with two redirected RETs that do no printing. Startup, real
+services, parallel execution and full checker correspondence remain open.
+The [tail and queue draft](cloud/evidence/agua-elf-tail-queue-v1/README.md)
+adds the saved registers at print_verdict and ordered origins of pending
+slots. Its ten additions await compilation. The
+[installation history](cloud/evidence/agua-pending-history-v1/README.md)
+uses the selected tag to decode each group before promotion and
+retains the exact remaining installation suffix. Use the
+[combined main prologue draft](cloud/evidence/agua-elf-main-prologue-v1/README.md)
+for those extensions and the six PUSH instructions and stack adjustment
+from the entry of main. [Argument selection](cloud/evidence/agua-elf-main-argv-v1/README.md)
+reaches the first strncmp CALL. The [hint loop](cloud/evidence/agua-elf-advise-loop-v1/README.md)
+starts at successful region setup and covers 180 requests under a service
+contract. The 441 bytes between these fragments remain open.
+
+Use the [suffix selection](cloud/evidence/agua-pending-erec-suffix-v1/README.md)
+for those extensions and the [prepared-group proof](cloud/evidence/agua-pending-prepared-group-v1/README.md).
+The [source match](cloud/evidence/agua-pending-source-match-v1/README.md)
+is a smaller diagnostic before [the frontend join](cloud/evidence/agua-elf-queued-rows-v1/README.md).
+These plans are drafts. The [receipt forecast](cloud/evidence/rocq-reuse-forecast-v1/README.md)
+identifies shared dependencies before starting builds. It runs no proof jobs.
 
 The [stage 2 HOL replay](cloud/evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
@@ -138,8 +185,10 @@ then passed all 26 selected statements through row 78. The next
 [combined replay](cloud/evidence/hol-linux-knot-65-110-v6/README.md)
 passed through row 85 and stopped at Source_fuel_run_composition
 with an unsolved goal. The [fuel and cache trial](cloud/evidence/hol-chained-effects-trials-v1/README.md)
-then passed all 33 statements in 24.24 seconds. Combined replay and
-registration checking remain open.
+then passed all 33 statements in 24.24 seconds. The
+[combined replay and registration check](cloud/evidence/hol-linux-knot-65-110-v9/README.md)
+passed through row 110. The checked mathematical prefix is 451,
+with 1,307 further rows in this sequence.
 
 The 1,019-module reset and guard build reached
 [843](cloud/evidence/agua-checker-reset-guards-v6/README.md),

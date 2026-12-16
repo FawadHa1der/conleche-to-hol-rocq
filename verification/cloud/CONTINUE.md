@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty further recursive checks passed. The closures overlap.
+Twenty-one further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -33,6 +33,7 @@ Twenty further recursive checks passed. The closures overlap.
 | [Worker shutdown after acquisition](evidence/main-stop-acquired-v4/README.md) | 1,743 | Completed commit loop, uncontended scheduler, conditional normal and exceptional paths |
 | [Source error classes](evidence/agua-source-aborts-v2/README.md) | 395 | Reason table and class zero for errors from the 1,520 no-verdict functions |
 | [Loaded x64 acceptance branch](evidence/agua-pending-verdict-v10/README.md) | 2,013 | Prepared caller through checker return and print guard, conditional on live resources |
+| [Prepared x64 return](evidence/agua-elf-return-trace-v2/README.md) | 2,062 | Signed job-count load to caller, conditional service or redirected RETs without output |
 
 The [cold Linux rebuild](evidence/linux-cold-rebuild-v1/README.md) matched
 all 9,733 pinned tool files, recovered four compiler origins and restored
@@ -117,10 +118,11 @@ in this selection compiled and passed origin checks. The
 all 2,060 modules. Both grouped compiler queries report closure for
 25 claims across the prepared sequential execution and conditional
 return to the caller. The [decoded foreign RET](evidence/agua-elf-return-trace-v1/README.md)
-extends this to 2,062 compiled modules. A separate control witness
-uses two RET stubs which do not print. Audit the combined ten targets
-together with the agua-return profile. Recursive checking of these
-extensions and full checker correspondence remain open.
+extends this to 2,062 compiled modules. The [recursive audit](evidence/agua-elf-return-trace-v2/README.md)
+passed all ten targets in 6,651 seconds. All four assumption categories
+are empty. This covers a service-conditional return and an uninterrupted
+example with two redirected RETs that do no printing. Startup, real
+services, parallel execution and full checker correspondence remain open.
 The [tail and queue draft](evidence/agua-elf-tail-queue-v1/README.md)
 adds the saved registers at print_verdict and ordered origins of pending
 slots. Its ten additions await compilation. The
@@ -129,7 +131,17 @@ uses the selected tag to decode each group before promotion and
 retains the exact remaining installation suffix. Use the
 [combined main prologue draft](evidence/agua-elf-main-prologue-v1/README.md)
 for those extensions and the six PUSH instructions and stack adjustment
-from the entry of main. The intervening setup is still open.
+from the entry of main. [Argument selection](evidence/agua-elf-main-argv-v1/README.md)
+reaches the first strncmp CALL. The [hint loop](evidence/agua-elf-advise-loop-v1/README.md)
+starts at successful region setup and covers 180 requests under a service
+contract. The 441 bytes between these fragments remain open.
+
+Use the [suffix selection](evidence/agua-pending-erec-suffix-v1/README.md)
+for those extensions and the [prepared-group proof](evidence/agua-pending-prepared-group-v1/README.md).
+The [source match](evidence/agua-pending-source-match-v1/README.md)
+is a smaller diagnostic before [the frontend join](evidence/agua-elf-queued-rows-v1/README.md).
+These plans are drafts. The [receipt forecast](evidence/rocq-reuse-forecast-v1/README.md)
+identifies shared dependencies before starting builds. It runs no proof jobs.
 
 The [cache and native-reduction diagnostic](evidence/hol-cache-native-trials-v1/README.md)
 prepares rows 111–113 together. The extension stages a local reversal
