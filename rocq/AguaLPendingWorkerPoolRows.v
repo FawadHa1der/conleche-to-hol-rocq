@@ -160,7 +160,7 @@ Proof.
   - destruct (bind_ok Run) as [b0 [_ Branch]]. destruct b0.
     + destruct (bind_ok Branch) as [[signal mid] [Body Rest]].
       pose proof (IHa _ _ _ Safe Body) as Before. destruct signal.
-      * exact (trans _ _ _ Before (IH _ _ _ _ Safe Rest)).
+      * exact (trans _ _ _ Before (IH (While test a) mid r t Safe Rest)).
       * injection Rest as Signal Last. subst t. exact Before.
       * injection Rest as Signal Last. subst t. exact Before.
     + injection Branch as Signal Last. subst t. exact (refl _).
