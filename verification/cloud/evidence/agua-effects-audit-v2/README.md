@@ -40,3 +40,33 @@ the result and kernel receipt. The normal [finish review](inspect-finish.py)
 still checks the command, inputs, samples, visits and assumption report.
 A live observation gives no proof credit. There is no terminal tool
 return for the original session.
+
+## Recursive result
+
+The [completed kernel](inspect-kernel.log) passed all 94 targets with
+7,032 project modules and 94,739 direct imports in 6,620.888 seconds.
+The [kernel receipt](kernel-receipt.json) and the [retained Linux exit
+status](driver-exit.json) both give exit code zero. The second
+observation matches the original process, its startup identity, the
+completed driver log, result and receipt. The missing terminal tool
+return remains recorded. No replacement kernel was launched.
+
+The [independent finish check](inspect-finish.log) verified all 14,072
+inputs and 61,901 samples. Each project library appeared exactly once.
+The [11 saved prefixes](inspect-prefixes.log) matched the completed
+run and the four [assumption categories](kernel-summary.txt) were empty.
+Peak sampled group RSS was 11,711,905,792 bytes and minimum headroom
+was 16,155,021,312 bytes. The [compiler origin pass](check-origins.log)
+hashed 87,946 files and matched all 7,032 original successful compiles.
+The [build archive](build.tar.gz) excludes the reproducible .vo copies.
+It was compared to the live build. Check the [SHA-256](build.tar.gz.sha256)
+from the repository root.
+
+The new coverage includes the ordered worker effects, the two
+table-backed memo sites and 98 numeric x64 instructions from the miss
+through the parent return. It retains placement and execution premises,
+the unresolved expression and inference cases and the wider worker,
+installation and service obligations. The newer [parameter and reader
+drafts](../agua-worker-joint-params-v1/README.md) are outside this
+result. Full correspondence and the final project audits remain open.
+`full_port_complete=false`.

@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-six further recursive checks passed. The closures overlap.
+Twenty-seven further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -39,6 +39,7 @@ Twenty-six further recursive checks passed. The closures overlap.
 | [Ordered worker and linked x64 audit](evidence/agua-ordered-audit-v1/README.md) | 6,002 | Original worker state is incompatible with an open scratch visit. Call correspondence and services remain conditional. |
 | [Open worker, pins and mapped main](evidence/agua-boot-audit-v1/README.md) | 6,237 | Open scratch at worker entry, mapped fallback and return with modeled services. Worker and installation premises remain. |
 | [Mapped CLI, worker rows and installation cases](evidence/agua-rows-audit-v1/README.md) | 6,868 | Phase A cursor updates and the first failed worker visit. Full call and installation simulations remain open. |
+| [Ordered worker effects and x64 parent return](evidence/agua-effects-audit-v2/README.md) | 7,032 | 98 numeric ticks from the miss. Worker call, service and installation simulations remain conditional. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -117,8 +118,11 @@ the parent reader return, the ordered interner child cases and the
 two table-backed memo sites. The [joint request](evidence/agua-effects-audit-v1/README.md)
 selected 94 targets and 7,032 modules. The first kernel admission
 was refused for insufficient headroom. The [retry](evidence/agua-effects-audit-v2/README.md)
-started with the same graph and verified all 14,072 request inputs.
-No kernel credit yet for the extension. The closed
+passed in 6,620.888 seconds with all 14,072 inputs verified,
+11 matching progress snapshots and four empty assumption categories.
+The original terminal session was lost. Both the kernel receipt and
+the surviving driver's Linux wait status showed a normal zero exit.
+The closed
 diagnostics have [first](evidence/agua-effects-copies-v1/README.md)
 and [second](evidence/agua-effects-copies-v2/README.md) recovery indexes.
 The [history store](evidence/agua-history-copies-v1/README.md) covers

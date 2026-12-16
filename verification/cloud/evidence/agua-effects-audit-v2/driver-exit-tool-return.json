@@ -1,0 +1,17 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 -B verification/cloud/evidence/agua-effects-audit-v2/orphan.py exit",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "sandbox_permissions": "require_escalated",
+    "justification": "May I read the surviving audit driver’s exit status through Linux procfs? The sandbox masks this field and the original terminal session was lost.",
+    "max_output_tokens": 1150
+  },
+  "result": {
+    "chunk_id": "106597",
+    "wall_time_seconds": 0.000040214,
+    "exit_code": 0,
+    "original_token_count": 224,
+    "output": "{\n  \"driver\": {\n    \"pid\": 376167,\n    \"ppid\": 1,\n    \"group\": 376166,\n    \"sid\": 376166,\n    \"start_ticks\": 9636092,\n    \"state\": \"Z\",\n    \"wait_status\": 0\n  },\n  \"observed_wait_code\": 0,\n  \"result_sha256\": \"8da5816d63a03cb6e17eca3ac8daf6af7c08ca56b6af6034b7b80fee0dd56479\",\n  \"receipt_sha256\": \"da5ec664f7133934405b4123bfbe30de85ff7e61b7f15190ba523ad1189c5e41\",\n  \"log_sha256\": \"a9f519b81cd19d60a5cf6d51bef57828048a8e4f3469d420fdee1eefb39bb273\",\n  \"live_sha256\": \"132c0ca83bf8efa869917bef8fac56112d4533affab4bf4ec3ccebb324c48d9c\",\n  \"kind\": \"exit\",\n  \"utc\": \"2026-12-16T23:15:37.476916+00:00\",\n  \"session\": 11547,\n  \"terminal_tool_return_available\": false,\n  \"launch_sha256\": \"0a8947df227014ad687479c283da916036c23596e6484cfb4df3a51a29f7ca82\",\n  \"request_sha256\": \"f0f6ecc3cea953d3d16cfd959168aec1c9df2797d729ecad6296ce2add8a753f\",\n  \"full_port_complete\": false,\n  \"proof_acceptance\": false\n}\n"
+  }
+}
