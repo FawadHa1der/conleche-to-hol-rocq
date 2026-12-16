@@ -356,4 +356,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwNested.
-Print Assumptions AguaLPendingIwNested.roots AguaLPendingIwNested.phs AguaLPendingIwNested.seeds.

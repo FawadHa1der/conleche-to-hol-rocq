@@ -34,4 +34,3 @@ Proof.
 Qed.
 
 End AguaLPendingInvariantFrames.
-Print Assumptions AguaLPendingInvariantFrames.reset AguaLPendingInvariantFrames.hoist.

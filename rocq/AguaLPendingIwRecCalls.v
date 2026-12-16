@@ -72,6 +72,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecCalls.
-Print Assumptions AguaLPendingIwRecCalls.checked
-  AguaLPendingIwRecCalls.use_call
-  AguaLPendingIwRecCalls.address.

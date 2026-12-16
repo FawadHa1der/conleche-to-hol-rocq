@@ -1,0 +1,948 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "agua",
+  "modules": 3467,
+  "selectable": 3384,
+  "compile_budget": 83,
+  "definite_compile_if_reached": 83,
+  "conditional": 0,
+  "shared_new": 0,
+  "minimal_roots": [
+    "AguaLPendingGraphAssumptions",
+    "AguaLPendingIwAssumptions",
+    "AguaLELFBufferedAssumptions"
+  ],
+  "profile_roots": [
+    "AguaLPendingGraphAssumptions",
+    "AguaLPendingIwAssumptions",
+    "AguaLELFBufferedAssumptions"
+  ],
+  "graph_roots_with_work": [
+    "AguaLPendingGraphAssumptions",
+    "AguaLPendingIwAssumptions",
+    "AguaLELFBufferedAssumptions"
+  ],
+  "targets": [
+    {
+      "target": "AguaLPendingGraphAssumptions",
+      "modules": 2986,
+      "origins": {
+        "/workspace/.proof-native/agua-checker-reset-guards-v12": 15,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 2945,
+        "/workspace/.proof-native/main-stop-install-drain-v1": 5
+      },
+      "selectable": 2965,
+      "compile_budget": 21,
+      "conditional": 0,
+      "extra_in_order": 21,
+      "extra_conditional": 0,
+      "unique_to_target": 21
+    },
+    {
+      "target": "AguaLPendingIwAssumptions",
+      "modules": 3258,
+      "origins": {
+        "/workspace/.proof-native/agua-ordered-workers-v3": 3215
+      },
+      "selectable": 3215,
+      "compile_budget": 43,
+      "conditional": 0,
+      "extra_in_order": 43,
+      "extra_conditional": 0,
+      "unique_to_target": 43
+    },
+    {
+      "target": "AguaLELFBufferedAssumptions",
+      "modules": 1729,
+      "origins": {
+        "/workspace/.proof-native/agua-elf-linked-queue-v3": 3,
+        "/workspace/.proof-native/agua-ordered-workers-v3": 1707
+      },
+      "selectable": 1710,
+      "compile_budget": 19,
+      "conditional": 0,
+      "extra_in_order": 19,
+      "extra_conditional": 0,
+      "unique_to_target": 19
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "AguaLPendingGraphAssumptions"
+      ],
+      "modules": [
+        "AguaLArenaNameLevelInvariant",
+        "AguaLInvariantFrames",
+        "AguaLPendingGraphBoundary",
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphConflict",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphSlots",
+        "AguaLPendingGraphStore",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphSyntax",
+        "AguaLPendingGraphState",
+        "AguaLPendingGraphVisit",
+        "AguaLPendingInvariantFrames",
+        "AguaLPendingPersistentCode",
+        "AguaLPendingPersistentFrame",
+        "AguaLPendingPersistentFlow",
+        "AguaLPendingPersistentLevel",
+        "AguaLPendingPersistentSyntax",
+        "AguaLPendingPersistentVisit",
+        "AguaLPendingGraphAssumptions"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLPendingIwAssumptions"
+      ],
+      "modules": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwCalls",
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwStrip",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwClasses",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwSorts",
+        "AguaLPendingBlockAgreement",
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwCanonical",
+        "AguaLPendingIwContainer",
+        "AguaLPendingIwFixed",
+        "AguaLPendingIwNames",
+        "AguaLPendingIwNested",
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwList",
+        "AguaLPendingIwCheckOne",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwCtorsGo",
+        "AguaLPendingIwMemberCopy",
+        "AguaLPendingIwPackedShape",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwSorted",
+        "AguaLPendingIwFormer",
+        "AguaLPendingIwRecPlan",
+        "AguaLPendingIwGuard",
+        "AguaLPendingIwPrelude",
+        "AguaLPendingIwCtors",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecFields",
+        "AguaLPendingIwRecFilter",
+        "AguaLPendingIwRecMap",
+        "AguaLPendingIwRecRecord",
+        "AguaLPendingIwRecNfs",
+        "AguaLPendingIwRecDrivers",
+        "AguaLPendingIwRecMiddle",
+        "AguaLPendingIwRecPins",
+        "AguaLPendingIwRecAgreement",
+        "AguaLPendingIwLayout",
+        "AguaLPendingIwAssumptions"
+      ]
+    },
+    {
+      "targets": [
+        "AguaLELFBufferedAssumptions"
+      ],
+      "modules": [
+        "X64MainReadComplete",
+        "X64MainRegionInput",
+        "X64MainBufferedCall",
+        "X64MainJointFrame",
+        "X64MainJointEnd",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainJointWitness",
+        "X64MainJointRanges",
+        "X64MainJointRequest",
+        "AguaLELFJointImage",
+        "X64MainStreamFrame",
+        "X64MainBufferedFrame",
+        "X64MainRegionFrame",
+        "X64MainEntryMemory",
+        "X64MainBufferedABI",
+        "X64MainBufferedEntry",
+        "AguaLELFBufferedExecution",
+        "AguaLELFBufferedAssumptions"
+      ]
+    }
+  ],
+  "pending": {
+    "AguaLArenaNameLevelInvariant": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLInvariantFrames": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaNameLevelInvariant"
+      ]
+    },
+    "AguaLPendingGraphBoundary": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLArenaLevelScratchInvariant": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingGraphConflict": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary"
+      ]
+    },
+    "AguaLPendingGraphLevel": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary"
+      ]
+    },
+    "AguaLPendingGraphSlots": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingGraphStore": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphSlots"
+      ]
+    },
+    "AguaLPendingGraphReset": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphStore"
+      ]
+    },
+    "AguaLPendingGraphLifecycle": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphReset"
+      ]
+    },
+    "AguaLPendingGraphSyntax": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphStore"
+      ]
+    },
+    "AguaLPendingGraphState": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphSyntax"
+      ]
+    },
+    "AguaLPendingGraphVisit": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphState"
+      ]
+    },
+    "AguaLPendingInvariantFrames": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaNameLevelInvariant",
+        "AguaLInvariantFrames"
+      ]
+    },
+    "AguaLPendingPersistentCode": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingPersistentFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingPersistentCode"
+      ]
+    },
+    "AguaLPendingPersistentFlow": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingPersistentCode",
+        "AguaLPendingPersistentFrame"
+      ]
+    },
+    "AguaLPendingPersistentLevel": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLPendingPersistentCode",
+        "AguaLPendingPersistentFrame"
+      ]
+    },
+    "AguaLPendingPersistentSyntax": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingPersistentFrame",
+        "AguaLPendingPersistentLevel"
+      ]
+    },
+    "AguaLPendingPersistentVisit": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLArenaLevelScratchInvariant",
+        "AguaLArenaNameLevelInvariant",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphState",
+        "AguaLPendingGraphSyntax",
+        "AguaLPendingGraphVisit",
+        "AguaLPendingPersistentFrame",
+        "AguaLPendingPersistentLevel",
+        "AguaLPendingPersistentSyntax"
+      ]
+    },
+    "AguaLPendingGraphAssumptions": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLInvariantFrames",
+        "AguaLPendingGraphBoundary",
+        "AguaLPendingGraphConflict",
+        "AguaLPendingGraphLevel",
+        "AguaLPendingGraphLifecycle",
+        "AguaLPendingGraphReset",
+        "AguaLPendingGraphSlots",
+        "AguaLPendingGraphState",
+        "AguaLPendingGraphStore",
+        "AguaLPendingGraphSyntax",
+        "AguaLPendingGraphVisit",
+        "AguaLPendingInvariantFrames",
+        "AguaLPendingPersistentCode",
+        "AguaLPendingPersistentFlow",
+        "AguaLPendingPersistentFrame",
+        "AguaLPendingPersistentLevel",
+        "AguaLPendingPersistentSyntax",
+        "AguaLPendingPersistentVisit"
+      ]
+    },
+    "AguaLPendingIwPrefix": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "AguaLPendingIwWrites": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwVectors": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwCalls": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingBlockMajors": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwStrip": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwMonotone": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwStrip"
+      ]
+    },
+    "AguaLPendingIwClasses": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwPass": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwClasses",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwSorts": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingBlockAgreement": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwSorts"
+      ]
+    },
+    "AguaLPendingIwPlan": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwCanonical": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwContainer": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwFixed": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwNames": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwNested": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwDrivers": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwCanonical",
+        "AguaLPendingIwContainer",
+        "AguaLPendingIwFixed",
+        "AguaLPendingIwNames",
+        "AguaLPendingIwNested",
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwSorts",
+        "AguaLPendingIwStrip"
+      ]
+    },
+    "AguaLPendingIwList": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwCheckOne": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwList",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwMembers": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwCtorsGo": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCheckOne",
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwList",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwMemberCopy": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwPackedShape": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwShape": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwMemberCopy",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPackedShape",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwSorted": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwFixed",
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwFormer": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwCtorsGo",
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwList",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwSorted",
+        "AguaLPendingIwSorts",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwRecPlan": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix"
+      ]
+    },
+    "AguaLPendingIwGuard": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwNames",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwPrelude": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "AguaLPendingIwCtors": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwFormer",
+        "AguaLPendingIwGuard",
+        "AguaLPendingIwList",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwPrelude",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwSorts"
+      ]
+    },
+    "AguaLPendingIwRecCalls": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwRecFields": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwRecFilter": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls"
+      ]
+    },
+    "AguaLPendingIwRecMap": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwRecRecord": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwRecNfs": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecPlan",
+        "AguaLPendingIwRecRecord"
+      ]
+    },
+    "AguaLPendingIwRecDrivers": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecFields",
+        "AguaLPendingIwRecFilter",
+        "AguaLPendingIwRecMap",
+        "AguaLPendingIwRecNfs",
+        "AguaLPendingIwRecPlan"
+      ]
+    },
+    "AguaLPendingIwRecMiddle": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecDrivers",
+        "AguaLPendingIwRecPlan",
+        "AguaLPendingIwRecRecord"
+      ]
+    },
+    "AguaLPendingIwRecPins": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwGuard",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwPrelude"
+      ]
+    },
+    "AguaLPendingIwRecAgreement": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingIwCtors",
+        "AguaLPendingIwFormer",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwPrelude",
+        "AguaLPendingIwRecMiddle",
+        "AguaLPendingIwRecPins",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwSorts"
+      ]
+    },
+    "AguaLPendingIwLayout": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingBlockAgreement",
+        "AguaLPendingIwCtors",
+        "AguaLPendingIwFormer",
+        "AguaLPendingIwRecAgreement"
+      ]
+    },
+    "AguaLPendingIwAssumptions": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLPendingBlockAgreement",
+        "AguaLPendingBlockMajors",
+        "AguaLPendingIwCalls",
+        "AguaLPendingIwCanonical",
+        "AguaLPendingIwCheckOne",
+        "AguaLPendingIwClasses",
+        "AguaLPendingIwContainer",
+        "AguaLPendingIwCtors",
+        "AguaLPendingIwCtorsGo",
+        "AguaLPendingIwDrivers",
+        "AguaLPendingIwFixed",
+        "AguaLPendingIwFormer",
+        "AguaLPendingIwGuard",
+        "AguaLPendingIwLayout",
+        "AguaLPendingIwList",
+        "AguaLPendingIwMemberCopy",
+        "AguaLPendingIwMembers",
+        "AguaLPendingIwMonotone",
+        "AguaLPendingIwNames",
+        "AguaLPendingIwNested",
+        "AguaLPendingIwPackedShape",
+        "AguaLPendingIwPass",
+        "AguaLPendingIwPlan",
+        "AguaLPendingIwPrefix",
+        "AguaLPendingIwPrelude",
+        "AguaLPendingIwRecAgreement",
+        "AguaLPendingIwRecCalls",
+        "AguaLPendingIwRecDrivers",
+        "AguaLPendingIwRecFields",
+        "AguaLPendingIwRecFilter",
+        "AguaLPendingIwRecMap",
+        "AguaLPendingIwRecMiddle",
+        "AguaLPendingIwRecNfs",
+        "AguaLPendingIwRecPins",
+        "AguaLPendingIwRecPlan",
+        "AguaLPendingIwRecRecord",
+        "AguaLPendingIwShape",
+        "AguaLPendingIwSorted",
+        "AguaLPendingIwSorts",
+        "AguaLPendingIwStrip",
+        "AguaLPendingIwVectors",
+        "AguaLPendingIwWrites"
+      ]
+    },
+    "X64MainReadComplete": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "X64MainRegionInput": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainBufferedCall": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointEnd": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame"
+      ]
+    },
+    "X64MainJointStart": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainReadComplete"
+      ]
+    },
+    "X64MainJointWitness": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedCall",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointImage",
+        "X64MainJointStart",
+        "X64MainReadComplete",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRanges": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointWitness",
+        "X64MainRegionInput"
+      ]
+    },
+    "X64MainJointRequest": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRanges",
+        "X64MainJointWitness"
+      ]
+    },
+    "AguaLELFJointImage": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointRequest",
+        "X64MainJointWitness"
+      ]
+    },
+    "X64MainStreamFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame"
+      ]
+    },
+    "X64MainBufferedFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointStart",
+        "X64MainReadComplete",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainRegionFrame": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedFrame",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainRegionInput",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainEntryMemory": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainJointFrame",
+        "X64MainRegionFrame",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainBufferedABI": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainEntryMemory",
+        "X64MainJointFrame",
+        "X64MainRegionFrame",
+        "X64MainStreamFrame"
+      ]
+    },
+    "X64MainBufferedEntry": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "X64MainBufferedABI",
+        "X64MainBufferedCall",
+        "X64MainBufferedFrame",
+        "X64MainEntryMemory",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointStart",
+        "X64MainJointWitness",
+        "X64MainReadComplete",
+        "X64MainRegionFrame",
+        "X64MainRegionInput",
+        "X64MainStreamFrame"
+      ]
+    },
+    "AguaLELFBufferedExecution": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLELFJointImage",
+        "X64MainBufferedABI",
+        "X64MainBufferedEntry",
+        "X64MainEntryMemory",
+        "X64MainJointFrame",
+        "X64MainJointWitness",
+        "X64MainRegionFrame"
+      ]
+    },
+    "AguaLELFBufferedAssumptions": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "AguaLELFBufferedExecution",
+        "AguaLELFJointImage",
+        "X64MainBufferedABI",
+        "X64MainBufferedCall",
+        "X64MainBufferedEntry",
+        "X64MainBufferedFrame",
+        "X64MainEntryMemory",
+        "X64MainJointEnd",
+        "X64MainJointFrame",
+        "X64MainJointImage",
+        "X64MainJointRanges",
+        "X64MainJointRequest",
+        "X64MainJointStart",
+        "X64MainJointWitness",
+        "X64MainReadComplete",
+        "X64MainRegionFrame",
+        "X64MainRegionInput",
+        "X64MainStreamFrame"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/agua-ordered-workers-v3": 3361,
+    "/workspace/.proof-native/main-stop-install-drain-v1": 5,
+    "/workspace/.proof-native/agua-checker-reset-guards-v12": 15,
+    "/workspace/.proof-native/agua-elf-linked-queue-v3": 3
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/agua-ordered-workers-v3",
+    "/workspace/.proof-native/main-stop-install-drain-v1",
+    "/workspace/.proof-native/agua-checker-reset-guards-v12",
+    "/workspace/.proof-native/agua-elf-linked-queue-v3"
+  ],
+  "origin_files_hashed": 41872,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "7b1858393945b35ca40049997bdb510f69a502b3647df96e8957bf3650efbe47"
+}

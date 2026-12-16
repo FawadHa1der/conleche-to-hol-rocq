@@ -83,6 +83,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecMiddle.
-Print Assumptions AguaLPendingIwRecMiddle.safe
-  AguaLPendingIwRecMiddle.checked_writes
-  AguaLPendingIwRecMiddle.middle.

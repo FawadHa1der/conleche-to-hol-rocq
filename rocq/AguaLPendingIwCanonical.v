@@ -207,4 +207,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwCanonical.
-Print Assumptions AguaLPendingIwCanonical.keys AguaLPendingIwCanonical.holes.

@@ -75,5 +75,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecRecord.
-Print Assumptions AguaLPendingIwRecRecord.write_field
-  AguaLPendingIwRecRecord.fields.

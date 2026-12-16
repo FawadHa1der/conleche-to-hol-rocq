@@ -150,4 +150,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwContainer.
-Print Assumptions AguaLPendingIwContainer.filtered AguaLPendingIwContainer.collect.

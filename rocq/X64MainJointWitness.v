@@ -165,5 +165,3 @@ Proof.
 Qed.
 
 End X64MainJointWitness.
-Print Assumptions X64MainJointWitness.joint_run X64MainJointWitness.full_stream
-  X64MainJointWitness.two_bytes X64MainJointWitness.demo.

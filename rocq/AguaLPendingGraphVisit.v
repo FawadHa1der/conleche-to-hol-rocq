@@ -147,4 +147,3 @@ Proof.
   exact (conj N (conj N' (conj UL (conj UL' (conj E (conj E' (trans _ _ _ Grow More))))))).
 Qed.
 End AguaLPendingGraphVisit.
-Print Assumptions AguaLPendingGraphVisit.from_base AguaLPendingGraphVisit.first.

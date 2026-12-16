@@ -174,5 +174,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwMemberCopy.
-Print Assumptions AguaLPendingIwMemberCopy.move AguaLPendingIwMemberCopy.prepend
-   AguaLPendingIwMemberCopy.created.

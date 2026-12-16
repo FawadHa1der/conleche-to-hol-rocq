@@ -75,5 +75,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwMembers.
-Print Assumptions AguaLPendingIwMembers.more_at AguaLPendingIwMembers.keep
-   AguaLPendingIwMembers.present_keep AguaLPendingIwMembers.widths_unique.

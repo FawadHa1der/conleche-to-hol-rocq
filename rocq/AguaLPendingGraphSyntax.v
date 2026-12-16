@@ -103,5 +103,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphSyntax.
-Print Assumptions AguaLPendingGraphSyntax.expressions AguaLPendingGraphSyntax.lists
-  AguaLPendingGraphSyntax.lists_extend AguaLPendingGraphSyntax.expr_extend.

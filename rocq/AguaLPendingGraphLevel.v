@@ -84,4 +84,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphLevel.
-Print Assumptions AguaLPendingGraphLevel.enter.

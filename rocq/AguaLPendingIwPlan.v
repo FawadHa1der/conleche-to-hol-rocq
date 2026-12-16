@@ -176,5 +176,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwPlan.
-Print Assumptions AguaLPendingIwPlan.checked AguaLPendingIwPlan.step_sound
-   AguaLPendingIwPlan.ordinary.

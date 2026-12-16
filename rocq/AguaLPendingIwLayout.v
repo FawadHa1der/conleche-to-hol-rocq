@@ -33,4 +33,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwLayout.
-Print Assumptions AguaLPendingIwLayout.reached AguaLPendingIwLayout.workspace.

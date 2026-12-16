@@ -216,6 +216,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecNfs.
-Print Assumptions AguaLPendingIwRecNfs.copied
-  AguaLPendingIwRecNfs.fill
-  AguaLPendingIwRecNfs.classes.

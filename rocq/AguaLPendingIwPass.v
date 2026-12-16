@@ -207,4 +207,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwPass.
-Print Assumptions AguaLPendingIwPass.forwarded AguaLPendingIwPass.pass.

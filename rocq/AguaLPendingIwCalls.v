@@ -189,5 +189,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwCalls.
-Print Assumptions AguaLPendingIwCalls.checked AguaLPendingIwCalls.sound
-  AguaLPendingIwCalls.step_sound AguaLPendingIwCalls.run_grows.

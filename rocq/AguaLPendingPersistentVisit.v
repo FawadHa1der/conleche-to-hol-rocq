@@ -107,4 +107,3 @@ Theorem previous m count j : Earlier m count j -> Previous m count j.
 Proof. intros Steps tag H. exact (bodies _ _ _ _ (Steps _ H)). Qed.
 
 End AguaLPendingPersistentVisit.
-Print Assumptions AguaLPendingPersistentVisit.retain_body AguaLPendingPersistentVisit.previous.

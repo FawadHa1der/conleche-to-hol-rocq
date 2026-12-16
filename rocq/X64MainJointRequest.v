@@ -86,6 +86,3 @@ Proof.
 Qed.
 
 End X64MainJointRequest.
-Print Assumptions X64MainJointRequest.combined_layout X64MainJointRequest.combined_image
-  X64MainJointRequest.combined_exact X64MainJointRequest.combined_pins
-  X64MainJointRequest.combined_demo.

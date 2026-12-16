@@ -112,6 +112,3 @@ Corollary concrete_demo :
 Proof. exact (X64MainJointWitness.demo demoFile (file_ranges _)). Qed.
 
 End X64MainJointRanges.
-Print Assumptions X64MainJointRanges.main_spec X64MainJointRanges.file_ranges
-  X64MainJointRanges.file_same X64MainJointRanges.pins_unchanged
-  X64MainJointRanges.concrete_demo.

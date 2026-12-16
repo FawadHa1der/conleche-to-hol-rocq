@@ -225,5 +225,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphBoundary.
-Print Assumptions AguaLPendingGraphBoundary.enter AguaLPendingGraphBoundary.dropped
-  AguaLPendingGraphBoundary.reset_empty AguaLPendingGraphBoundary.stores.

@@ -64,4 +64,3 @@ Proof.
 Qed.
 
 End X64MainJointImage.
-Print Assumptions X64MainJointImage.selected_image X64MainJointImage.fallback_state.

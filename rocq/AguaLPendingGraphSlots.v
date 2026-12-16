@@ -107,4 +107,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphSlots.
-Print Assumptions AguaLPendingGraphSlots.cleared AguaLPendingGraphSlots.layout.

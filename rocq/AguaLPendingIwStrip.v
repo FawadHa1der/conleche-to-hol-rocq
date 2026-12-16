@@ -120,4 +120,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwStrip.
-Print Assumptions AguaLPendingIwStrip.loop AguaLPendingIwStrip.strip.

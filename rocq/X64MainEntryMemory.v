@@ -141,5 +141,3 @@ Proof.
 Qed.
 
 End X64MainEntryMemory.
-Print Assumptions X64MainEntryMemory.prepared_fallback X64MainEntryMemory.tracked_zero
-  X64MainEntryMemory.tracked_slice.

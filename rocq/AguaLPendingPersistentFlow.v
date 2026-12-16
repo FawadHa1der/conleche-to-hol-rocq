@@ -70,4 +70,3 @@ Proof.
 Qed.
 
 End AguaLPendingPersistentFlow.
-Print Assumptions AguaLPendingPersistentFlow.stages AguaLPendingPersistentFlow.through_defeq.

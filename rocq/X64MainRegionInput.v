@@ -183,4 +183,3 @@ Proof.
 Qed.
 
 End X64MainRegionInput.
-Print Assumptions X64MainRegionInput.base_store X64MainRegionInput.from_buffer.

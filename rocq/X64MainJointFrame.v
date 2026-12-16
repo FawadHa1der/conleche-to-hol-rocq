@@ -93,5 +93,3 @@ Proof.
 Qed.
 
 End X64MainJointFrame.
-Print Assumptions X64MainJointFrame.seed_frame X64MainJointFrame.ensure_close
-  X64MainJointFrame.ensure_prefix.

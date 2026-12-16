@@ -123,4 +123,3 @@ Proof.
 Qed.
 
 End X64MainRegionFrame.
-Print Assumptions X64MainRegionFrame.map_address X64MainRegionFrame.region_frame.

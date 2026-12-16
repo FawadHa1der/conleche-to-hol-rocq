@@ -83,4 +83,3 @@ Proof.
 Qed.
 
 End AguaLPendingBlockAgreement.
-Print Assumptions AguaLPendingBlockAgreement.majors AguaLPendingBlockAgreement.layout.

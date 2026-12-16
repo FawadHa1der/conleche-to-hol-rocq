@@ -159,5 +159,3 @@ Qed.
 
 
 End AguaLPendingIwFixed.
-Print Assumptions AguaLPendingIwFixed.singleton AguaLPendingIwFixed.initial
-   AguaLPendingIwFixed.context_record.

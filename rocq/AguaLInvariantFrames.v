@@ -23,4 +23,3 @@ Proof.
 Qed.
 
 End AguaLInvariantFrames.
-Print Assumptions AguaLInvariantFrames.invariant_read_frame.

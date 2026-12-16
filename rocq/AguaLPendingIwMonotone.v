@@ -176,5 +176,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwMonotone.
-Print Assumptions AguaLPendingIwMonotone.checked AguaLPendingIwMonotone.monotone
-  AguaLPendingIwMonotone.middle_bound.

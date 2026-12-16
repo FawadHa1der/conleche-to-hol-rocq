@@ -132,6 +132,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwCtors.
-Print Assumptions AguaLPendingIwCtors.flattened_rows
-  AguaLPendingIwCtors.tail_width
-  AguaLPendingIwCtors.reached_ctors.

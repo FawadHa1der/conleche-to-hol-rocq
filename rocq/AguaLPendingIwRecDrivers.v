@@ -61,5 +61,3 @@ Theorem ready k : Ready k.
 Proof. intros l _ name. exact (run_grows name l). Qed.
 
 End AguaLPendingIwRecDrivers.
-Print Assumptions AguaLPendingIwRecDrivers.writes
-  AguaLPendingIwRecDrivers.ready.

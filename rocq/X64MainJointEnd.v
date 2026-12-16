@@ -85,5 +85,3 @@ Lemma hint_model f b sp input :
 Proof. intros File ptr base _ _. exact (returns_example f b base File). Qed.
 
 End X64MainJointEnd.
-Print Assumptions X64MainJointEnd.close_model X64MainJointEnd.map_model
-  X64MainJointEnd.hint_model.

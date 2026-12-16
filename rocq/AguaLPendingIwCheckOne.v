@@ -102,4 +102,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwCheckOne.
-Print Assumptions AguaLPendingIwCheckOne.one.

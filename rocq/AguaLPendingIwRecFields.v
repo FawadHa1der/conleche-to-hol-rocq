@@ -159,6 +159,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecFields.
-Print Assumptions AguaLPendingIwRecFields.erase
-  AguaLPendingIwRecFields.choice
-  AguaLPendingIwRecFields.fields.

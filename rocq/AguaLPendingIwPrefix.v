@@ -210,5 +210,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwPrefix.
-Print Assumptions AguaLPendingIwPrefix.untouched AguaLPendingIwPrefix.quiet_call
-  AguaLPendingIwPrefix.allocated AguaLPendingIwPrefix.reads.

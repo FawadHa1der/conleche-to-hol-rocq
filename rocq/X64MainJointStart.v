@@ -82,5 +82,3 @@ Proof.
 Qed.
 
 End X64MainJointStart.
-Print Assumptions X64MainJointStart.one_report X64MainJointStart.report_capacity
-  X64MainJointStart.two_buffer.

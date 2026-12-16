@@ -94,4 +94,3 @@ Proof.
       * exact (conj (layout c m f Low) (AguaLPendingGraphSlots.layout c m f High)).
 Qed.
 End AguaLPendingGraphStore.
-Print Assumptions AguaLPendingGraphStore.reset.

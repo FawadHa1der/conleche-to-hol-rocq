@@ -143,5 +143,3 @@ Proof.
       (AguaLPendingGraphSyntax.expressions _ _ (W 0) Expr Room)).
 Qed.
 End AguaLPendingGraphState.
-Print Assumptions AguaLPendingGraphState.pending AguaLPendingGraphState.enter
-  AguaLPendingGraphState.drop.

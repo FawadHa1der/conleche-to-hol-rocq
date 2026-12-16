@@ -249,5 +249,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwSorted.
-Print Assumptions AguaLPendingIwSorted.earlier AguaLPendingIwSorted.later
-   AguaLPendingIwSorted.copied AguaLPendingIwSorted.installed.

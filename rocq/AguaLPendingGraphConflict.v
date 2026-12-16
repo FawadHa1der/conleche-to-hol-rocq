@@ -28,4 +28,3 @@ Proof.
     (constructed_level_scratch_closed _ Built) in Flag. discriminate.
 Qed.
 End AguaLPendingGraphConflict.
-Print Assumptions AguaLPendingGraphConflict.closed_history_impossible.

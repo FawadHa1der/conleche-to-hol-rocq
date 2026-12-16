@@ -320,6 +320,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwWrites.
-Print Assumptions AguaLPendingIwWrites.record_frame AguaLPendingIwWrites.copied
-  AguaLPendingIwWrites.cons AguaLPendingIwWrites.snoc AguaLPendingIwWrites.append
-  AguaLPendingIwWrites.from_er.

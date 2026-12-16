@@ -168,4 +168,3 @@ Proof.
 Qed.
 
 End AguaLPendingPersistentFrame.
-Print Assumptions AguaLPendingPersistentFrame.worker AguaLPendingPersistentFrame.defeq.

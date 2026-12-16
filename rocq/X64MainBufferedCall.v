@@ -69,4 +69,3 @@ Proof.
 Qed.
 
 End X64MainBufferedCall.
-Print Assumptions X64MainBufferedCall.at_call X64MainBufferedCall.fallback_to_checker.

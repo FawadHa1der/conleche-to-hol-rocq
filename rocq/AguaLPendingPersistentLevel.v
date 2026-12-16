@@ -85,4 +85,3 @@ Proof.
   exact (Keep _ _ _ P At).
 Qed.
 End AguaLPendingPersistentLevel.
-Print Assumptions AguaLPendingPersistentLevel.views AguaLPendingPersistentLevel.children.

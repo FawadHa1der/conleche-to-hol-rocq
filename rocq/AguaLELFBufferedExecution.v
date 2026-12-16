@@ -103,5 +103,3 @@ Proof.
 Qed.
 
 End AguaLELFBufferedExecution.
-Print Assumptions AguaLELFBufferedExecution.joint_return
-  AguaLELFBufferedExecution.original_pins AguaLELFBufferedExecution.demo_return.

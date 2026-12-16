@@ -276,6 +276,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwNames.
-Print Assumptions AguaLPendingIwNames.names_copy AguaLPendingIwNames.indices_copy
-   AguaLPendingIwNames.caps AguaLPendingIwNames.members
-   AguaLPendingIwNames.indices AguaLPendingIwNames.spine.

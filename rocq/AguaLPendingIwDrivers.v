@@ -85,4 +85,3 @@ Lemma checked_call name k args m vs t :
 Proof. intros Run Good. exact (run_grows _ _ _ _ _ _ Good Run). Qed.
 
 End AguaLPendingIwDrivers.
-Print Assumptions AguaLPendingIwDrivers.writes AguaLPendingIwDrivers.run_grows.

@@ -70,6 +70,3 @@ Proof.
 Qed.
 
 End AguaLELFJointImage.
-Print Assumptions AguaLELFJointImage.joint_image AguaLELFJointImage.joint_exact
-  AguaLELFJointImage.joint_pins AguaLELFJointImage.joint_demo
-  AguaLELFJointImage.joint_sequential.

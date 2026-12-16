@@ -178,9 +178,3 @@ Qed.
 
 
 End AguaLPendingIwRecMap.
-Print Assumptions AguaLPendingIwRecMap.vector_loop
-  AguaLPendingIwRecMap.vector
-  AguaLPendingIwRecMap.formers
-  AguaLPendingIwRecMap.specialized
-  AguaLPendingIwRecMap.group
-  AguaLPendingIwRecMap.groups.

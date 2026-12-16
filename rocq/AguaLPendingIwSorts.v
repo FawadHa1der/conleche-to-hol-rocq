@@ -227,4 +227,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwSorts.
-Print Assumptions AguaLPendingIwSorts.fill AguaLPendingIwSorts.sorts.

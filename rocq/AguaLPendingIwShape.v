@@ -355,5 +355,3 @@ Theorem reached k src n p m shape site :
 Proof. intro Path. exact (proj1 (at_site _ _ _ _ _ _ _ Path)). Qed.
 
 End AguaLPendingIwShape.
-Print Assumptions AguaLPendingIwShape.seal AguaLPendingIwShape.parts
-  AguaLPendingIwShape.at_site AguaLPendingIwShape.reached.

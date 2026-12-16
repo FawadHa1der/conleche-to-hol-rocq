@@ -127,4 +127,3 @@ Proof.
 Qed.
 
 End X64MainStreamFrame.
-Print Assumptions X64MainStreamFrame.stream_frame.

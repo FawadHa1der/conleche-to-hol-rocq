@@ -97,5 +97,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecFilter.
-Print Assumptions AguaLPendingIwRecFilter.loop
-  AguaLPendingIwRecFilter.filter.

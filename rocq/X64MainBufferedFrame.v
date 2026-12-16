@@ -111,4 +111,3 @@ Proof.
 Qed.
 
 End X64MainBufferedFrame.
-Print Assumptions X64MainBufferedFrame.sent_frame X64MainBufferedFrame.buffered_frame.

@@ -211,5 +211,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwClasses.
-Print Assumptions AguaLPendingIwClasses.finish AguaLPendingIwClasses.read
-  AguaLPendingIwClasses.classes.

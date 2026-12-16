@@ -98,5 +98,3 @@ Lemma single_job : jobs (W 1) < 2.
 Proof. unfold jobs. rewrite U_W. change (1 < 2). lia. Qed.
 
 End X64MainBufferedEntry.
-Print Assumptions X64MainBufferedEntry.reached X64MainBufferedEntry.buffered_entry
-  X64MainBufferedEntry.demo_reserve X64MainBufferedEntry.single_job.

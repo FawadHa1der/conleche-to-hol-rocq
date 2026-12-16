@@ -172,5 +172,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecPins.
-Print Assumptions AguaLPendingIwRecPins.split_guard
-  AguaLPendingIwRecPins.guard.

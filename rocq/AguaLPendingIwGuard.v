@@ -95,7 +95,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwGuard.
-Print Assumptions AguaLPendingIwGuard.checked
-  AguaLPendingIwGuard.names
-  AguaLPendingIwGuard.run_grows
-  AguaLPendingIwGuard.samples.

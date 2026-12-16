@@ -146,5 +146,3 @@ Qed.
 End Closure.
 
 End AguaLPendingIwRecPlan.
-Print Assumptions AguaLPendingIwRecPlan.step_sound
-  AguaLPendingIwRecPlan.ordinary.

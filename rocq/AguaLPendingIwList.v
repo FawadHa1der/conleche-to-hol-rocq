@@ -221,11 +221,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwList.
-Print Assumptions
-  AguaLPendingIwList.keep_row
-  AguaLPendingIwList.keep
-  AguaLPendingIwList.empty
-  AguaLPendingIwList.rec2
-  AguaLPendingIwList.copy_rows
-  AguaLPendingIwList.cons
-  AguaLPendingIwList.matches.

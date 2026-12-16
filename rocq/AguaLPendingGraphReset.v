@@ -106,4 +106,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphReset.
-Print Assumptions AguaLPendingGraphReset.levels AguaLPendingGraphReset.names.

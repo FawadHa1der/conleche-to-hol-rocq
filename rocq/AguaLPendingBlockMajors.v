@@ -78,5 +78,3 @@ Proof.
 Qed.
 
 End AguaLPendingBlockMajors.
-Print Assumptions AguaLPendingBlockMajors.former AguaLPendingBlockMajors.finish
-  AguaLPendingBlockMajors.major_or_unallocated.

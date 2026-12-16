@@ -101,4 +101,3 @@ Proof.
 Qed.
 
 End X64MainBufferedABI.
-Print Assumptions X64MainBufferedABI.buffered_abi.

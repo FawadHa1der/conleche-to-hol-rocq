@@ -81,6 +81,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwRecAgreement.
-Print Assumptions AguaLPendingIwRecAgreement.sample
-  AguaLPendingIwRecAgreement.tail_count
-  AguaLPendingIwRecAgreement.reached_recursors.

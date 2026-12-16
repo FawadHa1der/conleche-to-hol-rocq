@@ -135,4 +135,3 @@ Proof.
 Qed.
 
 End X64MainReadComplete.
-Print Assumptions X64MainReadComplete.stream_location X64MainReadComplete.fallback_to_close.

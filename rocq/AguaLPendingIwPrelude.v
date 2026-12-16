@@ -204,6 +204,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwPrelude.
-Print Assumptions AguaLPendingIwPrelude.one AguaLPendingIwPrelude.collect
-   AguaLPendingIwPrelude.flatten AguaLPendingIwPrelude.steps
-   AguaLPendingIwPrelude.present.

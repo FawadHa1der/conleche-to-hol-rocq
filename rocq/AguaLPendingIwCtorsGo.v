@@ -134,5 +134,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwCtorsGo.
-Print Assumptions AguaLPendingIwCtorsGo.go
-  AguaLPendingIwCtorsGo.groups.

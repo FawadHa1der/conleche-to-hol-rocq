@@ -75,4 +75,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwPackedShape.
-Print Assumptions AguaLPendingIwPackedShape.fields AguaLPendingIwPackedShape.pack.

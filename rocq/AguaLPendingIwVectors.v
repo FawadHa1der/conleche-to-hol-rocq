@@ -188,5 +188,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwVectors.
-Print Assumptions AguaLPendingIwVectors.loop AguaLPendingIwVectors.vector
-  AguaLPendingIwVectors.opened.

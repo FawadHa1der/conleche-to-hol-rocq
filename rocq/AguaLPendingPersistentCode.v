@@ -144,5 +144,3 @@ Proof.
 Qed.
 
 End AguaLPendingPersistentCode.
-Print Assumptions AguaLPendingPersistentCode.checked AguaLPendingPersistentCode.closed
-  AguaLPendingPersistentCode.index_safe AguaLPendingPersistentCode.exits_no_normal.

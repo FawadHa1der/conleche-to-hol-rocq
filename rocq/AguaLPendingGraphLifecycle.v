@@ -94,4 +94,3 @@ Proof.
 Qed.
 
 End AguaLPendingGraphLifecycle.
-Print Assumptions AguaLPendingGraphLifecycle.enter AguaLPendingGraphLifecycle.drop.

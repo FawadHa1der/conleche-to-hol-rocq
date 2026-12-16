@@ -100,5 +100,3 @@ Qed.
 End Physical.
 
 End AguaLPendingPersistentSyntax.
-Print Assumptions AguaLPendingPersistentSyntax.prefix AguaLPendingPersistentSyntax.name_view
-  AguaLPendingPersistentSyntax.list_view AguaLPendingPersistentSyntax.expr_view.

@@ -271,6 +271,3 @@ Proof.
 Qed.
 
 End AguaLPendingIwFormer.
-Print Assumptions AguaLPendingIwFormer.transport AguaLPendingIwFormer.forward AguaLPendingIwFormer.shape
-   AguaLPendingIwFormer.at_pins AguaLPendingIwFormer.agree
-   AguaLPendingIwFormer.reached_forms.
