@@ -126,7 +126,10 @@ adds the saved registers at print_verdict and ordered origins of pending
 slots. Its ten additions await compilation. The
 [installation history](evidence/agua-pending-history-v1/README.md)
 uses the selected tag to decode each group before promotion and
-retains the exact remaining installation suffix.
+retains the exact remaining installation suffix. Use the
+[combined main prologue draft](evidence/agua-elf-main-prologue-v1/README.md)
+for those extensions and the six PUSH instructions and stack adjustment
+from the entry of main. The intervening setup is still open.
 
 The [cache and native-reduction diagnostic](evidence/hol-cache-native-trials-v1/README.md)
 prepares rows 111–113 together. The extension stages a local reversal
