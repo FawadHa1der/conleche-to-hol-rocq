@@ -97,19 +97,26 @@ Proof.
   rewrite Z.mod_small in Live by (pose proof (U_range c); unfold wordModulus;lia).
   lia.
 Qed.
+(* Either count outcome gives the same upper bound. Use the entire
+   control test as a parameter and transport the word before applying U. *)
+Lemma upper_from_control i c after (flag : bool) :
+  U c < 67108864 -> U i < U after ->
+  after = (if flag then add c (W 1) else c) ->
+  U i <= U c.
+Proof.
+  intros Cap Live After. subst after. exact (upper i c flag Cap Live).
+Qed.
 Lemma active m f vs j hash i :
   U (count (layout f) m (W 0)) < 67108864 ->
   U i < U (count (layout f)
     (appendRecord (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash) (W 0)) ->
   U i <= U (count (layout f) m (W 0)).
 Proof.
-  intros Cap Live. unfold count at 1 in Live.
-  rewrite (append_control (layout f) m (W 0) vs j (count (layout f) m (W 0)) hash
-    (add (countAddress (layout f)) (W 0)) (constructor_schema_wf (family f)) eq_refl),
-    X64Words.eqb_refl in Live.
-  cbn [andb] in Live. unfold count in *.
-  exact (upper i (readWord m (tier0 1) (add (countAddress (layout f)) (W 0)))
-    (bound (add (countAddress (layout f)) (W 0)) (words m (tier0 1))) Cap Live).
+  unfold count. intros Cap Live.
+  exact (upper_from_control i _ _ _ Cap Live
+    (append_control (layout f) m (W 0) vs j
+      (readWord m (tier0 1) (add (countAddress (layout f)) (W 0))) hash
+      (add (countAddress (layout f)) (W 0)) (constructor_schema_wf (family f)) eq_refl)).
 Qed.
 Lemma older i c : U c < 67108864 -> U i <= U c -> U i <> U c ->
   U c < 1073741824 /\ U i < 1073741824 /\ U i < U c /\ i <> c.

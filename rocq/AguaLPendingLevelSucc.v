@@ -31,7 +31,7 @@ Definition store p m q :=
 Local Opaque AguaCheckerSourceProgram exec invoke.
 Lemma leaf p : Leaves rules (Keeps _ (store p)).
 Proof.
-  intros k args s vs t Len Call old Before. change (List.length args = 1) in Len.
+  intros k args s vs t Len Call old Before. change (List.length args = 1%nat) in Len.
   destruct args as [|a [|extra rest]]; try discriminate Len.
   destruct (level_intern_invoke LevelKind (constructorSchema CSucc) 55 arenaTagTable
     P k "intern_succ" "succ_find" "succ_push" (W 67108864) (W 2214592512)

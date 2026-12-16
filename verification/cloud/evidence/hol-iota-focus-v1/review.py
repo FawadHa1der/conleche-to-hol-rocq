@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path('/workspace/.proof-native/hol-120-next')
 CLOUD = HERE.parents[1]
-CASES = {"iota-a":"command_failed"}
+CASES = {"iota-a":"command_failed","iota-b":"resource_stopped"}
 
 
 def read(path):
@@ -20,14 +20,15 @@ def sha(path):
 
 
 def review(case, expected):
+    root = ROOT if case == 'iota-a' else ROOT.with_name('hol-120-' + case.removeprefix('iota-'))
     launch = read(HERE / (case + '.launch.json'))
     terminal = read(HERE / (case + '.terminal.json'))
     assert launch['result']['session_id'] == terminal['arguments']['session_id']
     output = (HERE / (case + '.log')).read_text().splitlines()
-    paths = [Path(line) for line in output if line.startswith(str(ROOT / 'tmp'))]
+    paths = [Path(line) for line in output if line.startswith(str(root / 'tmp'))]
     assert len(paths) == 1
     build = paths[0]
-    assert build.parent == ROOT and build.name.startswith('tmp')
+    assert build.parent == root and build.name.startswith('tmp')
     trial = read(build / 'trial.json')
     attempts = sorted((build / 'evidence').glob('*/receipt.json'))
     assert len(attempts) == 2
@@ -61,7 +62,7 @@ def review(case, expected):
     failures = []
     blocked = []
     assert trial['case'] == 'all' and trial['independent'] and trial['trace']
-    assert len(trial['events']) == 567 and len(trial['targets']) == 24
+    assert len(trial['events']) == (567 if case == 'iota-a' else 568) and len(trial['targets']) == 24
     assert trial['prerequisite_proofs'] == 150
     slots = trial['diagnostic_slots']
     edges = {

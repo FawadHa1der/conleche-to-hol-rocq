@@ -189,7 +189,11 @@ which conflicts with the old constructed level-state premise. Do not use
 that conditional result as a proof of a worker execution. The
 [three draft patches](evidence/agua-buffered-open-draft-v1/README.md)
 and [combined compiler selection](evidence/agua-loaded-startup-v1/README.md)
-target this problem separately.
+target this problem separately. The [seventh compiler run](evidence/agua-loaded-startup-v7/README.md)
+checked the contradiction directly with a closed assumptions report.
+The [next retry](evidence/agua-loaded-startup-v8/README.md) handles
+the remaining independent compiler errors. The [iota trials](evidence/hol-iota-focus-v1/README.md)
+share 150 prerequisite proofs across HOL rows 120 to 122.
 [Ordered recovery](evidence/agua-ordered-recovery-v1/README.md) verifies
 the ten new compiler batches with their original parents. Use the
 `agua --ordered` option to include the earlier audit and main continuation.

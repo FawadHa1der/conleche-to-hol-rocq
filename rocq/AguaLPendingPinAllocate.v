@@ -108,6 +108,7 @@ Proof.
   change (locals after 1%nat = n) in N. rewrite Ptr,N in Body.
   destruct (bound (W 0) (words (heap after) (tier0 1))); reduce_body Body; [|discriminate].
   injection Body as Signal Last. subst last t flag.
+  cbn [retVal] in Values. rewrite Ptr in Values.
   split; [exact Values|split; [reflexivity|]].
   exact (copied m (heap after) n Room (growth_sizes _ _ _ (proj1 Frame))).
 Qed.

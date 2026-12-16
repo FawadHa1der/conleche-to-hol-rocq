@@ -80,7 +80,7 @@ Proof.
   rewrite Z.mod_small by (pose proof (pool_index_bound base);unfold wordModulus;lia). lia.
 Qed.
 
-Local Opaque exec invoke run ld64 W U add sub X64Words.eqb set64 len64 bound.
+Local Opaque exec invoke run ld64 add sub X64Words.eqb set64 len64 bound.
 Local Ltac reduce_body H :=
   cbn [step evalC evalCmp evalE evalArgs bind heap locals localsInit nth
        setHeap setLocs setLoc Nat.eqb hd tl negb] in H.
@@ -113,14 +113,19 @@ Proof.
       reduce_body Body; [|discriminate].
     rewrite invoke_from_run in Body. reduce_body Body. expand Body.
     set (mid := set64 m (tierA 0 (poolTier base)) (poolIndex base) v) in *.
-    destruct (run P k "spn_pool" [add src (W 1);add base (W 1);sub n (W 1)] mid)
-      as [[rs out]|err] eqn:More; reduce_body Body; [|discriminate].
+    lazymatch type of Body with
+    | context [run ?prog ?fuel ?name ?args ?start] =>
+      destruct (run prog fuel name args start) as [[rs out]|err] eqn:More;
+        reduce_body Body; [|discriminate]
+    end.
+    change (run P k "spn_pool" [add src (W 1);add base (W 1);sub n (W 1)] mid =
+      Ok (rs,out)) in More.
     injection Body as R End. subst last. injection Last as Eq. subst t.
     destruct (advance _ _ Zero Room) as [Next Fits].
     destruct (IH _ _ _ _ _ _ (eq_trans Next Tier) Fits More) as [Top Array].
     rewrite Top,Array. unfold mid. rewrite Tier. split.
     + unfold poolTop. apply read_word_set64_other. discriminate.
-    + apply words_set64_other. discriminate.
+    + apply words_set64_other. change (tier0 0 <> Tiered 0 true). discriminate.
 Qed.
 
 Local Ltac top m H :=

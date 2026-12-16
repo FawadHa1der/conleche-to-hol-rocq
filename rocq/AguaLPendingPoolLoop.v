@@ -30,7 +30,7 @@ Fixpoint compatible r xs c :=
   | _ => false
   end.
 
-Local Opaque AguaCheckerSourceProgram exec invoke W U set64 bound.
+Local Opaque AguaCheckerSourceProgram exec invoke set64 bound.
 
 Definition Saved r xs s t :=
   (forall l, In l (r::xs) -> locals t l = locals s l) /\
@@ -66,7 +66,7 @@ Qed.
 Lemma store r xs s i v : Saved r xs s
     (setHeap s (set64 (heap s) (tierA 0 (W 1)) i v)).
 Proof.
-  split; [intros; reflexivity|]. cbn [heap].
+  split; [intros; reflexivity|]. cbn [heap setHeap].
   split.
   - unfold poolTop. apply read_word_set64_other. discriminate.
   - split.
@@ -118,7 +118,7 @@ Proof.
     exact (conj eq_refl (slots r xs s ys vs Frame)).
   - destruct (evalE e s); cbn [bind] in Run; discriminate.
   - destruct a as [|a]; [|discriminate Clean].
-    destruct tier; try discriminate Clean.
+    destruct tier; cbn [compatible] in Clean; try discriminate Clean.
     match type of Clean with
     | Nat.eqb ?v r = true => apply Nat.eqb_eq in Clean; subst v
     end.

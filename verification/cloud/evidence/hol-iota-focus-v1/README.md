@@ -20,3 +20,11 @@ of the 24 targets ran. The [review](review.json) verifies both receipts,
 1,674 execution inputs and the exact event prefix. The
 [archive](trial-iota-a.tar.gz) retains generated sources, the driver,
 the candidate, the logs and receipts for this attempt.
+
+The [second trial](iota-b.log) restores `const_value` from the pinned
+source before the failed initializer. Its [archive](trial-iota-b.tar.gz)
+includes the revised driver and tests. The first five row 120 proofs
+passed. The binder simulation reached its search depth limit, blocking
+three proofs. Row 121 continued until `SOURCE_BULK_PI_RESIDUAL_CHAINED`
+hit the 120-second timeout. The review checks 545 completed events and
+the failed, blocked and unfinished events. This is a failed diagnostic.

@@ -35,7 +35,7 @@ Definition store p m q := NullaryStore unit word LevelKind (constructorSchema CZ
 Local Opaque AguaCheckerSourceProgram exec invoke.
 Lemma leaf p : Leaves rules (Keeps _ (store p)).
 Proof.
-  intros k args s vs t Len Call old Before. change (List.length args = 0) in Len.
+  intros k args s vs t Len Call old Before. change (List.length args = 0%nat) in Len.
   destruct args as [|a rest]; [|discriminate].
   destruct (nullary_intern_invoke unit word LevelKind (constructorSchema CZero) tt P k
     "intern_zero" "zero_find" "zero_push" _ s true p old vs t (W 0)

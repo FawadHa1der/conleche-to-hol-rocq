@@ -86,6 +86,7 @@ Proof.
   apply equality. exact (Live Size).
 Qed.
 
+Local Transparent bound.
 Lemma literal_bound m value :
   bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m)))) = true ->
   let mid := poolStore m (poolTop m) value in
@@ -95,8 +96,10 @@ Lemma literal_bound m value :
 Proof.
   intros Inside mid Ctl final Size. apply equality.
   refine (copied m mid (W 1) _ _ Size); [|unfold mid,poolStore; intro a; apply size_set64].
-  apply Z.ltb_lt in Inside. unfold PoolRoom. rewrite one_unsigned. lia.
+  unfold bound in Inside. apply Z.ltb_lt in Inside.
+  unfold PoolRoom. rewrite one_unsigned. lia.
 Qed.
+Local Opaque bound.
 Lemma rom_lit k m xs :
   Scope k (body AguaCheckerSourceFn1454) (State m (localsInit xs)).
 Proof.
