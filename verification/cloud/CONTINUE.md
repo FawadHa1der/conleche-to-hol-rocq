@@ -52,6 +52,18 @@ covered all 6,204 modules. The runner [stopped the kernel](evidence/agua-open-co
 at the live memory reserve after 512.524 seconds and 645 library starts.
 The 4,827 samples and two checkpoints were verified. There was no kernel
 summary. Include all these modules in the next recursive check.
+The [6,210-module retry](evidence/agua-pin-calls-v4/README.md) compiled
+the mapped main path through fallback and return, preserving the actual
+saved registers. Read [the exact service assumptions](evidence/agua-pin-calls-v2/README.md)
+and [the return scope](evidence/agua-pin-calls-v3/README.md). The service
+replies are modeled. Pin updates now require the child handles of three
+level constructors, and the slice proofs leave twenty cursor writers
+and two arithmetic return pairs. Installation effects and worker-call
+simulation are still needed. These compiler successes await recursive
+checking. For the older failed compiles see the [second reversible
+cache](evidence/agua-branch-copies-v1/README.md) before checking
+intermediate object paths.
+
 The [startup trial](evidence/agua-startup-recovery-v1/README.md) verified
 the 23 compact archive parts. On the current instance the older failed
 retries have a [reversible cache](evidence/agua-startup-copies-v1/README.md).

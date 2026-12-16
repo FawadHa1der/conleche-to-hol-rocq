@@ -62,7 +62,8 @@ Proof.
   destruct (All mode fuel reserved p Install) as (Ranks & Queue & Derive).
   split; [exact Ranks|]. split; [exact Queue|]. intros Sites Prior Calls.
   apply Derive.
-  - exact (AguaLPendingChildSites.sufficient _ _ _ Sites).
+  - exact (AguaLPendingPinSites.sufficient _ _ _
+      (AguaLPendingChildSites.sufficient _ _ _ Sites)).
   - intro Many. destruct (Prior Many) as [Space Math].
     exact (AguaLPendingSliceApply.remaining input pins m
       (AguaLPendingSliceWrites.targets input pins Space)
