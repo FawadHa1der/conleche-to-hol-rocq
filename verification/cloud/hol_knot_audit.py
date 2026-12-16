@@ -10,12 +10,16 @@ from hol_stage2_linux_audit_v1 import _same_terms, _term, require
 
 
 # The selector separates declarations and types. Restore their interleaving
-# from the pinned source order, including both types in source_indexed_env.ml.
+# from the pinned source order. Both types in source_split_checks.ml precede
+# the same declaration, in the order given by expected_type_bindings.
 _BEFORE = {
     'source_memo_lane': 'source_modeUnary',
     'source_cached_calls': 'source_cachedCallWhnfCore',
     'source_frozen_base': 'source_frozenBaseFind',
     'source_indexed_env': 'source_indexedEnv',
+    'source_cached_whnf_step': 'source_betaPeelTerm',
+    'source_split_kind': 'source_splitGroupKind',
+    'source_split_group': 'source_splitGroupKind',
 }
 
 
@@ -26,7 +30,8 @@ def _registration_order(plan, links):
         name = row['name']
         public = [c['name'] for c in row['constructors']]
         generated = [links[n] for n in public]
-        before[_BEFORE[name]] = ['_mk_' + name, '_dest_' + name, *generated, *public]
+        before.setdefault(_BEFORE[name], []).extend(
+            ['_mk_' + name, '_dest_' + name, *generated, *public])
     names = []
     for row in plan['expected_exact_declaration_bindings']:
         names.extend(before.pop(row['head'], []))

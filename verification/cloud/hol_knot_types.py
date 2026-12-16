@@ -1,4 +1,4 @@
-"""Independent checks for the nonrecursive HOL datatypes in knot rows 65–111.
+"""Independent checks for the nonrecursive HOL datatypes in knot rows 65–166.
 
 The source determines the typed models and the standard define_type witnesses.
 Only generated constructor names are recovered from the runtime. The caller
@@ -49,6 +49,18 @@ def _schemas():
             74, 'Source_indexed_env',
             'ad5f310a08db8e921b192cdb67eb703f2f8f8482a76f32d7195b583db31858b1',
             [('SourceIndexedEnv', indexed)]),
+        'source_cached_whnf_step': (
+            112, 'Source_cached_beta_peel',
+            '65871292406677f14509ed4fe46bf07725fb956d98a2ab10703a620f6dc94a1a',
+            [('SourceCachedWhnfDone', (expr,)), ('SourceCachedWhnfContinue', (expr,))]),
+        'source_split_kind': (
+            142, 'Source_split_checks',
+            '4b36a3db8ca83835990423d8445c91adcc99e9cc952d4b5633c445ed9990a7e0',
+            [('SourceSplitDefn', ()), ('SourceSplitThm', ()), ('SourceSplitOpaque', ())]),
+        'source_split_group': (
+            142, 'Source_split_checks',
+            'b5b6da1a1924315522c8ed601aee4f18b60e2ba15f3ed04c866b680901e24d5e',
+            [('SourceSplitGroup', (_type('source_split_kind'), _type('constant_val'), expr))]),
     }
 
 
@@ -77,8 +89,8 @@ def _witnesses(name, constructors):
 
 def _body(name, tag, fields):
     # HOL Light's justify_inductive_type_model packs nonrecursive arguments
-    # in a right-associated product. For source_memo_lane the common payload
-    # is bool, and nullary constructors use the default choice @v:bool. T.
+    # in a right-associated product. Nullary constructors of source_memo_lane
+    # and source_split_kind both use the default choice @v:bool. T.
     args = _variables(fields)
     if fields:
         payload = args[-1]
@@ -139,12 +151,19 @@ def check_types(plan, state, primitive_definition_rows, named_witnesses):
         require([(c['name'], c['tag'], c['arity']) for c in row['constructors']] ==
                 [(c, i, len(fields)) for i, (c, fields) in enumerate(constructors)],
                 'changed constructor sequence ' + name)
+        clauses = [' '.join([c['name'], *c['fields']]) for c in row['constructors']]
+        require(name + ' = ' + ' | '.join(clauses) == ' '.join(row['quotation'].split()),
+                'constructor fields do not match source ' + name)
         names = [unit + '.' + name + suffix for suffix in ('_INDUCT', '_RECURSION')]
         require(row['witnesses'] == names, 'wrong witness binding ' + name)
         expected.update(zip(names, _witnesses(name, constructors), strict=True))
-        # Each type here has one non-nullary constructor. Its field types
-        # determine the entire representation type, including repeated fields.
-        payload = _nested('prod', *constructors[0][1])
+        # HOL takes the multiset union of the constructors' field types.
+        # All nonempty field lists within each supported type coincide.
+        # The entirely nullary source_split_kind uses the bool fallback.
+        fields = constructors[0][1]
+        payload = _nested('prod', *fields) if fields else BOOL
+        require(all(fs == fields or (not fs and payload == BOOL) for _, fs in constructors),
+                'unsupported constructor payload ' + name)
         space, ty = _type('recspace', payload), _type(name)
         bijections['_mk_' + name] = _fun(space, ty)
         bijections['_dest_' + name] = _fun(ty, space)

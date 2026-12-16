@@ -35,10 +35,10 @@ PINS = {
     TEMPLATE: '8530da97c40168fa2bc4bab7307b615f0d08fe93b8b9b049f93570eb8fc81241',
     ARITHMETIC: '5a62be80f0c21cb7a089f8ffbc71edcf0a9ded9a700cc789f98b9521fd4cb20f',
     CLOUD / 'hol_knot_sources.py': '7682ccd428be272d17562b79e823a9fa6f43f0f7c1677a188f3b9fe9cec1a72c',
-    CLOUD / 'hol_knot_types.py': '820b9b92b81a2156aa50f10cf9816a997cee7299319b22a77618662ba940411d',
+    CLOUD / 'hol_knot_types.py': 'aa6fdf92fe2af0bdb12c3b1b157023039118f2b00536a49c672101d3a26e3ef5',
     CLOUD / 'replay_hol_stage3.py': 'b0b9697ebee5a8ad02cb60acbb01bb59d553d95cfc5c3e74ec1d8eadc19d9db7',
     CLOUD / 'check_hol_stage2_delta.py': 'efc99182c9c83a92d7cf11a37e2b3271a9407fda93a05f8b8098e5c4b1704a2c',
-    CLOUD / 'hol_knot_audit.py': '9250de29584227d1b90d6e429148ed479590f07be50e60582a23aebbbaad4ef1',
+    CLOUD / 'hol_knot_audit.py': '2817735504f17f11186b7a1d6484d03bec3eab90094613d3ba071e3b14644407',
     CLOUD / 'hol_stage2_inductives.py': 'bb7b5f48d7cbef80825923980f694878a33ba2fa2897a5e8c49eba7f4f0f5fe0',
     **s3.PINS,
 }
