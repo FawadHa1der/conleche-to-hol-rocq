@@ -7,7 +7,7 @@ From ConLeche Require Import X64Words X64 X64ELFMapping X64ELFMainCall X64MainTa
   AguaLPhysicalMemory AguaLNumericChecker AguaLDriverPhaseHeap
   AguaLELFMainCall AguaLELFChecker AguaLELFWholeImage AguaLELFMainReturn
   AguaLPendingDriver AguaLPendingPhaseB AguaLPendingChecks AguaLPendingOriginDriver
-  AguaLPendingFrontend AguaLPendingPrepared AguaLELFTailABI.
+  AguaLELFLinkedQueue AguaLPendingPrepared AguaLELFTailABI.
 Import X64Words X64 X64ELFMapping X64ELFMainCall X64MainTail
   X64ExecutionBound X64CallerExecution X64PLTExecution X64PrintGuard
   AguaLPhysicalMemory AguaLNumericChecker AguaLELFMainCall AguaLELFChecker
@@ -22,11 +22,8 @@ Local Opaque heapBase heapSize stackPointer filePins pltExecute W U.
 Definition AcceptedRows input pins final next :=
   regs (machine final) RDX <> W 1 /\
   exists m count last,
-    Handoff input pins m count /\
-    QueueRows input m count /\
+    AguaLELFLinkedQueue.Connected input pins m count last /\
     AguaLPendingOriginDriver.Positions m count /\
-    AguaLPendingPhaseB.PendingRun m count last /\
-    AguaLPendingChecks.Checks m count last /\
     MemRel (AguaLDriverPhaseHeap.returnLayout heapBase inputBase
       (pinPointer 4194304) input pins) last (dmem next).
 
@@ -35,13 +32,15 @@ Lemma rows_iff input pins final next :
   (AcceptedQueue input pins final next <-> AcceptedRows input pins final next).
 Proof.
   intro Size. split.
-  - intros [Live (m & count & last & Hand & Tail)].
+  - intros [Live (m & count & last & Hand & Positions & Run & Checks & Memory)].
     assert (Small : Z.of_nat (List.length input) < halfModulus) by (unfold halfModulus; lia).
-    pose proof (AguaLPendingFrontend.ordered_handoff _ _ _ _ Small Hand) as Rows.
     split; [exact Live|]. exists m,count,last.
-    exact (conj Hand (conj (match_rows _ _ _ _ Hand Rows) Tail)).
-  - intros [Live (m & count & last & Hand & _ & Tail)].
-    split; [exact Live|]. exists m,count,last. exact (conj Hand Tail).
+    exact (conj (AguaLELFLinkedQueue.connect _ _ _ _ _ Small Hand Run)
+      (conj Positions Memory)).
+  - intros [Live (m & count & last & Connected & Positions & Memory)].
+    destruct Connected as (Hand & Run & Checks & _).
+    split; [exact Live|]. exists m,count,last.
+    exact (conj Hand (conj Positions (conj Run (conj Checks Memory)))).
 Qed.
 
 Theorem sequential_rows f value input mode rs d target :
