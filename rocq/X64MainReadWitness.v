@@ -73,7 +73,7 @@ Lemma sample_copy f b sp jobs desc cap ptr xs ys sent :
   Z.of_nat (sp+48) < wordModulus -> FileAt f 1495782 returnAccept ->
   PrefixRead f b sp jobs desc cap ptr xs sent ->
   regs sent RSI = offset ptr (List.length xs) ->
-  U (regs sent RDX) = U cap - amount xs -> amount ys < U (regs sent RDX) ->
+  U (regs sent RDX) = U cap - amount xs -> amount ys <= U (regs sent RDX) ->
   Copied b sp ptr xs ys sent (filled sent ys) (site b 1499878).
 Proof.
   intros Low Base Space Top File [Request _] Dest Count Size.
@@ -117,7 +117,7 @@ Proof.
     + split; [reflexivity|]. split.
       * left. split; [reflexivity|]. rewrite app_nil_r. apply skipn_all.
       * split; [lia|reflexivity].
-    + exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count Size).
+    + exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count ltac:(lia)).
   - apply Forall_cons_iff in Good as [Nonzero Valid]. cbn [List.concat Schedule]. split.
     + intros sent Req Dest Count Size.
       exists (filled sent ys),(site b 1499878). split.
@@ -125,7 +125,7 @@ Proof.
         -- right. split; [exact Nonzero|]. exists (List.concat tail).
            rewrite skipn_app, skipn_all, Nat.sub_diag. reflexivity.
         -- split; [lia|reflexivity].
-      * exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count Size).
+      * exact (sample_copy _ _ _ _ _ _ _ _ _ _ Low Base Space Top File Req Dest Count ltac:(lia)).
     + rewrite app_assoc. exact (IH (xs ++ ys) Valid).
 Qed.
 
