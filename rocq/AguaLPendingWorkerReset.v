@@ -40,7 +40,7 @@ Theorem reset x k v g s cvs t dvs dropped :
   AguaLPendingPersistentCode.opened (heap s) ->
   invoke P (exec P k) "check_value_group" [v;g] s = Ok (cvs,t) ->
   PoolSlices (heap s) (heap t) ->
-  invoke P (exec P k) "scratch_drop" [] (setLocs t [4] cvs) = Ok (dvs,dropped) ->
+  invoke P (exec P k) "scratch_drop" [] (setLocs t [4%nat] cvs) = Ok (dvs,dropped) ->
   Observed (cleared x false) (heap dropped).
 Proof.
   intros [[N L I] [[_ [Lists _]] [_ [Expr _]]]] [_ Children] Flag Run Pool Drop.

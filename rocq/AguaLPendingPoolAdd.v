@@ -164,12 +164,13 @@ Proof.
   unfold reserve in Body. destruct op; cbn [register] in Body; reduce_body Body.
   all: destruct (ld64 m (tier0 1) (W 0)) as [base|err] eqn:Read; reduce_body Body; [|discriminate].
   all: pose proof (front_id_ld64 _ _ _ _ Read) as Top; change (poolTop m = base) in Top; subst base.
-  all: match type of Body with
-  | context [evalC test ?st] =>
-    destruct (evalC test st) as [[|]|err]; reduce_body Body; [| |discriminate]
+  all: lazymatch type of Body with
+  | context [evalC ?cond ?st] =>
+    destruct (evalC cond st) as [[|]|err]; reduce_body Body; [| |discriminate]
   end.
-  all: match type of Body with
-  | step _ _ (check ?op ?work) ?st = _ => exact (checked op work k st sig last Clean eq_refl eq_refl eq_refl Body)
+  all: lazymatch type of Body with
+  | step _ _ (check ?kind ?task) ?st = _ =>
+    exact (checked kind task k st sig last Clean eq_refl eq_refl eq_refl Body)
   end.
 Qed.
 

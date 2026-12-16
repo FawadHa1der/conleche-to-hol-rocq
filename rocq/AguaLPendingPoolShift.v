@@ -137,6 +137,16 @@ Proof.
         (Loc 1%nat ltac:(unfold saved;cbn;auto)),(Loc 5%nat ltac:(unfold saved;cbn;auto)).
       exact Fits.
 Qed.
+Local Lemma reorder p k a b c d e f s :
+  step p k (Seq (Seq a (Seq b (Seq c (Seq d e)))) f) s =
+  step p k (Seq (Seq (Seq (Seq a b) c) d) (Seq e f)) s.
+Proof.
+  cbn [step].
+  destruct (step p k a s) as [[sa u]|err]; [destruct sa; cbn [bind]; try reflexivity|reflexivity].
+  destruct (step p k b u) as [[sb v]|err]; [destruct sb; cbn [bind]; try reflexivity|reflexivity].
+  destruct (step p k c v) as [[sc w]|err]; [destruct sc; cbn [bind]; try reflexivity|reflexivity].
+  destruct (step p k d w) as [[sd t]|err]; [destruct sd; reflexivity|reflexivity].
+Qed.
 Lemma writeLeft k a b c s sig t :
   AguaLPendingPoolLoop.compatible 11 saved (Seq (Seq (Seq a (Assign 8 (Const (W 0)))) b) c) = true ->
   locals s 11 = W 1 -> locals s 4 = poolTop (heap s) ->
@@ -145,8 +155,7 @@ Lemma writeLeft k a b c s sig t :
   Keeps (heap s) (heap t).
 Proof.
   intros Clean Tier Base Fits Run. unfold leftLoop in Run.
-  do 4 rewrite runtime_sequence_associate in Run.
-  do 3 rewrite <- runtime_sequence_associate in Run.
+  rewrite reorder in Run.
   exact (writeLoop k true _ s sig t Clean Tier Base Fits Run).
 Qed.
 Lemma writeRight k a s sig t :
@@ -160,28 +169,19 @@ Proof.
   rewrite runtime_sequence_associate in Run.
   exact (writeLoop k false a s sig t Clean Tier Base Fits Run).
 Qed.
-Local Lemma plus x y : evalBin BAdd x y = add x y.
-Proof. reflexivity. Qed.
-Local Lemma minus x y : evalBin BSub x y = sub x y.
-Proof. reflexivity. Qed.
-Local Lemma shifted x : evalBin BShr x (W 40) = poolTier x.
-Proof. reflexivity. Qed.
-Local Lemma masked x : evalBin BAnd x (W 1099511627775) = poolIndex x.
-Proof. reflexivity. Qed.
-Local Opaque poolTier poolIndex leftLoop rightLoop publish.
-Local Ltac expand H :=
-  repeat rewrite plus in H; repeat rewrite minus in H;
-  repeat rewrite shifted in H; repeat rewrite masked in H.
+Local Opaque leftLoop rightLoop publish.
 Local Ltac begin_shift m H :=
   unfold init,amount,guard,room in H; reduce_body H;
   let Read := fresh "Read" in let base := fresh "base" in let At := fresh "At" in
   destruct (ld64 m (tier0 1) (W 0)) as [base|err] eqn:Read; reduce_body H; [|discriminate];
   pose proof (front_id_ld64 _ _ _ _ Read) as At;
-  change (poolTop m = base) in At; subst base; expand H.
+  change (poolTop m = base) in At; subst base.
 Local Ltac get_amount m c d H :=
-  destruct (X64Words.eqb d (W 1)); reduce_body H; expand H;
-  [destruct (ld64 m (tierA 0 (poolTier c)) (poolIndex c)) as [w|err]; reduce_body H;
-    [|discriminate]|]; expand H.
+  destruct (X64Words.eqb d (W 1)); reduce_body H;
+  [lazymatch type of H with
+   | context[ld64 m ?arr ?off] =>
+      destruct (ld64 m arr off) as [w|err]; reduce_body H; [|discriminate]
+   end|].
 Local Ltac zero_case k m r last H Small Hot :=
   match type of H with
   | step _ _ publish ?s = _ =>
@@ -193,15 +193,15 @@ Local Ltac zero_case k m r last H Small Hot :=
 Local Ltac left_case k m r last H Small Hot Clean :=
   let First := fresh "First" in let Second := fresh "Second" in let Fits := fresh "Fits" in
   lazymatch type of H with
-  | context[U (sub (len64 ?h ?arr) ?index) <=? U ?n] =>
-    destruct (U (sub (len64 h arr) index) <=? U n) eqn:First
-  end; reduce_body H; [discriminate|];
-  apply Z.leb_gt in First; expand H;
-  lazymatch type of H with
-  | context[U (sub (sub ?sp ?n) (W 1)) <? U ?p] =>
-    destruct (U (sub (sub sp n) (W 1)) <? U p) eqn:Second;
-    reduce_body H; [discriminate|]; apply Z.ltb_ge in Second;
-    pose proof (leftRoom m n p Small Hot First Second) as Fits
+  | context[U ?available <=? U ?n] =>
+    destruct (U available <=? U n) eqn:First; reduce_body H; [discriminate|];
+    apply Z.leb_gt in First;
+    lazymatch type of H with
+    | context[U ?remaining <? U ?p] =>
+      destruct (U remaining <? U p) eqn:Second;
+      reduce_body H; [discriminate|]; apply Z.ltb_ge in Second;
+      pose proof (leftRoom m n p Small Hot First Second) as Fits
+    end
   end;
   lazymatch type of H with
   | context[step _ _ (leftLoop ?a ?b ?c) ?s] =>
@@ -223,12 +223,12 @@ Local Ltac right_case k m r last H Small Hot Clean :=
   let Space := fresh "Space" in let Fits := fresh "Fits" in
   lazymatch type of H with
   | context[U ?p <? U ?n] => destruct (U p <? U n)
-  end; reduce_body H; [|zero_case k m r last H Small Hot]; expand H;
+  end; reduce_body H; [|zero_case k m r last H Small Hot];
   lazymatch type of H with
-  | context[U (sub (len64 ?h ?arr) ?index) <? U ?n] =>
-    destruct (U (sub (len64 h arr) index) <? U n) eqn:Space; reduce_body H; [discriminate|];
+  | context[U ?available <? U ?n] =>
+    destruct (U available <? U n) eqn:Space; reduce_body H; [discriminate|];
     apply Z.ltb_ge in Space; pose proof (AguaLPendingPoolMul.room m n Small Hot Space) as Fits
-  end; expand H;
+  end;
   lazymatch type of H with
   | context[ld64 m ?arr ?off] =>
     destruct (ld64 m arr off) as [val|err]; reduce_body H; [|discriminate]

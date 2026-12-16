@@ -52,7 +52,7 @@ Lemma rom_levels k m xs :
   Scope k (body AguaCheckerSourceFn1452) (State m (localsInit xs)).
 Proof.
   cbn [AguaCheckerSourceFn1452 body].
-  skip_prefix. skip_prefix. skip_prefix. apply skip_plain; [reflexivity|intro before].
+  skip_prefix. skip_prefix. skip_prefix. apply skip_plain; [reflexivity|intro priorState].
   split; [apply usual; reflexivity|]. intros stored Run.
   reduce_body Run.
   destruct (bind_ok Run) as [[vs afterAlloc] [Call Done]]. injection Done as Final. subst stored.
@@ -64,8 +64,8 @@ Proof.
   end.
   injection RestoreCount as Final. subst fresh.
   finish_call. try rewrite Restore. intros StorageAfter.
-  change (U (poolTop (heap before)) + U (locals before 1%nat) <=
-    U (poolTop (set64 (heap afterAlloc) (tier0 1) (W 131) (locals before 2%nat)))).
+  change (U (poolTop (heap priorState)) + U (locals priorState 1%nat) <=
+    U (poolTop (set64 (heap afterAlloc) (tier0 1) (W 131) (locals priorState 2%nat)))).
   cbn [heap setHeap setLoc] in StorageAfter.
   rewrite high_top.
   apply equality. exact (Live (high_storage _ _ StorageAfter)).
@@ -75,14 +75,14 @@ Lemma rom_name k m xs :
   Scope k (body AguaCheckerSourceFn1456) (State m (localsInit xs)).
 Proof.
   cbn [AguaCheckerSourceFn1456 body].
-  skip_prefix. skip_prefix. skip_prefix. apply skip_plain; [reflexivity|intro before].
+  skip_prefix. skip_prefix. skip_prefix. apply skip_plain; [reflexivity|intro priorState].
   split; [|intros mid _; apply usual; reflexivity].
   split; [|exact I]. split; [apply usual; reflexivity|].
   intros stored Run. reduce_body Run.
   destruct (bind_ok Run) as [[vs afterAlloc] [Call Done]]. injection Done as Final. subst stored.
   destruct (put _ _ _ _ _ _ Call) as (Vals & Restore & Live). subst vs.
   finish_call. try rewrite Restore. intros Size.
-  change (U (poolTop (heap before)) + U (locals before 4%nat) <= U (poolTop (heap afterAlloc))).
+  change (U (poolTop (heap priorState)) + U (locals priorState 4%nat) <= U (poolTop (heap afterAlloc))).
   apply equality. exact (Live Size).
 Qed.
 
@@ -120,7 +120,7 @@ Proof.
     intros _. change (U (poolTop m) + U (W 0) <= U (poolTop m)). rewrite zero_unsigned. lia.
   - intros v Empty. cbn [step] in Empty.
     destruct (bind_ok Empty) as [empty [_ Branch]]. destruct empty.
-    + destruct (bind_ok Branch) as [[fl after] [Enter Exit]].
+    + destruct (bind_ok Branch) as [[fl branchState] [Enter Exit]].
       destruct fl; [|discriminate|discriminate].
       destruct (bind_ok Exit) as [values [_ Bad]]. discriminate.
     + injection Branch as Final. subst v.

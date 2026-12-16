@@ -28,3 +28,11 @@ passed. The binder simulation reached its search depth limit, blocking
 three proofs. Row 121 continued until `SOURCE_BULK_PI_RESIDUAL_CHAINED`
 hit the 120-second timeout. The review checks 545 completed events and
 the failed, blocked and unfinished events. This is a failed diagnostic.
+
+The [third trial](iota-c.log) resolved the search timeout in
+`SOURCE_BULK_PI_RESIDUAL_CHAINED` by splitting the expression and
+rewriting. Of the 24 exports, 13 passed, four failed and seven were
+blocked. The [review](review.json) checks all 557 successful events,
+the failures and their downstream blockers. Its
+[archive](trial-iota-c.tar.gz) retains the same driver as B and the
+separate C candidate and generator. Registration is unchanged.

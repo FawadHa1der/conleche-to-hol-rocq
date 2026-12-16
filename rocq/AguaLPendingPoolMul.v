@@ -88,13 +88,7 @@ Proof.
     + rewrite (Loc 5%nat (or_intror (or_intror (or_introl eq_refl)))),Top,Cap. exact Fits.
 Qed.
 
-Local Lemma plus x y : evalBin BAdd x y = add x y.
-Proof. reflexivity. Qed.
-Local Lemma minus x y : evalBin BSub x y = sub x y.
-Proof. reflexivity. Qed.
-Local Lemma shifted x : evalBin BShr x (W 40) = poolTier x.
-Proof. reflexivity. Qed.
-Local Opaque poolTier poolIndex multiply.
+Local Opaque multiply.
 
 Theorem mul k a b c d m vs t : run P k "nat_mul" [a;b;c;d] m = Ok (vs,t) -> Keeps m t.
 Proof.
@@ -105,10 +99,14 @@ Proof.
   rewrite Layout,exec_unroll in Body. unfold reserve in Body. reduce_body Body.
   destruct (ld64 m (tier0 1) (W 0)) as [base|err] eqn:Read; reduce_body Body; [|discriminate].
   pose proof (front_id_ld64 _ _ _ _ Read) as At. change (poolTop m = base) in At. subst base.
-  repeat rewrite plus in Body. repeat rewrite minus in Body. repeat rewrite shifted in Body.
-  rewrite (AguaLPendingPoolLists.offset _ (proj1 Hot)) in Body.
-  destruct (U (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) <? U (add b d))
-    eqn:Guard; reduce_body Body; [discriminate|].
+  lazymatch type of Body with
+  | context[?available <? ?needed] =>
+    destruct (available <? needed) eqn:Guard; reduce_body Body; [discriminate|]
+  end.
+  change ((U (sub (len64 m (tierA 0 (poolTier (poolTop m))))
+                  (sub (poolTop m) (evalBin BShl (poolTier (poolTop m)) (W 40))))
+           <? U (add b d)) = false) in Guard.
+  rewrite (AguaLPendingPoolLists.offset _ (proj1 Hot)) in Guard.
   apply Z.ltb_ge in Guard. pose proof (room _ _ Small Hot Guard) as Fits.
   injection Last as Eq. subst t.
   match type of Body with

@@ -12,3 +12,11 @@ actual recursive call in PoolLists, and pass the full count control to
 a word-level bound in SliceRows. The dependent PinProduce proof now
 unfolds the opaque bound locally. The proof statements are unchanged.
 The build is compile-only.
+
+The [archive review](verify.json) and [origin check](check-origins.log)
+verified 3,810 compiles, including 17 new ones. No timeout occurred.
+SliceRows completed in 1.907 seconds. WorkerReturn compiled with a
+closed assumptions report. The five level intern proofs, SlicePush,
+SliceIntern, SliceTrace, PoolLoop and PoolLists compiled too.
+Four source errors blocked twelve further modules. The
+[ninth selection](../agua-loaded-startup-v9/README.md) addresses them.

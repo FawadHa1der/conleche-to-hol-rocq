@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path('/workspace/.proof-native/hol-120-next')
 CLOUD = HERE.parents[1]
-CASES = {"iota-a":"command_failed","iota-b":"resource_stopped"}
+CASES = {"iota-a":"command_failed","iota-b":"resource_stopped","iota-c":"command_failed"}
 
 
 def read(path):
@@ -20,7 +20,7 @@ def sha(path):
 
 
 def review(case, expected):
-    root = ROOT if case == 'iota-a' else ROOT.with_name('hol-120-' + case.removeprefix('iota-'))
+    root = ROOT if case == 'iota-a' else ROOT.with_name('hol-120-b')
     launch = read(HERE / (case + '.launch.json'))
     terminal = read(HERE / (case + '.terminal.json'))
     assert launch['result']['session_id'] == terminal['arguments']['session_id']

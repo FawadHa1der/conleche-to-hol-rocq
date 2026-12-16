@@ -156,8 +156,11 @@ Proof.
   - expand Body.
     destruct (U (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) <? U b)
       eqn:First; reduce_body Body; [discriminate|]. expand Body.
-    destruct (U (sub (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) b)
-      <? U (add d (W 1))) eqn:Second; reduce_body Body; [discriminate|].
+    lazymatch type of Body with
+    | context [(?lhs <? ?rhs)%Z] =>
+      destruct (lhs <? rhs)%Z eqn:Second; reduce_body Body; [discriminate Body|]
+    end.
+    expand Body.
     apply Z.ltb_ge in First. apply Z.ltb_ge in Second.
     destruct (room m b (add d (W 1)) Small Hot First Second) as [Tier Fit].
     match type of Body with
