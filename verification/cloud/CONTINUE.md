@@ -80,6 +80,9 @@ and the [source report draft](evidence/agua-source-report-v1/README.md).
 Use the largest selection for one diagnostic. Its new sources are outside
 the 75-target request. See the shared delta instructions for expansion.
 
+For the five failed pin, concrete and combined diagnostics see the
+[manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
+The complete 6,237-module audit remains available as a compiler origin.
 For the older failed compiles see the [second reversible
 cache](evidence/agua-branch-copies-v1/README.md) before checking
 intermediate object paths.
