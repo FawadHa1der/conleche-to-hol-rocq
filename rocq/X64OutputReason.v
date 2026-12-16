@@ -84,7 +84,9 @@ Proof.
   unfold shifted. cbn [regs setReg]. rewrite putReg_same.
   rewrite Z.shiftr_div_pow2 by lia. unfold why. rewrite U_W, Z.mod_small; [reflexivity|].
   change (0 <= U (regs d RCX) / 4 < wordModulus).
-  pose proof (U_range (regs d RCX)). unfold wordModulus in *. lia.
+  pose proof (U_range (regs d RCX)) as H. split.
+  - apply Z.div_pos; lia.
+  - apply Z.div_lt_upper_bound; [lia|]. unfold wordModulus in *. lia.
 Qed.
 
 Definition indexed d bits :=

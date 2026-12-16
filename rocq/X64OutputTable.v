@@ -84,7 +84,7 @@ Proof.
     now rewrite X64Words.eqb_refl. }
   unfold Step. apply lift_step. unfold numericExecute. cbn [machine pc]. rewrite Window.
   fold p. rewrite Decode, Target. unfold p.
-  rewrite (advance b 1499931 2 1499933 eq_refl), (relocate b 1499933 7 1499940 eq_refl).
+  rewrite (advance b 1499931 2 1499933 eq_refl), (X64OutputSteps.relocate b 1499933 7 1499940 eq_refl).
   reflexivity.
 Qed.
 
@@ -104,7 +104,9 @@ Proof.
     + split; [reflexivity|]. split; [reflexivity|]. split; [reflexivity|].
       split; [reflexivity|]. left. exact (conj Over eq_refl).
   - apply Z.ltb_ge in Over. assert (Inside : 0 <= why x < 160).
-    { unfold why. pose proof (U_range x). lia. }
+    { unfold why. pose proof (U_range x). split.
+      - apply Z.div_pos; lia.
+      - apply Z.div_lt_upper_bound; lia. }
     destruct (read_table f _ b _ Image Inside) as [raw Read].
     set (a := setReg d RSI (site b 1454308)).
     set (v := setReg a RDX (W (sign32 raw))).
@@ -119,7 +121,7 @@ Proof.
       rewrite Table. fold a. rewrite ReadStep. fold v. rewrite Sum, Jump. reflexivity.
     + split; [reflexivity|]. split; [reflexivity|]. split; [reflexivity|].
       split; [reflexivity|]. right. split; [exact Over|]. exists raw. split; [exact Read|].
-      exact (relocate b 1454308 (sign32 raw) _ eq_refl).
+      exact (X64OutputSteps.relocate b 1454308 (sign32 raw) _ eq_refl).
 Qed.
 
 End X64OutputTable.

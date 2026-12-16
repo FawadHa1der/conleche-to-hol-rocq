@@ -49,12 +49,12 @@ Lemma relocated_byte slots value old slot va :
   (forall other, In other slots -> other <> slot ->
     other + 8 <= slot \/ slot + 8 <= other) ->
   slot <= va < slot + 8 ->
-  relocate slots value va old = Some (B (Z.shiftr (U (value slot)) (8*(va-slot)))).
+  X64ELFMapping.relocate slots value va old = Some (B (Z.shiftr (U (value slot)) (8*(va-slot)))).
 Proof.
   revert old. induction slots as [|head tail IH]; intros old Unique Member Apart Range.
   - contradiction.
   - inversion Unique as [|h t Absent Once]; subst.
-    cbn [relocate]. destruct Member as [Eq|Later].
+    cbn [X64ELFMapping.relocate]. destruct Member as [Eq|Later].
     + subst head. rewrite (inside_yes va slot 8 Range). apply relocate_outside.
       intros other Present.
       assert (Diff : other <> slot) by (intro Eq; subst; contradiction).

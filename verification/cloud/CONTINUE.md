@@ -111,8 +111,10 @@ return statuses under an explicit external service contract. The
 test equality and timed out in the low-word proof. The
 [diagnostic plan](evidence/agua-elf-output-local-v1/README.md)
 separates the 32 extensions independent of AguaLNumericChecker
-from the 15 needing it. Return to all nine original targets for
-the linked check before refreshing the larger installer selection.
+from the 15 needing it. [All 461 modules](evidence/agua-elf-output-local-v5/README.md)
+in this selection compiled and passed origin checks. The
+[full build](evidence/agua-elf-main-return-v3/delta.json) restores
+all nine original targets before refreshing the larger installer selection.
 Full checker correspondence remains unverified.
 
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
