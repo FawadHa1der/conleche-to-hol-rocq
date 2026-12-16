@@ -73,6 +73,71 @@ Proof. intros Pos Small Equal. apply (f_equal U) in Equal. rewrite !offset in Eq
 Lemma write_top m p v : top (set64 m (tier0 200) p v) = top m.
 Proof. unfold top. rewrite read_word_set64_other by discriminate. reflexivity. Qed.
 
+(** Keep the fields after index zero abstract while traversing the
+    caller. The induction below checks a single store and its effect on
+    the visibility word. The concrete instruction list is pinned by
+    pass_body. *)
+Local Fixpoint pass_fields (slots : list nat) : stmt :=
+  match slots with
+  | [] => Return [Var 19]
+  | i :: rest =>
+      Seq (St64 200 (Binary BAdd (Var 19) (Const (W (Z.of_nat i)))) (Var i))
+        (pass_fields rest)
+  end.
+Local Definition pass_stores :=
+  Seq (St64 200 (Var 19) (Var 0))
+    (pass_fields [1%nat;2%nat;3%nat;4%nat;5%nat;6%nat;7%nat;8%nat;9%nat;
+      10%nat;11%nat;12%nat;13%nat;14%nat;15%nat;16%nat;17%nat;18%nat]).
+
+Local Lemma pass_body :
+  body AguaCheckerSourceFn0197 =
+    Seq (Call [19%nat] "iw_alloc" [Const (W 19)]) pass_stores.
+Proof. reflexivity. Qed.
+
+Local Lemma keep_pass_fields p k slots s sig last :
+  Forall (fun i => (1 <= i <= 18)%nat) slots ->
+  U (locals s 19%nat) + 19 < wordModulus ->
+  step p k (pass_fields slots) s = Ok (sig,last) ->
+  sig = Returned [locals s 19%nat] /\
+  cell (heap last) (locals s 19%nat) = cell (heap s) (locals s 19%nat).
+Proof.
+  revert s. induction slots as [|i rest IH]; intros s Fields Safe Body.
+  - cbn [pass_fields step evalArgs evalE bind] in Body.
+    injection Body as Signal EndState. subst sig last. split; reflexivity.
+  - inversion Fields as [|j js Index Tail]; subst.
+    cbn [pass_fields step evalE evalBin bind] in Body.
+    destruct (bound (add (locals s 19%nat) (W (Z.of_nat i))) (words (heap s) (tier0 200)));
+      cbn [bind] in Body; [|discriminate].
+    destruct (IH (setHeap s (set64 (heap s) (tier0 200)
+      (add (locals s 19%nat) (W (Z.of_nat i))) (locals s i))) Tail Safe Body)
+      as [Signal Value].
+    cbn [locals heap setHeap] in Signal, Value.
+    split; [exact Signal|]. rewrite Value. unfold cell.
+    apply read_word_set64_index. apply distinct; lia.
+Qed.
+
+Local Opaque pass_fields.
+Local Lemma pass_first p k s sig last :
+  U (locals s 19%nat) + 19 < wordModulus ->
+  step p k pass_stores s = Ok (sig,last) ->
+  sig = Returned [locals s 19%nat] /\
+  cell (heap last) (locals s 19%nat) = locals s 0%nat.
+Proof.
+  intros Safe Body. cbn [pass_stores step evalE bind] in Body.
+  destruct (bound (locals s 19%nat) (words (heap s) (tier0 200))) eqn:Room;
+    cbn [bind] in Body; [|discriminate].
+  match type of Body with
+  | step _ _ (pass_fields ?slots) ?mid = _ =>
+    assert (Fields : Forall (fun i => (1 <= i <= 18)%nat) slots)
+      by (repeat constructor; lia);
+    destruct (keep_pass_fields p k slots mid sig last Fields Safe Body)
+      as [Signal Value]
+  end.
+  cbn [locals heap setHeap] in Signal, Value.
+  split; [exact Signal|]. rewrite Value. unfold cell. apply read_word_here. exact Room.
+Qed.
+
+Local Opaque pass_stores.
 Theorem pass_record fuel v x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 m values t :
   run AguaCheckerSourceProgram fuel "check_block_pass_rec" [v;x1;x2;x3;x4;x5;x6;x7;x8;x9;x10;x11;x12;x13;x14;x15;x16;x17;x18] m = Ok (values,t) ->
   cell t (hd (W 0) values) = v.
@@ -81,25 +146,24 @@ Proof.
   destruct (@invoke_body _ _ _ _ _ _ _ _ check_block_pass_rec_code (from_run _ _ _ _ _ _ Run))
     as (sig & last & Body & Result & StateEq).
   destruct fuel as [|k]; [rewrite exec_zero in Body; discriminate|].
-  rewrite exec_unroll in Body. cbn [AguaCheckerSourceFn0197 body] in Body. reduce_body Body.
+  rewrite exec_unroll in Body. rewrite pass_body in Body. reduce_body Body.
   rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
   match type of Body with
   | context [run ?zzProg ?zzFuel "iw_alloc" ?zzArgs ?zzHeap] =>
       destruct (run zzProg zzFuel "iw_alloc" zzArgs zzHeap) as [[ptr next]|err] eqn:Alloc;
         reduce_body Body; [|discriminate]
   end.
-  do 19 match type of Body with
-  | context [if bound ?addr ?xs then _ else _] =>
-      destruct (bound addr xs) eqn:?; reduce_body Body; [|discriminate]
-  end.
-  injection Body as Signal Final. subst sig last.
-  apply (f_equal heap) in StateEq. cbn [heap setLoc setHeap] in StateEq.
-  subst t. rewrite Result. cbn [retVal hd tl].
   destruct (alloc _ _ _ _ _ Alloc) as [Base [Small _]].
   assert (Nineteen : U (W 19) = 19) by (rewrite U_W; reflexivity).
   rewrite Nineteen in Small.
-  unfold cell. repeat rewrite read_word_set64_index by (apply distinct; lia).
-  apply read_word_here. assumption.
+  assert (Safe : U (hd (W 0) ptr) + 19 < wordModulus) by lia.
+  match type of Body with
+  | step ?p ?e pass_stores ?mid = _ =>
+      destruct (pass_first p e mid sig last Safe Body) as [Signal Value]
+  end.
+  cbn [locals setLoc localsInit nth Nat.eqb] in Signal, Value.
+  apply (f_equal heap) in StateEq. cbn [heap] in StateEq.
+  subst sig t. rewrite Result. exact Value.
 Qed.
 
 Theorem split_record fuel a na b nb c nc m values t :

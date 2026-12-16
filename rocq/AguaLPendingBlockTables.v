@@ -27,6 +27,93 @@ Local Ltac reduce_body H :=
   cbn [bind step evalC evalCmp evalE evalArgs evalBin heap locals localsInit nth
        setLocs setLoc setHeap Nat.eqb hd tl negb] in H.
 
+(** Verify straight-line metadata writes without constructing the
+    thirteen successive heaps. Stop statements have no successful
+    outcome. All calls and either arm of every conditional must leave
+    the source visibility local unchanged. *)
+Local Fixpoint frame (x : nat) c :=
+  match c with
+  | Skip | St64 _ _ _ | Stop _ => true
+  | Assign y _ => negb (Nat.eqb x y)
+  | Call ys _ _ => negb (existsb (Nat.eqb x) ys)
+  | Seq a b | Ite _ a b => frame x a && frame x b
+  | _ => false
+  end.
+
+Local Lemma slots s xs vs x :
+  existsb (Nat.eqb x) xs = false -> locals (setLocs s xs vs) x = locals s x.
+Proof.
+  revert s vs. induction xs as [|y ys IH]; intros s vs Clean; [reflexivity|].
+  cbn [existsb] in Clean. apply orb_false_iff in Clean as [Head Tail].
+  cbn [setLocs]. rewrite IH by exact Tail. cbn [setLoc locals]. rewrite Head. reflexivity.
+Qed.
+
+Local Lemma keeps p k c s sig endState x :
+  frame x c = true -> step p k c s = Ok (sig,endState) ->
+  sig = Normal /\ locals endState x = locals s x.
+Proof.
+  revert s sig endState.
+  induction c as [|y e|a i e|a i e|a IHa b IHb|test a IHa b IHb|test a IH| |es|ys name args|e
+    |g e|a t i e|d di src si n|d di src si n|y src i e classes|a t i e];
+    intros s sig endState Clean Run; cbn [frame] in Clean; try discriminate Clean;
+    cbn [step] in Run.
+  - injection Run as Signal Last. subst sig endState. split; reflexivity.
+  - destruct (evalE e s) as [v|err]; cbn [bind] in Run; [|discriminate].
+    injection Run as Signal Last. subst sig endState. split; [reflexivity|].
+    apply negb_true_iff in Clean. cbn [setLoc locals]. rewrite Clean. reflexivity.
+  - destruct (evalE i s) as [j|err]; cbn [bind] in Run; [|discriminate].
+    destruct (evalE e s) as [v|err]; cbn [bind] in Run; [|discriminate].
+    destruct (bound j (words (heap s) (tier0 a))); [|discriminate].
+    injection Run as Signal Last. subst sig endState. split; reflexivity.
+  - apply andb_true_iff in Clean as [Ca Cb].
+    destruct (step p k a s) as [[r mid]|err] eqn:First; cbn [bind] in Run; [|discriminate].
+    destruct (IHa _ _ _ Ca First) as [NormalA Old]. subst r.
+    destruct (IHb _ _ _ Cb Run) as [NormalB Next]. exact (conj NormalB (eq_trans Next Old)).
+  - apply andb_true_iff in Clean as [Ca Cb].
+    destruct (evalC test s) as [[|]|err]; cbn [bind] in Run;
+      [exact (IHa _ _ _ Ca Run)|exact (IHb _ _ _ Cb Run)|discriminate].
+  - destruct (evalArgs args s) as [ws|err]; cbn [bind] in Run; [|discriminate].
+    destruct (invoke p k name ws s) as [[vs after]|err] eqn:CallSite;
+      cbn [bind] in Run; [|discriminate].
+    injection Run as Signal Last. subst sig endState. split; [reflexivity|].
+    apply negb_true_iff in Clean. rewrite slots by exact Clean.
+    rewrite (@invoke_locals p k name ws s vs after CallSite). reflexivity.
+  - destruct (evalE e s); discriminate.
+Qed.
+
+
+Local Fixpoint final_local (x : nat) c :=
+  match c with
+  | Return es =>
+    match es with
+    | [e] => match e with Var y => Nat.eqb x y | _ => false end
+    | _ => false
+    end
+  | Seq a b => frame x a && final_local x b
+  | _ => false
+  end.
+
+Local Lemma returns_local p k c s sig t x :
+  final_local x c = true -> step p k c s = Ok (sig,t) ->
+  sig = Returned [locals s x].
+Proof.
+  revert s.
+  induction c as [|y e|a i e|a i e|a IHa b IHb|test a IHa b IHb|test a IH| |es|ys name args|e
+    |g e|a tier i e|d di src si n|d di src si n|y src i e classes|a tier i e];
+    intros s Clean Run; cbn [final_local] in Clean; try discriminate Clean.
+  - apply andb_true_iff in Clean as [Ca Cb]. cbn [step] in Run.
+    destruct (step p k a s) as [[r mid]|err] eqn:First; cbn [bind] in Run; [|discriminate].
+    destruct (keeps _ _ _ _ _ _ _ Ca First) as [NormalA Old]. subst r.
+    rewrite (IHb mid Cb Run), Old. reflexivity.
+  - destruct es as [|e [|e1 es]]; [discriminate| |discriminate].
+    destruct e as [w|y|op a b|a i|a i|a|a|cmp a b|bs i|g|
+      a tier i|a tier|bytes i|a tier i|a tier i high]; try discriminate.
+    apply Nat.eqb_eq in Clean. subst y.
+    cbn [step evalArgs evalE bind] in Run. injection Run as Signal EndState. subst sig. reflexivity.
+Qed.
+Local Lemma meta_code : final_local 10 (body AguaCheckerSourceFn0234) = true.
+Proof. reflexivity. Qed.
+
 Theorem metadata fuel name ctor lps nl np fields extra guards ng cv v m values t :
   run AguaCheckerSourceProgram fuel "check_struct_proj_table" [name;ctor;lps;nl;np;fields;extra;guards;ng;cv;v] m = Ok (values,t) ->
   hd (W 0) values = v.
@@ -35,76 +122,9 @@ Proof.
   destruct (@invoke_body _ _ _ _ _ _ _ _ check_struct_proj_table_code (from_run _ _ _ _ _ _ Run))
     as (sig & last & Body & Result & _).
   destruct fuel as [|k]; [rewrite exec_zero in Body; discriminate|].
-  rewrite exec_unroll in Body. cbn [AguaCheckerSourceFn0234 body] in Body. reduce_body Body.
-  match type of Body with
-  | context [ld64 ?zzHeap ?zzTier ?zzIdx] => destruct (ld64 zzHeap zzTier zzIdx) as [arg|err];
-      reduce_body Body; [|discriminate]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "struct_proj_bodies" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "struct_proj_bodies" zzArgs zzHeap) as [[bodies mbodies]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  destruct (X64Words.eqb (hd (W 0) bodies) (W 0)); reduce_body Body; [discriminate|].
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "check_struct_proj_table_scoped" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "check_struct_proj_table_scoped" zzArgs zzHeap) as [[scope mscope]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  destruct (X64Words.eqb (hd (W 0) (tl (tl bodies))) fields); reduce_body Body; [|discriminate].
-  destruct (X64Words.eqb (hd (W 0) scope) (W 1)); reduce_body Body; [|discriminate].
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "env_find" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "env_find" zzArgs zzHeap) as [[found mfound]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  destruct (X64Words.eqb (hd (W 0) found) (W 0)); reduce_body Body; [discriminate|].
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "find_table" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "find_table" zzArgs zzHeap) as [[table mtable]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  destruct (X64Words.eqb (hd (W 0) table) (W 0)); reduce_body Body; [|discriminate].
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "er_from_iw" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "er_from_iw" zzArgs zzHeap) as [[levels mlevels]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "er_from_iw" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "er_from_iw" zzArgs zzHeap) as [[projs mprojs]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "er_from_iw" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "er_from_iw" zzArgs zzHeap) as [[flags mflags]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "erec_alloc" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "erec_alloc" zzArgs zzHeap) as [[recordData mrecordData]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  do 13 match type of Body with
-  | context [if bound ?addr ?xs then _ else _] =>
-      destruct (bound addr xs) eqn:?; reduce_body Body; [|discriminate]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run ?zzProg ?zzFuel "env_push_table" ?zzArgs ?zzHeap] =>
-      destruct (run zzProg zzFuel "env_push_table" zzArgs zzHeap) as [[answer manswer]|err];
-        reduce_body Body; [|discriminate]
-  end.
-  injection Body as Signal Final. subst sig. rewrite Result. cbn [retVal hd tl].
-  reflexivity.
+  rewrite exec_unroll in Body.
+  pose proof (returns_local _ _ _ _ _ _ _ meta_code Body) as Signal.
+  rewrite Result, Signal. reflexivity.
 Qed.
 
 Theorem singleton fuel shape row listA listB v m values t :

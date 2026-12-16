@@ -301,7 +301,7 @@ Proof.
         reduce_body Body; [|discriminate]
   end.
   injection Body as Signal Final. subst sig. rewrite Result. cbn [retVal hd tl].
-  exists n. split; [exact Count|].
+  exists n. split; [reflexivity|].
   rewrite (AguaLPendingBlockPush.formers _ _ _ _ _ _ _ _ _ _ Install),
     (former_list _ _ _ _ _ _ _ Forms), (telescopes _ _ _ _ _ _ _ _ Teles),
     (AguaLPendingBasisWidth.pred n Empty). lia.
