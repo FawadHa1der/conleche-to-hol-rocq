@@ -6,14 +6,13 @@ From ConLeche Require Import SourceProcessEffects SourceProcessMain SourceIOEffe
 Import ListNotations SourceIOEffects SourceIOTraceFacts SourceIOControl.
 Unset Implicit Arguments.
 Module SourceIOMain.
-Module P:=SourceProcessEffects.
 Definition finish code:=embed(SourceProcessMain.finish code).
-Definition main(body:Program nat):=Call(UnitOp P.MakeDrain)(fun reply=>match reply with
+Definition main(body:Program nat):=Call(UnitOp SourceProcessEffects.MakeDrain)(fun reply=>match reply with
  |inl error=>Raise error|inr _=>bind(SourceIORun.run body)finish end).
-Definition suffix reply:=map embedEvent(SourceProcessMain.flushTrace++[(P.ReadDrain,inr tt);(P.CallDrain,reply)]).
-Definition trace bodyTrace reply:=Response(UnitOp P.MakeDrain)(inr tt)::(SourceIORun.setupTrace++bodyTrace++suffix reply).
+Definition suffix reply:=map embedEvent(SourceProcessMain.flushTrace++[(SourceProcessEffects.ReadDrain,inr tt);(SourceProcessEffects.CallDrain,reply)]).
+Definition trace bodyTrace reply:=Response(UnitOp SourceProcessEffects.MakeDrain)(inr tt)::(SourceIORun.setupTrace++bodyTrace++suffix reply).
 Theorem run_exit body before code reply:Runs(SourceIORun.run body)before(Normal code)->
- Runs(main body)(Response(UnitOp P.MakeDrain)(inr tt)::(before++suffix reply))(Halted(code mod 256)).
+ Runs(main body)(Response(UnitOp SourceProcessEffects.MakeDrain)(inr tt)::(before++suffix reply))(Halted(code mod 256)).
 Proof.
  intro Run;constructor;[exact I|].
  eapply bind_normal;[exact Run|apply embed_runs;apply SourceProcessMain.finish_run].

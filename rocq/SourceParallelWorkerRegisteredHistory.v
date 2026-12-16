@@ -22,91 +22,69 @@ From ConLeche Require Import Syntax SourceDeferredBase SourceStats SourceLiveCom
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceParallelWorkerRegisteredHistory.
-Module W:=SourceParallelWorkerClaimMachine.
-Module A:=SourceParallelWorkerClaimAllocation.
-Module R:=SourceParallelWorkerRefinedFoundation.
-Module O:=SourceParallelInstallTaskOrigins.
-Module SC:=SourceParallelWorkerStopCaller.
-Module SD:=SourceParallelWorkerStopDrain.
-Module SS:=SourceParallelWorkerStopSuffix.
-Module SI:=SourceParallelWorkerStopSuffixInvariant.
-Module CL:=SourceParallelWorkerStopCleanup.
-Module SP:=SourceParallelInstallSpawnPrefix.
-Module P:=SourceParallelWorkerControlProjection.
-Module S:=SourceParallelRefinedStopInvariant.
-Module T:=SourceParallelWorkerTaskStore.
-Module TE:=SourceParallelStoredTaskEffects.
-Module E:=SourceParallelTaskEffects.
-Module Dn:=SourceParallelTaskReport.
-Module TR:=SourceParallelTaskRegistration.
-Module WS:=SourceParallelReadWorkerSelection.
-Module WT:=SourceSchedulerWorkerTrace.
-Module NC:=SourceSchedulerNextReadyControl.
-Module G:=SourceTypedRefGetCall.
-Module Ref:=SourceTypedRefProtocol.
 
 (** Allocation.Ordered identifies the ledger. The converse direction
     (each registered handle has an actual worker) needs coverage too. *)
-Definition Covered s:=forall i,In i (SP.taskList (W.mainPC s)) ->
- exists task,W.workers s (Datatypes.S i)=Some task.
+Definition Covered s:=forall i,In i (SourceParallelInstallSpawnPrefix.taskList (SourceParallelWorkerClaimMachine.mainPC s)) ->
+ exists task,SourceParallelWorkerClaimMachine.workers s (Datatypes.S i)=Some task.
 
 Lemma update s actor task runtime :
- Covered s -> Covered (W.updated s actor task runtime).
+ Covered s -> Covered (SourceParallelWorkerClaimMachine.updated s actor task runtime).
 Proof.
- intros Before i At. cbn [W.updated W.workers].
+ intros Before i At. cbn [SourceParallelWorkerClaimMachine.updated SourceParallelWorkerClaimMachine.workers].
  destruct (Nat.eq_dec (Datatypes.S i) actor) as [->|Different].
- - exists task. apply W.put_same.
- - rewrite W.put_other by exact Different. exact (Before i At).
+ - exists task. apply SourceParallelWorkerClaimMachine.put_same.
+ - rewrite SourceParallelWorkerClaimMachine.put_other by exact Different. exact (Before i At).
 Qed.
 
-Definition NoBirth (before after:nat->option R.Task):=
+Definition NoBirth (before after:nat->option SourceParallelWorkerRefinedFoundation.Task):=
  forall actor,before actor=None -> after actor=None.
 
 Lemma refined_none s actor out :
- R.Step s actor out -> NoBirth (R.tasks s) (R.tasks out).
+ SourceParallelWorkerRefinedFoundation.Step s actor out -> NoBirth (SourceParallelWorkerRefinedFoundation.tasks s) (SourceParallelWorkerRefinedFoundation.tasks out).
 Proof.
- intros Step i Empty. destruct (SI.worker_selected _ _ _ Step) as [task At].
- rewrite (R.step_other _ _ _ Step i);[exact Empty|].
+ intros Step i Empty. destruct (SourceParallelWorkerStopSuffixInvariant.worker_selected _ _ _ Step) as [task At].
+ rewrite (SourceParallelWorkerRefinedFoundation.step_other _ _ _ Step i);[exact Empty|].
  intro Same. subst i. congruence.
 Qed.
 
-Lemma refined_frame s actors out : R.Runs s actors out ->
- R.origins out=R.origins s /\ R.mainPC out=R.mainPC s /\
- NoBirth (R.tasks s) (R.tasks out).
+Lemma refined_frame s actors out : SourceParallelWorkerRefinedFoundation.Runs s actors out ->
+ SourceParallelWorkerRefinedFoundation.origins out=SourceParallelWorkerRefinedFoundation.origins s /\ SourceParallelWorkerRefinedFoundation.mainPC out=SourceParallelWorkerRefinedFoundation.mainPC s /\
+ NoBirth (SourceParallelWorkerRefinedFoundation.tasks s) (SourceParallelWorkerRefinedFoundation.tasks out).
 Proof.
  intro Run. induction Run as [s|s actor mid actors out Head Tail IH].
  - split;[reflexivity|split;[reflexivity|intros i Empty;exact Empty]].
- - destruct (R.step_resources _ _ _ Head) as [Ledger [_ Main]].
+ - destruct (SourceParallelWorkerRefinedFoundation.step_resources _ _ _ Head) as [Ledger [_ Main]].
    destruct IH as [Ledger' [Main' NoneLater]].
    split;[exact (eq_trans Ledger' Ledger)|split;[exact (eq_trans Main' Main)|]].
    intros i Empty. apply NoneLater. exact (refined_none _ _ _ Head i Empty).
 Qed.
 
-Lemma stop_none s actor out : SS.Step s actor out -> NoBirth (SS.tasks s) (SS.tasks out).
+Lemma stop_none s actor out : SourceParallelWorkerStopSuffix.Step s actor out -> NoBirth (SourceParallelWorkerStopSuffix.tasks s) (SourceParallelWorkerStopSuffix.tasks out).
 Proof.
  intro Step. destruct Step as [s raw At Invoke|s raw At Tick|s raw old At Tick|
    s raw At Call|s raw At Call|s raw At Call|s At|s actor out Nonzero Run];
    intros i Empty;try exact Empty.
  - change (option_map SourceParallelRefinedNotificationTransport.wake_task
-     (SS.tasks s i)=None). rewrite Empty. reflexivity.
+     (SourceParallelWorkerStopSuffix.tasks s i)=None). rewrite Empty. reflexivity.
  - exact (refined_none _ _ _ Run i Empty).
 Qed.
 
-Lemma stop_frame s actors out : SS.Runs s actors out ->
- SS.origins out=SS.origins s /\ SS.drainRef out=SS.drainRef s /\
- NoBirth (SS.tasks s) (SS.tasks out).
+Lemma stop_frame s actors out : SourceParallelWorkerStopSuffix.Runs s actors out ->
+ SourceParallelWorkerStopSuffix.origins out=SourceParallelWorkerStopSuffix.origins s /\ SourceParallelWorkerStopSuffix.drainRef out=SourceParallelWorkerStopSuffix.drainRef s /\
+ NoBirth (SourceParallelWorkerStopSuffix.tasks s) (SourceParallelWorkerStopSuffix.tasks out).
 Proof.
  intro Run. induction Run as [s|s actor mid actors out Head Tail IH].
  - split;[reflexivity|split;[reflexivity|intros i Empty;exact Empty]].
- - destruct (SS.step_resources _ _ _ Head) as (_ & _ & Ledger & Drain & _).
+ - destruct (SourceParallelWorkerStopSuffix.step_resources _ _ _ Head) as (_ & _ & Ledger & Drain & _).
    destruct IH as [Ledger' [Drain' NoneLater]].
    split;[exact (eq_trans Ledger' Ledger)|split;[exact (eq_trans Drain' Drain)|]].
    intros i Empty. apply NoneLater. exact (stop_none _ _ _ Head i Empty).
 Qed.
 
 Lemma retain n a log b actor birth pc :
- P.Aligned n a log b -> a actor=Some (R.task birth pc) ->
- exists last,b actor=Some (R.task birth last).
+ SourceParallelWorkerControlProjection.Aligned n a log b -> a actor=Some (SourceParallelWorkerRefinedFoundation.task birth pc) ->
+ exists last,b actor=Some (SourceParallelWorkerRefinedFoundation.task birth last).
 Proof.
  intros Aligned At. specialize (Aligned actor). rewrite At in Aligned.
  destruct (b actor) as [[actual last]|];[|exact (False_rect _ Aligned)].
@@ -120,161 +98,161 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx) (gate jobs sharedId:nat)
  (noMark:bool).
 Local Notation lanes := (seq 0 jobs).
-Local Notation origin := (SD.birth sharedId noMark).
-Local Notation first := (W.Step ds hash base gate jobs sharedId noMark).
-Local Notation claims := (W.Runs ds hash base gate jobs sharedId noMark).
-Local Notation steps := (SP.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
-Local Notation control := (WT.Runs SourceStats.WStats (length ds)).
-Local Notation store := (T.Runs mode fuel pins ds hash parts base gate jobs sharedId).
+Local Notation origin := (SourceParallelWorkerStopDrain.birth sharedId noMark).
+Local Notation first := (SourceParallelWorkerClaimMachine.Step ds hash base gate jobs sharedId noMark).
+Local Notation claims := (SourceParallelWorkerClaimMachine.Runs ds hash base gate jobs sharedId noMark).
+Local Notation steps := (SourceParallelInstallSpawnPrefix.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
+Local Notation control := (SourceSchedulerWorkerTrace.Runs SourceStats.WStats (length ds)).
+Local Notation store := (SourceParallelWorkerTaskStore.Runs mode fuel pins ds hash parts base gate jobs sharedId).
 
-Definition Complete s:=match W.mainPC s with
- |SP.RegisterDrain _ handles=>handles=lanes
+Definition Complete s:=match SourceParallelWorkerClaimMachine.mainPC s with
+ |SourceParallelInstallSpawnPrefix.RegisterDrain _ handles=>handles=lanes
  |_=>True end.
 
 Lemma creation_step s actor out :
- first s actor out -> A.Ordered sharedId noMark s ->
+ first s actor out -> SourceParallelWorkerClaimAllocation.Ordered sharedId noMark s ->
  Complete s /\ Covered s -> Complete out /\ Covered out.
 Proof.
  intro Step. destruct Step;intros Ordered [Size Filled];
    try solve [split;[exact Size|apply update;exact Filled]].
  - split;[exact I|intros i Empty;contradiction].
- - split;[exact I|]. intros i At. cbn [W.mainPC SP.taskList] in At.
-   cbn [W.workers]. destruct (Nat.eq_dec i lane) as [->|Different].
-   + eexists. apply W.put_same.
-   + rewrite W.put_other by congruence. apply Filled. rewrite H.
+ - split;[exact I|]. intros i At. cbn [SourceParallelWorkerClaimMachine.mainPC SourceParallelInstallSpawnPrefix.taskList] in At.
+   cbn [SourceParallelWorkerClaimMachine.workers]. destruct (Nat.eq_dec i lane) as [->|Different].
+   + eexists. apply SourceParallelWorkerClaimMachine.put_same.
+   + rewrite SourceParallelWorkerClaimMachine.put_other by congruence. apply Filled. rewrite H.
      apply in_app_or in At. destruct At as [InOld|[Same|Empty]];
        [exact InOld|congruence|contradiction].
- - unfold A.Ordered in Ordered. rewrite H in Ordered.
+ - unfold SourceParallelWorkerClaimAllocation.Ordered in Ordered. rewrite H in Ordered.
    unfold Covered in Filled. rewrite H in Filled. exact (conj (proj2 Ordered) Filled).
 Qed.
 
 Lemma claimed s actors out :
- claims s actors out -> A.Ordered sharedId noMark s ->
+ claims s actors out -> SourceParallelWorkerClaimAllocation.Ordered sharedId noMark s ->
  Complete s /\ Covered s -> Complete out /\ Covered out.
 Proof.
  intro Run. induction Run as [s|s actor mid actors out Head Tail IH];intros Ordered Before.
  - exact Before.
  - apply IH.
-   + exact (A.ordered_step ds hash base gate jobs sharedId noMark _ _ _ Head Ordered).
+   + exact (SourceParallelWorkerClaimAllocation.ordered_step ds hash base gate jobs sharedId noMark _ _ _ Head Ordered).
    + exact (creation_step _ _ _ Head Ordered Before).
 Qed.
 
 Section Entry.
-Variables (stride:nat) (programs:nat->SourceLiveCommands.Program W.Value)
- (prior:list nat) (old:W.State) (later:list nat) (entry:R.State)
+Variables (stride:nat) (programs:nat->SourceLiveCommands.Program SourceParallelWorkerClaimMachine.Value)
+ (prior:list nat) (old:SourceParallelWorkerClaimMachine.State) (later:list nat) (entry:SourceParallelWorkerRefinedFoundation.State)
  (tStart:nat) (handles:list nat).
-Local Notation start := (W.initial ds hash base gate jobs stride programs).
-Local Notation incoming := (SC.incoming entry tStart handles).
+Local Notation start := (SourceParallelWorkerClaimMachine.initial ds hash base gate jobs stride programs).
+Local Notation incoming := (SourceParallelWorkerStopCaller.incoming entry tStart handles).
 
 Definition Register written :=
  exists writes,
- steps (SP.state (R.common entry) (R.origins entry) (R.drainRef entry) (R.mainPC entry))
-   [SP.DrainStored handles writes;SP.CountersAllocated]
-   (SP.state (SP.countersNew (R.common entry)) (R.origins entry) written
-     (SP.CommitReady tStart handles)) /\
- length writes<=3 /\ Ref.cell written=Some (Dn.drain handles).
+ steps (SourceParallelInstallSpawnPrefix.state (SourceParallelWorkerRefinedFoundation.common entry) (SourceParallelWorkerRefinedFoundation.origins entry) (SourceParallelWorkerRefinedFoundation.drainRef entry) (SourceParallelWorkerRefinedFoundation.mainPC entry))
+   [SourceParallelInstallSpawnPrefix.DrainStored handles writes;SourceParallelInstallSpawnPrefix.CountersAllocated]
+   (SourceParallelInstallSpawnPrefix.state (SourceParallelInstallSpawnPrefix.countersNew (SourceParallelWorkerRefinedFoundation.common entry)) (SourceParallelWorkerRefinedFoundation.origins entry) written
+     (SourceParallelInstallSpawnPrefix.CommitReady tStart handles)) /\
+ length writes<=3 /\ SourceTypedRefProtocol.cell written=Some (SourceParallelTaskReport.drain handles).
 
 Definition History committed cleanup site actors mid log :=
  exists early refined shutdown table ticks reference,
- P.Capture first P.old start prior early old /\
- P.Capture R.Step R.tasks (R.embed old) later refined entry /\
- P.Capture SS.Step SS.tasks
-   (incoming (SS.drainRef mid) committed cleanup site) actors shutdown mid /\
- log=P.plus (P.plus early refined) shutdown /\
- SS.origins mid=R.origins entry /\
- G.Call TR.Drain unit 0 (SS.drainRef mid) ticks reference (Dn.drain handles) /\
+ SourceParallelWorkerControlProjection.Capture first SourceParallelWorkerControlProjection.old start prior early old /\
+ SourceParallelWorkerControlProjection.Capture SourceParallelWorkerRefinedFoundation.Step SourceParallelWorkerRefinedFoundation.tasks (SourceParallelWorkerRefinedFoundation.embed old) later refined entry /\
+ SourceParallelWorkerControlProjection.Capture SourceParallelWorkerStopSuffix.Step SourceParallelWorkerStopSuffix.tasks
+   (incoming (SourceParallelWorkerStopSuffix.drainRef mid) committed cleanup site) actors shutdown mid /\
+ log=SourceParallelWorkerControlProjection.plus (SourceParallelWorkerControlProjection.plus early refined) shutdown /\
+ SourceParallelWorkerStopSuffix.origins mid=SourceParallelWorkerRefinedFoundation.origins entry /\
+ SourceTypedRefGetCall.Call SourceParallelTaskRegistration.Drain unit 0 (SourceParallelWorkerStopSuffix.drainRef mid) ticks reference (SourceParallelTaskReport.drain handles) /\
  length ticks<=3 /\
- store (SS.origins mid) (T.empty (W.common start))
-   (map SD.created handles) (T.state (W.common start) table) /\
- (forall i,~In i handles -> table i=None /\ SS.tasks mid (Datatypes.S i)=None) /\
+ store (SourceParallelWorkerStopSuffix.origins mid) (SourceParallelWorkerTaskStore.empty (SourceParallelWorkerClaimMachine.common start))
+   (map SourceParallelWorkerStopDrain.created handles) (SourceParallelWorkerTaskStore.state (SourceParallelWorkerClaimMachine.common start) table) /\
+ (forall i,~In i handles -> table i=None /\ SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i)=None) /\
  (forall i,In i handles ->
-   table i=Some (SD.initial sharedId noMark i) /\
-   exists pc,SS.tasks mid (Datatypes.S i)=Some (R.task (origin i) pc) /\
-     control (P.initial (origin i)) (log (Datatypes.S i)) (P.control (length ds) pc)).
+   table i=Some (SourceParallelWorkerStopDrain.initial sharedId noMark i) /\
+   exists pc,SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i)=Some (SourceParallelWorkerRefinedFoundation.task (origin i) pc) /\
+     control (SourceParallelWorkerControlProjection.initial (origin i)) (log (Datatypes.S i)) (SourceParallelWorkerControlProjection.control (length ds) pc)).
 
 Theorem registered :
- claims start prior old -> R.Runs (R.embed old) later entry ->
- R.mainPC entry=SP.RegisterDrain tStart handles ->
- handles=lanes /\ R.origins entry=O.ordered sharedId noMark 0 handles /\
+ claims start prior old -> SourceParallelWorkerRefinedFoundation.Runs (SourceParallelWorkerRefinedFoundation.embed old) later entry ->
+ SourceParallelWorkerRefinedFoundation.mainPC entry=SourceParallelInstallSpawnPrefix.RegisterDrain tStart handles ->
+ handles=lanes /\ SourceParallelWorkerRefinedFoundation.origins entry=SourceParallelInstallTaskOrigins.ordered sharedId noMark 0 handles /\
  exists written,Register written /\
  forall committed cleanup site actors mid,
- SC.Frame (R.common entry) committed ->
- SS.Runs (incoming written committed cleanup site) actors mid ->
- SS.drainRef mid=written /\ SS.Valid hash base gate ds jobs mid /\
+ SourceParallelWorkerStopCaller.Frame (SourceParallelWorkerRefinedFoundation.common entry) committed ->
+ SourceParallelWorkerStopSuffix.Runs (incoming written committed cleanup site) actors mid ->
+ SourceParallelWorkerStopSuffix.drainRef mid=written /\ SourceParallelWorkerStopSuffix.Valid hash base gate ds jobs mid /\
  exists log,History committed cleanup site actors mid log.
 Proof.
  intros Prefix Later Phase.
  destruct (refined_frame _ _ _ Later) as (Ledger & Main & NoNew).
- assert (Done:W.mainPC old=SP.RegisterDrain tStart handles)
+ assert (Done:SourceParallelWorkerClaimMachine.mainPC old=SourceParallelInstallSpawnPrefix.RegisterDrain tStart handles)
    by exact (eq_trans (eq_sym Main) Phase).
  destruct (claimed _ _ _ Prefix (conj eq_refl I)
    (conj I ltac:(intros i Empty;contradiction))) as [Size Filled].
  unfold Complete in Size. rewrite Done in Size. change (handles=lanes) in Size.
  unfold Covered in Filled. rewrite Done in Filled.
- destruct (A.reachable_ordered ds hash base gate jobs sharedId noMark
+ destruct (SourceParallelWorkerClaimAllocation.reachable_ordered ds hash base gate jobs sharedId noMark
    stride programs prior old Prefix) as [Ordered _].
  rewrite Done in Ordered.
- assert (Origins:R.origins entry=O.ordered sharedId noMark 0 handles)
+ assert (Origins:SourceParallelWorkerRefinedFoundation.origins entry=SourceParallelInstallTaskOrigins.ordered sharedId noMark 0 handles)
    by exact (eq_trans Ledger Ordered).
  split;[exact Size|split;[exact Origins|]].
- assert (Drain:R.drainRef entry=Ref.initial (E.Return tt)).
- { rewrite (SC.refined_drain _ _ _ Later).
-   exact (SC.claim_drain _ _ _ _ _ _ _ _ _ _ Prefix). }
- destruct (TR.store_read TR.Drain 0 (E.Return tt) (Dn.drain handles) (R.drainRef entry)
-   ltac:(rewrite Drain;apply Ref.initial_good) ltac:(rewrite Drain;left;reflexivity))
+ assert (Drain:SourceParallelWorkerRefinedFoundation.drainRef entry=SourceTypedRefProtocol.initial (SourceParallelTaskEffects.Return tt)).
+ { rewrite (SourceParallelWorkerStopCaller.refined_drain _ _ _ Later).
+   exact (SourceParallelWorkerStopCaller.claim_drain _ _ _ _ _ _ _ _ _ _ Prefix). }
+ destruct (SourceParallelTaskRegistration.store_read SourceParallelTaskRegistration.Drain 0 (SourceParallelTaskEffects.Return tt) (SourceParallelTaskReport.drain handles) (SourceParallelWorkerRefinedFoundation.drainRef entry)
+   ltac:(rewrite Drain;apply SourceTypedRefProtocol.initial_good) ltac:(rewrite Drain;left;reflexivity))
    as (writes & written & previous & ticks & reference & Swap & Cell & Read &
      Good & Full & WriteBound & ReadBound).
  exists written. split.
  - exists writes. split;[|exact (conj WriteBound Cell)].
-   rewrite Phase. eapply SP.more;[eapply SP.register;exact Swap|].
-   eapply SP.more;[apply SP.allocate|constructor].
+   rewrite Phase. eapply SourceParallelInstallSpawnPrefix.more;[eapply SourceParallelInstallSpawnPrefix.register;exact Swap|].
+   eapply SourceParallelInstallSpawnPrefix.more;[apply SourceParallelInstallSpawnPrefix.allocate|constructor].
  - intros committed cleanup site actors mid Frame Stop.
-   pose proof (SI.initialized_entry_fit mode fuel pins ds hash parts base gate jobs sharedId
+   pose proof (SourceParallelWorkerStopSuffixInvariant.initialized_entry_fit mode fuel pins ds hash parts base gate jobs sharedId
      noMark stride programs prior old later entry cleanup site Prefix Later) as Entry.
-   destruct (SC.transport hash base gate ds jobs entry tStart handles written committed
+   destruct (SourceParallelWorkerStopCaller.transport hash base gate ds jobs entry tStart handles written committed
      cleanup site Frame Entry) as [Begin _].
    destruct (stop_frame _ _ _ Stop) as (Final & Kept & NoExtra).
-   change (SS.drainRef mid=written) in Kept.
-   change (SS.origins mid=R.origins entry) in Final.
-   split;[exact Kept|split;[exact (SI.preserved _ _ _ _ _ _ _ _ Stop Begin)|]].
-   destruct (P.old_trace ds hash base gate jobs sharedId noMark _ _ _ Prefix
+   change (SourceParallelWorkerStopSuffix.drainRef mid=written) in Kept.
+   change (SourceParallelWorkerStopSuffix.origins mid=SourceParallelWorkerRefinedFoundation.origins entry) in Final.
+   split;[exact Kept|split;[exact (SourceParallelWorkerStopSuffixInvariant.preserved _ _ _ _ _ _ _ _ Stop Begin)|]].
+   destruct (SourceParallelWorkerControlProjection.old_trace ds hash base gate jobs sharedId noMark _ _ _ Prefix
      ltac:(intro observer;reflexivity)) as (early & Spawn & Earlier).
-   destruct (P.refined_trace (length ds) _ _ _ Later) as (refined & Worker & During).
-   destruct (P.stop_trace (length ds) _ _ _ Stop) as (shutdown & Suffix & Last).
-   pose proof (P.chain (length ds) (P.old old) (R.tasks entry) (SS.tasks mid)
+   destruct (SourceParallelWorkerControlProjection.refined_trace (length ds) _ _ _ Later) as (refined & Worker & During).
+   destruct (SourceParallelWorkerControlProjection.stop_trace (length ds) _ _ _ Stop) as (shutdown & Suffix & Last).
+   pose proof (SourceParallelWorkerControlProjection.chain (length ds) (SourceParallelWorkerControlProjection.old old) (SourceParallelWorkerRefinedFoundation.tasks entry) (SourceParallelWorkerStopSuffix.tasks mid)
      _ _ During Last) as Keep.
-   pose proof (P.chain (length ds) (P.old start) (R.tasks entry) (SS.tasks mid) _ _
-     (P.chain (length ds) (P.old start) (P.old old) (R.tasks entry) _ _ Earlier During)
+   pose proof (SourceParallelWorkerControlProjection.chain (length ds) (SourceParallelWorkerControlProjection.old start) (SourceParallelWorkerRefinedFoundation.tasks entry) (SourceParallelWorkerStopSuffix.tasks mid) _ _
+     (SourceParallelWorkerControlProjection.chain (length ds) (SourceParallelWorkerControlProjection.old start) (SourceParallelWorkerControlProjection.old old) (SourceParallelWorkerRefinedFoundation.tasks entry) _ _ Earlier During)
      Last) as All.
    assert (Unique:NoDup handles) by (rewrite Size;apply seq_NoDup).
-   assert (Member:forall i,In i handles -> In (origin i) (SS.origins mid)).
-   { rewrite Final,Origins,Size,SD.ordered_seq. intros i At. apply in_map. exact At. }
-   destruct (SD.allocate mode fuel pins ds hash parts base gate jobs sharedId noMark
-     (SS.origins mid) (W.common start) handles Unique Member (fun _=>None)
+   assert (Member:forall i,In i handles -> In (origin i) (SourceParallelWorkerStopSuffix.origins mid)).
+   { rewrite Final,Origins,Size,SourceParallelWorkerStopDrain.ordered_seq. intros i At. apply in_map. exact At. }
+   destruct (SourceParallelWorkerStopDrain.allocate mode fuel pins ds hash parts base gate jobs sharedId noMark
+     (SourceParallelWorkerStopSuffix.origins mid) (SourceParallelWorkerClaimMachine.common start) handles Unique Member (fun _=>None)
      (fun _ _=>eq_refl)) as (table & Create & Has & Absent).
-   pose proof (A.reachable_origin ds hash base gate jobs sharedId noMark
+   pose proof (SourceParallelWorkerClaimAllocation.reachable_origin ds hash base gate jobs sharedId noMark
      stride programs prior old) as Owned.
-   exists (P.plus (P.plus early refined) shutdown).
+   exists (SourceParallelWorkerControlProjection.plus (SourceParallelWorkerControlProjection.plus early refined) shutdown).
    exists early,refined,shutdown,table,ticks,reference.
    split;[exact Spawn|split;[exact Worker|split;[rewrite Kept;exact Suffix|]]].
    split;[reflexivity|split;[exact Final|split;[rewrite Kept;exact Read|]]].
    split;[exact ReadBound|split;[exact Create|split]].
    + intros i Outside. split;[apply Absent;exact Outside|].
      apply NoExtra. apply NoNew.
-     change (option_map R.embedded_task (W.workers old (Datatypes.S i))=None).
-     destruct (W.workers old (Datatypes.S i)) as [task|] eqn:At;[|reflexivity].
+     change (option_map SourceParallelWorkerRefinedFoundation.embedded_task (SourceParallelWorkerClaimMachine.workers old (Datatypes.S i))=None).
+     destruct (SourceParallelWorkerClaimMachine.workers old (Datatypes.S i)) as [task|] eqn:At;[|reflexivity].
      destruct (Owned _ _ Prefix At) as (lane & Actor & Birth & Recorded).
      injection Actor as Equal. subst lane. rewrite Birth,Ordered in Recorded.
      exfalso. apply Outside.
-     pose proof (in_map O.handle _ _ Recorded) as Present.
-     change (In i (O.handles (O.ordered sharedId noMark 0 handles))) in Present.
-     rewrite O.ordered_handles in Present. exact Present.
+     pose proof (in_map SourceParallelInstallTaskOrigins.handle _ _ Recorded) as Present.
+     change (In i (SourceParallelInstallTaskOrigins.handles (SourceParallelInstallTaskOrigins.ordered sharedId noMark 0 handles))) in Present.
+     rewrite SourceParallelInstallTaskOrigins.ordered_handles in Present. exact Present.
    + intros i Inside. split;[exact (Has i Inside)|].
      destruct (Filled i Inside) as [[birth pc] At].
      destruct (Owned _ _ Prefix At) as (lane & Actor & Birth & _).
      injection Actor as Equal. subst lane. change (birth=origin i) in Birth. subst birth.
-     destruct (retain _ _ _ _ (Datatypes.S i) (origin i) (R.Legacy pc) Keep
-       (R.embedded_task_at old _ _ At))
+     destruct (retain _ _ _ _ (Datatypes.S i) (origin i) (SourceParallelWorkerRefinedFoundation.Legacy pc) Keep
+       (SourceParallelWorkerRefinedFoundation.embedded_task_at old _ _ At))
        as [last Task].
      exists last. split;[exact Task|].
      specialize (All (Datatypes.S i)). rewrite Task in All. exact All.
@@ -285,32 +263,32 @@ End Entry.
     A worker that has returned never performs a second stop read. *)
 Record Position:=position{
  needsRead:bool; timing:SourceStats.WStats; low:nat; high:nat}.
-Definition returned p:=T.Returning (timing p) (low p) (high p).
-Definition resume p:=if needsRead p then T.Loop (timing p) None (low p) (high p)
+Definition returned p:=SourceParallelWorkerTaskStore.Returning (timing p) (low p) (high p).
+Definition resume p:=if needsRead p then SourceParallelWorkerTaskStore.Loop (timing p) None (low p) (high p)
  else returned p.
-Definition boundary p:=R.Legacy (if needsRead p
- then W.Loop (timing p) None (low p) (high p)
- else W.Returning (timing p) (low p) (high p)).
-Definition finish p:=if needsRead p then WS.events None SD.search else [].
+Definition boundary p:=SourceParallelWorkerRefinedFoundation.Legacy (if needsRead p
+ then SourceParallelWorkerClaimMachine.Loop (timing p) None (low p) (high p)
+ else SourceParallelWorkerClaimMachine.Returning (timing p) (low p) (high p)).
+Definition finish p:=if needsRead p then SourceParallelReadWorkerSelection.events None SourceParallelWorkerStopDrain.search else [].
 
 Lemma finish_control p :
- control (P.control (length ds) (boundary p)) (finish p) (T.control (returned p)).
+ control (SourceParallelWorkerControlProjection.control (length ds) (boundary p)) (finish p) (SourceParallelWorkerTaskStore.control (returned p)).
 Proof.
  destruct p as [[|] stats lo hi].
- - unfold finish. cbn [needsRead WS.events SD.search map].
-   eapply WT.more;[reflexivity|]. eapply WT.more;[reflexivity|constructor].
- - apply WT.done.
+ - unfold finish. cbn [needsRead SourceParallelReadWorkerSelection.events SourceParallelWorkerStopDrain.search map].
+   eapply SourceSchedulerWorkerTrace.more;[reflexivity|]. eapply SourceSchedulerWorkerTrace.more;[reflexivity|constructor].
+ - apply SourceSchedulerWorkerTrace.done.
 Qed.
 
 Lemma return_round i stats lo hi before after :
- SourceParallelRuntimeControlledStopRead.Call T.Value (Datatypes.S i) before after true ->
- T.Round mode fuel pins ds hash parts base gate jobs (Datatypes.S i) i noMark
-   (T.Loop stats None lo hi) before (WS.events None SD.search)
-   (T.Returning stats lo hi) after.
+ SourceParallelRuntimeControlledStopRead.Call SourceParallelWorkerTaskStore.Value (Datatypes.S i) before after true ->
+ SourceParallelWorkerTaskStore.Round mode fuel pins ds hash parts base gate jobs (Datatypes.S i) i noMark
+   (SourceParallelWorkerTaskStore.Loop stats None lo hi) before (SourceParallelReadWorkerSelection.events None SourceParallelWorkerStopDrain.search)
+   (SourceParallelWorkerTaskStore.Returning stats lo hi) after.
 Proof.
- intro Read. eapply T.returning with (search:=SD.search). apply WS.searched.
+ intro Read. eapply SourceParallelWorkerTaskStore.returning with (search:=SourceParallelWorkerStopDrain.search). apply SourceParallelReadWorkerSelection.searched.
  eapply SourceParallelReadNextReadyProgram.more with
-   (first:=SD.search) (last:=[]) (next:=after) (middle:=NC.mkState lo hi (NC.Returned None)).
+   (first:=SourceParallelWorkerStopDrain.search) (last:=[]) (next:=after) (middle:=SourceSchedulerNextReadyControl.mkState lo hi (SourceSchedulerNextReadyControl.Returned None)).
  - apply SourceParallelReadNextReadyProgram.cursor.
    apply SourceParallelRuntimeNextReadyCursor.finished.
    exists after,true. split;[exact Read|split;[reflexivity|split;reflexivity]].
@@ -318,10 +296,10 @@ Proof.
 Qed.
 
 Lemma no_holder raw :
- Ref.Good true raw -> (forall actor,G.Available bool unit actor raw) ->
- Ref.cell raw=Some true.
+ SourceTypedRefProtocol.Good true raw -> (forall actor,SourceTypedRefGetCall.Available bool unit actor raw) ->
+ SourceTypedRefProtocol.cell raw=Some true.
 Proof.
- intros Good Available. unfold Ref.Good in Good. destruct (Ref.cell raw) as [v|].
+ intros Good Available. unfold SourceTypedRefProtocol.Good in Good. destruct (SourceTypedRefProtocol.cell raw) as [v|].
  - rewrite (proj1 Good). reflexivity.
  - destruct Good as (actor & Held & _).
    destruct (Available actor) as [Idle|[answer Back]];
@@ -329,109 +307,109 @@ Proof.
 Qed.
 
 Lemma ready mid out :
- SS.Valid hash base gate ds jobs mid -> CL.Cleanup mid out ->
- (forall i,S.busy (SS.tasks mid) (Datatypes.S i)=false) ->
- SD.Ready out.
+ SourceParallelWorkerStopSuffix.Valid hash base gate ds jobs mid -> SourceParallelWorkerStopCleanup.Cleanup mid out ->
+ (forall i,SourceParallelRefinedStopInvariant.busy (SourceParallelWorkerStopSuffix.tasks mid) (Datatypes.S i)=false) ->
+ SourceParallelWorkerStopDrain.Ready out.
 Proof.
  intros Valid [Next Walk] Free.
- pose proof (SI.old_stop_projection hash base gate ds jobs mid Valid
+ pose proof (SourceParallelWorkerStopSuffixInvariant.old_stop_projection hash base gate ds jobs mid Valid
    ltac:(rewrite Next;discriminate)) as Invariant.
- assert (Available:forall actor,G.Available bool unit actor (SS.ref mid)).
+ assert (Available:forall actor,SourceTypedRefGetCall.Available bool unit actor (SourceParallelWorkerStopSuffix.ref mid)).
  { intros [|i].
-   - exact (SI.stop_available mid (proj1 (proj2 (proj2 Valid)))
+   - exact (SourceParallelWorkerStopSuffixInvariant.stop_available mid (proj1 (proj2 (proj2 Valid)))
        ltac:(rewrite Next;discriminate)).
    - specialize (Invariant (Datatypes.S i)).
-     change (S.Required (S.busy (SS.tasks mid) (Datatypes.S i))
-       (SS.ref mid) (Datatypes.S i)) in Invariant.
+     change (SourceParallelRefinedStopInvariant.Required (SourceParallelRefinedStopInvariant.busy (SourceParallelWorkerStopSuffix.tasks mid) (Datatypes.S i))
+       (SourceParallelWorkerStopSuffix.ref mid) (Datatypes.S i)) in Invariant.
      rewrite Free in Invariant. exact Invariant. }
- pose proof (SI.stop_written mid (proj2 (proj2 (proj2 Valid)))
+ pose proof (SourceParallelWorkerStopSuffixInvariant.stop_written mid (proj2 (proj2 (proj2 Valid)))
    ltac:(rewrite Next;discriminate) ltac:(rewrite Next;discriminate)) as Good.
- assert (Full:SD.Ready (SS.common mid))
+ assert (Full:SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerStopSuffix.common mid))
    by exact (conj Good (conj (no_holder _ Good Available) Available)).
- destruct (SS.resolveAll mid).
+ destruct (SourceParallelWorkerStopSuffix.resolveAll mid).
  - destruct Walk as [Stopped Actual].
-   rewrite (SourceParallelRuntimeCleanupTrace.frame W.Value _ _
-     (SourceParallelRuntimeCleanupWalk.actual W.Value 0 _ _ Stopped Actual)).
+   rewrite (SourceParallelRuntimeCleanupTrace.frame SourceParallelWorkerClaimMachine.Value _ _
+     (SourceParallelRuntimeCleanupWalk.actual SourceParallelWorkerClaimMachine.Value 0 _ _ Stopped Actual)).
    exact Full.
  - rewrite Walk. exact Full.
 Qed.
 
 Section Wait.
 Variable points:nat->Position.
-Definition working i:=T.Working (origin i) (Datatypes.S i) (resume (points i)).
-Definition reply i:E.Reply:=inr (timing (points i)).
-Definition waited i:=E.Waited i (reply i).
-Definition resumed mid : T.Table:=fun i=>
- match SS.tasks mid (Datatypes.S i) with
- |Some task=>Some (T.Working (R.origin task) (Datatypes.S i) (resume (points i)))
+Definition working i:=SourceParallelWorkerTaskStore.Working (origin i) (Datatypes.S i) (resume (points i)).
+Definition reply i:SourceParallelTaskEffects.Reply:=inr (timing (points i)).
+Definition waited i:=SourceParallelTaskEffects.Waited i (reply i).
+Definition resumed mid : SourceParallelWorkerTaskStore.Table:=fun i=>
+ match SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i) with
+ |Some task=>Some (SourceParallelWorkerTaskStore.Working (SourceParallelWorkerRefinedFoundation.origin task) (Datatypes.S i) (resume (points i)))
  |None=>None end.
 
 Local Notation effects := (fun ledger=>
- @TE.Runs mode fuel pins ds hash parts base gate jobs sharedId ledger 0 unit).
-Local Notation step := (T.Step mode fuel pins ds hash parts base gate jobs sharedId).
+ @SourceParallelStoredTaskEffects.Runs mode fuel pins ds hash parts base gate jobs sharedId ledger 0 unit).
+Local Notation step := (SourceParallelWorkerTaskStore.Step mode fuel pins ds hash parts base gate jobs sharedId).
 
 (** Only a Loop PC needs the returning round. In either case the caller
     gets the same publication continuation and a frame for other lanes. *)
 Lemma return_one ledger before i :
- SD.Ready (T.runtime before) -> T.tasks before i=Some (working i) ->
+ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime before) -> SourceParallelWorkerTaskStore.tasks before i=Some (working i) ->
  exists next,
- SD.Ready (T.runtime next) /\ SD.Frame (T.runtime before) (T.runtime next) /\
- T.tasks next i=Some (T.Working (origin i) (Datatypes.S i) (returned (points i))) /\
- (forall j,j<>i->T.tasks next j=T.tasks before j) /\
+ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime next) /\ SourceParallelWorkerStopDrain.Frame (SourceParallelWorkerTaskStore.runtime before) (SourceParallelWorkerTaskStore.runtime next) /\
+ SourceParallelWorkerTaskStore.tasks next i=Some (SourceParallelWorkerTaskStore.Working (origin i) (Datatypes.S i) (returned (points i))) /\
+ (forall j,j<>i->SourceParallelWorkerTaskStore.tasks next j=SourceParallelWorkerTaskStore.tasks before j) /\
  (forall program trace after,effects ledger program next trace after tt ->
    effects ledger program before trace after tt).
 Proof.
  intros Ready At. unfold working,resume in At.
  destruct (needsRead (points i)).
- - destruct (SD.stopped_read (T.runtime before) (Datatypes.S i) Ready) as (runtime & Read & Good & Frame).
-   set (next:=T.updated before i
-     (T.Working (origin i) (Datatypes.S i) (returned (points i))) runtime).
-   assert (Advance:step ledger before (T.Advanced i (WS.events None SD.search)) next).
-   { unfold next,returned. eapply T.advance.
+ - destruct (SourceParallelWorkerStopDrain.stopped_read (SourceParallelWorkerTaskStore.runtime before) (Datatypes.S i) Ready) as (runtime & Read & Good & Frame).
+   set (next:=SourceParallelWorkerTaskStore.updated before i
+     (SourceParallelWorkerTaskStore.Working (origin i) (Datatypes.S i) (returned (points i))) runtime).
+   assert (Advance:step ledger before (SourceParallelWorkerTaskStore.Advanced i (SourceParallelReadWorkerSelection.events None SourceParallelWorkerStopDrain.search)) next).
+   { unfold next,returned. eapply SourceParallelWorkerTaskStore.advance.
      - exact At.
      - exact (return_round i (timing (points i)) (low (points i)) (high (points i)) _ _ Read). }
    exists next. split;[exact Good|split;[exact Frame|]].
-   split;[unfold next;cbn [T.updated T.tasks];apply T.put_same|split].
-   + intros j Different. unfold next. cbn [T.updated T.tasks]. apply T.put_other. exact Different.
-   + intros program trace after Run. eapply TE.progress;[exact Advance|exact Run].
+   split;[unfold next;cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks];apply SourceParallelWorkerTaskStore.put_same|split].
+   + intros j Different. unfold next. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. apply SourceParallelWorkerTaskStore.put_other. exact Different.
+   + intros program trace after Run. eapply SourceParallelStoredTaskEffects.progress;[exact Advance|exact Run].
  - exists before. split;[exact Ready|split;[repeat split;reflexivity|]].
    split;[exact At|split;[intros;reflexivity|intros;assumption]].
 Qed.
 
 Lemma wait ledger handles : NoDup handles -> forall before,
- SD.Ready (T.runtime before) ->
- (forall i,In i handles -> T.tasks before i=Some (working i)) ->
+ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime before) ->
+ (forall i,In i handles -> SourceParallelWorkerTaskStore.tasks before i=Some (working i)) ->
  exists after,
- effects ledger (Dn.drain handles) before (map waited handles) after tt /\
- SD.Ready (T.runtime after) /\ SD.Frame (T.runtime before) (T.runtime after) /\
- forall i,In i handles -> T.tasks after i=Some (T.Completed (origin i) (reply i)).
+ effects ledger (SourceParallelTaskReport.drain handles) before (map waited handles) after tt /\
+ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime after) /\ SourceParallelWorkerStopDrain.Frame (SourceParallelWorkerTaskStore.runtime before) (SourceParallelWorkerTaskStore.runtime after) /\
+ forall i,In i handles -> SourceParallelWorkerTaskStore.tasks after i=Some (SourceParallelWorkerTaskStore.Completed (origin i) (reply i)).
 Proof.
  intro Unique. induction Unique as [|h rest Fresh Unique IH];intros before Ready Has.
  - exists before. split;[constructor|split;[exact Ready|]].
    split;[repeat split;reflexivity|intros i Empty;contradiction].
  - destruct (return_one ledger before h Ready (Has h (or_introl eq_refl)))
      as (next & Valid & Frame & Returned & Other & Progress).
-   set (cell:=T.Completed (origin h) (reply h)).
-   set (published:=T.updated next h cell (T.runtime next)).
-   assert (Publish:step ledger next (T.Published h (timing (points h))) published).
-   { unfold published,cell,reply. eapply T.publish. exact Returned. }
-   assert (Completed:T.tasks published h=Some cell).
-   { unfold published. cbn [T.updated T.tasks]. apply T.put_same. }
-   assert (Still:forall i,In i rest -> T.tasks published i=Some (working i)).
+   set (cell:=SourceParallelWorkerTaskStore.Completed (origin h) (reply h)).
+   set (published:=SourceParallelWorkerTaskStore.updated next h cell (SourceParallelWorkerTaskStore.runtime next)).
+   assert (Publish:step ledger next (SourceParallelWorkerTaskStore.Published h (timing (points h))) published).
+   { unfold published,cell,reply. eapply SourceParallelWorkerTaskStore.publish. exact Returned. }
+   assert (Completed:SourceParallelWorkerTaskStore.tasks published h=Some cell).
+   { unfold published. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. apply SourceParallelWorkerTaskStore.put_same. }
+   assert (Still:forall i,In i rest -> SourceParallelWorkerTaskStore.tasks published i=Some (working i)).
    { intros i At. assert (Different:i<>h) by (intro Same;subst i;contradiction).
-     unfold published. cbn [T.updated T.tasks]. rewrite T.put_other,Other by exact Different.
+     unfold published. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. rewrite SourceParallelWorkerTaskStore.put_other,Other by exact Different.
      exact (Has _ (or_intror At)). }
    destruct (IH published Valid Still) as (after & Tail & Final & Last & Replies).
    exists after. split.
-   + apply Progress. eapply TE.progress;[exact Publish|].
-     cbn [Dn.drain map waited]. eapply TE.wait_stored;[exact Completed|exact Tail].
+   + apply Progress. eapply SourceParallelStoredTaskEffects.progress;[exact Publish|].
+     cbn [SourceParallelTaskReport.drain map waited]. eapply SourceParallelStoredTaskEffects.wait_stored;[exact Completed|exact Tail].
    + split;[exact Final|split].
      * destruct Frame as (C1 & L1 & S1 & N1).
        destruct Last as (C2 & L2 & S2 & N2).
        exact (conj (eq_trans C2 C1) (conj (eq_trans L2 L1)
          (conj (eq_trans S2 S1) (eq_trans N2 N1)))).
      * intros i [Same|At];[subst i|exact (Replies i At)].
-       eapply TE.completed;[exact Tail|exact Completed].
+       eapply SourceParallelStoredTaskEffects.completed;[exact Tail|exact Completed].
 Qed.
 
 (** The wait reads the closure on this shutdown trajectory, and each
@@ -441,48 +419,48 @@ Theorem drain stride programs prior old later entry tStart handles committed cle
  handles=lanes ->
  History stride programs prior old later entry tStart handles
    committed cleanup site actors mid log ->
- SS.Valid hash base gate ds jobs mid -> CL.Cleanup mid out ->
+ SourceParallelWorkerStopSuffix.Valid hash base gate ds jobs mid -> SourceParallelWorkerStopCleanup.Cleanup mid out ->
  (forall i,In i handles -> exists birth,
-   SS.tasks mid (Datatypes.S i)=Some (R.task birth (boundary (points i)))) ->
+   SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i)=Some (SourceParallelWorkerRefinedFoundation.task birth (boundary (points i)))) ->
  exists ticks reference after,
- G.Call TR.Drain unit 0 (SS.drainRef mid) ticks reference (Dn.drain handles) /\
+ SourceTypedRefGetCall.Call SourceParallelTaskRegistration.Drain unit 0 (SourceParallelWorkerStopSuffix.drainRef mid) ticks reference (SourceParallelTaskReport.drain handles) /\
  length ticks<=3 /\
- effects (SS.origins mid) (Dn.drain handles) (T.state out (resumed mid))
+ effects (SourceParallelWorkerStopSuffix.origins mid) (SourceParallelTaskReport.drain handles) (SourceParallelWorkerTaskStore.state out (resumed mid))
    (map waited handles) after tt /\
- SD.Ready (T.runtime after) /\ SD.Frame out (T.runtime after) /\
+ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime after) /\ SourceParallelWorkerStopDrain.Frame out (SourceParallelWorkerTaskStore.runtime after) /\
  forall i,In i handles ->
-   SS.tasks mid (Datatypes.S i)=Some (R.task (origin i) (boundary (points i))) /\
-   control (P.initial (origin i)) (log (Datatypes.S i)++finish (points i))
-     (T.control (returned (points i))) /\
-   T.tasks after i=Some (T.Completed (origin i) (reply i)).
+   SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i)=Some (SourceParallelWorkerRefinedFoundation.task (origin i) (boundary (points i))) /\
+   control (SourceParallelWorkerControlProjection.initial (origin i)) (log (Datatypes.S i)++finish (points i))
+     (SourceParallelWorkerTaskStore.control (returned (points i))) /\
+   SourceParallelWorkerTaskStore.tasks after i=Some (SourceParallelWorkerTaskStore.Completed (origin i) (reply i)).
 Proof.
  intros Size HistoryNow Valid Walk Positions.
  destruct HistoryNow as (early & refined & shutdown & table & ticks & reference &
    _ & _ & _ & _ & _ & Read & Bound & _ & Absent & Present).
  assert (Fit:forall i,In i handles ->
-   SS.tasks mid (Datatypes.S i)=Some (R.task (origin i) (boundary (points i))) /\
-   control (P.initial (origin i)) (log (Datatypes.S i))
-     (P.control (length ds) (boundary (points i)))).
+   SourceParallelWorkerStopSuffix.tasks mid (Datatypes.S i)=Some (SourceParallelWorkerRefinedFoundation.task (origin i) (boundary (points i))) /\
+   control (SourceParallelWorkerControlProjection.initial (origin i)) (log (Datatypes.S i))
+     (SourceParallelWorkerControlProjection.control (length ds) (boundary (points i)))).
  { intros i At. destruct (Positions i At) as [birth Task].
    destruct (Present i At) as (_ & pc & Actual & Path).
    assert (Equal:pc=boundary (points i)) by congruence.
    subst pc. exact (conj Actual Path). }
- assert (Free:forall i,S.busy (SS.tasks mid) (Datatypes.S i)=false).
- { intro i. unfold S.busy. destruct (in_dec Nat.eq_dec i handles) as [Inside|Outside].
+ assert (Free:forall i,SourceParallelRefinedStopInvariant.busy (SourceParallelWorkerStopSuffix.tasks mid) (Datatypes.S i)=false).
+ { intro i. unfold SourceParallelRefinedStopInvariant.busy. destruct (in_dec Nat.eq_dec i handles) as [Inside|Outside].
    - rewrite (proj1 (Fit i Inside)). unfold boundary. destruct (needsRead (points i));reflexivity.
    - rewrite (proj2 (Absent i Outside)). reflexivity. }
  assert (Has:forall i,In i handles ->
-   T.tasks (T.state out (resumed mid)) i=Some (working i)).
- { intros i At. cbn [T.tasks]. unfold resumed. rewrite (proj1 (Fit i At)). reflexivity. }
+   SourceParallelWorkerTaskStore.tasks (SourceParallelWorkerTaskStore.state out (resumed mid)) i=Some (working i)).
+ { intros i At. cbn [SourceParallelWorkerTaskStore.tasks]. unfold resumed. rewrite (proj1 (Fit i At)). reflexivity. }
  assert (Unique:NoDup handles) by (rewrite Size;apply seq_NoDup).
- destruct (wait (SS.origins mid) handles Unique (T.state out (resumed mid))
+ destruct (wait (SourceParallelWorkerStopSuffix.origins mid) handles Unique (SourceParallelWorkerTaskStore.state out (resumed mid))
    (ready _ _ Valid Walk Free) Has) as (after & Drain & Ready & Frame & Completed).
  exists ticks,reference,after.
  split;[exact Read|split;[exact Bound|split;[exact Drain|]]].
  split;[exact Ready|split;[exact Frame|]].
  intros i At. destruct (Fit i At) as [Task Path].
  split;[exact Task|split;[|exact (Completed i At)]].
- eapply WT.append;[exact Path|apply finish_control].
+ eapply SourceSchedulerWorkerTrace.append;[exact Path|apply finish_control].
 Qed.
 End Wait.
 End Program.

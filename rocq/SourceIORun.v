@@ -7,7 +7,6 @@ From ConLeche Require Import SourceProcessEffects SourceProcessTraceFacts Source
 Import ListNotations SourceIOEffects SourceIOTraceFacts SourceIOControl.
 Unset Implicit Arguments.
 Module SourceIORun.
-Module P:=SourceProcessEffects.
 Definition internal error:=embed(SourceProcessRun.internal error).
 Definition run(body:Program nat):=bind(embed SourceProcessRun.setup)
  (fun ready=>if ready then catch body internal else Return 3).

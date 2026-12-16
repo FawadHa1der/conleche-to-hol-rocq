@@ -327,7 +327,9 @@ joins the shutdown history to controlled installations that return
 no retained key, then waits on stored handles. Use all 1,789 modules
 together. The [first build](evidence/main-stop-install-drain-v1/diagnostics.json)
 verified 1,739 reused compiles and added 15 before the next module
-reached the 12 GiB RSS limit. General progress, native identity,
+reached the 12 GiB RSS limit. The [retry](evidence/main-stop-install-drain-v2/README.md)
+expands 274 aliases in pending files and checks two origins for reuse.
+General progress, native identity,
 completion of the build and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)

@@ -30,32 +30,6 @@ Import ListNotations SourceIOEffects.
 Unset Implicit Arguments.
 Module SourceParallelSelectedDrain.
 Import SourceParallelRefinedNotificationTransport SourceParallelWorkerStopCleanup.
-Module Race:=SourceParallelSelectedStopped.
-Module Resume:=SourceParallelSelectedResolve.
-Module Timed:=SourceParallelSelectedTiming.
-Module Release:=SourceParallelSelectedRelease.
-Module Prefix:=SourceParallelSelectedPrefix.
-Module SP:=SourceParallelInstallSpawnPrefix.
-Module SC:=SourceParallelWorkerStopCaller.
-Module SR:=SourceParallelWorkerStopReachable.
-Module SD:=SourceParallelWorkerStopDrain.
-Module ST:=SourceParallelWorkerStopStored.
-Module T:=SourceParallelWorkerTaskStore.
-Module E:=SourceParallelTaskEffects.
-Module TE:=SourceParallelStoredTaskEffects.
-Module Dn:=SourceParallelTaskReport.
-Module MS:=SourceParallelMainStoredDrain.
-Module RO:=SourceTypedRefReadOnlyValue.
-Module WC:=SourceSchedulerWorkerControl.
-Module WS:=SourceParallelReadWorkerSelection.
-Module NC:=SourceSchedulerNextReadyControl.
-Module StopRead:=SourceParallelRuntimeControlledStopRead.
-Module Timing:=SourceParallelRuntimeControlledTiming.
-Module Controlled:=SourceParallelRuntimeControlledLive.
-Module PM:=SourceProcessMain.
-Module PE:=SourceProcessEffects.
-Module Finish:=SourceParallelWorkerStopFinish.
-Module IM:=SourceIOMain.
 Local Notation caller := (C.caller W.Value).
 Local Notation stop := (C.stop W.Value).
 Local Notation handles := ([0;1]).
@@ -64,13 +38,13 @@ Local Notation stats := SourceStats.WStats.
 Definition next timing actor task :=
  match R.taskPC task with
  |R.Legacy (W.InstallBoundary _ _ low high _)=>
-   Some (T.Working (R.origin task) actor (T.Loop timing None low high))
+   Some (SourceParallelWorkerTaskStore.Working (R.origin task) actor (SourceParallelWorkerTaskStore.Loop timing None low high))
  |R.Legacy (W.Returning value low high)=>
-   Some (T.Working (R.origin task) actor (T.Returning value low high))
+   Some (SourceParallelWorkerTaskStore.Working (R.origin task) actor (SourceParallelWorkerTaskStore.Returning value low high))
  |_=>None
  end.
 
-Definition resumed mid timing : T.Table := fun i=>
+Definition resumed mid timing : SourceParallelWorkerTaskStore.Table := fun i=>
  if Nat.ltb i 2 then
    match SS.tasks mid (Datatypes.S i) with
    |Some task=>next timing (Datatypes.S i) task
@@ -79,7 +53,7 @@ Definition resumed mid timing : T.Table := fun i=>
  else None.
 
 Definition observed timing :=
- [E.Waited 0 (inr timing); E.Waited 1 (inr SourceStats.empty)].
+ [SourceParallelTaskEffects.Waited 0 (inr timing); SourceParallelTaskEffects.Waited 1 (inr SourceStats.empty)].
 
 Definition Ready runtime :=
  P.Good true (stop runtime) /\ P.cell (stop runtime)=Some true /\
@@ -87,7 +61,7 @@ Definition Ready runtime :=
 
 Lemma final_read runtime :
  Ready runtime -> exists out,
- StopRead.Call W.Value 1 runtime out true /\ Ready out /\ SD.Frame runtime out.
+ SourceParallelRuntimeControlledStopRead.Call W.Value 1 runtime out true /\ Ready out /\ SourceParallelWorkerStopDrain.Frame runtime out.
 Proof.
  intros (Good & Full & Available).
  destruct (SourceTypedRefOccupiedGet.complete bool unit 1 (stop runtime)
@@ -102,15 +76,15 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (d:Declaration) (hash:Name->nat) (parts:nat)
  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx) (gate sharedId:nat).
 Local Notation ds := (d::[]).
-Local Notation initial := (fun k=>C.initial W.Value ds hash base gate 2 (Datatypes.S k) SR.idle_programs).
-Local Notation origin := (SD.birth sharedId true).
-Local Notation timed := (Timing.Executed mode fuel pins ds hash parts base gate 2 1 0 0).
+Local Notation initial := (fun k=>C.initial W.Value ds hash base gate 2 (Datatypes.S k) SourceParallelWorkerStopReachable.idle_programs).
+Local Notation origin := (SourceParallelWorkerStopDrain.birth sharedId true).
+Local Notation timed := (SourceParallelRuntimeControlledTiming.Executed mode fuel pins ds hash parts base gate 2 1 0 0).
 Local Notation trace := (SourceParallelRuntimeMachine.Trace W.Value mode fuel pins ds hash parts base gate 2).
-Local Notation packet := (Resume.packet d hash parts).
-Local Notation runs := (TE.Runs mode fuel pins ds hash parts base gate 2 sharedId).
-Local Notation step := (T.Step mode fuel pins ds hash parts base gate 2 sharedId).
+Local Notation packet := (SourceParallelSelectedResolve.packet d hash parts).
+Local Notation runs := (SourceParallelStoredTaskEffects.Runs mode fuel pins ds hash parts base gate 2 sharedId).
+Local Notation step := (SourceParallelWorkerTaskStore.Step mode fuel pins ds hash parts base gate 2 sharedId).
 Local Notation site := (SS.ExceptionalStop).
-Local Notation installed := (Race.installing (origin 0)).
+Local Notation installed := (SourceParallelSelectedStopped.installing (origin 0)).
 Local Notation returned := (R.task (origin 1) (R.Legacy (W.Returning SourceStats.empty 2 1))).
 
 Lemma preserves_stop before after result timing :
@@ -118,34 +92,34 @@ Lemma preserves_stop before after result timing :
  stop after=stop before.
 Proof.
  intros (ts & te & begun & middle & Start & Begin & [Body Frame] & EndClock & Idle & Added).
- rewrite (Controlled.frame 1 _ _ _ _ Idle).
+ rewrite (SourceParallelRuntimeControlledLive.frame 1 _ _ _ _ Idle).
  change (stop middle=stop before). rewrite Frame.
- change (stop begun=stop before). rewrite (Controlled.frame 1 _ _ _ _ Begin). reflexivity.
+ change (stop begun=stop before). rewrite (SourceParallelRuntimeControlledLive.frame 1 _ _ _ _ Begin). reflexivity.
 Qed.
 
 Definition External tStart k total times ms ns flush error entry mid :=
- let start:=SP.countersNew (R.common entry) in
+ let start:=SourceParallelInstallSpawnPrefix.countersNew (R.common entry) in
  let t0:=SourceParallelPostCommitIO.t0 times in
  let program:=SourcePromiseReportedProgram.run mode fuel pins (SourcePublishedCommit.counters ds hash parts) ds in
  exists old failed text actors,
  W.Runs ds hash base gate 2 sharedId true
-   (W.initial ds hash base gate 2 (Datatypes.S k) SR.idle_programs)
+   (W.initial ds hash base gate 2 (Datatypes.S k) SourceParallelWorkerStopReachable.idle_programs)
    SourceParallelSelectedClaim.schedule old /\
- W.mainPC old=SP.RegisterDrain tStart handles /\
+ W.mainPC old=SourceParallelInstallSpawnPrefix.RegisterDrain tStart handles /\
  R.Runs (R.embed old) [2;2;2] entry /\
  R.tasks entry 1=Some installed /\
- SS.Runs (SC.incoming entry tStart handles (SS.drainRef mid) failed true site) actors mid /\
+ SS.Runs (SourceParallelWorkerStopCaller.incoming entry tStart handles (SS.drainRef mid) failed true site) actors mid /\
  SourceParallelRuntimeControlledReport.Call 0 ns (SourceParallelInstallHeartbeat.label ds)
    start failed text /\
  SourceParallelRuntimeControlledLoop.Run mode fuel pins ds hash parts base gate 2 0 (Datatypes.S k) total
-   t0 program start (SR.first_trace d total t0 ms ns flush error text) failed [] (Fault error) /\
+   t0 program start (SourceParallelWorkerStopReachable.first_trace d total t0 ms ns flush error text) failed [] (Fault error) /\
  forall tail reply,
- Runs (IM.main (Finish.first_io d total t0 text tail))
-   (IM.trace ((Response MonoNanos (inr tStart)::SR.first_trace d total t0 ms ns flush error text)++
-     map embedEvent (Finish.diagnostic error reply)) (inr tt)) (Halted 3).
+ Runs (SourceIOMain.main (SourceParallelWorkerStopFinish.first_io d total t0 text tail))
+   (SourceIOMain.trace ((Response MonoNanos (inr tStart)::SourceParallelWorkerStopReachable.first_trace d total t0 ms ns flush error text)++
+     map embedEvent (SourceParallelWorkerStopFinish.diagnostic error reply)) (inr tt)) (Halted 3).
 
 Definition Registered tStart k stopped entry mid :=
- Prefix.registered mode fuel pins ds hash parts base gate 2 sharedId true
+ SourceParallelSelectedPrefix.registered mode fuel pins ds hash parts base gate 2 sharedId true
    (initial k) entry tStart handles (SS.drainRef mid) /\
  SS.origins mid=R.origins entry /\
  SS.tasks mid 1=Some installed /\ SS.tasks mid 2=Some returned /\
@@ -153,7 +127,7 @@ Definition Registered tStart k stopped entry mid :=
  Cleanup mid stopped /\ Effects mid stopped /\ Ready stopped.
 
 Lemma registered tStart k total times ms ns flush error stopped :
- Race.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
+ SourceParallelSelectedStopped.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
    times ms ns flush error stopped ->
  CT.stopped W.Value stopped ->
  exists entry mid,Registered tStart k stopped entry mid /\
@@ -165,21 +139,21 @@ Proof.
    Bound & Nonzero & Block & PC & Owner & Busy & ReleaseRun & Trace & Site & All &
    Second & Walk & EffectsNow & SerialNow & Full & Readable).
  pose proof (append _ _ _ Block _ _ ReleaseRun) as Stop.
- pose proof (Prefix.register mode fuel pins ds hash parts base gate 2 sharedId true
-   (Datatypes.S k) SR.idle_programs _ old 2 _ _ _ _ entry tStart handles writes written
+ pose proof (SourceParallelSelectedPrefix.register mode fuel pins ds hash parts base gate 2 sharedId true
+   (Datatypes.S k) SourceParallelWorkerStopReachable.idle_programs _ old 2 _ _ _ _ entry tStart handles writes written
    Run Wait Lock Register) as Registration.
  pose proof (SI.initialized_entry_fit mode fuel pins ds hash parts base gate 2 sharedId
-   true (Datatypes.S k) SR.idle_programs _ old [2;2;2] entry true site Run Lock) as Valid.
- pose proof (SC.loop_frame mode fuel pins ds hash parts base gate 2 (Datatypes.S k) total
+   true (Datatypes.S k) SourceParallelWorkerStopReachable.idle_programs _ old [2;2;2] entry true site Run Lock) as Valid.
+ pose proof (SourceParallelWorkerStopCaller.loop_frame mode fuel pins ds hash parts base gate 2 (Datatypes.S k) total
    0 _ _ _ _ _ _ _ Loop eq_refl) as Frame.
- destruct (SC.transport hash base gate ds 2 entry tStart handles written failed true site
+ destruct (SourceParallelWorkerStopCaller.transport hash base gate ds 2 entry tStart handles written failed true site
    Frame Valid) as [Start _].
- assert (Begin:Race.Active
-   (SS.view (SC.incoming entry tStart handles written failed true site)) (origin 0)).
+ assert (Begin:SourceParallelSelectedStopped.Active
+   (SS.view (SourceParallelWorkerStopCaller.incoming entry tStart handles written failed true site)) (origin 0)).
  { split;[exact (proj1 Entry)|].
    change (SourceParallelSelectedClaim.live_record (caller failed)).
    rewrite (proj1 Frame). exact (proj2 Entry). }
- destruct (Race.suffix _ _ _ _ Stop Begin) as [First Ticket].
+ destruct (SourceParallelSelectedStopped.suffix _ _ _ _ Stop Begin) as [First Ticket].
  change (SS.tasks mid 1=Some installed) in First.
  destruct (SI.preserved hash base gate ds 2 _ _ _ Stop Start) as [_ [Workers _]].
  pose proof (Workers 1 ltac:(discriminate)) as Fit.
@@ -192,11 +166,11 @@ Proof.
  exists entry,mid. split.
  2:{ unfold External. exists old,failed,text. eexists.
      split;[exact Run|split;[exact Main|split;[exact Lock|split;[exact (proj1 Entry)|]]]].
-     split;[rewrite (proj1 (ST.kept _ _ _ Stop));exact Stop|].
+     split;[rewrite (proj1 (SourceParallelWorkerStopStored.kept _ _ _ Stop));exact Stop|].
      split;[exact Report|split;[exact Loop|]].
-     intros tail reply. eapply Finish.typed_exit. apply Finish.first_io_fails. }
+     intros tail reply. eapply SourceParallelWorkerStopFinish.typed_exit. apply SourceParallelWorkerStopFinish.first_io_fails. }
  split.
- - rewrite (proj1 (ST.kept _ _ _ Stop)). exact Registration.
+ - rewrite (proj1 (SourceParallelWorkerStopStored.kept _ _ _ Stop)). exact Registration.
  - split;[exact (Origins _ _ _ Stop)|].
    split;[exact First|split;[exact Second|split;[exact All|split;[exact Site|]]]].
    split;[exact Walk|split;[exact EffectsNow|]].
@@ -205,15 +179,15 @@ Proof.
 Qed.
 
 Lemma return_round timing before after :
- StopRead.Call T.Value 1 before after true ->
- T.Round mode fuel pins ds hash parts base gate 2 1 0 true
-   (T.Loop timing None 1 1) before (WS.events None SD.search)
-   (T.Returning timing 1 1) after.
+ SourceParallelRuntimeControlledStopRead.Call SourceParallelWorkerTaskStore.Value 1 before after true ->
+ SourceParallelWorkerTaskStore.Round mode fuel pins ds hash parts base gate 2 1 0 true
+   (SourceParallelWorkerTaskStore.Loop timing None 1 1) before (SourceParallelReadWorkerSelection.events None SourceParallelWorkerStopDrain.search)
+   (SourceParallelWorkerTaskStore.Returning timing 1 1) after.
 Proof.
- intro Read. eapply T.returning with (search:=SD.search).
- apply WS.searched.
+ intro Read. eapply SourceParallelWorkerTaskStore.returning with (search:=SourceParallelWorkerStopDrain.search).
+ apply SourceParallelReadWorkerSelection.searched.
  eapply SourceParallelReadNextReadyProgram.more with
-   (first:=SD.search) (last:=[]) (next:=after) (middle:=NC.mkState 1 1 (NC.Returned None)).
+   (first:=SourceParallelWorkerStopDrain.search) (last:=[]) (next:=after) (middle:=SourceSchedulerNextReadyControl.mkState 1 1 (SourceSchedulerNextReadyControl.Returned None)).
  - apply SourceParallelReadNextReadyProgram.cursor.
    apply SourceParallelRuntimeNextReadyCursor.finished.
    exists after,true. split;[exact Read|split;[reflexivity|split;reflexivity]].
@@ -221,12 +195,12 @@ Proof.
 Qed.
 
 Definition Waited mid timing runtime after :=
- runs (SS.origins mid) 0 (Dn.drain handles) (T.state runtime (resumed mid timing))
+ runs (SS.origins mid) 0 (SourceParallelTaskReport.drain handles) (SourceParallelWorkerTaskStore.state runtime (resumed mid timing))
    (observed timing) after tt /\
- T.tasks after 0=Some (T.Completed (origin 0) (inr timing)) /\
- T.tasks after 1=Some (T.Completed (origin 1) (inr SourceStats.empty)) /\
- StopRead.Call T.Value 1 runtime (T.runtime after) true /\
- SD.Frame runtime (T.runtime after) /\ Ready (T.runtime after).
+ SourceParallelWorkerTaskStore.tasks after 0=Some (SourceParallelWorkerTaskStore.Completed (origin 0) (inr timing)) /\
+ SourceParallelWorkerTaskStore.tasks after 1=Some (SourceParallelWorkerTaskStore.Completed (origin 1) (inr SourceStats.empty)) /\
+ SourceParallelRuntimeControlledStopRead.Call SourceParallelWorkerTaskStore.Value 1 runtime (SourceParallelWorkerTaskStore.runtime after) true /\
+ SourceParallelWorkerStopDrain.Frame runtime (SourceParallelWorkerTaskStore.runtime after) /\ Ready (SourceParallelWorkerTaskStore.runtime after).
 
 Lemma wait mid timing runtime :
  SS.tasks mid 1=Some installed -> SS.tasks mid 2=Some returned ->
@@ -234,69 +208,69 @@ Lemma wait mid timing runtime :
 Proof.
  intros First Second ReadyNow.
  destruct (final_read runtime ReadyNow) as (out & Read & Good & Frame).
- set (initialTable:=T.state runtime (resumed mid timing)).
- set (waiting:=T.updated initialTable 0
-   (T.Working (origin 0) 1 (T.Returning timing 1 1)) out).
- set (firstCell:=T.Completed (origin 0) (inr timing)).
- set (secondCell:=T.Completed (origin 1) (inr SourceStats.empty)).
- set (first:=T.updated waiting 0 firstCell out).
- set (both:=T.updated first 1 secondCell out).
+ set (initialTable:=SourceParallelWorkerTaskStore.state runtime (resumed mid timing)).
+ set (waiting:=SourceParallelWorkerTaskStore.updated initialTable 0
+   (SourceParallelWorkerTaskStore.Working (origin 0) 1 (SourceParallelWorkerTaskStore.Returning timing 1 1)) out).
+ set (firstCell:=SourceParallelWorkerTaskStore.Completed (origin 0) (inr timing)).
+ set (secondCell:=SourceParallelWorkerTaskStore.Completed (origin 1) (inr SourceStats.empty)).
+ set (first:=SourceParallelWorkerTaskStore.updated waiting 0 firstCell out).
+ set (both:=SourceParallelWorkerTaskStore.updated first 1 secondCell out).
  assert (Run:step (SS.origins mid) initialTable
-     (T.Advanced 0 (WS.events None SD.search)) waiting).
- { unfold waiting. eapply T.advance with (pc:=T.Loop timing None 1 1).
-   - change (resumed mid timing 0=Some (T.Working (origin 0) 1 (T.Loop timing None 1 1))).
+     (SourceParallelWorkerTaskStore.Advanced 0 (SourceParallelReadWorkerSelection.events None SourceParallelWorkerStopDrain.search)) waiting).
+ { unfold waiting. eapply SourceParallelWorkerTaskStore.advance with (pc:=SourceParallelWorkerTaskStore.Loop timing None 1 1).
+   - change (resumed mid timing 0=Some (SourceParallelWorkerTaskStore.Working (origin 0) 1 (SourceParallelWorkerTaskStore.Loop timing None 1 1))).
      change (match SS.tasks mid 1 with
        |Some task=>next timing 1 task|None=>None end=
-        Some (T.Working (origin 0) 1 (T.Loop timing None 1 1))).
+        Some (SourceParallelWorkerTaskStore.Working (origin 0) 1 (SourceParallelWorkerTaskStore.Loop timing None 1 1))).
      rewrite First. reflexivity.
    - exact (return_round timing runtime out Read). }
- assert (Reply1:step (SS.origins mid) waiting (T.Published 0 timing) first).
- { unfold first,firstCell. eapply T.publish with (owner:=1) (low:=1) (high:=1).
-   unfold waiting. cbn [T.updated T.tasks]. apply T.put_same. }
- assert (Reply2:step (SS.origins mid) first (T.Published 1 SourceStats.empty) both).
- { unfold both,secondCell. eapply T.publish with (owner:=2) (low:=2) (high:=1).
-   unfold first,waiting,initialTable. cbn [T.updated T.tasks].
-   rewrite !T.put_other by discriminate. unfold resumed.
+ assert (Reply1:step (SS.origins mid) waiting (SourceParallelWorkerTaskStore.Published 0 timing) first).
+ { unfold first,firstCell. eapply SourceParallelWorkerTaskStore.publish with (owner:=1) (low:=1) (high:=1).
+   unfold waiting. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. apply SourceParallelWorkerTaskStore.put_same. }
+ assert (Reply2:step (SS.origins mid) first (SourceParallelWorkerTaskStore.Published 1 SourceStats.empty) both).
+ { unfold both,secondCell. eapply SourceParallelWorkerTaskStore.publish with (owner:=2) (low:=2) (high:=1).
+   unfold first,waiting,initialTable. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks].
+   rewrite !SourceParallelWorkerTaskStore.put_other by discriminate. unfold resumed.
    change (match SS.tasks mid 2 with
      |Some task=>next timing 2 task|None=>None end=
-      Some (T.Working (origin 1) 2 (T.Returning SourceStats.empty 2 1))).
+      Some (SourceParallelWorkerTaskStore.Working (origin 1) 2 (SourceParallelWorkerTaskStore.Returning SourceStats.empty 2 1))).
    rewrite Second. reflexivity. }
- assert (Stored1:T.tasks first 0=Some firstCell).
- { unfold first. cbn [T.updated T.tasks]. apply T.put_same. }
- assert (Kept1:T.tasks both 0=Some firstCell).
- { unfold both. cbn [T.updated T.tasks]. rewrite T.put_other by discriminate. exact Stored1. }
- assert (Stored2:T.tasks both 1=Some secondCell).
- { unfold both. cbn [T.updated T.tasks]. apply T.put_same. }
+ assert (Stored1:SourceParallelWorkerTaskStore.tasks first 0=Some firstCell).
+ { unfold first. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. apply SourceParallelWorkerTaskStore.put_same. }
+ assert (Kept1:SourceParallelWorkerTaskStore.tasks both 0=Some firstCell).
+ { unfold both. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. rewrite SourceParallelWorkerTaskStore.put_other by discriminate. exact Stored1. }
+ assert (Stored2:SourceParallelWorkerTaskStore.tasks both 1=Some secondCell).
+ { unfold both. cbn [SourceParallelWorkerTaskStore.updated SourceParallelWorkerTaskStore.tasks]. apply SourceParallelWorkerTaskStore.put_same. }
  exists both. split.
- - eapply TE.progress;[exact Run|]. eapply TE.progress;[exact Reply1|].
-   cbn [Dn.drain observed]. eapply TE.wait_stored;[exact Stored1|].
-   eapply TE.progress;[exact Reply2|]. eapply TE.wait_stored;[exact Stored2|constructor].
+ - eapply SourceParallelStoredTaskEffects.progress;[exact Run|]. eapply SourceParallelStoredTaskEffects.progress;[exact Reply1|].
+   cbn [SourceParallelTaskReport.drain observed]. eapply SourceParallelStoredTaskEffects.wait_stored;[exact Stored1|].
+   eapply SourceParallelStoredTaskEffects.progress;[exact Reply2|]. eapply SourceParallelStoredTaskEffects.wait_stored;[exact Stored2|constructor].
  - exact (conj Kept1 (conj Stored2 (conj Read (conj Frame Good)))).
 Qed.
 
 Definition Integrated tStart k stopped entry mid result timing runtime after :=
  Registered tStart k stopped entry mid /\
  timed stopped SourceStats.empty runtime timing (packet result) None /\
- WC.advance stats 1 (WC.mkState stats SourceStats.empty None 1 1 (WC.Install 0))
-   (WC.Installed stats None timing)=Some (T.control (T.Loop timing None 1 1)) /\
+ SourceSchedulerWorkerControl.advance stats 1 (SourceSchedulerWorkerControl.mkState stats SourceStats.empty None 1 1 (SourceSchedulerWorkerControl.Install 0))
+   (SourceSchedulerWorkerControl.Installed stats None timing)=Some (SourceParallelWorkerTaskStore.control (SourceParallelWorkerTaskStore.Loop timing None 1 1)) /\
  Waited mid timing runtime after /\
- (exists visits,trace stopped visits (T.runtime after)) /\
- Release.Completed mode fuel pins d hash parts base gate (caller stopped) result
-   (caller (T.runtime after)) /\
- Q.stored D.Slot (Resume.ignored result)=Some (Some D.empty) /\
- PE.Runs (PM.finish 3) (PM.flushTrace++[(PE.ReadDrain,inr tt);(PE.CallDrain,inr tt)])
-   (PE.Halted 3).
+ (exists visits,trace stopped visits (SourceParallelWorkerTaskStore.runtime after)) /\
+ SourceParallelSelectedRelease.Completed mode fuel pins d hash parts base gate (caller stopped) result
+   (caller (SourceParallelWorkerTaskStore.runtime after)) /\
+ Q.stored D.Slot (SourceParallelSelectedResolve.ignored result)=Some (Some D.empty) /\
+ SourceProcessEffects.Runs (SourceProcessMain.finish 3) (SourceProcessMain.flushTrace++[(SourceProcessEffects.ReadDrain,inr tt);(SourceProcessEffects.CallDrain,inr tt)])
+   (SourceProcessEffects.Halted 3).
 
 Theorem drained_fault tStart k total times ms ns flush error ts te :
  0<parts -> exists stopped entry mid result runtime after,
- Race.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
+ SourceParallelSelectedStopped.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
    times ms ns flush error stopped /\
  Integrated tStart k stopped entry mid result (SourceStats.add SourceStats.empty 0 ts te)
    runtime after /\
  External tStart k total times ms ns flush error entry mid.
 Proof.
  intro Positive.
- destruct (Timed.timed_fault mode fuel pins d hash parts base gate sharedId tStart k total
+ destruct (SourceParallelSelectedTiming.timed_fault mode fuel pins d hash parts base gate sharedId tStart k total
    times ms ns flush error ts te Positive)
    as (stopped & result & runtime & visits & RaceRun & Stopped & Installed & Trace &
      Complete & Still & Stored).
@@ -311,17 +285,17 @@ Proof.
  destruct Done as (Drained & Reply1 & Reply2 & Read & [Caller _] & _).
  destruct Registration as (events & Steps & Own & Ordered & ticks & reference & Get & Short).
  rewrite Origins in Drained.
- set (e:=SP.entry tStart handles (SP.countersNew (R.common entry))
+ set (e:=SourceParallelInstallSpawnPrefix.entry tStart handles (SourceParallelInstallSpawnPrefix.countersNew (R.common entry))
    (R.origins entry) (SS.drainRef mid)).
- destruct (MS.stored_finish mode fuel pins ds hash parts base gate 2 0 sharedId true
-   (initial k) [] _ e [] (SS.drainRef mid) 0 ticks reference (Dn.drain handles)
-   (T.state runtime (resumed mid timing)) (observed timing) after tt 3
-   Steps (RO.done MS.Drain unit (SS.drainRef mid)) Get Drained)
+ destruct (SourceParallelMainStoredDrain.stored_finish mode fuel pins ds hash parts base gate 2 0 sharedId true
+   (initial k) [] _ e [] (SS.drainRef mid) 0 ticks reference (SourceParallelTaskReport.drain handles)
+   (SourceParallelWorkerTaskStore.state runtime (resumed mid timing)) (observed timing) after tt 3
+   Steps (SourceTypedRefReadOnlyValue.done SourceParallelMainStoredDrain.Drain unit (SS.drainRef mid)) Get Drained)
    as (_ & replies & Keys & Events & Value & StoredReplies & Exit).
  exists stopped,entry,mid,result,runtime,after. split;[exact RaceRun|split;[|exact ExitTrace]].
  split;[exact Reached|split;[exact Installed|split;[reflexivity|split;[exact Both|]]]].
  split.
- - destruct (StopRead.actual W.Value mode fuel pins ds hash parts base gate 2 1
+ - destruct (SourceParallelRuntimeControlledStopRead.actual W.Value mode fuel pins ds hash parts base gate 2 1
      _ _ _ Read) as [tail Tail].
    destruct (SourceParallelRuntimeAppend.append W.Value mode fuel pins ds hash parts base gate 2
      _ _ _ Trace _ _ Tail) as (allVisits & Whole & _).

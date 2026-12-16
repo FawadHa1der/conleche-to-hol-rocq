@@ -20,18 +20,6 @@ Import ListNotations.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopStored.
 Import SourceParallelRefinedNotificationTransport SourceParallelWorkerStopCleanup.
-Module SP:=SourceParallelInstallSpawnPrefix.
-Module SR:=SourceParallelWorkerStopReachable.
-Module SC:=SourceParallelWorkerStopCaller.
-Module SA:=SourceParallelWorkerStopAcquired.
-Module SD:=SourceParallelWorkerStopDrain.
-Module T:=SourceParallelWorkerTaskStore.
-Module TE:=SourceParallelStoredTaskEffects.
-Module MS:=SourceParallelMainStoredDrain.
-Module Dn:=SourceParallelTaskReport.
-Module RO:=SourceTypedRefReadOnlyValue.
-Module PE:=SourceProcessEffects.
-Module PM:=SourceProcessMain.
 Definition waiting birth:=W.task birth (W.Loop SourceStats.empty None 0 0).
 
 Section Program.
@@ -39,14 +27,14 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (ds:list Declaration) (hash:Name->nat) (parts:nat)
  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx) (gate jobs sharedId:nat)
  (noMark:bool).
-Local Notation origin := (SD.birth sharedId noMark).
+Local Notation origin := (SourceParallelWorkerStopDrain.birth sharedId noMark).
 Local Notation handles := (seq 0 jobs).
-Local Notation steps := (SP.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
+Local Notation steps := (SourceParallelInstallSpawnPrefix.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
 Local Notation claims := (W.Runs ds hash base gate jobs sharedId noMark).
 
 Definition Allocated s :=
  W.workers s 0=None /\
- forall i,In i (SP.taskList (W.mainPC s)) ->
+ forall i,In i (SourceParallelInstallSpawnPrefix.taskList (W.mainPC s)) ->
    W.workers s (Datatypes.S i)=Some (waiting (origin i)).
 
 Lemma main_step s actor after :
@@ -58,7 +46,7 @@ Proof.
  - split;[exact Free|intros i Absurd;contradiction].
  - rewrite H in Has. split.
    + cbn [W.workers]. rewrite W.put_other;[exact Free|discriminate].
-   + cbn [W.mainPC SP.taskList W.workers]. intros i At.
+   + cbn [W.mainPC SourceParallelInstallSpawnPrefix.taskList W.workers]. intros i At.
      destruct (Nat.eq_dec i lane) as [->|Different];[apply W.put_same|].
      rewrite W.put_other by congruence. apply Has.
      apply in_app_or in At. destruct At as [InOld|[Same|Absurd]];
@@ -115,26 +103,26 @@ Qed.
 
 Definition Finish (start stopped:C.State W.Value) (old:W.State) tStart written mid code :=
  exists prefix table ticks reference after,
- steps (SP.initial start [] MS.emptyDrain) prefix
-   (SP.atEntry (SP.entry tStart handles start (W.origins old) written)) /\
- (exists writes,SP.own prefix=SP.Nanos tStart::
-   SP.created sharedId noMark handles++
-   [SP.SpawnLoopEnded;SP.DrainStored handles writes;SP.CountersAllocated]) /\
+ steps (SourceParallelInstallSpawnPrefix.initial start [] SourceParallelMainStoredDrain.emptyDrain) prefix
+   (SourceParallelInstallSpawnPrefix.atEntry (SourceParallelInstallSpawnPrefix.entry tStart handles start (W.origins old) written)) /\
+ (exists writes,SourceParallelInstallSpawnPrefix.own prefix=SourceParallelInstallSpawnPrefix.Nanos tStart::
+   SourceParallelInstallSpawnPrefix.created sharedId noMark handles++
+   [SourceParallelInstallSpawnPrefix.SpawnLoopEnded;SourceParallelInstallSpawnPrefix.DrainStored handles writes;SourceParallelInstallSpawnPrefix.CountersAllocated]) /\
  SS.drainRef mid=written /\
- G.Call MS.Drain unit 0 written ticks reference (Dn.drain handles) /\
+ G.Call SourceParallelMainStoredDrain.Drain unit 0 written ticks reference (SourceParallelTaskReport.drain handles) /\
  length ticks<=3 /\
- T.Runs mode fuel pins ds hash parts base gate jobs sharedId (W.origins old)
-   (T.empty start) (map SD.created handles) (T.state start table) /\
+ SourceParallelWorkerTaskStore.Runs mode fuel pins ds hash parts base gate jobs sharedId (W.origins old)
+   (SourceParallelWorkerTaskStore.empty start) (map SourceParallelWorkerStopDrain.created handles) (SourceParallelWorkerTaskStore.state start table) /\
  (forall i,In i handles ->
    SS.tasks mid (Datatypes.S i)=Some (R.embedded_task (waiting (origin i))) /\
-   table i=Some (SD.initial sharedId noMark i)) /\
- TE.Runs mode fuel pins ds hash parts base gate jobs sharedId (W.origins old) 0
-   (Dn.drain handles) (T.state stopped table) (map SD.waited handles) after tt /\
- (forall i,In i handles -> T.tasks after i=
-   Some (T.Completed (origin i) (inr SourceStats.empty))) /\
- SD.Frame stopped (T.runtime after) /\ SD.Ready (T.runtime after) /\
- PE.Runs (PM.finish code)
-   (PM.flushTrace++[(PE.ReadDrain,inr tt);(PE.CallDrain,inr tt)]) (PE.Halted (code mod 256)).
+   table i=Some (SourceParallelWorkerStopDrain.initial sharedId noMark i)) /\
+ SourceParallelStoredTaskEffects.Runs mode fuel pins ds hash parts base gate jobs sharedId (W.origins old) 0
+   (SourceParallelTaskReport.drain handles) (SourceParallelWorkerTaskStore.state stopped table) (map SourceParallelWorkerStopDrain.waited handles) after tt /\
+ (forall i,In i handles -> SourceParallelWorkerTaskStore.tasks after i=
+   Some (SourceParallelWorkerTaskStore.Completed (origin i) (inr SourceStats.empty))) /\
+ SourceParallelWorkerStopDrain.Frame stopped (SourceParallelWorkerTaskStore.runtime after) /\ SourceParallelWorkerStopDrain.Ready (SourceParallelWorkerTaskStore.runtime after) /\
+ SourceProcessEffects.Runs (SourceProcessMain.finish code)
+   (SourceProcessMain.flushTrace++[(SourceProcessEffects.ReadDrain,inr tt);(SourceProcessEffects.CallDrain,inr tt)]) (SourceProcessEffects.Halted (code mod 256)).
 
 Section Entry.
 Variables (stride:nat) (programs:nat->SourceLiveCommands.Program W.Value)
@@ -146,9 +134,9 @@ Local Notation main := (repeat 0 (Datatypes.S (Datatypes.S jobs))).
 
 Definition Joined code :=
  exists writes written actors mid,
- steps (SR.projected old) [SP.DrainStored handles writes;SP.CountersAllocated]
-   (SP.atEntry (SP.entry tStart handles start (W.origins old) written)) /\
- length actors<=8 /\ SS.Runs (SC.incoming (R.embed old) tStart handles written committed cleanup site) actors mid /\
+ steps (SourceParallelWorkerStopReachable.projected old) [SourceParallelInstallSpawnPrefix.DrainStored handles writes;SourceParallelInstallSpawnPrefix.CountersAllocated]
+   (SourceParallelInstallSpawnPrefix.atEntry (SourceParallelInstallSpawnPrefix.entry tStart handles start (W.origins old) written)) /\
+ length actors<=8 /\ SS.Runs (SourceParallelWorkerStopCaller.incoming (R.embed old) tStart handles written committed cleanup site) actors mid /\
  SS.site mid=site /\ SS.resolveAll mid=cleanup /\
  SourceParallelRuntimeControlledStopSync.Executed W.Value 0 committed (SS.common mid) /\
  Cleanup mid stopped /\ Effects mid stopped /\
@@ -156,38 +144,38 @@ Definition Joined code :=
 
 Theorem join prefix code :
  claims initial main old ->
- steps (SR.projected initial) prefix (SR.projected old) ->
- W.mainPC old=SP.RegisterDrain tStart handles ->
+ steps (SourceParallelWorkerStopReachable.projected initial) prefix (SourceParallelWorkerStopReachable.projected old) ->
+ W.mainPC old=SourceParallelInstallSpawnPrefix.RegisterDrain tStart handles ->
  W.common old=start ->
  C.stop W.Value committed=P.initial false ->
- SA.Reached mode fuel pins ds hash parts base gate jobs sharedId noMark
+ SourceParallelWorkerStopAcquired.Reached mode fuel pins ds hash parts base gate jobs sharedId noMark
    old tStart handles committed cleanup site stopped ->
  Joined code.
 Proof.
  intros Claims Prefix Phase Before InitialStop (writes & written & Drain & Worker).
  destruct Worker as (actors & mid & Bound & Run & Site & Tag & Sync & Walk & Safe & Keep & Full).
- set (entry:=SP.entry tStart handles start (W.origins old) written).
- assert (Actual:steps (SR.projected old) [SP.DrainStored handles writes;SP.CountersAllocated]
-     (SP.atEntry entry)).
- { unfold entry,SR.projected. rewrite Before in Drain |- *. exact Drain. }
+ set (entry:=SourceParallelInstallSpawnPrefix.entry tStart handles start (W.origins old) written).
+ assert (Actual:steps (SourceParallelWorkerStopReachable.projected old) [SourceParallelInstallSpawnPrefix.DrainStored handles writes;SourceParallelInstallSpawnPrefix.CountersAllocated]
+     (SourceParallelInstallSpawnPrefix.atEntry entry)).
+ { unfold entry,SourceParallelWorkerStopReachable.projected. rewrite Before in Drain |- *. exact Drain. }
  exists writes,written,actors,mid. split;[exact Actual|split;[exact Bound|split;[exact Run|]]].
  split;[exact Site|split;[exact Tag|split;[exact Sync|split;[exact Walk|split;[exact Safe|]]]]].
- pose proof (SR.append mode fuel pins ds hash parts base gate jobs sharedId noMark
+ pose proof (SourceParallelWorkerStopReachable.append mode fuel pins ds hash parts base gate jobs sharedId noMark
    _ _ _ Prefix _ _ Actual) as Calls.
- destruct (SP.ready mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
-   start [] MS.emptyDrain _ entry ltac:(constructor) Calls) as [Ordered [_ [_ [Cell _]]]].
- destruct (MS.prefix_history mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
-   (SP.initial start [] MS.emptyDrain) _ (SP.atEntry entry) Calls eq_refl) as [Good Available].
- destruct (SourceTypedRefOccupiedGet.complete MS.Drain unit 0 written (Dn.drain handles)
+ destruct (SourceParallelInstallSpawnPrefix.ready mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
+   start [] SourceParallelMainStoredDrain.emptyDrain _ entry ltac:(constructor) Calls) as [Ordered [_ [_ [Cell _]]]].
+ destruct (SourceParallelMainStoredDrain.prefix_history mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
+   (SourceParallelInstallSpawnPrefix.initial start [] SourceParallelMainStoredDrain.emptyDrain) _ (SourceParallelInstallSpawnPrefix.atEntry entry) Calls eq_refl) as [Good Available].
+ destruct (SourceTypedRefOccupiedGet.complete SourceParallelMainStoredDrain.Drain unit 0 written (SourceParallelTaskReport.drain handles)
    Good Cell (Available 0)) as (ticks & reference & Read & Short & Rest).
- pose proof (SD.ready_after_stop _ _ _ InitialStop Sync Safe) as Ready.
- destruct (SD.drain mode fuel pins ds hash parts base gate jobs sharedId noMark
+ pose proof (SourceParallelWorkerStopDrain.ready_after_stop _ _ _ InitialStop Sync Safe) as Ready.
+ destruct (SourceParallelWorkerStopDrain.drain mode fuel pins ds hash parts base gate jobs sharedId noMark
    (W.origins old) start stopped Ordered Ready) as
    (table & after & Created & Has & Invoke & Valid & Frame & Replies).
- destruct (MS.stored_finish mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
-   start [] _ entry [] written 0 ticks reference (Dn.drain handles)
-   (T.state stopped table) (map SD.waited handles) after tt code
-   Calls (RO.done MS.Drain unit written) Read Invoke) as
+ destruct (SourceParallelMainStoredDrain.stored_finish mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
+   start [] _ entry [] written 0 ticks reference (SourceParallelTaskReport.drain handles)
+   (SourceParallelWorkerTaskStore.state stopped table) (map SourceParallelWorkerStopDrain.waited handles) after tt code
+   Calls (SourceTypedRefReadOnlyValue.done SourceParallelMainStoredDrain.Drain unit written) Read Invoke) as
    (Closure & observations & Handles & Events & Value & Stored & Halt).
  assert (Main:Forall (fun actor=>actor=0) main).
  { apply Forall_forall. intros actor InMain. eapply repeat_spec;exact InMain. }
@@ -196,8 +184,8 @@ Proof.
  rewrite Phase in Workers.
  destruct (kept _ _ _ Run) as [Reference Tasks].
  eexists. exists table,ticks,reference,after. split;[exact Calls|split].
- { exact (SP.ready_order mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
-     start [] MS.emptyDrain _ entry ltac:(constructor) Calls). }
+ { exact (SourceParallelInstallSpawnPrefix.ready_order mode fuel pins ds hash parts base gate jobs 0 sharedId noMark
+     start [] SourceParallelMainStoredDrain.emptyDrain _ entry ltac:(constructor) Calls). }
  split;[exact Reference|].
  split;[exact Read|split;[exact Short|split;[exact Created|split]]].
  - intros i At. split;[|exact (Has i At)].

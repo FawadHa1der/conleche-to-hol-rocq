@@ -23,25 +23,16 @@ Import ListNotations SourceIOEffects.
 Unset Implicit Arguments.
 Module SourceParallelSelectedStopped.
 Import SourceParallelRefinedNotificationTransport SourceParallelWorkerStopCleanup.
-Module SC:=SourceParallelWorkerStopCaller.
-Module SP:=SourceParallelInstallSpawnPrefix.
-Module O:=SourceParallelInstallTaskOrigins.
-Module SR:=SourceParallelWorkerStopReachable.
-Module Catch:=SourceParallelWorkerStopRaceCatch.
-Module Claim:=SourceParallelSelectedClaim.
-Module Phase:=SourcePromiseFinePhase.
-Module Origin:=SourceSchedulerQueueActorPacketOrigin.
-Module Count:=SourceSchedulerQueueActorCounterTicks.
 Local Notation caller := (C.caller W.Value).
 
 Definition installing birth :=
  R.task birth (R.Legacy (W.InstallBoundary SourceStats.empty None 1 1 0)).
 Definition Active s birth :=
- R.tasks s 1=Some (installing birth) /\ Claim.live_record (caller (R.common s)).
+ R.tasks s 1=Some (installing birth) /\ SourceParallelSelectedClaim.live_record (caller (R.common s)).
 
 Lemma held s actor out :
  R.Step s actor out ->
- Claim.live_record (caller (R.common s)) -> Claim.live_record (caller (R.common out)).
+ SourceParallelSelectedClaim.live_record (caller (R.common s)) -> SourceParallelSelectedClaim.live_record (caller (R.common out)).
 Proof.
  intro Run. destruct Run as
  [s actor birth timing low high At
@@ -61,14 +52,14 @@ Proof.
  |s actor birth timing low high raw At Invoke
  |s actor birth timing low high answer At Reply];intro Status;try exact Status.
  destruct Status as (Records & Idle & PendingNow & Wait & Empty).
- assert (Same:Count.routing Body.Packet (L.runtime Body.Packet out)=
-   Count.routing Body.Packet (R.queue s)).
+ assert (Same:SourceSchedulerQueueActorCounterTicks.routing Body.Packet (L.runtime Body.Packet out)=
+   SourceSchedulerQueueActorCounterTicks.routing Body.Packet (R.queue s)).
  { exact (proj1 (proj2 (L.stable Body.Packet actor _ _ Read))). }
  split.
- - change (Origin.records Body.Packet (L.runtime Body.Packet out)=[Claim.held]).
-   unfold Origin.records,Count.scheduler. rewrite Same. exact Records.
+ - change (SourceSchedulerQueueActorPacketOrigin.records Body.Packet (L.runtime Body.Packet out)=[SourceParallelSelectedClaim.held]).
+   unfold SourceSchedulerQueueActorPacketOrigin.records,SourceSchedulerQueueActorCounterTicks.scheduler. rewrite Same. exact Records.
  - split;[exact Idle|split;[exact PendingNow|split;[exact Wait|]]].
-   change (Claim.buffer (L.runtime Body.Packet out)=[]). unfold Claim.buffer.
+   change (SourceParallelSelectedClaim.buffer (L.runtime Body.Packet out)=[]). unfold SourceParallelSelectedClaim.buffer.
    rewrite Same. exact Empty.
 Qed.
 
@@ -121,23 +112,23 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (ms ns:nat) (flush:bool) (error:Text).
 Local Notation ds := (d::[]).
 Local Notation stride := (Datatypes.S k).
-Local Notation initial := (W.initial ds hash base gate 2 stride SR.idle_programs).
+Local Notation initial := (W.initial ds hash base gate 2 stride SourceParallelWorkerStopReachable.idle_programs).
 Local Notation history := (W.Runs ds hash base gate 2 sharedId noMark initial).
-Local Notation birth := (fun lane => O.origin lane O.Dedicated (O.worker sharedId noMark lane)).
+Local Notation birth := (fun lane => SourceParallelInstallTaskOrigins.origin lane SourceParallelInstallTaskOrigins.Dedicated (SourceParallelInstallTaskOrigins.worker sharedId noMark lane)).
 Local Notation first := (W.task (birth 0) (W.InstallBoundary SourceStats.empty None 1 1 0)).
 Local Notation second := (W.task (birth 1) (W.WaitBoundary SourceStats.empty 2 1)).
-Local Notation prefix := Claim.schedule.
+Local Notation prefix := SourceParallelSelectedClaim.schedule.
 Local Notation t0 := (SourceParallelPostCommitIO.t0 times).
-Local Notation start := (fun entry => SP.countersNew (R.common entry)).
-Local Notation events := (SR.first_trace d total t0 ms ns flush error).
+Local Notation start := (fun entry => SourceParallelInstallSpawnPrefix.countersNew (R.common entry)).
+Local Notation events := (SourceParallelWorkerStopReachable.first_trace d total t0 ms ns flush error).
 Local Notation program := (SourcePromiseReportedProgram.run mode fuel pins
  (SourcePublishedCommit.counters ds hash parts) ds).
-Local Notation caught := (Catch.Caught mode fuel pins d [] hash parts base gate 2 sharedId
+Local Notation caught := (SourceParallelWorkerStopRaceCatch.Caught mode fuel pins d [] hash parts base gate 2 sharedId
  noMark tStart).
 
 Definition Interrupted out :=
  exists old entry failed text,
- history prefix old /\ W.mainPC old=SP.RegisterDrain tStart [0;1] /\
+ history prefix old /\ W.mainPC old=SourceParallelInstallSpawnPrefix.RegisterDrain tStart [0;1] /\
  W.workers old 1=Some first /\ W.workers old 2=Some second /\
  R.Runs (R.embed old) [2;2;2] entry /\ Active entry (birth 0) /\
  SourceParallelRuntimeControlledReport.Call 0 ns (SourceParallelInstallHeartbeat.label ds)
@@ -146,19 +137,19 @@ Definition Interrupted out :=
    t0 program (start entry) (events text) failed [] (Fault error) /\
  caught entry [0;1] 2 (birth 1) SourceStats.empty 2 1 failed out /\
  exists written actors mid,
- SS.Runs (SC.incoming entry tStart [0;1] written failed true SS.ExceptionalStop)
+ SS.Runs (SourceParallelWorkerStopCaller.incoming entry tStart [0;1] written failed true SS.ExceptionalStop)
    actors mid /\
  SS.tasks mid 1=Some (installing (birth 0)) /\
  SS.tasks mid 2=Some (R.task (birth 1) (R.Legacy (W.Returning SourceStats.empty 2 1))) /\
  Cleanup mid out /\ Effects mid out.
 
 Theorem interrupted :
- exists out,Interrupted out /\ Claim.live_record (caller out) /\
+ exists out,Interrupted out /\ SourceParallelSelectedClaim.live_record (caller out) /\
  Serial 1 out /\ CT.stopped W.Value out.
 Proof.
- destruct (Claim.installed_boundary d hash base gate sharedId noMark tStart k)
+ destruct (SourceParallelSelectedClaim.installed_boundary d hash base gate sharedId noMark tStart k)
    as (old & Run & Main & Task & Wait & Free & Held).
- destruct (Catch.exhausted_fault mode fuel pins d [] hash parts base gate 2 sharedId noMark
+ destruct (SourceParallelWorkerStopRaceCatch.exhausted_fault mode fuel pins d [] hash parts base gate 2 sharedId noMark
    tStart k total times ms ns flush error prefix old [0;1] 2 (birth 1) SourceStats.empty 2 1
    Run Main Wait Free)
    as (entry & failed & text & out & Lock & Registered & Locked & Report & Loop & Caught).
@@ -169,12 +160,12 @@ Proof.
    Bound & Nonzero & Block & PC & Owner & Busy & Release & Trace & Site & All &
    Returned & Walk & EffectsNow & SerialNow & Stopped & Full).
  pose proof (append _ _ _ Block _ _ Release) as Stop.
- destruct (SC.loop_frame mode fuel pins ds hash parts base gate 2 stride total 0
+ destruct (SourceParallelWorkerStopCaller.loop_frame mode fuel pins ds hash parts base gate 2 stride total 0
    t0 program (start entry) (events text) failed [] (Fault error) Loop eq_refl)
    as [Caller _].
  assert (Begin:Active (SS.view
-   (SC.incoming entry tStart [0;1] written failed true SS.ExceptionalStop)) (birth 0)).
- { split;[exact (proj1 Entry)|]. change (Claim.live_record (caller failed)).
+   (SourceParallelWorkerStopCaller.incoming entry tStart [0;1] written failed true SS.ExceptionalStop)) (birth 0)).
+ { split;[exact (proj1 Entry)|]. change (SourceParallelSelectedClaim.live_record (caller failed)).
    rewrite Caller. exact (proj2 Entry). }
  destruct (suffix _ _ _ _ Stop Begin) as [First Live].
  exists out. split.

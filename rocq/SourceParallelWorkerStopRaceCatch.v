@@ -25,12 +25,6 @@ Import ListNotations SourceIOEffects.
 Unset Implicit Arguments.
 Module SourceParallelWorkerStopRaceCatch.
 Import SourceParallelRefinedNotificationTransport SourceParallelWorkerStopCleanup.
-Module SC:=SourceParallelWorkerStopCaller.
-Module SP:=SourceParallelInstallSpawnPrefix.
-Module SR:=SourceParallelWorkerStopReachable.
-Module HE:=SourceParallelHeldEntryRuntime.
-Module Report:=SourceParallelRuntimeControlledReport.
-Module Live:=SourceParallelRuntimeLiveProgress.
 Local Notation live := (C.live W.Value).
 
 Lemma claim_live ds hash base gate jobs sharedId noMark before actors after :
@@ -53,14 +47,14 @@ Qed.
 (** Reattach a real live-machine trace to the current caller, retaining
     that caller's queue, stop, self statistics and newly allocated counters. *)
 Lemma reattach before after current now label text :
- live current=live before -> Report.Call 0 now label before after text ->
- Report.Call 0 now label current (Live.attached W.Value current (live after)) text.
+ live current=live before -> SourceParallelRuntimeControlledReport.Call 0 now label before after text ->
+ SourceParallelRuntimeControlledReport.Call 0 now label current (SourceParallelRuntimeLiveProgress.attached W.Value current (live after)) text.
 Proof.
  intros Same (previous & visits & At & Run & Frame & Returned).
  change (C.live SourceParallelRuntimeMixedLive.Value current =
          C.live SourceParallelRuntimeMixedLive.Value before) in Same.
  exists previous,visits. split; [rewrite Same;exact At|split].
- - unfold SourceParallelRuntimeMachine.entered,Report.count.
+ - unfold SourceParallelRuntimeMachine.entered,SourceParallelRuntimeControlledReport.count.
    cbn [C.live]. rewrite Same. exact Run.
  - split; [reflexivity|exact Returned].
 Qed.
@@ -113,19 +107,19 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
 Local Notation ds := (d::rest).
 Local Notation stride := (Datatypes.S k).
 Local Notation t0 := (SourceParallelPostCommitIO.t0 times).
-Local Notation programs := SR.idle_programs.
+Local Notation programs := SourceParallelWorkerStopReachable.idle_programs.
 Local Notation initial := (W.initial ds hash base gate jobs stride programs).
 Local Notation fresh := (C.initial W.Value ds hash base gate jobs stride programs).
-Local Notation start := (fun entry => SP.countersNew (R.common entry)).
-Local Notation report_call := (Report.Call 0 ns (SourceParallelInstallHeartbeat.label ds)).
-Local Notation events := (SR.first_trace d total t0 ms ns flush error).
+Local Notation start := (fun entry => SourceParallelInstallSpawnPrefix.countersNew (R.common entry)).
+Local Notation report_call := (SourceParallelRuntimeControlledReport.Call 0 ns (SourceParallelInstallHeartbeat.label ds)).
+Local Notation events := (SourceParallelWorkerStopReachable.first_trace d total t0 ms ns flush error).
 Local Notation program := (SourcePromiseReportedProgram.run mode fuel pins
  (SourcePublishedCommit.counters ds hash parts) ds).
 Local Notation loop := (SourceParallelRuntimeControlledLoop.Run mode fuel pins ds hash
  parts base gate jobs 0 stride total t0 program).
 Local Notation history := (W.Runs ds hash base gate jobs sharedId noMark initial).
-Local Notation steps := (SP.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
-Local Notation trace := (HE.Trace mode fuel pins ds hash parts base gate jobs).
+Local Notation steps := (SourceParallelInstallSpawnPrefix.Runs mode fuel pins ds hash parts base gate jobs 0 sharedId noMark).
+Local Notation trace := (SourceParallelHeldEntryRuntime.Trace mode fuel pins ds hash parts base gate jobs).
 
 Lemma fault prior old later entry :
  history prior old -> R.Runs (R.embed old) later entry ->
@@ -137,11 +131,11 @@ Proof.
  { change (live (R.common entry)=live fresh).
    rewrite (refined_live _ _ _ Later),R.embedded_common,
      (claim_live _ _ _ _ _ _ _ _ _ _ Prefix). reflexivity. }
- destruct (Report.complete mode fuel pins ds hash parts base gate jobs 0 stride programs
+ destruct (SourceParallelRuntimeControlledReport.complete mode fuel pins ds hash parts base gate jobs 0 stride programs
    [fresh] fresh SourceParallelRuntimeMixedLive.Done ns (SourceParallelInstallHeartbeat.label ds)
    ltac:(constructor) eq_refl) as (after & text & Actual).
  pose proof (reattach fresh after (start entry) _ _ text Same Actual) as Call.
- set (failed:=Live.attached W.Value (start entry) (live after)).
+ set (failed:=SourceParallelRuntimeLiveProgress.attached W.Value (start entry) (live after)).
  exists failed,text. split; [exact Call|].
  unfold SourcePromiseReportedProgram.run. cbn [SourcePromiseReportedProgram.loop].
  apply SourceParallelRuntimeControlledLoop.failed.
@@ -149,7 +143,7 @@ Proof.
  assert (Due:SourceSerialHeartbeat.due stride 0=true).
  { unfold SourceSerialHeartbeat.due. rewrite Nat.mod_small by lia. reflexivity. }
  rewrite Due. exists ms,ns,text. eexists.
- split; [exact Call|split; [exact (SR.fault_output flush _ error)|reflexivity]].
+ split; [exact Call|split; [exact (SourceParallelWorkerStopReachable.fault_output flush _ error)|reflexivity]].
 Qed.
 
 (** Registration uses this very entry's task table and this failed
@@ -157,10 +151,10 @@ Qed.
     at the same concrete states as the worker schedule. *)
 Definition Caught entry tasks actor birth timing low high failed out :=
  exists ticks written,
- steps (SP.state (R.common entry) (R.origins entry) (R.drainRef entry) (R.mainPC entry))
-   [SP.DrainStored tasks ticks;SP.CountersAllocated]
-   (SP.state (start entry) (R.origins entry) written (SP.CommitReady tStart tasks)) /\
- let s:=SC.incoming entry tStart tasks written failed true SS.ExceptionalStop in
+ steps (SourceParallelInstallSpawnPrefix.state (R.common entry) (R.origins entry) (R.drainRef entry) (R.mainPC entry))
+   [SourceParallelInstallSpawnPrefix.DrainStored tasks ticks;SourceParallelInstallSpawnPrefix.CountersAllocated]
+   (SourceParallelInstallSpawnPrefix.state (start entry) (R.origins entry) written (SourceParallelInstallSpawnPrefix.CommitReady tStart tasks)) /\
+ let s:=SourceParallelWorkerStopCaller.incoming entry tStart tasks written failed true SS.ExceptionalStop in
  exists first blocked mid visits,
  length first<=2 /\ actor<>0 /\
  SS.Runs s (first++[0;0;0]) blocked /\ SS.pc blocked=SS.LockPending /\
@@ -174,7 +168,7 @@ Definition Caught entry tasks actor birth timing low high failed out :=
 
 Theorem locked_fault prior old later entry tasks actor birth timing low high :
  history prior old -> R.Runs (R.embed old) later entry ->
- R.mainPC entry=SP.RegisterDrain tStart tasks ->
+ R.mainPC entry=SourceParallelInstallSpawnPrefix.RegisterDrain tStart tasks ->
  R.tasks entry actor=Some (R.task birth (R.Idle timing low high R.LockedStopBegin)) ->
  exists failed text out,
  report_call (start entry) failed text /\
@@ -183,11 +177,11 @@ Theorem locked_fault prior old later entry tasks actor birth timing low high :
 Proof.
  intros Prefix Later Phase Task.
  destruct (fault prior old later entry Prefix Later) as (failed & text & Call & Loop).
- destruct (SC.exceptional mode fuel pins ds hash parts base gate jobs sharedId noMark
+ destruct (SourceParallelWorkerStopCaller.exceptional mode fuel pins ds hash parts base gate jobs sharedId noMark
    stride total times programs prior old later entry tStart tasks Prefix Later Phase
    (events text) failed error Loop) as [Reached _].
  destruct Reached as (ticks & written & Drain & Mutex & Valid & Initial & _).
- set (s:=SC.incoming entry tStart tasks written failed true SS.ExceptionalStop).
+ set (s:=SourceParallelWorkerStopCaller.incoming entry tStart tasks written failed true SS.ExceptionalStop).
  destruct (SourceParallelWorkerStopRace.stop_while_locked hash base gate ds jobs s actor
    birth timing low high Valid eq_refl Task)
    as (first & blocked & mid & Bound & Nonzero & Request & Locked & Owner & Blocked &
@@ -221,12 +215,12 @@ Qed.
     exhausted-cursor boundary before registration with an available
     mutex. No stop, heartbeat, loop, or cleanup premise is required. *)
 Theorem exhausted_fault prior old tasks actor birth timing low high :
- history prior old -> W.mainPC old=SP.RegisterDrain tStart tasks ->
+ history prior old -> W.mainPC old=SourceParallelInstallSpawnPrefix.RegisterDrain tStart tasks ->
  W.workers old actor=Some (W.task birth (W.WaitBoundary timing low high)) ->
  M.owner (R.mutex (R.embed old))=None ->
  exists entry failed text out,
  R.Runs (R.embed old) [actor;actor;actor] entry /\
- R.mainPC entry=SP.RegisterDrain tStart tasks /\
+ R.mainPC entry=SourceParallelInstallSpawnPrefix.RegisterDrain tStart tasks /\
  R.tasks entry actor=Some (R.task birth (R.Idle timing low high R.LockedStopBegin)) /\
  report_call (start entry) failed text /\
  loop (start entry) (events text) failed [] (Fault error) /\
@@ -240,7 +234,7 @@ Proof.
  destruct (enter hash base gate ds jobs s actor birth timing low high Valid eq_refl
    (R.embedded_task_at old actor _ Task) Free) as (entry & Run & Same & Selected).
  change (R.Runs (R.embed old) [actor;actor;actor] entry) in Run.
- assert (At:R.mainPC entry=SP.RegisterDrain tStart tasks) by exact (eq_trans Same Phase).
+ assert (At:R.mainPC entry=SourceParallelInstallSpawnPrefix.RegisterDrain tStart tasks) by exact (eq_trans Same Phase).
  destruct (locked_fault prior old _ entry tasks actor birth timing low high Prefix Run At Selected)
    as (failed & text & out & Rest).
  exists entry,failed,text,out.

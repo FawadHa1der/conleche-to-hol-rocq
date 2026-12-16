@@ -23,24 +23,6 @@ Import ListNotations SourceIOEffects.
 Unset Implicit Arguments.
 Module SourceParallelSelectedExact.
 Import SourceParallelRefinedNotificationTransport SourceParallelWorkerStopCleanup.
-Module Race:=SourceParallelSelectedStopped.
-Module Resume:=SourceParallelSelectedResolve.
-Module Publish:=SourceParallelSelectedPublish.
-Module Release:=SourceParallelSelectedRelease.
-Module Drain:=SourceParallelSelectedDrain.
-Module SC:=SourceParallelWorkerStopCaller.
-Module T:=SourceParallelWorkerTaskStore.
-Module GlobalState:=SourcePromiseFineGlobalExecution.
-Module GlobalTrace:=SourcePromiseFineGlobalTrace.
-Module Inv:=SourcePromiseFineGlobalInvariant.
-Module Residual:=SourcePromiseFineInvariant.
-Module Computed:=SourceInstallComputedArray.
-Module PacketHistory:=SourcePromiseFineHistory.
-Module Later:=SourcePromiseFineHistoryLater.
-Module Origin:=SourceSchedulerQueueActorPacketOrigin.
-Module Count:=SourceSchedulerQueueActorCounterTicks.
-Module Pub:=SourceInstallPublicationControl.
-Module Rec:=SourceInstallRecordState.
 Local Notation caller := (C.caller W.Value).
 Definition project s:=Fine.project (PS.shared s).
 Definition state runtime:=project (caller runtime).
@@ -65,12 +47,12 @@ Proof.
  |s actor birth timing low high previous acquired At Returned Acquire
  |s actor birth timing low high raw At Invoke
  |s actor birth timing low high answer At Reply];try reflexivity.
- assert (Same:Count.routing Body.Packet (L.runtime Body.Packet out)=
-   Count.routing Body.Packet (R.queue s)).
+ assert (Same:SourceSchedulerQueueActorCounterTicks.routing Body.Packet (L.runtime Body.Packet out)=
+   SourceSchedulerQueueActorCounterTicks.routing Body.Packet (R.queue s)).
  { exact (proj1 (proj2 (L.stable Body.Packet actor _ _ Read))). }
  unfold state,project,Fine.project. f_equal.
- change (Origin.records Body.Packet (L.runtime Body.Packet out)=Origin.records Body.Packet (R.queue s)).
- unfold Origin.records,Count.scheduler. rewrite Same. reflexivity.
+ change (SourceSchedulerQueueActorPacketOrigin.records Body.Packet (L.runtime Body.Packet out)=SourceSchedulerQueueActorPacketOrigin.records Body.Packet (R.queue s)).
+ unfold SourceSchedulerQueueActorPacketOrigin.records,SourceSchedulerQueueActorCounterTicks.scheduler. rewrite Same. reflexivity.
 Qed.
 
 Lemma refined s actors out :
@@ -92,8 +74,8 @@ Proof.
 Qed.
 
 Lemma completed packet :
- P.Good (Rec.Done Body.Packet packet)
-   (Pub.reference Body.Packet (Publish.published packet)).
+ P.Good (SourceInstallRecordState.Done Body.Packet packet)
+   (SourceInstallPublicationControl.reference Body.Packet (SourceParallelSelectedPublish.published packet)).
 Proof.
  split;[reflexivity|]. intros [|[|i]];reflexivity.
 Qed.
@@ -102,9 +84,9 @@ Section Program.
 Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (ds:list Declaration) (hash:Name->nat) (parts:nat)
  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx) (gate jobs:nat).
-Local Notation valid := (Inv.Valid mode fuel pins ds hash parts (length ds)).
+Local Notation valid := (SourcePromiseFineGlobalInvariant.Valid mode fuel pins ds hash parts (length ds)).
 Local Notation history := (PS.Runs mode fuel pins ds hash parts base gate jobs).
-Local Notation expected := (PacketHistory.expected mode fuel pins ds hash parts).
+Local Notation expected := (SourcePromiseFineHistory.expected mode fuel pins ds hash parts).
 
 Theorem cleanup before after :
  CT.Trace W.Value before after ->
@@ -115,9 +97,9 @@ Proof.
  rewrite (CT.frame W.Value _ _ Run). split.
  - exact (proj1 (AH.history D.Slot _ _ Progress Good)).
  - split.
-   + intro owner. exact (Residual.later mode fuel pins ds hash parts _ owner _ _
+   + intro owner. exact (SourcePromiseFineInvariant.later mode fuel pins ds hash parts _ owner _ _
        (Workers owner) Progress).
-   + exists events. exact (Later.history mode fuel pins ds hash parts _ _ _ _ _
+   + exists events. exact (SourcePromiseFineHistoryLater.history mode fuel pins ds hash parts _ _ _ _ _
        Records Progress).
 Qed.
 
@@ -131,7 +113,7 @@ Proof.
    _ _ _ Actual) as [Shared _].
  destruct (SourcePromiseFineSchedulerTrace.projected mode fuel pins ds hash parts base gate jobs
    _ _ _ Shared) as (path & Projected & Members).
- exact (GlobalTrace.valid mode fuel pins ds hash parts (length ds) _ _ _ Projected Start).
+ exact (SourcePromiseFineGlobalTrace.valid mode fuel pins ds hash parts (length ds) _ _ _ Projected Start).
 Qed.
 
 Lemma initialized stride programs sharedId noMark actors old :
@@ -143,18 +125,18 @@ Proof.
  - exact (W.caller_history mode fuel pins ds hash parts base gate jobs sharedId noMark
      _ _ _ Run).
  - change (valid (Fine.project (Fine.initial ds hash base gate jobs))).
-   rewrite SourcePromiseFineSchedulerProjection.initial. apply Inv.initial.
+   rewrite SourcePromiseFineSchedulerProjection.initial. apply SourcePromiseFineGlobalInvariant.initial.
 Qed.
 
 Theorem exact_cell after key cell packet :
  0<parts -> valid (project after) ->
- nth_error (Resume.records after) key=Some cell ->
- P.Good (Rec.Done Body.Packet packet) (Pub.reference Body.Packet cell) ->
- packet=expected (Resume.array after) key.
+ nth_error (SourceParallelSelectedResolve.records after) key=Some cell ->
+ P.Good (SourceInstallRecordState.Done Body.Packet packet) (SourceInstallPublicationControl.reference Body.Packet cell) ->
+ packet=expected (SourceParallelSelectedResolve.array after) key.
 Proof.
  intros Positive [_ [_ [events Run]]] At Good.
- pose proof (PacketHistory.history mode fuel pins ds hash parts _ _ _ _ Positive Run) as History.
- exact (Computed.completed Body.Packet (expected (Resume.array after))
+ pose proof (SourcePromiseFineHistory.history mode fuel pins ds hash parts _ _ _ _ Positive Run) as History.
+ exact (SourceInstallComputedArray.completed Body.Packet (expected (SourceParallelSelectedResolve.array after))
    (length ds) events _ key cell packet History At Good).
 Qed.
 End Program.
@@ -164,18 +146,18 @@ Variables (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)
  (d:Declaration) (hash:Name->nat) (parts:nat)
  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx) (gate sharedId:nat).
 Local Notation ds := (d::[]).
-Local Notation valid := (Inv.Valid mode fuel pins ds hash parts (length ds)).
-Local Notation packet := (Resume.packet d hash parts).
-Local Notation expected := (PacketHistory.expected mode fuel pins ds hash parts).
+Local Notation valid := (SourcePromiseFineGlobalInvariant.Valid mode fuel pins ds hash parts (length ds)).
+Local Notation packet := (SourceParallelSelectedResolve.packet d hash parts).
+Local Notation expected := (SourcePromiseFineHistory.expected mode fuel pins ds hash parts).
 
 Theorem interrupted tStart k total times ms ns flush error stopped :
- Race.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
+ SourceParallelSelectedStopped.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
    times ms ns flush error stopped ->
  valid (state stopped).
 Proof.
  intros (old & entry & failed & text & Run & Main & Task & Wait & Lock & Entry &
    Report & Loop & Caught & written & actors & mid & Stop & First & Second & Walk & EffectsNow).
- destruct (SC.loop_frame mode fuel pins ds hash parts base gate 2 (Datatypes.S k) total
+ destruct (SourceParallelWorkerStopCaller.loop_frame mode fuel pins ds hash parts base gate 2 (Datatypes.S k) total
    0 _ _ _ _ _ _ _ Loop eq_refl) as [Caller _].
  eapply cleanup;[exact (proj1 EffectsNow)|].
  rewrite (stop _ _ _ Stop).
@@ -186,16 +168,16 @@ Qed.
 
 Theorem exact_packet tStart k total times ms ns flush error stopped result after :
  0<parts ->
- Race.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
+ SourceParallelSelectedStopped.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
    times ms ns flush error stopped ->
- Release.Completed mode fuel pins d hash parts base gate (caller stopped) result after ->
- valid (project after) /\ packet result=expected (Resume.array after) 0.
+ SourceParallelSelectedRelease.Completed mode fuel pins d hash parts base gate (caller stopped) result after ->
+ valid (project after) /\ packet result=expected (SourceParallelSelectedResolve.array after) 0.
 Proof.
  intros Positive RaceRun [Body [Path [Cells Rest]]].
  pose proof (preserved mode fuel pins ds hash parts base gate 2 _ _ Path
    (interrupted _ _ _ _ _ _ _ _ _ _ RaceRun)) as Valid.
  split;[exact Valid|].
- eapply exact_cell with (cell:=Publish.published (packet result)).
+ eapply exact_cell with (cell:=SourceParallelSelectedPublish.published (packet result)).
  - exact Positive.
  - exact Valid.
  - rewrite Cells. reflexivity.
@@ -204,17 +186,17 @@ Qed.
 
 Theorem exact_drain tStart k total times ms ns flush error ts te :
  0<parts -> exists stopped entry mid result runtime after,
- Race.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
+ SourceParallelSelectedStopped.Interrupted mode fuel pins d hash parts base gate sharedId true tStart k total
    times ms ns flush error stopped /\
- Drain.Integrated mode fuel pins d hash parts base gate sharedId tStart k stopped entry
+ SourceParallelSelectedDrain.Integrated mode fuel pins d hash parts base gate sharedId tStart k stopped entry
    mid result (SourceStats.add SourceStats.empty 0 ts te) runtime after /\
- Drain.External mode fuel pins d hash parts base gate sharedId tStart k total times ms ns
+ SourceParallelSelectedDrain.External mode fuel pins d hash parts base gate sharedId tStart k total times ms ns
    flush error entry mid /\
- valid (state (T.runtime after)) /\
- packet result=expected (slots (T.runtime after)) 0.
+ valid (state (SourceParallelWorkerTaskStore.runtime after)) /\
+ packet result=expected (slots (SourceParallelWorkerTaskStore.runtime after)) 0.
 Proof.
  intro Positive.
- destruct (Drain.drained_fault mode fuel pins d hash parts base gate sharedId
+ destruct (SourceParallelSelectedDrain.drained_fault mode fuel pins d hash parts base gate sharedId
    tStart k total times ms ns flush error ts te Positive)
    as (stopped & entry & mid & result & runtime & after & RaceRun & Integrated & External).
  pose proof Integrated as Copy.
