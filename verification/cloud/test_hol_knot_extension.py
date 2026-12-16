@@ -299,6 +299,58 @@ class Extension(unittest.TestCase):
             self.assertEqual(found, names)
 
 
+    def test_major_replay_matches_nine_passing_proofs_without_trace_tactics(self):
+        plan = select(119, 119)
+        row, = plan['ordered_sources']
+        filename = row['unit'].lower() + '.ml'
+        files = {filename: ext.stage_source(row)}
+        ext.wildcards.stage(plan, files)
+        data = files[filename]
+        folder = Path(__file__).resolve().parent / 'evidence/hol-major-focus-v1'
+        with tarfile.open(folder / 'trial-major-119-c.tar.gz') as trials:
+            path = 'hol-major-ctor/' + filename
+            candidate = trials.extractfile(path).read()
+            digest = hashlib.sha256(candidate).hexdigest()
+            self.assertEqual(digest, 'ad29ebd59abe9a2b3ff8128671ec2ce323882ebe1c3dc1585e6ffc3caba1d081')
+            # The six logging calls are the identity tactic. The two final FIRST
+            # alternatives only print a goal and fail if every other tactic failed.
+            logger = (b'  let mark label g =\n'
+                      br'    Printf.printf "\nMAJOR_STAGE %s\n%!" label;' b'\n'
+                      b'    print_goal g; Format.pp_print_flush Format.std_formatter (); ALL_TAC g in\n')
+            self.assertEqual(candidate.count(logger), 1)
+            cleaned = candidate.replace(logger, b'')
+            for tag in (b'guards', b'K bind', b'E bind', b'nested', b'witnesses', b'last'):
+                step = b'mark "' + tag + b'" THEN '
+                self.assertEqual(cleaned.count(step), 1)
+                cleaned = cleaned.replace(step, b'')
+            fallback = b';\n    PRINT_GOAL_TAC THEN NO_TAC]);;'
+            self.assertEqual(cleaned.count(fallback), 2)
+            self.assertEqual(data, cleaned.replace(fallback, b']);;'))
+            self.assertNotIn(b'PRINT_GOAL_TAC', data)
+            self.assertNotIn(b'MAJOR_STAGE', data)
+            build = 'hol-batch-next/tmpdu6uagtr'
+            raw = trials.extractfile(build + '/trial.json').read()
+            trial = json.loads(raw)
+            self.assertEqual(trial['targets'], [e['name'] for e in plan['expected_exact_exports']])
+            self.assertEqual(len(trial['targets']), 9)
+            receipts = sorted(p for p in trials.getnames() if p.startswith(build + '/evidence/')
+                              and p.endswith('/receipt.json'))
+            self.assertEqual(len(receipts), 2)
+            for p in receipts:
+                r = json.load(trials.extractfile(p))
+                for rel, expected in [(path, digest), (build + '/trial.json', hashlib.sha256(raw).hexdigest())]:
+                    self.assertEqual([v for k,v in r['inputs'].items() if k.endswith('/' + rel)], [expected])
+                self.assertEqual(r['status'], 'command_passed_not_proof_accepted')
+                self.assertEqual(r['exit_code'], 0)
+                log = trials.extractfile(p.replace('receipt.json', 'command.log')).read()
+                self.assertEqual(hashlib.sha256(log).hexdigest(), r['evidence_files']['command.log'])
+            observed = [s for s in log.decode(errors='replace').splitlines() if s.startswith('B113_')]
+            expected = ['B113_' + op + ' ' + tag for tag in trial['events'] for op in ('TRY', 'OK')]
+            self.assertEqual(observed, expected + ['B113_END'])
+            names = [e['local_name'] for e in plan['expected_exact_exports']]
+            self.assertEqual([s.split(':')[-1] for s in observed if s.startswith('B113_OK ' + row['unit'] + ':')
+                              and s.split(':')[-1] in names], names)
+
     def test_projection_replay_matches_all_six_passing_proofs(self):
         plan = select(118, 118)
         row, = plan['ordered_sources']

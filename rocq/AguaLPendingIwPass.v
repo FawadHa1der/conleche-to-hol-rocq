@@ -49,41 +49,54 @@ Proof.
 Qed.
 
 Local Opaque fields.
+Lemma forwarded_record fname width fuel args m ws t target :
+  lookup AguaCheckerSourceProgram fname = Some (recordDecl width (seq 1 (width-1))) ->
+  Z.of_nat width < wordModulus ->
+  run AguaCheckerSourceProgram fuel fname args m = Ok (ws,t) ->
+  (1 <= target < width)%nat ->
+  cell t (add (hd (W 0) ws) (W (Z.of_nat target))) = localsInit args target.
+Proof.
+  intros Lookup Small Run Target.
+  destruct (@invoke_body _ _ _ _ _ _ _ _ Lookup (from_run _ _ _ _ _ _ Run))
+    as (sig & last & Body & Result & Final).
+  destruct fuel as [|k]; [rewrite exec_zero in Body; discriminate|].
+  rewrite exec_unroll in Body. cbn [recordDecl body] in Body. reduce_body Body.
+  rewrite invoke_from_run in Body. cbn [heap] in Body.
+  destruct (run AguaCheckerSourceProgram k "iw_alloc" [W (Z.of_nat width)] m)
+    as [[ptr next]|err] eqn:Alloc; reduce_body Body; [|discriminate].
+  destruct (allocated _ _ _ _ _ Alloc) as (_ & Base & Safe & _).
+  rewrite U_W,Z.mod_small in Safe by lia.
+  assert (Room : U (hd (W 0) ptr) + Z.of_nat width < wordModulus) by lia.
+  rewrite Nat.eqb_refl in Body. reduce_body Body.
+  destruct (bound (hd (W 0) ptr) (words next (tier0 200)));
+    reduce_body Body; [|discriminate].
+  assert (Indices : Forall (fun i => (i < width)%nat) (seq 1 (width-1))).
+  { apply Forall_forall. intros i H. apply in_seq in H. lia. }
+  assert (Selected : existsb (Nat.eqb target) (seq 1 (width-1)) = true).
+  { apply existsb_exists. exists target. split; [apply in_seq; lia|apply Nat.eqb_refl]. }
+  match type of Body with
+  | step ?p ?e (fields _ _) ?mid = _ =>
+      assert (At : locals mid width = hd (W 0) ptr) by
+        (cbn [locals setHeap setLoc]; try rewrite Nat.eqb_refl; reflexivity);
+      destruct (record_fields p e width _ mid sig last Indices
+        ltac:(rewrite At; exact Room) Body) as [Signal _];
+      pose proof (field p e width target _ mid sig last (proj2 Target) Indices
+        ltac:(rewrite At; exact Room) Body) as Value;
+      rewrite At in Signal,Value
+  end.
+  rewrite Selected in Value. cbn [locals setLoc setHeap] in Value.
+  assert (Other : Nat.eqb target width = false) by (apply Nat.eqb_neq; lia).
+  rewrite Other in Value. apply (f_equal heap) in Final. cbn [heap] in Final.
+  subst sig t. rewrite Result. exact Value.
+Qed.
+
 Lemma forwarded fuel args m ws t target :
   run AguaCheckerSourceProgram fuel "check_block_pass_rec" args m = Ok (ws,t) ->
   (1 <= target < 19)%nat ->
   cell t (add (hd (W 0) ws) (W (Z.of_nat target))) = localsInit args target.
 Proof.
-  intros Run Target.
-  destruct (@invoke_body _ _ _ _ _ _ _ _ record19 (from_run _ _ _ _ _ _ Run))
-    as (sig & last & Body & Result & Final).
-  destruct fuel as [|k]; [rewrite exec_zero in Body; discriminate|].
-  rewrite exec_unroll in Body. cbn [recordDecl body] in Body. reduce_body Body.
-  rewrite invoke_from_run in Body. cbn [heap] in Body.
-  match type of Body with
-  | context [run ?p ?fuel "iw_alloc" ?params ?start] =>
-      destruct (run p fuel "iw_alloc" params start) as [[ptr next]|err] eqn:Alloc;
-        reduce_body Body; [|discriminate]
-  end.
-  destruct (allocated _ _ _ _ _ Alloc) as (_ & Base & Small & _).
-  assert (Nineteen : U (W (Z.of_nat 19)) = 19) by (rewrite U_W; reflexivity).
-  change (top m + U (W (Z.of_nat 19)) < wordModulus) in Small. rewrite Nineteen in Small.
-  assert (Room : U (hd (W 0) ptr) + Z.of_nat 19 < wordModulus) by (rewrite Base; exact Small).
-  destruct (bound (hd (W 0) ptr) (words next (tier0 200)));
-    reduce_body Body; [|discriminate].
-  assert (Indices : Forall (fun i => (i < 19)%nat) (seq 1 18)).
-  { apply Forall_forall. intros i H. apply in_seq in H. lia. }
-  assert (Selected : existsb (Nat.eqb target) (seq 1 18) = true).
-  { apply existsb_exists. exists target. split; [apply in_seq; lia|apply Nat.eqb_refl]. }
-  match type of Body with
-  | step ?p ?e (fields _ _) ?mid = _ =>
-      destruct (record_fields p e 19 _ mid sig last Indices Room Body) as [Signal _];
-      pose proof (field p e 19 target _ mid sig last (proj2 Target) Indices Room Body) as Value
-  end.
-  rewrite Selected in Value. cbn [locals setLoc setHeap Nat.eqb] in Signal,Value.
-  assert (Other : Nat.eqb target 19 = false) by (apply Nat.eqb_neq; lia).
-  rewrite Other in Value. apply (f_equal heap) in Final. cbn [heap] in Final.
-  subst sig t. rewrite Result. exact Value.
+  exact (forwarded_record _ 19 fuel args m ws t target record19
+    ltac:(unfold wordModulus; lia)).
 Qed.
 
 Definition Stored m pass :=

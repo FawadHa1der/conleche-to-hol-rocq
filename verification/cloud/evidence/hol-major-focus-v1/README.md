@@ -40,3 +40,8 @@ of each execution. The successful attempt took 27.807 seconds. The
 [archive](trial-major-119-c.tar.gz) preserves the candidate, generated
 modules, command logs, receipts and exact prerequisite selection.
 No full extension replay or registration follows from this diagnostic.
+
+The [extension tests](../../test_hol_knot_extension.py) compare the
+clean row 119 proofs against the successful archived trial after removal
+of tracing. All 25 tests passed with the [pinned replacements](../../hol_major_tactics.py).
+The clean version still requires the full replay.
