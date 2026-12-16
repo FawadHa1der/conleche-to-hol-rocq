@@ -120,10 +120,16 @@ class TestRestore(unittest.TestCase):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
             continuation = list(r.continuation_agua())
-            self.assertEqual(len(continuation), 27)
+            self.assertEqual(len(continuation), 50)
             self.assertEqual(len(list(r.continuation_main())), 7)
-            self.assertEqual([name for name, *_ in continuation[3:]],
+            self.assertEqual([name for name, *_ in continuation[3:27]],
                              [name for name in sorted(r.SOURCES) for _ in range(2)])
+            self.assertEqual([(n, paths[0].name) for n, _, paths, _ in continuation[27:]],
+                             sorted([(n, 'build.tar.gz') for n in r.RETURNS] +
+                                    [(n, 'new-compiler-outputs.tar.gz') for n in r.RETURNS
+                                     if n != 'agua-elf-output-local-v3']))
+            self.assertEqual(r.RETURNS[-1], 'agua-elf-return-trace-v1')
+            self.assertTrue(set(r.RETURNS) <= r.RETRY_COQDEP.keys())
 
     def test_changed_source_catalog(self):
         for name, _, paths, digest in r.continuation_agua():
@@ -134,6 +140,61 @@ class TestRestore(unittest.TestCase):
         sidecar.write_text('0' * 64)
         with patch.object(r, 'EV', self.root), self.assertRaisesRegex(ValueError, 'catalog mismatch'):
             list(r.continuation_agua())
+
+    def test_return_plan_matches_archived_bytes(self):
+        from rocq_plan_delta import encode, pack
+        folder = self.stage / 'trial'
+        folder.mkdir()
+        change = self.root / folder.name / 'delta.json'
+        change.parent.mkdir()
+        entry = dict(imports=[], sha256='1' * 64)
+        original = dict(proof_acceptance=False, full_port_complete=False, order=['A'], targets=['A'],
+                        module_count=1, modules=dict(A=entry))
+        base = encode(original)
+        updated = dict(entry, sha256='2' * 64)
+        plan = encode(dict(original, modules=dict(A=updated)))
+        pins = encode(dict(A=updated['sha256']))
+        change.write_bytes(encode(pack(base, plan, pins)))
+        staged = {'source-plan.json': plan, 'source-pins.json': pins}
+        for name, data in staged.items():
+            (folder / name).write_bytes(data)
+        with patch.object(r, 'EV', self.root):
+            r.return_plan(folder, base)
+            for name, data in staged.items():
+                (folder / name).write_bytes(data + b' ')
+                with self.assertRaisesRegex(ValueError, 'return plan or pins'):
+                    r.return_plan(folder, base)
+                (folder / name).write_bytes(data)
+            change.write_bytes(encode(pack(base, base, encode(dict(A=entry['sha256'])))))
+            with self.assertRaisesRegex(ValueError, 'return plan or pins'):
+                r.return_plan(folder, base)
+
+    def test_only_complete_return_origin(self):
+        base = self.root / 'agua-elf-print-request-v1/plan.json'
+        base.parent.mkdir()
+        base.write_bytes(b'base')
+        final = r.RETURNS[-1]
+        result = self.stage / final / 'result.json'
+        result.parent.mkdir()
+        row = dict(status='compiled_diagnostic_not_kernel_checked',
+                   failed_modules={}, blocked_modules={}, recursive_kernel_checked=False,
+                   proof_acceptance=False, full_port_complete=False)
+        result.write_text(json.dumps(row))
+        with patch.object(r, 'EV', self.root), patch.object(r, 'return_plan') as plan, \
+                patch.object(r, 'source_successes', return_value=range(2062)) as successes:
+            self.assertEqual(r.return_origin(self.stage), final)
+            self.assertEqual([call.args[0] for call in plan.call_args_list],
+                             [self.stage / name for name in r.RETURNS])
+            self.assertEqual([call.args[1] for call in successes.call_args_list], r.RETURNS)
+            for change in [dict(status='failed'), dict(blocked_modules={'B': ['A']}),
+                           dict(full_port_complete=True), dict(recursive_kernel_checked=True)]:
+                result.write_text(json.dumps(row | change))
+                with self.assertRaisesRegex(ValueError, 'incomplete return'):
+                    r.return_origin(self.stage)
+            result.write_text(json.dumps(row))
+            successes.return_value = range(2061)
+            with self.assertRaisesRegex(ValueError, 'incomplete return'):
+                r.return_origin(self.stage)
 
     def batch(self, start, item, *, extra=None, **changes):
         folder = self.root / r.DRIVER

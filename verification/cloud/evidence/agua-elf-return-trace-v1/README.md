@@ -29,3 +29,22 @@ targets. The audit, real external calls, startup, the parallel path
 and final correspondence remain open.
 
 `full_port_complete=false`.
+
+## Cloud recovery
+
+Run the following from the repository root for a temporary
+reconstruction, leaving installed compiler inputs untouched.
+
+```sh
+python3 -B verification/cloud/restore_rocq_origins.py agua --continuation
+```
+
+The [recovery trial](restore-trial.log) located the original
+compiler inputs of all 2,062 modules and checked 66,419 files.
+All [42 tests](restore-tests.log) passed. The loader verifies
+each contributing build, the archived plans against their deltas,
+and the source, object and receipt hashes. It reconstructs the
+complete final directory and only referenced inputs for supporting
+retries. To publish on a new instance with absent origins, add
+`--restore` and follow the emitted `--check-origins` command.
+Compiler recovery does not grant kernel credit.

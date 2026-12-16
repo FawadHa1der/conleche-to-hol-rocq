@@ -40,9 +40,16 @@ TIMED_STOPS = {
     SOURCES[9]: 'e8008f4fe023e4505b2e410ea20dd235bf14c88ff95ab0ec5f83416716c23cbf',
     SOURCES[10]: 'e0a01e13e7bbaa3821bfc99c6c47a39945b11b57a1e9bc26103d82cf9b78d88a',
 }
+# Keep the v9 verdict archive pins independent of the later return builds.
+MAIN_RETURN = [f'agua-elf-main-return-v{i}' for i in range(1, 6)]
+OUTPUT_LOCAL = [f'agua-elf-output-local-v{i}' for i in range(1, 6)]
+RETURNS = MAIN_RETURN[:2] + OUTPUT_LOCAL + MAIN_RETURN[2:] + ['agua-elf-service-ret-v1', 'agua-elf-return-trace-v1']
+RETURN_CATALOG = '80fd5f9b526d1592b27c7f57a1b09b852abb81f48e2869c8c1187b059d19a0d5'
 WORKERS = ['main-stop-race-v2']
 WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b179969727'
 RETRY_COQDEP = {
+    'agua-elf-service-ret-v1': '7999369e8d379496df93aa6b0452c74630c565f35fae44d3e88b626adaa95131',
+    'agua-elf-return-trace-v1': 'ada51435f503b50fca4494830e5d59e6b0da48d698dbc7966da9fd7871568f4b',
     RETRIES[0]: 'd8a2801bb5eb9deb34808b52434d1706c5a931ae9c68edeb96e3dc3e036fd00f',
     RETRIES[1]: '4834ed8258ef5757813e987b6b83a0df55178969bce292414af84e1bb36fa130',
     SOURCES[0]: '128e603101c065f32cb5d8950d17b619fd16b59235a320c555e060f84efd491c',
@@ -57,6 +64,16 @@ RETRY_COQDEP = {
     SOURCES[9]: 'dad7d8c30c06d675695872a7e27bf283a2d5d26fdf75d8556cf0576e0240b626',
     SOURCES[10]: 'a142dd9219c6d8c4db180fa3035b63b855827175c927369f3ad095ec87dd8f77',
     SOURCES[11]: '0602df3f2614e6bcf66274b83d147ea357f28a7490717a9154ca5b285d7edbbf',
+    MAIN_RETURN[0]: '2f805d3e7787fbd8d9ae37cb694f0855f915fafbc0683c576cd624848625e549',
+    MAIN_RETURN[1]: '7a75cbb6a09261fed766b1affc9e497d67e3bab3d1c4e5306b0db3e6b5f7ba7e',
+    MAIN_RETURN[2]: 'a9ec665438bc94c7e64dbc22115b4580e48eb59785a88a17c55c1c622a5c177e',
+    MAIN_RETURN[3]: '60340c8a7009017470cb998990a6038831856f93313ff84a96385dd411a65d76',
+    MAIN_RETURN[4]: '36e33b3dc9500a47d1b41b0cbccc15c0f32138920e670b0190dd2dcd958fada8',
+    OUTPUT_LOCAL[0]: 'c3f18dd8da4bbd18cf4b3e81cab04877a71af9c11aef277f16b5b2c36e58d7fd',
+    OUTPUT_LOCAL[1]: '6b8de6685f55dd7ddf969d8499fbebda9c5294e6f926c8a9fc78ac548f378651',
+    OUTPUT_LOCAL[2]: '13f57c42ca76a276e31e45674316d6ecd9a13a791041a19f91648223f9d99ff2',
+    OUTPUT_LOCAL[3]: 'e89797c8e35a1c965a5a3dd0231d708321240ab6ffe2c1a40af150953128a0a5',
+    OUTPUT_LOCAL[4]: 'ffb0a315440dc57e1105172537d4a42f4907012e0e2abdfbe1f01a7eedaefe20',
     WORKERS[0]: '5ad024a7f864639016fd4c5e1e10a3545b58ef430624ec89a9efd098ea0205a6',
 }
 COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
@@ -102,6 +119,10 @@ def continuation_agua():
     files.append(RETRIES[-1] + '/new-compiler-outputs.tar.gz')
     yield from catalog(files, RETRY_CATALOG)
     yield from diagnostics(SOURCES, SOURCE_CATALOG)
+    # Local retry 3 produced no new .vo files, but its markers are required by retry 4.
+    files = [name + '/build.tar.gz' for name in RETURNS]
+    files.extend(name + '/new-compiler-outputs.tar.gz' for name in RETURNS if name != OUTPUT_LOCAL[2])
+    yield from catalog(files, RETURN_CATALOG)
 
 
 def diagnostics(names, fingerprint):
@@ -409,6 +430,34 @@ def source_successes(stage, name):
     return modules
 
 
+def return_plan(folder, base):
+    # The archive contains the launch bytes. Validate the small, committed
+    # delta against those bytes instead of requiring a generated inputs/ tree.
+    from rocq_plan_delta import unpack as unpack_delta
+    change = json.loads((EV / folder.name / 'delta.json').read_bytes())
+    plan, pins = unpack_delta(base, change)
+    check(plan == (folder / 'source-plan.json').read_bytes() and
+          pins == (folder / 'source-pins.json').read_bytes(), 'return plan or pins differ: ' + folder.name)
+
+
+def return_origin(stage):
+    """Check every contributing retry, but expose only the complete return origin."""
+    base = (EV / 'agua-elf-print-request-v1/plan.json').read_bytes()
+    for name in RETURNS:
+        return_plan(stage / name, base)
+        modules = source_successes(stage, name)
+    final = RETURNS[-1]
+    result = json.loads((stage / final / 'result.json').read_bytes())
+    check(len(modules) == 2062 and result['status'] == 'compiled_diagnostic_not_kernel_checked'
+          and not result['failed_modules'] and not result['blocked_modules']
+          and not result['recursive_kernel_checked'] and not result['proof_acceptance']
+          and not result['full_port_complete'], 'incomplete return origin')
+    # verify_inputs follows each final marker to the original compiler. All 49
+    # new objects remain in the final selection, so the intermediate builds need
+    # only the dependency objects actually named by those compiler receipts.
+    return final
+
+
 def x64_evidence(stage):
     # This older run retained its metadata and logs loose. Source and object
     # bytes are available in downstream builds under the original SHA256.
@@ -491,7 +540,7 @@ def main():
     parser.add_argument('group', choices=TARGETS)
     parser.add_argument('--restore', action='store_true')
     parser.add_argument('--continuation', action='store_true',
-                        help='also recover acquisition and reachability origins or the Agua driver and source builds')
+                        help='include worker or Agua driver, source and sequential return origins')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
@@ -534,6 +583,7 @@ def main():
                 previous = name
             for name in SOURCES:
                 prefixes[name] = source_successes(stage, name)
+            targets.append(return_origin(stage))
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
         verify_inputs(stage, targets, snapshot, prefixes)
         if args.restore:
