@@ -18,3 +18,14 @@ all 1,333 source and direct import entries from the interrupted selection.
 It also checked the executable, command and limits. From this directory
 run `python3 -B inspect-start.py` with the original Linux builds and
 the sources at the launch revision. This inspection excludes live output.
+
+The [reconnection record](reconnect.log) was collected after the
+Cloud terminal lost session 42656. The session lookup reported
+`write_stdin failed: Unknown process id 42656`. The same Linux
+driver and child continued running. The child start time matched
+the saved samples and its command line matched the kernel request.
+At that observation the log contained 1,485 project library starts.
+No terminal return from the original session is available. The
+process observation gives no kernel credit. Inspect the kernel
+receipt, its hashed log and samples and the driver's final result
+before deciding whether a new run is needed.
