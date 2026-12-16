@@ -46,7 +46,7 @@ AUDITOR = 'Native_knot_export_audit'
 TERMINAL = 'Native_knot_end'
 
 
-def render(plan):
+def render(plan, tag='KNOT_'):
     tables = dict(EXPECTED=[], ARRAYS=[], DECLARATIONS=[], WITNESSES=[])
     for row in plan['expected_exact_exports']:
         tables['EXPECTED'].append(f'("{row["name"]}", {json.dumps(row["quotation"])})')
@@ -62,6 +62,8 @@ def render(plan):
     for name in plan['expected_type_witnesses']:
         tables['WITNESSES'].append(f'("{name}", {name})')
     text = checked_bytes(TEMPLATE, PINS[TEMPLATE]).decode()
+    require(tag in ('KNOT_', 'NEXT_') and text.count('KNOT_') == 5, 'unexpected audit template')
+    text = text.replace('KNOT_', tag)
     for key, rows in tables.items():
         require(text.count('@@' + key + '@@') == 1, 'missing audit table ' + key)
         text = text.replace('@@' + key + '@@', ';\n'.join(rows))
@@ -101,7 +103,11 @@ def predecessor(inputs):
 
 
 def prepare(build, last):
-    jobs, _, inputs, aliases, search, _, prefix, _ = hol_restore.prepare(build)
+    return stage(build, last, hol_restore.prepare(build))
+
+
+def stage(build, last, base):
+    jobs, _, inputs, aliases, search, _, prefix, _ = base
     for path, digest in PINS.items():
         require(sha(path) == digest, 'changed input ' + str(path))
         inputs[str(path)] = digest
@@ -160,21 +166,21 @@ def recursive_body(tree, name, schema):
     return closed
 
 
-def final_state(lines):
+def final_state(lines, expected="KNOT"):
     """Read the appended state independently of the predecessor phase labels."""
     data = {'TERM': [], 'TYPE': [], 'CONSTANT': []}
     rank = -1
     for line in lines[:-1]:
         label, phase, *fields = line.split('\t')
         kind = label.removeprefix('CLOUD_STAGE2_STATE_')
-        require(label == 'CLOUD_STAGE2_STATE_' + kind and kind in data and phase == 'KNOT',
+        require(label == 'CLOUD_STAGE2_STATE_' + kind and kind in data and phase == expected,
                 'unexpected final state record')
         require(list(data).index(kind) >= rank, 'out of order registry')
         rank = list(data).index(kind)
         data[kind].append(fields)
     counts = [sum(row[0] == k for row in data['TERM']) for k in ('AXIOM', 'DEFINITION', 'REWRITE')]
     counts += [len(data['TYPE']), len(data['CONSTANT'])]
-    require(lines[-1].split('\t') == ['CLOUD_STAGE2_STATE_END', 'KNOT', *map(str, counts)],
+    require(lines[-1].split('\t') == ['CLOUD_STAGE2_STATE_END', expected, *map(str, counts)],
             'incorrect final counts')
     return terms.validate_full_state(data)
 
@@ -199,6 +205,13 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
     split = next(i for i, line in enumerate(lines) if line.startswith('CLOUD_STAGE2_STATE_'))
     new = final_state(lines[split:])
     records = [line.split('\t') for line in observations('\n'.join(lines[:split]))]
+    return audit_records(old, new, plan, records, linked + loaded, units, AUDITOR, TERMINAL, 'KNOT_')
+
+
+def audit_records(old, new, plan, records, prior, units, auditor, terminal, tag):
+    """Check the exact export/declaration stream and ordered module registrations."""
+    require(units[-2:] == [auditor, terminal] and len(units) == len(set(units))
+            and not set(units).intersection(prior), 'unexpected auditor or registry')
     report = {'exports': [], 'declarations': [], 'renamings': [], 'witnesses': {},
               'proof_acceptance': False, 'full_port_complete': False}
 
@@ -214,13 +227,13 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
         name = row['name']
         opened = None
         if row.get('kind') == 'new_recursive_definition':
-            opened, = take('KNOT_HEAD', name, row['head'], extra=1)
+            opened, = take(tag + 'HEAD', name, row['head'], extra=1)
         rename_info = None
-        if records and records[0][0] == 'KNOT_RENAME':
-            src, dst, original = take('KNOT_RENAME', name, extra=3)
+        if records and records[0][0] == tag + 'RENAME':
+            src, dst, original = take(tag + 'RENAME', name, extra=3)
             rename_info = (src, dst)
             report['renamings'].append({'name': name, 'from': src, 'to': dst, 'raw': original})
-        expected, actual = [decode(value) for value in take('KNOT_' + kind, name, '0', '0', extra=2)]
+        expected, actual = [decode(value) for value in take(tag + kind, name, '0', '0', extra=2)]
         terms._same(expected, actual, 'changed proposition ' + name)
         if rename_info:
             require(rename(decode(original)['alpha'], *rename_info) == actual['alpha'],
@@ -236,20 +249,20 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
                      'expected': terms._public_term(expected), 'actual': terms._public_term(actual)})
 
     for i, unit in enumerate(units):
-        take('KNOT_LOADING', unit)
-        if unit == AUDITOR:
+        take(tag + 'LOADING', unit)
+        if unit == auditor:
             for row in plan['expected_exact_exports']:
                 pair('EXPORT', row, report['exports'])
             for row in plan['expected_exact_declaration_bindings']:
                 pair('DECLARATION', row, report['declarations'])
             for name in plan['expected_type_witnesses']:
-                raw, = take('KNOT_WITNESS', name, '0', '0', extra=1)
+                raw, = take(tag + 'WITNESS', name, '0', '0', extra=1)
                 decode(raw)
                 report['witnesses'][name] = raw
-            take('KNOT_COMPLETE')
-        if unit == TERMINAL:
-            take('KNOT_END')
-        take('KNOT_UNITS', unit, *sorted(linked + loaded + units[:i+1]))
+            take(tag + 'COMPLETE')
+        if unit == terminal:
+            take(tag + 'END')
+        take(tag + 'UNITS', unit, *sorted(prior + units[:i+1]))
     require(not records, 'unexpected trailing log events')
     declarations = {row['name']: row['actual']['hex'] for row in report['declarations']}
     report['registrations'] = check_delta(old, new, plan, declarations, report['witnesses'])
@@ -266,18 +279,27 @@ def main():
     build = args.build.absolute()
     require(build == build.resolve() and not build.exists(), 'choose a new unaliased build directory')
     require(65 <= args.last <= 110, 'outside reviewed registration range')
-    (plan, jobs, files, inputs, aliases, search, linked, loaded, units,
-     prior_log, prefix) = prepare(build, args.last)
+    prepared = prepare(build, args.last)
+    plan, jobs = prepared[:2]
     print(f'Validated {len(plan["ordered_sources"])} sources, {len(plan["expected_exact_exports"])} exports, '
           f'{len(plan["expected_exact_declaration_bindings"])} declarations, '
           f'{len(plan["expected_type_bindings"])} types and {len(jobs)} commands.', flush=True)
     if not args.execute:
         return
+    execute(build, prepared, audit_run, {})
+
+
+def execute(build, prepared, audit, origin):
+    """Run one fully staged segment and preserve the receipt chain, even on failure."""
+    (plan, jobs, files, inputs, aliases, search, linked, loaded, units,
+     prior_log, prefix) = prepared
+    require(prior_log is not None and build == build.resolve() and not build.exists(),
+            'missing predecessor or reused build directory')
     build.mkdir(parents=True)
     result = {'status': 'incomplete', 'full_port_complete': False, 'proof_acceptance': False,
               'stage3_review_sha256': PINS[REVIEW], 'commands': [], 'inputs': inputs,
               'scope': 'Mathematical replay of dynamic promise knot prerequisites.',
-              'first': 65, 'last': args.last}
+              'first': plan['first'], 'last': plan['last'], **origin}
     try:
         exclusive_json(build / 'knot-plan.json', plan)
         inputs[str(build / 'knot-plan.json')] = sha(build / 'knot-plan.json')
@@ -306,7 +328,7 @@ def main():
         cache = {}
         receipts = [hol_evidence.verify_command(entry, s2.RUNNER_SHA, cache) for entry in result['commands']]
         hol_evidence.verify_input_chain(receipts, inputs)
-        report = audit_run(attempt / 'command.log', prior_log, linked, loaded, units, prefix, plan)
+        report = audit(attempt / 'command.log', prior_log, linked, loaded, units, prefix, plan)
         exclusive_json(build / 'knot-audit.json', report)
         result.update(status='knot_mathematical_replay_passed_pending_review', baseline_units=linked,
                       audit_sha256=sha(build / 'knot-audit.json'), loaded_units=loaded + units)

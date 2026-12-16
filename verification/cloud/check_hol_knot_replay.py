@@ -41,16 +41,22 @@ def check_commands(build, jobs, entries, inputs):
 
 def check(build, last=110):
     require(65 <= last <= 110, 'outside reviewed registration range')
+    return reconstruct(build, 65, last, knot.prepare, knot.audit_run, {})
+
+
+def reconstruct(build, first, last, prepare, audit_run, origin):
+    """Rebuild one replay segment from its exact source and predecessor."""
     result_path = build / 'knot-result.json'
     require(result_path.is_file(), 'missing knot result in ' + str(build))
     result = json.loads(result_path.read_bytes())
     require(result['status'] == 'knot_mathematical_replay_passed_pending_review'
-            and result['first'] == 65 and result['last'] == last
+            and result['first'] == first and result['last'] == last
+            and all(result[key] == value for key, value in origin.items())
             and result['stage3_review_sha256'] == knot.PINS[knot.REVIEW]
             and result['proof_acceptance'] is False and result['full_port_complete'] is False,
             'incomplete or unexpected knot replay')
     (plan, jobs, files, inputs, aliases, search, linked, loaded, units,
-     prior_log, prefix) = knot.prepare(build, last)
+     prior_log, prefix) = prepare(build, last)
     files['knot-plan.json'] = (json.dumps(plan, indent=2, sort_keys=True) + '\n').encode()
     for name, data in files.items():
         path = build / name
@@ -62,12 +68,12 @@ def check(build, last=110):
     check_search(search, aliases, inputs)
     require(linked_units(logs[-2].read_text()) == linked == result['baseline_units']
             and loaded + units == result['loaded_units'], 'wrong OCaml registry')
-    audit = knot.audit_run(logs[-1], prior_log, linked, loaded, units, prefix, plan)
+    audit = audit_run(logs[-1], prior_log, linked, loaded, units, prefix, plan)
     require(audit == json.loads(checked_bytes(build / 'knot-audit.json', result['audit_sha256'])),
             'raw replay log does not reproduce the recorded audit')
     delta = audit['registrations']
     return {
-        'first': 65, 'last': last, 'sources': len(plan['ordered_sources']),
+        'first': first, 'last': last, **origin, 'sources': len(plan['ordered_sources']),
         'commands': len(logs), 'registered_units': len(linked + loaded + units),
         'exports': len(audit['exports']), 'declarations': len(audit['declarations']),
         'type_witnesses': len(audit['witnesses']), 'renamings': len(audit['renamings']),

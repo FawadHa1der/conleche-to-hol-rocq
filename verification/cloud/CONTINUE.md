@@ -141,6 +141,26 @@ with an unsolved goal. The [fuel and cache trial](evidence/hol-chained-effects-t
 then passed all 33 statements in 24.24 seconds. Combined replay and
 registration checking remain open.
 
+The [next replay planner](hol_knot_extension.py) selects rows 111–166
+and 320 exports. With the predecessor's reviewed result digest it
+reconstructs rows 65–110 and reuses the 49 authenticated object pairs.
+It replays their initializers in the same HOL process and compares
+the complete earlier audit stream. The finite-set audit records both
+sides of the transition, compared against adjacent bootstrap states.
+The three new datatypes require six exact witnesses. The dry run and
+tests have passed. There is no proof credit for the preview.
+
+```sh
+python3 -B verification/cloud/hol_knot_extension.py --build /workspace/.proof-native/hol-linux-knot-111-166-v1
+```
+
+For execution add `--predecessor` with the reviewed row 110 build
+directory and `--result-sha256` with its verified result digest, then
+`--execute`. For independent reconstruction use `--check` instead of
+`--execute` with the same remaining arguments. Use a fresh directory
+for each execution. The main branch of the replay still requires a
+successful row 110 run and registration review.
+
 The 1,019-module reset and guard build reached
 [843](evidence/agua-checker-reset-guards-v6/README.md),
 [880](evidence/agua-checker-reset-guards-v7/README.md),
@@ -163,7 +183,10 @@ compiled three more modules, including a schedule where a worker
 holds the idle lock. Two errors blocked five other modules.
 The [drain plan](evidence/main-stop-drain-v1/README.md) adds the
 worker task table, ordered joins and Main's exit on a first heartbeat
-failure. Compilation and recursive checking remain open.
+failure. The [selected installer](evidence/main-stop-selected-v1/README.md)
+adds a schedule where actor 1 resumes after cleanup and releases its
+claim. The new plan includes the earlier shutdown repairs and drain.
+Compilation and recursive checking remain open.
 Continue the shutdown, reachable heap and byte-backed reader proofs. Use one proof job
 at a time. The [workflow review](WORKFLOW_REVIEW.md)
 explains which historical checks apply to the old recovery route. The Linux
