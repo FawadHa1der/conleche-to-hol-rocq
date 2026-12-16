@@ -125,6 +125,10 @@ The [tail and queue draft](evidence/agua-elf-tail-queue-v1/README.md)
 adds the saved registers at print_verdict and ordered origins of pending
 slots. Its ten additions await compilation.
 
+The [cache and native-reduction diagnostic](evidence/hol-cache-native-trials-v1/README.md)
+prepares rows 111–113 together. The extension stages a local reversal
+proof for row 115 while preserving the original source providers.
+
 The [stage 2 HOL replay](evidence/hol-linux-stage2-single-v5/README.md)
 extended the mathematical prefix from 342 to 373. The
 [stage 3 review](evidence/hol-linux-stage3-single-v1/README.md) accepts

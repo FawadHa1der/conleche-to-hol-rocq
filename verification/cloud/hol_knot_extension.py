@@ -5,6 +5,7 @@ A preview uses only the planned registry. It never creates evidence or runs
 HOL. A replay requires the reviewed predecessor's exact result and objects.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -42,6 +43,42 @@ def bind(inputs, pins):
                 'conflicting or changed input ' + str(name))
 
 
+# Keep the reviewed 65–110 selector and historical providers byte-exact.
+# The core lacks MEM_REVERSE. Derive reversal of ALL in the original proof.
+# Each edit is (staged tactic, archived tactic), as in SOURCE_EDITS.
+STAGED_TACTICS = {
+    'Source_cached_comparison_lists': (
+        'd2e527aa3d9fc1b1ca443bec4d887871f555611df8f7705f09f73eec3e7334aa',
+        br'''    STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `!P (l:kexpr list). ALL P (REVERSE l) <=> ALL P l`
+      (fun th -> REWRITE_TAC[th]) THENL
+     [GEN_TAC THEN LIST_INDUCT_TAC THEN
+      ASM_REWRITE_TAC[REVERSE;ALL_APPEND;ALL] THEN MATCH_ACCEPT_TAC CONJ_SYM;
+      CONJ_TAC THENL
+       [MP_TAC(SPECL[`getAppArgs a`;`d:num`;`getAppFn a`] SOURCE_FRAME_MKAPPN);
+        MP_TAC(SPECL[`getAppArgs b`;`d:num`;`getAppFn b`] SOURCE_FRAME_MKAPPN)] THEN
+      ASM_REWRITE_TAC[MKAPPN_GETAPP] THEN ITAUT_TAC];
+    ALL_TAC] THEN''',
+        br'''    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_FRAME_MKAPPN;MKAPPN_GETAPP;ALL_MEM;MEM_REVERSE];ALL_TAC] THEN'''),
+}
+
+
+def stage_source(row):
+    name, src = row['unit'], row['source']
+    original = checked_bytes(knot.sources.local(src['path']), src['sha256'])
+    if name not in STAGED_TACTICS:
+        return original
+    digest, revised, old = STAGED_TACTICS[name]
+    require(src['sha256'] == src['historical_sha256'] and original.count(old) == 1,
+            'unexpected historical tactic ' + name)
+    staged = original.replace(old, revised)
+    require(staged.count(revised) == 1 and staged.replace(revised, old) == original,
+            'ambiguous tactic inverse ' + name)
+    require(hashlib.sha256(staged).hexdigest() == digest, 'wrong staged source ' + name)
+    src['staged_sha256'] = digest
+    return staged
+
+
 def extension(prior, inputs, last):
     require(111 <= last <= 166 and knot.ARITH_UNIT in prior and prior[-1] == knot.TERMINAL,
             'outside the reviewed extension or missing preceding knot')
@@ -60,9 +97,9 @@ def extension(prior, inputs, last):
     # the set auditor references uppercase HOL theorem bindings.
     opens = {unit: [] for unit in SUPPORT}
     for row in plan['ordered_sources']:
-        name, src = row['unit'], row['source']
+        name = row['unit']
         units.append(name)
-        files[name.lower() + '.ml'] = checked_bytes(knot.sources.local(src['path']), src['sha256'])
+        files[name.lower() + '.ml'] = stage_source(row)
         visibility = plan['interface_plan']['source_visibility_candidates'][name]
         opens[name] = list(visibility['candidate_additional_opens'])
         if row['order'] == 111:

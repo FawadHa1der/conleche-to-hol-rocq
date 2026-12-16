@@ -1,10 +1,12 @@
 """Tests for the transition between two replay segments. No proof execution."""
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import hol_knot_extension as ext
 import hol_set_sources
@@ -22,6 +24,39 @@ def registered(prior, units):
 
 
 class Extension(unittest.TestCase):
+    def test_comparison_list_tactic_and_original_statements(self):
+        plan = select(111, 115)
+        for row in plan['ordered_sources']:
+            src = row['source']
+            path = ext.knot.sources.local(src['path'])
+            original = path.read_bytes()
+            staged = ext.stage_source(row)
+            if row['order'] < 115:
+                self.assertEqual(staged, original)
+                self.assertNotIn('staged_sha256', src)
+                continue
+            self.assertEqual(row['unit'], 'Source_cached_comparison_lists')
+            digest, revised, old = ext.STAGED_TACTICS[row['unit']]
+            self.assertEqual(staged.count(revised), 1)
+            self.assertEqual(staged.replace(revised, old), original)
+            self.assertEqual(hashlib.sha256(original).hexdigest(), src['historical_sha256'])
+            self.assertEqual(hashlib.sha256(staged).hexdigest(), digest)
+            self.assertEqual(src['staged_sha256'], digest)
+            self.assertNotIn(b'MEM_REVERSE', staged)
+            self.assertEqual(ext.knot.sources.QUOTED.findall(original.decode()),
+                             ext.knot.sources.QUOTED.findall(staged.decode()))
+
+    def test_comparison_list_bad_tactics(self):
+        row, = select(115, 115)['ordered_sources']
+        name = row['unit']
+        digest, new, old = ext.STAGED_TACTICS[name]
+        for tactic, error in [((digest, new, old + b'x'), 'historical tactic'),
+                              ((digest, b'ALL_TAC', old), 'ambiguous tactic inverse'),
+                              ((digest, new + b' ', old), 'wrong staged source')]:
+            with patch.dict(ext.STAGED_TACTICS, {name: tactic}):
+                with self.assertRaisesRegex(ValueError, error):
+                    ext.stage_source(row)
+
     def test_label_substitution_does_not_rename_theorems(self):
         plan = select(111, 166)
         src = ext.knot.render(plan, 'NEXT_')
