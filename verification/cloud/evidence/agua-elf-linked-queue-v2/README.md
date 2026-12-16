@@ -148,3 +148,32 @@ It excludes timestamps and ownership. A missing result cannot be
 published. Only use `--preserve-failure` to retain a failed result outside
 normal diagnostic accounting. That option makes no accounting claim.
 Neither operation confers proof credit.
+
+## Terminal result
+
+The [compiler driver](driver.log) recorded 2,303 successful fresh
+compiles, 3,205 reuses, one source error and two blocked dependents.
+AguaLPendingFrontend could not rewrite the marker through a heap
+projection. AguaLELFLinkedQueue and AguaLELFQueuedRows consequently
+did not compile. [Dependency review](diagnostics.json) and the
+[origin check](check-origins.log) verified all 5,508 successful
+entries, including 60,026 original files. No recursive check ran.
+
+[The final contiguous batch](restore-5313.log) ends before the
+failed module. All 195 later successful markers were reuses from
+agua-pending-worker-v2. Their object bytes are available from the
+matching worker inputs. [The terminal supplement](save-terminal.json)
+added only 204 files. [The independent comparison](restore-terminal.json)
+matched 29,491 retained files and 191,949,981 bytes, including the
+compiler failure. The [manifest](terminal.json) SHA256 is
+`5765ca63176375a386af0bfe6c76252ee3940060857fa2433f8bd81e2d7aad6b`.
+
+[The timing summary](report-timing.json) for successful fresh compiles
+found 2,697 assumption reports totalling 3,609.208 seconds out of
+6,337.664 seconds of command time. Multiple queries in 359 files
+accounted for 1,280.041 seconds. Grouping those queries would still
+require checking the union of their dependencies. These numbers
+measure time spent and do not predict the savings.
+
+[The next plan](../agua-elf-linked-queue-v3/README.md) changes only
+the frontend proof. `full_port_complete=false`.

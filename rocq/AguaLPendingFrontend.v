@@ -90,7 +90,7 @@ Proof.
     (st_decls SourcePreludeParse.state) (st_decls user) Decoded)
     as (prefix & suffix & Rows & Length & Decode).
   assert (Count : U (readWord (heap front) (tier0 1) (W 240)) = Z.of_nat (List.length prefix)).
-  { rewrite Marker, Length.
+  { cbn [heap] in Marker. rewrite Marker, Length.
     change (U (W 11) = Z.of_nat (List.length SourcePreludeParse.declarations)).
     rewrite SourcePreludeParse.eleven_declarations, U_W. vm_compute. reflexivity. }
   destruct (checker_prepare_complete_pins names levels lists graph persistent scratch handles

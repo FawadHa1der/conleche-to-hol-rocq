@@ -24,3 +24,9 @@ waits for exit and requires a complete successful diagnostic result
 before launching the next compiler. Its process ID is specific to
 this attempt. On another machine use the incremental driver directly
 with restored origins and fresh output paths.
+
+The [wait](wait-linked.log) exited after the linked build reported
+one error. [The terminal result](terminal-tool-return.json) records
+the refusal. No compiler ran from this launcher. None of the three
+missing markers is in this selection. A [separate diagnostic](../agua-guards-and-map-v2/README.md)
+uses the same plan with the original successful compiles.
