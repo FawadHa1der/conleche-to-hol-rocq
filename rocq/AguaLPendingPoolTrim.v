@@ -33,8 +33,10 @@ Proof.
   revert s sig t. induction k as [|k IH]; intros s sig t Run; [discriminate|].
   rewrite exec_unroll in Run.
   cbn [scan step evalC evalCmp evalArgs evalE evalBin bind] in Run.
-  destruct (U (W 0) <? U (locals s 1)) eqn:Positive; cbn [bind] in Run.
-  - destruct (evalC test s) as [[|]|err] eqn:Test; cbn [bind] in Run; [| |discriminate].
+  destruct (U (W 0) <? U (locals s 1)) eqn:Positive;
+    cbn [step evalC evalCmp evalArgs evalE evalBin bind] in Run.
+  - destruct (evalC test s) as [[|]|err] eqn:Test;
+      cbn [step evalC evalCmp evalArgs evalE evalBin bind] in Run; [| |discriminate].
     + injection Run as Signal Same. subst sig t. split; [reflexivity|apply Z.le_refl].
     + destruct (IH (setLoc s 1 (sub (locals s 1) (W 1))) sig t Run) as [Heap Bound].
       split; [exact Heap|]. cbn [locals setLoc Nat.eqb] in Bound.
