@@ -1,0 +1,1008 @@
+{
+  "schema": "rocq_reuse_forecast_v1",
+  "scope": "Read-only selection with known inputs. Fresh outputs may unlock conditional descendants.",
+  "profile": "main",
+  "modules": 1793,
+  "selectable": 1762,
+  "compile_budget": 31,
+  "definite_compile_if_reached": 31,
+  "conditional": 0,
+  "shared_new": 22,
+  "minimal_roots": [
+    "SourceParallelWorkerEarlyDrain",
+    "SourceParallelWorkerRecurrentStopPhases",
+    "SourceParallelWorkerStopQuietDrain",
+    "SourceParallelSelectedHistory"
+  ],
+  "profile_roots": [
+    "SourceParallelWorkerEarlyDrain",
+    "SourceParallelWorkerRecurrentStopPhases",
+    "SourceParallelWorkerStopQuietDrain",
+    "SourceParallelSelectedHistory"
+  ],
+  "graph_roots_with_work": [
+    "SourceParallelWorkerEarlyDrain",
+    "SourceParallelWorkerStopQuietDrain",
+    "SourceParallelSelectedHistory"
+  ],
+  "targets": [
+    {
+      "target": "SourceParallelWorkerEarlyDrain",
+      "modules": 1772,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1754,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1758,
+      "compile_budget": 14,
+      "conditional": 0,
+      "extra_in_order": 14,
+      "extra_conditional": 0,
+      "unique_to_target": 4
+    },
+    {
+      "target": "SourceParallelWorkerRegisteredHistory",
+      "modules": 1755,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1754
+      },
+      "selectable": 1754,
+      "compile_budget": 1,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerInstallDrain",
+      "modules": 1768,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1754,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1758,
+      "compile_budget": 10,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopAvailability",
+      "modules": 1713,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1713
+      },
+      "selectable": 1713,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerQueueMutexAvailability",
+      "modules": 1713,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1713
+      },
+      "selectable": 1713,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceSchedulerQueueActorHeldReadPhases",
+      "modules": 270,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 270
+      },
+      "selectable": 270,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerWaitEntryPhases",
+      "modules": 1716,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1716
+      },
+      "selectable": 1716,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerHeldCountContinuation",
+      "modules": 1717,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1717
+      },
+      "selectable": 1717,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceSchedulerQueueActorHeldReadValue",
+      "modules": 279,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 279
+      },
+      "selectable": 279,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerCountDecision",
+      "modules": 1722,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1722
+      },
+      "selectable": 1722,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerWaitResumePhases",
+      "modules": 1723,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1722,
+        "/workspace/.proof-native/main-stop-race-v2": 1
+      },
+      "selectable": 1723,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerRecurrentStopPhases",
+      "modules": 1724,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1722,
+        "/workspace/.proof-native/main-stop-race-v2": 2
+      },
+      "selectable": 1724,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelHeldEntryRuntime",
+      "modules": 1717,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1717
+      },
+      "selectable": 1717,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerRefinedFoundation",
+      "modules": 1724,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1724
+      },
+      "selectable": 1724,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedStopInvariant",
+      "modules": 1725,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1725
+      },
+      "selectable": 1725,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceSchedulerQueueActorHeldReadInterference",
+      "modules": 280,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 280
+      },
+      "selectable": 280,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedQueueCore",
+      "modules": 1725,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1725
+      },
+      "selectable": 1725,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedQueueCountInvariant",
+      "modules": 1727,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1727
+      },
+      "selectable": 1727,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceSchedulerQueueActorNotificationTransport",
+      "modules": 237,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 237
+      },
+      "selectable": 237,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedNotificationTransport",
+      "modules": 1730,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1730
+      },
+      "selectable": 1730,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedMainQueueInvariant",
+      "modules": 1728,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1728
+      },
+      "selectable": 1728,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelRefinedStopWorkerFrames",
+      "modules": 1726,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1726
+      },
+      "selectable": 1726,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopSuffix",
+      "modules": 1733,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1733
+      },
+      "selectable": 1733,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopSuffixInvariant",
+      "modules": 1734,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1734
+      },
+      "selectable": 1734,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopNoMiss",
+      "modules": 1735,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1735
+      },
+      "selectable": 1735,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopCleanup",
+      "modules": 1736,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1736
+      },
+      "selectable": 1736,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopRun",
+      "modules": 1738,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1738
+      },
+      "selectable": 1738,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopMutex",
+      "modules": 1739,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1738,
+        "/workspace/.proof-native/main-stop-race-v2": 1
+      },
+      "selectable": 1739,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopCaller",
+      "modules": 1739,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739
+      },
+      "selectable": 1739,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopAcquired",
+      "modules": 1740,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 1
+      },
+      "selectable": 1740,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopReachable",
+      "modules": 1741,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 2
+      },
+      "selectable": 1741,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopFirstGet",
+      "modules": 1742,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopNextClaim",
+      "modules": 1743,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 1,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopSingleton",
+      "modules": 1743,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1743,
+      "compile_budget": 0,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopPublish",
+      "modules": 1744,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 2,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopNextInstall",
+      "modules": 1745,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 3,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopNextGet",
+      "modules": 1746,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 4,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopQuietLoop",
+      "modules": 1747,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 3
+      },
+      "selectable": 1742,
+      "compile_budget": 5,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopRaceTwo",
+      "modules": 1745,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1739,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1743,
+      "compile_budget": 2,
+      "conditional": 0,
+      "extra_in_order": 0,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopFinish",
+      "modules": 1762,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1753,
+        "/workspace/.proof-native/main-stop-race-v2": 2
+      },
+      "selectable": 1755,
+      "compile_budget": 7,
+      "conditional": 0,
+      "extra_in_order": 7,
+      "extra_conditional": 0,
+      "unique_to_target": 0
+    },
+    {
+      "target": "SourceParallelWorkerStopQuietDrain",
+      "modules": 1767,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1753,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1757,
+      "compile_budget": 10,
+      "conditional": 0,
+      "extra_in_order": 1,
+      "extra_conditional": 0,
+      "unique_to_target": 1
+    },
+    {
+      "target": "SourceParallelSelectedHistory",
+      "modules": 1777,
+      "origins": {
+        "/workspace/.proof-native/main-stop-install-drain-v1": 1754,
+        "/workspace/.proof-native/main-stop-race-v2": 4
+      },
+      "selectable": 1758,
+      "compile_budget": 19,
+      "conditional": 0,
+      "extra_in_order": 4,
+      "extra_conditional": 0,
+      "unique_to_target": 4
+    }
+  ],
+  "new_by_target_set": [
+    {
+      "targets": [
+        "SourceParallelWorkerEarlyDrain",
+        "SourceParallelWorkerInstallDrain",
+        "SourceParallelWorkerStopRaceTwo",
+        "SourceParallelSelectedHistory"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopRaceCatch",
+        "SourceParallelWorkerStopRaceTwo"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerEarlyDrain",
+        "SourceParallelWorkerInstallDrain",
+        "SourceParallelSelectedHistory"
+      ],
+      "modules": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedStopped",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedPublish",
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedTiming"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerEarlyDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerCleanupInstaller",
+        "SourceParallelWorkerEarlyClaim",
+        "SourceParallelWorkerEarlyFault",
+        "SourceParallelWorkerEarlyDrain"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerEarlyDrain",
+        "SourceParallelWorkerRegisteredHistory",
+        "SourceParallelWorkerInstallDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerRegisteredHistory"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerEarlyDrain",
+        "SourceParallelWorkerInstallDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerInstallDrain"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopNextClaim",
+        "SourceParallelWorkerStopPublish",
+        "SourceParallelWorkerStopNextInstall",
+        "SourceParallelWorkerStopNextGet",
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopNextClaim"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopPublish",
+        "SourceParallelWorkerStopNextInstall",
+        "SourceParallelWorkerStopNextGet",
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopPublish"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopNextInstall",
+        "SourceParallelWorkerStopNextGet",
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopNextInstall"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopNextGet",
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopNextGet"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopQuietLoop"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopFinish",
+        "SourceParallelWorkerStopQuietDrain",
+        "SourceParallelSelectedHistory"
+      ],
+      "modules": [
+        "SourceProcessRun",
+        "SourceProcessMain",
+        "SourceParallelMainStoredDrain",
+        "SourceParallelWorkerStopStored"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopFinish",
+        "SourceParallelSelectedHistory"
+      ],
+      "modules": [
+        "SourceIORun",
+        "SourceIOMain",
+        "SourceParallelWorkerStopFinish"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelWorkerStopQuietDrain"
+      ],
+      "modules": [
+        "SourceParallelWorkerStopQuietDrain"
+      ]
+    },
+    {
+      "targets": [
+        "SourceParallelSelectedHistory"
+      ],
+      "modules": [
+        "SourceParallelSelectedPrefix",
+        "SourceParallelSelectedDrain",
+        "SourceParallelSelectedExact",
+        "SourceParallelSelectedHistory"
+      ]
+    }
+  ],
+  "pending": {
+    "SourceParallelWorkerStopRaceCatch": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "SourceParallelWorkerStopRaceTwo": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopRaceCatch"
+      ]
+    },
+    "SourceParallelSelectedClaim": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopRaceCatch",
+        "SourceParallelWorkerStopRaceTwo"
+      ]
+    },
+    "SourceParallelSelectedStopped": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelWorkerStopRaceCatch"
+      ]
+    },
+    "SourceParallelSelectedResolve": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedStopped"
+      ]
+    },
+    "SourceParallelSelectedPublish": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped"
+      ]
+    },
+    "SourceParallelSelectedRelease": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedPublish",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped"
+      ]
+    },
+    "SourceParallelWorkerCleanupInstaller": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedPublish",
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedResolve"
+      ]
+    },
+    "SourceParallelWorkerEarlyClaim": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelWorkerCleanupInstaller",
+        "SourceParallelWorkerStopRaceTwo"
+      ]
+    },
+    "SourceParallelSelectedTiming": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped",
+        "SourceParallelWorkerStopRaceCatch"
+      ]
+    },
+    "SourceParallelWorkerRegisteredHistory": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "SourceParallelWorkerInstallDrain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped",
+        "SourceParallelSelectedTiming",
+        "SourceParallelWorkerRegisteredHistory",
+        "SourceParallelWorkerStopRaceCatch"
+      ]
+    },
+    "SourceParallelWorkerEarlyFault": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedTiming",
+        "SourceParallelWorkerCleanupInstaller",
+        "SourceParallelWorkerEarlyClaim",
+        "SourceParallelWorkerInstallDrain",
+        "SourceParallelWorkerRegisteredHistory",
+        "SourceParallelWorkerStopRaceCatch"
+      ]
+    },
+    "SourceParallelWorkerEarlyDrain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedPublish",
+        "SourceParallelSelectedResolve",
+        "SourceParallelWorkerCleanupInstaller",
+        "SourceParallelWorkerEarlyClaim",
+        "SourceParallelWorkerEarlyFault",
+        "SourceParallelWorkerInstallDrain",
+        "SourceParallelWorkerRegisteredHistory"
+      ]
+    },
+    "SourceParallelWorkerStopNextClaim": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "SourceParallelWorkerStopPublish": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopNextClaim"
+      ]
+    },
+    "SourceParallelWorkerStopNextInstall": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopNextClaim",
+        "SourceParallelWorkerStopPublish"
+      ]
+    },
+    "SourceParallelWorkerStopNextGet": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopNextClaim",
+        "SourceParallelWorkerStopNextInstall"
+      ]
+    },
+    "SourceParallelWorkerStopQuietLoop": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopNextGet"
+      ]
+    },
+    "SourceProcessRun": {
+      "reason": "no_selectable_receipt",
+      "unknown_inputs": []
+    },
+    "SourceIORun": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceProcessRun"
+      ]
+    },
+    "SourceProcessMain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceProcessRun"
+      ]
+    },
+    "SourceIOMain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceIORun",
+        "SourceProcessMain"
+      ]
+    },
+    "SourceParallelMainStoredDrain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceProcessMain"
+      ]
+    },
+    "SourceParallelWorkerStopStored": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelMainStoredDrain",
+        "SourceProcessMain"
+      ]
+    },
+    "SourceParallelWorkerStopFinish": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceIOMain",
+        "SourceIORun",
+        "SourceParallelWorkerStopStored",
+        "SourceProcessMain",
+        "SourceProcessRun"
+      ]
+    },
+    "SourceParallelWorkerStopQuietDrain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelWorkerStopQuietLoop",
+        "SourceParallelWorkerStopStored"
+      ]
+    },
+    "SourceParallelSelectedPrefix": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelMainStoredDrain",
+        "SourceParallelWorkerStopStored"
+      ]
+    },
+    "SourceParallelSelectedDrain": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceIOMain",
+        "SourceParallelMainStoredDrain",
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedPrefix",
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped",
+        "SourceParallelSelectedTiming",
+        "SourceParallelWorkerStopFinish",
+        "SourceParallelWorkerStopStored",
+        "SourceProcessMain"
+      ]
+    },
+    "SourceParallelSelectedExact": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedDrain",
+        "SourceParallelSelectedPublish",
+        "SourceParallelSelectedRelease",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped"
+      ]
+    },
+    "SourceParallelSelectedHistory": {
+      "reason": "no_source_marker",
+      "unknown_inputs": [
+        "SourceParallelSelectedClaim",
+        "SourceParallelSelectedDrain",
+        "SourceParallelSelectedExact",
+        "SourceParallelSelectedResolve",
+        "SourceParallelSelectedStopped"
+      ]
+    }
+  },
+  "active_origins": {
+    "/workspace/.proof-native/main-stop-install-drain-v1": 1754,
+    "/workspace/.proof-native/main-stop-race-v2": 8
+  },
+  "conditional_only_origins": [],
+  "redundant_origins_in_order": [],
+  "origin_priority": [
+    "/workspace/.proof-native/main-stop-install-drain-v1",
+    "/workspace/.proof-native/main-stop-race-v2"
+  ],
+  "origin_files_hashed": 20184,
+  "proof_job_run": false,
+  "recursive_kernel_checked": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "plan_sha256": "27102672cf8c1fa61d237d55b9ab4c0a2b07734c04520bc270514b42fcc97f2e"
+}
