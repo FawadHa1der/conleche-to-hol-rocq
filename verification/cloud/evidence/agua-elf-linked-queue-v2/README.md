@@ -72,3 +72,7 @@ the receipts before saving a new batch. It never starts Rocq or pushes
 files. It stops at the first failure or gap and can save a short final
 batch. A successful checkpoint does not imply successful compilation
 of the remaining targets. See the [99 tests](follow-tests.log).
+
+The [next 150 entries](compiled-3251-3400.json) include 125 fresh
+compiles and 25 reuses. [Restore verification](restore-3400.log)
+now reaches module 3,400.
