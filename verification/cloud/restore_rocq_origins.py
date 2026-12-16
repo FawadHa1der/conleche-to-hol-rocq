@@ -3,7 +3,7 @@
 
 The default trial checks a private temporary reconstruction and retains nothing.
 --restore publishes only to absent origin paths for rocq_incremental --check-origins.
-Existing shared main inputs must match the entire staged subset and are left untouched.
+Shared inputs must match the staged files and marker inventory and are left untouched.
 No archived code runs. This script does not verify the compiler or accept a proof.
 """
 import argparse
@@ -69,6 +69,29 @@ WORKERS = ['main-stop-race-v2']
 WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b179969727'
 DRAIN = 'main-stop-install-drain-v1'
 DRAIN_CATALOG = '72004d10e435e1cf58ebf11a5afe3b989534a466192e2ddec49d40a4492735da'
+# Immediate origin order is part of each build identity. The v1 core attempt
+# has no compiler archive. The v4 x64 audit contributes no new compiler output.
+ORDERED = 'agua-ordered-workers-v3'
+ORDERED_FIRST = 'agua-ordered-workers-v1'
+ORDERED_SECOND = 'agua-ordered-workers-v2'
+CORE2, CORE3, CORE4 = (f'agua-worker-core-local-v{i}' for i in (2, 3, 4))
+READ1, READ2, READ3 = (f'x64-main-read-local-v{i}' for i in (1, 2, 3))
+ORDERED_BASE = (*AUDIT_ORIGINS, DRAIN, 'agua-checker-reset-guards-v12')
+READ_BASE = (ORDERED_FIRST, AUDIT_MIXED, AUDIT_LINKED, DRAIN)
+ORDERED_PARENTS = {
+    ORDERED_FIRST: ORDERED_BASE,
+    ORDERED_SECOND: (ORDERED_FIRST, *ORDERED_BASE),
+    CORE2: (ORDERED_SECOND, ORDERED_FIRST, *ORDERED_BASE),
+    CORE3: (CORE2,),
+    CORE4: (CORE3,),
+    'agua-worker-block-local-v1': (CORE2, ORDERED_SECOND, ORDERED_FIRST, *ORDERED_BASE),
+    READ1: READ_BASE,
+    READ2: (READ1, *READ_BASE),
+    READ3: (READ2,),
+    ORDERED: (CORE4, 'agua-worker-block-local-v1', READ3, *ORDERED_BASE),
+}
+ORDERED_DELTA = 'd61608d202f3764dd63aee17f623fb38b78eae29a4c4c7db1b496f9a61b1555e'
+ORDERED_CATALOG = 'b120f18b10507ec3a618eecd67855b999bee01ba2b2c39a422f4876a5b66cfd2'
 RETRY_COQDEP = {
     LINKED: LINKED_INDEX,
     DRAIN: 'f1c5f4f30ff99cb817c62d6be051b0b3f827715ad5c6360be3c7fb6ba672b758',
@@ -493,6 +516,13 @@ def delta_plan(folder, base):
           pins == (folder / 'source-pins.json').read_bytes(), 'delta plan or pins differ: ' + folder.name)
 
 
+def compile_id(folder, module):
+    marker = driver_marker(folder, module)
+    ref = marker.get('original_compile_receipt', marker)
+    return (marker['source_sha256'], marker['object_sha256'], marker['dependencies'],
+            ref['receipt'], ref['receipt_sha256'])
+
+
 def worker_origins(stage):
     """Expose two complementary partial builds, without copying four full ancestors."""
     delta_plan(stage / DRAIN, (EV / 'main-stop-selected-v2/plan.json').read_bytes())
@@ -503,18 +533,12 @@ def worker_origins(stage):
           'wrong worker coverage')
     # The older selections remain available for original compiler receipts.
     # Require every older success to be represented by the same compile.
-    def compile_id(name, module):
-        marker = driver_marker(stage / name, module)
-        ref = marker.get('original_compile_receipt', marker)
-        return (marker['source_sha256'], marker['object_sha256'], marker['dependencies'],
-                ref['receipt'], ref['receipt_sha256'])
-
-    known = {m: compile_id(WORKERS[0], m) for m in race}
+    known = {m: compile_id(stage / WORKERS[0], m) for m in race}
     for name in [*TARGETS['main'], *MORE_MAIN]:
         modules = json.loads((stage / name / 'source-plan.json').read_bytes())['modules']
         check(modules and modules.keys() <= race, 'missing worker ancestor: ' + name)
         for module in modules:
-            check(compile_id(name, module) == known[module], 'different worker ancestor: ' + module)
+            check(compile_id(stage / name, module) == known[module], 'different worker ancestor: ' + module)
     return prefixes
 
 
@@ -543,17 +567,25 @@ def queue_archives():
     return json.loads(raw)
 
 
-def audit_archives():
-    """Pin the four build retries and four object archives without changing --linked."""
+def compact_archives(builds, fingerprint, label):
+    """Bind both parts of every compact retry independently of older catalogs."""
     files = {}
-    for name in AUDIT_PARENTS:
+    for name in builds:
         directory = EV / name
         files[name + '/build.retry.xz'] = json.loads((directory / 'archive.json').read_bytes())['archive_sha256']
         output = 'new-compiler-outputs.tar.gz'
         files[name + '/' + output] = (directory / (output + '.sha256')).read_text().split()[0]
-    check(digest(''.join(f'{k} {files[k]}\n' for k in sorted(files)).encode()) == AUDIT_CATALOG,
-          'different audit archive catalog')
+    check(digest(''.join(f'{k} {files[k]}\n' for k in sorted(files)).encode()) == fingerprint,
+          'different ' + label + ' archive catalog')
     return files
+
+
+def audit_archives():
+    return compact_archives(AUDIT_PARENTS, AUDIT_CATALOG, 'audit')
+
+
+def ordered_archives():
+    return compact_archives(ORDERED_PARENTS, ORDERED_CATALOG, 'ordered')
 
 
 def audit_compiles(stage, name, parents):
@@ -576,12 +608,13 @@ def audit_compiles(stage, name, parents):
         previous = Path(marker['origin_marker']['path']).parents[1].name
         check(previous in parents, 'unexpected compiler parent: ' + module)
         check_copy(stage, previous, module, marker)
-    if name in AUDIT_ORIGINS:
+    if name in AUDIT_ORIGINS or name == ORDERED:
         check(result['status'] == 'compiled_diagnostic_not_kernel_checked'
               and not result['failed_modules'] and not result['blocked_modules']
               and result['compile_only'] is True and result['recursive_kernel_checked'] is False
               and result['proof_acceptance'] is False and result['full_port_complete'] is False,
-              'incomplete audit compiler origin: ' + name)
+              'incomplete ' + ('ordered' if name == ORDERED else 'audit') + ' compiler origin: ' + name)
+    return result
 
 
 def audit_selection(plans, selected):
@@ -610,6 +643,43 @@ def audit_inputs(stage):
     audit_selection([json.loads((stage / name / 'source-plan.json').read_bytes()) for name in AUDIT_ORIGINS],
                     json.loads(plan))
     print('Verified the 5,535-module compiler selection. No kernel result.', flush=True)
+
+
+def ordered_inputs(stage):
+    """Check each partial compiler run, then expose one complete selection."""
+    from rocq_plan_delta import unpack as unpack_delta
+    rows = (EV / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+    contributed, selected = {}, set()
+    for name, parents in ORDERED_PARENTS.items():
+        delta_plan(stage / name, rows)
+        result = audit_compiles(stage, name, parents)
+        if name == ORDERED:
+            selected = set(result['compiled_modules']) | set(result['reused_modules'])
+        for module in result['compiled_modules']:
+            check(module not in contributed, 'duplicate ordered compile: ' + module)
+            contributed[module] = compile_id(stage / name, module)
+    # retry.unpack checks the full module partition, including stops, failures
+    # and blocked modules. Every new successful compile is used in v3. Only
+    # restore the intermediate .vo copies needed by actual compiler receipts.
+    check(len(selected) == 5982 and len(contributed) == 146 and contributed.keys() <= selected,
+          'different ordered compiler coverage')
+    for module, original in contributed.items():
+        check(compile_id(stage / ORDERED, module) == original,
+              'different ordered compiler receipt: ' + module)
+    # The 57-target audit adds 20 linked modules that the nine worker
+    # targets alone do not reach. Check the union and exact target order.
+    raw = (EV / 'agua-ordered-audit-v1/delta.json').read_bytes()
+    check(digest(raw) == ORDERED_DELTA, 'different ordered plan delta')
+    plan, _ = unpack_delta(rows, json.loads(raw))
+    plans = [json.loads((stage / name / 'source-plan.json').read_bytes())
+             for name in (ORDERED, *AUDIT_ORIGINS)]
+    combined = json.loads(plan)
+    audit_selection(plans, combined)
+    check(selected == plans[0]['modules'].keys() and len(combined['modules']) == 6002
+          and len(combined['targets']) == 57
+          and selected | plans[1]['modules'].keys() == combined['modules'].keys(),
+          'incomplete ordered audit pair')
+    print('Verified 146 new compiles in 5,982 modules and the 6,002-module union. No kernel result.', flush=True)
 
 
 def queue_inputs(stage, archives):
@@ -787,6 +857,12 @@ def install_origins(stage, names, shared):
             check(not current.is_symlink() and (current.is_dir() if item.is_dir() else
                   current.is_file() and sha(current) == sha(item)),
                   'conflicting shared origin: ' + str(current))
+        # A later --check-origins walks the whole plan. A stray marker
+        # could turn a failed or unattempted module into a reuse candidate.
+        if (source / 'compiled').is_dir():
+            check({p.name for p in (source / 'compiled').iterdir()} ==
+                  {p.name for p in (destination / 'compiled').iterdir()},
+                  'different shared marker inventory: ' + name)
         print('verified existing shared origin', name, flush=True)
     for name in sorted(fresh):
         destination = BASE / name
@@ -806,9 +882,15 @@ def main():
                         help='also restore the worker queue and completed linked frontend batches')
     parser.add_argument('--audit', action='store_true',
                         help='include both compiler origins for the 5,535-module Agua audit, implying --linked')
+    parser.add_argument('--ordered', action='store_true',
+                        help='include the 5,982-module ordered workers and main drain, implying --audit')
     parser.add_argument('--snapshot', action='store_true',
                         help='read archives and controls from a staged checkout while Git is fetching')
     args = parser.parse_args()
+    if args.ordered:
+        if args.group != 'agua':
+            parser.error('--ordered requires the agua group')
+        args.audit = True
     if args.audit:
         if args.group != 'agua':
             parser.error('--audit requires the agua group')
@@ -837,6 +919,11 @@ def main():
         if args.audit:
             # Decode the compact base once for both the queue and the later diagnostics.
             archives.update(audit_archives())
+        if args.ordered:
+            # special('main') is already present for the linked queue.
+            specs.extend(standard('main'))
+            specs.extend(continuation_main())
+            archives.update(ordered_archives())
     names = {name for name, _, _, _ in specs}
     if args.linked:
         names.update(k.split('/')[0] for k in archives)
@@ -847,6 +934,10 @@ def main():
             names.add(DRIVER)
             targets.extend([DRIVER, *RETRIES, *SOURCES])
     shared = {s[0] for s in special('main')} if args.linked or args.group == 'main' else set()
+    if args.ordered:
+        # Support an earlier main --continuation or agua --audit restore
+        # without merging or overwriting any existing directories.
+        shared = names - ORDERED_PARENTS.keys()
     if args.restore:
         for name in names - shared:
             check(not os.path.lexists(BASE / name), 'destination exists: ' + name)
@@ -857,7 +948,7 @@ def main():
         if args.group == 'agua':
             x64_evidence(stage)
         prefixes = {}
-        if args.continuation and args.group == 'main':
+        if args.ordered or (args.continuation and args.group == 'main'):
             prefixes = worker_origins(stage)
         if DRIVER in targets:
             prefixes[DRIVER] = restore_batches(stage)
@@ -873,7 +964,11 @@ def main():
             targets.extend([QUEUE, LINKED])
             if args.audit:
                 audit_inputs(stage)
-                targets.extend(AUDIT_ORIGINS)
+                if args.ordered:
+                    ordered_inputs(stage)
+                    targets = [ORDERED, *AUDIT_ORIGINS, DRAIN, *WORKERS, *targets]
+                else:
+                    targets.extend(AUDIT_ORIGINS)
         check({p.name for p in stage.iterdir()} == names, 'unexpected staging directories')
         verify_inputs(stage, targets, snapshot, prefixes, trial=not args.restore)
         if args.restore:

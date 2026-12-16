@@ -232,6 +232,161 @@ class TestRestore(unittest.TestCase):
             r.verify_inputs(self.stage, ['retry'])
         self.assertFalse((self.stage/'retry/A.vo').exists())
 
+    def test_shared_extra_marker_prevents_other_move(self):
+        self.shared_fixture()
+        for root in (self.stage, self.base):
+            (root/'shared/compiled').mkdir()
+        (self.base/'shared/compiled/Unattempted.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'shared marker inventory'):
+            self.install()
+        self.assertFalse((self.base/'other').exists())
+
+    def test_ordered_catalog_and_origin_order(self):
+        files = r.ordered_archives()
+        self.assertEqual(len(files), 20)
+        self.assertTrue(files.keys().isdisjoint(r.queue_archives() | r.audit_archives()))
+        known = {*r.AUDIT_ORIGINS, r.DRAIN, 'agua-checker-reset-guards-v12'}
+        for name, parents in r.ORDERED_PARENTS.items():
+            self.assertLessEqual(set(parents), known)
+            self.assertNotIn(name, known)
+            for filename in ('build.retry.xz', 'new-compiler-outputs.tar.gz'):
+                self.assertRegex(files[name+'/'+filename], '^[0-9a-f]{64}$')
+            known.add(name)
+        self.assertEqual(list(r.ORDERED_PARENTS)[-1], r.ORDERED)
+        self.assertEqual(r.sha(r.EV/'agua-ordered-audit-v1/delta.json'), r.ORDERED_DELTA)
+
+    def test_ordered_sidecars_bound_independently(self):
+        for name in r.ORDERED_PARENTS:
+            (self.root/name).mkdir()
+            for filename in ('archive.json', 'new-compiler-outputs.tar.gz.sha256'):
+                (self.root/name/filename).write_bytes((r.EV/name/filename).read_bytes())
+        with patch.object(r, 'EV', self.root):
+            r.ordered_archives()
+            for filename, bad in [('archive.json', json.dumps({'archive_sha256':'1'*64})),
+                                  ('new-compiler-outputs.tar.gz.sha256', '0'*64)]:
+                path = self.root/r.READ2/filename
+                original = path.read_bytes()
+                path.write_text(bad)
+                with self.assertRaisesRegex(ValueError, 'different ordered archive catalog'):
+                    r.ordered_archives()
+                path.write_bytes(original)
+
+    def test_ordered_main_rejected(self):
+        from contextlib import redirect_stderr
+        with patch('sys.argv', ['restore', 'main', '--ordered']), redirect_stderr(io.StringIO()), \
+                self.assertRaises(SystemExit) as result:
+            r.main()
+        self.assertEqual(result.exception.code, 2)
+
+    def test_ordered_main_and_audit_archive_routing(self):
+        from contextlib import redirect_stdout
+        compact = r.queue_archives() | r.audit_archives() | r.ordered_archives()
+        main = [*r.standard('main'), *r.continuation_main()]
+        def staged(stage, files):
+            self.assertEqual(files, compact)
+            for name in (r.DRIVER, r.LINKED, 'linux-x64artifact-v1', *{k.split('/')[0] for k in files}):
+                (stage/name).mkdir()
+            return ['Linked']
+        def unpack(stage, name, *unused):
+            (stage/name).mkdir(exist_ok=True)
+        workers = {r.DRAIN:['Drained'], r.WORKERS[0]:['Race']}
+        with patch('sys.argv', ['restore','agua','--ordered','--restore']), redirect_stdout(io.StringIO()), \
+                patch.multiple(r, BASE=self.root, RETRIES=[], SOURCES=[], special=lambda group: [],
+                    standard=lambda group: main if group=='main' else [], continuation_agua=lambda: [],
+                    continuation_main=lambda: [], x64_evidence=lambda stage: None, restore_batches=lambda stage: [],
+                    worker_origins=lambda stage: workers.copy(), unpack=unpack,
+                    return_origin=lambda stage: 'return', queue_inputs=staged), \
+                patch.object(r,'audit_inputs') as audit, patch.object(r,'ordered_inputs') as ordered, \
+                patch.object(r,'verify_inputs') as verify, patch.object(r,'install_origins') as install:
+            r.main()
+            audit.assert_called_once()
+            ordered.assert_called_once()
+            _, targets, _, prefixes = verify.call_args.args
+            self.assertEqual(targets[:2], [r.ORDERED, r.AUDIT_LINKED])
+            self.assertTrue(set(workers).issubset(targets))
+            self.assertEqual({n:prefixes[n] for n in workers}, workers)
+            self.assertEqual(set(targets) & r.ORDERED_PARENTS.keys(), {r.ORDERED})
+            _, names, shared = install.call_args.args
+            self.assertTrue(set(workers).issubset(names))
+            self.assertEqual(names - shared, set(r.ORDERED_PARENTS))
+            (self.root/r.READ2).mkdir()
+            with self.assertRaisesRegex(ValueError, 'destination exists'):
+                r.main()
+            install.assert_called_once()
+
+    def test_ordered_final_cannot_be_interrupted(self):
+        parent, build = self.audit_fixture()
+        final = build.rename(self.stage/r.ORDERED)
+        receipt = final/'compiled/New.json'
+        receipt.write_text(receipt.read_text().replace(build.name, final.name))
+        result = json.loads((final/'result.json').read_bytes())
+        r.audit_compiles(self.stage, final.name, [parent.name])
+        for update in [dict(status='failed'), dict(blocked_modules={'Later':['Unknown']}),
+                       dict(recursive_kernel_checked=True), dict(full_port_complete=True), dict(compile_only=False)]:
+            (final/'result.json').write_text(json.dumps(result | update))
+            with self.assertRaisesRegex(ValueError, 'incomplete ordered compiler origin'):
+                r.audit_compiles(self.stage, final.name, [parent.name])
+
+    def test_ordered_partial_receipts_and_audit_union(self):
+        from contextlib import redirect_stdout
+        from types import SimpleNamespace
+        rows = self.root/'agua-elf-request-rows-v1/plan.json'
+        rows.parent.mkdir()
+        rows.write_bytes(b'rows')
+        delta = self.root/'agua-ordered-audit-v1/delta.json'
+        delta.parent.mkdir()
+        delta.write_bytes(b'{}')
+        modules = {str(i):i for i in range(6002)}
+        targets = list(modules)[:57]
+        plans = [dict(modules={k:v for k,v in modules.items() if v < 5982}, targets=targets[:9]),
+                 dict(modules=modules.copy(), targets=targets[9:29]),
+                 dict(modules=modules.copy(), targets=targets[29:])]
+        for name, plan in zip((r.ORDERED, *r.AUDIT_ORIGINS), plans):
+            (self.stage/name).mkdir()
+            (self.stage/name/'source-plan.json').write_text(json.dumps(plan))
+        combined = dict(modules=modules, targets=targets)
+        def unpack(base, change):
+            self.assertEqual(base,b'rows')
+            return json.dumps(combined).encode(), b'{}'
+        rows_by_build = {n:dict(compiled_modules=[str(i)]) for i,n in enumerate(r.ORDERED_PARENTS)}
+        rows_by_build[r.ORDERED].update(compiled_modules=list(map(str,range(9,146))),
+                                        reused_modules=list(map(str,range(9))) + list(map(str,range(146,5982))))
+        def compile_run(stage, n, parents):
+            return rows_by_build[n]
+        def identity(folder, m):
+            return (m,'obj',{},'receipt','sha')
+        with patch.object(r, 'EV', self.root), patch.object(r, 'ORDERED_DELTA', r.sha(delta)), \
+                patch.dict('sys.modules', rocq_plan_delta=SimpleNamespace(unpack=unpack)), \
+                patch.object(r, 'delta_plan') as plan, patch.object(r,'compile_id',side_effect=identity) as ids, \
+                patch.object(r, 'audit_compiles', side_effect=compile_run) as checked, redirect_stdout(io.StringIO()):
+            r.ordered_inputs(self.stage)
+            self.assertEqual([c.args[1:] for c in checked.call_args_list], list(r.ORDERED_PARENTS.items()))
+            self.assertEqual([c.args for c in plan.call_args_list], [(self.stage/n,b'rows') for n in r.ORDERED_PARENTS])
+            ids.side_effect = lambda folder,m: ((m,'obj',{},'receipt','changed')
+                                                  if folder.name==r.READ1 else identity(folder,m))
+            with self.assertRaisesRegex(ValueError, 'different ordered compiler receipt'):
+                r.ordered_inputs(self.stage)
+            ids.side_effect = identity
+            first = rows_by_build[r.ORDERED_FIRST]['compiled_modules']
+            for replacement, error in [([], 'coverage'), (['6001'], 'coverage'), (['1'],'duplicate ordered compile')]:
+                rows_by_build[r.ORDERED_FIRST]['compiled_modules'] = replacement
+                with self.assertRaisesRegex(ValueError, error):
+                    r.ordered_inputs(self.stage)
+            rows_by_build[r.ORDERED_FIRST]['compiled_modules'] = first
+            combined['targets'].reverse()
+            with self.assertRaisesRegex(ValueError, 'different audit selection'):
+                r.ordered_inputs(self.stage)
+            combined['targets'].reverse()
+            # Map v4 alone cannot fill an omitted module in the two inputs
+            # used to launch the ordered audit.
+            del plans[1]['modules']['6001']
+            (self.stage/r.AUDIT_LINKED/'source-plan.json').write_text(json.dumps(plans[1]))
+            with self.assertRaisesRegex(ValueError, 'incomplete ordered audit pair'):
+                r.ordered_inputs(self.stage)
+            delta.write_bytes(b'{} ')
+            with self.assertRaisesRegex(ValueError, 'different ordered plan delta'):
+                r.ordered_inputs(self.stage)
+
     def test_audit_catalog_is_separate(self):
         archives = r.audit_archives()
         self.assertEqual(len(archives), 8)

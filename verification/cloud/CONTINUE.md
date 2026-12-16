@@ -183,6 +183,9 @@ all 3,528 modules. The [block build](evidence/agua-worker-block-local-v1/README.
 also compiled ten new modules. The [joint selection](evidence/agua-ordered-workers-v3/README.md)
 compiled all 5,982 modules. A [combined recursive audit](evidence/agua-ordered-audit-v1/README.md)
 started with 57 targets, 6,002 modules and 12,011 verified inputs.
+[Ordered recovery](evidence/agua-ordered-recovery-v1/README.md) verifies
+the ten new compiler batches with their original parents. Use the
+`agua --ordered` option to include the earlier audit and main continuation.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
 includes the EREC copy loops and [job option comparison](evidence/agua-pending-ind-residual-v1/README.md)
