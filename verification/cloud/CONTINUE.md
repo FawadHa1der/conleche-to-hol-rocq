@@ -123,10 +123,11 @@ passed all ten targets in 6,651 seconds. All four assumption categories
 are empty. This covers a service-conditional return and an uninterrupted
 example with two redirected RETs that do no printing. Startup, real
 services, parallel execution and full checker correspondence remain open.
-The [linked frontend build](evidence/agua-elf-linked-queue-v2/README.md)
-selects 5,511 modules. Check its terminal result before starting a
-new proof job. A recovery batch certifies only a completed compiler
-prefix. On a clean machine use
+The [linked frontend retry](evidence/agua-elf-linked-queue-v3/README.md)
+compiled all 5,511 modules, including the accepting print arguments
+with a unique typed queue and the observed phase B calls. It reused
+5,508 compiles from the [earlier build](evidence/agua-elf-linked-queue-v2/README.md).
+It still needs recursive checking. On a clean machine use
 `python3 -B verification/cloud/restore_rocq_origins.py agua --linked`
 to trial the queue and return origins together. See the
 [restore instructions](evidence/agua-elf-linked-queue-v2/README.md#recovering-the-compiler-receipts)
@@ -146,8 +147,10 @@ The [reachable calls](evidence/agua-pending-core-calls-v1/README.md),
 [guard drafts](evidence/agua-pending-guards-v1/README.md) and
 [mmap return path](evidence/x64-main-map-return-v1/README.md)
 are covered together by the [combined compiler selection](evidence/agua-guards-and-map-v1/README.md).
-It includes the later guard frames and the tracking of the live decode.
-Check the combined terminal record before counting any new compiles.
+It includes the later guard frames and tracking of the live decode.
+[The register rewrite](evidence/agua-guards-and-map-v3/README.md)
+follows the 300-second stop. Check the latest terminal record before
+counting any new compiles.
 The latest recursive check is still the 2,062-module audit.
 
 The [2,136-module build](evidence/agua-pending-block-stores-v1/README.md)
