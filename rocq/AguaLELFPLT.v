@@ -17,6 +17,8 @@ Import X64Words X64 X64ExecutionBound X64CallHoare
   AguaLCheckerImage AguaLNumericChecker AguaLELFVerdict AguaLProcessStatus AguaLPendingDriver.
 Open Scope Z_scope.
 Unset Implicit Arguments.
+From ConLeche Require Import X64MainReturnFrame.
+Import X64MainReturnFrame.
 Module AguaLELFPLT.
 
 (** The CALL is the only write between the installed image and
@@ -83,6 +85,7 @@ Definition DispatchExecution image value input mode rs d :=
     regs (machine out) RSP = callSP (machine branch) /\
     load 8 (dmem (machine out)) (callSP (machine branch)) =
       Some (U (returnPoint 4194304 (machine branch))) /\
+    CallFrame stackPointer (dmem initial) (machine branch) out /\
     (forall resumed target choices,
       LibraryReturn 4194304 (dispatched value (machine branch) out) resumed target ->
       exists m e tail, (m <= 4)%nat /\
@@ -108,7 +111,7 @@ Proof.
   destruct (Run bits) as
     (steps & final & rest & branch & n & out & last & Limit & Cost & _ & Entry & Check &
      Reach & Send & Accept & Return & EvidenceOK & Status & Arg1 & Arg2 & Exit & Image &
-     AtCall & Result & Stack & Ret & Kept & Library).
+     AtCall & Result & Stack & Ret & Kept & Words & Library).
   pose proof (caller_plt_loaded image checkerText 4194304 value heapBase heapSize
     inputBase stackPointer input mode rs d (dmem (machine out))
     (checker_slices_at _ _ FileOK) FilePLT ltac:(lia) ltac:(rewrite stack_address; lia)
@@ -126,6 +129,7 @@ Proof.
   split; [exact Loaded|]. split; [exact (stub_pc _ _ _ Result)|].
   split; [exact (slot_pointer 4194304 value (machine branch) out Loaded)|].
   split; [exact Stack|]. split; [exact Ret|].
+  split; [exact Words|].
   intros resumed target choices Resume.
   destruct (Library resumed target choices Resume) as (m & e & tail & Bound & RunTail & Facts).
   exists m,e,tail. split; [exact Bound|]. split; [exact (lift_caller _ _ _ _ RunTail)|exact Facts].

@@ -25,8 +25,10 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 From ConLeche Require Import X64PrintGuardMemory AguaLELFVerdict.
 Import X64PrintGuardMemory AguaLELFVerdict.
-From ConLeche Require Import X64Resident.
+From ConLeche Require Import X64Resident X64AbiOverlay AguaLProtectedImage.
 Import X64Resident.
+From ConLeche Require Import X64MainReturnFrame.
+Import X64MainReturnFrame.
 Module AguaLELFWholeGuard.
 Local Opaque checkerText heapBase heapSize stackPointer.
 
@@ -63,6 +65,7 @@ Definition GuardFrom image input pins before :=
     ImageAt image 4194304 (dmem (machine branch)) /\
     (exists v, load 8 (dmem (machine branch)) (callSP (machine branch)) = Some v) /\
     Resident 4194304 (dmem initial) (dmem (machine branch)) /\
+    BranchFrame stackPointer (dmem initial) (machine branch) /\
     (forall t, t = 1 \/ t = 2 ->
       AguaLProcessStatus.exitCode (machine final) = t ->
       regs (machine final) RDX = W 2 /\
@@ -110,20 +113,34 @@ Proof.
   { rewrite Memory. exact (image_initial image checkerText 4194304 value heapBase heapSize inputBase stackPointer
       input (framed stackPointer save d) (AguaLELFMainCall.binary _ _ _ Image)
       ltac:(lia) ltac:(rewrite stack_address; lia) Top). }
+  assert (High : Z.of_nat (stackPointer + 392) < wordModulus).
+  { rewrite Nat2Z.inj_add, stack_address. unfold wordModulus. lia. }
+  pose proof (higher_loaded stackPointer (dmem initial)) as RetWord.
+  pose proof (extra_loaded 4194304 (dmem initial)) as Installed.
+  assert (Disjoint : X64AbiOverlay.AbiImageApart (higher stackPointer (dmem initial))
+      heapBase heapSize inputBase (List.length input)
+      (pinPointer 4194304) (List.length pins) stackPointer).
+  { apply higher_apart; [unfold inputBase in Room; lia|lia| |exact Top].
+    apply Nat2Z.inj_le. rewrite Nat2Z.inj_add, pin_address,
+      (pin_size _ _ _ Image), stack_address by lia. lia. }
   pose proof (protected_triple 4194304 heapBase heapSize inputBase
     (pinPointer 4194304) stackPointer input pins (returnPC 4194304) initial
     (1499049 + 4194304) (entryWindow gap) (Z.of_nat (stackPointer+336)) save
-    (extraImage 4194304 (dmem initial))
+    (AguaLProtectedImage.overlay (extraImage 4194304 (dmem initial))
+      (higher stackPointer (dmem initial)))
     ltac:(lia) ltac:(unfold wordModulus; lia)
     Text Apart ltac:(lia) ltac:(rewrite (window_size gap Width); unfold wordModulus; lia)
     Moves Separate ltac:(lia) ltac:(lia) SaveData SaveApart
-    (extra_loaded _ _)
-    (extra_apart 4194304 (dmem initial) heapBase heapSize inputBase (List.length input)
+    (AguaLProtectedImage.loaded _ _ _ Installed RetWord)
+    (AguaLProtectedImage.apart _ _ _ _ _ _ _ _ _
+      (extra_apart 4194304 (dmem initial) heapBase heapSize inputBase (List.length input)
       (List.length pins) stackPointer ltac:(lia) Above (pin_size _ _ _ Image)
-      (Nat.le_refl _) Room Top) Call) as Term.
+      (Nat.le_refl _) Room Top) Disjoint) Call) as Term.
   destruct (terminates_execution _ _ _ Term) as [bound Run].
   exists bound. intro bits.
-  destruct (Run bits) as (steps & final & rest & Limit & Exec & Return & Retained & SaveBytes & Preserved).
+  destruct (Run bits) as (steps & final & rest & Limit & Exec & Return & Retained & SaveBytes & Both).
+  destruct (AguaLProtectedImage.split_loaded _ _ _ _ Installed RetWord Both)
+    as [Preserved Higher].
   pose proof (retain image 4194304 _ _ ltac:(lia) ltac:(unfold wordModulus; lia)
     InitialImage Preserved) as FinalImage.
   pose proof (resident_retained 4194304 (dmem initial) _ ltac:(lia)
@@ -149,7 +166,7 @@ Proof.
   assert (Through : drive numericExecute (Datatypes.S steps + 10)
     (State before (callPC 4194304)) bits = Some (State next (printPC 4194304),rest)).
   { rewrite Ret in First. exact (drive_more _ _ _ _ _ _ _ _ _ First RunTail). }
-  rewrite <- Frame in Read, Guard, FinalImage, Kept.
+  rewrite <- Frame in Read, Guard, FinalImage, Kept, Higher.
   destruct (print_guard_memory 4194304 stackPointer next rest ltac:(lia)
     ltac:(rewrite stack_address; lia) StackTop SP Read Guard)
     as (out & Gate & Arg1 & Arg2 & NewSP & Mem).
@@ -183,6 +200,8 @@ Proof.
       split; [exact BranchImage|]. split; [exact Ready|].
       split; [exact (resident_push 4194304 stackPointer (dmem initial) next out
         ltac:(lia) ltac:(rewrite stack_address; lia) StackTop SP Kept Mem)|].
+      split; [exact (pushed_frame stackPointer (dmem initial) next out
+        High SP Higher Mem NewSP)|].
       intro t.
       exact (AguaLPendingFailedReads.process_origin _ _ _ t Phase Exit).
 Qed.
