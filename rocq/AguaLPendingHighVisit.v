@@ -27,14 +27,15 @@ Module Y := AguaLPendingHighLeaves.
 Module T := AguaLPendingHighPath.
 
 Lemma iw m c :
-  count (constructorSchema c) (iwResetMemory m) (W 1) = count (constructorSchema c) m (W 1).
+  AguaLArenaSchema.count (constructorSchema c) (iwResetMemory m) (W 1) =
+    AguaLArenaSchema.count (constructorSchema c) m (W 1).
 Proof.
-  unfold count,iwResetMemory. apply read_word_set64_index.
+  unfold AguaLArenaSchema.count,iwResetMemory. apply read_word_set64_index.
   intro Eq. apply (f_equal U) in Eq. destruct c;vm_compute in Eq;discriminate.
 Qed.
 Lemma empty k s vs t :
   invoke P (exec P k) "scratch_enter" [] s = Ok (vs,t) ->
-  forall c, count (constructorSchema c) (iwResetMemory (heap t)) (W 1) = W 0.
+  forall c, AguaLArenaSchema.count (constructorSchema c) (iwResetMemory (heap t)) (W 1) = W 0.
 Proof.
   intros Enter c. destruct (B.entry _ _ _ _ Enter) as [Room Frame].
   rewrite iw,(read_frame_count _ _ _ (B.stores _ _ Frame c) (W 1) eq_refl).

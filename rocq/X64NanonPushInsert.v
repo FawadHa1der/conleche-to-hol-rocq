@@ -100,7 +100,7 @@ Proof.
     [exact (live_image _ _ _ _ _ _ L196)|].
   cbn [interp]. rewrite readReg64. cbn [readOp readRM].
   apply readMem_wp. exists (U (W 0)).
-  split; [ rewrite name_sp0; exact (live_saved _ _ _ _ _ _ L196 0 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U.
+  split; [ rewrite name_sp0; exact (live_saved _ _ _ _ _ _ L196 0%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U.
   cbn [undefinedProduct All]. intros sf203 zf203 af203 pf203.
   pose (p203 := setFlags (setReg p196 RAX (W 0)) (Flags false pf203 af203 zf203 sf203 false)).
   pose proof (live_same b G (recorded input pins) origin 8 p196 p203 L196
@@ -108,7 +108,7 @@ Proof.
   eapply (push_step b _ _ p203 _ _ _ _ (op_208 b));
     [exact (live_image _ _ _ _ _ _ L203)|].
   cbn [interp readOp]. unfold readRM at 1. apply readMem_wp. exists (U (W 0)).
-  split; [ rewrite pin_sp16; exact (live_saved _ _ _ _ _ _ L203 2 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
+  split; [ rewrite pin_sp16; exact (live_saved _ _ _ _ _ _ L203 2%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
   pose (p208 := setReg (setFlags p203 (addFlags (W 0) (W 0) (W 0))) RAX (W 0)).
   pose proof (live_same b G (recorded input pins) origin 8 p203 p208 L203
     ltac:(constructor; reflexivity) eq_refl) as L208.
@@ -121,7 +121,7 @@ Proof.
   eapply (push_step b _ _ p213 _ _ _ _ (op_217 b));
     [exact (live_image _ _ _ _ _ _ L213)|].
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 7)).
-  split; [ rewrite name_sp8; exact (live_saved _ _ _ _ _ _ L213 1 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
+  split; [ rewrite name_sp8; exact (live_saved _ _ _ _ _ _ L213 1%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
   pose (p217 := setReg p213 RCX (W 7)).
   pose proof (live_same b G (recorded input pins) origin 8 p213 p217 L213
     ltac:(constructor; reflexivity) eq_refl) as L217.
@@ -137,7 +137,7 @@ Proof.
   eapply (push_step b _ _ p222 _ _ _ _ (op_225 b));
     [exact (live_image _ _ _ _ _ _ L222)|].
   cbn [interp readOp]. unfold readRM at 1. apply readMem_wp. exists (U (W 2)).
-  split; [ rewrite sp56; exact (live_saved _ _ _ _ _ _ L222 7 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
+  split; [ rewrite sp56; exact (live_saved _ _ _ _ _ _ L222 7%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
   pose (p225 := setReg (setFlags p222 (addFlags (W 2) (W 14) (W 16))) RCX (W 16)).
   pose proof (live_same b G (recorded input pins) origin 8 p222 p225 L222
     ltac:(constructor; reflexivity) eq_refl) as L225.
@@ -201,7 +201,7 @@ Proof.
   eapply (push_step b _ _ d _ _ _ _ (op_256 b));
     [exact (live_image _ _ _ _ _ _ Live0)|].
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 7)).
-  split; [ rewrite name_sp8; exact (live_saved _ _ _ _ _ _ Live0 1 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
+  split; [ rewrite name_sp8; exact (live_saved _ _ _ _ _ _ Live0 1%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
   pose (p256 := setReg d RAX (W 7)).
   pose proof (live_same b G (tagged input pins) origin 8 d p256 Live0
     ltac:(constructor; reflexivity) eq_refl) as L256.
@@ -217,7 +217,7 @@ Proof.
   eapply (push_step b _ _ p261 _ _ _ _ (op_264 b));
     [exact (live_image _ _ _ _ _ _ L261)|].
   cbn [interp readOp]. unfold readRM at 1. apply readMem_wp. exists (U (W 2)).
-  split; [ rewrite sp56; exact (live_saved _ _ _ _ _ _ L261 7 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
+  split; [ rewrite sp56; exact (live_saved _ _ _ _ _ _ L261 7%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, readReg64, writeReg64. cbn [All].
   pose (p264 := setReg (setFlags p261 (addFlags (W 2) (W 14) (W 16))) RAX (W 16)).
   pose proof (live_same b G (tagged input pins) origin 8 p261 p264 L261
     ltac:(constructor; reflexivity) eq_refl) as L264.
@@ -270,7 +270,7 @@ Proof.
   eapply (push_step b _ _ d _ _ _ _ (op_299 b));
     [exact (live_image _ _ _ _ _ _ Live0)|].
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 0)).
-  split; [ rewrite pin_sp16; exact (live_saved _ _ _ _ _ _ Live0 2 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
+  split; [ rewrite pin_sp16; exact (live_saved _ _ _ _ _ _ Live0 2%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
   pose (p299 := setReg d RAX (W 0)).
   pose proof (live_same b G (filled input pins) origin 8 d p299 Live0
     ltac:(constructor; reflexivity) eq_refl) as L299.
@@ -283,7 +283,7 @@ Proof.
   eapply (push_step b _ _ p304 _ _ _ _ (op_308 b));
     [exact (live_image _ _ _ _ _ _ L304)|].
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 0)).
-  split; [ rewrite name_sp0; exact (live_saved _ _ _ _ _ _ L304 0 ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
+  split; [ rewrite name_sp0; exact (live_saved _ _ _ _ _ _ L304 0%nat ltac:(lia) ltac:(lia) ltac:(lia)) |]. rewrite W_U, writeReg64. cbn [All].
   pose (p308 := setReg p304 RCX (W 0)).
   pose proof (live_same b G (filled input pins) origin 8 p304 p308 L304
     ltac:(constructor; reflexivity) eq_refl) as L308.

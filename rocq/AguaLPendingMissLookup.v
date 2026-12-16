@@ -44,7 +44,7 @@ Local Ltac call H R :=
   end.
 Local Ltac returned H Values :=
   let Eq := fresh "Eq" in let Last := fresh "Last" in
-  injection H as Eq Last; rewrite Eq in Values; cbn [retVal] in Values.
+  injection H as Eq Last; first [rewrite <- Eq in Values | rewrite Eq in Values]; cbn [retVal] in Values.
 
 Lemma table k h m vs t :
   run P k "tbl_row_get" [h] m = Ok (vs,t) ->
@@ -53,7 +53,7 @@ Proof.
   intros Run Live. unwrap Run table_code H Values.
   destruct k as [|j]; [rewrite exec_zero in H;discriminate|].
   rewrite exec_unroll in H. cbn [body AguaCheckerSourceFn1644] in H. reduce H. call H Ix.
-  pose proof (frame _ _ _ _ _ _ eq_refl Ix) as Keep.
+  pose proof (frame _ "tbl_ix" _ _ _ _ eq_refl Ix) as Keep.
   repeat match type of H with
   | context [if X64Words.eqb ?x ?y then _ else _] =>
       destruct (X64Words.eqb x y);reduce H
@@ -79,7 +79,7 @@ Proof.
   match type of H with context [Z.ltb ?x ?y] => destruct (Z.ltb x y);reduce H end.
   2: { returned H Values. subst vs. contradiction (Live eq_refl). }
   call H Lookup. returned H Values. subst vs.
-  exact (transfer _ _ _ (frame _ _ _ _ _ _ eq_refl Env) (table _ _ _ _ _ Lookup Live)).
+  exact (transfer _ _ _ (frame _ "env_row_get" _ _ _ _ eq_refl Env) (table _ _ _ _ _ Lookup Live)).
 Qed.
 Theorem found k a b c m vs t :
   run P k "find_proj" [a;b;c] m = Ok (vs,t) ->

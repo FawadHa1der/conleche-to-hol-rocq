@@ -43,7 +43,7 @@ Lemma fire_code : lookup P "fire_ok" = Some AguaCheckerSourceFn0512.
 Proof. reflexivity. Qed.
 Lemma at_code : lookup P "infer_proj_at" = Some AguaCheckerSourceFn0773.
 Proof. reflexivity. Qed.
-Local Opaque AguaCheckerSourceProgram W U add run exec invoke ld64.
+Local Opaque AguaCheckerSourceProgram W U add run exec invoke.
 
 Lemma read m o k i j out s :
   Row m (locals s i) ->
@@ -56,7 +56,7 @@ Proof.
   intros _ FrameAt. exists (locals s i). split;[exact Ptr|].
   unfold ld64 in Read. rewrite (FrameAt (tier0 136) (or_introl eq_refl)) in Read. exact Read.
 Qed.
-Local Ltac step_call := apply skip_call;[reflexivity|intros].
+Local Ltac step_call := apply skip_call;[reflexivity|intros ? ?].
 Local Ltac step_guard := apply guard;[reflexivity|reflexivity|].
 Local Ltac step_assign := apply assign;intro.
 Local Ltac call_ptr Ptr :=
@@ -77,7 +77,7 @@ Qed.
 Lemma infer m k s : Scope m "infer_proj" k (body AguaCheckerSourceFn0772) s.
 Proof.
   cbn [body AguaCheckerSourceFn0772].
-  apply either_call;[reflexivity|intros]. step_call. step_call.
+  apply either_call;[reflexivity|intros ? ?]. step_call. step_call.
   step_guard. step_assign. step_assign. step_guard. step_guard.
   step_assign. step_assign. produced.
 Qed.
@@ -137,7 +137,7 @@ Proof.
     |owner k test a b s value Path IH Guard|owner k test a s Path IH Guard
     |owner k test a s mid Path IH Guard Body
     |owner k outputs f es s vs fd Path IH Args Lookup].
-  - destruct fuel as [|k];[exact I|]. apply bodies;[exact Lookup|].
+  - destruct fuel as [|k];[exact I|]. refine (bodies m root fd k m args Lookup _).
     intros i R. rewrite No in R. discriminate.
   - exact (proj1 IH).
   - exact (proj2 IH mid (preserved _ _ _ _ _ _ _ _ Good Path) Prefix).

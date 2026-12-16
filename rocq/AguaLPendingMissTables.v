@@ -23,13 +23,13 @@ Definition Row m p := exists a i v, In (arr a) tables /\
 Lemma transfer m t p : Frame m t -> Row t p -> Row m p.
 Proof.
   intros Keep (a & i & v & Tab & Read & Other & Eq).
-  exists a,i,v. unfold ld64 in Read. rewrite (Keep _ (or_intror Tab)) in Read.
+  exists a,i,v. unfold ld64 in Read. rewrite (Keep a (or_intror Tab)) in Read.
   exact (conj Tab (conj Read (conj Other Eq))).
 Qed.
 Lemma closed n : In n watched -> ArrayClosed n allowed P.
 Proof.
   intro I. apply array_program_closed. pose proof checked as All.
-  apply forallb_forall in All. exact (All _ I).
+  rewrite forallb_forall in All. exact (All n I).
 Qed.
 
 Lemma prefix root fuel args initial owner n c s :

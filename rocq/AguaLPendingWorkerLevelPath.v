@@ -88,7 +88,7 @@ Proof.
   - destruct IH as [Quiet|[Safe [Start Scope]]].
     + left. exact Quiet.
     + right. split; [exact Safe|]. split; [|exact (F.again _ _ _ _ _ mid Scope)].
-      exact (prefix _ _ _ _ _ Safe (@LoopBody _ _ _ _ _ _ _ _ _ Path Guard)
+      exact (prefix owner k a s mid Safe (@LoopBody _ _ _ _ _ _ _ _ _ Path Guard)
         (F.loop _ _ _ _ _ Scope) Body Start).
   - destruct IH as [[Quiet _]|[Safe [Start Scope]]].
     + exact (hidden_code _ _ _ _ _ Quiet Lookup).

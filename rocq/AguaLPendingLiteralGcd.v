@@ -55,8 +55,8 @@ Proof.
   destruct (AguaLPendingLiteralDiv.divmod _ _ _ _ _ _ _ _ Division Small Hot) as [_ Rem].
   split;[exact Size|]. split;[exact High1|].
   change (Pick out (hd (W 0) (tl (tl ws))) (hd (W 0) (tl (tl (tl ws)))) a b).
-  unfold Pick. destruct (X64Words.eqb _ (W 0)).
-  - intro Positive. exact (Z.le_trans _ _ _ (Fit Positive) Grow).
+  unfold Pick. destruct (X64Words.eqb (hd (W 0) (tl (tl (tl ws)))) (W 0)).
+  - exact (fun Positive => Z.le_trans _ _ _ (Fit Positive) Grow).
   - apply Rem. intro Eq. subst b. rewrite X64Words.eqb_refl in Nonzero. discriminate.
 Qed.
 
