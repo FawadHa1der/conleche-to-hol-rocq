@@ -120,7 +120,7 @@ class TestRestore(unittest.TestCase):
             self.assertEqual(len(list(r.standard('main'))),16)
             self.assertEqual(len(list(r.standard('agua'))),33)
             continuation = list(r.continuation_agua())
-            self.assertEqual(len(continuation), 19)
+            self.assertEqual(len(continuation), 27)
             self.assertEqual(len(list(r.continuation_main())), 7)
             self.assertEqual([name for name, *_ in continuation[3:]],
                              [name for name in sorted(r.SOURCES) for _ in range(2)])
@@ -337,6 +337,49 @@ class TestRestore(unittest.TestCase):
             save(**change)
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'wrong compiler stop'):
                 recover('ACDBEF')
+
+    def test_operator_stop_bound_to_worker_and_log(self):
+        folder, _ = self.source_fixture()
+        cwd = r.BASE / folder.name
+        path = Path('evidence/op/receipt.json')
+        attempt = (folder / path).parent
+        attempt.mkdir(parents=True)
+        worker = dict(pid=33, pgrp=33, ppid=12, start_ticks=666)
+        command = ['coqc', '-q', '-time', '-R', '.', 'ConLeche', 'E.v']
+        request = dict(command=command, cwd=str(cwd), inputs={}, expected_outputs=[str(cwd / 'E.vo')])
+        (attempt / 'request.json').write_text(json.dumps(request))
+        (attempt / 'command.log').write_text('Chars 42\n')
+        hashes = {p.name: r.sha(p) for p in attempt.iterdir()}
+        run = request | dict(status='command_failed', exit_code=-15, elapsed_seconds=51,
+            failure='RuntimeError: nonzero command exit', leader=worker, evidence_files=hashes,
+            proof_acceptance=False, full_port_complete=False)
+        observed = dict(signal='SIGTERM', action='operator stop in timed diagnostic',
+            proof_acceptance=False, full_port_complete=False, elapsed=50, pid=33, identity=worker,
+            request=str(cwd / path.with_name('request.json')), log_sha256=hashes['command.log'], last='Chars 42')
+        stop = folder / 'timed-stop.json'
+        stop.write_text(json.dumps(dict(result=dict(exit_code=0, output=json.dumps(observed)))))
+
+        def recover(**edits):
+            (folder / path).write_text(json.dumps(run | edits))
+            ref = dict(receipt=str(cwd / path), receipt_sha256=r.sha(folder / path))
+            result = dict(commands=[ref], status='failed', compile_only=True, failure='unexpected compiler failure')
+            return r.stopped_prefix(folder, ['A', 'E'], result, {'A'})
+
+        with self.assertRaisesRegex(ValueError, 'wrong compiler stop'):
+            recover()
+        with patch.object(r, 'EV', self.stage), patch.object(r, 'TIMED_STOPS', {folder.name: r.sha(stop)}):
+            self.assertEqual(recover(), 1)
+            for change in [dict(exit_code=1), dict(leader=worker | dict(start_ticks=667)),
+                           dict(elapsed_seconds=1), dict(command=command[:-1]+['F.v'])]:
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    recover(**change)
+            with (attempt / 'command.log').open('a') as log:
+                log.write('extra')
+            with self.assertRaisesRegex(ValueError, 'changed timed stop command.log'):
+                recover()
+            stop.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'changed operator stop'):
+                recover()
 
     def test_source_success_set(self):
         folder, verify = self.source_fixture()

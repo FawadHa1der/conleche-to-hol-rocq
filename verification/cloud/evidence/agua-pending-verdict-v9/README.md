@@ -35,3 +35,18 @@ and an input length bound. Relating the pre-call state to startup,
 binding the complete file, executing output and exit, and establishing
 the full upstream correspondence remain open. The [recursive run](../agua-pending-verdict-v10/README.md)
 is separate. No recursive credit here. `full_port_complete=false`.
+
+## Linux recovery
+
+From verification/cloud, `python3 -B restore_rocq_origins.py agua --continuation`
+[reconstructed](restore-trial.log) the complete compiler lineage in a
+temporary directory. The trial located inputs for all 2,013 successful
+compiles, checked 61,463 files and made 17,162 byte-identical data
+copies. No existing origin was replaced. The [recovery procedure](../origin-continuation-v1/README.md)
+also describes publication on a fresh machine and separate origin checks.
+
+The helper pins the three operator stop records and checks the request,
+process identity, signal, command log and interrupted position. These
+attempts give no reusable object for the stopped module. All 71 tests in
+`python3 -B -m unittest test_rocq_incremental test_rocq_fresh_v2 test_restore_rocq_origins`
+passed. Recovery provides no independent kernel result.

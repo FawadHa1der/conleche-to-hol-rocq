@@ -208,6 +208,25 @@ source pins intact. For proof credit the independent recursive audit
 must still cover every target, all dependencies and all four assumption
 categories.
 
+## Measured costs in the combined verdict build
+
+The [timed compiles](evidence/agua-pending-verdict-v9/README.md)
+separate tactic cost from assumption reporting. The final query took
+43.236 of the 45.78 seconds for AguaLELFVerdict. In each of seven
+new files we grouped the names into one query and [checked all 18
+roots](evidence/agua-pending-verdict-v8/check_groups.log). If the
+combined report contains an assumption, split it by root to investigate.
+Keep all targets in the recursive check.
+
+Recover the completed compiles after a replacement machine using the
+[continuation trial](evidence/agua-pending-verdict-v9/restore-trial.log).
+A single seven-target recursive command includes the full hash-checked
+1,333-module ELF selection. It also checks the pending source proofs
+and the caller through the acceptance test. Replaying the interrupted
+ELF selection separately would repeat its most expensive work. The new
+command retains the constant trace to distinguish active checking from
+an unresponsive job. A progress trace cannot certify a partial audit.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

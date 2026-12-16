@@ -32,8 +32,14 @@ RETRIES = ['agua-loaded-elf-driver-v5', 'agua-loaded-elf-driver-v6']
 RETRY_CATALOG = '7bc04adf38d223838cca84c270dc77d654affd4488c28535fc0bc84214200229'
 SOURCES = ['agua-source-aborts-v1', 'agua-source-aborts-v2', 'agua-source-pending-v2',
            'agua-source-pending-v3', 'agua-source-pending-v4', 'x64-main-call-v1', 'x64-main-call-v2',
-           'agua-pending-verdict-v5']
-SOURCE_CATALOG = '9de69722c4d2434f7c03322d0a19fef037c74de232fba35de514718572b9fe9f'
+           'agua-pending-verdict-v5', 'agua-pending-verdict-v6', 'agua-pending-verdict-v7',
+           'agua-pending-verdict-v8', 'agua-pending-verdict-v9']
+SOURCE_CATALOG = 'e580b1f105e2c0334c7fbeac3d5daca14d129257c35605d87db3eb399421deb8'
+TIMED_STOPS = {
+    SOURCES[8]: 'e2793cdfd72551f94a557c690af20fadec2efc23febdf6b6ae46f0330ea1d89e',
+    SOURCES[9]: 'e8008f4fe023e4505b2e410ea20dd235bf14c88ff95ab0ec5f83416716c23cbf',
+    SOURCES[10]: 'e0a01e13e7bbaa3821bfc99c6c47a39945b11b57a1e9bc26103d82cf9b78d88a',
+}
 WORKERS = ['main-stop-race-v2']
 WORKER_CATALOG = '05ac0f1c7cb9ad3f95c5b8195117d9fc382c5997e9c08eae5dbd55b179969727'
 RETRY_COQDEP = {
@@ -47,6 +53,10 @@ RETRY_COQDEP = {
     SOURCES[5]: 'a339d9562cabad221944d316a73b51720db6d473ac863da8f6937beec1f8aaf6',
     SOURCES[6]: '4d596f1b566788f061f3ba9100b01b3044dc2aa1962ef980a49cc8969391b217',
     SOURCES[7]: '2775415ced07995e20d6a191acd7fcd0a0443843e38b269f8a466e3a13b80355',
+    SOURCES[8]: '8f6cb82729a9fafef00d2443f39cea70e98b26ff7c392eb9f6d692400c52fa53',
+    SOURCES[9]: 'dad7d8c30c06d675695872a7e27bf283a2d5d26fdf75d8556cf0576e0240b626',
+    SOURCES[10]: 'a142dd9219c6d8c4db180fa3035b63b855827175c927369f3ad095ec87dd8f77',
+    SOURCES[11]: '0602df3f2614e6bcf66274b83d147ea357f28a7490717a9154ca5b285d7edbbf',
     WORKERS[0]: '5ad024a7f864639016fd4c5e1e10a3545b58ef430624ec89a9efd098ea0205a6',
 }
 COQDEP_SHA = '61b2728c2c1686b6be1b7fc15ac564f5a4d26d1ed43d95c03273df6419d04ed4'
@@ -302,8 +312,38 @@ def retry_prefix(stage, name, previous, reused):
     return prefix
 
 
+def timed_stop(folder, path, result, run):
+    """Admit only the three recorded interruptions of timed diagnostics."""
+    original = BASE / folder.name
+    attempt = folder / path.parent
+    evidence = EV / folder.name / 'timed-stop.json'
+    check(sha(evidence) == TIMED_STOPS[folder.name], 'changed operator stop')
+    tool = json.loads(evidence.read_bytes())['result']
+    check(tool['exit_code'] == 0 and result.get('failure') == 'unexpected compiler failure'
+          and run['status'] == 'command_failed' and run['exit_code'] == -15
+          and run['failure'] == 'RuntimeError: nonzero command exit'
+          and run['command'][1:-1] == ['-q', '-time', '-R', '.', 'ConLeche'],
+          'wrong timed stop result')
+    stop = json.loads(tool['output'])
+    leader = run['leader']
+    check(stop['signal'] == 'SIGTERM' and stop['action'] == 'operator stop in timed diagnostic'
+          and not stop['proof_acceptance'] and not stop['full_port_complete']
+          and stop['request'] == str(original / path.with_name('request.json'))
+          and 0 < stop['elapsed'] <= run['elapsed_seconds']
+          and stop['pid'] == leader['pid'] == leader['pgrp']
+          and all(stop['identity'][key] == leader[key] for key in ('pid', 'pgrp', 'ppid', 'start_ticks')),
+          'wrong timed stop worker')
+    for name in ('request.json', 'command.log'):
+        check(sha(attempt / name) == run['evidence_files'][name], 'changed timed stop ' + name)
+    request = json.loads((attempt / 'request.json').read_bytes())
+    check(all(request[key] == run[key] for key in ('command', 'cwd', 'inputs', 'expected_outputs'))
+          and stop['log_sha256'] == run['evidence_files']['command.log']
+          and (attempt / 'command.log').read_bytes().splitlines()[-1] == stop['last'].encode(),
+          'wrong timed stop evidence')
+
+
 def stopped_prefix(folder, order, result, processed):
-    """Require a recorded wall stop at the first unprocessed coqdep entry."""
+    """Require a recorded stop at the first unprocessed coqdep entry."""
     original = BASE / folder.name
     index = len(processed)
     check(index < len(order) and processed == set(order[:index]), 'wrong source partition: ' + folder.name)
@@ -317,8 +357,12 @@ def stopped_prefix(folder, order, result, processed):
     raw = (folder / path).read_bytes()
     check(digest(raw) == ref['receipt_sha256'], 'changed stop receipt')
     run = json.loads(raw)
-    check(run['status'] == 'resource_stopped' and run['failure'] == 'RuntimeError: wall time cap'
-          and run['cwd'] == str(original) and run['command'][-1] == module + '.v'
+    if folder.name in TIMED_STOPS:
+        timed_stop(folder, path, result, run)
+    else:
+        check(run['status'] == 'resource_stopped' and run['failure'] == 'RuntimeError: wall time cap',
+              'wrong compiler stop')
+    check(run['cwd'] == str(original) and run['command'][-1] == module + '.v'
           and Path(run['command'][0]).name == 'coqc'
           and run['expected_outputs'] == [str(original / (module + '.vo'))]
           and not run.get('outputs') and not run['proof_acceptance'] and not run['full_port_complete'],
