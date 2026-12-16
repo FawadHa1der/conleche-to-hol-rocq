@@ -70,6 +70,12 @@ Definition ToOpen f b sp after bits opened :=
   (exists v, load 8 (dmem opened) (AguaLPhysicalLayout.address (sp+40)) = Some v) /\
   X64MainBootFrame.Kept sp (dmem after) (dmem opened).
 
+(** Use register preservation before applying the route. Unifying
+    the two memory projections directly evaluates the startup stores
+    inside [comparison] at every use of the route. *)
+Lemma reply_memory sent v : dmem (setReg sent RAX v) = dmem sent.
+Proof. reflexivity. Qed.
+
 Lemma open_request f b value sp input d target after bits :
   InitialCode f -> FileAt f 1495782 returnAccept ->
   StackRoom b sp -> Wide sp -> Prepared f b value sp input d target after ->
@@ -95,11 +101,11 @@ Proof.
   pose proof (proj1 (Next _ _ Compare) Missed) as Miss.
   pose proof (without_option f b sp after (filename sp) _ _ bits Low Above
     ltac:(lia) Slot File Miss) as Route.
+  rewrite reply_memory in Route.
   assert (Again : load 8 (dmem sent) (offset (regs after RSI) 8) = Some (U (filename sp))).
   { rewrite <- Path. apply load_ext. intros i I.
     rewrite Argv, !address_offset. apply Kept. lia. }
   destruct (proj2 Route Count (filename sp) Again) as (opened & Run & Request & Stored).
-  change (dmem opened = store 8 (dmem sent) (AguaLPhysicalLayout.address sp) (U (site b 1498378))) in Stored.
   assert (Saved : X64MainBootFrame.Kept sp (dmem after) (dmem opened)).
   { rewrite Stored. apply (kept_trans sp _ (dmem sent) _); [exact Kept|].
     apply local_kept; [exact Fit|lia]. }

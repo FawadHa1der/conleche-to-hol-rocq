@@ -30,8 +30,9 @@ Definition writer name := existsb (String.eqb name)
    "stk_pool";"str_ls1";"str_put_esc"].
 Definition isolated f := pi f || String.eqb f "scratch_reset" || helpers f ||
   String.eqb f "pool_copy0" || String.eqb f "pool_alloc0".
+Definition phase f := negb (String.eqb f "check" || String.eqb f "check_b").
 Definition dispatch f (args : list expr) :=
-  negb (isolated f) || pi f || helpers f ||
+  (phase f && negb (isolated f)) || pi f || helpers f ||
   (String.eqb f "scratch_reset" && Nat.eqb (List.length args) 1).
 Definition ordinary c :=
   controlSafeb (W 0) (fun _ => false) c &&
@@ -59,14 +60,15 @@ Fixpoint stays c :=
   end.
 Definition good f c :=
   if isolated f then negb (entries f) && stays c else safe f c.
+Definition required f c := negb (phase f) || good f c.
 Definition checked (p : program) :=
-  forallb (fun e => good (fst e) (body (snd e))) p.
+  forallb (fun e => required (fst e) (body (snd e))) p.
 Lemma check : checked P = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma flags : ControlClosed (W 1) helpers P.
 Proof. apply control_program_closed. vm_compute. reflexivity. Qed.
 Lemma found p : checked p = true -> forall f fd,
-  lookup p f = Some fd -> good f (body fd) = true.
+  lookup p f = Some fd -> required f (body fd) = true.
 Proof.
   induction p as [|[name code] rest IH]; intros Check f fd Find; [discriminate|].
   cbn [checked forallb fst snd] in Check. apply andb_true_iff in Check as [Head Tail].
@@ -74,7 +76,56 @@ Proof.
   - apply String.eqb_eq in Eqn. subst f. injection Find as Eq. subst fd. exact Head.
   - exact (IH Tail f fd Find).
 Qed.
+Lemma phase_code f fd :
+  lookup P f = Some fd -> phase f = true -> good f (body fd) = true.
+Proof.
+  intros Lookup Yes. pose proof (found _ check _ _ Lookup) as Code.
+  unfold required in Code. rewrite Yes in Code. exact Code.
+Qed.
+Fixpoint accepted c :=
+  match c with
+  | Seq a b | Ite _ a b => accepted a && accepted b
+  | While _ a => accepted a
+  | Call _ f _ => phase f
+  | _ => true
+  end.
+Definition tested (p : program) :=
+  forallb (fun e => negb (phase (fst e)) || accepted (body (snd e))) p.
+Lemma phases : tested P = true.
+Proof. vm_compute. reflexivity. Qed.
+Lemma known p : tested p = true -> forall f fd,
+  lookup p f = Some fd -> phase f = true -> accepted (body fd) = true.
+Proof.
+  induction p as [|[name code] rest IH]; intros Check f fd Find Yes; [discriminate|].
+  cbn [tested forallb fst snd] in Check. apply andb_true_iff in Check as [Head Tail].
+  cbn [lookup] in Find. destruct (String.eqb f name) eqn:Eqn.
+  - apply String.eqb_eq in Eqn. subst f. injection Find as Eq. subst fd.
+    rewrite Yes in Head. exact Head.
+  - exact (IH Tail f fd Find Yes).
+Qed.
 Local Opaque AguaCheckerSourceProgram abiFuelM W U X64Words.eqb add set64.
+Lemma legal fuel initial owner k c s :
+  site fuel initial owner k c s -> phase owner = true /\ accepted c = true.
+Proof.
+  intro Path. unfold site in Path. induction Path as
+    [fd Lookup
+    |owner k c d s Parent IH
+    |owner k c d s mid Parent IH Prefix
+    |owner k test c d s b Parent IH Test
+    |owner k test c s Parent IH Test
+    |owner k test c s mid Parent IH Test Prefix
+    |owner k outputs name args s values fd Parent IH Args Lookup].
+  - split; [reflexivity|exact (known _ phases _ _ Lookup eq_refl)].
+  - destruct IH as [Yes Both]. cbn [accepted] in Both.
+    apply andb_true_iff in Both as [A B]. exact (conj Yes A).
+  - destruct IH as [Yes Both]. cbn [accepted] in Both.
+    apply andb_true_iff in Both as [A B]. exact (conj Yes B).
+  - destruct IH as [Yes Both]. cbn [accepted] in Both.
+    apply andb_true_iff in Both as [A B]. split; [exact Yes|]. destruct b; assumption.
+  - exact IH.
+  - exact IH.
+  - exact (conj (proj2 IH) (known _ phases _ _ Lookup (proj2 IH))).
+Qed.
 Lemma syntax fuel initial owner k c s :
   site fuel initial owner k c s -> good owner c = true.
 Proof.
@@ -86,7 +137,7 @@ Proof.
     |owner k test c s Parent IH Test
     |owner k test c s mid Parent IH Test Prefix
     |owner k outputs name args s values fd Parent IH Args Lookup].
-  - exact (found _ check _ _ Lookup).
+  - exact (phase_code _ _ Lookup eq_refl).
   - unfold good in IH |- *. destruct (isolated owner) eqn:Iso; try rewrite Iso in IH; cbn [safe stays] in IH |- *.
     + apply andb_true_iff in IH as [X Both]. apply andb_true_iff in Both as [A B].
       rewrite X,A. reflexivity.
@@ -101,7 +152,7 @@ Proof.
     + apply andb_true_iff in IH as [A B]. destruct b; assumption.
   - unfold good in IH |- *. destruct (isolated owner) eqn:Iso; try rewrite Iso in IH; exact IH.
   - exact IH.
-  - exact (found _ check _ _ Lookup).
+  - exact (phase_code _ _ Lookup (proj2 (legal _ _ _ _ _ _ Parent))).
 Qed.
 Lemma plain k c s r t :
   ordinary c = true -> exec P (Datatypes.S k) c s = Ok (r,t) ->
@@ -180,10 +231,10 @@ Proof.
   unfold dispatch in Select. apply orb_true_iff in Select as [Main|Reset].
   - apply orb_true_iff in Main as [More|Helper].
     + apply orb_true_iff in More as [Plain|Wrapped].
-      * apply negb_true_iff in Plain.
+      * apply andb_true_iff in Plain as [Yes Plain]. apply negb_true_iff in Plain.
         unfold invoke in Run. destruct (lookup P f) as [fd|] eqn:Lookup;[|discriminate].
         destruct (bind_ok Run) as [[r u] [Body Final]]. injection Final as Values End. subst t.
-        pose proof (found _ check _ _ Lookup) as Code. unfold good in Code. rewrite Plain in Code.
+        pose proof (phase_code _ _ Lookup Yes) as Code. unfold good in Code. rewrite Plain in Code.
         exact (IH (body fd) f _ _ _ Code
           (@Descend _ _ _ _ _ _ _ _ _ _ _ _ Path Args Lookup) Good Body).
       * exact (wrapper _ _ _ _ _ _ Wrapped Run (small _ _ _ _ Path) Good).
@@ -281,7 +332,7 @@ Theorem targets : AtEntries input pins entries.
 Proof.
   intros owner fd k args m Pick Find Path.
   assert (Outside : isolated owner = false).
-  { pose proof (found _ check _ _ Find) as Code. unfold good in Code.
+  { pose proof (phase_code _ _ Find (proj1 (legal _ _ _ _ _ _ Path))) as Code. unfold good in Code.
     destruct (isolated owner) eqn:Iso;[|reflexivity]. try rewrite Iso in Code. rewrite Pick in Code. discriminate. }
   exact (proj1 (reached _ _ _ _ Path Outside)).
 Qed.

@@ -37,7 +37,7 @@ Unset Implicit Arguments.
 Module AguaLELFBootTrace.
 
 Local Opaque W U checkerText filePins sourceLine statusOf readExecute numericExecute
-  demoStack executable X64MainBootStack.initial.
+  demoStack AguaLELFBootImage.executable X64MainBootStack.initial.
 
 Definition Resume value sp input pins target first tail count called final out l last :=
   forall k stop left,
@@ -166,12 +166,12 @@ Proof. unfold Wide,wordModulus. rewrite Nat2Z.inj_add, demo_address. lia. Qed.
 
 Theorem redirected f other input d target bits :
   Z.of_nat (List.length input) <= 35184368670344 ->
-  Redirected (executable (octet f)) other demoStack input
+  Redirected (AguaLELFBootImage.executable (octet f)) other demoStack input
     (X64MainBootStack.initial demoStack target d) target bits (filePins f).
 Proof.
   intro Size. rewrite <- (AguaLELFBootImage.pins f).
   destruct (AguaLELFBootImage.image (octet f)) as (File & Code & Ranges & _).
-  destruct (from_main (executable (octet f)) (stubs other) demoStack input
+  destruct (from_main (AguaLELFBootImage.executable (octet f)) (stubs other) demoStack input
     (X64MainBootStack.initial demoStack target d) target bits File Code Ranges
     (proj1 (AguaLELFBufferedTrace.layout input Size)) demo_wide
     (proj1 (X64MainBootStack.arguments demoStack target d demo_wide)))
