@@ -53,7 +53,6 @@ Proof.
   set (a := setReg d RCX (regs d RAX)). set (c := driverCached d need).
   set (e := driverLocated d need). set (f := setReg e RSI target).
   set (g := setReg f R15 save). set (h := driverRestored d need target save).
-  set (u := driverPushed d need target save).
   unfold donePC.
   eapply (direct_step d (State a (offset (routeStart b) 45)) (route_42 b) Code).
   { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64,writeReg64. reflexivity. }
@@ -67,13 +66,22 @@ Proof.
   { exact (actual_read f R15 (slot RAX 0) save _ _ Save). }
   eapply (direct_step g (State h (offset (routeStart b) 68)) (route_65 b) Code).
   { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64,writeReg64. reflexivity. }
-  eapply (direct_step h (State u (offset (routeStart b) 69)) (route_68 b) Code).
-  { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64. unfold writeMem.
-    assert (Load : load 8 (dmem h) (sub (regs h RSP) (W 8)) = Some old) by exact Mapped.
-    rewrite Load. reflexivity. }
-  eapply (direct_step u (State (returnedDriver d target save) target) (route_69 b) After).
-  { exact (actual_ret u target _ _ (call_return_word h target)). }
-  apply direct_end.
+  assert (back : forall x,
+      regs x RSI = target -> load 8 (dmem x) (callSP x) = Some old ->
+      Slice (routeStart b) routeOctets (dmem x) ->
+      Slice (routeStart b) routeOctets (dmem (callState x target)) ->
+      let y := callState x target in
+      Direct 2 (State x (offset (routeStart b) 68))
+        (State (setReg y RSP (add (regs y RSP) (W 8))) target)).
+  { intros x Arg Load C D y.
+    eapply (direct_step x (State y (offset (routeStart b) 69)) (route_68 b) C).
+    { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64, Arg.
+      unfold writeMem. unfold callSP in Load. rewrite Load. reflexivity. }
+    eapply (direct_step y (State (setReg y RSP (add (regs y RSP) (W 8))) target)
+      (route_69 b) D).
+    { exact (actual_ret y target _ _ (call_return_word x target)). }
+    apply direct_end. }
+  exact (back h eq_refl Mapped Code After).
 Qed.
 
 Lemma located d base save target :
