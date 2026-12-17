@@ -622,6 +622,12 @@ For reconstruction use the same command without the monitor,
 replacing `--execute` with `--check`. Independent review is required
 before counting any additional sources.
 
+The [row 198–286 previews](evidence/hol-post-handoff-v1/README.md)
+agree on 89 unchanged sources and 83 commands. The [next execution
+procedure](evidence/hol-rows-198-286-v1/README.md) uses a distinct
+runner and waitpid monitor. These previews confer no replay credit.
+Keep the three reviewed builds and the existing disk reserve.
+
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
 definitions and the split pending datatype. Its [typed audit](hol_knot_inductive_audit.py)
