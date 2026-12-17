@@ -92,3 +92,9 @@ The published [manifest](manifest.json) has SHA-256
 `2da999d9ed94b8501550d882ea51ee938342693a6dcdeb7f34059eaa6871477f`.
 All 3,134 archive entries were enumerated. The archived log matched
 the surviving 558,177,934 bytes. Use this digest for recovery.
+
+The [dry run](before.json) and [application](retired.json) matched.
+The [second comparison](verify-after.json) verified the archive
+against the retained evidence and the [repeat dry run](checked.json)
+reported zero further bytes. Restore before inspecting the original
+raw working tree. The published archive remains intact.

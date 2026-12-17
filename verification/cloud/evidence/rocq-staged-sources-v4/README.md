@@ -111,3 +111,9 @@ The [archive comparison](review.json) verified the [plan](plan.json)
 for 21 historical trials and 36,645 staged sources. Keep this
 digest for dry runs, application and recovery. The [initial disk
 record](space-before.log) precedes planning.
+
+The [dry run](before.json) and [application](retired.json) matched.
+The [postcondition](checked.json) verified all 21 trials and showed
+no remaining candidates. Filesystem availability rose from
+8,358,060,032 to 9,052,049,408 bytes between the [first](space-before.log)
+and [last](space-checked.log) observations.
