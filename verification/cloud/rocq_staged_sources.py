@@ -1,0 +1,245 @@
+"""Reversible storage of redundant staged Rocq sources in closed failed retries.
+
+Run only on idle builds. Plan from complete source trees, commit PLAN, then
+pin its SHA256 for every action. Updates are dry runs without --apply.
+Restore sources before inspecting historical coqdep inputs, recovering any
+object cache for that build, or reusing the directory as an origin.
+The Git retry and base archives suffice. No object data or cache is read.
+After an interruption run restore to completion before resuming retirement.
+
+    python3 -B verification/cloud/rocq_staged_sources.py plan > verification/cloud/evidence/rocq-staged-sources-v1/plan.json
+    python3 -B verification/cloud/rocq_staged_sources.py retire --sha256 DIGEST
+    python3 -B verification/cloud/rocq_staged_sources.py retire --sha256 DIGEST --apply
+    python3 -B verification/cloud/rocq_staged_sources.py restore --sha256 DIGEST --apply
+"""
+import argparse
+from contextlib import ExitStack
+import fcntl
+import os
+from pathlib import Path
+import re
+import secrets
+import sys
+
+from linux_job import DEFAULT_LOCK
+import rocq_diagnostic_archive as retry
+from rocq_diagnostic_archive import digest, directory, encode, need, parse
+from rocq_refused_copies import BASE, EVIDENCE, FLAGS, committed, read_member, restore_one
+from rocq_startup_copies import manifest_pins, matches, metadata, SHA256
+
+PLAN = EVIDENCE / 'rocq-staged-sources-v1/plan.json'
+BASE_ARCHIVE = EVIDENCE / 'agua-pending-erec-suffix-v4/build.tar.gz'
+MANIFESTS = (
+    '11f927c023d606d29f554a9906f19612a4e12b095f6bf9fdf6b4f33e249857b5',
+    '58da41778b4a87c7b67eac5f09a739714e6222ecde61105fb0c142d442847500',
+    '59fa1779310195d2d6dada3fb176c8037b17af062cb2b692c57650f81b502653',
+    '69405f48ab04d03b9d17a2bf59dc4d1a5df1cd89eda2c566c4a17afc7055b95e',
+    '7dcd3d45cbc26cf9e31faebc5a3ea4f972b6d180015552c8c6023f87afb1bf87',
+    '94b38f67c6bba66670a3d39bc9d53e9e7f822d95d31c23dc0979424168c152db',
+    'b4393b3f9d497291f197db02d2175e7b99259d09c9af06208be337b6eab5b459',
+    'd80b490f2d98c0399c0acc4644e703a0b32ecaee778feac558749d245527cb76',
+    'e57281b463f0c9542b72ee6facd71b0745540f45d9c668161260f4ada1b4b1fb',
+)
+
+
+PROTECTED = frozenset((
+    'agua-worker-reader-audit-v1', 'agua-worker-copy-loop-v4', 'x64-rom-copy-loop-v9',
+    'agua-worker-copy-loop-v7', 'x64-rom-copy-loop-v10', 'agua-worker-call-audit-v1',
+))
+
+
+def roster():
+    archives = {}
+    for key in MANIFESTS:
+        pins = parse(committed(EVIDENCE.parent / 'retry-manifests' / (key + '.json'), key))
+        names, published = manifest_pins(key)
+        need(names == tuple(sorted(pins)) and not PROTECTED.intersection(names)
+             and published == {n + '/build.retry.xz': v for n, v in pins.items()},
+             'protected origin or wrong manifest')
+        for name, pin in pins.items():
+            need(name not in archives and pin not in archives.values(), 'repeated retry')
+            archives[name] = pin
+    return archives
+
+
+def sources(name, tree):
+    """The only eligible files are staged copies of successfully reused modules."""
+    retry.validate(name, tree)
+    result = parse(tree['result.json'].data)
+    need(result['status'] == 'failed' and result['compile_only'] is True
+         and result['recursive_kernel_checked'] is False, 'not a closed failed diagnostic')
+    root = BASE / name
+    keep = set()
+    for i, ref in enumerate(result['commands']):
+        receipt = parse(tree[str(Path(ref['receipt']).relative_to(root))].data)
+        need(receipt['cwd'] == str(root), 'different build root')
+        if i in (3, 4):
+            need(Path(receipt['command'][0]).name == 'coqdep', 'not a dependency report')
+            continue
+        keep.update(receipt['inputs'])
+        keep.update(receipt['expected_outputs'])
+    selected = {}
+    for module in result['reused_modules']:
+        leaf = module + '.v'
+        if str(root / leaf) in keep:
+            continue
+        marker = parse(tree['compiled/' + module + '.json'].data)
+        item = tree[leaf]
+        need(re.fullmatch('[A-Za-z][A-Za-z0-9_]*', module)
+             and marker['kind'] == 'reused_successful_linux_compile'
+             and marker['source_sha256'] == digest(item.data), 'invalid staged source')
+        selected[leaf] = [marker['source_sha256'], item.mode, item.mtime, len(item.data)]
+    return selected
+
+
+def validate_live(fd, tree, selected, action):
+    # The archive has already passed complete receipt validation. Restore
+    # only the selected gaps in memory, then require exact tree equality.
+    actual, _ = retry.scan_fd(fd)
+    missing = selected.keys() - actual.keys()
+    need(action != 'plan' or not missing, 'incomplete original source set')
+    for leaf in missing:
+        actual[leaf] = tree[leaf]
+    matches(tree, actual, action)
+    for leaf in selected.keys() - missing:
+        data, attrs, _ = read_member(fd, leaf)
+        need(data == tree[leaf].data and attrs == selected[leaf][1:], 'source changed: ' + leaf)
+    return missing
+
+
+def inspect(name, fd, base, pin, action):
+    raw = committed(EVIDENCE / name / 'build.retry.xz', pin)
+    root, tree = retry.decode(base, retry.V4, raw)
+    need(root == name, 'different retry name')
+    selected = sources(name, tree)
+    missing = validate_live(fd, tree, selected, action)
+    # Bind all filenames, SHA256 digests, modes, mtimes and lengths compactly.
+    row = dict(selection_sha256=digest(encode(selected)), count=len(selected),
+               bytes=sum(r[-1] for r in selected.values()))
+    pending = (selected.keys() - missing if action == 'retire' else
+               missing if action == 'restore' else set())
+    return row, tree, selected, pending
+
+
+def attached(name, fd):
+    with directory(BASE / name) as current:
+        need(os.path.samestat(os.fstat(fd), os.fstat(current)), 'moved retry: ' + name)
+
+
+def change(name, fd, staging, tree, selected, pending, retiring):
+    stamp = tree[''].mtime
+    try:
+        for leaf in sorted(pending):
+            item = tree[leaf]
+            attrs = selected[leaf][1:]
+            attached(name, fd)
+            if retiring:
+                data, current, sig = read_member(fd, leaf)
+                need(current == attrs and data == item.data and
+                     sig == retry.snapshot(os.stat(leaf, dir_fd=fd, follow_symlinks=False)),
+                     'source changed before retirement: ' + leaf)
+                os.unlink(leaf, dir_fd=fd)
+            else:
+                restore_one(staging, fd, leaf, attrs, item.data)
+    finally:
+        os.utime(fd, ns=(stamp, stamp))
+        os.fsync(fd)
+        if not retiring:
+            os.fsync(staging)
+    attached(name, fd)
+    missing = validate_live(fd, tree, selected, 'check')
+    need(missing == (set(selected) if retiring else set()), 'incomplete source update: ' + name)
+
+
+def pending_summary(selected, pending):
+    return len(pending), sum(selected[leaf][-1] for leaf in pending), digest(encode(sorted(pending)))
+
+
+def roundtrip(native, mode, stamp):
+    """Check restore metadata and no-replace rename on the same filesystem."""
+    leaf = '.scratch-' + secrets.token_hex(16)
+    data = b'Rocq staged source storage probe\n'
+    attrs = [mode, stamp, len(data)]
+    restore_one(native, native, leaf, attrs, data)
+    payload, current, sig = read_member(native, leaf)
+    need(current == attrs and payload == data and
+         sig == retry.snapshot(os.stat(leaf, dir_fd=native, follow_symlinks=False)),
+         'recovery probe changed')
+    os.unlink(leaf, dir_fd=native)
+    os.fsync(native)
+
+
+def execute(action, checksum=None, apply=False, only=None):
+    need(action in ('plan', 'retire', 'restore') and
+         (not (checksum or apply or only) if action == 'plan'
+          else isinstance(checksum, str) and SHA256.fullmatch(checksum)), 'invalid request')
+    with ExitStack() as stack:
+        parent = stack.enter_context(directory(DEFAULT_LOCK.parent))
+        guard = stack.enter_context(os.fdopen(os.open(DEFAULT_LOCK.name, retry.READ, dir_fd=parent), 'rb'))
+        metadata(os.fstat(guard.fileno()))
+        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        native = stack.enter_context(directory(BASE))
+        fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        pins = roster()
+        need(only is None or only in pins, 'unreviewed build')
+        raw = None if action == 'plan' else committed(PLAN, checksum)
+        rows = {} if raw is None else parse(raw)['trials']
+        need(raw is None or set(rows) == set(pins), 'trial roster changed')
+        _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
+        names = [only] if only else sorted(pins)
+        fds = {n:stack.enter_context(directory(BASE / n)) for n in names}
+        stats = [os.fstat(fd) for fd in [native, *fds.values()]]
+        need(len({s.st_ino for s in stats}) == len(stats) and len({s.st_dev for s in stats}) == 1,
+             'aliased builds or different filesystems')
+        work, probes, repairs = {}, {}, []
+        space = os.fstatvfs(native)
+        block = space.f_frsize
+        blocks = files = 0
+        for name, fd in fds.items():
+            # All selected builds must pass before the first update.
+            row, tree, selected, pending = inspect(name, fd, base, pins[name], action)
+            rows[name] = row
+            work[name] = pending_summary(selected, pending)
+            if action == 'restore' and os.fstat(fd).st_mtime_ns != tree[''].mtime:
+                repairs.append(name)
+            for leaf in pending:
+                _, mode, stamp, size = selected[leaf]
+                probes.setdefault(mode, stamp)
+                blocks += (size + block - 1) // block
+                files += 1
+            del tree, selected, pending
+        plan = dict(schema=1, base=retry.V4, manifests=list(MANIFESTS), archives=pins, trials=rows, **FLAGS)
+        if action == 'plan':
+            return plan
+        need(encode(plan) + b'\n' == raw, 'plan differs from verified trials')
+        if apply:
+            for name, fd in fds.items():
+                attached(name, fd)
+            if files and action == 'restore':
+                need(blocks < space.f_bavail and files < space.f_favail, 'insufficient recovery space')
+            if action == 'retire':
+                for mode, stamp in probes.items():
+                    roundtrip(native, mode, stamp)
+            for name, fd in fds.items():
+                if not work[name][0] and name not in repairs:
+                    continue
+                # Keep peak memory bounded to one trial and the shared base.
+                row, tree, selected, pending = inspect(name, fd, base, pins[name], action)
+                need(row == rows[name] and pending_summary(selected, pending) == work[name],
+                     'changed before update')
+                change(name, fd, native, tree, selected, pending, action == 'retire')
+                del tree, selected, pending
+        return dict(action=action, applied=apply, plan_sha256=checksum, only=only,
+                    root_mtime_repairs=repairs,
+                    changes={name:w[0] for name,w in work.items()},
+                    bytes=sum(w[1] for w in work.values()), **FLAGS)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('plan', 'retire', 'restore'))
+    parser.add_argument('--sha256')
+    parser.add_argument('--only')
+    parser.add_argument('--apply', action='store_true')
+    args = parser.parse_args()
+    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only)) + b'\n')
