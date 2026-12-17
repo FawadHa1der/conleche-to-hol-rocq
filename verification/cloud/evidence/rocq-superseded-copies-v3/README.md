@@ -29,3 +29,19 @@ and outputs remain in place. The verified digest is
 ```sh
 digest=561e743301a4a37a4131ba4613c2dba8456ea7b027c17d9490dbf9db9dfdb139
 ```
+
+## Applied and checked
+
+The [dry run](before.json) matched the [applied change](retired.json)
+on all seven builds. The [next inspection](checked.json) reported
+zero further changes. Free space increased from [8,827,633,664](space-before.log)
+to [9,732,026,368 bytes](space-checked.log). Retain the original
+7,117-module audit and the working sources of these seven builds.
+Restore before using any of the seven as a live compiler origin.
+
+```sh
+python3 -B verification/cloud/rocq_superseded_copies.py restore --batch trace \
+  --sha256 561e743301a4a37a4131ba4613c2dba8456ea7b027c17d9490dbf9db9dfdb139 --apply
+```
+
+Add `--only BUILD` to select a single trial. Omit `--apply` for inspection.

@@ -230,6 +230,8 @@ covers 61,315 reused objects in 15 older compile-only diagnostics.
 The [second index](evidence/rocq-superseded-copies-v2/README.md)
 covers 12,999 additional copies from the earlier joined build,
 worker constructor, reader scan and three copy diagnostics.
+The [third index](evidence/rocq-superseded-copies-v3/README.md)
+covers 11,429 further copies from seven earlier compiler trials.
 Restore any affected directory before using it directly. Retain the
 live 7,117-library kernel audit as their recovery source. Archived
 evidence and the current compiler origins remain intact.
