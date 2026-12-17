@@ -1,0 +1,53 @@
+(** One assumption traversal for the whole selection. The report
+    must print a closed context before any kernel review. *)
+From ConLeche Require Import AguaLInitialReaderHash
+  AguaLInitialReaderIntern
+  AguaLInitialReaderHead
+  AguaLInitialReader
+  AguaLInitialReaderAbi
+  X64DriverInitialReader.
+
+Print Assumptions ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_shape
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_body
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_more
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_two
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_head
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.hash_end
+  ConLeche.AguaLInitialReaderHash.AguaLInitialReaderHash.generated_hash
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.find_inline
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.push_inline
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.inline_find
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.inline_push
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.find_step
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.push_step
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.closed
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.miss_step
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.tail_step
+  ConLeche.AguaLInitialReaderIntern.AguaLInitialReaderIntern.intern_inlined
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.parent_shape
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.pin_length
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.safe_header
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.safe_copy
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.load_header
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.read_header
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.scan_to_commit
+  ConLeche.AguaLInitialReaderHead.AguaLInitialReaderHead.prepare_intern
+  ConLeche.AguaLInitialReader.AguaLInitialReader.string_done
+  ConLeche.AguaLInitialReader.AguaLInitialReader.intern_return
+  ConLeche.AguaLInitialReader.AguaLInitialReader.string_tag
+  ConLeche.AguaLInitialReader.AguaLInitialReader.continue_parent
+  ConLeche.AguaLInitialReader.AguaLInitialReader.read_initial
+  ConLeche.AguaLInitialReader.AguaLInitialReader.zero_reader
+  ConLeche.AguaLInitialReader.AguaLInitialReader.anon_zero
+  ConLeche.AguaLInitialReader.AguaLInitialReader.anon_one
+  ConLeche.AguaLInitialReader.AguaLInitialReader.initial_reader
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.reader_fuel
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.actual_reader
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.original_reader
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.restore_history
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.first_traversal
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.restore_reserved
+  ConLeche.AguaLInitialReaderAbi.AguaLInitialReaderAbi.initial_source
+  ConLeche.X64DriverInitialReader.X64DriverInitialReader.reader_input_source
+  ConLeche.X64DriverInitialReader.X64DriverInitialReader.paired_source
+  ConLeche.X64DriverInitialReader.X64DriverInitialReader.mapped_reader.
