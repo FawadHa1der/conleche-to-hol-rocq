@@ -43,3 +43,16 @@ modes and nanosecond modification times. Inode numbers, access and
 change times are outside the archive format.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Live selection
+
+The [plan](plan.json) revalidated 45 closed trials against their
+pinned archives. The [roster check](review.sh) matched 168,070
+staged copies and 2,066,652,349 logical bytes to the published
+reuse counts. Each trial failed or reached a resource limit.
+The [current build](../agua-worker-call-audit-v1/README.md) and all
+five direct origins are outside this roster. Pin the plan with
+
+```sh
+digest=f166955996697b86b344080d99886acd02a54440f91f13200c5cb7095680833e
+```
