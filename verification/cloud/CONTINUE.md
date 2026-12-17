@@ -229,14 +229,15 @@ and [paired selection](evidence/x64-rom-pair-report-v8/README.md)
 passed all 1,702 compiles and both grouped reports for 99 names.
 The [check_a return selection](evidence/x64-rom-check-return-v6/README.md)
 extends them with the list, sibling calls, return slots, frontend,
-installation, compaction and both normal exits. Use v6 as the new
-x64 compiler origin. All 1,787 compiler results and four reports
-for 593 distinct names passed. The endpoint assumes ReaderInputs,
-Setup and a reserved-return trace. Keep all 18 roots for the joint
-recursive audit. The [worker selection](evidence/agua-worker-param-start-v1/README.md)
-requires an ordinary build and the [merged queries](evidence/agua-worker-list-audit-v1/README.md)
-plus its new report. Verify all report sources and closed logs before
-the integrated audit. The latest recursive result still covers
+installation, compaction and both normal exits. All 1,787 compiler
+results and four reports for 593 distinct names passed. The [mapped
+comparison](evidence/x64-rom-check-agreement-v2/README.md) adds the
+reserved return and setup derivations, fuel comparison and classified
+exits. Use agreement v2 as x64 compiler origin. Keep all 21 roots and
+five closed reports for 625 names. The separate streams still need trace
+alignment. The [worker selection](evidence/agua-worker-rules-audit-v1/README.md)
+combines the pending reports for 618 names. Verify all report sources
+and closed logs before the integrated audit. The latest recursive result still covers
 112 targets and 7,186 libraries.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v1/README.md)

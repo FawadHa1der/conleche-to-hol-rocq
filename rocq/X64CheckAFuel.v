@@ -50,7 +50,7 @@ Proof.
   change (SourceReply (AguaL.Error AguaL.OutOfFuel) d) in Reply.
   destruct Reply as [Resource|[[_ (vs & m & Run & _)]|[_ (e & Run & NotFuel & _)]]].
   - exact Resource.
-  - discriminate.
+  - discriminate Run.
   - injection Run as Same. subst e. exfalso. apply NotFuel. reflexivity.
 Qed.
 
