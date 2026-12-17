@@ -108,3 +108,15 @@ objects have fresh inode numbers and Linux assigns change times. Every
 applied operation rechecks the archived and retained evidence, requires
 the intended live count and compares all surviving bytes. Complete
 restoration should again show 23,978 live copies.
+
+## Applied storage change
+
+Commit `494f40764` published the recovery data before retirement.
+[Applied retirement](applied.json) covered all 23,978 objects. The
+[verification](post.json) found zero remaining working copies and the
+[recovery preview](restore-dry.json) matched the original count and size.
+Use this manifest digest for recovery.
+
+```sh
+pin=7f23392c12d28d353e7361b178580cd89b82f1a52908dcae2e44cb98a617b256
+```

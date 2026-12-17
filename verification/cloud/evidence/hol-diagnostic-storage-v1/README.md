@@ -95,3 +95,15 @@ change times may differ.
 
 This is a storage review only. All historical outcomes stand.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Applied storage change
+
+Commit `70793eead` published the recovery data before retirement.
+[Retirement](apply-retire.json) covered 1,558 products with 619,036,960
+logical bytes. [Verification](post-verify.json) found no remaining working
+copies. The [recovery preview](post-restore.json) matched all counts.
+Use this manifest digest for recovery.
+
+```sh
+p=1b102a5c4d919f473a15d567a342a6e59304a76f8782e7bab8b5396c8da1e9dc
+```

@@ -289,6 +289,12 @@ and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
 [row 153](evidence/hol-log-storage-v3/README.md) and
 [row 115 observer](evidence/hol-log-storage-v4/README.md) and
 [row 121 observer](evidence/hol-log-storage-v5/README.md) failure logs.
+Before inspecting older full working trees, recover the
+[Agua audit objects](evidence/agua-audit-object-storage-v1/README.md)
+for the linked, ordered, open-combined and boot audits and the
+[HOL diagnostic products](evidence/hol-diagnostic-storage-v1/README.md)
+for the 66 listed trials as needed. Each index gives the pinned
+manifest digest, the recovery procedure and the applied counts.
 Before selecting the failed Race v2, Drain v1 or Verdict v5 builds as
 direct origins, restore [these copies](evidence/main-closed-copies-v1/README.md).
 The [superseded compiler index](evidence/rocq-superseded-copies-v1/README.md)
@@ -753,6 +759,8 @@ Source_container_generated_history were unbound at definition time.
 The failure kept the accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
 before historical inspection of that failure. For v2 use its
 [separate log index](evidence/hol-log-storage-v7/README.md).
+For either failed build also restore the [prefix request and receipt
+files](evidence/hol-irun-json-storage-v1/README.md) before full inspection.
 The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
 requires a fully reviewed predecessor before execution.
 The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) passed

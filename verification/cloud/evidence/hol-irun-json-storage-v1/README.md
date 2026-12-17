@@ -101,3 +101,16 @@ using the [first](../hol-log-storage-v6/README.md) or
 [second](../hol-log-storage-v7/README.md) log procedure.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Applied storage change
+
+Commit `70793eead` published the recovery data before retirement.
+Retirement covered [276 records for v1](v1-apply-retire.json)
+and [276 for v2](v2-apply-retire.json), totaling 547,497,604 bytes.
+The [first](v1-post-restore.json) and [second](v2-post-restore.json)
+restore previews both reproduced the original counts and sizes.
+
+| Generation | Manifest SHA-256 |
+| --- | --- |
+| 1 | `a7b4d60187ca8769127ecbbaf9604bfed5eccae0801b26f21c35e7545595f64f` |
+| 2 | `116019a329f4a16ac41855bb9449bec2fbe799482d29693c4b10a61e250855ae` |
