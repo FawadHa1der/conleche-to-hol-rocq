@@ -66,3 +66,13 @@ previews remain byte-identical to their earlier versions. The
 projection does not run the mathematical proofs.
 
 Reproduce the added regression with `PYTHONPATH=verification/cloud python3 -B -m unittest -v test_hol_knot_joined_registry`.
+
+## History retry and projection check
+
+The current controls follow the version 3 history retry and the
+[revised split observer](../hol-rows-1129-1350-v3/README.md).
+The [new previews](../hol-rows-1129-1350-v3/compare-projection.log)
+are byte-identical to the previous joined ones. All 24 fields agree
+with the reviewer. [Driver and registry tests](runner-tests-projection.log)
+and [all six reviewer tests](tests-projection.log) passed offline.
+Keep the row 1350 result and review pins empty until both are available.

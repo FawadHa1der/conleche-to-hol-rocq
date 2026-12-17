@@ -207,13 +207,14 @@ class Transfer(unittest.TestCase):
         import json
         digest = run.hashlib.sha256(b'\x11').hexdigest()
         auxiliary = {str(i):'11' for i in range(11)}
-        info = dict(auxiliary_witnesses=auxiliary,renamings=[],combined_registrations=dict(auxiliaries=['_14']))
+        rename = {'name':run.previous.PROJECTION,'from':'?40,?41','to':'?44,?43'}
+        info = dict(auxiliary_witnesses=auxiliary,renamings=[rename],combined_registrations=dict(auxiliaries=['_14']))
         same = dict(first=1129,last=1350,commands=114,declarations=187,new_constants=194,type_witnesses=2,
                     **run.previous.summary(),proof_acceptance=False,full_port_complete=False,
                     plan_sha256=run.split.PLAN,result_sha256=run.RESULT1350,
                     audit_sha256='e'*64,runtime_log_sha256='a'*64)
         audit = dict(**same,**self.old,sources=222,registered_units=1811,exports=780,
-                     new_types={'source_split_pending':0},audit_reproduced=True,new_definitions=192,renamings=0)
+                     new_types={'source_split_pending':0},audit_reproduced=True,new_definitions=192,renamings=1)
         report = dict(**same,component_replay_accepted=True,previous_review_sha256=run.previous.REV1128,
                       mathematical_prefix_before=1469,mathematical_prefix_after=1691,
                       mathematical_sources_before=1469,mathematical_sources_after=1691,
@@ -221,10 +222,12 @@ class Transfer(unittest.TestCase):
                       closed_exports=780,bodies=dict(new_definition=133,new_recursive_definition=54),
                       new_type_operators=1,new_basic_definitions=192,preserved_axioms=3,preserved_rewrites=34,
                       snapshots=dict(HISTORY=[3,2715,34,83,2875],SPLIT=[3,2907,34,84,3069]),
-                      generated_type_renamings=[],checked_union_heads=['c_unionTagged','c_unionSet'],
+                      generated_type_renamings=[run.previous.PROJECTION],
+                      generated_type_maps={run.previous.PROJECTION:{'?40':'?44','?41':'?43'}},
+                      checked_union_heads=['c_unionTagged','c_unionSet'],
                       checked_history_dependencies=run.semantic.FUTURE,
                       checked_history_heads=sorted(run.previous.previous.previous.DEFERRED_HEADS),
-                      observer_sha256=run.split.OBSERVER,checked_constructor='SourceSplitPending',
+                      observer_sha256=run.previous.OBSERVER,checked_constructor='SourceSplitPending',
                       checked_constructor_alias='_14',auxiliary_witness_sha256=dict.fromkeys(auxiliary,digest),
                       abbreviations=dict(snapshots=226,added=[],final_names=['nat_pin_set','source_promise_payload','string'],
                                          full_port_complete=False))
@@ -233,7 +236,8 @@ class Transfer(unittest.TestCase):
             for key,value in (('type_witnesses',False),('deferred_orders',[603]),('tactic_changes',[]),
                               ('source_changes',4),('preserved_axioms',4),('checked_union_heads',[]),
                               ('checked_history_heads',[]),('checked_history_dependencies',{}),
-                              ('mathematical_prefix_after',1469),('observer_sha256','0'*64),('snapshots',{}),
+                              ('mathematical_prefix_after',1469),('observer_sha256',run.split.OBSERVER),
+                              ('generated_type_maps',{}),('generated_type_renamings',[]),('snapshots',{}),
                               ('checked_constructor_alias','_15'),('auxiliary_witness_sha256',{})):
                 with self.subTest(key=key),self.assertRaises(ValueError):
                     run.check_review(dict(report,**{key:value}),audit,self.origins)

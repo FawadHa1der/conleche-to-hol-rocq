@@ -24,9 +24,9 @@ FOLDER = CLOUD/'evidence'/PRIOR.name
 OLD = FOLDER/'component-review.json'
 RESULT1350 = None
 REV1350 = None
-PREVIOUS_TEMPLATE = '4e9aea24f6507945d93a49a7071b401f72c6da77e05cd06436b0e02e470b5317'
+PREVIOUS_TEMPLATE = '57030e039f462f0f4e66c67d76ea307262d6bdfbf3fe339a5c431a9472743b11'
 FINAL_REVIEW = 'e4cd82999d2d5552af6994421e1632417c35ff10370c4cba7d3699669e2225c0'
-DRIVER_TEMPLATE = 'd60311df14e0a60c528af4c8f107e8787791989d8451c96cf68f168692fc45bd'
+DRIVER_TEMPLATE = '9e38c903c148b17d08dc1f298a2d3105ea993c6daa413d2ffbea0e4038d3517e'
 DRIVER = CLOUD/'hol_knot_joined.py'
 MONITOR = CLOUD/'hol_joined_exit.py'
 MONITOR_PIN = '1fd7c8dc8c2a1564694c5ce57e0bb90f9a6fc4b941c4885f21814eaaa9de34d8'
@@ -58,8 +58,18 @@ def controls():
     base = last.previous.previous.previous.previous
     last.require(last.CLOUD == CLOUD == split.CLOUD and split.BUILD == PRIOR and split.HERE == FOLDER
                  and [split.RESULT1128,split.REV1128] == pins
-                 and split.SOURCE_PIN == base.SOURCE_PIN and split.TERM_PIN == base.TERM_PIN
-                 and split.PREVIOUS_TEMPLATE == base.PREVIOUS_TEMPLATE
+                 and (base.SOURCE_PIN,base.TERM_PIN) ==
+                     ('9051360c04cac1c6b2c5df4f2a73d4f1e5d245d1c21ab2b4c90f5d2d43f3b002',
+                      '963c3c04f39706ecc427eb1d11f71eca27307e03ce5419ae5ec99234999717df')
+                 and (split.SOURCE_PIN,split.TERM_PIN) ==
+                     ('a7e0f1e2d354c0d3234ff60c04c0aa2ec81025496949d2d8549bf61765762517',
+                      '606a8152d8d6f5f093bcbc7158ff6f3687dfb8f4fddb589f1aba4bb768ec0ed2')
+                 and base.s.OBSERVER_SHA == split.s.ORIGINAL_OBSERVER
+                 and base.s.PLAN_SHA == split.s.PLAN_SHA
+                 and base.s.CONTINUATION_SHA == split.s.CONTINUATION_SHA
+                 and base.PREVIOUS_TEMPLATE == 'd2480d8035ca07aa870ee1c0ca4cec53349522a45ce4f7914e9265fec24cc782'
+                 and split.PREVIOUS_TEMPLATE == '42d4c1de26190c6a129e6ff8851a9f1bf89548100e6b7499457df877f4518e30'
+                 and split.PRIOR == Path('/workspace/.proof-native/hol-rows-1002-1128-v3')
                  and (last.history.RESULT1001,last.history.REV1001) == (parent.RESULT1001,parent.REV1001),
                  'mismatched split, history or source validators')
     split.checker_pins(parent)

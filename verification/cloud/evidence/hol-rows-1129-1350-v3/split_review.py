@@ -39,7 +39,10 @@ AUDITOR,TERMINAL = 'Native_split_export_audit','Native_split_end'
 PREVIOUS = [h.AUDITOR,h.TERMINAL]
 PLAN_SHA = '63eb2a9367301a4146912cd5bf3b4b5a01fc9d37b5a8b33489765e96a8736106'
 INPUT_SHA = '5e6cb0cd27cc321b385f0ac10d8d7276f338782b972f86d90f427d2bba7cefcf'
-OBSERVER_SHA = 'e1296fa4046d3f49aab671ddcbae561dee91ae4b6b907b934ccc8e3bee7c1ba9'
+ORIGINAL_OBSERVER = 'e1296fa4046d3f49aab671ddcbae561dee91ae4b6b907b934ccc8e3bee7c1ba9'
+OBSERVER_SHA = '96c1645d5d0b11f22e2d2ea84c6ad9bf3a2d788e47fd4f300a981fa7d69b15a1'
+fresh = h.load('_split_fresh_review','hol-rows-716-1001-v3/decoder_review.py',
+               'fe78326b355a97b3717628180bbdfbb6cba967960809820d10838a430ed312d9')
 CONTINUATION_SHA = '3b7a8f6f760a219209f0968a712b16d7dd8899df0579747643494af3afb4491a'
 ARITH = 'Hol_knot_install_arithmetic'
 ARITH_PIN = 'ec677bb9f50c812d85afe659649d1136ac9259bc66886dc4010ba74e612db81f'
@@ -233,8 +236,8 @@ def source_review(plan,files):
     require(digest(encoded(plan)) == PLAN_SHA,'different source plan')
 
 
-def observer(plan):
-    text = d.observer(plan).decode()
+def assemble(plan,template):
+    text = template(plan).decode()
     marker = 'let witnesses = [\n\n]'
     spot = '    if hyp th <> [] || frees (concl th) <> [] then failwith ("open type witness " ^ name);'
     require(text.count(marker) == text.count(spot) == 1 and text.count('Printf.printf "DECODER_') == 4,
@@ -248,8 +251,15 @@ def observer(plan):
     text = text.replace(marker,'let witnesses = [\n'+witnesses+'\n]').replace(spot,'\n'.join(lines+[spot]))
     text = text.replace('Printf.printf "DECODER_','Printf.printf "SPLIT_')
     text = text.replace('print_endline "DECODER_COMPLETE"','print_endline "SPLIT_COMPLETE"')
-    require(digest(text.encode()) == OBSERVER_SHA,'different split observer')
     return text.encode()
+
+
+def observer(plan):
+    original = assemble(plan,d.observer)
+    result = assemble(plan,fresh.observer)
+    require(digest(original) == ORIGINAL_OBSERVER and digest(result) == OBSERVER_SHA,
+            'different split observer')
+    return result
 
 
 def continuation(units):

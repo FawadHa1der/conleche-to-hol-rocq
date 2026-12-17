@@ -57,7 +57,7 @@ class Selection(unittest.TestCase):
         self.assertEqual(preview['statements_changed'],0)
         self.assertEqual(len(preview['tactic_changes']),8)
         self.assertEqual(preview['plan_sha256'],split.PLAN)
-        self.assertEqual(preview['observer_sha256'],split.OBSERVER)
+        self.assertEqual(preview['observer_sha256'],run.OBSERVER)
         self.assertEqual(preview['continuation_sha256'],split.CONTINUATION)
         self.assertTrue(preview['source_only'] and preview['preview_only'])
         self.assertFalse(preview['predecessor_checked'] or preview['proof_acceptance'] or preview['full_port_complete'])
@@ -116,6 +116,24 @@ class Selection(unittest.TestCase):
         self.assertEqual(users,sorted(run.irun.ARITH_ROWS))
         self.assertEqual(self.files[run.irun.ARITH.lower()+'.ml'],run.irun.ARITHMETIC.read_bytes())
         self.assertEqual(self.units[0],run.irun.ARITH)
+
+    def test_projection_observer(self):
+        old = split.render(self.plan)
+        updated = self.files[split.AUDITOR.lower()+'.ml']
+        self.assertEqual(run.observer(old),updated)
+        self.assertIn(b'| [src], [dst]',old)
+        self.assertNotIn(b'| [src], [dst]',updated)
+        self.assertEqual(updated.count(b'invalid generated type bijection'),1)
+        self.assertEqual(updated.count(b'SPLIT_RENAME'),1)
+        self.assertNotIn(b'DECODER_RENAME',updated)
+        for bad in (old+b' ',updated,old.replace(b'RENAME',b'IGNORE')):
+            with self.assertRaises(ValueError):
+                run.observer(bad)
+        with patch.object(run.fresh,'REPARSE',run.fresh.REPARSE+' '), self.assertRaises(ValueError):
+            run.observer(old)
+        row, = [r for r in self.plan['expected_exact_exports'] if r['name'] == run.PROJECTION]
+        self.assertEqual(row['quotation_sha256'],'cbfa39daa8ad6967f356beadd6967b59ebf16892edca351a6d8706a85e2e0302')
+        self.assertEqual(self.plan['ordered_sources'][1277-1129]['unit'],row['unit'])
 
     def test_source_bodies_and_registered_heads(self):
         observer = self.files[split.AUDITOR.lower()+'.ml']

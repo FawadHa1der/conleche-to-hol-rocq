@@ -8,7 +8,7 @@ import re
 from hol_stage2_inductives import _all, _app, _bind, _eq, _fun, _implies, _join, _nested, _type
 from hol_stage2_linux_audit_v1 import BOOL, _alpha, _term, _public_term, require
 from hol_knot_types import _body, _definitions, _witnesses
-from replay_hol_knot import check_delta, recursive_body, rename
+from replay_hol_knot import check_delta, recursive_body
 
 NUM = _type('num')
 PENDING = _type('source_split_pending')
@@ -140,6 +140,37 @@ def auxiliary(s,old,new,plan,registered,events):
     return view,proofs,summary
 
 
+PROJECTION = 'Source_cached_shape_congruence.SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE'
+
+
+def projection(first,second):
+    """Row 1277. Each of the last two args binders has its own list element type."""
+    env = _type('source_indexed_env')
+    left,right = ('v','left',env),('v','right',env)
+    name,expr,cv = map(_type,('kname','kexpr','constant_val'))
+    us = _type('list',_type('klevel'))
+
+    def same(symbol,result,*fields):
+        head = ('c','source_indexed'+symbol,_fun(env,*fields,result))
+        args = [('v','x'+str(i),t) for i,t in enumerate(fields)]
+        return _all(args,_eq(result,_app(head,left,*args),_app(head,right,*args)))
+
+    premise = same('Find',_type('option',_type('constant_info')),name)
+    conclusion = _join('/\\',same('EtaCtorShape',BOOL,expr),same('IsCtorApp',BOOL,expr),
+                       same('UnfoldableHead',BOOL,expr),same('HeadHint',_type('reducibility_hint'),expr),
+                       same('IotaNeverProp',BOOL,cv,us),same('IotaCase3',BOOL,_type('rec_rule'),cv,us),
+                       same('NatOpStored',BOOL,name),same('ProjCert',BOOL,name,_type('list',first)),
+                       same('ProjCertAt',BOOL,BOOL,name,_type('list',second)))
+    return _all([left,right],_implies(premise,conclusion))
+
+
+def check_projection(tree,mapping):
+    require(len(mapping) == 2,'expected two independent projection argument types')
+    a,b = [('var',x) for x in mapping]
+    require(tree in (_alpha(projection(a,b)),_alpha(projection(b,a))),
+            'unexpected projection congruence formula')
+
+
 def mathematical_review(s,old,new,plan,audit,checked,registered,events):
     """Rebuild typed formulas, closedness, binder changes and actual primitive bodies."""
     def term(raw,free=0):
@@ -149,7 +180,7 @@ def mathematical_review(s,old,new,plan,audit,checked,registered,events):
         row = events.popleft()
         require(len(row) == len(prefix)+n and row[:-n] == list(prefix),'wrong theorem event')
         return row[-n:]
-    binders,renamed,declarations = {},[],{}
+    binders,renamed,declarations,maps = {},[],{},{}
     for kind,name,key in (('SPLIT_EXPORT','exports','expected_exact_exports'),
                           ('SPLIT_DECLARATION','declarations','expected_exact_declaration_bindings')):
         binders[name] = []
@@ -167,15 +198,22 @@ def mathematical_review(s,old,new,plan,audit,checked,registered,events):
             require(left['alpha'] == right['alpha'],'different conclusion '+label)
             if substitution:
                 original = term(raw)['alpha']
-                require(rename(original,a,b) == left['alpha'] and rename(right['alpha'],b,a) == original,
-                        'non-reversible generated type')
+                forward,reverse = s.fresh.type_map(a,b,original,left['alpha'],right['alpha'])
+                require(label not in maps,'duplicate projection or generated type map')
+                maps[label] = forward
+            if label == PROJECTION:
+                require(substitution and entry['quotation_sha256'] ==
+                        'cbfa39daa8ad6967f356beadd6967b59ebf16892edca351a6d8706a85e2e0302',
+                        'missing projection type map or changed quotation')
+                check_projection(original,forward)
+                check_projection(right['alpha'],reverse)
             if opened is not None:
                 head = entry['head']
                 tree = term(opened,1)['alpha']
                 if substitution:
                     original = tree
-                    tree = rename(original,a,b)
-                    require(rename(tree,b,a) == original,'invalid generated recursive type')
+                    tree = s.fresh.transport(original,forward)
+                    require(s.fresh.transport(tree,reverse) == original,'invalid generated recursive type')
                 require(recursive_body(tree,head,new['constants'][head]) == right['alpha'],
                         'different recursive head '+head)
             if name == 'declarations':
@@ -191,7 +229,7 @@ def mathematical_review(s,old,new,plan,audit,checked,registered,events):
     bodies = Counter(delta['declaration_bodies'].values())
     require(bodies == Counter(new_definition=133,new_recursive_definition=54)
             and delta['new_constants'] == delta['new_definitions'] == 187 and not delta['new_types']
-            and len(renamed) == checked['renamings'],'wrong ordinary declarations or generated types')
+            and PROJECTION in maps and len(maps) == len(renamed) == checked['renamings'],'wrong ordinary declarations or generated types')
     expected = dict(ordinary_registrations=delta,combined_registrations=combined,renamings=renamed,
                     registrations=dict(delta,new_types={s.TYPE:0},new_definitions=192,new_constants=194),
                     auxiliary_witnesses=proofs,witnesses={k:proofs[k] for k in s.TYPE_NAMES},
@@ -200,7 +238,8 @@ def mathematical_review(s,old,new,plan,audit,checked,registered,events):
     require(all(s.encoded(audit[k]) == s.encoded(v) for k,v in expected.items()),'different registration audit')
     return dict(bodies=bodies,binder_changes=binders,alpha_renamed_exports=len(binders['exports']),
                 alpha_renamed_declarations=len(binders['declarations']),
-                generated_type_renamings=[r['name'] for r in renamed],checked_union_heads=list(s.d.UNION),
+                generated_type_renamings=[r['name'] for r in renamed],generated_type_maps=maps,
+                checked_union_heads=list(s.d.UNION),
                 checked_history_heads=sorted(s.d.PENDING_HEADS),checked_history_dependencies=s.h.history.OWNERS,
                 auxiliary_witness_sha256={k:s.digest(bytes.fromhex(v)) for k,v in proofs.items()},
                 checked_constructor=s.CONSTRUCTOR,checked_constructor_alias=next(

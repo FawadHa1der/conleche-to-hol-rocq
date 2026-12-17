@@ -21,7 +21,7 @@ declarations, one datatype and three inductive relations. The [17 driver
 tests](runner-tests.log) and [14 reviewer tests](tests.log) use fixtures.
 The two receipt checks reject one another's runtime budget.
 
-Leave `RESULT1128` and `REV1128` unset until the [history replay](../hol-rows-1002-1128-v2/README.md)
+Leave `RESULT1128` and `REV1128` unset until the [history replay](../hol-rows-1002-1128-v3/README.md)
 passes reconstruction and independent review. Set both real pins in the
 driver and reviewer before the [monitored launch](../../hol_split_long_exit.py).
 Require a new reconstruction and `review.py --version 3` on the actual
@@ -44,3 +44,21 @@ include absent, duplicated and reordered names. The [driver](runner-tests-regist
 and [independent](tests-registry.log) tests pass again. Both preview
 files are byte-identical to the earlier proposal. Keep all actual
 registry entries and historical controls for execution and review.
+
+## Independent list types at row 1277
+
+The two projection clauses of `SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE`
+quantify their argument lists separately. Their lengths suffice, so the
+two element types need not agree. The split observer now uses the
+[decoder's reversible type renaming](../../hol_decoder_fresh.py).
+The [independent reviewer](split_terms.py) reconstructs the entire
+typed congruence formula and checks both directions of substitution.
+The [tests](tests-projection.log) also try merging the lists, changing
+the order or arity of a renaming and substituting a different formula.
+
+[Compare the previews](compare_projection.py) against the full-registry
+proposals. The [comparison](compare-projection.log) shows only the
+observer digest changed. All 25 proposed fields agree with the
+independent preview. The [38 driver and registry tests](../hol-rows-1351-1417-v1/runner-tests-projection.log)
+and 15 reviewer tests are offline checks. Both controls follow the
+version 3 history retry. Its actual result and review are still required.

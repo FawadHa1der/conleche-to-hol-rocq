@@ -35,6 +35,19 @@ def sample(plan,units,prior):
     ty,body,_ = driver.irun.audit.relation(568)
     run = 'source_fueledRun'
     eq = _alpha(_eq(ty,('c',run,ty),body))
+    def projection(a,b):
+        return r.math.projection(('var',a),('var',b))
+    def schemes(t):
+        if t[0] == 'c' and t[1].startswith('source_indexed'):
+            yield t[1],t[2]
+        elif t[0] in ('a','l'):
+            yield from schemes(t[1])
+            yield from schemes(t[2])
+    for state in old,new:
+        state['types'].update(constant_val=0,option=1,reducibility_hint=0,rec_rule=0)
+        state['constants'].update(schemes(projection('?465167','?465200')))
+    old['type_rows'] = list(old['types'].items())
+    new['type_rows'] = [(s.TYPE,0),*old['type_rows']]
     for state in old,new:
         state['constants'].update({k:BOOL for k in old_heads})
         state['constants'].update({run:ty,'test_value':('var','T')})
@@ -45,12 +58,9 @@ def sample(plan,units,prior):
     new['constant_rows'] = new['constant_rows'][:194]+old['constant_rows']
     val = raw(('c','T',BOOL))
     output = [['SPLIT_EXPORT',e['name'],'0','0',val,val] for e in plan['expected_exact_exports']]
-    def polymorphic(name):
-        ty = ('var',name)
-        x = ('v','x',ty)
-        return raw(_all([x],_eq(ty,x,x)))
-    output[0][4:] = [polymorphic('?42')]*2
-    output.insert(0,['SPLIT_RENAME',output[0][1],'?41','?42',polymorphic('?41')])
+    index, = [i for i,row in enumerate(output) if row[1] == r.math.PROJECTION]
+    output[index][4:] = [raw(projection('?44','?43'))]*2
+    output.insert(index,['SPLIT_RENAME',r.math.PROJECTION,'?41,?42','?44,?43',raw(projection('?41','?42'))])
     by_head = {x['alpha'][1][2][1]:x for x in new['terms']['DEFINITION']}
     for row in plan['expected_exact_declaration_bindings']:
         label,head = row['name'],row['head']
@@ -93,7 +103,7 @@ def sample(plan,units,prior):
                 rows.extend([*output,*auxiliary,['SPLIT_COMPLETE']])
             elif u == s.TERMINAL:
                 rows.append(['SPLIT_END'])
-    audit = driver.split.audit_records(old,new,plan,deepcopy(rows),prior,units)
+    audit = driver.audit_records(old,new,plan,deepcopy(rows),prior,units)
     return old,new,registered,rows,output,auxiliary,json.loads(s.encoded(audit))
 
 
@@ -111,7 +121,7 @@ class Review(unittest.TestCase):
             cls.plan,cls.units,cls.prior)
 
     def test_retry_chain(self):
-        self.assertEqual(self.previous.BUILD.name,'hol-rows-1002-1128-v2')
+        self.assertEqual(self.previous.BUILD.name,'hol-rows-1002-1128-v3')
         self.assertEqual(self.previous.DRIVER.name,'hol_knot_history_retry.py')
         self.assertEqual(self.previous.PRIOR.name,'hol-rows-716-1001-v3')
         self.assertEqual(self.decoder.DRIVER.name,'hol_knot_decoder_retry.py')
@@ -301,6 +311,37 @@ class Review(unittest.TestCase):
                       'witnesses','auxiliary_witnesses','abbreviations'):
             with self.assertRaises(ValueError):
                 check(output,{**self.audit,field:{}})
+
+    def test_projection_bijection(self):
+        def producer(rows):
+            return driver.audit_records(self.old,self.new,self.plan,deepcopy(rows),self.prior,self.units)
+        def reviewer(rows):
+            return r.math.mathematical_review(s,self.old,self.new,self.plan,self.audit,
+                    dict(exports=780,declarations=187,renamings=1),self.registered,deque(rows))
+        self.assertEqual(reviewer(self.out+self.aux)['generated_type_maps'],
+                         {driver.PROJECTION:{'?41':'?44','?42':'?43'}})
+        with self.assertRaises(ValueError):
+            driver.split.audit_records(self.old,self.new,self.plan,deepcopy(self.trace),self.prior,self.units)
+        # Fresh names must be exact, distinct, exhaustive and reversible. The
+        # two projection binders can have different list element types.
+        for a,b in [('?41,?42','?43,?44'),('?41,?42','?44,?44'),('?41,?42','?41,?43'),
+                    ('?41,?41','?44,?43'),('?42,?41','?43,?44'),('?41','?44'),
+                    ('?41,?42,?45','?44,?43,?46'),('?41,A','?44,?43')]:
+            for check,trace in ((producer,self.trace),(reviewer,self.out+self.aux)):
+                bad = deepcopy(trace)
+                row, = [item for item in bad if item[0] == 'SPLIT_RENAME']
+                row[2:4] = [a,b]
+                with self.subTest(a=a,b=b,checker=check.__name__),self.assertRaises(ValueError):
+                    check(bad)
+        for check,trace in ((producer,self.trace),(reviewer,self.out+self.aux)):
+            bad = [row for row in trace if row[0] != 'SPLIT_RENAME']
+            with self.assertRaises(ValueError):
+                check(bad)
+        # Even a consistent map cannot change the concrete reader or merge the two types.
+        first,second = ('var','?41'),('var','?42')
+        for body in (r.math.projection(first,first),r.math.projection(second,second),('c','T',BOOL)):
+            with self.assertRaises(ValueError):
+                r.math.check_projection(_alpha(body),{'?41':'?44','?42':'?43'})
 
     def test_auxiliary_integrity(self):
         def verify(events=self.aux,registered=self.registered,new=self.new):

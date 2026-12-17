@@ -31,7 +31,7 @@ ROOT = Path('/workspace/.proof-native/hol-rows-1351-1417-v1')
 PRIOR = ROOT.with_name('hol-rows-1129-1350-v3')
 HERE = Path(__file__).resolve().parent
 PREV = Path(previous.__file__).resolve().parent
-SPLIT_TEMPLATE = '2b242d51199716dc45f10d1022f2db2205046c3efda43afe49df9d3568e73335'
+SPLIT_TEMPLATE = 'fb27cfdd6a980ba889309942bd9460494f84d64816709cbfefdc9ff1b27d5228'
 CHECKERS = {
     **previous.CHECKERS,
     **target.CHECKERS,
@@ -206,7 +206,7 @@ def check_review(record,audit,origins):
             and record['checked_history_heads'] == sorted(previous.HISTORY_HEADS)
             and record['checked_history_dependencies'] == semantic.FUTURE
             and record['checked_constructor'] == irun.audit.CONSTRUCTOR
-            and record['observer_sha256'] == split.OBSERVER
+            and record['observer_sha256'] == previous.OBSERVER
             and record['abbreviations'] == dict(snapshots=226,added=[],
                 final_names=['nat_pin_set','source_promise_payload','string'],full_port_complete=False),
             'incomplete split review')
@@ -216,6 +216,8 @@ def check_review(record,audit,origins):
                                                       'plan_sha256','runtime_log_sha256')),
             'split evidence mismatch')
     replay = json.loads(checked_bytes(origins[-1][0]/'knot-audit.json',audit['audit_sha256']))
+    previous.previous.check_maps(record,replay)
+    previous.check_projection(replay['renamings'])
     names = replay['auxiliary_witnesses']
     alias, = [n for n in replay['combined_registrations']['auxiliaries'] if re.fullmatch('_[0-9]+',n)]
     require(len(names) == 11 and record['checked_constructor_alias'] == alias

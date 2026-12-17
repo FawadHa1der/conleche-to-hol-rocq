@@ -71,6 +71,31 @@ def controls(inputs):
 
 
 IRUN_PAIR = (irun.AUDITOR,irun.TERMINAL)
+fresh = previous.previous.fresh
+OBSERVER = '96c1645d5d0b11f22e2d2ea84c6ad9bf3a2d788e47fd4f300a981fa7d69b15a1'
+PROJECTION = 'Source_cached_shape_congruence.SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE'
+
+
+def observer(original):
+    """Use the reviewed decoder bijection for the independent list types at row 1277."""
+    before,after = (body.replace('DECODER_','SPLIT_').encode()
+                    for body in (fresh.ORIGINAL,fresh.REPARSE))
+    path = CLOUD/'hol_decoder_fresh.py'
+    require(Path(fresh.__file__).resolve() == path == path.resolve(strict=True)
+            and sha(path) == CHECKERS[path] and hashlib.sha256(original).hexdigest() == split.OBSERVER
+            and original.count(before) == 1,'wrong original split observer or decoder control')
+    data = original.replace(before,after)
+    require(hashlib.sha256(data).hexdigest() == OBSERVER and data.count(after) == 1
+            and data.replace(after,before) == original,'non-reversible split observer change')
+    return data
+
+
+def check_projection(rows):
+    # The two locally bound args lists must retain independent type variables.
+    matches = [r for r in rows if r['name'] == PROJECTION]
+    require(len(matches) == 1 and all(len(matches[0][k].split(',')) == 2 for k in ('from','to')),
+            'missing two-variable projection congruence')
+
 
 
 def check_prior(prior):
@@ -101,6 +126,8 @@ def selection(prior, inputs, last=LAST):
     require(plan == irun.sources.select(FIRST,LAST,prior,inputs)
             and not set(IRUN_PAIR).intersection(units),'changed full split selection')
     split.registry(prior,plan,units)
+    key = split.AUDITOR.lower()+'.ml'
+    files[key] = observer(files[key])
     return plan,files,units,opens
 
 
@@ -203,7 +230,7 @@ def prepare(build, last, origins, review_sha256):
                     for m in (previous,split,tactics,decoder,irun,history,common,semantic,current,knot,
                               hol_history_retry_exit,ext,irun.sources,irun.audit)),
             'expected installed replay modules')
-    require(origins[-1][0] == Path('/workspace/.proof-native/hol-rows-1002-1128-v2'),
+    require(origins[-1][0] == Path('/workspace/.proof-native/hol-rows-1002-1128-v3'),
             'wrong history version')
     pins = {}
     controls(pins)
@@ -220,6 +247,26 @@ def prepare(build, last, origins, review_sha256):
     return plan,jobs,files,inputs,aliases,search,linked,loaded,units,prior_log,prefix
 
 
+def audit_records(old, new, plan, rows, prior, units):
+    split.check_plan(plan)
+    split.registry(prior,plan,units)
+    decoder._inherited(old)
+    decoder._inherited(new)
+    require(previous.previous.DEFERRED_HEADS <= old['constants'].keys()
+            and semantic.FUTURE.keys() <= old['constants'].keys()
+            and set(split.RELATIONS).isdisjoint(old['constants']) and irun.sources.SPLIT not in old['types'],
+            'wrong inherited split registration boundary')
+    rows,summary = irun.abbrevs.audit(rows,old,new,units,plan,split.TAG)
+    require(summary['snapshots'] == 226, 'incomplete abbreviation trace')
+    rows,proofs = irun.audit.take_proofs(rows,new,plan,split.TAG)
+    rows = split.registrations(rows,plan,proofs)
+    reduced,subset,counts = irun.audit.ordinary_view(old,new,plan,proofs)
+    report = fresh.stream(old,reduced,subset,rows,prior,units,split.AUDITOR,split.TERMINAL,split.TAG)
+    check_projection(report['renamings'])
+    report['abbreviations'] = summary
+    return split.combined(report,plan,proofs,counts)
+
+
 def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
     require(prior_log is not None and loaded[-2:] == [history.AUDITOR,history.TERMINAL],
             'missing history replay')
@@ -228,7 +275,7 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
     with prior_log.open('rb') as before, log.open('rb') as after:
         require(prefix_digest(before) == prefix_digest(after) == prefix, 'changed HOL prefix')
         old,new,rows = common.snapshots(before,after,STAGES,PROTOCOL)
-    return split.audit_records(old,new,plan,rows,linked+loaded,units)
+    return audit_records(old,new,plan,rows,linked+loaded,units)
 
 
 def reconstruct(build, last, prepare_segment, source):
