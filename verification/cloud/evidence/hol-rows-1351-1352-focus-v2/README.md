@@ -15,3 +15,9 @@ module replay. The live selection still requires every original
 initializer in context and independent review.
 
 `registry_credit=0`, `proof_acceptance=false`, `full_port_complete=false`.
+
+The [monitored run](verify-driver.log) passed both commands and
+the diagnostic's trace checks. The [archive](verify-archive.log)
+reproduced all 24 entries, including the two commands, both complete
+kernel snapshots around the datatypes, Scan body and the final state.
+The independent type model and integrated replay remain separate.

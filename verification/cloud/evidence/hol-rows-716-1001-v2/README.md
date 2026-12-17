@@ -35,3 +35,20 @@ success. The [receipt chain](inspect-start.log) accounts for the 8,112
 inputs in the [runtime request](request.gz), including 3,009 files
 local to this build. The [admission](admission.gz) starts the separate
 kernel replay. These launch records alone give no proof credit.
+
+## Incomplete export check
+
+[All 286 original modules returned from initialization](inspect-failure.log).
+The observer printed ten export records, then rejected
+`Source_class_graph.SOURCE_CLASS_PREDECESSORS_MEMBER` as an unexpected
+conclusion. The OCaml process exited 2 after 1,762.29 seconds.
+The [driver](verify-driver.log) exited 1. The [complete archive](verify-archive.log)
+matches all 5,001 entries. No completed audit exists for this run.
+
+The comparison code accepts at most one changed generated type name.
+The argument of calls in this statement admits multiple independent
+type variables. A retry must establish a bijection by matching every
+typed node, check both directions, preserve all original statements,
+and still perform the full registration and predecessor reviews.
+The first ten records carry no standalone credit. The reviewed
+inventory remains at 1,052 sources. `full_port_complete=false`.
