@@ -212,7 +212,8 @@ paths or selecting those directories as compiler origins. The shared
 storage operation recovered 2.39 GB of filesystem space.
 For live inspection of superseded object caches, check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
-for the nine affected stores. See the refused [Agua](evidence/agua-effects-working-copies-v1/README.md)
+for the nine affected stores and the [worker cache restore step](evidence/rocq-cold-cache-v2/README.md)
+for worker copy indexes v3–v5. See the refused [Agua](evidence/agua-effects-working-copies-v1/README.md)
 and [Main](evidence/main-stop-acquired-copies-v1/README.md) requests,
 worker retries [1–3](evidence/agua-worker-copies-v1/README.md),
 [4–9](evidence/agua-worker-copies-v2/README.md) and

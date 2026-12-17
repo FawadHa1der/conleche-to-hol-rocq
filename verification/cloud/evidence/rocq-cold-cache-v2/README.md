@@ -25,3 +25,19 @@ The [worker plan](plan.json) has SHA-256
 The three pinned stores hold 4,064 distinct objects plus 7,893
 duplicate compressed copies totaling 334,409,463 bytes. The check
 requires equal compressed bytes and verifies every expanded digest.
+
+The [applied operation](retired.json) matched the [dry run](before.json)
+on all three stores. The [verification](checked.json) found zero more
+changes and all 4,064 primary copies. Free space increased from
+[9,220,427,776](space-before.log) to [9,570,803,712 bytes](space-checked.log).
+
+For historical inspection, restore the [staged sources](../rocq-staged-sources-v1/README.md)
+of the selected build first, then run this cache restoration, then
+follow the corresponding worker copy instructions.
+
+```sh
+python3 -B verification/cloud/rocq_cold_cache.py restore --batch worker \
+  --sha256 35875e06e3790f9ce3b64c205b917832fa7d1c1d8d9cd5e471d217a8597ecaab --apply
+```
+
+Omit `--apply` to inspect the required changes.
