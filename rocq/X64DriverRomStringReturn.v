@@ -67,5 +67,5 @@ Proof.
     (nstr_return_or_exhausted b G input pins v final Exit)))).
 Qed.
 End X64DriverRomStringReturn.
-Print Assumptions X64DriverRomStringReturn.nstr_return_or_exhausted.
-Print Assumptions X64DriverRomStringReturn.mapped_string_return.
+Print Assumptions X64DriverRomStringReturn.nstr_return_or_exhausted
+  X64DriverRomStringReturn.mapped_string_return.

@@ -143,7 +143,7 @@ Proof.
   rewrite first_hash. reflexivity.
 Qed.
 End X64NstrHash.
-Print Assumptions X64NstrHash.advanced_pool.
-Print Assumptions X64NstrHash.hash_invoke.
-Print Assumptions X64NstrHash.first_hash.
-Print Assumptions X64NstrHash.nstr_after_hash.
+Print Assumptions X64NstrHash.advanced_pool
+  X64NstrHash.hash_invoke
+  X64NstrHash.first_hash
+  X64NstrHash.nstr_after_hash.

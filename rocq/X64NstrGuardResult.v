@@ -57,5 +57,5 @@ Proof.
   exact (specialize_trace b G input pins y Previous).
 Qed.
 End X64NstrGuardResult.
-Print Assumptions X64NstrGuardResult.specialize_trace.
-Print Assumptions X64NstrGuardResult.mapped_nstr_allocation.
+Print Assumptions X64NstrGuardResult.specialize_trace
+  X64NstrGuardResult.mapped_nstr_allocation.

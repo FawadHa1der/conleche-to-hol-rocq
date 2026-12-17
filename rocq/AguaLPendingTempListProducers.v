@@ -102,22 +102,22 @@ Lemma many k m args :
   Scope k (body AguaCheckerSourceFn1531) (State m (localsInit args)).
 Proof.
   intros [Small Hot] Vector. cbn [body AguaCheckerSourceFn1531].
-  proceed a A. begin_read m A a. proceed b B. next b B. proceed c C. next c C.
-  proceed d D. reduce_body D. expand D.
+  proceed a StepA. begin_read m StepA a. proceed b StepB. next b StepB. proceed c StepC. next c StepC.
+  proceed d StepD. reduce_body StepD. expand StepD.
   destruct (U (len64 m (tierA 0 (poolTier (poolTop m)))) <? U (poolIndex (poolTop m))) eqn:First;
-    reduce_body D;[discriminate|]. next d D.
-  proceed e E. reduce_body E. expand E.
+    reduce_body StepD;[discriminate|]. next d StepD.
+  proceed e StepE. reduce_body StepE. expand StepE.
   destruct (U (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) <?
-    U (nth 1 args (W 0))) eqn:Second; reduce_body E;[discriminate|]. next e E.
+    U (nth 1 args (W 0))) eqn:Second; reduce_body StepE;[discriminate|]. next e StepE.
   apply Z.ltb_ge in First. apply Z.ltb_ge in Second.
   pose proof (fit m (poolTop m) (nth 1 args (W 0)) Small (proj1 Hot) First Second) as Bound.
   assert (Room : U (poolIndex (poolTop m)) + U (nth 1 args (W 0)) < 1099511627776).
   { change (capacity m < 1099511627776) in Small. lia. }
-  proceed f F. reduce_body F. rewrite invoke_from_run in F. reduce_body F.
+  proceed f StepF. reduce_body StepF. rewrite invoke_from_run in StepF. reduce_body StepF.
   destruct (run P k "spn_pool" [nth 0 args (W 0);poolTop m;nth 1 args (W 0)] m)
-    as [[ws mid]|err] eqn:Write;reduce_body F;[|discriminate]. next f F.
-  proceed g G. reduce_body G.
-  destruct (bound (W 0) (words mid (tier0 1)));reduce_body G;[|discriminate]. next g G.
+    as [[ws mid]|err] eqn:Write;reduce_body StepF;[|discriminate]. next f StepF.
+  proceed g StepG. reduce_body StepG.
+  destruct (bound (W 0) (words mid (tier0 1)));reduce_body StepG;[|discriminate]. next g StepG.
   deliver. change (Payload (set64 mid (tier0 1) (W 0) (add (poolTop m) (nth 1 args (W 0))))
     (poolTop m) (nth 1 args (W 0))). apply AguaLPendingTempListCopy.publish.
   exact (AguaLPendingTempListCopy.copy _ _ _ _ _ _ _ (proj1 Hot) Room Write Vector).
@@ -128,17 +128,17 @@ Lemma one k m args :
   Scope k (body AguaCheckerSourceFn1549) (State m (localsInit args)).
 Proof.
   intros [_ Hot] Narrow. cbn [body AguaCheckerSourceFn1549].
-  proceed a A. begin_read m A a. proceed b B. next b B. proceed c C. next c C.
-  proceed d D. reduce_body D. expand D.
-  rewrite (offset (poolTop m) (proj1 Hot)) in D.
+  proceed a StepA. begin_read m StepA a. proceed b StepB. next b StepB. proceed c StepC. next c StepC.
+  proceed d StepD. reduce_body StepD. expand StepD.
+  rewrite (offset (poolTop m) (proj1 Hot)) in StepD.
   destruct (U (len64 m (tierA 0 (poolTier (poolTop m)))) <=? U (poolIndex (poolTop m)));
-    reduce_body D;[discriminate|]. next d D.
-  proceed e E. reduce_body E. expand E. rewrite (offset (poolTop m) (proj1 Hot)) in E.
+    reduce_body StepD;[discriminate|]. next d StepD.
+  proceed e StepE. reduce_body StepE. expand StepE. rewrite (offset (poolTop m) (proj1 Hot)) in StepE.
   destruct (bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m))))) eqn:Room;
-    reduce_body E; [|discriminate]. next e E.
-  proceed f F. reduce_body F.
-  match type of F with context [bound (W 0) ?xs] =>
-    destruct (bound (W 0) xs) end; reduce_body F; [|discriminate]. next f F.
+    reduce_body StepE; [|discriminate]. next e StepE.
+  proceed f StepF. reduce_body StepF.
+  match type of StepF with context [bound (W 0) ?xs] =>
+    destruct (bound (W 0) xs) end; reduce_body StepF; [|discriminate]. next f StepF.
   deliver. exact (AguaLPendingTempListCopy.single m (poolTop m) (localsInit args 0)
     (add (poolTop m) (W 1)) Narrow Room).
 Qed.

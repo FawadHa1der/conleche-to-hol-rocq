@@ -75,5 +75,5 @@ Proof.
     (sc_drive _ _ _ _ _ _ _ _ _ _ _ Call) Drive).
 Qed.
 End X64DriverNstrGuard.
-Print Assumptions X64DriverNstrGuard.split_guard.
-Print Assumptions X64DriverNstrGuard.mapped_string_guard.
+Print Assumptions X64DriverNstrGuard.split_guard
+  X64DriverNstrGuard.mapped_string_guard.

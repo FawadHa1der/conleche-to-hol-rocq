@@ -183,5 +183,5 @@ Proof.
   exists rest. exact (conj Run Result).
 Qed.
 End X64NstrGuard.
-Print Assumptions X64NstrGuard.concrete_guard.
-Print Assumptions X64NstrGuard.guard_execution.
+Print Assumptions X64NstrGuard.concrete_guard
+  X64NstrGuard.guard_execution.

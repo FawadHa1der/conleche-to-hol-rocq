@@ -105,6 +105,6 @@ Proof.
     (sc_drive _ _ _ _ _ _ _ _ _ _ _ Call) Drive).
 Qed.
 End X64DriverRomStringExit.
-Print Assumptions X64DriverRomStringExit.reader_image_apart.
-Print Assumptions X64DriverRomStringExit.mapped_string_body.
-Print Assumptions X64DriverRomStringExit.mapped_string_exit.
+Print Assumptions X64DriverRomStringExit.reader_image_apart
+  X64DriverRomStringExit.mapped_string_body
+  X64DriverRomStringExit.mapped_string_exit.

@@ -162,7 +162,7 @@ Proof.
   rewrite probe_miss. cbn [bind step]. rewrite probe_closed. reflexivity.
 Qed.
 End X64NstrFind.
-Print Assumptions X64NstrFind.nstr_home.
-Print Assumptions X64NstrFind.probe_body.
-Print Assumptions X64NstrFind.invoke_find.
-Print Assumptions X64NstrFind.nstr_after_miss.
+Print Assumptions X64NstrFind.nstr_home
+  X64NstrFind.probe_body
+  X64NstrFind.invoke_find
+  X64NstrFind.nstr_after_miss.

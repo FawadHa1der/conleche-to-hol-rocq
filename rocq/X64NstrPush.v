@@ -193,6 +193,6 @@ Proof.
   rewrite push_body. reflexivity.
 Qed.
 End X64NstrPush.
-Print Assumptions X64NstrPush.nstr_append.
-Print Assumptions X64NstrPush.push_body.
-Print Assumptions X64NstrPush.invoke_push.
+Print Assumptions X64NstrPush.nstr_append
+  X64NstrPush.push_body
+  X64NstrPush.invoke_push.

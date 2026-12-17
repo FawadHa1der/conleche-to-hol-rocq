@@ -129,6 +129,6 @@ Proof.
   - right. exact Other.
 Qed.
 End X64InternalNstr.
-Print Assumptions X64InternalNstr.nstr_lookup.
-Print Assumptions X64InternalNstr.run_nstr.
-Print Assumptions X64InternalNstr.nstr_exit_cases.
+Print Assumptions X64InternalNstr.nstr_lookup
+  X64InternalNstr.run_nstr
+  X64InternalNstr.nstr_exit_cases.
