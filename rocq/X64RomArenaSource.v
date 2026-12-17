@@ -53,6 +53,17 @@ Proof.
 Qed.
 Local Opaque nanonPushed.
 Definition arenaLocals s ptr tier pos := setLoc (setLoc (setLoc s 8 ptr) 10 tier) 11 pos.
+(** Keep the remainder abstract while calculating the three local writes.
+    This avoids reducing the arena length in the following conditionals. *)
+Lemma write_locals p k s rest :
+  ld64 (heap s) (tier0 1) (W 0) = Ok (W 0) ->
+  step p k (Seq Skip (Seq (Assign 8 (Ld64 1 (Const (W 0))))
+    (Seq (Assign 10 (Binary BShr (Var 8) (Const (W 40))))
+    (Seq (Assign 11 (Binary BAnd (Var 8) (Const (W 1099511627775)))) rest)))) s =
+  step p k rest (arenaLocals s (W 0) (W 0) (W 0)).
+Proof.
+  intro Read. cbn [step evalE bind]. rewrite Read. reflexivity.
+Qed.
 Definition ArenaCorrespondence input pins ptr tier pos :=
   forall p k (loc : nat -> word), loc 7%nat = W 2 ->
     let s := State (nanonPushed input pins) loc in
@@ -70,12 +81,8 @@ Proof.
   assert (Space : evalC arenaSizeBad after = Ok false).
   { change (Ok (evalCmp Ult (evalBin BSub (len64 (nanonPushed input pins) (tier0 0)) (W 0))
       (loc 7%nat)) = Ok false). rewrite Size, Length. reflexivity. }
-  rewrite generated_arena_shape. unfold s.
-  cbn [step bind evalE heap]. rewrite cursor_zero. cbn [bind].
-  change (step p k (Ite arenaOffsetBad (Stop (Const (W 0)))
-          (Seq Skip (Ite arenaSizeBad (Stop (Const (W 0))) arenaTail))) after =
-          step p k arenaTail after).
-  cbn [step]. rewrite Offset. cbn [bind]. rewrite Space. reflexivity.
+  rewrite generated_arena_shape, write_locals by apply cursor_zero.
+  fold after. cbn [step]. rewrite Offset. cbn [bind step]. rewrite Space. reflexivity.
 Qed.
 
 End X64RomArenaSource.
