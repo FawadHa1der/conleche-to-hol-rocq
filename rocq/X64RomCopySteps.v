@@ -52,6 +52,13 @@ Definition limitSum d := addReg (setReg d RAX (W 2)) RAX RCX.
 Definition spillLimit d limit := pinWrite (limitSum d) 104 limit.
 Definition enter d limit := checkSrc (spillLimit d limit) limit.
 
+Lemma below_limit d limit :
+  U (regs d RCX) < U limit -> test CAE (status (checkSrc d limit)) = false.
+Proof.
+  intro Less. change (test CAE (subFlags (regs d RCX) limit (sub (regs d RCX) limit)) = false).
+  rewrite cmp_unsigned_above_equal, (proj2 (Z.ltb_lt _ _) Less). reflexivity.
+Qed.
+
 Lemma begin_copy b d limit n Q :
   BlockImage copyBlock b (dmem d) -> NameSlot d 7 (W 2) ->
   add (regs d RCX) (W 2) = limit -> U (regs d RCX) < U limit ->
@@ -66,9 +73,8 @@ Proof.
   eapply (add_register (setReg d RAX (W 2)) (op_712 b) Code).
   eapply (set_slot (limitSum d) limit (op_715 b) Code Sum Own).
   eapply (compare_src (spillLimit d limit) limit (op_720 b) NextCode Saved).
-  eapply (fall (enter d limit) (op_725 b) NextCode); [|exact Next].
-  change (test CAE (subFlags (regs d RCX) limit (sub (regs d RCX) limit)) = false).
-  rewrite cmp_unsigned_above_equal, (proj2 (Z.ltb_lt _ _) Less). reflexivity.
+  exact (fall (checkSrc (spillLimit d limit) limit) (op_725 b) NextCode
+    (below_limit (spillLimit d limit) limit Less) Next).
 Qed.
 
 Definition moved d ch dst :=
@@ -106,8 +112,8 @@ Proof.
   assert (Flag : test CB (status t) = more).
   { unfold t, checkSrc. cbn [status]. rewrite cmp_unsigned_below. exact Test. }
   destruct more.
-  - eapply (take t (op_747 b) Code Flag). exact Next.
-  - eapply (fall t (op_747 b) Code Flag). exact Next.
+  - exact (take t (op_747 b) Code Flag Next).
+  - exact (fall t (op_747 b) Code Flag Next).
 Qed.
 
 Lemma one_copy b d ch dst limit more n Q :

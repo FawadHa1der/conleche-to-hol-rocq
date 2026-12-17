@@ -138,7 +138,8 @@ Proof.
   pose proof (pf_memory _ _ _ _ _ _ (cp_frame _ _ _ _ _ _ Prior)) as M.
   destruct (pin_cells input pins extra Prefix) as [E q].
   assert (Room : (12 <= List.length (AguaL.bytes (nanonPushed input pins) pinsArray))%nat).
-  { change (11 < List.length (AguaL.bytes (copiedE input pins) pinsArray))%nat.
+  { rewrite copied_pins in q.
+    change (11 < List.length (AguaL.bytes (nanonPushed input pins) pinsArray))%nat.
     apply nth_error_Some. rewrite q. discriminate. }
   destruct (source_window G _ _ Table Layout M Room) as [Start More].
   destruct (open_copy b G input pins origin u Access Table Prior Image Start)

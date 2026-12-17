@@ -46,15 +46,20 @@ Proof.
   split; lia.
 Qed.
 
+Local Lemma byte_frame m a i v n :
+  AguaL.bytes (AguaL.set64 m a i v) n = AguaL.bytes m n.
+Proof. reflexivity. Qed.
+Lemma copied_pins input pins : AguaL.bytes (copiedE input pins) pinsArray =
+  AguaL.bytes (nanonPushed input pins) pinsArray.
+Proof. unfold copiedE. rewrite byte_frame. reflexivity. Qed.
+
 Lemma pin_cells input pins extra :
   pins = AguaCheckerInlinedData0001 ++ extra ->
   nth_error (AguaL.bytes (nanonPushed input pins) pinsArray) 10 = Some (B 69) /\
   nth_error (AguaL.bytes (copiedE input pins) pinsArray) 11 = Some (B 113).
 Proof.
   intro Prefix.
-  change (AguaL.bytes (copiedE input pins) pinsArray)
-    with (AguaL.bytes (nanonPushed input pins) pinsArray).
-  rewrite pushed_bytes, Prefix.
+  rewrite copied_pins, pushed_bytes, Prefix.
   destruct scan_pin_prefix as [rest First]. rewrite First. split; reflexivity.
 Qed.
 
