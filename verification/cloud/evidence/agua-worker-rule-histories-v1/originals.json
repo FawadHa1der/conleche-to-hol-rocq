@@ -1,0 +1,599 @@
+{
+  "candidate_sha256": "f3fb6670bd2a3399cf490ed04d841d3c6e1eb37a6e04dc1e1ae5dfab3da6e521",
+  "file": "AguaLPendingRuleHistories.v",
+  "grouped_queries": [
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.limit",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.refl",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.join",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.widen",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.kept",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.stable_call",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.stable_frame",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.original_stable",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.carry",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWindow.histories",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryAllocation.normal",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryAllocation.reached",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryAllocation.fresh",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryAllocation.appended",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWriters.one",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWriters.triple",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWriters.five",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryWriters.outer",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.read_code",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.code",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.tag",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.read",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.levels",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.result",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryFire.fire",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistorySingle.original",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistorySingle.path",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistorySingle.fire_frame",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistorySingle.single",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.head",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.next",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.prepend",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.selected",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.fields",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.original",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.earlier",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.tail",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.finished",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryTables.reusable",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryBatch.skip",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryBatch.paths",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryBatch.advance",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryBatch.batch",
+    "ConLeche.AguaLPendingRuleHistories.AguaLPendingRuleHistoryBatch.selected"
+  ],
+  "input_manifest_sha256": "fcec9b77ee18fc99455f15f69c5e11f733d04ed75dcf3ce0eb3476b389901018",
+  "modules": {
+    "AguaLPendingRuleHistoryAllocation": {
+      "byte_range": [
+        6302,
+        8622
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryAllocation.normal",
+        "AguaLPendingRuleHistoryAllocation.reached",
+        "AguaLPendingRuleHistoryAllocation.fresh",
+        "AguaLPendingRuleHistoryAllocation.appended"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "module_sha256": "a9fd37704d707df9ce970eae9a063864f9f7e8fb1278f965951eb9288588b7f4",
+      "original_header": "(** Recover EREC capacity at any reached call from the checker ABI.\n    A successful slice promotion starts no earlier than the former\n    active prefix and terminates at the new end of that prefix. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLErecAllocMeaning AguaLErecInitializedPool AguaLEnvPromoteSlice\n  AguaLBce AguaLBceFacts AguaLBcePostContract AguaLBcePost\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaCheckerTable AguaCheckerAbi.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLBceFacts AguaLBcePostContract AguaLBcePost\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryAllocation.reached\n  AguaLPendingRuleHistoryAllocation.fresh\n  AguaLPendingRuleHistoryAllocation.appended.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryAllocation.reached",
+        "AguaLPendingRuleHistoryAllocation.fresh",
+        "AguaLPendingRuleHistoryAllocation.appended"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLErecAllocMeaning",
+        "AguaLErecInitializedPool",
+        "AguaLEnvPromoteSlice",
+        "AguaLBce",
+        "AguaLBceFacts",
+        "AguaLBcePostContract",
+        "AguaLBcePost",
+        "AguaLAbiLayout",
+        "AguaLPendingLqPath",
+        "AguaLPendingSliceTrace",
+        "AguaLPendingSliceHandoff",
+        "AguaCheckerTable",
+        "AguaCheckerAbi"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "5a8b2d5c4ce6ab4edc03c04fdc6213a79182cd110d27b3451c25b1689a13543a"
+    },
+    "AguaLPendingRuleHistoryBatch": {
+      "byte_range": [
+        37993,
+        44710
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryBatch.skip",
+        "AguaLPendingRuleHistoryBatch.paths",
+        "AguaLPendingRuleHistoryBatch.advance",
+        "AguaLPendingRuleHistoryBatch.batch",
+        "AguaLPendingRuleHistoryBatch.selected"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow",
+        "AguaLPendingRuleHistoryTables"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow",
+        "AguaLPendingRuleHistoryAllocation",
+        "AguaLPendingRuleHistorySingle",
+        "AguaLPendingRuleHistoryTables"
+      ],
+      "module_sha256": "cc2d0e719ba93f8eb8fc80dc0cb0f436943e1cc17d88f0b4ff2c1b687bed2469",
+      "original_header": "(** Induct over the actual recursive promotion of an entire rule\n    array. The enclosing allocation supplies room for the descriptors.\n    Source descriptors and their level cells lie below that reservation.\n    No width premise or post-call row validity is assumed. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLPendingRuleHistoryAllocation AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaLPendingRuleHistorySingle AguaLPendingRuleHistoryTables\n  AguaLPendingBasisWidth AguaLPendingTempRuleLookup\n  AguaLEnvPromoteRules AguaCheckerSourcePart042.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaLPendingRuleHistoryTables.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryBatch.paths\n  AguaLPendingRuleHistoryBatch.batch\n  AguaLPendingRuleHistoryBatch.selected.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryBatch.paths",
+        "AguaLPendingRuleHistoryBatch.batch",
+        "AguaLPendingRuleHistoryBatch.selected"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLErecAllocMeaning",
+        "AguaLErecInitializedPool",
+        "AguaLArenaPromotionList",
+        "AguaLEnvPromoteCv",
+        "AguaLAbiLayout",
+        "AguaLPendingLqPath",
+        "AguaLPendingSliceTrace",
+        "AguaLPendingSliceHandoff",
+        "AguaLPendingBasisWidth",
+        "AguaLPendingTempRuleLookup",
+        "AguaLEnvPromoteRules",
+        "AguaCheckerSourcePart042"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "e7308338bfe788e59686f32e3f77b368ea74cff9973d604dc34675cf391fafd5"
+    },
+    "AguaLPendingRuleHistoryFire": {
+      "byte_range": [
+        17191,
+        24528
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryFire.read_code",
+        "AguaLPendingRuleHistoryFire.code",
+        "AguaLPendingRuleHistoryFire.tag",
+        "AguaLPendingRuleHistoryFire.read",
+        "AguaLPendingRuleHistoryFire.levels",
+        "AguaLPendingRuleHistoryFire.result",
+        "AguaLPendingRuleHistoryFire.fire"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow",
+        "AguaLPendingRuleHistoryAllocation"
+      ],
+      "module_sha256": "628cc5c571570122ee9d522e3a4390f4df1a32952e3f905df5936ded73e7576b",
+      "original_header": "(** Follow both branches of promote_fire and both allocations on its\n    level-bearing branch. The expression call extends the active prefix,\n    preserving the reached level result through the intervening writes. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLPendingRuleHistoryAllocation AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaLArenaPoolReadback AguaLFrontIdGet AguaLEnvPromoteFlow\n  AguaCheckerSourcePart015 AguaCheckerSourcePart041.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaLArenaPoolReadback AguaLFrontIdGet.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryFire.read\n  AguaLPendingRuleHistoryFire.levels\n  AguaLPendingRuleHistoryFire.result\n  AguaLPendingRuleHistoryFire.fire.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryFire.read",
+        "AguaLPendingRuleHistoryFire.levels",
+        "AguaLPendingRuleHistoryFire.result",
+        "AguaLPendingRuleHistoryFire.fire"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLErecAllocMeaning",
+        "AguaLErecInitializedPool",
+        "AguaLArenaPromotionList",
+        "AguaLEnvPromoteCv",
+        "AguaLAbiLayout",
+        "AguaLPendingLqPath",
+        "AguaLPendingSliceTrace",
+        "AguaLPendingSliceHandoff",
+        "AguaLArenaPoolReadback",
+        "AguaLFrontIdGet",
+        "AguaLEnvPromoteFlow",
+        "AguaCheckerSourcePart015",
+        "AguaCheckerSourcePart041"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "2bd6b481a3800461048c93e55d0acde7117ec5c651c52576e0e9e6ee96ec94e2"
+    },
+    "AguaLPendingRuleHistorySingle": {
+      "byte_range": [
+        25975,
+        31326
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistorySingle.original",
+        "AguaLPendingRuleHistorySingle.path",
+        "AguaLPendingRuleHistorySingle.fire_frame",
+        "AguaLPendingRuleHistorySingle.single"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow",
+        "AguaLPendingRuleHistoryAllocation",
+        "AguaLPendingRuleHistoryWriters",
+        "AguaLPendingRuleHistoryFire"
+      ],
+      "module_sha256": "da4c32e8d240c149133f65851aca1740093cf745010a3e282227b3fc3a7b080f",
+      "original_header": "(** Install one promoted rule in its reserved eleven-word slot.\n    A later batch may place further descriptors between this slot and\n    cut. The new nonempty level slice lies entirely above cut. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLPendingRuleHistoryAllocation AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff\n  AguaLPendingRuleHistoryWriters AguaLPendingRuleHistoryFire\n  AguaLEnvPromoteFlow AguaLEnvPromoteRules AguaCheckerSourcePart042.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow AguaLErecAllocMeaning AguaLErecInitializedPool\n  AguaLArenaPromotionList AguaLEnvPromoteCv\n  AguaLAbiLayout AguaLPendingLqPath AguaLPendingSliceTrace AguaLPendingSliceHandoff.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistorySingle.original\n  AguaLPendingRuleHistorySingle.path\n  AguaLPendingRuleHistorySingle.fire_frame\n  AguaLPendingRuleHistorySingle.single.\n",
+      "queries": [
+        "AguaLPendingRuleHistorySingle.original",
+        "AguaLPendingRuleHistorySingle.path",
+        "AguaLPendingRuleHistorySingle.fire_frame",
+        "AguaLPendingRuleHistorySingle.single"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLErecAllocMeaning",
+        "AguaLErecInitializedPool",
+        "AguaLArenaPromotionList",
+        "AguaLEnvPromoteCv",
+        "AguaLAbiLayout",
+        "AguaLPendingLqPath",
+        "AguaLPendingSliceTrace",
+        "AguaLPendingSliceHandoff",
+        "AguaLEnvPromoteFlow",
+        "AguaLEnvPromoteRules",
+        "AguaCheckerSourcePart042"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "3308aae2afebdd89a03844bad08c42f1204d1d748a129f03dae7805c4605685a"
+    },
+    "AguaLPendingRuleHistoryTables": {
+      "byte_range": [
+        32421,
+        36411
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryTables.head",
+        "AguaLPendingRuleHistoryTables.next",
+        "AguaLPendingRuleHistoryTables.prepend",
+        "AguaLPendingRuleHistoryTables.selected",
+        "AguaLPendingRuleHistoryTables.fields",
+        "AguaLPendingRuleHistoryTables.original",
+        "AguaLPendingRuleHistoryTables.earlier",
+        "AguaLPendingRuleHistoryTables.tail",
+        "AguaLPendingRuleHistoryTables.finished",
+        "AguaLPendingRuleHistoryTables.reusable"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow",
+        "AguaLPendingRuleHistorySingle"
+      ],
+      "module_sha256": "35122654400f58c5d93318c69d67874935b10a8ddf3671dd814f4c0e5639da49",
+      "original_header": "(** Address arithmetic and frame obligations for a batch of rules.\n    Source vectors end within the committed region. Fresh level vectors\n    begin beyond the entire reserved output block. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLPendingRuleHistorySingle AguaLPendingTempRuleLookup AguaLArenaPoolReadback.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow AguaLArenaPoolReadback.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryTables.selected\n  AguaLPendingRuleHistoryTables.earlier\n  AguaLPendingRuleHistoryTables.tail\n  AguaLPendingRuleHistoryTables.finished\n  AguaLPendingRuleHistoryTables.reusable.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryTables.selected",
+        "AguaLPendingRuleHistoryTables.earlier",
+        "AguaLPendingRuleHistoryTables.tail",
+        "AguaLPendingRuleHistoryTables.finished",
+        "AguaLPendingRuleHistoryTables.reusable"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLPendingTempRuleLookup",
+        "AguaLArenaPoolReadback"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "1f0ff632dd3008d8cc95180fc377db7ed6d29b9821e3bf80a8bdd74931e9b896"
+    },
+    "AguaLPendingRuleHistoryWindow": {
+      "byte_range": [
+        1340,
+        4845
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryWindow.limit",
+        "AguaLPendingRuleHistoryWindow.refl",
+        "AguaLPendingRuleHistoryWindow.join",
+        "AguaLPendingRuleHistoryWindow.widen",
+        "AguaLPendingRuleHistoryWindow.kept",
+        "AguaLPendingRuleHistoryWindow.stable_call",
+        "AguaLPendingRuleHistoryWindow.stable_frame",
+        "AguaLPendingRuleHistoryWindow.original_stable",
+        "AguaLPendingRuleHistoryWindow.carry",
+        "AguaLPendingRuleHistoryWindow.histories"
+      ],
+      "internal_imports": [],
+      "internal_requires": [],
+      "module_sha256": "39b68c593664208aa5a70383f486598f18ded6bfa97f818b8129eda58ed42f23",
+      "original_header": "(** A partial frame on EREC. The excluded interval may be a newly\n    reserved rule block. An arbitrary number of appended vectors can\n    lie to its right. In particular the first such vector remains usable\n    when an older reserved descriptor is initialized underneath it. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLErecAllocMeaning AguaLErecProtection\n  AguaLErecProtectionCalls AguaLErecPreserved AguaLArenaPoolReadback\n  AguaLFrontIdGet AguaLPendingTempRuleRows AguaLPendingRuleStartFill.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLErecAllocMeaning AguaLErecProtection AguaLErecProtectionCalls\n  AguaLFrontIdGet.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryWindow.kept\n  AguaLPendingRuleHistoryWindow.stable_call\n  AguaLPendingRuleHistoryWindow.stable_frame\n  AguaLPendingRuleHistoryWindow.carry\n  AguaLPendingRuleHistoryWindow.histories.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryWindow.kept",
+        "AguaLPendingRuleHistoryWindow.stable_call",
+        "AguaLPendingRuleHistoryWindow.stable_frame",
+        "AguaLPendingRuleHistoryWindow.carry",
+        "AguaLPendingRuleHistoryWindow.histories"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLErecAllocMeaning",
+        "AguaLErecProtection",
+        "AguaLErecProtectionCalls",
+        "AguaLErecPreserved",
+        "AguaLArenaPoolReadback",
+        "AguaLFrontIdGet",
+        "AguaLPendingTempRuleRows",
+        "AguaLPendingRuleStartFill"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "5af0244ad8ee304ea0aba6794970aa372b3b4b1d0398566bf8396191652ba60a"
+    },
+    "AguaLPendingRuleHistoryWriters": {
+      "byte_range": [
+        9992,
+        15641
+      ],
+      "declarations": [
+        "AguaLPendingRuleHistoryWriters.one",
+        "AguaLPendingRuleHistoryWriters.triple",
+        "AguaLPendingRuleHistoryWriters.five",
+        "AguaLPendingRuleHistoryWriters.outer"
+      ],
+      "internal_imports": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "internal_requires": [
+        "AguaLPendingRuleHistoryWindow"
+      ],
+      "module_sha256": "cbd820152101e8990924e349acbcaca10dd977c41477c2661523b2ea9b8932b2",
+      "original_header": "(** These stores do not append. They update an earlier reservation.\n    Track both the frame around the reserved slot and the actual new\n    descriptor values. The second fact will link a reached promote_fire\n    result to the row observed by a worker. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat Arith.Wf_nat\n  ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame AguaCheckerSourceProgram\n  AguaLEnvRecReadback AguaLEnvPromoteKeep AguaLErecStoredFields\n  AguaLPendingRuleStartHistory AguaLPendingRuleHistoryWindow\n  AguaLArenaWriteRecordValue AguaLArenaPoolReadback AguaLArenaPromotionList\n  AguaLEnvPromoteCv AguaLEnvPromoteStores AguaLEnvPromoteRules\n  AguaCheckerSourcePart015 AguaCheckerSourcePart046.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState\n  AguaLArenaMemory AguaLArenaSchema AguaLArenaSchemas AguaLArenaSlots\n  AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n  AguaLEnvPromoteKeep AguaLPendingRuleStartHistory\n  AguaLPendingRuleHistoryWindow\n  AguaLArenaWriteRecordValue AguaLArenaPoolReadback AguaLArenaPromotionList\n  AguaLEnvPromoteCv.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\n",
+      "original_queries": "Print Assumptions AguaLPendingRuleHistoryWriters.triple\n  AguaLPendingRuleHistoryWriters.five\n  AguaLPendingRuleHistoryWriters.outer.\n",
+      "queries": [
+        "AguaLPendingRuleHistoryWriters.triple",
+        "AguaLPendingRuleHistoryWriters.five",
+        "AguaLPendingRuleHistoryWriters.outer"
+      ],
+      "require_conleche": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLBceLoads",
+        "AguaLBceState",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSlots",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaStoreReadFrame",
+        "AguaCheckerSourceProgram",
+        "AguaLEnvRecReadback",
+        "AguaLEnvPromoteKeep",
+        "AguaLErecStoredFields",
+        "AguaLPendingRuleStartHistory",
+        "AguaLArenaWriteRecordValue",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaPromotionList",
+        "AguaLEnvPromoteCv",
+        "AguaLEnvPromoteStores",
+        "AguaLEnvPromoteRules",
+        "AguaCheckerSourcePart015",
+        "AguaCheckerSourcePart046"
+      ],
+      "require_stdlib": [
+        "Lists.List",
+        "Strings.String",
+        "Bool.Bool",
+        "Arith.PeanoNat",
+        "Arith.Wf_nat",
+        "ZArith.ZArith",
+        "micromega.Lia"
+      ],
+      "sha256": "57482752bfdef5c795f052cb131d6b69041b241319be633cab1161920f7dc9c7"
+    }
+  },
+  "original_queries": 27,
+  "require_conleche": [
+    "AguaCheckerAbi",
+    "AguaCheckerSourcePart015",
+    "AguaCheckerSourcePart041",
+    "AguaCheckerSourcePart042",
+    "AguaCheckerSourcePart046",
+    "AguaCheckerSourceProgram",
+    "AguaCheckerTable",
+    "AguaL",
+    "AguaLAbiLayout",
+    "AguaLArenaMemory",
+    "AguaLArenaPoolReadback",
+    "AguaLArenaPromotionList",
+    "AguaLArenaSchema",
+    "AguaLArenaSchemaArrays",
+    "AguaLArenaSchemas",
+    "AguaLArenaSlots",
+    "AguaLArenaStoreReadFrame",
+    "AguaLArenaWriteRecordValue",
+    "AguaLBce",
+    "AguaLBceFacts",
+    "AguaLBceLoads",
+    "AguaLBcePost",
+    "AguaLBcePostContract",
+    "AguaLBceState",
+    "AguaLEnvPromoteCv",
+    "AguaLEnvPromoteFlow",
+    "AguaLEnvPromoteKeep",
+    "AguaLEnvPromoteRules",
+    "AguaLEnvPromoteSlice",
+    "AguaLEnvPromoteStores",
+    "AguaLEnvRecReadback",
+    "AguaLErecAllocMeaning",
+    "AguaLErecInitializedPool",
+    "AguaLErecPreserved",
+    "AguaLErecProtection",
+    "AguaLErecProtectionCalls",
+    "AguaLErecStoredFields",
+    "AguaLFrontIdGet",
+    "AguaLPendingBasisWidth",
+    "AguaLPendingLqPath",
+    "AguaLPendingRuleStartFill",
+    "AguaLPendingRuleStartHistory",
+    "AguaLPendingSliceHandoff",
+    "AguaLPendingSliceTrace",
+    "AguaLPendingTempRuleLookup",
+    "AguaLPendingTempRuleRows",
+    "AguaLStage",
+    "X64CompilerBin",
+    "X64Words"
+  ],
+  "require_stdlib": [
+    "Arith.PeanoNat",
+    "Arith.Wf_nat",
+    "Bool.Bool",
+    "Lists.List",
+    "Strings.String",
+    "ZArith.ZArith",
+    "micromega.Lia"
+  ],
+  "result": "SOURCE_EQUIVALENCE_ONLY",
+  "warnings": [
+    "The logical library path changed. Recompile downstream imports and recheck the actual candidate.",
+    "Consecutive headers accumulate imports, hints and scopes. Byte identity does not establish name resolution or proof-term identity.",
+    "A grouped query lists all constants. This checker cannot tell whether it ran or reported a closed context."
+  ]
+}
