@@ -33,3 +33,17 @@ these additional proof files.
 These are source checks. Compilation, closed assumption reports
 and recursive kernel checking are pending. Retain all 18 roots.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 1,702 verified reuses, 28 new successes,
+2 direct failures and 55 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 3,797 files and the [origin check](check-origins.log) verified
+1,730 successful compiles across 23,204 files.
+
+The width-error branch parsed a tick count as a signed integer.
+The presize proof tried to introduce a layout after reduction of a
+local binding. Both failures occurred before the two new reports.
+
+No new kernel credit is claimed. `full_port_complete=false`.
