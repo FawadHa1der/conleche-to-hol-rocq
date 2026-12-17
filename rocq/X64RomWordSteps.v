@@ -132,6 +132,16 @@ Proof.
   exact (eq_trans Z X).
 Qed.
 
+Local Lemma reloaded_image b G x z :
+  WordOffStack b G -> WordImage b (dmem x) ->
+  (forall q, ~ InStack G (Z.to_nat (U q)) ->
+     dmem z q = dmem (setReg x RAX (W 2)) q) ->
+  WordImage b (dmem z).
+Proof.
+  intros Apart Image Same. apply (word_image_frame b _ _ Image).
+  intros i Range. exact (Same _ (Apart i Range)).
+Qed.
+
 Theorem read_word b G input pins extra origin u :
   LayoutOk G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra ->
@@ -160,8 +170,7 @@ Proof.
   pose proof (parent_rax b G input pins origin x (W 2) X) as R.
   destruct (parent_store b G input pins origin r 4 (W 2) Layout OldApart R ltac:(lia))
     as [Own32 [Z Same32]].
-  assert (Code32 : WordImage b (dmem z)).
-  { apply (word_image_frame b _ _ Code56). intros i Range. exact (Same32 _ (Apart i Range)). }
+  pose proof (reloaded_image b G x z Apart Code56 Same32) as Code32.
   assert (Scratch : NameSlot x 7 (W 2)) by exact (name_slot_store a 7 (W 2)).
   pose proof (spill_steps b a Image eq_refl Own56 Code56 Scratch (proj2 (owned32 x) Own32) Code32
     (pf_tag _ _ _ _ _ _ Z)) as Tail.
@@ -179,8 +188,9 @@ Proof.
     + exact (saved_slot a 2 (W 0) ltac:(lia) ltac:(lia) ltac:(lia) (pr_handle _ _ _ _ _ _ Result)).
     + exact (saved_slot a 3 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_cursor _ _ _ _ _ _ Result)).
     + exact (saved_slot a 6 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_index _ _ _ _ _ _ Result)).
-    + exact (reader_slot_other r 4 7 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (rax_slot x 7 (W 2) Scratch)).
-    + exact (name_slot_store r 4 (W 2)).
+    + exact (flagged_slot z 7 (W 2) tagFlags (reader_slot_other r 4 7 (W 2) (W 2)
+        ltac:(lia) ltac:(lia) ltac:(lia) (rax_slot x 7 (W 2) Scratch))).
+    + exact (flagged_slot z 4 (W 2) tagFlags (name_slot_store r 4 (W 2))).
     + reflexivity.
     + exact (pr_next _ _ _ _ _ _ Result).
     + reflexivity.
