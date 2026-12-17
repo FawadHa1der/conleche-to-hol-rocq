@@ -122,7 +122,7 @@ Proof.
   eapply (compare_src (advanced d) limit (op_742 b) Code Slot).
   pose (t := checkSrc (advanced d) limit).
   assert (Flag : test CB (status t) = more).
-  { unfold t, checkSrc. cbn [status]. rewrite cmp_unsigned_below. exact Test. }
+  { exact (eq_trans (cmp_unsigned_below (add (W 1) (regs d RCX)) limit) Test). }
   destruct more.
   - exact (take t (op_747 b) Code Flag Next).
   - exact (fall t (op_747 b) Code Flag Next).
