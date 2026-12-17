@@ -795,10 +795,25 @@ integrated replay and registration review remain open. Both previews
 give no additional HOL prefix credit.
 
 The [tail inventory](hol_knot_tail_sources.py) accounts for the last
-67 sources. The 54 prerequisites include 22 directly named proofs,
-the generated 15,700-byte prelude, nested scan types, the committed
-relation and a publication packet abbreviation. Their complete
-registration checks still need to be integrated. The [target preview](hol_knot_final.py)
+67 sources. For the live retry chain, start from the reviewed decoder.
+Bind only observed result and review digests, one predecessor at a time.
+Keep the older versions in place as pinned controls. Use the repository
+root for the new schedules and their matching monitors.
+
+| Range | Prepared successor | Required predecessor |
+| --- | --- | --- |
+| 1002–1128 and the four deferred rows | [History v2](evidence/hol-rows-1002-1128-v2/README.md) | Decoder v3 |
+| 1129–1350 | [Split v2](evidence/hol-rows-1129-1350-v2/README.md) | History v2 |
+| 1351–1363 | [Scan v2](evidence/hol-rows-1351-1363-v2/README.md) | Split v2 |
+| 1364–1392 | [Bytes v2](evidence/hol-rows-1364-1392-v2/README.md) | Scan v2 |
+| 1393–1404 | [Committed v3](evidence/hol-rows-1393-1404-v3/README.md) | Bytes v2 |
+
+The [Scan](evidence/hol-rows-1351-1352-focus-v2/README.md),
+[projection and prelude](evidence/hol-rows-1367-1368-focus-v1/README.md)
+and [committed relation](evidence/hol-rows-1393-focus-v1/README.md)
+diagnostics carry zero registry credit. Reproduce the original witnesses,
+the relation equivalence and the full declaration checks in the real
+registry. The [target preview](hol_knot_final.py)
 checks all 77 original quotations and the 67 declaration bindings at
 rows 1405–1417. It generates checks for the callback datatype,
 both witnesses and the order of all six projections, including
