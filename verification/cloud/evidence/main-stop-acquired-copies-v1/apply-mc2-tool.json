@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -B verification/cloud/rocq_refused_copies.py retire --main-attempt 2 --sha256 84b549f7265c7baf4432bb24557b758b813eab5daa92d180b4128d8e37c56e1c --apply",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 29000,
+      "max_output_tokens": 413,
+      "sandbox_permissions": "require_escalated",
+      "justification": "May I retire only the 1,743 duplicate compiler objects from refused Main attempt 2, after matching every byte to both the original compiler build and successful audit? Both reference copies, committed restoration index and failed receipts stay intact."
+    },
+    "result": {
+      "chunk_id": "e1e384",
+      "wall_time_seconds": 2.997559357,
+      "exit_code": 0,
+      "original_token_count": 55,
+      "output": "{\"action\":\"retire\",\"applied\":true,\"bytes\":557892323,\"changes\":1743,\"full_port_complete\":false,\"index_sha256\":\"84b549f7265c7baf4432bb24557b758b813eab5daa92d180b4128d8e37c56e1c\",\"proof_acceptance\":false,\"verified\":1743}\n"
+    }
+  }
+]
