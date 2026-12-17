@@ -53,3 +53,8 @@ with an unused build directory.
 
 Execution requires the monitored driver and normal resource checks.
 Preserve any failed attempts. No new replay credit.
+
+The [full preview](preview.json) verified all six predecessor builds
+and the pinned review. It selected 139 commands for the 148 sources
+and the same relation and witnesses as the offline comparison.
+The preview executes no proof commands.

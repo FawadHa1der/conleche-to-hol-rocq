@@ -74,3 +74,12 @@ The index excludes inode numbers, access times and change times. Do not
 regenerate the index from a sparse directory or waive a changed digest.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Live comparison
+
+The [index](index.json) has SHA-256
+`7bd5b52413b12e54a9bd0fd76012b21fc81fda91d180a8b9d7ad57bf9f7bde5d`.
+Both counts and both byte totals match the table above. Each entry
+is a single object basename. The protected inputs and the two
+nonmatching outputs remain outside the plan. No retirement or proof
+credit follows from this comparison.
