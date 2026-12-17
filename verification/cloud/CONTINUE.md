@@ -317,7 +317,8 @@ loaded rows 111–144 and stopped at row 145. The driver monitor
 recorded the exit across a disconnect, and the independent review
 verified 23 receipts and 3,245 inputs. The [next replay](evidence/hol-rows-111-166-v5/README.md)
 supplies both arguments in three applications of the shared simulation
-theorem in rows 145–146. Registration remains at row 110.
+theorem in rows 145–146. It loaded through row 152 and stopped at
+`Source_choice_values` in row 153. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
