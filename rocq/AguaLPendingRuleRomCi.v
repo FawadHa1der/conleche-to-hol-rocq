@@ -468,7 +468,9 @@ Proof.
   pose proof (new_tag _ _ _ _ _ (locals s 1) Small Alloc Bound) as K2.
   next_rom_call Site Body info m3 CvRun.
   pose proof (cv _ _ _ _ _ _ _ _ (proj1 Width) K2 CvRun) as K3.
-  exact (dispatch_ok _ _ _ _ All Width K3 Site Body).
+  refine (dispatch_ok k _ sig t All _ _ Site Body).
+  - exact Width.
+  - exact K3.
 Qed.
 
 Local Opaque AguaLPendingRomCi.sizeChoice AguaLPendingRomCi.writeRecord.
