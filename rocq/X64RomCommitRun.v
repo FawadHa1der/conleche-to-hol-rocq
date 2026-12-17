@@ -20,6 +20,10 @@ Local Lemma done (Q : state -> Prop) s : Q s -> resume 0 Q s.
 Proof. exact (fun H => H). Qed.
 Local Opaque resume load X64.store checkerTable.
 
+Local Lemma args_slot d i value :
+  NameSlot d i value -> NameSlot (argsReady d) i value.
+Proof. exact (fun H => H). Qed.
+
 Lemma kept_table d G : regs (afterSecond d G) R15 = regs d R15.
 Proof. reflexivity. Qed.
 Lemma kept_fuel d G : regs (afterSecond d G) R14 = regs d R14.
@@ -95,7 +99,8 @@ Proof.
   exists out,rest. split; [exact Exec|]. split.
   - constructor.
     + reflexivity.
-    + exists u. exact (conj Prior (conj eq_refl Preserve)).
+    + exists u. split; [exact Prior|]. split; [reflexivity|].
+      intros j value J Diff Read. exact (args_slot s j value (Preserve j value J Diff Read)).
     + exact After.
     + exact Bounds.
     + exact Base.
@@ -103,7 +108,7 @@ Proof.
     + reflexivity.
     + reflexivity.
     + reflexivity.
-    + exact Pointer.
+    + exact (args_slot s 5 (W 0) Pointer).
     + exact (generated_commit input pins).
   - split; [reflexivity|]. intros q Stack Away.
     exact (eq_trans (Saved q Stack) (Keep q Away)).
