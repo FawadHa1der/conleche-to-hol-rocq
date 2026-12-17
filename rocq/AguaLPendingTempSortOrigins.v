@@ -185,7 +185,7 @@ Proof.
   pose proof (AguaLPendingChildRead.ensure _ _ _ _ _ Ensure) as Found. subst mid.
   split;[exact I|]. intros a AssignStep _.
   cbn [step evalE bind] in AssignStep. injection AssignStep as Eq. subst a.
-  split;[apply plain;reflexivity|]. intros t Loop Path.
+  split;[apply plain;reflexivity|]. intros loopEnd Loop Path.
   apply finish;[|reflexivity].
   refine (fold (Datatypes.S k) _ _ _ Path _);[right;split;[reflexivity|exact Found]|]. rewrite exec_unroll. exact Loop.
 Qed.
