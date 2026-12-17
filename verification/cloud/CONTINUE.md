@@ -817,7 +817,12 @@ registry. The [target preview](hol_knot_final.py)
 checks all 77 original quotations and the 67 declaration bindings at
 rows 1405–1417. It generates checks for the callback datatype,
 both witnesses and the order of all six projections, including
-fields of the same type. Run both previews from this directory with
+fields of the same type. The [standalone schedule and independent
+review](evidence/hol-rows-1405-1417-v1/README.md) agree on all 24
+preview fields. Keep both predecessor pins unset until the full
+row 1404 result has passed reconstruction and review. The previews
+and synthetic tests do not extend the accepted registry.
+Run both source previews from this directory with
 
 ```sh
 python3 -B hol_knot_tail_sources.py
