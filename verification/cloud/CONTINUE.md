@@ -260,8 +260,13 @@ suffix model. Runtime correspondence remains open. The worker, x64 and
 shutdown additions await recursive checking. The latest combined
 recursive result covers 112 targets and 7,186 libraries.
 
-This instance now uses a [sparse checkout](evidence/historical-checkout-v1/README.md)
-for 115 historical Rocq logs and 25 archived native failure parts.
+The [combined audit plan](evidence/agua-worker-eq-audit-v1/README.md)
+selects all 7,634 receipts for 167 targets. Before using the superseded
+worker rules v1–4 or store prefix v1–3 trees directly, restore their
+[duplicate working copies](evidence/agua-worker-copies-v6/README.md).
+
+This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
+for 115 historical Rocq logs and 33 historical archive parts.
 The working tree and Git hashes matched for every file. Use the linked
 restore instructions before an affected historical review, native
 archive extraction or full checkout audit. The local setting does

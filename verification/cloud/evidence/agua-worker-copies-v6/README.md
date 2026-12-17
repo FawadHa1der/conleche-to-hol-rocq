@@ -41,3 +41,11 @@ i=5e824ffb001be7ac277b3fbc1d19d16335844bd2f13998ac3b0e858c5d70e577
 python3 -B verification/cloud/rocq_startup_copies.py restore --manifest-sha256 "$m" --generation 1 --index-sha256 "$i"
 PYTHONPATH=verification/cloud python3 -B verification/cloud/evidence/agua-worker-copies-v6/check_index.py "/workspace/.proof-native/recovery/reviewed-$m-copies-v1/index.json" "$i" --state present
 ```
+
+## Result
+
+[Compaction](compact.log) completed. The [independent index check](absent.json)
+confirmed the exact retired names and the [second recovery readback](readback.log)
+verified all stored digests. The four successor origin reviews still
+matched their earlier publications. Free space rose from 7,151,984,640
+to 9,070,125,056 bytes before the separate historical checkout change.

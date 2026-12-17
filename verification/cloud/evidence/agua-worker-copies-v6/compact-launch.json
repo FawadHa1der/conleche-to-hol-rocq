@@ -1,0 +1,16 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "set -Ceuo pipefail\nbase=/workspace/.proof-native\nc=verification/cloud\nd=verification/cloud/evidence/agua-worker-copies-v6\nmanifest=6f60399a0c8e05381e6db681c5cb67159ae4d16874b2ace0971af1bee47462ea\ncache=/workspace/.proof-native/recovery/reviewed-6f60399a0c8e05381e6db681c5cb67159ae4d16874b2ace0971af1bee47462ea-copies-v1\ntool=\"$c/rocq_startup_copies.py\"\npy=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\nexport PYTHONPATH=verification/cloud\nexec 8</workspace/.proof-linux/proof.lock\nflock -n -x 8\nexec 9<\"$base\"\nflock -n -x 9\ngit diff --exit-code HEAD -- \"$c/retry-manifests/$manifest.json\" \"$tool\" \"$c/rocq_incremental.py\"\necho \"$manifest  $c/retry-manifests/$manifest.json\"|sha256sum -c -\necho \"b06b4e51e41c5445c3d9d202bc57f0561265861239e59d182d71782361bb60d7  $d/verified.json\"|sha256sum -c -\ncheck_retained_builds() {\n local when=\"$1\" name\n for name in agua-worker-rules-audit-v5 agua-worker-rule-histories-v1 x64-rom-store-prefix-v4 x64-rom-check-a-prefix-v2;do\n \"$py\" -B \"$c/rocq_incremental.py\" --check-origins --prefix \"$base/opam/conleche-linux\" --origin \"$base/$name\" > \"$d/$when-$name.log\"\n cmp \"$c/evidence/$name/check-origins.log\" \"$d/$when-$name.log\"\n echo \"$name $when origins match\"\n done\n}\nargs=(--manifest-sha256 \"$manifest\" --generation 1)\nindex=5e824ffb001be7ac277b3fbc1d19d16335844bd2f13998ac3b0e858c5d70e577\ngit show HEAD:\"$d/index.json.gz\" |gzip -dc|cmp \"$cache/index.json\" -\n\"$py\" -B \"$d/check_index.py\" \"$cache/index.json\" \"$index\" --state present | cmp \"$d/present.json\" -\n\"$py\" -B \"$d/estimate.py\" |cmp \"$d/verified.json\" -\ndf -B1 \"$base\" > \"$d/space-at-compact.log\"\n\"$py\" -B \"$tool\" compact \"${args[@]}\" --index-sha256 \"$index\" |tee \"$d/compact.log\"\n\"$py\" -B \"$d/check_index.py\" \"$cache/index.json\" \"$index\" --state absent |tee \"$d/absent.json\"\n\"$py\" -B \"$tool\" check \"${args[@]}\" --index-sha256 \"$index\" |tee \"$d/readback.log\"\ncheck_retained_builds after\ndf -B1 \"$base\" |tee \"$d/space-after.log\"\ndf -i \"$base\" > \"$d/inodes-after.log\"\ndate -u",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 2500,
+    "max_output_tokens": 317
+  },
+  "result": {
+    "chunk_id": "65ff62",
+    "wall_time_seconds": 2.501120377,
+    "session_id": 12663,
+    "original_token_count": 45,
+    "output": "verification/cloud/retry-manifests/6f60399a0c8e05381e6db681c5cb67159ae4d16874b2ace0971af1bee47462ea.json: OK\nverification/cloud/evidence/agua-worker-copies-v6/verified.json: OK\n"
+  }
+}
