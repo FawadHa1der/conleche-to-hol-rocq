@@ -28,8 +28,8 @@ from replay_hol_stage3 import commands
 
 
 # Only an independently accepted predecessor can supply these two digests.
-RESULT286 = None
-REV286 = None
+RESULT286 = '393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997'
+REV286 = 'f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418'
 ROWS = (110, 166, 197, 286)
 EARLIER = (
     'a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9',

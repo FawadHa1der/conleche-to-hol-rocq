@@ -39,8 +39,8 @@ PRIOR197 = NATIVE/'hol-rows-167-197-v1'
 OLD197_REVIEW = '7c644ac3342e18ccfbce4bb5ef418ab5fb51cedafc31dfb98e8edba5ddb67452'
 OLD197 = 'cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42'
 # Set only after the real preceding replay and independent review have passed.
-RESULT286 = None
-REV286 = None
+RESULT286 = '393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997'
+REV286 = 'f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418'
 PRIOR = NATIVE/'hol-rows-198-286-v1'
 OLD = CLOUD/'evidence'/PRIOR.name/'component-review.json'
 OLD_PLAN = 'e70b3120a5ac59d07e43e1f77af69b52caf337cb52189ce0e30a571e892075e0'

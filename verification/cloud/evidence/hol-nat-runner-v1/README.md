@@ -4,7 +4,7 @@ The [source-only preview](preview.json) selected 69 mathematical
 sources, 294 exports and 26 declarations. The [runner](../../hol_knot_nat.py)
 uses a separate [monitor](../../hol_nat_exit.py). It requires both the
 actual row 286 result digest and its independent component review digest.
-These pins remain unset pending a successful predecessor replay and review.
+The [reviewed replay](../hol-rows-198-286-v1/README.md) now supplies both pins.
 
 The [segment](../../hol_knot_nat_segment.py) preserves the earlier
 observations, requires the complete POST state before NAT begins

@@ -30,3 +30,19 @@ the review from the checkout root under the same interpreter.
 ```
 
 No new replay credit. `proof_acceptance=false`, `full_port_complete=false`.
+
+## Reviewed predecessor
+
+The actual [row 286 replay](../hol-rows-198-286-v1/README.md) and
+independent review now supply both hashes. The [35 runner tests](pinned-tests.log)
+and [seven review tests](pinned-review-tests.log) passed after pinning.
+The offline recipe and row 287 observer did not change. The checked
+driver hash allows only the two substitutions in the original source.
+
+Validate the live predecessor recipe first, using a fresh destination
+and the unmodified disk and memory reserves. The following execution
+command requires the four original builds and an unused build path.
+
+```sh
+exec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u verification/cloud/hol_nat_exit.py verification/cloud/hol_knot_nat.py --build /workspace/.proof-native/hol-rows-287-355-v1 --through110 /workspace/.proof-native/hol-linux-knot-65-110-v9 a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9 --through166 /workspace/.proof-native/hol-rows-111-166-v8 8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d --through197 /workspace/.proof-native/hol-rows-167-197-v1 cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42 --through286 /workspace/.proof-native/hol-rows-198-286-v1 393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997 --review-sha256 f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418 --last 355 --execute
+```
