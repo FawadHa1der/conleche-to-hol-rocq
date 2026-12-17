@@ -37,3 +37,13 @@ deferred. Only a successful replay, reconstruction and independent
 review may add component coverage.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Runtime admission
+
+The [prefix review](inspect-start.log) checked 281 compiler commands,
+the link and the object inventory, including their ordered receipt
+chain. The [request](request.gz) binds all 8,115 runtime inputs.
+[Admission](admission.gz) succeeded at 13:12 UTC on 17 December 2026.
+The [fixed prefix](driver-prefix.gz) records the driver output before
+runtime completion. The final command and both reviews remain pending
+at this checkpoint. No additional sources are credited here.
