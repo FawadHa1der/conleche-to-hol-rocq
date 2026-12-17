@@ -106,6 +106,14 @@ WORKER_COPY_TARGETS = WORKER_READER_TARGETS + (
 WORKER_COPY_CLOSURE_SHA256 = 'f13df02e20b6975f300bc845d98ae6d5717043d6b27b0e4a3d3930c5525e34cf'
 
 
+# Roll the two later results into the same recursive run. Retain the full
+# earlier target order even though the slice proof depends on the memo proof.
+WORKER_CALL_TARGETS = WORKER_COPY_TARGETS + (
+    'AguaLPendingTempSliceOrdered', 'X64NumericInternalCall',
+)
+WORKER_CALL_CLOSURE_SHA256 = '9091045369e4ab05dd58a29d9c9b8346e03a87bbb1108e6b19213d4be6b2d3ce'
+
+
 def joint_profiles():
     # These audits all pin an ordered target list and its entire dependency graph.
     return {
@@ -117,6 +125,7 @@ def joint_profiles():
         'agua-effects': ('effects', EFFECTS_TARGETS, EFFECTS_CLOSURE_SHA256),
         'agua-worker-reader': ('worker-reader', WORKER_READER_TARGETS, WORKER_READER_CLOSURE_SHA256),
         'agua-worker-copy': ('worker-copy', WORKER_COPY_TARGETS, WORKER_COPY_CLOSURE_SHA256),
+        'agua-worker-call': ('worker-call', WORKER_CALL_TARGETS, WORKER_CALL_CLOSURE_SHA256),
     }
 
 

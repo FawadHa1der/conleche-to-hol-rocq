@@ -180,10 +180,15 @@ reaches 237. The [mapped call](evidence/x64-rom-copy-loop-v9/README.md)
 reaches ca_f_intern_nstr at tick 240 from the first anonymous miss
 with the expected return address. This remains a conditional path
 under ReaderInputs, base bounds, loaded text and separation.
-Use the [110-target joint selection](evidence/agua-worker-copy-selection-v1/README.md)
-for the next recursive check. Its 65 new modules have compiler results
-only. Keep the previous kernel directory, worker copy loop v4 and x64
-copy loop v9 as the three live origins.
+The [110-target selection](evidence/agua-worker-copy-selection-v1/README.md)
+was expanded before execution. The [slice integration](evidence/agua-worker-copy-loop-v7/README.md)
+reduces recursive reads to three entry sites. The [numeric call proof](evidence/x64-rom-copy-loop-v10/README.md)
+covers internal entries with register arguments, retaining all
+exit cases. Use the [112-target audit](evidence/agua-worker-call-audit-v1/README.md).
+Keep all five listed compiler origins live. The next reader step is
+to instantiate the numeric call for intern_nstr at the current state,
+including the exact loaded image, argument, heap, stack and fuel
+conditions. The compiler theorem still allows exhaustion.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
@@ -193,6 +198,7 @@ worker retries [1–3](evidence/agua-worker-copies-v1/README.md),
 [4–9](evidence/agua-worker-copies-v2/README.md) and
 [10–12 and focused reader retries](evidence/agua-worker-copies-v3/README.md),
 [worker and copy diagnostics](evidence/agua-worker-copies-v4/README.md),
+[slice and cursor trials](evidence/agua-worker-copies-v5/README.md),
 and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
 [row 153](evidence/hol-log-storage-v3/README.md) and
 [row 115 observer](evidence/hol-log-storage-v4/README.md) and

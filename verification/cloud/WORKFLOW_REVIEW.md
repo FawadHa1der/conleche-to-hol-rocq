@@ -353,6 +353,14 @@ A full parse and a pinned retry reproduced the same 7,182-module
 plan and pins in 9.2898 and 0.8463 seconds respectively. The earlier
 kernel check took 6,833.514 seconds. Keep both new results in one
 recursive request to avoid repeating that common closure.
+The [expanded request](evidence/agua-worker-call-audit-v1/README.md)
+adds two later results without running the earlier selection separately.
+
+In the [slice integration](evidence/agua-worker-copy-loop-v7/README.md),
+replacing five nested module aliases with direct qualified references
+reduced the peak from 4,317,106,176 to 3,537,518,592 bytes under the
+unchanged 4 GiB cap. Prefer direct references for large imported
+modules. Expanding the old aliases reproduced the new source exactly.
 
 The [pin handoff](evidence/hol-pins-handoff-v1/README.md) avoids
 preparing the same HOL predecessor twice. The two-directory check

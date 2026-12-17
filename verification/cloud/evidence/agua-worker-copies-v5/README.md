@@ -18,3 +18,7 @@ python3 -B verification/cloud/rocq_startup_copies.py restore \
 ```
 
 Storage only. `proof_acceptance=false`, `full_port_complete=false`.
+
+The [completed compaction](compact-launch.json) retired exactly
+the 12,256 verified duplicate copies. The [free space](space-after.log)
+measurement was 8,503,377,920 bytes.

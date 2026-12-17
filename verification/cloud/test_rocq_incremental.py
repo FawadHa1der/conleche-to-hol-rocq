@@ -1150,6 +1150,48 @@ class IncrementalTests(unittest.TestCase):
                         RuntimeError, 'worker-copy dependency'):
                     inc.validate_profile('agua-worker-copy', changed, targets)
 
+    def test_worker_call_profile(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+
+        def delta(name):
+            return json.loads((evidence / name / 'delta.json').read_bytes())
+
+        shared, _ = unpack((evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes(),
+                           delta('agua-output-report-v1'))
+
+        def selection(name):
+            plan, pins = unpack(shared, delta(name))
+            return inc.validate_plan(json.loads(plan), json.loads(pins))
+
+        order, entries, targets = selection('agua-worker-call-audit-v1')
+        self.assertEqual(tuple(targets), inc.WORKER_CALL_TARGETS)
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (7186, 112, 98068))
+        prior_order, prior, first = selection('agua-worker-copy-selection-v1')
+        inc.validate_profile('agua-worker-copy', prior, first)
+        for name in ('agua-worker-copy-loop-v7', 'x64-rom-copy-loop-v10'):
+            added, extra, roots = selection(name)
+            self.assertEqual(len(extra.keys() - prior.keys()), 2)
+            self.assertEqual(inc.closure(entries, roots), extra.keys())
+            self.assertEqual({n: entries[n] for n in extra}, extra)
+            prior_order.extend(n for n in added if n not in prior)
+            prior.update(extra)
+            first.extend(roots)
+        self.assertEqual((order, entries, targets), (prior_order, prior, first))
+        inc.validate_profile('agua-worker-call', entries, targets)
+        for bad in (targets[:-1], targets[1:], targets[:-2] + targets[-2:][::-1], targets + targets[:1]):
+            with self.assertRaisesRegex(RuntimeError, 'worker-call targets'):
+                inc.validate_profile('agua-worker-call', entries, bad)
+        for module in ['AguaLPendingTempSliceCalls', 'X64AbiMemRelHidden', *targets[-2:]]:
+            for change in [{'imports': []}, {'sha256': '0' * 64}]:
+                changed = {**entries, module: {**entries[module], **change}}
+                with self.assertRaisesRegex(RuntimeError, 'worker-call dependency'):
+                    inc.validate_profile('agua-worker-call', changed, targets)
+
+    def test_worker_call_checks_retain_full_kernel_guards(self):
+        self.check_extended_kernel_guards('agua-worker-call', 'WORKER_CALL')
+
     def test_worker_copy_checks_retain_full_kernel_guards(self):
         self.check_extended_kernel_guards('agua-worker-copy', 'WORKER_COPY')
 
