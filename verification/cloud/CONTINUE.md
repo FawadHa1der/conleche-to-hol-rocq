@@ -223,9 +223,15 @@ build, its five origins and the successful fifth trial remain live.
 The [eleven-instruction return](evidence/x64-rom-eq-return-v3/README.md)
 also compiled. It carries the four saved traversal slots to
 rom_names_to on success, preserving the exhaustion alternative.
-Next cover the vector store. Include this root and the [two
-worker roots](evidence/agua-worker-list-handoff-v1/README.md) in
-the next recursive request after compiler verification.
+The [twelve list modules](evidence/agua-worker-list-stores-v2/README.md)
+compiled in two attempts. Include the four list targets and the
+[vector store](evidence/x64-rom-eq-vector-v1/README.md) alongside the
+interner and worker selections after compiler verification of the
+vector. The new modules await recursive checking.
+
+Before historical inspection of Main reachable v1 or race v1, use
+[the recovery index](evidence/main-stop-diagnostic-copies-v1/README.md)
+for 3,431 duplicate objects. Preserve Main acquired v4 as their source.
 
 For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged

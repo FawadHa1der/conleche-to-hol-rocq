@@ -83,3 +83,11 @@ Both counts and both byte totals match the table above. Each entry
 is a single object basename. The protected inputs and the two
 nonmatching outputs remain outside the plan. No retirement or proof
 credit follows from this comparison.
+
+## Result
+
+The [dry run](before.json) and the [applied change](retired.json)
+agree on 3,431 duplicates. The [second dry run](checked.json)
+found zero remaining. Free space rose from [7,172,976,640](space-before.log)
+to [8,151,597,056 bytes](space-checked.log). Use the digest above
+to restore either trial before a full historical inspection.
