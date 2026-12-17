@@ -1,4 +1,4 @@
-"""Store each verified recovery blob once across nine closed retry caches.
+"""Keep one verified recovery blob per digest in each independent batch.
 
 No build paths are opened. Run from the checkout while proof tools and all
 other cache users are idle. Save the plan at PLAN and commit it before
@@ -9,7 +9,11 @@ retiring anything. Both updates are resumable and dry-run by default.
     python3 -B verification/cloud/rocq_cold_cache.py restore --sha256 DIGEST --only startup-copies-v1 --apply
 
 Restore the desired store before using rocq_startup_copies.py on that store.
-Omit --only for all stores. Unrelated future stores are excluded.
+The default initial batch is unchanged. For the three later worker stores
+use --batch worker on every operation and save the plan separately at
+verification/cloud/evidence/rocq-cold-cache-v2/plan.json. The first owner
+of a blob in sorted store order retains it. Omit --only for the whole
+selected batch. No operation depends on another batch being hydrated.
 """
 import argparse
 from contextlib import ExitStack
@@ -46,13 +50,23 @@ PINS = {
 }
 
 
-def inventory(stores):
+# These indexes belong to agua-worker-copies-v5, v3 and v4, respectively.
+# Their names and their compressed files do not depend on the older stores.
+WORKER_PLAN = Path('verification/cloud/evidence/rocq-cold-cache-v2/plan.json')
+WORKER_PINS = {
+    'reviewed-59fa1779310195d2d6dada3fb176c8037b17af062cb2b692c57650f81b502653-copies-v1': '85ec25540d1a9605885a27b4dc8b101054a2044284a560635d646fd8b6dad95e',
+    'reviewed-94b38f67c6bba66670a3d39bc9d53e9e7f822d95d31c23dc0979424168c152db-copies-v1': 'a614336898781c144508fd260b12f489be473445e6f010324c51b606783b6c73',
+    'reviewed-b4393b3f9d497291f197db02d2175e7b99259d09c9af06208be337b6eab5b459-copies-v1': '79b9aa3304f6fd5673ea08b4b5737dd496a49da584c22e28a8858ce23307dd78',
+}
+
+
+def inventory(stores, pins):
     """Re-derive every location from the original immutable indexes."""
     keys = {}
     missing = set()
     for i, (name, fd) in enumerate(stores.items()):
         raw = single_file(fd, 'index.json')
-        need(digest(raw) == PINS[name], 'wrong index: ' + name)
+        need(digest(raw) == pins[name], 'wrong index: ' + name)
         doc = parse(raw)
         if name == 'history-copies-v1':
             doc.pop('times')
@@ -90,8 +104,8 @@ def blob(fd, leaf, expected=None):
     return raw, attrs, snapshot(st)
 
 
-def inspect(stores, saved, action, only):
-    keys, missing = inventory(stores)
+def inspect(stores, saved, action, only, pins):
+    keys, missing = inventory(stores, pins)
     fds = list(stores.values())
     pending, copies = [], {}
     for key, (size, owners) in sorted(keys.items()):
@@ -119,7 +133,7 @@ def inspect(stores, saved, action, only):
             if ((action == 'retire' and not absent) or (action == 'restore' and absent)) and only in (None, i):
                 pending.append((key, len(rows) - 1))
         copies[key] = [digest(compressed), rows]
-    return dict(schema=1, indexes=PINS, stores=list(stores), blobs=copies, **FLAGS), pending, len(missing)
+    return dict(schema=1, indexes=pins, stores=list(stores), blobs=copies, **FLAGS), pending, len(missing)
 
 
 def restore(staging, fd, key, data, attrs):
@@ -173,9 +187,12 @@ def change(staging, stores, plan, pending, retiring):
             os.fsync(staging)
 
 
-def execute(action, checksum=None, apply=False, only=None):
+def execute(action, checksum=None, apply=False, only=None, batch='initial'):
+    need(batch in ('initial', 'worker') and PINS.keys().isdisjoint(WORKER_PINS)
+         and PLAN != WORKER_PLAN, 'bad batch or overlapping recovery stores')
+    pins, location = (PINS, PLAN) if batch == 'initial' else (WORKER_PINS, WORKER_PLAN)
     need(action in ('plan', 'retire', 'restore') and (action != 'plan' or not (checksum or apply or only))
-         and (only is None or only in PINS), 'bad action or store')
+         and (only is None or only in pins), 'bad action or store')
     with ExitStack() as stack:
         guard = stack.enter_context(directory(DEFAULT_LOCK.parent))
         lock = stack.enter_context(os.fdopen(os.open(DEFAULT_LOCK.name, READ, dir_fd=guard), 'rb'))
@@ -185,18 +202,18 @@ def execute(action, checksum=None, apply=False, only=None):
         fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cache = NATIVE / 'recovery'
         staging = stack.enter_context(directory(cache))
-        stores = {k: stack.enter_context(directory(cache / k)) for k in sorted(PINS)}
+        stores = {k: stack.enter_context(directory(cache / k)) for k in sorted(pins)}
         need(len({os.fstat(fd).st_ino for fd in [staging, *stores.values()]}) == len(stores) + 1
              and all(os.fstat(fd).st_dev == os.fstat(staging).st_dev for fd in stores.values()),
              'aliased stores or different filesystems')
         raw = None
         if action != 'plan':
-            with directory((REPO / PLAN).parent) as parent:
-                raw = single_file(parent, PLAN.name)
+            with directory((REPO / location).parent) as parent:
+                raw = single_file(parent, location.name)
             need(digest(raw) == checksum, 'wrong plan digest')
-            git_bytes(REPO, PLAN, checksum)
+            git_bytes(REPO, location, checksum)
         selected = None if only is None else list(stores).index(only)
-        plan, pending, absent = inspect(stores, None if raw is None else parse(raw), action, selected)
+        plan, pending, absent = inspect(stores, None if raw is None else parse(raw), action, selected, pins)
         if action == 'plan':
             return plan
         need(encode(plan) + b'\n' == raw, 'plan differs from actual recovery set')
@@ -205,7 +222,7 @@ def execute(action, checksum=None, apply=False, only=None):
                 with directory(cache / name) as current:
                     need(os.path.samestat(os.fstat(fd), os.fstat(current)), 'moved store: ' + name)
             change(staging, stores, plan, pending, action == 'retire')
-            after, residual, count = inspect(stores, plan, action, selected)
+            after, residual, count = inspect(stores, plan, action, selected, pins)
             need(after == plan and not residual and count == absent + (1 if action == 'retire' else -1) * len(pending),
                  'unexpected final inventory')
         return dict(action=action, only=only, applied=apply, plan_sha256=checksum, stores=len(stores),
@@ -217,7 +234,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
     parser.add_argument('--sha256')
-    parser.add_argument('--only', choices=sorted(PINS))
+    parser.add_argument('--batch', choices=('initial', 'worker'), default='initial')
+    parser.add_argument('--only', choices=sorted(PINS.keys() | WORKER_PINS.keys()))
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
-    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only)) + b'\n')
+    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only, args.batch)) + b'\n')

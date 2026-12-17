@@ -16,6 +16,7 @@ class ColdCache(unittest.TestCase):
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
+        self.stack = stack
         self.tmp = Path(stack.enter_context(TemporaryDirectory())).resolve()
         self.repo = self.tmp / 'repo'
         self.repo.mkdir()
@@ -58,7 +59,7 @@ class ColdCache(unittest.TestCase):
             rows[seed.decode() + '.vo'] = [key, 0o600, ts, len(payload)]
         index = {'old': rows}
         if name.startswith('reviewed-'):
-            index = dict(copies=index, manifest_sha256='digest')
+            index = dict(copies=index, manifest_sha256=name[len('reviewed-'):-len('-copies-v1')])
         if name.startswith('history-'):
             index['times'] = {'old': {}}
         raw = c.encode(index)
@@ -166,6 +167,109 @@ class ColdCache(unittest.TestCase):
             self.update('restore', self.b.name)
         self.assertEqual((self.b / self.key).read_bytes(), b'other')
         self.assertEqual(list(self.cache.glob('.restore-*')), [])
+
+    def worker_fixture(self):
+        # In these synthetic stores, x exists in all three while z has
+        # no copy in the first store. V1 is already sparse.
+        self.update()
+        self.initial = self.snapshot()
+        pins = {}
+        with patch.object(self, 'pins', pins):
+            self.u = self.make('reviewed-a-copies-v1', [b'x', b'y'])
+            self.v = self.make('reviewed-b-copies-v1', [b'z', b'x'])
+            self.w = self.make('reviewed-c-copies-v1', [b'x', b'z', b't'])
+        self.stack.enter_context(patch.object(c, 'WORKER_PINS', pins))
+        self.worker_before = self.snapshot()
+        self.worker_plan = c.execute('plan', batch='worker')
+        raw = c.encode(self.worker_plan) + b'\n'
+        self.worker_sha = c.digest(raw)
+        path = self.repo / c.WORKER_PLAN
+        path.parent.mkdir(parents=True)
+        path.write_bytes(raw)
+        for args in [('add', '.'), ('commit', '-qm', 'worker')]:
+            subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                            *args], cwd=self.repo, check=True, env={'HOME': str(self.tmp), 'PATH': '/usr/bin:/bin',
+                                                               'GIT_CONFIG_NOSYSTEM': '1'})
+
+    def worker_update(self, action='retire', only=None):
+        return c.execute(action, self.worker_sha, True, only, batch='worker')
+
+    def test_worker_batch_is_independent_and_reversible(self):
+        self.worker_fixture()
+        self.assertEqual(self.worker_plan['stores'], sorted(c.WORKER_PINS))
+        self.assertEqual(self.worker_plan['indexes'], c.WORKER_PINS)
+        self.assertEqual(c.execute('retire', self.worker_sha, batch='worker')['changes'], 3)
+        self.assertEqual(self.worker_before, self.snapshot())
+        report = self.worker_update()
+        self.assertEqual(report['changes'], 3)
+        self.assertIs(report['proof_acceptance'], False)
+        self.assertIs(report['full_port_complete'], False)
+        self.assertEqual(self.worker_update()['changes'], 0)
+        self.assertTrue((self.u / self.key).exists())
+        self.assertTrue((self.v / c.digest(b'z' * 22000)).exists())
+        self.assertFalse((self.v / self.key).exists())
+        self.assertEqual(self.worker_update('restore', self.w.name)['changes'], 2)
+        self.assertFalse((self.v / self.key).exists())
+        self.assertEqual(self.worker_update('restore')['changes'], 1)
+        self.assertEqual(self.snapshot(), self.worker_before)
+        self.assertFalse(os.path.samefile(self.u / self.key, self.v / self.key))
+        self.assertEqual(self.update('restore')['changes'], 3)
+        self.assertEqual(c.execute('plan'), self.plan)
+        self.assertEqual(c.execute('plan', batch='worker'), self.worker_plan)
+
+    def test_worker_selector_and_pin_isolation(self):
+        self.assertEqual(len(c.WORKER_PINS), 3)
+        self.assertEqual({name[:15] for name in c.WORKER_PINS},
+                         {'reviewed-59fa17', 'reviewed-94b38f', 'reviewed-b4393b'})
+        self.worker_fixture()
+        with self.assertRaises(ValueError):
+            self.worker_update(only=self.a.name)
+        with self.assertRaises(ValueError):
+            self.update(only=self.v.name)
+        with self.assertRaises(ValueError):
+            c.execute('plan', batch='unknown')
+        with patch.object(c, 'WORKER_PINS', c.PINS), self.assertRaisesRegex(ValueError, 'overlapping'):
+            c.execute('plan', batch='worker')
+        with patch.object(c, 'WORKER_PLAN', c.PLAN), self.assertRaisesRegex(ValueError, 'overlapping'):
+            self.worker_update()
+        with self.assertRaisesRegex(ValueError, 'wrong plan digest'):
+            c.execute('retire', self.pin, True, batch='worker')
+        with self.assertRaisesRegex(ValueError, 'wrong plan digest'):
+            c.execute('retire', self.worker_sha, True)
+        self.assertEqual(self.snapshot(), self.worker_before)
+
+    def test_worker_missing_blob_requires_prior_plan(self):
+        self.worker_fixture()
+        (self.v / self.key).unlink()
+        with self.assertRaisesRegex(ValueError, 'missing original blob'):
+            c.execute('plan', batch='worker')
+        self.assertEqual(self.worker_update()['changes'], 2)
+        self.assertEqual(self.worker_update('restore')['changes'], 3)
+        self.assertEqual(self.worker_before, self.snapshot())
+
+    def test_worker_postcheck_detects_changed_primary(self):
+        self.worker_fixture()
+        original = c.change
+        def change_then_damage(*args):
+            original(*args)
+            (self.u / self.key).write_bytes(zlib.compress(b'y' * 22000))
+        with patch.object(c, 'change', change_then_damage), self.assertRaisesRegex(ValueError, 'compressed object'):
+            self.worker_update()
+        with self.assertRaisesRegex(ValueError, 'compressed object'):
+            self.worker_update('restore')
+        self.assertFalse((self.v / self.key).exists())
+
+    def test_worker_checks_proof_and_native_locks(self):
+        self.worker_fixture()
+        with c.DEFAULT_LOCK.open('rb') as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            with self.assertRaises(BlockingIOError):
+                self.worker_update()
+        with c.directory(self.native) as fd:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            with self.assertRaises(BlockingIOError):
+                self.worker_update()
+        self.assertEqual(self.worker_before, self.snapshot())
 
     def test_exclusive_lock(self):
         with c.DEFAULT_LOCK.open('rb') as stream:
