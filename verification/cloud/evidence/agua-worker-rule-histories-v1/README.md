@@ -32,3 +32,21 @@ Deriving the earlier layout, the required producer histories and
 preservation to the worker handoff remains open.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler result
+
+The [driver](verify-driver.log) exited successfully. The [origin
+review](check-origins.log) verified all 6,346 compiler results across
+79,380 files. There were 6,345 matching reuses and 1 new
+compiles. No modules failed or were blocked. The [archive](verify.json)
+matched all 12,742 files. The new objects are [saved separately](new-compiler-outputs.tar.gz.sha256).
+
+The [timed report](closed-queries.json) matches the complete query
+range and reports a closed context for 44 names. The independent
+source reconstruction passed before compilation. The new compiler
+invocation took 24.659 seconds. It spent 20.878 seconds on the first
+project import, 0.007 seconds total on the other six and 0.824 seconds
+on the shared assumption query. No separate seven-file run is claimed.
+The source histories, layout and handoff obligations above remain.
+
+These additions await recursive kernel checking. `full_port_complete=false`.
