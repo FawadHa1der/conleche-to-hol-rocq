@@ -48,6 +48,7 @@ Definition Returned ls zero : ResumeAt :=
     ((ticks = 4%nat /\ GuardRejected b G m 4 (machine u) final /\
         fullCall input pins = AguaL.Error (AguaL.Aborted (W 0))) \/
      (ticks = 19%nat /\ Published b G m (machine u) ls zero ret final /\
+        U (regs (machine final) R14) <= 4611686018427366514 /\
         fullCall input pins = AguaL.Ok ([W 0], written m ls zero (regs (machine u) RAX)))).
 
 Definition ThroughSort ls zero : ResumeAt :=
@@ -80,6 +81,7 @@ Proof.
     exists 19%nat,final,last. split; [exact Suffix|]. split.
     + exact (drive_more numericExecute n 19 y bits u rest final last Before Suffix).
     + right. split; [reflexivity|]. split; [exact PublishedRun|].
+      split; [rewrite (pub_fuel _ _ _ _ _ _ _ _ PublishedRun); exact Fuel|].
       rewrite Call. unfold guardValue. rewrite (narrow _ (pr_fits _ _ _ _ _ Yes)).
       exact (publish_ok _ _ _ _ Room).
 Qed.
