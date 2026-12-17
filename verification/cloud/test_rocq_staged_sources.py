@@ -112,7 +112,7 @@ def checked_tree(root):
     return tree
 
 
-class Sources(unittest.TestCase):
+class SourceFixtures:
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
@@ -134,7 +134,7 @@ class Sources(unittest.TestCase):
         raw = gzip.compress(buf.getvalue())
         stack.enter_context(patch.object(s.retry, 'V4', self.publish(s.BASE_ARCHIVE,raw)))
         base = s.retry.read_base(raw)[1]
-        self.a,self.b = 'fixture-source-v1','fixture-source-v2'
+        self.a,self.b = 'agua-fixture-source-v1','agua-fixture-source-v2'
         self.trees = {}
         pins = {}
         for name in (self.a,self.b):
@@ -175,6 +175,9 @@ class Sources(unittest.TestCase):
     def run_action(self,action='retire',only=None):
         return s.execute(action,self.sha,True,only)
 
+
+
+class Sources(SourceFixtures, unittest.TestCase):
     def test_roundtrip_without_objects_caches_or_source_checkout(self):
         self.assertEqual(s.execute('retire',self.sha)['changes'],{self.a:2,self.b:2})
         self.assertTrue(self.first.exists())
@@ -390,6 +393,100 @@ class Sources(unittest.TestCase):
             self.run_action('restore',self.a)
         self.assertEqual((self.base/self.a/'Another.v').read_bytes(),b'other')
         self.assertFalse(self.first.exists())
+
+
+class LegacySources(SourceFixtures, unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.pins = self.plan['archives']
+        self.catalogs = {'startup': {self.a+'/build.retry.xz': self.pins[self.a]},
+                         'branches': {self.b+'/build.retry.xz': self.pins[self.b]}}
+        self.groups = {'startup': (self.a,), 'branches': (self.b, 'x64-main-read-local-v1')}
+        stack.enter_context(patch.multiple(copies, BATCHES=self.groups,
+                                           archive_pins=self.catalogs.__getitem__))
+        self.summary = dict(base_sha256=s.retry.V4, retries=[
+            dict(build=self.b, archive_sha256=self.pins[self.b], failed=1,
+                 compared=True, full_archive_equal=True, **s.FLAGS),
+            dict(build=s.V2_SUCCESS, failed=0, **s.FLAGS)], **s.FLAGS)
+        self.entry = dict(build=self.a, base_sha256=s.retry.V4, failed=1,
+                          archive_sha256=self.pins[self.a], **s.FLAGS)
+        self.records = {
+            s.SUMMARY: self.publish(s.EVIDENCE/s.SUMMARY, encode(self.summary)),
+            self.a+'/archive.json': self.publish(s.EVIDENCE/self.a/'archive.json', encode(self.entry))}
+        stack.enter_context(patch.multiple(s, V2_EARLY=(self.b,),
+                                           V2_ARCHIVES=digest(encode(self.pins)),
+                                           V2_RECORDS=digest(encode(self.records))))
+        self.commit('legacy records')
+        self.v2 = s.execute('plan', generation=2)
+        self.key = self.publish(s.PLAN_V2, encode(self.v2)+b'\n')
+        self.commit('legacy plan')
+
+    def test_same_inputs_different_plans(self):
+        self.assertEqual(self.v2['schema'], 2)
+        self.assertEqual(self.v2['trials'], self.plan['trials'])
+        self.assertNotIn(s.V2_SUCCESS, self.v2['trials'])
+        self.assertNotIn('x64-main-read-local-v1', self.v2['trials'])
+        self.assertNotEqual(self.sha, self.key)
+        with self.assertRaises(ValueError):
+            s.execute('retire', self.sha, True, generation=2)
+        with self.assertRaises(ValueError):
+            s.execute('retire', self.key, True)
+        for bad in [True, '2', 0, 3]:
+            with self.assertRaises(ValueError):
+                s.execute('plan', generation=bad)
+        self.assertTrue(self.first.exists() and self.other.exists())
+
+    def test_legacy_partial_roundtrip_preserves_direct_inputs(self):
+        self.assertEqual(s.execute('retire', self.key, generation=2)['changes'],
+                         {self.a:2, self.b:2})
+        self.assertTrue(self.first.exists() and self.other.exists())
+        s.execute('retire', self.key, True, self.a, generation=2)
+        self.assertFalse(self.first.exists())
+        self.assertTrue(self.other.exists())
+        for leaf in ('Fresh.v', 'Failure.v', 'Blocked.v', 'source-plan.json', 'result.json'):
+            self.assertEqual((self.base/self.a/leaf).read_bytes(), self.trees[self.a][leaf].data)
+        s.execute('restore', self.key, True, self.a, generation=2)
+        self.assertEqual(s.retry.scan(self.base/self.a)[0], self.trees[self.a])
+        self.assertEqual(s.execute('plan', generation=2), self.v2)
+
+    def test_reject_protected_and_unpinned_selection(self):
+        with patch.object(s, 'PROTECTED', {self.b}), self.assertRaisesRegex(ValueError, 'protected'):
+            s.execute('retire', self.key, True, generation=2)
+        with patch.object(copies.origins, 'STARTUP', self.a), self.assertRaisesRegex(ValueError, 'protected'):
+            s.execute('retire', self.key, True, generation=2)
+        for name in ('agua-worker-nstr-entry-v1', 'agua-worker-nstr-entry-v99', '../other'):
+            with patch.dict(self.groups, startup=(name,)), self.assertRaisesRegex(ValueError, 'protected'):
+                s.execute('retire', self.key, True, generation=2)
+        self.catalogs['startup'][self.a+'/build.retry.xz'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'legacy archive roster'):
+            s.execute('retire', self.key, True, generation=2)
+        self.assertTrue(self.first.exists() and self.other.exists())
+
+    def test_require_historical_git_blobs_and_exact_summary(self):
+        self.summary['retries'][0]['compared'] = False
+        self.records[s.SUMMARY] = self.publish(s.EVIDENCE/s.SUMMARY, encode(self.summary))
+        with self.assertRaisesRegex(ValueError, 'legacy publication'):
+            s.execute('retire', self.key, True, generation=2)
+        with patch.object(s, 'V2_RECORDS', digest(encode(self.records))):
+            with self.assertRaisesRegex(ValueError, 'Git blob'):
+                s.execute('retire', self.key, True, generation=2)
+            self.commit('wrong comparison')
+            with self.assertRaisesRegex(ValueError, 'legacy comparison'):
+                s.execute('retire', self.key, True, generation=2)
+        self.assertTrue(self.first.exists() and self.other.exists())
+
+    def test_reject_success_record_and_wrong_base(self):
+        for patch_row in (dict(failed=0, resource_stop=None), dict(base_sha256='0'*64),
+                          dict(proof_acceptance=True), dict(archive_sha256='1'*64)):
+            path = self.a+'/archive.json'
+            self.records[path] = self.publish(s.EVIDENCE/path, encode(dict(self.entry, **patch_row)))
+            self.commit('changed publication')
+            with patch.object(s, 'V2_RECORDS', digest(encode(self.records))):
+                with self.assertRaises(ValueError):
+                    s.execute('retire', self.key, True, generation=2)
+            self.assertTrue(self.first.exists() and self.other.exists())
 
 
 if __name__ == '__main__':

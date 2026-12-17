@@ -6,6 +6,9 @@ Restore sources before inspecting historical coqdep inputs, recovering any
 object cache for that build, or reusing the directory as an origin.
 The Git retry and base archives suffice. No object data or cache is read.
 After an interruption run restore to completion before resuming retirement.
+The default generation 1 retains its original plan and commands. For the
+27 earlier Agua retries use --generation 2 on every action and save the
+plan in verification/cloud/evidence/rocq-staged-sources-v2/plan.json.
 
     python3 -B verification/cloud/rocq_staged_sources.py plan > verification/cloud/evidence/rocq-staged-sources-v1/plan.json
     python3 -B verification/cloud/rocq_staged_sources.py retire --sha256 DIGEST
@@ -23,6 +26,7 @@ import sys
 
 from linux_job import DEFAULT_LOCK
 import rocq_diagnostic_archive as retry
+import rocq_startup_copies as copies
 from rocq_diagnostic_archive import digest, directory, encode, need, parse
 from rocq_refused_copies import BASE, EVIDENCE, FLAGS, committed, read_member, restore_one
 from rocq_startup_copies import manifest_pins, matches, metadata, SHA256
@@ -46,6 +50,67 @@ PROTECTED = frozenset((
     'agua-worker-reader-audit-v1', 'agua-worker-copy-loop-v4', 'x64-rom-copy-loop-v9',
     'agua-worker-copy-loop-v7', 'x64-rom-copy-loop-v10', 'agua-worker-call-audit-v1',
 ))
+
+
+# These batches were reviewed before manifest-based recovery. They remain
+# reserved in manifest_pins. Bind the two original archive catalogs and the
+# exact subset of closed Agua failures without adding a manifest override.
+PLAN_V2 = EVIDENCE / 'rocq-staged-sources-v2/plan.json'
+V2_ARCHIVES = 'da69931835e8a3f75439ff0fc07b56b830b440b8fa29d5c2dfad986df2083b1b'
+V2_RECORDS = 'c2fd94184f710cb1a0bd2ef15be7b1407d09451612c0b254dc895a64bbbf7afc'
+V2_EARLY = tuple(f'agua-pending-erec-suffix-v{i}' for i in range(5, 9))
+V2_SUCCESS = 'agua-pending-erec-suffix-v9'
+SUMMARY = 'rocq-retry-archive-v1/summary.json'
+
+
+def roster_v2():
+    pins = {}
+    for batch in ('startup', 'branches'):
+        catalog = copies.archive_pins(batch)
+        for name in copies.BATCHES[batch]:
+            if name in ('x64-main-read-local-v1', 'x64-main-read-local-v2'):
+                continue
+            need(copies.RETRY_NAME.fullmatch(name) and name.startswith('agua-')
+                 and 'nstr-entry' not in name and name not in PROTECTED
+                 and name not in (copies.origins.STARTUP, copies.origins.ORDERED,
+                                  copies.origins.QUEUE, *copies.origins.AUDIT_ORIGINS),
+                 'protected or invalid legacy origin')
+            pin = catalog[name + '/build.retry.xz']
+            need(SHA256.fullmatch(pin) and name not in pins and pin not in pins.values(),
+                 'duplicate or invalid legacy retry')
+            pins[name] = pin
+    need(digest(encode(pins)) == V2_ARCHIVES, 'different legacy archive roster')
+
+    # Four early trials have a single comparison record rather than
+    # individual archive.json files. Validate it and every other record
+    # against both the pinned digest and the corresponding Git blob.
+    paths = {SUMMARY, *(n + '/archive.json' for n in pins if n not in V2_EARLY)}
+    records = {}
+    for path in sorted(paths):
+        file = copies.origins.EV / path
+        with directory(file.parent) as fd:
+            records[path] = digest(copies.single_file(fd, file.name, 128 << 10))
+    need(digest(encode(records)) == V2_RECORDS, 'changed legacy publication set')
+    docs = {path:parse(committed(EVIDENCE / path, key)) for path,key in records.items()}
+    summary = docs.pop(SUMMARY)
+    early = {row['build']:row for row in summary['retries']}
+    need(len(early) == len(summary['retries'])
+         and set(early) == {*V2_EARLY, V2_SUCCESS}
+         and set(pins).intersection(early) == set(V2_EARLY)
+         and summary['base_sha256'] == retry.V4
+         and all(summary[k] is False for k in FLAGS), 'invalid legacy summary')
+    for name, pin in pins.items():
+        if name in early:
+            row = early[name]
+            need(row['compared'] is True and row['full_archive_equal'] is True,
+                 'unverified legacy comparison')
+        else:
+            row = docs[name + '/archive.json']
+            need(row['base_sha256'] == retry.V4, 'wrong legacy base')
+        need(row['build'] == name and row['archive_sha256'] == pin
+             and all(row[k] is False for k in FLAGS)
+             and (row['failed'] > 0 or row['resource_stop']), 'invalid legacy record')
+    return pins
 
 
 def roster():
@@ -169,7 +234,8 @@ def roundtrip(native, mode, stamp):
     os.fsync(native)
 
 
-def execute(action, checksum=None, apply=False, only=None):
+def execute(action, checksum=None, apply=False, only=None, *, generation=1):
+    need(type(generation) is int and generation in (1, 2), 'invalid generation')
     need(action in ('plan', 'retire', 'restore') and
          (not (checksum or apply or only) if action == 'plan'
           else isinstance(checksum, str) and SHA256.fullmatch(checksum)), 'invalid request')
@@ -180,9 +246,9 @@ def execute(action, checksum=None, apply=False, only=None):
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         native = stack.enter_context(directory(BASE))
         fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        pins = roster()
+        pins = roster() if generation == 1 else roster_v2()
         need(only is None or only in pins, 'unreviewed build')
-        raw = None if action == 'plan' else committed(PLAN, checksum)
+        raw = None if action == 'plan' else committed(PLAN if generation == 1 else PLAN_V2, checksum)
         rows = {} if raw is None else parse(raw)['trials']
         need(raw is None or set(rows) == set(pins), 'trial roster changed')
         _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
@@ -208,7 +274,9 @@ def execute(action, checksum=None, apply=False, only=None):
                 blocks += (size + block - 1) // block
                 files += 1
             del tree, selected, pending
-        plan = dict(schema=1, base=retry.V4, manifests=list(MANIFESTS), archives=pins, trials=rows, **FLAGS)
+        source = (dict(manifests=list(MANIFESTS)) if generation == 1 else
+                  dict(archive_set_sha256=V2_ARCHIVES, publication_set_sha256=V2_RECORDS))
+        plan = dict(schema=generation, base=retry.V4, archives=pins, trials=rows, **source, **FLAGS)
         if action == 'plan':
             return plan
         need(encode(plan) + b'\n' == raw, 'plan differs from verified trials')
@@ -238,8 +306,10 @@ def execute(action, checksum=None, apply=False, only=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
+    parser.add_argument('--generation', type=int, choices=(1, 2), default=1)
     parser.add_argument('--sha256')
     parser.add_argument('--only')
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
-    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only)) + b'\n')
+    report = execute(args.action, args.sha256, args.apply, args.only, generation=args.generation)
+    sys.stdout.buffer.write(encode(report) + b'\n')
