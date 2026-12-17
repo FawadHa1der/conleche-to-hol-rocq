@@ -114,6 +114,67 @@ WORKER_CALL_TARGETS = WORKER_COPY_TARGETS + (
 WORKER_CALL_CLOSURE_SHA256 = '9091045369e4ab05dd58a29d9c9b8346e03a87bbb1108e6b19213d4be6b2d3ce'
 
 
+# Keep the complete prior audit and both extensions, including their report roots.
+WORKER_EQ_TARGETS = WORKER_CALL_TARGETS + (
+    'AguaLPendingTempListEntry',
+    'X64NstrGuardResult',
+    'X64DriverRomEqSlots',
+    'AguaLPendingTempListHandoff',
+    'AguaLPendingTempListTyped',
+    'AguaLPendingTempListAfterRemaining',
+    'AguaLPendingTempListAfterStoreCases',
+    'AguaLPendingTempListAfterRom',
+    'AguaLPendingTempListAfterReserved',
+    'AguaLPendingTempListAfterLevelGet',
+    'AguaLPendingTempListAfterParsed',
+    'AguaLPendingTempListAfterDivision',
+    'AguaLPendingTempListAfterPiJoin',
+    'AguaLPendingTempListPiLeaves',
+    'AguaLPendingTempListAfterFrontierStores',
+    'AguaLPendingTempListAfterPublished',
+    'AguaLPendingTempListPiRows',
+    'AguaLPendingTempListPiResolved',
+    'AguaLPendingTempListPiGeometry',
+    'AguaLPendingTempListScratchFresh',
+    'AguaLPendingTempListScratchRows',
+    'AguaLPendingTempListScratchResolved',
+    'AguaLPendingMemoStartResolved',
+    'AguaLPendingParamStartResolved',
+    'AguaLPendingParamNamesResolved',
+    'AguaLPendingRuleStartResolved',
+    'AguaLWorkerRulesAssumptions',
+    'AguaLPendingRuleHistories',
+    'X64DriverRomVector',
+    'X64DriverRomNamesLoop',
+    'X64DriverRomPair',
+    'X64RomPairAssumptions',
+    'X64DriverInitialReader',
+    'X64InitialReaderAssumptions',
+    'X64DriverRomLs',
+    'X64DriverReservedCalls',
+    'X64DriverReservedReturn',
+    'X64DriverFrontPair',
+    'X64DriverCheckASlots',
+    'X64DriverFrontReturned',
+    'X64DriverAllPins',
+    'X64DriverInstallFold',
+    'X64InstallFoldSource',
+    'X64FrontAuditAssumptions',
+    'X64DriverCheckAComplete',
+    'X64CheckAReturnAssumptions',
+    'X64DriverCheckAMapped',
+    'X64DriverCheckAComparison',
+    'X64CheckAAgreementAssumptions',
+    'X64DriverCheckAHead',
+    'X64AlignedHeadAssumptions',
+    'X64DriverCheckAEnter',
+    'X64AlignedStoreAssumptions',
+    'X64DriverNumericCheckA',
+    'X64AlignedCheckAAssumptions',
+)
+WORKER_EQ_CLOSURE_SHA256 = '1efca399b94483daeaa63bf53f56881586280268f753c6d3ff07f162b810ddff'
+
+
 def joint_profiles():
     # These audits all pin an ordered target list and its entire dependency graph.
     return {
@@ -126,6 +187,7 @@ def joint_profiles():
         'agua-worker-reader': ('worker-reader', WORKER_READER_TARGETS, WORKER_READER_CLOSURE_SHA256),
         'agua-worker-copy': ('worker-copy', WORKER_COPY_TARGETS, WORKER_COPY_CLOSURE_SHA256),
         'agua-worker-call': ('worker-call', WORKER_CALL_TARGETS, WORKER_CALL_CLOSURE_SHA256),
+        'agua-worker-eq': ('worker-eq', WORKER_EQ_TARGETS, WORKER_EQ_CLOSURE_SHA256),
     }
 
 

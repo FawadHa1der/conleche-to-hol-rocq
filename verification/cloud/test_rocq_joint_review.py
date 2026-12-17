@@ -11,7 +11,10 @@ import rocq_joint_review as j
 import test_rocq_incremental as fixtures
 from rocq_joint_review import digest, encode, inc, read, sha
 
-CASES = ((j.FIRST, 'dae599916db40e4bfb9e9c8ef7ed0df3cc6dd4d4e0c86e006e404966fa7b3bf6'),)
+CASES = (
+    (j.FIRST, 'dae599916db40e4bfb9e9c8ef7ed0df3cc6dd4d4e0c86e006e404966fa7b3bf6'),
+    ('agua-worker-eq-audit-v1', '5a663d063717244bf883f5fc8d9b78e874e2297d0b791531dcdefda7089f6bf7'),
+)
 
 
 def check_graph(case, spec, selection):
