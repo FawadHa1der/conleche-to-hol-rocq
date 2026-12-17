@@ -38,3 +38,20 @@ python3 -B verification/cloud/rocq_plan_delta.py unpack \
 
 `recursive_kernel_checked=false`, `proof_acceptance=false`,
 `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 4,025 verified reuses, 17 new successes,
+5 direct failures and 18 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 8,320 files and the [origin check](check-origins.log) verified
+4,042 successful compiles across 53,132 files.
+
+The 45-second budget expired in X64InternalImage during its fifth
+assumption query and in X64NstrReads during conversion of the
+advanced heap. In the worker files, publishing misapplied an equality,
+the string proof failed conversion and the walker missed a setLocs
+subterm. The 17 successes include the internal compiler, numeric
+prefix, guard bytes, rule lookup and replacement paths. New compiler
+objects are [archived separately](new-compiler-outputs.tar.gz.sha256).
+No new kernel credit is claimed. `full_port_complete=false`.
