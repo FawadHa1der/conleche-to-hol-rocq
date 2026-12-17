@@ -391,6 +391,16 @@ Keep the ordinary limit for the grouped reports because the query
 alone approaches the 45-second diagnostic limit. The recursive
 kernel audit remains a separate requirement.
 
+### Sharing the HOL predecessor replay
+
+The [joined tail](evidence/hol-rows-1351-1417-v1/README.md) replaces
+four full process initializations with one. The [comparison](evidence/hol-rows-1351-1417-v1/comparison.log)
+matches each original stage plan, observer and continuation. There
+are 24 commands in place of 36, including one runtime in place of
+four. All four boundary checks, the predecessor snapshot and all
+471 export checks remain required. Failure of any stage gives no
+partial credit. Savings in elapsed time remain unmeasured.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

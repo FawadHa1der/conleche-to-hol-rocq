@@ -803,10 +803,17 @@ root for the new schedules and their matching monitors.
 | Range | Prepared successor | Required predecessor |
 | --- | --- | --- |
 | 1002–1128 and the four deferred rows | [History v2](evidence/hol-rows-1002-1128-v2/README.md) | Decoder v3 |
-| 1129–1350 | [Split v2](evidence/hol-rows-1129-1350-v2/README.md) | History v2 |
-| 1351–1363 | [Scan v2](evidence/hol-rows-1351-1363-v2/README.md) | Split v2 |
-| 1364–1392 | [Bytes v2](evidence/hol-rows-1364-1392-v2/README.md) | Scan v2 |
-| 1393–1404 | [Committed v3](evidence/hol-rows-1393-1404-v3/README.md) | Bytes v2 |
+| 1129–1350 | [Split v3](evidence/hol-rows-1129-1350-v3/README.md) | History v2 |
+| 1351–1417 | [Joined tail](evidence/hol-rows-1351-1417-v1/README.md) | Split v3 |
+
+The joined selection uses the original four observers in sequence.
+All stages must pass replay and both reviews for any additional credit.
+Keep the [standalone split](evidence/hol-rows-1129-1350-v2/README.md),
+[Scan](evidence/hol-rows-1351-1363-v2/README.md), [Bytes](evidence/hol-rows-1364-1392-v2/README.md),
+[committed trace](evidence/hol-rows-1393-1404-v3/README.md) and
+[final callbacks](evidence/hol-rows-1405-1417-v1/README.md) unchanged
+as reference controls. Bind the accepted row 1350 digests only in
+the joined driver and reviewer for this route.
 
 The [Scan](evidence/hol-rows-1351-1352-focus-v2/README.md),
 [projection and prelude](evidence/hol-rows-1367-1368-focus-v1/README.md)
