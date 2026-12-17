@@ -1,0 +1,39 @@
+# Check generated types in the row 1001 decoder observer
+
+The [v2 run](../hol-rows-716-1001-v2/README.md) stopped at the first
+predecessor membership theorem. Its checker allowed one generated
+type name. The theorem has three independent type coordinates.
+
+The [observer](../../hol_decoder_fresh.py) matches types at corresponding
+variables and constants in the complete terms. It requires disjoint
+sets of generated names, a total one-to-one correspondence and agreement
+in both directions after substitution. The unchanged final checks still
+require closed formulas, zero hypotheses and agreement up to bound
+variable names. The log includes the original parsed formula and the
+ordered mapping. Reconstruction checks the decoded types independently,
+including the type of an open recursive head when applicable.
+
+The [independent review](decoder_review.py) derives the map again from
+the raw statements. It separately builds both membership propositions,
+both subset propositions and both defining equations for the original
+and fitted classes. It still checks all other registrations, exports,
+events, abbreviations and inherited definitions.
+
+The [driver](../../hol_knot_decoder_retry.py) calls the complete v2
+preparation and changes only the observer in the staged files. It
+binds the earlier driver, the new [monitor](../../hol_decoder_retry_exit.py)
+and the new source hashes. The [comparison](compare.log) matches
+19 preview fields. The previous plan and continuation hashes are
+unchanged. The [34 regression tests](runner-tests.log) compare the
+full event consumption, driver checks, source bytes, compile flags
+and endpoint restrictions. The [initial independent suite](tests.log)
+covered the basic class. The [expanded suite](fitted-tests.log) adds
+the fitted class to those 19 tests. These checks run without a proof
+process.
+
+The planned replay covers the same 286 sources, 776 exports and 98
+declarations in 284 commands. Rows 603, 604, 606 and 612 are still
+deferred. Only a successful replay, reconstruction and independent
+review may add component coverage.
+
+`proof_acceptance=false`, `full_port_complete=false`.
