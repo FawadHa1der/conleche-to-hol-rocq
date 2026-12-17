@@ -24,6 +24,11 @@ Local Lemma args_slot d i value :
   NameSlot d i value -> NameSlot (argsReady d) i value.
 Proof. exact (fun H => H). Qed.
 
+Local Lemma args_memory d : dmem (argsReady d) = dmem d.
+Proof. reflexivity. Qed.
+Local Lemma spill_memory G d : dmem (spilled G d) = dmem (pinWrite (committed G d) 40 (W 0)).
+Proof. reflexivity. Qed.
+
 Lemma kept_table d G : regs (afterSecond d G) R15 = regs d R15.
 Proof. reflexivity. Qed.
 Lemma kept_fuel d G : regs (afterSecond d G) R14 = regs d R14.
@@ -33,6 +38,17 @@ Definition ProtectedCommit b G :=
   forall i, inside commitBlock i ->
     OffControl G (romNameOffset b i) /\ ~ InStack G (Z.to_nat (U (romNameOffset b i))).
 Definition postCommit G d := argsReady (spilled G d).
+
+Local Lemma post_memory G d :
+  dmem (postCommit G d) = dmem (pinWrite (committed G d) 40 (W 0)).
+Proof. exact (eq_trans (args_memory (spilled G d)) (spill_memory G d)). Qed.
+Local Lemma post_bounds G d :
+  FrameBounds G d 14 -> FrameBounds G (postCommit G d) 14.
+Proof. exact (fun H => H). Qed.
+Local Lemma post_table G d : regs (postCommit G d) R15 = regs d R15.
+Proof. reflexivity. Qed.
+Local Lemma post_fuel G d : regs (postCommit G d) R14 = regs d R14.
+Proof. reflexivity. Qed.
 
 Record CommitResult b G input pins origin v : Prop := {
   cm_pc : pc v = romNameOffset b 791;
@@ -97,20 +113,21 @@ Proof.
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Final]]].
   change (v = out) in Final. subst v.
   exists out,rest. split; [exact Exec|]. split.
-  - constructor.
+  - constructor; cbn [out pc machine].
     + reflexivity.
     + exists u. split; [exact Prior|]. split; [reflexivity|].
       intros j value J Diff Read. exact (args_slot s j value (Preserve j value J Diff Read)).
-    + exact After.
-    + exact Bounds.
-    + exact Base.
-    + exact Fuel.
+    + rewrite post_memory. exact After.
+    + exact (post_bounds G d Bounds).
+    + rewrite post_table. exact Base.
+    + rewrite post_fuel. exact Fuel.
     + reflexivity.
     + reflexivity.
     + reflexivity.
     + exact (args_slot s 5 (W 0) Pointer).
     + exact (generated_commit input pins).
   - split; [reflexivity|]. intros q Stack Away.
+    cbn [out machine]. rewrite post_memory.
     exact (eq_trans (Saved q Stack) (Keep q Away)).
 Qed.
 End X64RomCommitRun.
