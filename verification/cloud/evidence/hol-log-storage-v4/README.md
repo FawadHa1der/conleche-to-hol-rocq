@@ -10,3 +10,6 @@ python3 -B verification/cloud/hol_log_cold.py restore verification/cloud/evidenc
 ```
 
 `full_port_complete=false`.
+
+The [applied operation](apply-tool.json) matched the pinned manifest
+and retired the optional log copy. The compressed archive remains in Git.

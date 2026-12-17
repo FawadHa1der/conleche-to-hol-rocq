@@ -20,3 +20,8 @@ python3 -B verification/cloud/rocq_startup_copies.py restore \
 
 The successful builds and compiler receipt inputs remain live.
 This storage operation grants no proof credit. `full_port_complete=false`.
+
+The [applied operation](compact-launch.json) verified the same index
+and compacted all 5,176 copies. [Free space](space-after.log) includes
+the separate [HOL log operation](../hol-log-storage-v4/README.md).
+Live restoration has not been needed.

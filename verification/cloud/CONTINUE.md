@@ -174,7 +174,10 @@ worker retries [1–3](evidence/agua-worker-copies-v1/README.md),
 [4–9](evidence/agua-worker-copies-v2/README.md) and
 [10–12 and focused reader retries](evidence/agua-worker-copies-v3/README.md),
 and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
-[row 153](evidence/hol-log-storage-v3/README.md) failure logs.
+[row 153](evidence/hol-log-storage-v3/README.md) and
+[row 115 observer](evidence/hol-log-storage-v4/README.md) failure logs.
+Before selecting the failed Race v2, Drain v1 or Verdict v5 builds as
+direct origins, restore [these copies](evidence/main-closed-copies-v1/README.md).
 These storage changes leave the archived evidence and the current
 compiler builds intact.
 
