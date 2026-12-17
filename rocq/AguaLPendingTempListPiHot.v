@@ -27,21 +27,34 @@ Proof.
     as (flag & last & Body & Values & Final).
   destruct fuel as [|k]; [rewrite exec_zero in Body;discriminate|].
   rewrite exec_unroll in Body. cbn [body AguaCheckerSourceFn1315] in Body.
-  cbn [bind step evalC evalCmp evalE evalArgs heap locals localsInit nth
-       setLocs setLoc setHeap Nat.eqb hd tl negb] in Body.
-  destruct (ld64 (heap s) (tier0 1) (W 0)) as [ptr|err] eqn:Read;
-    cbn [bind step evalC evalCmp evalE evalArgs heap locals setHeap setLoc Nat.eqb] in Body;
-    [|discriminate].
+  (* Invert the initial assignment and the two aborting guards before
+     reducing local lookups. The continuation stays a source statement. *)
+  assert (Load : forall j e tail u,
+      step P (exec P k) (Seq (Assign j e) tail) u = Ok (flag,last) ->
+      exists v, evalE e u = Ok v /\ step P (exec P k) tail (setLoc u j v) = Ok (flag,last)).
+  { intros j e tail u H. cbn [step] in H.
+    destruct (evalE e u) as [v|err] eqn:E; cbn [bind] in H; [|discriminate H].
+    exists v. split;[reflexivity|exact H]. }
+  assert (Pass : forall test tail u,
+      step P (exec P k) (Seq (Ite test (Stop (Const (W 0))) Skip) tail) u = Ok (flag,last) ->
+      evalC test u = Ok false /\ step P (exec P k) tail u = Ok (flag,last)).
+  { intros test tail u H. cbn [step evalE] in H.
+    destruct (evalC test u) as [[|]|err]; cbn [bind] in H; try discriminate H.
+    split;[reflexivity|exact H]. }
+  destruct (Load _ _ _ _ Body) as (ptr & Read & Checks).
+  change (ld64 (heap s) (tier0 1) (W 0) = Ok ptr) in Read.
   pose proof (front_id_ld64 _ _ _ _ Read) as Value.
   change (poolTop (heap s) = ptr) in Value. subst ptr.
-  fold (poolTier (poolTop (heap s))) (poolIndex (poolTop (heap s))) in Body.
+  destruct (Pass _ _ _ Checks) as [First More].
+  destruct (Pass _ _ _ More) as [Second Write].
   set (m := heap s) in *. set (x := poolTop m) in *.
-  cbn [evalBin bind] in Body.
-  destruct (U (add x n) <? U x) eqn:Bound; cbn [bind] in Body;[discriminate|].
-  destruct (U (len64 m (tierA 0 (poolTier x))) <? U (add (poolIndex x) n)) eqn:Space;
-    cbn [bind] in Body;[discriminate|].
-  destruct (bound (W 0) (words m (tier0 1))) eqn:Slot;cbn [bind] in Body;[|discriminate].
-  injection Body as Signal Last. subst flag last t. split;[exact Values|].
+  change (Ok (U (add x n) <? U x) = Ok false) in First.
+  change (Ok (U (len64 m (tierA 0 (poolTier x))) <? U (add (poolIndex x) n)) = Ok false) in Second.
+  injection First as Bound. injection Second as Space.
+  cbn [step evalE evalBin evalArgs bind heap locals localsInit nth
+       setLoc setHeap Nat.eqb] in Write.
+  destruct (bound (W 0) (words m (tier0 1))) eqn:Slot; cbn [bind] in Write;[|discriminate Write].
+  injection Write as Signal Last. subst flag last t. split;[exact Values|].
   cbn [heap setHeap setLoc]. unfold poolTop at 1. apply read_word_here. exact Slot.
 Qed.
 Section Actual.

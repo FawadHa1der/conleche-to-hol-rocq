@@ -178,7 +178,7 @@ Proof.
     + exact (entry _ _ _ _ Lookup Above).
     + destruct IH as [Other|Open];[rewrite Above in Other;discriminate|].
       destruct (selected _ verify _ _ Lookup Above) as [Where Good].
-      exact (walk _ _ _ _ Where Good Open).
+      exact (walk name j (body fd) (State (heap s) (localsInit values)) Where Good Open).
 Qed.
 Theorem high k a i e s : At "pls_arm" (Datatypes.S k) (St64 a i e) s -> tag s = W 1.
 Proof. intro Path. exact (reached _ _ _ _ Path eq_refl). Qed.

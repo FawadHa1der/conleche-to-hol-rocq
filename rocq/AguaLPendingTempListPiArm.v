@@ -42,7 +42,7 @@ Proof.
   intros Path Run. destruct (D.after _ _ _ _ _ _ _ _ Run) as (u & Invoke & Done).
   destruct (D.called _ _ _ _ _ _ Invoke) as (xs & vs & mid & Args & Call & Last).
   pose proof (Available f k es s xs vs mid (@First _ _ _ _ _ _ _ _ _ Path) Args Call) as Store.
-  cbn [step evalArgs evalE bind] in Done. injection Done as Flag End. subst r u.
+  cbn [step evalArgs evalE bind] in Done. injection Done as Flag End. subst r u. subst t.
   exact (AguaLPendingTempListPiWrapper.low _ _ _ _ _ _ Store Call).
 Qed.
 Lemma skip_call k xs name es tail s r t :

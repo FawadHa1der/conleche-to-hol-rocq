@@ -117,6 +117,6 @@ Proof.
       as (r & last & Body & Values & Final).
   - rewrite exec_zero in Body. discriminate.
   - rewrite exec_unroll in Body. subst vs t.
-    exact (body_read k _ _ _ IH Start Body).
+    exact (body_read k (State (heap s) (localsInit args)) r last IH Start Body).
 Qed.
 End AguaLPendingParamNamesRom.

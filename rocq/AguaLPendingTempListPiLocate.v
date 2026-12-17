@@ -127,7 +127,7 @@ Proof.
   pose proof (read_only_call _ P k "ls_node" [locals s 1] s values u D.closed eq_refl Call) as Same.
   subst u.
   proceed c Top. rewrite (AguaLPendingSliceDirect.loaded _ 4 _ _ Top).
-  proceed d Tier. next d Tier. proceed e Index. next e Index.
+  proceed d TierStep. next d TierStep. proceed e IndexStep. next e IndexStep.
   apply pass. intro Enough. apply pass. intro Space.
   split;[|intros;apply plain;reflexivity]. split;[discriminate|].
   intros _ _. split;[reflexivity|].

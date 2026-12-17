@@ -65,7 +65,9 @@ Proof.
   do 3 (split;[exact I|];intros ? _ _).
   split;[split;exact I|]. intros d _ _.
   split;[exact I|]. intros e _ _.
-  split;[intros;apply iteration|intros;exact I].
+  split.
+  - exact (fun j u => iteration owner j limit b num read u).
+  - intros;exact I.
 Qed.
 Lemma reached owner n c s : At owner n c s -> parser owner ->
   match n with O => True | Datatypes.S k => Scope owner k c s end.

@@ -11,7 +11,7 @@ From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLStage AguaLBceLo
   AguaLPendingTempListAfterPiTier AguaLPendingTempListAfterPiHigh
   AguaCheckerSourceProgram AguaCheckerSourcePart040
   AguaLArenaPoolAlloc0 AguaLArenaPoolCopy0 AguaLArenaPoolCopy0Loop AguaLArenaPoolCopy0Memory
-  AguaLArenaHandleBitOps AguaLPendingTempListCopy AguaLPendingTempListAfterCells
+  AguaLArenaHandleBitOps AguaLPendingTempListCopy
   AguaLPendingTempListFresh AguaLPendingTempHandles.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLBceLoads AguaLBceState
   AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaPool AguaLArenaPoolAddress AguaLArenaSlots
@@ -65,7 +65,7 @@ Proof.
   assert (Inside : U (W j) < U n) by lia.
   assert (Size : Z.of_nat (List.length (words (heap s) (tier0 0))) < 1099511627776).
   { exact (proj1 Small). }
-  rewrite AguaLPendingTempListAfterCells.low_read by
+  rewrite AguaLArenaPoolCopy0Memory.pool_read_low by
     (rewrite add_unsigned,Index,Z.mod_small by
         (pose proof (U_range (alloc0Q (heap s)));unfold wordModulus in *;lia);lia).
   rewrite (cp0W_original_payload (alloc0Mem (heap s) n) (alloc0Q (heap s)) base n (W j)

@@ -136,8 +136,7 @@ Proof.
   { rewrite (same _ _ _ _ _ D),(previous _ _ _ _ _ _ C 2%nat eq_refl),
       (previous _ _ _ _ _ _ B 2%nat eq_refl). exact Zero. }
   intros e E. split;[apply write|].
-  { rewrite (same _ _ _ _ _ E),(same _ _ _ _ _ D),(previous _ _ _ _ _ _ C 3%nat eq_refl).
-    exact Succ. }
+  { rewrite (same _ _ _ _ _ E),(same _ _ _ _ _ D). exact Sort. }
   intros f F. split;[|intros;apply plain;reflexivity].
   right. do 2 eexists. split;[reflexivity|]. intros v Eval.
   change (Ok (W 1) = Ok v) in Eval. injection Eval as Eq. subst v.

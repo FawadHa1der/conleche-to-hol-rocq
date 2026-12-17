@@ -6,8 +6,8 @@ From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLAbiLayout
   AguaLPendingLqPath AguaLPendingLqReset AguaLPendingSliceRows
   AguaLPendingSliceTrace AguaLPendingSliceHandoff AguaLPendingSliceBypass
   AguaLPendingSliceWrites AguaLPendingSliceBounds AguaLPendingSliceCapacity
-  AguaLPendingTempListAfterTier AguaLPendingTempListAfterFrontier
-  AguaLPendingTempListAfterFrontierBase AguaLPendingTempListAfterFrontierReset
+  AguaLPendingTempListAfterTier
+  AguaLPendingTempListAfterFrontierBase
   AguaLArenaPoolAddress AguaLArenaWriteRecordValue AguaLFrontPoolRoom
   AguaLPendingTempListPiArmCursor AguaLPendingTempListPiDiv AguaLPendingTempListPiBase
   AguaCheckerSourceProgram.

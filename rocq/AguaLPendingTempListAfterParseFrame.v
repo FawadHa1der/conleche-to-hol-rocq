@@ -104,7 +104,8 @@ Proof.
   injection Tail as Flag End. subst r t.
   cbn [Reply Held setHeap heap setLoc locals Nat.eqb].
   split;[exact Tier|]. split;[exact Base|]. split.
-  - intro i. rewrite read_word_set64_other by discriminate. exact (Start i).
+  - change (Column (write (heap s) (locals s 2) (locals s 3) (locals s 7))).
+    unfold write. intro i. rewrite read_word_set64_other by discriminate. exact (Start i).
   - exact (extend _ _ _ _ Written Small Slot).
 Qed.
 End AguaLPendingTempListAfterParseFrame.

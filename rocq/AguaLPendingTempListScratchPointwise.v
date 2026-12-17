@@ -26,6 +26,7 @@ Local Ltac header :=
   split;[exact I|];intros u Read;rewrite (AguaLPendingSliceDirect.loaded _ 4 _ _ Read);
   assign_step;assign_step.
 Local Ltac two_calls base :=
+  let Good := fresh "Good" in let Next := fresh "Next" in let Last := fresh "Last" in
   intros n v Good; apply (skip_prefix base 5%nat 6%nat);[reflexivity|reflexivity|intros w Next|exact Good];
   apply (skip_prefix base 5%nat 6%nat);[reflexivity|reflexivity|intros r Last|exact Next];
   apply (stored base 5%nat 6%nat);[reflexivity|exact Last].

@@ -54,7 +54,7 @@ Proof.
   destruct (AguaLPendingPinReadLevel.after _ _ _ _ _ _ _ _ Run) as (u & Invoke & Done).
   destruct (down x "pn_arm" k _ _ _ _ _ _ outer_code Known
     (@First _ _ _ _ _ _ _ _ _ Path) Invoke) as (vs & after & Last & Parent).
-  subst u. exact (Next _ Parent (@Second _ _ _ _ _ _ _ _ _ _ Path Invoke) Done).
+  subst u. exact (Next (setLocs after [5%nat] vs) Parent (@Second _ _ _ _ _ _ _ _ _ _ Path Invoke) Done).
 Qed.
 Lemma anon k s r t :
   Here k (Seq (Call [8%nat] "pi_nanon" []) (Return [Var 8])) s r t.

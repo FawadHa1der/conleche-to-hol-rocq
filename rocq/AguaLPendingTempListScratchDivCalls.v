@@ -33,6 +33,7 @@ Proof.
   intros [Start Count]. split;[exact Start|]. split;[exact (proj2 (pool_index_bound _))|lia].
 Qed.
 Local Ltac limb Bound :=
+  let Good := fresh "Good" in let Next := fresh "Next" in let ReadyAt := fresh "ReadyAt" in
   assign_step; assign_step;
   apply (single 9%nat 1%nat 4%nat);[reflexivity|reflexivity| |exact Bound];
   intros n v Good;

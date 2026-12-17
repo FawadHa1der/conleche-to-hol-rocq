@@ -63,7 +63,7 @@ Proof.
     apply (trailing _ 12%nat 6%nat 1%nat 8%nat);[reflexivity| | |exact PairF].
     + intros n v PairV. apply (pass_pair _ 12%nat 6%nat 8%nat);[reflexivity|reflexivity|intros w PairW|exact PairV].
       apply (pair_store _ 12%nat 6%nat 8%nat);[reflexivity|exact PairW].
-    + intros t PairT. apply (pair_store _ 12%nat 6%nat 1%nat);[reflexivity|exact PairT].
+    + intros tailState PairT. apply (pair_store _ 12%nat 6%nat 1%nat);[reflexivity|exact PairT].
   - split;[reflexivity|]. split;[reflexivity|exact (limit _ Cap)].
 Qed.
 Lemma shr k s : Capacity (heap s) -> Scope k (body AguaCheckerSourceFn1116) s.
@@ -73,7 +73,7 @@ Proof.
   apply (pass_header _ 11%nat 12%nat);[reflexivity|reflexivity|intro a|].
   - intro A. preserve. intro B. preserve. intro C. split;[|exact I].
     preserve. intro D. preserve. intro E. apply (ordinary_guard _ 11%nat 12%nat 5%nat);[left;reflexivity|intro Room|exact E].
-    apply (pass_range _ 12%nat 5%nat);[reflexivity|reflexivity|intros t Check|exact Room].
+    apply (pass_range _ 12%nat 5%nat);[reflexivity|reflexivity|intros checkedState Check|exact Room].
     apply (single 12%nat 5%nat 8%nat);[reflexivity|reflexivity| |exact Check].
     intros n v Before. apply (skip_prefix 12%nat 5%nat 8%nat);[reflexivity|reflexivity|intros w ReadyAt|exact Before].
     apply (stored 12%nat 5%nat 8%nat);[reflexivity|exact ReadyAt].
