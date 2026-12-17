@@ -68,3 +68,18 @@ inventory passed. The [runtime request](request.gz) binds all
 6,650 inputs. The [admission](admission.gz) and [driver prefix](driver-prefix.gz)
 are saved before the runtime exits. Replay and independent review
 are pending.
+
+The monitored driver exited 1 with raw wait status 256. The
+[terminal receipt inspection](inspect-failure.log) found a stack
+overflow while loading Source_fueled_run in command 139. HOL exited
+2 after 1,524.154 seconds, with a sampled peak of 909,905,920 bytes
+and minimum headroom of 17,732,780,032 bytes. The first post-run
+inspector expected an outputs field on a failed command and stopped
+with a KeyError. Its empty inspect-run.log is retained. The corrected
+inspection checked the failure receipt, complete log, driver prefix,
+request and admission. [Archive verification](verify-archive.log)
+matched all 3,134 live entries including the 558,177,934-byte log.
+
+No successor may use this result as proof evidence. Credit remains
+at 908 of 1,758 catalogue sources. Test bounded use of the cases
+theorem on row 568 before repeating the full replay.

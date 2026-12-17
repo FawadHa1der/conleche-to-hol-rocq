@@ -709,9 +709,12 @@ overlaps input hashing within each sweep. Every command still
 runs separately with the same limits. All historical receipt pins
 are unchanged.
 
-The [next independent review](evidence/hol-rows-568-715-v1/README.md)
-covers source_fueledRun and its consumers. Start with the
-[runner checks](evidence/hol-irun-runner-v1/README.md). Keep the
+The [first replay](evidence/hol-rows-568-715-v1/README.md)
+passed compilation, linking and inventory but overflowed the stack
+while loading Source_fueled_run. Preserve the failed build and
+[runner checks](evidence/hol-irun-runner-v1/README.md). Test row 568
+in isolation before repeating the full run with the original
+statements, declarations and checked source bindings. Keep the
 three relation witnesses and count the least relation once in the
 full registry. No additional mathematical sources are credited
 until replay, reconstruction and independent review all pass.
