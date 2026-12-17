@@ -136,18 +136,22 @@ Local Lemma signed_payload64 xs : List.length xs = 8%nat ->
   signedLE 8 xs = Some (signed64 (X64DeclineBytes.littleEndian (map UB xs))).
 Proof.
   intro N. pose proof (unsigned_payload xs) as Read. rewrite N in Read.
-  change (option_map signed64 (unsignedLE 8 xs) =
-    Some (signed64 (X64DeclineBytes.littleEndian (map UB xs)))).
-  rewrite Read. reflexivity.
+  assert (Size : 2 ^ (8 * Z.of_nat 8) = wordModulus) by (vm_compute; reflexivity).
+  assert (Half : wordModulus / 2 = halfModulus) by (vm_compute; reflexivity).
+  unfold signedLE. rewrite Size.
+  cbv beta iota zeta delta [Nat.eqb orb].
+  rewrite Half, Read. reflexivity.
 Qed.
 
 Local Lemma signed_payload32 xs : List.length xs = 4%nat ->
   signedLE 4 xs = Some (signExtend32 (X64DeclineBytes.littleEndian (map UB xs))).
 Proof.
   intro N. pose proof (unsigned_payload xs) as Read. rewrite N in Read.
-  change (option_map signExtend32 (unsignedLE 4 xs) =
-    Some (signExtend32 (X64DeclineBytes.littleEndian (map UB xs)))).
-  rewrite Read. reflexivity.
+  assert (Size : 2 ^ (8 * Z.of_nat 4) = 4294967296) by (vm_compute; reflexivity).
+  assert (Half : 4294967296 / 2 = 2147483648) by (vm_compute; reflexivity).
+  unfold signedLE. rewrite Size.
+  cbv beta iota zeta delta [Nat.eqb orb].
+  rewrite Half, Read. reflexivity.
 Qed.
 
 Local Lemma signed_payload8 a : signedLE 1 [a] = Some (signExtend8 (UB a)).
