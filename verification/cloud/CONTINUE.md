@@ -204,6 +204,12 @@ Start with the [40-source diagnostic](evidence/agua-worker-nstr-entry-v1/README.
 for the guarded entry and list producers. The [remaining two
 drafts](evidence/agua-worker-nstr-guard-v1/README.md) include the
 phase-A handoff and typed list observation.
+The [first compiler result](evidence/agua-worker-nstr-entry-v1/README.md)
+verified 17 new compiles. The [second](evidence/agua-worker-nstr-entry-v2/README.md)
+verified nine more. The [third request](evidence/agua-worker-nstr-entry-v3/README.md)
+uses v2 directly. Before rechecking the entire v1 tree or using it
+directly as a compiler origin, [restore its duplicate working
+objects](evidence/agua-worker-guard-copies-v1/README.md).
 
 For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged

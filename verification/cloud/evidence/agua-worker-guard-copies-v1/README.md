@@ -83,3 +83,11 @@ compiler request uses v2. The plan digest is
 ```sh
 p=5f0734dfaa4b6289b5fb35da667f0bca51b722527235fcdd130d89b1d754468c
 ```
+
+## Applied and checked
+
+The [dry run](before.json) and [applied operation](retired.json)
+selected the same 3,865 copies. A [second inspection](checked.json)
+found zero changes. Free space increased from [8,861,229,056](space-before.log)
+to [9,225,011,200 bytes](space-checked.log). Follow the recovery
+procedure above for any fresh inspection of the complete v1 tree.
