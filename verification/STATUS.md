@@ -2,24 +2,24 @@
 
 ## Current direction — 2026-12-17
 
-The [latest combined Linux audit](cloud/evidence/agua-worker-call-audit-v1/README.md)
-passed 112 recursive targets and 7,186 libraries with four empty
-assumption categories. The mapped x64 path reaches the first
-intern_nstr call 240 numeric steps after the anonymous miss. The
-worker still requires initial table and read facts. The [HOL Light
-component review](cloud/evidence/hol-rows-1002-1128-v3/README.md)
+The [latest combined Linux audit](cloud/evidence/agua-worker-presize-audit-v3/README.md)
+passed 180 recursive targets and 7,664 project libraries. All four
+assumption categories were empty. The [compiler reports](cloud/evidence/agua-worker-presize-build-v2/coverage.json)
+cover 932 x64 names and 783 worker names in 338 files. With reader
+inputs, an address bound, mapped text and separation, the same
+choice stream reaches the first rom_names_to after 375,428–375,524
+steps for matching pins unless an earlier target intervenes. A
+separate trace reaches intern_nstr 240 numeric steps after the
+anonymous miss. Joining those paths and the remaining traversal
+is still open. At a reached successful cons_block_recs_push, the
+worker derives the source records and preserves the two table
+invariants if they held at entry. Other publishers, the initial
+tables and preservation to handoff still need proofs.
+
+The [HOL Light component review](cloud/evidence/hol-rows-1002-1128-v3/README.md)
 covers 1,469 of 1,758 mathematical sources. The contiguous prefix
-now reaches row 1128 and includes rows 603, 604, 606 and 612.
+reaches row 1128 and includes rows 603, 604, 606 and 612.
 There are 289 mathematical sources left in the catalogue.
-The [combined compiler run](cloud/evidence/agua-worker-pins-build-v3/README.md)
-passed all 6,688 modules. Its 15 closed reports cover 859 x64 and
-746 worker names. Under reader inputs, the high address bound and
-separated mapped checker text, the same choice stream reaches
-presize_tables after 375,322 steps for matching pins unless an
-earlier target intervenes. The worker proofs cover record allocation
-and bank insertion. Nonempty table sources, other publishers and
-preservation to handoff remain open.
-The worker and x64 additions await recursive checking.
 
 The [shutdown audit](cloud/evidence/main-stop-contention-kernel-v1/README.md)
 passed 28 recursive targets and 1,747 libraries. All four assumption

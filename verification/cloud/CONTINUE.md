@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Thirty further recursive checks passed. The closures overlap.
+Thirty-one further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -43,6 +43,7 @@ Thirty further recursive checks passed. The closures overlap.
 | [Worker parameters and x64 reader](evidence/agua-worker-reader-audit-v1/README.md) | 7,117 | 168 numeric ticks from the miss. Raw temporary reads, ABI and installation premises remain. |
 | [Worker slices and internal x64 calls](evidence/agua-worker-call-audit-v1/README.md) | 7,186 | 240 numeric ticks from the miss. Three read sites, entry conditions and all compiler exits remain. |
 | [Shutdown contention criterion](evidence/main-stop-contention-kernel-v1/README.md) | 1,747 | Modeled suffix under Valid and SetBegin. Fairness, complete installation and runtime correspondence remain open. |
+| [Stored rule publication and mapped presizing](evidence/agua-worker-presize-audit-v3/README.md) | 7,664 | Conditional worker table invariants and the original stream to the first ROM traversal. Other publishers, handoff and remaining execution are open. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -257,9 +258,8 @@ and x64 targets in the combined audit.
 The [shutdown kernel audit](evidence/main-stop-contention-kernel-v1/README.md)
 passed 28 targets, 1,747 libraries and 3,502 actual inputs.
 All four assumption categories were empty. Preserve the compiler
-origin and the recursive evidence. The worker and x64 additions
-await recursive checking. Their latest combined recursive result
-covers 112 targets and 7,186 libraries.
+origin and the recursive evidence. This result concerns the modeled
+shutdown schedule.
 
 The [combined audit plan](evidence/agua-worker-eq-audit-v1/README.md)
 selects all 7,634 receipts for 167 targets. Before using the superseded
@@ -268,7 +268,7 @@ worker rules v1–4 or store prefix v1–3 trees directly, restore their
 
 The [combined compiler run](evidence/agua-worker-pins-build-v3/README.md)
 passed all 6,688 modules and 59 targets, preserving the earlier
-worker and x64 targets. Use this origin for subsequent additions.
+worker and x64 targets.
 The 15 closed commands cover 1,605 names. The direct signed-address
 proof compiled in 2.106 seconds under the original policy after a
 300-second timeout. Use the same equality elimination on similar
@@ -286,9 +286,15 @@ targets. Prove Live and Published across the other publishers.
 The [180-target recursive request](evidence/agua-worker-presize-audit-v2/README.md)
 preserves the earlier 167 and 174 target selections. It stopped on
 the live memory reserve with 481 library starts. The [retry](evidence/agua-worker-presize-audit-v3/README.md)
-keeps the same graph and limits. Check its live or terminal state before
-launching any proof. The 7,664 modules require 15,336 inputs and
-independent kernel and progress checks.
+kept the same graph and limits and passed. All 7,664 libraries were
+checked exactly once. The 15,336 pinned inputs, original compiler
+receipts, progress snapshots and four empty assumption categories
+were verified. The [subset comparison](evidence/agua-worker-presize-audit-v3/subsets.json)
+matches all six earlier source selections. Keep the successful
+audit and its four compiler origins available. Use its verified
+objects for the next reader and worker compiles. This result leaves
+the first-miss alignment, other publishers, the rest of
+checker execution and the final correspondence obligations open.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
 for 115 historical Rocq logs and 33 historical archive parts.
