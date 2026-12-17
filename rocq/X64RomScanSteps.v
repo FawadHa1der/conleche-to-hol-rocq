@@ -69,6 +69,12 @@ Proof.
   exact (loop_jump b t n Q Image Next).
 Qed.
 
+Local Lemma class_slot d ch :
+  NameSlot d 12 (W 12) -> NameSlot (classTest d ch) 12 (W 12).
+Proof. exact (fun H => H). Qed.
+
+Local Opaque cmpAcc addAcc.
+
 Lemma one_char b d ch n Q :
   BlockImage scanBlock b (dmem d) -> CharReads d ch -> NameSlot d 12 (W 12) ->
   resume n Q (State (charNext d ch) (afterChar b d ch)) ->
@@ -80,8 +86,10 @@ Proof.
   eapply (block_step (savedClass d ch) (op_426 b) Image).
   cbn [interp]. rewrite readReg64. cbn [readOp All].
   eapply (fall (classTest d ch) (op_430 b) Image eq_refl).
-  exact (char_tail b (classTest d ch) n Q Image EndWord Next).
+  exact (char_tail b (classTest d ch) n Q Image (class_slot d ch EndWord) Next).
 Qed.
+
+Local Transparent cmpAcc addAcc.
 
 Definition afterE d := charNext d (B 69).
 Definition afterEq d := charNext (afterE d) (B 113).

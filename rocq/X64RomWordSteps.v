@@ -87,15 +87,24 @@ Proof.
   exact (tag_steps b (fun s => s = wordState b d) z Z Tag eq_refl).
 Qed.
 
+Local Lemma flagged_slot d i v f :
+  NameSlot d i v -> NameSlot (setFlags d f) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Opaque NameSlot pinWrite.
+
 Lemma saved_slot d i v :
   (i <= 14)%nat -> i <> 7%nat -> i <> 4%nat ->
   NameSlot d i v -> NameSlot (testedTag d) i v.
 Proof.
   intros Bound Not7 Not4 Slot.
-  apply (reader_slot_other (reloaded d) 4 i (W 2) v ltac:(lia) Bound ltac:(lia)).
-  apply (rax_slot (wordScratch d) i v).
-  exact (reader_slot_other d 7 i (W 2) v ltac:(lia) Bound ltac:(lia) Slot).
+  pose proof (reader_slot_other d 7 i (W 2) v ltac:(lia) Bound ltac:(lia) Slot) as S.
+  pose proof (reader_slot_other (reloaded d) 4 i (W 2) v ltac:(lia) Bound ltac:(lia)
+    (rax_slot (wordScratch d) i v S)) as L.
+  exact (flagged_slot (wordLocal d) i v tagFlags L).
 Qed.
+
+Local Transparent NameSlot pinWrite.
 
 Record WordResult b G input pins origin v : Prop := {
   wr_pc : pc v = romNameOffset b 279;
