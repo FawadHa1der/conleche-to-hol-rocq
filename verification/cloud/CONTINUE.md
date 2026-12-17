@@ -254,6 +254,9 @@ For the [32 later compact retries](evidence/rocq-staged-sources-v3/README.md),
 restore the selected staged sources before earlier object recovery or
 historical inspection. This includes the previous worker guard, Eq
 return and list runs used at launch by the retained diagnostics.
+For the [21 full-archive trials](evidence/rocq-staged-sources-v4/README.md),
+restore the selected staged sources before historical inspection or
+object recovery. The generation 4 plan retains direct compiler inputs.
 For live inspection of superseded object caches, check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
 for the nine affected stores and the [worker cache restore step](evidence/rocq-cold-cache-v2/README.md)

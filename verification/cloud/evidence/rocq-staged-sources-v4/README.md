@@ -103,3 +103,11 @@ or successor restoration.
 The [83 fixture and regression tests](../rocq-staged-sources-v3/tests.log) passed.
 The tests leave live files unchanged. Review the current inventory
 before applying any storage change.
+
+## Reviewed plan for generation 4
+
+Use `32eb9b37acf42abebfe38cb8936bb3201b3c49f41a79d6c0ad83e8e5c20489f8` for `p`.
+The [archive comparison](review.json) verified the [plan](plan.json)
+for 21 historical trials and 36,645 staged sources. Keep this
+digest for dry runs, application and recovery. The [initial disk
+record](space-before.log) precedes planning.
