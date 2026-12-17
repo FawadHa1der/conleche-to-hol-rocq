@@ -5,14 +5,14 @@ From Stdlib Require Import Lists.List Strings.String Arith.PeanoNat ZArith.ZArit
 From ConLeche Require Import X64Words X64 X64Memory X64CodeOverlay X64ExecutionBound
   X64NumericExecution X64InternalExit X64InternalImage X64CheckerInternal X64CheckerLoopCall
   X64CheckerCallBytes X64RomPairFrame X64RomPairRun X64ReservedRun X64ReservedTrace
-  X64FrontCallBytes X64FrontCallFrame X64FrontDecisionBytes X64FrontDecisionFrame
+  X64FrontCallBytes X64FrontCallFrame X64FrontDecisionBytes X64FrontDecisionFrame X64FrontRun
   X64RomNamesHead X64ReservedSlots X64RomEqFrame X64MemoryFrames
   AguaLPhysicalFrame AguaLProtectedMemory AguaL AguaLCompileContext AguaLFunctionAllocation
   AguaLWFCalleeEntry AguaLNoCallFunctionComplete AguaLPhysicalLayout AguaLPhysicalMemory
   AguaLPhysicalReturn AguaLStatementPost AguaLStatementContract AguaLInlineRun AguaLAbiLayout
   AguaCheckerTable AguaCheckerSourceProgram AguaCheckerInlinedProgram AguaCheckerInlineProgram
   AguaCheckerInlinedPart041.
-Import ListNotations X64Words X64 X64Memory X64CodeOverlay X64ExecutionBound
+Import ListNotations X64FrontRun X64Words X64 X64Memory X64CodeOverlay X64ExecutionBound
   X64NumericExecution X64InternalExit X64InternalImage X64CheckerInternal X64CheckerLoopCall
   X64CheckerCallBytes X64RomPairFrame X64RomPairRun X64ReservedRun X64ReservedTrace
   X64FrontCallBytes X64FrontCallFrame X64FrontDecisionBytes X64FrontDecisionFrame

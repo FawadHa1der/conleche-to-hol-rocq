@@ -126,9 +126,13 @@ Qed.
 Lemma intern_argument input pins initial :
   locals (internEntry input pins initial) 0 = X64.regs (X64.machine initial) X64.RDI.
 Proof.
-  change (locals (advanced AguaCheckerInlinedData0001
-    (start5 (pinsEntry input pins initial))) 0 = X64.regs (X64.machine initial) X64.RDI).
-  rewrite advanced_argument. reflexivity.
+  assert (Keep : forall rom m s,
+    locals (setLoc (State m (locals (pinsDone rom s))) 2 (W 0)) 0 = locals s 0).
+  { intros rom m s.
+    change (locals (advanced rom (start5 s)) 0 = locals s 0).
+    rewrite advanced_argument. reflexivity. }
+  exact (Keep AguaCheckerInlinedData0001 (AguaLCheckLoadedPresize.presized input pins)
+    (pinsEntry input pins initial)).
 Qed.
 
 End AguaLInstallSource.

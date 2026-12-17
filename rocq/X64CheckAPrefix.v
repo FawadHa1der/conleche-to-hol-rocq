@@ -79,11 +79,11 @@ Theorem measured_slots b d target base size ip pp sp input pins extra :
 Proof.
   intros Inputs Low High G. unfold ReaderInputs in Inputs.
   destruct Inputs as (Call & Size & Input & Pins & _ & Code & Mode & Guard & Stores & Placement &
-    Loaded & Apart & Image & Outside & Cap & Place & Body & BodyPlace & Pin & PinPlace &
+    Loaded & Apart & Image & Outside & CapBytes & Place & Body & BodyPlace & Pin & PinPlace &
     Equal & Total & TotalPlace & _).
   assert (Fits : PinFits b) by (unfold PinFits; lia).
   pose proof (checker_driver_through_pins b d target base size ip pp sp input pins Call Size
-    Input Pins Fits Code Mode Guard Stores Placement Loaded Apart Image Outside Cap Place
+    Input Pins Fits Code Mode Guard Stores Placement Loaded Apart Image Outside CapBytes Place
     Body BodyPlace Pin PinPlace) as Run.
   assert (Long : (Z.of_nat (List.length pins) <? 21375) = false).
   { rewrite Equal, List.length_app. pose proof pin_rom_size. apply Z.ltb_ge. lia. }

@@ -10,7 +10,7 @@ From ConLeche Require Import X64Words X64 X64CodeOverlay X64ExecutionBound
   X64RomPublishGuard X64RomPublishResult X64RomPublishReturn
   X64DriverRomLs X64ReservedTrace AguaL AguaLCompileContext AguaLFunctionAllocation
   AguaLPhysicalLayout AguaLPhysicalMemory AguaLStatementPost AguaLReservedTail
-  AguaCheckerTable AguaCheckerInlinedProgram AguaCheckerInlinedPart025.
+  AguaCheckerTable AguaCheckerInlinedProgram AguaCheckerInlinedPart025 AguaCheckerInlinedPart026.
 Import ListNotations X64Words X64 X64CodeOverlay X64ExecutionBound
   X64NumericExecution X64MainMoves X64AbiMemRelHidden X64InternalImage
   X64RomNamesHead X64RomPairFrame X64RomPairRun X64RomLsBytes X64RomLsRun X64RomLsRestore

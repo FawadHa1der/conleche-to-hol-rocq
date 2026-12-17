@@ -38,8 +38,9 @@ Proof.
     Old _).
   intros q _ Above.
   pose proof (names_distance _ _ _ _ Names) as Space.
-  exact (eq_trans (reader_keep _ _ _ _ _ _ _ _ _ Reader q (or_intror ltac:(lia)))
-    (Kept q ltac:(lia))).
+  transitivity (dmem (machine initial) q).
+  - apply (reader_keep _ _ _ _ _ _ _ _ _ Reader). right. lia.
+  - apply Kept. lia.
 Qed.
 
 Definition OuterAtMiss b G input pins y :=
