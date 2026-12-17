@@ -20,3 +20,20 @@ events. The production prefix still ends at row 110. No mathematical
 registration follows from these tests.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Observed failure
+
+The [failure review](review_failed.py) verified the [23 command
+receipts and 3,246 inputs](diagnosis.json) against this replay.
+All 56 sources loaded. The observer emitted 320 exports and 42
+declarations including the free-site case. It stopped at declaration
+43, SOURCE_BULK_RESIDUAL_HEAD. The argument to the singleton list
+and the result of the option have independent element types. The
+observer has to account for both when comparing a fresh quotation.
+
+The [driver](verify-driver.log) exited 1. The last command exited 2
+after 625.628 seconds. The [archive](build.tar.gz.sha256) preserves
+the raw log. No final registry was produced. The successful-run
+review was not applicable. The checked prefix still ends at row 110.
+
+`proof_acceptance=false`, `full_port_complete=false`.

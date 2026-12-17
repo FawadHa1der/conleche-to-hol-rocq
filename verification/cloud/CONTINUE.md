@@ -349,8 +349,12 @@ CONJ_TAC with two parentheses made all three focused targets pass.
 The [longer diagnostic](evidence/hol-choice-through-reduce-v1/README.md)
 passed all 58 slots in rows 153–166. The [integrated run](evidence/hol-rows-111-166-v6/README.md)
 loaded all 56 sources but failed in the observer at declaration 17,
-SOURCE_CACHED_LIFT_FUELED. Check the free site parameter against the
-original definition before replaying. Registration remains at row 110.
+SOURCE_CACHED_LIFT_FUELED. The [focused declaration check](evidence/hol-open-site-focus-v1/README.md)
+passed the open-site comparison in both directions. The [integrated
+replay](evidence/hol-rows-111-166-v7/README.md) then loaded all sources,
+emitted 320 exports and 42 declarations and stopped at declaration 43,
+SOURCE_BULK_RESIDUAL_HEAD. Its fresh quotation has two independent
+type variables. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
