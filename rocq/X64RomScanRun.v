@@ -19,12 +19,20 @@ Unset Implicit Arguments.
 Module X64RomScanRun.
 Local Opaque resume X64.store load checkerTable nanonPushed AguaCheckerInlinedData0001.
 
+Local Lemma scanned_slot d i v :
+  NameSlot d i v -> NameSlot (afterEq d) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Lemma result_slot d i v :
+  NameSlot (scanSpill d) i v -> NameSlot (scanCheck d) i v.
+Proof. exact (fun H => H). Qed.
+
 Lemma scan_keep {d i v} :
   NameSlot d i v -> (i <= 14)%nat -> i <> 9%nat ->
   NameSlot (scanSpill (afterEq d)) i v.
 Proof.
   intros Before Bound Diff. exact (reader_slot_other (afterEq d) 9 i (W 12) v
-    ltac:(lia) Bound ltac:(lia) Before).
+    ltac:(lia) Bound ltac:(lia) (scanned_slot d i v Before)).
 Qed.
 
 Record ScanResult b G input pins origin v : Prop := {
@@ -86,13 +94,13 @@ Proof.
   - reflexivity.
   - exact (live_parent Final).
   - exact (live_image Final).
-  - exact (scan_keep (sr_handle _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia)).
-  - exact (scan_keep (sr_cursor _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia)).
-  - exact (scan_keep (sr_word _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia)).
-  - exact (scan_keep (sr_start _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia)).
-  - exact (scan_keep (sr_size _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia)).
-  - exact Value.
-  - exact Limit.
+  - exact (result_slot z _ _ (scan_keep (sr_handle _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia))).
+  - exact (result_slot z _ _ (scan_keep (sr_cursor _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia))).
+  - exact (result_slot z _ _ (scan_keep (sr_word _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia))).
+  - exact (result_slot z _ _ (scan_keep (sr_start _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia))).
+  - exact (result_slot z _ _ (scan_keep (sr_size _ _ _ _ _ _ Result) ltac:(lia) ltac:(lia))).
+  - exact (result_slot z _ _ Value).
+  - exact (result_slot z _ _ Limit).
   - reflexivity.
   - exact (sr_next _ _ _ _ _ _ Result).
   - exact Base.

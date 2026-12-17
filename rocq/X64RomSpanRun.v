@@ -33,14 +33,36 @@ Proof.
   rewrite Size, Match, List.length_app, Nat2Z.inj_add, AguaLCheckLoadedPins.pin_rom_size. lia.
 Qed.
 
+Local Lemma advance_slot_kept d i v :
+  NameSlot d i v -> NameSlot (advance d) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Lemma get_slot_kept d i v :
+  NameSlot (putStart d) i v -> NameSlot (getSize d) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Lemma end_slot_kept d limit i v :
+  NameSlot d i v -> NameSlot (checkedEnd d limit) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Lemma entry_slot_kept d limit base i v :
+  NameSlot d i v -> NameSlot (scanEntry d limit base) i v.
+Proof. exact (fun H => H). Qed.
+
+Local Opaque NameSlot pinWrite.
+
 Lemma kept_local d limit i v :
   (i < 6)%nat -> NameSlot d i v -> NameSlot (putEnd (putSize d) limit) i v.
 Proof.
   intros I Slot.
-  apply (reader_slot_other (checkedEnd (putSize d) limit) 12 i (W 12) v ltac:(lia) ltac:(lia) ltac:(lia)).
-  apply (reader_slot_other (getSize d) 7 i (W 2) v ltac:(lia) ltac:(lia) ltac:(lia)).
-  exact (reader_slot_other (advance d) 6 i (W 10) v ltac:(lia) ltac:(lia) ltac:(lia) Slot).
+  pose proof (reader_slot_other (advance d) 6 i (W 10) v ltac:(lia) ltac:(lia) ltac:(lia) (advance_slot_kept d i v Slot)) as Start.
+  pose proof (reader_slot_other (getSize d) 7 i (W 2) v ltac:(lia) ltac:(lia) ltac:(lia)
+    (get_slot_kept d i v Start)) as Size.
+  exact (reader_slot_other (checkedEnd (putSize d) limit) 12 i (W 12) v
+    ltac:(lia) ltac:(lia) ltac:(lia) (end_slot_kept (putSize d) limit i v Size)).
 Qed.
+
+Local Transparent NameSlot pinWrite.
 
 Record SpanResult b G input pins origin v : Prop := {
   sr_pc : pc v = romNameOffset b 412;
@@ -87,21 +109,21 @@ Proof.
   destruct (live_store 6 (W 10) Write A ltac:(lia)) as [Own6 [X Start]].
   assert (Size : NameSlot x 4 (W 2)).
   { exact (reader_slot_other (advance d) 6 4 (W 10) (W 2) ltac:(lia) ltac:(lia) ltac:(lia)
-      (wr_local _ _ _ _ _ _ Result)). }
+      (advance_slot_kept d 4 (W 2) (wr_local _ _ _ _ _ _ Result))). }
   pose proof (live_same (getSize d) X ltac:(constructor; reflexivity)) as B.
   destruct (live_store 7 (W 2) Write B ltac:(lia)) as [Own7 [Y Count]].
   assert (Beg : NameSlot y 6 (W 10)).
-  { exact (reader_slot_other (getSize d) 7 6 (W 2) (W 10) ltac:(lia) ltac:(lia) ltac:(lia) Start). }
+  { exact (reader_slot_other (getSize d) 7 6 (W 2) (W 10) ltac:(lia) ltac:(lia) ltac:(lia) (get_slot_kept d _ _ Start)). }
   destruct (pin_limit Layout Table Match (live_parent Y)) as [Length Room].
   assert (Fit : 12 <= U limit) by (unfold limit; lia).
   pose proof (live_same (checkedEnd y limit) Y ltac:(constructor; reflexivity)) as C.
   destruct (live_store 12 (W 12) Write C ltac:(lia)) as [Own12 [Z EndWord]].
   assert (Low : NameSlot z 6 (W 10)).
   { exact (reader_slot_other (checkedEnd y limit) 12 6 (W 12) (W 10)
-      ltac:(lia) ltac:(lia) ltac:(lia) Beg). }
+      ltac:(lia) ltac:(lia) ltac:(lia) (end_slot_kept y limit _ _ Beg)). }
   assert (Width : NameSlot z 7 (W 2)).
   { exact (reader_slot_other (checkedEnd y limit) 12 7 (W 12) (W 2)
-      ltac:(lia) ltac:(lia) ltac:(lia) Count). }
+      ltac:(lia) ltac:(lia) ltac:(lia) (end_slot_kept y limit _ _ Count)). }
   destruct (pin_limit Layout Table Match (live_parent Z)) as [Read _].
   pose proof (reader_base_address G (nanonPushed input pins) z Table
     (pf_memory _ _ _ _ _ _ (live_parent Z)) (pf_table _ _ _ _ _ _ (live_parent Z))) as Base.
@@ -121,12 +143,12 @@ Proof.
   - reflexivity.
   - exact (live_parent Done).
   - exact (live_image Done).
-  - exact (kept_local d limit 2 (W 0) ltac:(lia) (wr_handle _ _ _ _ _ _ Result)).
-  - exact (kept_local d limit 3 (W 2) ltac:(lia) (wr_cursor _ _ _ _ _ _ Result)).
-  - exact (kept_local d limit 4 (W 2) ltac:(lia) (wr_local _ _ _ _ _ _ Result)).
-  - exact Low.
-  - exact Width.
-  - exact EndWord.
+  - exact (entry_slot_kept z limit (pinBase G) _ _ (kept_local d limit 2 (W 0) ltac:(lia) (wr_handle _ _ _ _ _ _ Result))).
+  - exact (entry_slot_kept z limit (pinBase G) _ _ (kept_local d limit 3 (W 2) ltac:(lia) (wr_cursor _ _ _ _ _ _ Result))).
+  - exact (entry_slot_kept z limit (pinBase G) _ _ (kept_local d limit 4 (W 2) ltac:(lia) (wr_local _ _ _ _ _ _ Result))).
+  - exact (entry_slot_kept z limit (pinBase G) _ _ Low).
+  - exact (entry_slot_kept z limit (pinBase G) _ _ Width).
+  - exact (entry_slot_kept z limit (pinBase G) _ _ EndWord).
   - reflexivity.
   - exact (wr_next _ _ _ _ _ _ Result).
   - reflexivity.
