@@ -70,3 +70,12 @@ publication records. It found [78,025 matches](review.log) over
 ```sh
 digest=98cdc6ab22a076fdd892b69ebf5d1aec59ba8da50dd239f4500730b0dcc965c5
 ```
+
+## Applied on the Cloud instance
+
+The [dry run](before.json) and [actual changes](retired.json) agreed
+on all 27 directories and 78,025 copies. The [second scan](checked.json)
+found zero pending changes. Available filesystem space increased by
+1,254,027,264 bytes between the [initial](space-before.log) and
+[checked](space-checked.log) samples. The full restoration procedure
+above is required before an original staged-source inspection.

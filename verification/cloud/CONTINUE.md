@@ -220,7 +220,11 @@ For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged
 sources first. This also applies before reviewing the original coqdep
 paths or selecting those directories as compiler origins. The shared
-storage operation recovered 2.39 GB of filesystem space.
+storage operation recovered 2.39 GB of filesystem space. A [second
+index](evidence/rocq-staged-sources-v2/README.md) covers staged
+sources from 27 earlier failed startup and branch trials. Restore
+those sources before recovering a whole object batch or rechecking
+a historical build. The second index freed another 1.25 GB.
 For live inspection of superseded object caches, check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
 for the nine affected stores and the [worker cache restore step](evidence/rocq-cold-cache-v2/README.md)
