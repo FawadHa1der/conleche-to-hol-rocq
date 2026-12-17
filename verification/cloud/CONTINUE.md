@@ -1,6 +1,6 @@
 # Continue the full port in Codex Cloud
 
-## Current direction — 2026-12-16
+## Current direction — 2026-12-17
 
 **The full port remains incomplete.** The independent Linux rebuild passed
 all 694 fresh compiles and recursive Rocq checking of the eight targets and
@@ -147,14 +147,31 @@ workers also write array 145. The [second trial](evidence/agua-worker-joint-para
 introduced a live prefix and checked 58 more bytes of the reader.
 The [third trial](evidence/agua-worker-joint-params-v3/README.md) passed
 the revised array check. The [fourth](evidence/agua-worker-joint-params-v4/README.md)
-compiled all six stack modules and verified 3,983 compiles. Two worker
-errors, a timed-out reader comparison and 26 blocked modules remain.
-These drafts are outside the 94-target audit.
+compiled all six stack modules and verified 3,983 compiles.
 
-Restore working copies when reviewing historical builds. See the
-[refused audit](evidence/agua-effects-working-copies-v1/README.md),
-[worker retries](evidence/agua-worker-copies-v1/README.md) and
-[HOL replay](evidence/hol-log-storage-v2/README.md).
+The [joint parameter proof](evidence/agua-worker-joint-params-v7/README.md)
+compiled with its input hypotheses. The [focused reader](evidence/x64-rom-reader-v4/README.md)
+checked all 765 compiles through both character reads. For the matching
+execution, scan_trace reaches rom_name + 470 at tick 168 from the miss.
+The [integration](evidence/agua-worker-reader-joined-v1/README.md)
+revalidated all 4,012 compiles and both dependency passes across 21
+targets, with no failed or blocked modules. Use that build as a live
+compiler origin. The 94-target recursive audit still ends at tick 98.
+The newer scan and joint parameter proofs await recursive checking,
+and the worker initial invariants and reader installation conditions
+remain explicit premises.
+
+For live inspection of superseded working directories, first check
+[the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
+for the nine affected stores. See the refused [Agua](evidence/agua-effects-working-copies-v1/README.md)
+and [Main](evidence/main-stop-acquired-copies-v1/README.md) requests,
+worker retries [1–3](evidence/agua-worker-copies-v1/README.md),
+[4–9](evidence/agua-worker-copies-v2/README.md) and
+[10–12 and focused reader retries](evidence/agua-worker-copies-v3/README.md),
+and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
+[row 153](evidence/hol-log-storage-v3/README.md) failure logs.
+These storage changes leave the archived evidence and the current
+compiler builds intact.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).
@@ -318,7 +335,10 @@ recorded the exit across a disconnect, and the independent review
 verified 23 receipts and 3,245 inputs. The [next replay](evidence/hol-rows-111-166-v5/README.md)
 supplies both arguments in three applications of the shared simulation
 theorem in rows 145–146. It loaded through row 152 and stopped at
-`Source_choice_values` in row 153. Registration remains at row 110.
+`Source_choice_values` in row 153. The [choice diagnostic](evidence/hol-choice-focus-v1/README.md)
+reproduced four goals for two branches. Grouping the proof after
+CONJ_TAC with two parentheses made all three focused targets pass.
+Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
