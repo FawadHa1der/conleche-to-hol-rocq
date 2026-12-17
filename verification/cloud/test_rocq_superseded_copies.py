@@ -139,6 +139,22 @@ class Superseded(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.select(self.a, tree, self.audit_inputs)
 
+    def test_batch_isolation(self):
+        with self.assertRaises(ValueError):
+            c.execute('retire', self.sha, True, self.a, batch='copy')
+        with self.assertRaises(ValueError):
+            c.execute('plan', batch='other')
+        with patch.object(c, 'COPY_PINS', {self.a:'overlap'}), self.assertRaises(ValueError):
+            c.execute('plan', batch='copy')
+        with patch.multiple(c, COPY_PINS=c.PINS, PINS={'older':'pin'}):
+            self.assertEqual(c.execute('plan', batch='copy'), self.plan)
+            with patch.object(c, 'committed', return_value=self.raw) as read, self.assertRaises(ValueError):
+                c.execute('retire', self.sha, True)
+            read.assert_called_with(c.INDEX, self.sha)
+            with patch.object(c, 'INDEX', c.COPY_INDEX):
+                self.assertEqual(c.execute('retire', self.sha, True, batch='copy')['changes'][self.a], 1)
+                self.assertEqual(c.execute('restore', self.sha, True, batch='copy')['changes'][self.b], 1)
+
     def test_active_proof_lock(self):
         with c.DEFAULT_LOCK.open('rb') as f:
             fcntl.flock(f, fcntl.LOCK_EX)

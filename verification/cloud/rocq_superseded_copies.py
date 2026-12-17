@@ -53,6 +53,19 @@ PINS = {
 }
 
 
+# Once the worker and reader advanced, these six compiler selections were
+# superseded. Keep both latest origins live and the older recovery index stable.
+COPY_INDEX = EVIDENCE / 'rocq-superseded-copies-v2/index.json'
+COPY_PINS = {
+    'agua-worker-copy-loop-v3': '498e3c590e0c0b56e3799b87046bc7abb3eb0fdcdb4a1f4c42d0b13671e5c998',
+    'agua-worker-reader-joined-v1': '258d579b4fa90254d9fbf71b2bead8bdcc55bad094fb1c272f7537a0ec35da8e',
+    'x64-rom-copy-loop-v4': '25695ebf7bb79698056b74ecb091b5ffff951b248b6a8108e5b5535eb0961bba',
+    'x64-rom-copy-loop-v8': 'd8ad49e101b37ccad7f3af722580f3c945d66ef0a6dabc2454db8f3b8b9b9a6a',
+    'x64-rom-copy-prep-v3': '43e205c052281a42c408c6965fc66baded4ad2555d41d796ee3df8bb3b731a42',
+    'x64-rom-reader-v4': '6b80d55b0bf29ad56b4f1463538281b72adb5fe7aae16983a8a3e227f15a9af7',
+}
+
+
 def recovery_source(fd):
     """Read the pinned, completed audit's exact source and object input set."""
     published = {k: committed(EVIDENCE / AUDIT / k, v) for k, v in AUDIT_PINS.items()}
@@ -87,7 +100,7 @@ def recovery_source(fd):
 def select(name, tree, audited):
     """Select only redundant successful reuses. Protect every command's inputs and outputs."""
     result = parse(tree['result.json'].data)
-    need(name in PINS and result['status'] == 'compiled_diagnostic_not_kernel_checked'
+    need((name in PINS or name in COPY_PINS) and result['status'] == 'compiled_diagnostic_not_kernel_checked'
          and result['compile_only'] is True and result['recursive_kernel_checked'] is False
          and not result['failed_modules'] and not result['blocked_modules'], 'not a selected diagnostic')
     build = BASE / name
@@ -127,8 +140,8 @@ def compare(fd, anchor, leaf, key, saved=None):
     return payload, row, sig
 
 
-def prepare(name, fd, base, anchor, audited, action, saved):
-    root, tree = retry.decode(base, retry.V4, committed(EVIDENCE / name / 'build.retry.xz', PINS[name]))
+def prepare(name, fd, base, anchor, audited, action, saved, pins):
+    root, tree = retry.decode(base, retry.V4, committed(EVIDENCE / name / 'build.retry.xz', pins[name]))
     need(root == name, 'wrong build')
     actual, objects = retry.scan_fd(fd, objects=True)
     matches(tree, actual, action)
@@ -170,9 +183,11 @@ def change(name, fd, staging, anchor, rows, pending, stamp, retiring):
             os.fsync(staging)
 
 
-def execute(action, checksum=None, apply=False, only=None):
+def execute(action, checksum=None, apply=False, only=None, batch='initial'):
+    need(batch in ('initial', 'copy') and PINS.keys().isdisjoint(COPY_PINS), 'bad batch')
+    pins, location = (PINS, INDEX) if batch == 'initial' else (COPY_PINS, COPY_INDEX)
     need(action in ('plan', 'retire', 'restore') and (action != 'plan' or not (checksum or apply or only))
-         and (only is None or only in PINS), 'bad action or build')
+         and (only is None or only in pins), 'bad action or build')
     with ExitStack() as stack:
         lock_dir = stack.enter_context(directory(DEFAULT_LOCK.parent))
         lock = stack.enter_context(os.fdopen(os.open(DEFAULT_LOCK.name, retry.READ, dir_fd=lock_dir), 'rb'))
@@ -185,11 +200,11 @@ def execute(action, checksum=None, apply=False, only=None):
         _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
         saved = None
         if action != 'plan':
-            record = parse(committed(INDEX, checksum))
+            record = parse(committed(location, checksum))
             saved = record['copies']
-            need(set(saved) == PINS.keys(), 'wrong index roster')
+            need(set(saved) == pins.keys(), 'wrong index roster')
         copies = {} if saved is None else dict(saved)
-        names = (only,) if only else tuple(PINS)
+        names = (only,) if only else tuple(pins)
         targets = {n: stack.enter_context(directory(BASE / n)) for n in names}
         staging = stack.enter_context(directory(BASE / 'recovery'))
         folders = [anchor, staging, *targets.values()]
@@ -199,9 +214,9 @@ def execute(action, checksum=None, apply=False, only=None):
         work = {}
         for name, fd in targets.items():
             copies[name], pending, stamp = prepare(name, fd, base, anchor, audited, action,
-                                                   None if saved is None else saved[name])
+                                                   None if saved is None else saved[name], pins)
             work[name] = pending, stamp
-        index = dict(schema=1, audit=AUDIT, bindings=AUDIT_PINS, archives=PINS, base=retry.V4,
+        index = dict(schema=1, audit=AUDIT, bindings=AUDIT_PINS, archives=pins, base=retry.V4,
                      copies=copies, **FLAGS)
         if action == 'plan':
             return index
@@ -209,7 +224,7 @@ def execute(action, checksum=None, apply=False, only=None):
         if apply:
             for name, (pending, stamp) in work.items():
                 change(name, targets[name], staging, anchor, copies[name], pending, stamp, action == 'retire')
-                _, remain, _ = prepare(name, targets[name], base, anchor, audited, action, copies[name])
+                _, remain, _ = prepare(name, targets[name], base, anchor, audited, action, copies[name], pins)
                 need(not remain, 'incomplete update: ' + name)
         return dict(action=action, applied=apply, sha256=checksum, audit=AUDIT,
                     changes={n: len(rows) for n, (rows, _) in work.items()},
@@ -220,7 +235,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
     parser.add_argument('--sha256')
-    parser.add_argument('--only', choices=sorted(PINS))
+    parser.add_argument('--batch', choices=('initial', 'copy'), default='initial')
+    parser.add_argument('--only', choices=sorted(PINS.keys() | COPY_PINS.keys()))
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
-    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only)) + b'\n')
+    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only, args.batch)) + b'\n')
