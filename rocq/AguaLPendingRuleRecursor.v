@@ -246,7 +246,7 @@ Proof.
   destruct (reserve k (hd (W 0) base) _ _ _ _ _ _ (proj1 KeptRecord) EndRecord Block)
     as [Lower Rest].
   unfold Prepared. split;[exact KeptAll|]. split;[exact (proj1 Space)|].
-  split;[lia|exact Rest].
+  split;[rewrite <- EndRecord; exact Lower|exact Rest].
 Qed.
 
 Section Loaded.

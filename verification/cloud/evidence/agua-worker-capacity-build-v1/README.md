@@ -52,3 +52,15 @@ and use the pinned Python with `-B "$d/test_reports.py" --previous -v`.
 The two new groups await compilation. After verifying a successful
 compiler origin, use `-B "$d/reports.py" --finish BUILD` from the same
 repository root to verify all 12 against the actual selected artifacts.
+
+## Compiler outcome
+
+The [monitor](verify-driver.log) recorded exit 1. The [archive](verify.json)
+matched the original tree and the [origin review](check-origins.log)
+verified 6,680 successful compiles, including all seven new x64 files.
+The sole failure was line 249 of AguaLPendingRuleRecursor.v. The
+arithmetic tactic in prepare did not establish the bound. No module
+was blocked. The original bytes are also available in the [next
+selection](../agua-worker-pins-build-v2/initial/AguaLPendingRuleRecursor.v.txt).
+Only compiler results with verified individual receipts can be reused.
+The complete 12-group report and recursive audit remain open here.

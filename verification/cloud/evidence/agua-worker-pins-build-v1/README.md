@@ -46,3 +46,15 @@ unchanged entry premises. The success counts only apply under the
 existing input and cut conditions. The short and mismatch cases
 are local results. Reproduce with `python3 -B verification/cloud/evidence/agua-worker-pins-build-v1/source_check.py`
 from the repository root. This gives no execution or kernel credit.
+
+## Reviewing the combined reports
+
+From the project root use the pinned Python with `-B` on
+[test_pin_reports.py](test_pin_reports.py) and
+[pin_reports.py](pin_reports.py) with `--preview`. The [negative
+controls](report-tests.log) reject reassigned, duplicate, reordered
+and changed names or manifests. After successful compilation and
+origin verification, pass `--finish BUILD` to pin_reports.py. It
+checks all 12 earlier commands against their original manifests
+and checks the three additional report commands, including source
+ranges and closed answers. Count 15 groups only after all pass.
