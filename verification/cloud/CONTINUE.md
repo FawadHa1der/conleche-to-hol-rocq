@@ -313,8 +313,16 @@ or direct use of v1 or v2, [restore the duplicate
 objects](evidence/agua-worker-first-miss-copies-v1/README.md) from
 the retained 180-target audit.
 
-This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
-for 115 historical Rocq logs and 33 historical archive parts.
+The [six x64 roots](evidence/x64-reply-trace-v4/README.md) compiled with
+all 406 queried names closed, including the mapped checker return and
+the conditional unique endpoint when the target was initially absent.
+The [full retry](evidence/agua-worker-first-miss-build-v5/README.md)
+reused 6,788 compiles but failed in write_record. See the
+[isolated repair](evidence/agua-rule-rom-ci-focus-v1/README.md).
+
+This instance uses a [sparse checkout](evidence/historical-checkout-v3/README.md)
+for 550 historic archives beyond the [earlier layer](evidence/historical-checkout-v2/README.md)
+of 115 historical Rocq logs and 33 historical archive parts.
 The working tree and Git hashes matched for every file. Use the linked
 restore instructions before an affected historical review, native
 archive extraction or full checkout audit. The local setting does
