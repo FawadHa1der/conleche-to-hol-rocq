@@ -189,6 +189,10 @@ Keep all five listed compiler origins live. The next reader step is
 to instantiate the numeric call for intern_nstr at the current state,
 including the exact loaded image, argument, heap, stack and fuel
 conditions. The compiler theorem still allows exhaustion.
+The [next worker and interner drafts](evidence/agua-worker-rule-nstr-selection-v1/README.md)
+are outside this request. Their joint source selection adds twelve
+modules. Check the original audit's result before using it as a
+compiler origin. The drafts have no compile or kernel credit.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
