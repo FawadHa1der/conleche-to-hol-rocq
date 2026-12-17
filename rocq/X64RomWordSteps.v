@@ -132,6 +132,14 @@ Proof.
   exact (eq_trans Z X).
 Qed.
 
+Local Lemma flagged_image b d f :
+  WordImage b (dmem d) -> WordImage b (dmem (setFlags d f)).
+Proof. exact (fun H => H). Qed.
+
+Local Lemma loaded_slot d limit base i v :
+  NameSlot d i v -> NameSlot (loadedWord d limit base) i v.
+Proof. exact (fun H => H). Qed.
+
 Local Lemma reloaded_image b G x z :
   WordOffStack b G -> WordImage b (dmem x) ->
   (forall q, ~ InStack G (Z.to_nat (U q)) ->
@@ -184,10 +192,13 @@ Proof.
   - constructor.
     + reflexivity.
     + exact (parent_flags b G input pins origin z (subFlags (W 1) (W 1) (sub (W 1) (W 1))) Z).
-    + exact Code32.
-    + exact (saved_slot a 2 (W 0) ltac:(lia) ltac:(lia) ltac:(lia) (pr_handle _ _ _ _ _ _ Result)).
-    + exact (saved_slot a 3 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_cursor _ _ _ _ _ _ Result)).
-    + exact (saved_slot a 6 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_index _ _ _ _ _ _ Result)).
+    + exact (flagged_image b z tagFlags Code32).
+    + exact (saved_slot a 2 (W 0) ltac:(lia) ltac:(lia) ltac:(lia) (loaded_slot d limit (pinBase G) 2 (W 0)
+        (pr_handle _ _ _ _ _ _ Result))).
+    + exact (saved_slot a 3 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (loaded_slot d limit (pinBase G) 3 (W 2)
+        (pr_cursor _ _ _ _ _ _ Result))).
+    + exact (saved_slot a 6 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (loaded_slot d limit (pinBase G) 6 (W 2)
+        (pr_index _ _ _ _ _ _ Result))).
     + exact (flagged_slot z 7 (W 2) tagFlags (reader_slot_other r 4 7 (W 2) (W 2)
         ltac:(lia) ltac:(lia) ltac:(lia) (rax_slot x 7 (W 2) Scratch))).
     + exact (flagged_slot z 4 (W 2) tagFlags (name_slot_store r 4 (W 2))).
