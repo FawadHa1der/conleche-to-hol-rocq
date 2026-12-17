@@ -1,0 +1,34 @@
+coqdep Joint/UniverseBridge.v command_passed_not_proof_accepted 20261217T212214-2afc0e2aebda42e2a1da8e589cb8a150
+coqc LeanPort/Syntax.v command_passed_not_proof_accepted 20261217T212215-92da59591e1b434080ed20c6ba1ecb3d
+coqc LeanPort/Universes.v command_passed_not_proof_accepted 20261217T212216-5c231926e39145daa02675584ba6efbf
+coqc LeanPort/UniverseSoundness.v command_passed_not_proof_accepted 20261217T212217-a75ca436e04b4b5b91409a434fda8ad6
+coqc LeanPort/EagerPolicy.v command_passed_not_proof_accepted 20261217T212218-d8c3300e026c47ddbff2bded2214c813
+coqc LeanPort/NatProbeDispatch.v command_passed_not_proof_accepted 20261217T212219-33d6404726bd483bab4c187e28f8dee6
+coqc LeanPort/WhnfPolicy.v command_passed_not_proof_accepted 20261217T212219-23ea1b73fb5b45d880f12bff7554998c
+coqc LeanPort/Checker.v command_passed_not_proof_accepted 20261217T212220-f8d1776f234f4216aa5188010c9f72f5
+coqc LeanPort/SemanticModel.v command_passed_not_proof_accepted 20261217T212221-4660dae1e38041d2adda4ed496edbd65
+coqc LeanPort/DeclarativeTyping.v command_passed_not_proof_accepted 20261217T212224-27e0e404856045acb7e5c4f86300ab52
+coqc LeanPort/LevelSat.v command_passed_not_proof_accepted 20261217T212226-112b1ccd64f24ef8bcf10efb04917065
+coqc ConLeche/SetTheory.v command_passed_not_proof_accepted 20261217T212227-6ea08641ee204d1dba4beba8bf42b26f
+coqc ConLeche/Syntax.v command_passed_not_proof_accepted 20261217T212228-660c71c55cef48009f9c18dfa3c79781
+coqc ConLeche/LevelCompare.v command_passed_not_proof_accepted 20261217T212228-905f1a039d26452485bbae4190edda70
+coqc Joint/UniverseBridge.v command_failed 20261217T212229-dbb5b4e37917403eb85baf6d65d9e509
+File "./Joint/UniverseBridge.v", line 79, characters 45-56:
+Error:
+In environment
+rho : Name -> nat
+n, n0 : nat
+bound : S n0 <= n
+The term "rho (key 0)" has type "nat" while it is expected to have type
+ "?n < length ?l".
+
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/lean4lean/check.py", line 139, in <module>
+    main()
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/lean4lean/check.py", line 116, in main
+    log = run("coqc", ["-q"] + flags + [name], [(build / name).with_suffix(".vo")], 300, 4)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/lean4lean/check.py", line 101, in run
+    raise RuntimeError(receipt["failure"])
+RuntimeError: RuntimeError: nonzero command exit
