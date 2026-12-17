@@ -239,6 +239,40 @@ class WalkField(unittest.TestCase):
         self.assertIn(b'EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[]);', tactic)
         self.assertEqual(before, self.files[unit.lower() + '.ml'])
 
+    def test_choice_trial_receipts(self):
+        archive_path = EVIDENCE / 'hol-choice-focus-v1' / 'trials.tar.gz'
+        self.assertEqual(digest(archive_path.read_bytes()),
+                         'a1bedefb10455233bc17f08d9b3fb48e7b1d18b8afe08b080a48d1913566bf17')
+        with tarfile.open(archive_path, 'r:gz') as archive:
+            for trial, repaired in [('choiceA', True), ('choiceB', False)]:
+                with self.subTest(trial=trial):
+                    result = json.load(archive.extractfile(trial + '/focus-result.json'))
+                    self.assertIs(result['repair'], repaired)
+                    self.assertIs(result['eligible_for_registration'], False)
+                    self.assertIs(result['proof_acceptance'], False)
+                    self.assertIs(result['full_port_complete'], False)
+                    self.assertEqual([c['label'] for c in result['commands']], ['compile_link', 'focus'])
+                    for command in result['commands']:
+                        path = trial + '/evidence/' + Path(command['attempt']).name + '/'
+                        raw = archive.extractfile(path + 'receipt.json').read()
+                        self.assertEqual(digest(raw), command['receipt_sha256'])
+                        receipt = json.loads(raw)
+                        self.assertEqual(receipt['status'], 'command_passed_not_proof_accepted')
+                        log = archive.extractfile(path + 'command.log').read()
+                        self.assertEqual(digest(log), receipt['evidence_files']['command.log'])
+                    lines = log.splitlines()
+                    self.assertEqual(lines.count(b'CHOICE_DONE'), 1)
+                    self.assertEqual(lines.count(b'CHOICE_THENL goals=4 branches=2'), 0 if repaired else 1)
+                    self.assertEqual(lines.count(b'CHOICE_THENL goals=2 branches=2'), 7 if repaired else 3)
+                    states = ['ok'] * 3 if repaired else ['ok', 'failed', 'blocked']
+                    self.assertEqual(result['observations']['states'],
+                                     {f'153.{i}': s for i, s in enumerate(states, 1)})
+                    self.assertEqual([line for line in lines if line.startswith(b'CHOICE_CHECK ')],
+                                     [f'CHOICE_CHECK 153.{i}'.encode() for i, s in enumerate(states, 1)
+                                      if s == 'ok'])
+                    self.assertEqual([line for line in lines if line.startswith(b'TAIL_FAIL ')],
+                                     [] if repaired else [b'TAIL_FAIL 153.2 "seqapply: Length mismatch"'])
+
     def test_reject_early_lexer_edit(self):
         row = copy.deepcopy(self.rows[147])
         unit = row['unit']
