@@ -72,3 +72,14 @@ It restores the original directory mtime and revalidates the full target.
 The last check must report zero missing objects. Preserve failures for
 investigation if any comparison fails. Do not regenerate the plan from a
 sparse target or waive a changed digest.
+
+## Live plan
+
+The [reviewed plan](plan.json) selects 3,865 of the 4,025 reused
+objects for a total of 355,939,577 bytes. All 160 other reused
+objects and all 17 original compiles stay in place. The next
+compiler request uses v2. The plan digest is
+
+```sh
+p=5f0734dfaa4b6289b5fb35da667f0bca51b722527235fcdd130d89b1d754468c
+```
