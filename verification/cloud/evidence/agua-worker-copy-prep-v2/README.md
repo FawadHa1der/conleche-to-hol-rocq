@@ -23,3 +23,18 @@ memo and substitution slices, and level-list rows. They must still
 be established in reachable worker states.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 3,956 verified reuses, 14 new successes,
+3 direct failures and 21 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 8,139 files and the [origin check](check-origins.log) verified
+3,970 successful compiles across 51,344 files.
+
+The 45-second trial budget expired during the cursor read conversion
+and the parameter-index proof. The binary child read failed to find a
+packed-half subterm. The [log](driver.log) distinguishes both timeouts
+from the rewrite error. No blocked source was counted as a failure
+or as a checked module.
+No new kernel credit is claimed. `full_port_complete=false`.
