@@ -113,11 +113,11 @@ Proof.
       (name_slot_other d 3 j (W 67108864) v ltac:(lia) J ltac:(lia) Read)). }
   constructor.
   - exact (name_slot_store (savedHandle d) 0 (W 12)).
-  - exact (Through 1 _ ltac:(lia) ltac:(lia) ltac:(lia) Count).
-  - exact (Through 2 _ ltac:(lia) ltac:(lia) ltac:(lia) Index).
+  - exact (Through 1%nat _ ltac:(lia) ltac:(lia) ltac:(lia) Count).
+  - exact (Through 2%nat _ ltac:(lia) ltac:(lia) ltac:(lia) Index).
   - exact (name_slot_other (savedHandle d) 0 3 (W 12) _ ltac:(lia) ltac:(lia) ltac:(lia)
       (name_slot_store d 3 (W 67108864))).
-  - exact (Through 5 _ ltac:(lia) ltac:(lia) ltac:(lia) Ret).
+  - exact (Through 5%nat _ ltac:(lia) ltac:(lia) ltac:(lia) Ret).
 Qed.
 
 Lemma vector_write b G m d :
@@ -153,11 +153,11 @@ Proof.
       eapply array_addresses_stack_safe; [exact Layout|exact Index|exact Region|].
       unfold FrameBounds, frameTop in Bounds. unfold InStack. lia. }
     destruct Slots as [Cursor Count Pos Handle Ret]. constructor.
-    + exact (Keep 0 _ ltac:(lia) Cursor).
-    + exact (Keep 1 _ ltac:(lia) Count).
-    + exact (Keep 2 _ ltac:(lia) Pos).
-    + exact (Keep 3 _ ltac:(lia) Handle).
-    + exact (Keep 5 _ ltac:(lia) Ret).
+    + exact (Keep 0%nat _ ltac:(lia) Cursor).
+    + exact (Keep 1%nat _ ltac:(lia) Count).
+    + exact (Keep 2%nat _ ltac:(lia) Pos).
+    + exact (Keep 3%nat _ ltac:(lia) Handle).
+    + exact (Keep 5%nat _ ltac:(lia) Ret).
 Qed.
 
 End X64RomVectorMemory.

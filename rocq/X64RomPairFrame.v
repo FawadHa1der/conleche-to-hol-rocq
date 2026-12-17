@@ -96,6 +96,107 @@ Record SecondEntry b G h d s : Prop := {
     NameSlot (machine s) (Datatypes.S j) w
 }.
 
+
+(** Transport the saved word before specializing the execution state.
+    Neither the bytewise load nor the stack store needs to compute. *)
+Lemma pair_slot d t j w :
+  regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
+  NameSlot (saved d) j w -> NameSlot t j w.
+Proof.
+  intros SP Mem Read.
+  assert (SavedSP : regs (saved d) RSP = regs d RSP) by reflexivity.
+  unfold NameSlot. rewrite SP, Mem, <- SavedSP.
+  exact Read.
+Qed.
+
+Local Lemma pair_above d t ret :
+  regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
+  forall j w, (1 <= j <= 5)%nat -> NameSlot d j w ->
+    NameSlot (callState t ret) (Datatypes.S j) w.
+Proof.
+  intros SP Mem j w J Old.
+  refine (name_call_slot t ret j w ltac:(lia) _).
+  exact (pair_slot d t j w SP Mem
+    (name_slot_other d 0 j (regs d RAX) w ltac:(lia) ltac:(lia) ltac:(lia) Old)).
+Qed.
+
+Local Lemma pair_local d t ret :
+  regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
+  NameSlot (callState t ret) 1 (regs d RAX).
+Proof.
+  intros SP Mem. refine (name_call_slot t ret 0 (regs d RAX) ltac:(lia) _).
+  exact (pair_slot d t 0 (regs d RAX) SP Mem (name_slot_store d 0 (regs d RAX))).
+Qed.
+
+Local Lemma call_distance G t ret : CallRoom G t -> Distance G t = 1073741712 ->
+  Distance G (callState t ret) = 1073741704.
+Proof.
+  intros Room Space. unfold Distance in Space |- *.
+  rewrite call_stack, (@call_sp_unsigned G t Room). lia.
+Qed.
+
+Local Lemma call_names b G h t arg :
+  0 <= b -> 2633170 + b < wordModulus ->
+  MemRel G h (dmem (callState t (afterPair b))) ->
+  FrameBounds G (callState t (afterPair b)) 0 ->
+  LoadedImage (checkerImage b) (dmem (callState t (afterPair b))) ->
+  Distance G (callState t (afterPair b)) = 1073741704 ->
+  U (regs t R15) = Z.of_nat (tableAddress G) ->
+  regs t RDI = arg -> regs t R8 = W 16 -> regs t R9 = W 55 ->
+  RomNamesEntry b G h arg (W 16) (W 55) (afterPair b)
+    (State (callState t (afterPair b)) (romNamesPC b)).
+Proof.
+  intros Low High Mem Stack Loaded Dist Table Arg Count Base.
+  constructor; cbn [machine pc].
+  - reflexivity.
+  - exact Mem.
+  - exact Stack.
+  - unfold Distance in Dist. lia.
+  - rewrite call_register by discriminate. exact Table.
+  - apply call_return_word.
+  - rewrite call_register by discriminate. exact Arg.
+  - rewrite call_register by discriminate. exact Count.
+  - rewrite call_register by discriminate. exact Base.
+  - exact (original_image b _ (vector_image b _ Low High Loaded)).
+Qed.
+
+Local Lemma second_from_registers b G h d t :
+  LayoutOk G -> LayoutApart (checkerImage b) G -> 0 <= b -> 2633170 + b < wordModulus ->
+  FrameBounds G d 5 -> CallRoom G d -> Distance G d = 1073741712 ->
+  U (regs d R15) = Z.of_nat (tableAddress G) -> 0 < U (regs d R14) ->
+  MemRel G h (dmem (saved d)) -> LoadedImage (checkerImage b) (dmem (saved d)) ->
+  t = pairBurn d -> regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
+  regs t R15 = regs d R15 ->
+  regs t RDI = regs d RAX -> regs t R8 = W 16 -> regs t R9 = W 55 ->
+  U (regs t R14) = U (regs d R14) - 1 ->
+  SecondEntry b G h d (State (callState t (afterPair b)) (romNamesPC b)).
+Proof.
+  intros Layout Apart Low High Bounds Room Space Table Pos Memory Image
+    StateEq SP Same Base Arg Count Index Burn.
+  assert (StackT : FrameBounds G t 5).
+  { unfold FrameBounds, frameTop. rewrite SP. exact Bounds. }
+  assert (RoomT : CallRoom G t).
+  { unfold CallRoom. rewrite SP. exact Room. }
+  assert (SpaceT : Distance G t = 1073741712).
+  { unfold Distance. rewrite SP. exact Space. }
+  assert (BaseT : U (regs t R15) = Z.of_nat (tableAddress G)).
+  { rewrite Base. exact Table. }
+  rewrite <- Same in Memory, Image.
+  destruct (@physical_call_push G h t 5 (afterPair b) Layout Memory StackT RoomT)
+    as [Mem Stack].
+  pose proof (push_image b G t (afterPair b) StackT RoomT Apart Image) as Loaded.
+  pose proof (call_distance G t (afterPair b) RoomT SpaceT) as Dist.
+  constructor; cbn [machine].
+  - rewrite StateEq. reflexivity.
+  - exact Loaded.
+  - exact (call_names b G h t (regs d RAX) Low High Mem Stack Loaded Dist BaseT Arg Count Index).
+  - exact Dist.
+  - exact Pos.
+  - rewrite call_register by discriminate. exact Burn.
+  - exact (pair_local d t (afterPair b) SP Same).
+  - exact (pair_above d t (afterPair b) SP Same).
+Qed.
+
 Theorem second_entry b G h d :
   LayoutOk G -> LayoutApart (checkerImage b) G -> 0 <= b -> 2633170 + b < wordModulus ->
   FrameBounds G d 5 -> CallRoom G d -> Distance G d = 1073741712 ->
@@ -104,37 +205,9 @@ Theorem second_entry b G h d :
   SecondEntry b G h d (pairEntered b d).
 Proof.
   intros Layout Apart Low High Bounds Room Space Table Pos Memory Image.
-  pose (t := pairBurn d).
-  destruct (@physical_call_push G h t 5 (afterPair b) Layout Memory Bounds Room)
-    as [Mem Stack].
-  pose proof (push_image b G t (afterPair b) Bounds Room Apart Image) as Loaded.
-  assert (Dist : Distance G (callState t (afterPair b)) = 1073741704).
-  { unfold Distance in Space |- *. rewrite call_stack.
-    change (U (callSP d) - Z.of_nat (stackLow G) = 1073741704).
-    rewrite (@call_sp_unsigned G d Room). lia. }
-  constructor.
-  - reflexivity.
-  - exact Loaded.
-  - constructor; cbn [pairEntered machine pc].
-    + reflexivity.
-    + exact Mem.
-    + exact Stack.
-    + unfold Distance in Dist. change (Z.of_nat (stackLow G) + 48 <=
-        U (regs (callState t (afterPair b)) RSP)). lia.
-    + exact Table.
-    + apply call_return_word.
-    + reflexivity.
-    + reflexivity.
-    + reflexivity.
-    + exact (original_image b _ (vector_image b _ Low High Loaded)).
-  - exact Dist.
-  - exact Pos.
-  - change (U (regs (callState t (afterPair b)) R14) = U (regs d R14) - 1).
-    rewrite call_register by discriminate. exact (burned_positive_value (pairArgs d) Pos).
-  - exact (name_call_slot t (afterPair b) 0 (regs d RAX) ltac:(lia)
-      (name_slot_store d 0 (regs d RAX))).
-  - intros j w J Old. exact (name_call_slot t (afterPair b) j w ltac:(lia)
-      (name_slot_other d 0 j (regs d RAX) w ltac:(lia) ltac:(lia) ltac:(lia) Old)).
+  exact (second_from_registers b G h d (pairBurn d) Layout Apart Low High Bounds Room
+    Space Table Pos Memory Image eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl
+    (burned_positive_value (pairArgs d) Pos)).
 Qed.
 
 End X64RomPairFrame.

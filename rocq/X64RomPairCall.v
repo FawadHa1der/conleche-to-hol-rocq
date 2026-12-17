@@ -108,7 +108,9 @@ Proof.
     assert (Stop : Q (pairExhausted b d)).
     { left. split; [reflexivity|]. split; [reflexivity|]. split; [exact Zero|].
       split; [reflexivity|]. split; [reflexivity|]. split; [reflexivity|].
-      split; [exact Memory|]. split; [exact Code|]. exact (name_slot_store d 0 (regs d RAX)). }
+      split; [exact Memory|]. split; [exact Code|].
+      exact (pair_slot d (pairBurn d) 0 (regs d RAX) eq_refl eq_refl
+        (name_slot_store d 0 (regs d RAX))). }
     assert (Run : resume 6 Q u).
     { refine (resume_at_pc 6 Q u _ PC _).
       exact (exhausted_steps b d 0 Q Before Own Image Zero (done Q _ Stop)). }

@@ -42,7 +42,7 @@ Inductive History : nat -> nat -> nat -> word -> AguaL.mem -> list NameEvent ->
 Lemma next_address i : add (address i) (W 1) = address (Datatypes.S i).
 Proof.
   unfold add, address. rewrite U_W, W_add_mod. change (U (W 1)) with 1.
-  rewrite Nat2Z.inj_succ. f_equal. lia.
+  rewrite Nat2Z.inj_succ. f_equal.
 Qed.
 
 Lemma positive_count n :
