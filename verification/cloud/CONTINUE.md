@@ -179,8 +179,11 @@ and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
 [row 121 observer](evidence/hol-log-storage-v5/README.md) failure logs.
 Before selecting the failed Race v2, Drain v1 or Verdict v5 builds as
 direct origins, restore [these copies](evidence/main-closed-copies-v1/README.md).
-These storage changes leave the archived evidence and the current
-compiler builds intact.
+The [superseded compiler index](evidence/rocq-superseded-copies-v1/README.md)
+covers 61,315 reused objects in 15 older compile-only diagnostics.
+Restore any affected directory before using it directly. Retain the
+live 7,117-library kernel audit as their recovery source. Archived
+evidence and the current compiler origins remain intact.
 
 For the five failed pin, concrete and combined diagnostics see the
 [manifest recovery instructions](evidence/agua-pin-copies-v1/README.md).

@@ -20,3 +20,13 @@ python3 -B verification/cloud/rocq_superseded_copies.py restore --sha256 b0a72eb
 ```
 
 This index confers no proof credit. `full_port_complete=false`.
+
+## Measured recovery
+
+The live trial [retired](sample-retire-tool.json) and
+[restored](sample-restore-tool.json) all 2,064 duplicate objects
+of agua-pending-ind-residual-v1, totaling 168,165,190 bytes. The
+[full dry run](retire-dry-tool.json) then confirmed every original
+object was present. The [completed operation](retire-tool.json)
+matched the planned 61,315 copies across all 15 directories.
+Free workspace space reached [11,421,442,048 bytes](after.log).
