@@ -36,3 +36,19 @@ internal-call theorem requires the callee hypotheses and all four exits,
 including exhaustion. Source and machine correspondence remain open.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Live request
+
+The [monitored launch](launch-tool-return.json) used the pinned
+profile without compiler-only options. The [admission review](inspect-start.log)
+matched all 14,380 inputs, the ordered roster, the compiler origins
+and 2,013 earlier verdict module entries. The first [progress log](progress/index.jsonl)
+was compared with the original attempt. Verify saved chunks offline
+with `python3 -B verification/cloud/evidence/agua-worker-call-audit-v1/progress/check.py`.
+For live comparison append
+`--attempt /workspace/.proof-native/agua-worker-call-audit-v1/evidence/20261217T044144-3c3f0925402d4a61b0e306b4cc600a22`.
+
+After a disconnect, check this attempt, the driver process, its Linux
+wait status and the final receipts before considering a new request.
+Each count in a progress snapshot records libraries started. Only a
+completed kernel run and review can advance the checked boundary.
