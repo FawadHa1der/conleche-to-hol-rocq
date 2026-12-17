@@ -59,3 +59,27 @@ cumulative input and output maps up to the [runtime request](request.gz).
 Its 5,602 input files include the generated objects. The [admission
 record](admission.gz) belongs to that same attempt. The mathematical
 replay and both reviews are still pending at this checkpoint.
+
+## Completed driver and archive
+
+All [194 commands](driver.log) passed. The [driver exit](driver-exit.json)
+and [terminal return](terminal-tool-return.json) match the [Linux wait
+status](verify-driver.log). The [runtime check](inspect-run.log)
+compared the stored driver prefix and request to the live build.
+The final command ran for 1,261.56 seconds and peaked at 660,590,592
+bytes of sampled group RSS. It recorded 558,175,806 bytes of log data.
+
+The [complete archive](build.tar.zst.sha256) was compressed with
+Zstandard. The uncompressed tar stream [matched byte for byte](verify-archive.log)
+with the initial gzip archive. Both were compared against the full
+live build. To check the archive from the checkout root, run
+
+```sh
+d=verification/cloud/evidence/hol-rows-356-567-v2
+sha256sum -c "$d/build.tar.zst.sha256"
+zstd -qdc "$d/build.tar.zst" | sha256sum
+zstd -qdc "$d/build.tar.zst" | tar -df - -C /workspace/.proof-native
+```
+
+This checkpoint records successful execution. Replay reconstruction
+and independent review are required before crediting the segment.
