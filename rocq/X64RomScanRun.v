@@ -56,6 +56,18 @@ Record ScanResult b G input pins origin v : Prop := {
   sc_command : ScanCorrespondence input pins (regs (machine v) RAX)
 }.
 
+Local Lemma first_preserves d :
+  ConLeche.X64PresizeGroups.X64PresizeGroups.Unchanged d (afterE d).
+Proof. constructor; reflexivity. Qed.
+
+Local Lemma second_preserves d :
+  ConLeche.X64PresizeGroups.X64PresizeGroups.Unchanged (afterE d) (afterEq d).
+Proof. constructor; reflexivity. Qed.
+
+Local Lemma result_preserves d :
+  ConLeche.X64PresizeGroups.X64PresizeGroups.Unchanged (scanSpill d) (scanCheck d).
+Proof. constructor; reflexivity. Qed.
+
 Theorem read_scan b G input pins extra origin u :
   FrameAccess scanBlock b G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra ->
@@ -73,11 +85,11 @@ Proof.
   pose proof (live_start (sr_frame _ _ _ _ _ _ Result) Image) as F.
   destruct (pin_chars input pins extra Match) as [E q].
   pose proof (char_reads (W 10) (B 69) Table (live_parent F) Base Index E class_E) as First.
-  pose proof (live_same a F ltac:(constructor; reflexivity)) as Mid.
+  pose proof (live_same a F (first_preserves d)) as Mid.
   assert (Index11 : regs a RAX = W 11) by exact (@char_index d (B 69) _ Index).
   pose proof (char_reads (W 11) (B 113) Table (live_parent Mid) Base Index11 q class_q) as Second.
   assert (Index12 : regs z RAX = W 12) by exact (@char_index a (B 113) _ Index11).
-  pose proof (live_same z Mid ltac:(constructor; reflexivity)) as Seen.
+  pose proof (live_same z Mid (second_preserves d)) as Seen.
   destruct (live_store 9 (W 12) Access Seen ltac:(lia)) as [Owned [Saved Value]].
   pose proof (scan_keep EndWord ltac:(lia) ltac:(lia)) as Limit.
   pose proof (scan_spill b z Image Index12 Owned (live_image Saved) Value Limit) as Tail.
@@ -88,7 +100,7 @@ Proof.
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
   change (v = State t (romNameOffset b 470)) in Eq. subst v.
   exists (State t (romNameOffset b 470)),rest. split; [exact Exec|].
-  pose proof (live_same t Saved ltac:(constructor; reflexivity)) as Final.
+  pose proof (live_same t Saved (result_preserves z)) as Final.
   split; [|exact (conj (live_sp Final) (live_keep Final))].
   constructor.
   - reflexivity.

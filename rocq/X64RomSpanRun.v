@@ -91,6 +91,14 @@ Proof.
   rewrite (proj2 (rom_name_addresses b Fits) 412%nat ltac:(lia)). lia.
 Qed.
 
+Local Lemma end_preserves d limit :
+  ConLeche.X64PresizeGroups.X64PresizeGroups.Unchanged d (checkedEnd d limit).
+Proof. constructor; reflexivity. Qed.
+
+Local Lemma entry_preserves d limit base :
+  ConLeche.X64PresizeGroups.X64PresizeGroups.Unchanged d (scanEntry d limit base).
+Proof. constructor; reflexivity. Qed.
+
 Theorem read_span b G input pins extra origin u :
   FrameAccess span b G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra ->
@@ -116,7 +124,7 @@ Proof.
   { exact (reader_slot_other (getSize d) 7 6 (W 2) (W 10) ltac:(lia) ltac:(lia) ltac:(lia) (get_slot_kept d _ _ Start)). }
   destruct (pin_limit Layout Table Match (live_parent Y)) as [Length Room].
   assert (Fit : 12 <= U limit) by (unfold limit; lia).
-  pose proof (live_same (checkedEnd y limit) Y ltac:(constructor; reflexivity)) as C.
+  pose proof (live_same (checkedEnd y limit) Y (end_preserves y limit)) as C.
   destruct (live_store 12 (W 12) Write C ltac:(lia)) as [Own12 [Z EndWord]].
   assert (Low : NameSlot z 6 (W 10)).
   { exact (reader_slot_other (checkedEnd y limit) 12 6 (W 12) (W 10)
@@ -127,7 +135,7 @@ Proof.
   destruct (pin_limit Layout Table Match (live_parent Z)) as [Read _].
   pose proof (reader_base_address G (nanonPushed input pins) z Table
     (pf_memory _ _ _ _ _ _ (live_parent Z)) (pf_table _ _ _ _ _ _ (live_parent Z))) as Base.
-  pose proof (live_same a Z ltac:(constructor; reflexivity)) as Done.
+  pose proof (live_same a Z (entry_preserves z limit (pinBase G))) as Done.
   pose (Q := fun s => s = State a (romNameOffset b 412)).
   pose proof (scan_steps b z limit (pinBase G) (live_image Z) Low EndWord Read Fit Base) as Tail.
   pose proof (bound_steps b y limit 10 Q (live_image Y) Beg Count Length Fit Own12 Tail) as Middle.
