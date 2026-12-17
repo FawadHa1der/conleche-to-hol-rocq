@@ -22,3 +22,20 @@ to be explained by an ordinary source declaration.
 The previous result and review must be authenticated and pinned
 before execution. This source preview gives no replay credit.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Independent source checks
+
+The [second preview](offline.json) agrees on [all 17 shared fields](compare.log),
+including the plan, observer and continuation hashes. The schedule
+uses 284 commands. The independent [reviewer](review.py) and
+[semantic checks](decoder_review.py) passed [14 tests](tests.log).
+Run these checks from this directory with
+
+```sh
+python3 -B review.py --offline
+python3 -B -m unittest -v test_review
+python3 -B compare.py
+```
+
+The preview excludes live predecessor authentication. This batch
+has not been launched.
