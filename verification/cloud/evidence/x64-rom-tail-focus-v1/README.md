@@ -24,3 +24,15 @@ success markers or kernel result. After a successful trial, transfer
 the exact source to a full build and retain both grouped reports.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Diagnostic result
+
+The [verified run](verified.log) authenticated 1,691 objects and
+22,763 files in the compiler lineage. Both commands passed. Rocq
+compiled the revised tail in 3.502 seconds with peak sampled RSS
+824,766,464 bytes. The [allocated space](space.log) was about 1.3 MiB
+for the trial and 189 MiB for its full origin. The [archive](build.tar.zst.sha256)
+was compared against the working tree. The same proof source is used
+in the [eighth full selection](../x64-rom-pair-report-v8/README.md).
+
+No kernel or correspondence credit.
