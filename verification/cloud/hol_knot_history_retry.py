@@ -19,8 +19,8 @@ from hol_knot_history_segment import FIRST, LAST, semantic
 from linux_job import sha
 from replay_hol_stage2 import CLOUD, checked_bytes, prefix_digest, require
 
-RESULT1001 = None
-REV1001 = None
+RESULT1001 = '6468eabf79dc25d1e1b5543dab689dce5bbf4feaf40f57b432cab49a39cdf3e1'
+REV1001 = '7c65f46546b11ea182351808c12226f5d049b2152b6363e2acd790f04e0f73a9'
 ROWS = (*previous.ROWS, 1001)
 DECODER_TEMPLATE = 'c4210da62811c46c19b356b56480dafe12be7fd6c14dd8c2e5459afb45a3a5f1'
 HERE = Path(__file__).resolve().parent

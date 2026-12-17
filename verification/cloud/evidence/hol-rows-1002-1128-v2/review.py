@@ -26,8 +26,8 @@ FOLDER = CLOUD/'evidence'/PRIOR.name
 OLD = FOLDER/'component-review.json'
 
 # Bind only to a successfully reviewed actual decoder replay.
-RESULT1001 = None
-REV1001 = None
+RESULT1001 = '6468eabf79dc25d1e1b5543dab689dce5bbf4feaf40f57b432cab49a39cdf3e1'
+REV1001 = '7c65f46546b11ea182351808c12226f5d049b2152b6363e2acd790f04e0f73a9'
 CONTROL = 'a91031044f5ad50fb49a8838042e065c93b8022fef0edb29d3a259b18c39507e'
 PREVIOUS_TEMPLATE = '0dc406158d1e82aebc9af054540175a71a8d10ac83fd37351e82489b4cc49c6e'
 DRIVER_TEMPLATE = 'be7b5a6973e2cc95be7cae881211e731ee5e9a86fe6f2eb2ccb0e05986a88bab'
