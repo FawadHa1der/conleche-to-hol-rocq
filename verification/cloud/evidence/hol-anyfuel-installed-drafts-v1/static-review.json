@@ -1,0 +1,846 @@
+{
+  "binders": 210,
+  "exports": [
+    "SOURCE_ANYFUEL_INSTALLED_ROW_READING",
+    "SOURCE_ANYFUEL_GRAPH_KIT_DECODED",
+    "SOURCE_ANYFUEL_FITTED_GRAPH_TAG_RESULT",
+    "SOURCE_ANYFUEL_ROW_PREFIX_GOOD",
+    "SOURCE_ANYFUEL_INSTALLED_ROW_TAG",
+    "SOURCE_ANYFUEL_ACTUAL_INSTALLED_RECURSION"
+  ],
+  "quotation_sha256": {
+    "SOURCE_ANYFUEL_INSTALLED_ROW_READING": "d49d8aa6157773f416930553e82644b594d16c5aa1427640614c00c6f96ab8dd",
+    "SOURCE_ANYFUEL_GRAPH_KIT_DECODED": "72967474344eca664966e340c270b8f45df3e62d1514b1c7de0dc6c4a9096e96",
+    "SOURCE_ANYFUEL_FITTED_GRAPH_TAG_RESULT": "1c3cc3b17c4c45725ba431b7e34a35b9ee5a5930ac48b1996a34d3c2b186eee0",
+    "SOURCE_ANYFUEL_ROW_PREFIX_GOOD": "912bb410256c855d4b0d7c061c4eed9f62ef493dbab2d40618f018e9c951e03a",
+    "SOURCE_ANYFUEL_INSTALLED_ROW_TAG": "ba9334e0670278adb80e1df490dd7eef5baa86ecb95ddf340baac3379cf81803",
+    "SOURCE_ANYFUEL_ACTUAL_INSTALLED_RECURSION": "60a4610a06ffa0a26849952fb4cf96488ed09fac4fffcb5eb7939c1d794b5fbf"
+  },
+  "explicit_calls": 15,
+  "arguments": 194,
+  "helper_specializations": [
+    [
+      "Source_anyfuel_installed_row",
+      "SOURCE_RECS_LOOKUP_INDEX",
+      [
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "Env_find env",
+        "source_passShape q",
+        "0",
+        "env:kenv",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row",
+      "INTERP_ECONST_SOME",
+      [
+        "S:st_ops",
+        "source_graphRecReadings S cval env blocks g(source_passReading q)rows",
+        "source_consBlockRecsT(Env_find env)(source_passShape q)0 rows env",
+        "phi:kname->num",
+        "rho:num->V",
+        "cv_name(FST(row:constant_val#source_target_major#kexpr list))",
+        "us:klevel list",
+        "CIRec(FST(row:constant_val#source_target_major#kexpr list))(source_majorIdxAt(source_passShape q)j)(source_rulePrefixAt(source_passShape q)j)\n    (source_tgtStoredRules(Env_find env)(FST row)(source_rulePrefixAt(source_passShape q)j)\n     (FST(SND row))(SND(SND row)))"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row",
+      "SOURCE_REC_READINGS_INDEX",
+      [
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "0",
+        "source_graphRecAssignment S cval env blocks g(source_passReading q)",
+        "cval:kname->(kname->num)->V",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list",
+        "Level_substFn phi(cv_lparams(FST(row:constant_val#source_target_major#kexpr list)))us"
+      ]
+    ],
+    [
+      "Source_anyfuel_fitted_graph_realized",
+      "C_GKIT_INDUCT",
+      [
+        "C:A set_core",
+        "level:num",
+        "u:A",
+        "dec:A->R->bool",
+        "pred:R->A",
+        "bound:A->A",
+        "step:R->A->A",
+        "\\x:A. ?d:R. dec x d"
+      ]
+    ],
+    [
+      "Source_anyfuel_fitted_graph_realized",
+      "SOURCE_FITTED_GRAPH_AT_MEMBER",
+      [
+        "S:st_ops",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "blocks:source_lfp_datum list",
+        "phi:kname->num",
+        "rho:num->V",
+        "g:source_class_gen",
+        "rd:source_class_read",
+        "prefix:V list",
+        "c_unionTagged(st_core S)tag i v"
+      ]
+    ],
+    [
+      "Source_anyfuel_fitted_graph_realized",
+      "SOURCE_FITTED_GRAPH_AT_EQUATION",
+      [
+        "S:st_ops",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "blocks:source_lfp_datum list",
+        "phi:kname->num",
+        "rho:num->V",
+        "g:source_class_gen",
+        "rd:source_class_read",
+        "prefix:V list",
+        "c_unionTagged(st_core S)tag i v",
+        "((tag:num),((k:num),(fields:V list)))"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row_tag",
+      "SOURCE_STORED_REC_GENERATED_SIGNATURE",
+      [
+        "source_pureKnot mode anyFuel",
+        "env:kenv",
+        "envR:kenv",
+        "g:source_class_gen",
+        "source_blockK(source_passShape q)",
+        "source_bs_recs(source_passShape q)",
+        "incoming:constant_val list",
+        "source_readClasses(source_passReading q)",
+        "gens:constant_val list",
+        "recOf:num->kname option",
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row_tag",
+      "SOURCE_READY_RECURSOR_PREFIX_GRADED",
+      [
+        "g:source_class_gen",
+        "c:num",
+        "slot:num",
+        "fvs:kexpr list",
+        "major:kexpr",
+        "cv_type(FST(row:constant_val#source_target_major#kexpr list))",
+        "S:st_ops",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "phi:kname->num",
+        "(\\i:num. st_empty S)"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row_tag",
+      "SOURCE_ANYFUEL_INSTALLED_ROW_READING",
+      [
+        "S:st_ops",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "blocks:source_lfp_datum list",
+        "g:source_class_gen",
+        "q:source_block_pass",
+        "mode:source_mode",
+        "anyFuel:num",
+        "nested:bool",
+        "block:constant_info list",
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list",
+        "phi:kname->num",
+        "rho:num->V",
+        "us:klevel list"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row_tag",
+      "SOURCE_ANYFUEL_ROW_PREFIX_GOOD",
+      [
+        "S:st_ops",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "mode:source_mode",
+        "anyFuel:num",
+        "fe:source_full_env",
+        "p:source_block_shape",
+        "isRec:bool",
+        "q:source_block_pass",
+        "g:source_class_gen",
+        "Level_substFn phi(cv_lparams(FST(row:constant_val#source_target_major#kexpr list)))us",
+        "incoming:constant_val list",
+        "gens:constant_val list",
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "recOf:num->kname option",
+        "envR:kenv",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list"
+      ]
+    ],
+    [
+      "Source_anyfuel_installed_row_tag",
+      "SOURCE_ANYFUEL_CONTAINER_HISTORY_ROW_TAG_REPRESENTATIVE",
+      [
+        "S:st_ops",
+        "priorval:kname->(kname->num)->V",
+        "priorBlocks:source_lfp_datum list",
+        "cval:kname->(kname->num)->V",
+        "env:kenv",
+        "blocks:source_lfp_datum list",
+        "current:source_lfp_datum",
+        "mode:source_mode",
+        "anyFuel:num",
+        "fe:source_full_env",
+        "p:source_block_shape",
+        "isRec:bool",
+        "q:source_block_pass",
+        "tys:kexpr list",
+        "g:source_class_gen",
+        "np:num",
+        "Level_substFn phi(cv_lparams(FST(row:constant_val#source_target_major#kexpr list)))us",
+        "incoming:constant_val list",
+        "gens:constant_val list",
+        "rows:(constant_val#source_target_major#kexpr list)list",
+        "recOf:num->kname option",
+        "envR:kenv",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list",
+        "prefix:V list",
+        "i:V",
+        "v:V"
+      ]
+    ],
+    [
+      "Source_anyfuel_actual_installed_recursion",
+      "SOURCE_BLOCK_PASS_CTOR_RUN",
+      [
+        "source_pureKnot mode anyFuel",
+        "base:source_full_env",
+        "p:source_block_shape",
+        "source_blockRawRec p",
+        "q:source_block_pass"
+      ]
+    ],
+    [
+      "Source_anyfuel_actual_installed_recursion",
+      "SOURCE_ACCEPTED_CONTEXT_LAYOUT",
+      [
+        "source_pureKnot mode anyFuel",
+        "source_flattenEnv base",
+        "p:source_block_shape",
+        "source_blockRawRec p",
+        "before:kenv",
+        "source_passFormers q",
+        "source_passShape q",
+        "ctx:source_nest_ctx",
+        "hs:kexpr list"
+      ]
+    ],
+    [
+      "Source_anyfuel_actual_installed_recursion",
+      "SOURCE_ANYFUEL_INSTALLED_ROW_TAG",
+      [
+        "S:st_ops",
+        "priorval:kname->(kname->num)->V",
+        "blocks:source_lfp_datum list",
+        "source_recordedCtorReadings S priorval(source_flattenEnv base)\n     (source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))\n     (source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs",
+        "source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))",
+        "APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]",
+        "source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs",
+        "mode:source_mode",
+        "anyFuel:num",
+        "base:source_full_env",
+        "p:source_block_shape",
+        "source_blockRawRec p",
+        "q:source_block_pass",
+        "MAP cv_type(source_passFormers q)",
+        "g:source_class_gen",
+        "source_bs_nP(source_passShape q)",
+        "phi:kname->num",
+        "stream:constant_val list",
+        "gens:constant_val list",
+        "generated:(constant_val#source_target_major#kexpr list)list",
+        "source_classRecOf(source_readClasses(source_passReading q))gens",
+        "source_classFeR(source_passShape q)(source_genClasses g)gens(source_readClasses(source_passReading q))(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))",
+        "j:num",
+        "row:constant_val#source_target_major#kexpr list",
+        "prefix:V list",
+        "i:V",
+        "v:V",
+        "nested:bool",
+        "block:constant_info list",
+        "us:klevel list",
+        "rho:num->V"
+      ]
+    ],
+    [
+      "Source_anyfuel_actual_installed_recursion",
+      "SOURCE_ANYFUEL_FITTED_GRAPH_TAG_RESULT",
+      [
+        "S:st_ops",
+        "source_recordedCtorReadings S priorval(source_flattenEnv base)\n     (source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))\n     (source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs",
+        "source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))",
+        "APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]",
+        "Level_substFn phi(cv_lparams(FST(row:constant_val#source_target_major#kexpr list)))us",
+        "\\i:num. st_empty S",
+        "g:source_class_gen",
+        "source_passReading q",
+        "prefix:V list",
+        "source_callRecursor(source_passReading q)(source_getDefault(source_readClasses(source_passReading q))j 0)",
+        "i:V",
+        "v:V",
+        "spine_apps S(interp S(source_graphRecReadings S (source_recordedCtorReadings S priorval(source_flattenEnv base)\n     (source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))\n     (source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))) (APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs])g(source_passReading q)generated)\n     (source_consBlockRecsT(Env_find(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))))(source_passShape q)0 generated(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))))\n     (EConst(cv_name(FST(row:constant_val#source_target_major#kexpr list)))us)phi rho)(APPEND prefix(APPEND indices[v]))"
+      ]
+    ]
+  ],
+  "source_only": true,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "paper_projection_origin": "verification/cloud/evidence/hol-rows-716-1001-v3/checked-replay.json",
+  "decoder_runtime_log_sha256": "5c09ef152e49cafb5cd782cea1eee02f6b30289be813dba6f96d86c31d91d209",
+  "decoder_signature_sha256": "d35a4abfa8cfaa9f3f64513cf664793a8d17f4d185a830fbbcdeb19311e1883d",
+  "decoder_constant_count": 2859,
+  "modeled_additional_schemes": {
+    "source_containerHistoryState": [
+      "fun",
+      [
+        "st_ops"
+      ],
+      [
+        "fun",
+        [
+          "fun",
+          [
+            "kname"
+          ],
+          [
+            "fun",
+            [
+              "fun",
+              [
+                "kname"
+              ],
+              [
+                "num"
+              ]
+            ],
+            [
+              "V"
+            ]
+          ]
+        ],
+        [
+          "fun",
+          [
+            "kenv"
+          ],
+          [
+            "bool"
+          ]
+        ]
+      ]
+    ],
+    "source_containerAvailableHistoryState": [
+      "fun",
+      [
+        "st_ops"
+      ],
+      [
+        "fun",
+        [
+          "fun",
+          [
+            "kname"
+          ],
+          [
+            "fun",
+            [
+              "fun",
+              [
+                "kname"
+              ],
+              [
+                "num"
+              ]
+            ],
+            [
+              "V"
+            ]
+          ]
+        ],
+        [
+          "fun",
+          [
+            "kenv"
+          ],
+          [
+            "bool"
+          ]
+        ]
+      ]
+    ],
+    "source_containerHistoryInstalledState": [
+      "fun",
+      [
+        "st_ops"
+      ],
+      [
+        "fun",
+        [
+          "kenv"
+        ],
+        [
+          "fun",
+          [
+            "fun",
+            [
+              "kname"
+            ],
+            [
+              "fun",
+              [
+                "fun",
+                [
+                  "kname"
+                ],
+                [
+                  "num"
+                ]
+              ],
+              [
+                "V"
+              ]
+            ]
+          ],
+          [
+            "fun",
+            [
+              "list",
+              [
+                "source_lfp_datum"
+              ]
+            ],
+            [
+              "bool"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "source_fittedGraphKit": [
+      "fun",
+      [
+        "st_ops"
+      ],
+      [
+        "fun",
+        [
+          "fun",
+          [
+            "kname"
+          ],
+          [
+            "fun",
+            [
+              "fun",
+              [
+                "kname"
+              ],
+              [
+                "num"
+              ]
+            ],
+            [
+              "V"
+            ]
+          ]
+        ],
+        [
+          "fun",
+          [
+            "kenv"
+          ],
+          [
+            "fun",
+            [
+              "list",
+              [
+                "source_lfp_datum"
+              ]
+            ],
+            [
+              "fun",
+              [
+                "fun",
+                [
+                  "kname"
+                ],
+                [
+                  "num"
+                ]
+              ],
+              [
+                "fun",
+                [
+                  "fun",
+                  [
+                    "num"
+                  ],
+                  [
+                    "V"
+                  ]
+                ],
+                [
+                  "fun",
+                  [
+                    "source_class_gen"
+                  ],
+                  [
+                    "fun",
+                    [
+                      "source_class_read"
+                    ],
+                    [
+                      "fun",
+                      [
+                        "list",
+                        [
+                          "V"
+                        ]
+                      ],
+                      [
+                        "bool"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "source_lfpPositiveIndexCoverage": [
+      "fun",
+      [
+        "list",
+        [
+          "source_lfp_datum"
+        ]
+      ],
+      [
+        "bool"
+      ]
+    ],
+    "source_positiveIndexLevels": [
+      "fun",
+      [
+        "fun",
+        [
+          "kname"
+        ],
+        [
+          "num"
+        ]
+      ],
+      [
+        "fun",
+        [
+          "num"
+        ],
+        [
+          "num"
+        ]
+      ]
+    ],
+    "source_anyFuelPrefix": [
+      "fun",
+      [
+        "list",
+        [
+          "kdeclaration"
+        ]
+      ],
+      [
+        "fun",
+        [
+          "list",
+          [
+            "prod",
+            [
+              "list",
+              [
+                "num"
+              ]
+            ],
+            [
+              "prod",
+              [
+                "prod",
+                [
+                  "kexpr"
+                ],
+                [
+                  "prod",
+                  [
+                    "list",
+                    [
+                      "kexpr"
+                    ]
+                  ],
+                  [
+                    "list",
+                    [
+                      "prod",
+                      [
+                        "kname"
+                      ],
+                      [
+                        "kexpr"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "prod",
+                [
+                  "prod",
+                  [
+                    "kexpr"
+                  ],
+                  [
+                    "prod",
+                    [
+                      "list",
+                      [
+                        "kexpr"
+                      ]
+                    ],
+                    [
+                      "list",
+                      [
+                        "prod",
+                        [
+                          "kname"
+                        ],
+                        [
+                          "kexpr"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "prod",
+                  [
+                    "prod",
+                    [
+                      "kexpr"
+                    ],
+                    [
+                      "prod",
+                      [
+                        "list",
+                        [
+                          "kexpr"
+                        ]
+                      ],
+                      [
+                        "list",
+                        [
+                          "prod",
+                          [
+                            "kname"
+                          ],
+                          [
+                            "kexpr"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "prod",
+                    [
+                      "prod",
+                      [
+                        "kexpr"
+                      ],
+                      [
+                        "prod",
+                        [
+                          "list",
+                          [
+                            "kexpr"
+                          ]
+                        ],
+                        [
+                          "list",
+                          [
+                            "prod",
+                            [
+                              "kname"
+                            ],
+                            [
+                              "kexpr"
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "prod",
+                      [
+                        "prod",
+                        [
+                          "kexpr"
+                        ],
+                        [
+                          "prod",
+                          [
+                            "list",
+                            [
+                              "kexpr"
+                            ]
+                          ],
+                          [
+                            "list",
+                            [
+                              "prod",
+                              [
+                                "kname"
+                              ],
+                              [
+                                "kexpr"
+                              ]
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "prod",
+                        [
+                          "prod",
+                          [
+                            "kexpr"
+                          ],
+                          [
+                            "prod",
+                            [
+                              "list",
+                              [
+                                "kexpr"
+                              ]
+                            ],
+                            [
+                              "list",
+                              [
+                                "prod",
+                                [
+                                  "kname"
+                                ],
+                                [
+                                  "kexpr"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "prod",
+                          [
+                            "prod",
+                            [
+                              "kexpr"
+                            ],
+                            [
+                              "prod",
+                              [
+                                "list",
+                                [
+                                  "kexpr"
+                                ]
+                              ],
+                              [
+                                "list",
+                                [
+                                  "prod",
+                                  [
+                                    "kname"
+                                  ],
+                                  [
+                                    "kexpr"
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "prod",
+                            [
+                              "kexpr"
+                            ],
+                            [
+                              "prod",
+                              [
+                                "list",
+                                [
+                                  "kexpr"
+                                ]
+                              ],
+                              [
+                                "list",
+                                [
+                                  "prod",
+                                  [
+                                    "kname"
+                                  ],
+                                  [
+                                    "kexpr"
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "fun",
+          [
+            "source_full_env"
+          ],
+          [
+            "bool"
+          ]
+        ]
+      ]
+    ]
+  },
+  "native_execution": false,
+  "unit_hashes": {
+    "Source_anyfuel_installed_row": "11cb8049508cf5890550531b5dd3bbba206b0c76a829515f2cdedc5d0b9f3404",
+    "Source_anyfuel_fitted_graph_realized": "8dd4b70e076e6c738014052148b978f89832bf5962afd9127d42c24717f4d25a",
+    "Source_anyfuel_installed_row_tag": "86d336784e9970f23db4f0a3660895cae63774cd017ae94897e14195b57c968b",
+    "Source_anyfuel_actual_installed_recursion": "289712970d27a3dcf3e80d72bdeb6a35f77376c73dfc211e8b6c1f5397977763"
+  },
+  "additional_map_sha256": "6add009c5c814963534df8841ab03807cc29b68af4c3a628771c68de097a3373"
+}
