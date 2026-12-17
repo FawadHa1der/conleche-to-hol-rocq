@@ -69,19 +69,6 @@ Local Opaque exec invoke run ld64 add sub X64Words.eqb set64 len64 bound.
 Local Ltac reduce_body H :=
   cbn [step evalC evalCmp evalE evalArgs bind heap locals localsInit nth
        setHeap setLocs setLoc Nat.eqb hd tl negb] in H.
-Local Lemma plus x y : evalBin BAdd x y = add x y.
-Proof. reflexivity. Qed.
-Local Lemma minus x y : evalBin BSub x y = sub x y.
-Proof. reflexivity. Qed.
-Local Lemma shifted x : evalBin BShr x (W 40) = poolTier x.
-Proof. reflexivity. Qed.
-Local Lemma masked x : evalBin BAnd x (W 1099511627775) = poolIndex x.
-Proof. reflexivity. Qed.
-Local Opaque poolTier poolIndex.
-Local Ltac expand H :=
-  repeat rewrite plus in H; repeat rewrite minus in H;
-  repeat rewrite shifted in H; repeat rewrite masked in H.
-
 Local Ltac proceed t H := split;[apply trivial;reflexivity|];intros t H.
 Local Ltac next t H :=
   let Eq := fresh "Eq" in reduce_body H; injection H as Eq; subst t.
@@ -92,9 +79,64 @@ Local Ltac begin_read m H t :=
   let At := fresh "At" in
   pose proof (front_id_ld64 _ _ _ _ Read) as At; change (poolTop m = base) in At;
   subst base; next t H.
-Local Ltac deliver :=
-  split;[|intros;apply trivial;reflexivity];
-  intros _ o len Actual; reduce_body Actual; injection Actual as OffEq LenEq; subst o len.
+
+(** Extract each successful guard from its actual step before
+    reducing expressions. Intermediate assignments can then be
+    evaluated by conversion, independently of the syntax left by cbn. *)
+Local Lemma pass k test tail s :
+  (evalC test s = Ok false -> Scope k tail s) ->
+  Scope k (Seq (Ite test (Stop (Const (W 0))) Skip) tail) s.
+Proof.
+  intro Later. proceed t Run. cbn [step] in Run.
+  destruct (evalC test s) as [[|]|err] eqn:Test; cbn [step evalE bind] in Run;
+    [discriminate Run| |discriminate Run].
+  injection Run as End. subst t. apply Later. first [exact Test | reflexivity].
+Qed.
+
+Local Lemma copied k tail s :
+  (forall ws mid,
+    run P k "spn_pool" [locals s 0;locals s 2;locals s 1] (heap s) = Ok (ws,mid) ->
+    Scope k tail (setLocs (State mid (locals s)) [3%nat] ws)) ->
+  Scope k (Seq (Call [3%nat] "spn_pool" [Var 0;Var 2;Var 1]) tail) s.
+Proof.
+  intro Later. proceed t Run. cbn [step evalArgs evalE bind] in Run.
+  rewrite invoke_from_run in Run.
+  destruct (run P k "spn_pool" [locals s 0;locals s 2;locals s 1] (heap s))
+    as [[ws mid]|err] eqn:Call; [|discriminate Run].
+  injection Run as End. subst t. apply (Later ws mid). first [exact Call | reflexivity].
+Qed.
+
+Local Lemma stored k tag index e tail s tier slot x :
+  evalE tag s = Ok tier -> evalE index s = Ok slot -> evalE e s = Ok x ->
+  (bound slot (words (heap s) (tierA 0 tier)) = true ->
+   Scope k tail (setHeap s (set64 (heap s) (tierA 0 tier) slot x))) ->
+  Scope k (Seq (St64T 0 tag index e) tail) s.
+Proof.
+  intros Tag Index Value Later. proceed t Run. cbn [step] in Run.
+  rewrite Tag,Index,Value in Run. cbn [bind] in Run.
+  destruct (bound slot (words (heap s) (tierA 0 tier))) eqn:Room; [|discriminate Run].
+  injection Run as End. subst t. apply Later. first [exact Room | reflexivity].
+Qed.
+
+Local Lemma committed k e tail s x :
+  evalE e s = Ok x ->
+  Scope k tail (setHeap s (set64 (heap s) (tier0 1) (W 0) x)) ->
+  Scope k (Seq (St64 1 (Const (W 0)) e) tail) s.
+Proof.
+  intros Value Later. proceed t Run. cbn [step] in Run. rewrite Value in Run.
+  cbn [evalE bind] in Run.
+  destruct (bound (W 0) (words (heap s) (tier0 1))); [|discriminate Run].
+  injection Run as End. subst t. exact Later.
+Qed.
+
+Local Lemma delivered k outputs es tail s o n :
+  quiet tail = true -> evalArgs es s = Ok [o;n] ->
+  Payload (heap s) o n ->
+  Scope k (Seq (Call outputs "intern_ls" es) tail) s.
+Proof.
+  intros Quiet Eval Fit. split;[|intros;apply trivial;exact Quiet].
+  intros _ a b Actual. rewrite Eval in Actual. injection Actual as A B. subst a b. exact Fit.
+Qed.
 
 Lemma many k m args :
   AguaLPendingWorkerPoolCursor.Hot m ->
@@ -103,23 +145,24 @@ Lemma many k m args :
 Proof.
   intros [Small Hot] Vector. cbn [body AguaCheckerSourceFn1531].
   proceed a StepA. begin_read m StepA a. proceed b StepB. next b StepB. proceed c StepC. next c StepC.
-  proceed d StepD. reduce_body StepD. expand StepD.
-  destruct (U (len64 m (tierA 0 (poolTier (poolTop m)))) <? U (poolIndex (poolTop m))) eqn:First;
-    reduce_body StepD;[discriminate|]. next d StepD.
-  proceed e StepE. reduce_body StepE. expand StepE.
-  destruct (U (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) <?
-    U (nth 1 args (W 0))) eqn:Second; reduce_body StepE;[discriminate|]. next e StepE.
-  apply Z.ltb_ge in First. apply Z.ltb_ge in Second.
-  pose proof (fit m (poolTop m) (nth 1 args (W 0)) Small (proj1 Hot) First Second) as Bound.
-  assert (Room : U (poolIndex (poolTop m)) + U (nth 1 args (W 0)) < 1099511627776).
+  apply pass. intro Test1.
+  change (Ok (U (len64 m (tierA 0 (poolTier (poolTop m)))) <? U (poolIndex (poolTop m))) =
+    Ok false) in Test1.
+  injection Test1 as First. apply Z.ltb_ge in First.
+  apply pass. intro Test2.
+  change (Ok (U (sub (len64 m (tierA 0 (poolTier (poolTop m)))) (poolIndex (poolTop m))) <?
+    U (localsInit args 1)) = Ok false) in Test2.
+  injection Test2 as Second. apply Z.ltb_ge in Second.
+  pose proof (fit m (poolTop m) (localsInit args 1) Small (proj1 Hot) First Second) as Bound.
+  assert (Room : U (poolIndex (poolTop m)) + U (localsInit args 1) < 1099511627776).
   { change (capacity m < 1099511627776) in Small. lia. }
-  proceed f StepF. reduce_body StepF. rewrite invoke_from_run in StepF. reduce_body StepF.
-  destruct (run P k "spn_pool" [nth 0 args (W 0);poolTop m;nth 1 args (W 0)] m)
-    as [[ws mid]|err] eqn:Write;reduce_body StepF;[|discriminate]. next f StepF.
-  proceed g StepG. reduce_body StepG.
-  destruct (bound (W 0) (words mid (tier0 1)));reduce_body StepG;[|discriminate]. next g StepG.
-  deliver. change (Payload (set64 mid (tier0 1) (W 0) (add (poolTop m) (nth 1 args (W 0))))
-    (poolTop m) (nth 1 args (W 0))). apply AguaLPendingTempListCopy.publish.
+  apply copied. intros ws mid Write.
+  change (run P k "spn_pool" [localsInit args 0;poolTop m;localsInit args 1] m = Ok (ws,mid)) in Write.
+  apply committed with (x := add (poolTop m) (localsInit args 1)); [reflexivity|].
+  apply delivered with (o := poolTop m) (n := localsInit args 1); [reflexivity|reflexivity|].
+  change (Payload (set64 mid (tier0 1) (W 0) (add (poolTop m) (localsInit args 1)))
+    (poolTop m) (localsInit args 1)).
+  apply AguaLPendingTempListCopy.publish.
   exact (AguaLPendingTempListCopy.copy _ _ _ _ _ _ _ (proj1 Hot) Room Write Vector).
 Qed.
 
@@ -129,18 +172,20 @@ Lemma one k m args :
 Proof.
   intros [_ Hot] Narrow. cbn [body AguaCheckerSourceFn1549].
   proceed a StepA. begin_read m StepA a. proceed b StepB. next b StepB. proceed c StepC. next c StepC.
-  proceed d StepD. reduce_body StepD. expand StepD.
-  rewrite (offset (poolTop m) (proj1 Hot)) in StepD.
-  destruct (U (len64 m (tierA 0 (poolTier (poolTop m)))) <=? U (poolIndex (poolTop m)));
-    reduce_body StepD;[discriminate|]. next d StepD.
-  proceed e StepE. reduce_body StepE. expand StepE. rewrite (offset (poolTop m) (proj1 Hot)) in StepE.
-  destruct (bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m))))) eqn:Room;
-    reduce_body StepE; [|discriminate]. next e StepE.
-  proceed f StepF. reduce_body StepF.
-  match type of StepF with context [bound (W 0) ?xs] =>
-    destruct (bound (W 0) xs) end; reduce_body StepF; [|discriminate]. next f StepF.
-  deliver. exact (AguaLPendingTempListCopy.single m (poolTop m) (localsInit args 0)
-    (add (poolTop m) (W 1)) Narrow Room).
+  apply pass. intros _.
+  apply stored with (tier := poolTier (poolTop m)) (slot := poolIndex (poolTop m))
+    (x := localsInit args 0).
+  - reflexivity.
+  - change (Ok (sub (poolTop m) (evalBin BShl (poolTier (poolTop m)) (W 40))) =
+      Ok (poolIndex (poolTop m))).
+    rewrite (offset (poolTop m) (proj1 Hot)). reflexivity.
+  - reflexivity.
+  - intro Room.
+    change (bound (poolIndex (poolTop m)) (words m (tierA 0 (poolTier (poolTop m)))) = true) in Room.
+    apply committed with (x := add (poolTop m) (W 1)); [reflexivity|].
+    apply delivered with (o := poolTop m) (n := W 1); [reflexivity|reflexivity|].
+    exact (AguaLPendingTempListCopy.single m (poolTop m) (localsInit args 0)
+      (add (poolTop m) (W 1)) Narrow Room).
 Qed.
 End AguaLPendingTempListProducers.
 Print Assumptions AguaLPendingTempListProducers.many.

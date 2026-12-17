@@ -105,10 +105,18 @@ Proof.
   rewrite ready_slot in Empty.
   assert (Enter : evalC (Compare Ult (Var 7) (Var 5)) (ready m) = Ok true)
     by reflexivity.
+  (* Keep the state abstract until the guard and first load have both
+     been used. The generated assignment writes [locals ... 4] to 11. *)
+  assert (First : forall s t,
+    evalC (Compare Ult (Var 7) (Var 5)) s = Ok true ->
+    step p k probeLoad s = Ok (Returned miss,t) ->
+    step p k (Seq (While (Compare Ult (Var 7) (Var 5)) (Seq probeLoad occupied))
+      (Stop (Const (W 0)))) s = Ok (Returned miss,t)).
+  { intros s t Test Load. cbn [step]. rewrite Test. cbn [bind step].
+    rewrite Load. reflexivity. }
   rewrite find_shape. cbn [step].
   rewrite (probe_head p k (probeStart m) Header Offset Generation).
-  cbn [bind step evalE]. fold (ready m).
-  rewrite Enter. cbn [bind step]. rewrite Empty. reflexivity.
+  exact (First (ready m) (probed (ready m)) Enter Empty).
 Qed.
 
 Theorem invoke_find input pins k loc :

@@ -142,8 +142,18 @@ Proof.
   match goal with |- context [step p k stringPushSlot ?mid] =>
     change (step p k stringPushSlot mid) with (step p k stringPushSlot (stringPushRecordState s))
   end.
-  rewrite Slot. cbn [bind step evalE]. unfold countRoom in Control.
-  rewrite Control. reflexivity.
+  (* Re-enter the final checked store at the syntax level. The earlier
+     record reductions have already simplified evalBin under the Seq. *)
+  assert (Count : forall t, countRoom t ->
+    step p k (Seq (St64 1 (Binary BAdd (Const (W 36))
+      (Binary BAnd (Var 0) (Const (W 1))))
+      (Binary BAdd (Var 6) (Const (W 1)))) tail) t =
+    step p k tail (setHeap t (set64 (heap t) (tier0 1)
+      (evalBin BAdd (W 36) (evalBin BAnd (locals t 0) (W 1)))
+      (evalBin BAdd (locals t 6) (W 1))))).
+  { intros t Fit. unfold countRoom in Fit. cbn [step evalE bind].
+    rewrite Fit. reflexivity. }
+  rewrite Slot. exact (Count _ Control).
 Qed.
 
 Lemma pushed_bounds input pins :
