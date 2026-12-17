@@ -32,3 +32,20 @@ does not alter the toolchain, timeouts or resource caps. No speedup
 is assumed until the report compiles and prints a closed context.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 1,676 verified reuses, 3 new successes,
+3 direct failures and 13 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 3,461 files and the [origin check](check-origins.log) verified
+1,679 successful compiles across 22,314 files.
+
+The local slot helpers in X64RomVectorMemory need natural number
+arguments. The address proof in AguaLRomNameHistory finished before
+its last tactic. X64RomPairFrame reached the end of the second entry
+proof but did not finish Qed within 300 seconds. Keep the same limit
+and separate the conversions for memory, stack and registers. The
+grouped report was blocked, so none of its queries have run yet.
+
+No new kernel credit is claimed. `full_port_complete=false`.
