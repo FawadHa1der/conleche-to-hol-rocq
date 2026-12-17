@@ -74,23 +74,40 @@ Lemma enter_second b d old :
   Direct 5 (State (tested d) (offset (routeStart b) 21))
     (State (second b d) (seqPC b)).
 Proof.
-  intros Code Stack. set (a := tested d). set (c := driverSubtracted a).
-  set (e := setReg c RDX (sub (regs a RAX) (regs a RCX))).
-  set (f := setReg e RSI (W 0)). set (g := driverNextState a).
-  eapply (direct_step a (State c (offset (routeStart b) 24)) (route_21 b) Code).
-  { intro bits. unfold Effect. cbn [interp readOp]. rewrite !readReg64,writeReg64. reflexivity. }
-  eapply (direct_step c (State e (offset (routeStart b) 27)) (route_24 b) Code).
-  { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64,writeReg64. reflexivity. }
-  eapply (direct_step e (State f (offset (routeStart b) 34)) (route_27 b) Code).
-  { intro bits. unfold Effect. cbn [interp readOp]. rewrite writeReg64. reflexivity. }
-  eapply (direct_step f (State g (offset (routeStart b) 37)) (route_34 b) Code).
-  { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64,writeReg64. reflexivity. }
-  eapply (direct_step g (State (second b d) (seqPC b)) (route_37 b) Code).
-  { intro bits. unfold Effect. cbn [interp]. unfold writeMem.
-    assert (Owned : load 8 (dmem (setReg g RSP (sub (regs g RSP) (W 8))))
-        (sub (regs g RSP) (W 8)) = Some old) by exact Stack.
-    rewrite Owned. reflexivity. }
-  apply direct_end.
+  assert (suffix : forall a,
+      Slice (routeStart b) routeOctets (dmem a) ->
+      load 8 (dmem a) (callSP a) = Some old ->
+      Direct 5 (State a (offset (routeStart b) 21))
+        (State (driverSecondState a (donePC b)) (seqPC b))).
+  { intros a Code Stack.
+    assert (Move : forall x v, regs x R15 = v -> forall bits,
+        choose (Effect x (W 0) (offset (routeStart b) 37)
+          (Mov64 (Reg R8) (RM (Reg R15)))) bits =
+        Some (State (setReg x R8 v) (offset (routeStart b) 37),bits)).
+    { intros x v <- bits. unfold Effect. cbn [interp readOp].
+      rewrite readReg64,writeReg64. reflexivity. }
+    assert (Push : forall x target next, load 8 (dmem x) (callSP x) = Some old ->
+        forall bits, choose (Effect x target next (Call EmptyString)) bits =
+          Some (State (callState x next) target,bits)).
+    { intros x target next Load bits. unfold Effect. cbn [interp]. unfold writeMem.
+      assert (Owned : load 8 (dmem (setReg x RSP (sub (regs x RSP) (W 8))))
+          (sub (regs x RSP) (W 8)) = Some old) by exact Load.
+      rewrite Owned. reflexivity. }
+    set (c := driverSubtracted a).
+    set (e := setReg c RDX (sub (regs a RAX) (regs a RCX))).
+    set (f := setReg e RSI (W 0)). set (g := driverNextState a).
+    eapply (direct_step a (State c (offset (routeStart b) 24)) (route_21 b) Code).
+    { intro bits. unfold Effect. cbn [interp readOp]. rewrite !readReg64,writeReg64. reflexivity. }
+    eapply (direct_step c (State e (offset (routeStart b) 27)) (route_24 b) Code).
+    { intro bits. unfold Effect. cbn [interp readOp]. rewrite readReg64,writeReg64. reflexivity. }
+    eapply (direct_step e (State f (offset (routeStart b) 34)) (route_27 b) Code).
+    { intro bits. unfold Effect. cbn [interp readOp]. rewrite writeReg64. reflexivity. }
+    eapply (direct_step f (State g (offset (routeStart b) 37)) (route_34 b) Code).
+    { exact (Move f (regs a R15) eq_refl). }
+    eapply (direct_step g (State (driverSecondState a (donePC b)) (seqPC b)) (route_37 b) Code).
+    { exact (Push g (seqPC b) (donePC b) Stack). }
+    apply direct_end. }
+  intros Code Stack. exact (suffix (tested d) Code Stack).
 Qed.
 
 Lemma second_values b d :

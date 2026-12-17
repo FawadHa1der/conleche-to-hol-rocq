@@ -116,23 +116,23 @@ Theorem stored_restore b G sp original target d :
 Proof.
   intros Code Table Count [Saves BP]. unfold restored.
   eapply restore_slice; [exact Code|..].
-  - rewrite BP. pose proof (saved_stack Saves (j:=0) ltac:(cbn; lia)) as Load.
+  - rewrite BP. pose proof (saved_stack Saves (j:=0%nat) ltac:(cbn; lia)) as Load.
     cbn [stackSaves nth Nat.mul] in Load. rewrite Nat.add_0_r in Load. exact Load.
-  - rewrite BP,add_address_eight. exact (saved_stack Saves (j:=1) ltac:(cbn; lia)).
+  - rewrite BP,add_address_eight. exact (saved_stack Saves (j:=1%nat) ltac:(cbn; lia)).
   - rewrite BP,!add_address_eight.
     replace (sp-24+8+8)%nat with (sp-24+8*2)%nat by lia.
-    exact (saved_stack Saves (j:=2) ltac:(cbn; lia)).
+    exact (saved_stack Saves (j:=2%nat) ltac:(cbn; lia)).
   - rewrite BP,!add_address_eight.
     replace (sp-24+8+8+8)%nat with (sp-24+8*3)%nat by lia.
-    exact (saved_stack Saves (j:=3) ltac:(cbn; lia)).
+    exact (saved_stack Saves (j:=3%nat) ltac:(cbn; lia)).
   - rewrite (table_read G d 0 43008 Table Count eq_refl).
-    exact (saved_table Saves (j:=0) ltac:(cbn; lia)).
+    exact (saved_table Saves (j:=0%nat) ltac:(cbn; lia)).
   - rewrite (table_read G d 1 43016 Table Count eq_refl).
-    exact (saved_table Saves (j:=1) ltac:(cbn; lia)).
+    exact (saved_table Saves (j:=1%nat) ltac:(cbn; lia)).
   - rewrite (table_read G d 2 43024 Table Count eq_refl).
-    exact (saved_table Saves (j:=2) ltac:(cbn; lia)).
+    exact (saved_table Saves (j:=2%nat) ltac:(cbn; lia)).
   - rewrite (table_read G d 3 43032 Table Count eq_refl).
-    exact (saved_table Saves (j:=3) ltac:(cbn; lia)).
+    exact (saved_table Saves (j:=3%nat) ltac:(cbn; lia)).
 Qed.
 
 Lemma inherited b G sp original m before a s :
@@ -182,7 +182,7 @@ Proof.
   - split; [exact (route_slice b _ Low High Image)|]. split.
     + unfold callSP. rewrite Back, <- add_address_eight.
       rewrite X64DriverEntryBytes.stack_round_trip.
-      pose proof (saved_stack (caller_words Later) (j:=3) ltac:(cbn; lia)) as Return.
+      pose proof (saved_stack (caller_words Later) (j:=3%nat) ltac:(cbn; lia)) as Return.
       replace (sp-24+8*3)%nat with sp in Return by lia. exact Return.
     + exact (conj Mem (conj Vax Vdx)).
 Qed.

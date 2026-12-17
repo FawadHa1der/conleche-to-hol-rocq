@@ -27,7 +27,7 @@ Module X64ReplyDone.
 Local Opaque drive numericExecute checkerTable checkerImage abiNeed Nat.pow.
 
 Definition returnedDriver d target save :=
-  driverFinished d (W allocation) target save.
+  driverFinished d (W X64DriverEntryBytes.allocation) target save.
 
 Lemma stack_word_image b m sp base size ip ni pp np v :
   AbiImageApart (checkerImage b) base size ip ni pp np sp ->
@@ -44,12 +44,12 @@ Qed.
 Lemma done_slice b d target save old :
   Slice (routeStart b) routeOctets (dmem d) ->
   Slice (routeStart b) routeOctets (store 8 (dmem d) (callSP d) (U target)) ->
-  load 8 (dmem d) (addr (driverLocated d (W allocation)) (slot RAX 8)) = Some (U target) ->
-  load 8 (dmem d) (addr (driverLocated d (W allocation)) (slot RAX 0)) = Some (U save) ->
+  load 8 (dmem d) (addr (driverLocated d (W X64DriverEntryBytes.allocation)) (slot RAX 8)) = Some (U target) ->
+  load 8 (dmem d) (addr (driverLocated d (W X64DriverEntryBytes.allocation)) (slot RAX 0)) = Some (U save) ->
   load 8 (dmem d) (callSP d) = Some old ->
   Direct 8 (State d (donePC b)) (State (returnedDriver d target save) target).
 Proof.
-  intros Code After Dest Save Mapped. set (need := W allocation).
+  intros Code After Dest Save Mapped. set (need := W X64DriverEntryBytes.allocation).
   set (a := setReg d RCX (regs d RAX)). set (c := driverCached d need).
   set (e := driverLocated d need). set (f := setReg e RSI target).
   set (g := setReg f R15 save). set (h := driverRestored d need target save).
@@ -78,12 +78,12 @@ Qed.
 
 Lemma located d base save target :
   regs d R15 = address base -> DriverWords checkerTable base save target (dmem d) ->
-  load 8 (dmem d) (addr (driverLocated d (W allocation)) (slot RAX 8)) = Some (U target) /\
-  load 8 (dmem d) (addr (driverLocated d (W allocation)) (slot RAX 0)) = Some (U save).
+  load 8 (dmem d) (addr (driverLocated d (W X64DriverEntryBytes.allocation)) (slot RAX 8)) = Some (U target) /\
+  load 8 (dmem d) (addr (driverLocated d (W X64DriverEntryBytes.allocation)) (slot RAX 0)) = Some (U save).
 Proof.
   intros Base Words.
   pose proof (@driver_located_reads checkerTable base save target d Base Words) as Reads.
-  assert (Need : address (abiNeed checkerTable) = W allocation).
+  assert (Need : address (abiNeed checkerTable) = W X64DriverEntryBytes.allocation).
   { unfold address. rewrite checker_allocation. reflexivity. }
   rewrite Need in Reads. exact Reads.
 Qed.
