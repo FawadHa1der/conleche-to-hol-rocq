@@ -43,23 +43,39 @@ CANDIDATES = {
 SIDECARS = {'archive.json', 'driver-exit.json', 'check-origins.log'}
 
 
+# A second, disjoint review covers the remaining failed entry trials.
+# v1 contributes archive metadata only. v5 stays live and is checked in full.
+SERIES = tuple(f'agua-worker-nstr-entry-v{i}' for i in range(1, 6))
+SERIES_DIR = EVIDENCE / 'agua-worker-guard-copies-v2'
+SERIES_PIN = 'f2ad91d20683849628d14024f8ef24972005756ba311d1d82dc6ae6965c511ee'
+SERIES_MODULES = 4065
+
+
 def review(checksum):
-    need(checksum == MANIFEST_PIN, 'unreviewed manifest hash')
-    doc = parse(committed(MANIFEST, checksum))
+    need(checksum in (MANIFEST_PIN, SERIES_PIN), 'unreviewed manifest hash')
+    series = checksum == SERIES_PIN
+    doc = parse(committed(SERIES_DIR/'manifest.json' if series else MANIFEST, checksum))
     focus = doc['current']
     trials = doc['superseded']
-    need(doc == dict(schema=1, audit=AUDIT, current=focus, superseded=trials,
+    need(doc == dict(schema=2 if series else 1, audit=AUDIT, current=focus, superseded=trials,
                      pins=doc['pins'], **FLAGS) and all(doc[k] is False for k in FLAGS),
          'unexpected manifest')
-    need(trials == CANDIDATES and trials and AUDIT not in trials and PROTECTED.isdisjoint(trials),
-         'wrong roster or protected build')
+    if series:
+        need(focus == SERIES[-1] and trials.keys() == set(SERIES[1:-1])
+             and all(SHA256.fullmatch(pin) for pin in trials.values())
+             and set(CANDIDATES) == {SERIES[0]}, 'unexpected retry series')
+    else:
+        need(trials == CANDIDATES, 'wrong roster')
+    need(trials and AUDIT not in trials and PROTECTED.isdisjoint(trials), 'protected build')
     need(re.fullmatch(r'agua-worker-nstr-entry-v[1-9][0-9]*', focus)
          and focus not in trials and focus not in PROTECTED
          and all(int(focus.rsplit('-v', 1)[1]) > int(n.rsplit('-v', 1)[1]) for n in trials),
          'expected a later, independent compiler selection')
-    need(doc['pins'].keys() == (trials.keys() | {focus}), 'wrong sidecar roster')
+    names = set(SERIES) if series else trials.keys() | {focus}
+    need(doc['pins'].keys() == names, 'wrong sidecar roster')
     for name, pins in doc['pins'].items():
-        need(pins.keys() == SIDECARS and all(SHA256.fullmatch(h) for h in pins.values()),
+        expected = SIDECARS | {'retry-plan.json'} if series and name != SERIES[0] else SIDECARS
+        need(pins.keys() == expected and all(SHA256.fullmatch(h) for h in pins.values()),
              'incomplete sidecar pins')
     return doc
 
@@ -116,7 +132,7 @@ def archived(name, manifest, base):
     record = docs['archive.json']
     pin = record['archive_sha256']
     need(record['build'] == name and record['base_sha256'] == retry.V4 and SHA256.fullmatch(pin)
-         and (name == manifest['current'] or pin == CANDIDATES[name]), 'unreviewed archive')
+         and (name == manifest['current'] or pin == manifest['superseded'].get(name, CANDIDATES.get(name))), 'unreviewed archive')
     raw = committed(EVIDENCE/name/'build.retry.xz', pin)
     root, tree = retry.decode(base, retry.V4, raw)
     need(root == name and record['archive_bytes'] == len(raw), 'archive name or length')
@@ -125,14 +141,57 @@ def archived(name, manifest, base):
     result = checked_exit(tree['result.json'].data, docs['driver-exit.json'],
                           1 if stats['failed'] or stats['resource_stop'] else 0)
     checked_origins(name, docs['check-origins.log'], stats['reused'], stats['new'], stats['modules'])
+    if manifest['schema'] == 2:
+        terminal = name == SERIES[-1]
+        need(stats['modules'] == SERIES_MODULES and stats['resource_stop'] is None
+             and (stats['failed'] == 0) == terminal, 'wrong compiler series status')
+        if name != SERIES[0]:
+            plan = docs['retry-plan.json']
+            need(plan['source_hashes'] == SERIES_MODULES and all(plan[k] is False for k in FLAGS)
+                 and plan['plan_sha256'] == digest(tree['source-plan.json'].data)
+                 and plan['pins_sha256'] == digest(tree['source-pins.json'].data), 'wrong retry plan')
     return tree, result
 
 
-def current_objects(name, fd, manifest, base):
+def lineage(name, tree, result, previous, audited):
+    """Verify the exact preceding identity, copied markers and original receipts."""
+    index = SERIES.index(name)
+    parent = BASE / (SERIES[index-1] if index else AUDIT)
+    origins = parse(tree['identity.json'].data)['origins']
+    need([o['path'] for o in origins] == [str(parent)], 'wrong retry parent')
+    if index:
+        need(origins[0]['identity_sha256'] == previous[0], 'wrong preceding identity')
+    markers = {}
+    for m in result['reused_modules'] + result['compiled_modules']:
+        raw = tree['compiled/'+m+'.json'].data
+        marker = parse(raw)
+        pair = marker['object_sha256'], marker['source_sha256']
+        fields = (pair, marker['dependencies'])
+        if marker['kind'] == 'compiled':
+            ref = {k:marker[k] for k in ('receipt', 'receipt_sha256')}
+        else:
+            ref = marker['original_compile_receipt']
+            if index:
+                need(previous[1].get(m) == (marker['origin_marker']['sha256'], fields, ref),
+                     'wrong predecessor marker or compiler receipt: '+m)
+            else:
+                # The original review pinned this exact v1 archive. retry.validate
+                # joins all its reused markers to the sole audited origin.
+                need(audited.get(m+'.vo') == pair, 'v1 import outside the audited closure')
+        markers[m] = (digest(raw), fields, ref)
+    if index:
+        # Only continue the original v1 imports. Never treat an object freshly
+        # compiled in a retry as a copy merely because the bytes happen to match.
+        need({leaf[:-3] for leaf in audited} <= set(result['reused_modules']),
+             'missing later compiler coverage of audited copies')
+    return digest(tree['identity.json'].data), markers
+
+
+def current_objects(name, fd, manifest, base, record=None):
     # A failed partial selection is enough if its *successful* markers
     # actually cover each object being retired. Require all its own
     # successful outputs, controls, direct inputs and sources to be live.
-    tree, result = archived(name, manifest, base)
+    tree, result = archived(name, manifest, base) if record is None else record
     actual, objects = retry.scan_fd(fd, objects=True)
     need(actual == tree, 'current build differs from archive')
     retry.validate(name, actual, objects)
@@ -140,11 +199,12 @@ def current_objects(name, fd, manifest, base):
             for m in result['compiled_modules'] + result['reused_modules']}
 
 
-def select(name, tree, result, audited):
-    need(name in CANDIDATES and result['status'] == 'failed' and result['compile_only'] is True
+def select(name, tree, result, audited, manifest):
+    need(name in manifest['superseded'] and result['status'] == 'failed' and result['compile_only'] is True
          and result['recursive_kernel_checked'] is False, 'not a failed candidate')
     identity = parse(tree['identity.json'].data)
-    need([r['path'] for r in identity['origins']] == [str(BASE/AUDIT)], 'not the sole audited origin')
+    parent = SERIES[SERIES.index(name)-1] if manifest['schema'] == 2 else AUDIT
+    need([r['path'] for r in identity['origins']] == [str(BASE/parent)], 'wrong parent')
     protected = set()
     for ref in result['commands']:
         rc = parse(tree[str(Path(ref['receipt']).relative_to(BASE/name))].data)
@@ -166,11 +226,9 @@ def select(name, tree, result, audited):
     return rows
 
 
-def inspect(name, fd, base, anchor, audited, current, manifest, saved, action):
-    tree, result = archived(name, manifest, base)
-    candidates = select(name, tree, result, audited)
-    if current is not None:
-        need(all(current.get(leaf) == audited[leaf] for leaf in candidates), 'missing later compiler coverage')
+def inspect(name, fd, base, anchor, audited, manifest, saved, action, record=None):
+    tree, result = archived(name, manifest, base) if record is None else record
+    candidates = select(name, tree, result, audited, manifest)
     actual, objects = retry.scan_fd(fd, objects=True)
     matches(tree, actual, action)
     if saved is not None:
@@ -204,7 +262,8 @@ def execute(action, manifest_sha256, checksum=None, apply=False, only=None):
         native = stack.enter_context(directory(BASE))
         fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
         manifest = review(manifest_sha256)
-        need(only is None or only in CANDIDATES, 'unreviewed trial')
+        trials = manifest['superseded']
+        need(only is None or only in trials, 'unreviewed trial')
         anchor = stack.enter_context(directory(BASE/AUDIT))
         audited = recovery(anchor)
         _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
@@ -212,28 +271,49 @@ def execute(action, manifest_sha256, checksum=None, apply=False, only=None):
         focus = manifest['current']
         if action != 'restore':
             successor = stack.enter_context(directory(BASE/focus))
-            current = current_objects(focus, successor, manifest, base)
-        saved = None if action == 'plan' else parse(committed(PLAN, checksum))['copies']
-        need(saved is None or saved.keys() == CANDIDATES.keys(), 'wrong plan roster')
+        series = manifest['schema'] == 2
+        plan = SERIES_DIR/'plan.json' if series else PLAN
+        saved = None if action == 'plan' else parse(committed(plan, checksum))['copies']
+        need(saved is None or saved.keys() == trials.keys(), 'wrong plan roster')
         copies = {} if saved is None else dict(saved)
         targets = {n:stack.enter_context(directory(BASE/n))
-                   for n in CANDIDATES if only in (None,n)}
-        fds = [native, anchor, *targets.values()] + ([] if current is None else [successor])
+                   for n in trials if only in (None,n)}
+        fds = [native, anchor, *targets.values()] + ([] if action == 'restore' else [successor])
         stats = [os.fstat(fd) for fd in fds]
         need(len({s.st_ino for s in stats}) == len(stats) and len({s.st_dev for s in stats}) == 1,
              'aliased builds or different filesystems')
         pending, stamps, probes = {}, {}, {}
         space = os.fstatvfs(native)
         blocks = files = 0
-        for name, fd in targets.items():
-            copies[name], pending[name], stamps[name] = inspect(name, fd, base, anchor, audited, current,
-                manifest, None if saved is None else saved[name], action)
+        previous, eligible = None, audited
+        # Stream one archive at a time. Earlier trials may already be sparse.
+        # Check the retained successor last, before any mutation.
+        for name in (SERIES if series else (*targets, focus)):
+            if name == focus and action == 'restore':
+                break
+            record = archived(name, manifest, base)
+            if series:
+                previous = lineage(name, *record, previous, eligible)
+                if name == SERIES[0]:
+                    eligible = {m+'.vo': audited[m+'.vo'] for m in record[1]['reused_modules']}
+            if name == focus:
+                current = current_objects(focus, successor, manifest, base, record)
+                del record
+                need(all(current.get(leaf) == eligible[leaf] for target in targets
+                         for leaf in copies[target]), 'missing later compiler coverage')
+                break
+            if name not in targets:
+                del record
+                continue
+            copies[name], pending[name], stamps[name] = inspect(name, targets[name], base, anchor,
+                eligible, manifest, None if saved is None else saved[name], action, record)
+            del record
             for leaf in pending[name]:
                 _, mode, stamp, size = copies[name][leaf]
                 probes.setdefault(mode, stamp)
                 blocks += (size + space.f_frsize - 1) // space.f_frsize
                 files += 1
-        index = dict(schema=1, audit=AUDIT, bindings=AUDIT_PINS, manifest_sha256=manifest_sha256,
+        index = dict(schema=manifest['schema'], audit=AUDIT, bindings=AUDIT_PINS, manifest_sha256=manifest_sha256,
                      base=retry.V4, copies=copies, **FLAGS)
         if action == 'plan':
             return index
@@ -251,7 +331,7 @@ def execute(action, manifest_sha256, checksum=None, apply=False, only=None):
                     attached(focus, successor)
                 change(name, fd, native, anchor, copies[name], pending[name], stamps[name], action == 'retire')
                 attached(name, fd)
-                rows, remaining, _ = inspect(name, fd, base, anchor, audited, current, manifest,
+                rows, remaining, _ = inspect(name, fd, base, anchor, eligible, manifest,
                                              copies[name], action if action == 'retire' else 'check')
                 need(rows == copies[name] and not remaining, 'incomplete update')
             attached(AUDIT, anchor)
