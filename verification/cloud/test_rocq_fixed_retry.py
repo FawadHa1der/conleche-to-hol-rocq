@@ -96,16 +96,57 @@ class FixedRetry(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'topological'):
             self.retry(previous=encode(data))
 
+    def extend(self, changed=('A',)):
+        return retry.replan(self.before, digest(self.before), changed, self.root,
+                            [self.extra], targets=self.targets)
+
+    def test_new_targets_share_dependencies_with_old_ones(self):
+        self.a.write_text('Check Type.')
+        (self.src / 'D.v').write_text('From ConLeche Require Import B.')
+        (self.extra / 'E.v').write_text('From ConLeche Require Export C D.')
+        self.targets = ['D', 'E']
+        with patch.object(retry, 'imports', wraps=retry.imports) as calls:
+            updated = self.extend([])
+        self.assertEqual([c.args[0].stem for c in calls.call_args_list], ['D', 'E'])
+        self.assertEqual(updated, self.full())
+
+    def test_added_and_removed_edges_and_pruned_targets(self):
+        self.targets = ['B']
+        (self.src / 'D.v').write_text('From ConLeche Require Import A.')
+        self.b.write_text('From ConLeche Require Import D.')
+        self.assertEqual(self.extend(['A', 'B']), self.full())
+        self.b.write_text('Check Set.')
+        self.assertEqual(self.extend(['B']), self.full())
+        with self.assertRaisesRegex(ValueError, 'outside selection'):
+            self.extend(['A', 'B'])
+
+    def test_reject_new_cycle_missing_and_unclaimed_edit(self):
+        self.targets = ['D']
+        with self.assertRaisesRegex(ValueError, 'missing source'):
+            self.extend()
+        (self.src / 'D.v').write_text('From ConLeche Require Import B.')
+        with self.assertRaisesRegex(ValueError, 'source change set'):
+            self.extend([])
+        self.a.write_text('From ConLeche Require Import D.')
+        with self.assertRaisesRegex(ValueError, 'cycle'):
+            self.extend()
+
+    def test_reject_empty_and_duplicate_root_sets(self):
+        self.a.write_text('Check Type.')
+        for self.targets in ([], ['B', 'B']):
+            with self.subTest(targets=self.targets), self.assertRaises(RuntimeError):
+                self.extend([])
+
     def test_cli_recovers_both_files_and_rejects_overwrite(self):
         base, via, out = (self.root / k for k in ['base.json','via.json','out.json'])
         base.write_bytes(self.before)
         via.write_bytes(encode(pack(self.before, self.before, self.original_pins)))
         args = ['retry', str(base), str(base), str(out), '--via', str(via),
                 '--changed', 'A', '--plan-sha256', digest(self.before), '--extra-root', str(self.extra)]
-        original = retry.fixed_graph
+        original = retry.replan
         def in_fixture(*a, **k):
             return original(*a, root=self.root, **k)
-        with patch('sys.argv', args), patch.object(retry, 'fixed_graph', side_effect=in_fixture):
+        with patch('sys.argv', args), patch.object(retry, 'replan', side_effect=in_fixture):
             with redirect_stdout(io.StringIO()):
                 retry.main()
                 with self.assertRaises(FileExistsError):

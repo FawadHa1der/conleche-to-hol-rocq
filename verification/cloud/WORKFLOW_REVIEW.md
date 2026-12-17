@@ -330,6 +330,21 @@ spent over 6,650 seconds in the recursive checker. Checking separately
 would traverse the same expensive prerequisites more than once.
 Any interrupted run still requires a complete recursive check.
 
+### Changed targets and local conversion cost
+
+For a pinned plan using the same parser, a retry with new ordered
+roots can [hash the entire selection and parse only additions and
+edits](evidence/rocq-target-replan-v1/README.md). The 7,155-module
+case took 0.533 seconds, compared with 9.098 seconds for a full
+source parse. Both plan and pin files matched byte for byte.
+Keep both coqdep passes and all compiler and kernel checks.
+
+In the [arena proof](evidence/x64-rom-copy-prep-v3/README.md),
+abstracting the continuation avoided conversion inside a large bounds
+test. The same theorem went from a 45-second timeout to a 2.372-second
+compile. For other long sequences the local write or read can often
+be checked separately before instantiating its continuation.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
