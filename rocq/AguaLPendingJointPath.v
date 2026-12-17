@@ -23,7 +23,7 @@ Module E := AguaLPendingKeyEntry.
 Module C := AguaLPendingChildRead.
 Module D := AguaLPendingChildScope.
 Module A := AguaLPendingChildArrayScope.
-Local Opaque AguaCheckerSourceProgram U W exec invoke.
+Local Opaque AguaCheckerSourceProgram U W exec.
 Definition Valid owner n c s :=
   (silent c = true /\ K.quiet c = true) \/
   (safe c = true /\ C.Good (heap s) /\ D.At owner n c s /\ J.Info owner n c s /\

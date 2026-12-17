@@ -171,6 +171,18 @@ Proof.
   exact (cursor_guard b Q d Code Slot Next).
 Qed.
 
+Local Lemma final_six b (Q : X64.state -> Prop) d limit :
+  ParentImage b (dmem d) -> NameSlot d 6 (W 2) ->
+  load 8 (dmem d) (addr d (slot R15 1488)) = Some (U limit) ->
+  10 <= U limit ->
+  Q (State (compared (compared d limit) (W 2)) (romNameOffset b 209)) ->
+  resume 6 Q (State (plusEight d) (romNameOffset b 177)).
+Proof.
+  intros Code Slot Read Fit Next.
+  refine (length_guard b 4%nat Q d limit Code Read Fit _).
+  exact (final_four b Q (compared d limit) Code Slot Next).
+Qed.
+
 Lemma twelve_steps b d limit :
   ParentImage b (dmem d) -> regs d RAX = W 0 -> regs d RDI = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 16) = Some old) ->
@@ -199,8 +211,8 @@ Proof.
   refine (reload b 7%nat _ z 168 (slot RSP 48) (op_168 b) Z _ _).
   { rewrite parent_sp48. exact Index. }
   refine (plus b 6%nat _ z 173 (op_173 b) Z _).
-  refine (length_guard b 4%nat _ z limit Z Length Fit _).
-  refine (final_four b _ (compared z limit) Z Index _). reflexivity.
+  refine (final_six b _ z limit Z Index Length Fit _).
+  exact (eq_refl (parentState b d limit)).
 Qed.
 
 Local Transparent resume.
