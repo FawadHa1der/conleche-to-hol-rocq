@@ -1,0 +1,77 @@
+"""Compare the target planner and full planner on saved source selections."""
+from pathlib import Path
+import json
+import sys
+import time
+
+here = Path(__file__).resolve().parent
+cloud = here.parents[1]
+sys.path.insert(0, str(cloud))
+from rocq_dependencies import plan
+from rocq_fixed_retry import replan
+from rocq_incremental import need
+from rocq_plan_delta import digest, encode, pack, unpack
+
+native = Path('/workspace/.proof-native')
+roots = [here.parent / 'name-promotion-control-f7-independent-source-v2/generated-source-snapshots',
+         native / 'linux-generated', native / 'checker-byte-groups-v1', native / 'checker-link-segments-v3']
+base = (here.parent / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+shared, _ = unpack(base, json.loads((here.parent / 'agua-output-report-v1/delta.json').read_bytes()))
+
+
+def saved(name):
+    raw, _ = unpack(shared, json.loads((here.parent / name / 'delta.json').read_bytes()))
+    return raw
+
+
+def compare(old, targets):
+    started = time.monotonic()
+    new, pins = replan(old, digest(old), ['X64RomVectorTail'], extra_roots=roots, targets=targets)
+    middle = time.monotonic()
+    full = plan(targets, extra_roots=roots)
+    want = encode(full), encode({n: row['sha256'] for n, row in full['modules'].items()})
+    end = time.monotonic()
+    need((new, pins) == want, 'new planner differs from full traversal')
+    return (new, pins), dict(roots=targets, source_hashes=full['module_count'],
+                             imports=sum(len(row['imports']) for row in full['modules'].values()),
+                             full_seconds=round(end-middle, 4), retry_seconds=round(middle-started, 4),
+                             matched_plan_sha256=digest(new), matched_pins_sha256=digest(pins))
+
+
+from rocq_group_report import report, uncomment
+import re
+
+trial = saved('x64-rom-list-call-v1')
+old = json.loads(trial)
+query = json.loads((here / 'queries.json').read_text())
+targets = ["X64DriverRomVector","X64DriverRomNamesLoop","X64DriverRomPair","X64RomPairAssumptions","X64DriverInitialReader","X64InitialReaderAssumptions","X64DriverRomLs","X64RomLsAssumptions","X64DriverReservedCalls","X64ReservedCallAssumptions"]
+names = ["X64ReservedRows","X64ReservedSlots","X64ReservedEntry","X64ReservedSteps","X64ReservedCall","X64ReservedRestore","X64ReservedRun","X64RomZeroBytes","X64RomZeroCall","X64RomZeroRun","X64RomSuccBytes","X64RomSuccCall","X64RomSuccRun","X64RomSortBytes","X64RomSortCall","X64RomSortRun","X64RomPublishBytes","X64RomPublishGuard","X64RomPublishSteps","X64RomPublishCell","X64RomPublishFrame","X64RomPublishResult","X64RomPublishReturn","X64ReservedTrace","X64DriverReservedCalls"]
+need(query['files'] == len(names) and list(query['queries']) == names
+     and query['names'] == 152 and query['report'] == targets[-1]
+     and old['targets'] == targets[:-2], 'wrong source or target set')
+proofs = 0
+for n in names:
+    src = uncomment((cloud.parents[1] / 'rocq' / (n + '.v')).read_text())
+    need(src.strip().endswith('End ' + n + '.') and src.count('Proof.') == src.count('Qed.'), n)
+    proofs += src.count('Proof.')
+    public = re.findall(r'^(?:Lemma|Theorem) (\w+)', src, re.M)
+    need(['ConLeche.' + n + '.' + n + '.' + key for key in public] == query['queries'][n],
+         'incomplete report ' + n)
+data = report(query['queries'])
+need(proofs == 159 and sum(map(len, query['queries'].values())) == 152 and
+     data == (cloud.parents[1] / 'rocq' / (targets[-1] + '.v')).read_bytes()
+     and digest(data) == query['report_sha256'], 'wrong theorem inventory')
+sources, summary = compare(trial, targets)
+modules = json.loads(sources[0])['modules']
+latest = json.loads(saved('x64-rom-pair-report-v7'))['modules']
+need(all(modules[n] == row for n, row in latest.items())
+     and latest['X64RomVectorTail'] != old['modules']['X64RomVectorTail']
+     and all(modules[n] == row for n, row in old['modules'].items() if n != 'X64RomVectorTail')
+     and modules.keys() - old['modules'].keys() == set(names + [targets[-1]]), 'changed closure')
+if sys.argv[1:] == ['--save']:
+    with (here / 'delta.json').open('xb') as stream:
+        stream.write(encode(pack(shared, *sources)))
+need(unpack(shared, json.loads((here/'delta.json').read_bytes())) == sources, 'changed plan or pins')
+summary.update(prior_sources=len(old['modules']), added_sources=names + [targets[-1]],
+               queries=query['names'], proof_acceptance=False, full_port_complete=False)
+print(json.dumps(summary, indent=2, sort_keys=True))
