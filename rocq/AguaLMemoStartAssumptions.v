@@ -1,0 +1,41 @@
+(** One assumption traversal for the whole selection. The report
+    must print a closed context before any kernel review. *)
+From ConLeche Require Import AguaLPendingMemoStartInduction
+  AguaLPendingMemoStartBounds
+  AguaLPendingMemoStartCore
+  AguaLPendingMemoStartOutside
+  AguaLPendingMemoStartVisit
+  AguaLPendingMemoStartResolved.
+
+Print Assumptions ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.closed
+  ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.atomic
+  ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.call
+  ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.next
+  ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.sound
+  ConLeche.AguaLPendingMemoStartInduction.AguaLPendingMemoStartInduction.invoke_safe
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.checked
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.stable
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.retained
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.weaken
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.clear
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.update
+  ConLeche.AguaLPendingMemoStartBounds.AguaLPendingMemoStartBounds.bounded
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.selected_checked
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.code
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.strict
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.through
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.broad
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.early
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.finish
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.body_safe
+  ConLeche.AguaLPendingMemoStartCore.AguaLPendingMemoStartCore.core
+  ConLeche.AguaLPendingMemoStartOutside.AguaLPendingMemoStartOutside.outside_checked
+  ConLeche.AguaLPendingMemoStartOutside.AguaLPendingMemoStartOutside.exceptional
+  ConLeche.AguaLPendingMemoStartOutside.AguaLPendingMemoStartOutside.stale
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.separate
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.initial
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.phase
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.seeded
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.prefix
+  ConLeche.AguaLPendingMemoStartVisit.AguaLPendingMemoStartVisit.visit
+  ConLeche.AguaLPendingMemoStartResolved.AguaLPendingMemoStartResolved.both.
