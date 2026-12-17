@@ -21,7 +21,12 @@ Unset Implicit Arguments.
 Module AguaLPendingTempParamBounds.
 Local Notation P := AguaCheckerSourceProgram.
 Module D := AguaLPendingLevelParam.
-Local Opaque AguaCheckerSourceProgram U W keyedProbe.
+Local Opaque AguaCheckerSourceProgram U W.
+Lemma probe_param m t key :
+  keyedProbe 15 m t (fnvWord key) key =
+  storeProbe (constructorSchema CParam) m t (fun _=>true) true key (fnvWord key).
+Proof. unfold keyedProbe,storeProbe. reflexivity. Qed.
+Local Opaque keyedProbe.
 Lemma fits b i : U b <= 2415919104 -> U i <= 67108864 -> Low (add b i).
 Proof.
   intros A B. unfold Low. rewrite add_unsigned. pose proof (U_range b). pose proof (U_range i).
@@ -38,14 +43,14 @@ Lemma hit m t tb i key j d :
   U i <= 67108864.
 Proof.
   intros Rel Layout Probe. symmetry in Probe.
-  change (storeProbe (constructorSchema CParam) m t (fun _=>true) true key (fnvWord key)=[W 1;i;j;d]) in Probe.
+  rewrite probe_param in Probe.
   assert (Index:U i<nodeCapacity (constructorSchema CParam)).
   { eapply (proj2 (store_probe_hit_index_bounds word word LevelKind (constructorSchema CParam) X64Words.eqb
       (fun m t i key=>field (constructorSchema CParam) m t i (W 0)=key)
       (fun m t i=>fnvWord (field (constructorSchema CParam) m t i (W 0)))
       (fun m t i key=>key=field (constructorSchema CParam) m t i (W 0)) m t
       tb (fun _=>true) true key (fnvWord key) i j d Rel Layout Probe)). }
-  change (U i < 67108864) in Index. lia.
+  apply Z.lt_le_incl. exact Index.
 Qed.
 Theorem scratch_low p fuel findName pushName sb s persistent scratch r final :
   U sb <= 2415919104 -> locals s 1=fnvWord (locals s 0) ->

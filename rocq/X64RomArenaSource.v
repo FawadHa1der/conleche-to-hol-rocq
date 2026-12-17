@@ -45,6 +45,7 @@ Lemma cursor_zero input pins :
   ld64 (nanonPushed input pins) (tier0 1) (W 0) = Ok (W 0).
 Proof.
   unfold nanonPushed. rewrite cursor_count_write.
+  unfold ld64. rewrite !AguaLArenaWriteRecord.words_set64_other by discriminate.
   change (ld64 (presized input pins) (tier0 1) (W 0) = Ok (W 0)).
   apply presized_zero_read.
   - cbn [In]. unfold tier0. intuition discriminate.

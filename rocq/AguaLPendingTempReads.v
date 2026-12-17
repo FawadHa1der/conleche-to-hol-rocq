@@ -48,6 +48,12 @@ Proof.
   intros Run Width. injection Run as Flag Last. subst r. intros _.
   split;apply Small;[exact (Width x eq_refl)|exact zero].
 Qed.
+Lemma halves x : Low (half32b false x) /\ Low (half32b true x).
+Proof.
+  unfold Low. split.
+  - rewrite A.half32b_low,A.low_half_unsigned. exact (proj2 (A.lower_half_range x)).
+  - rewrite A.half32b_high,A.high_half_unsigned. exact (proj2 (A.upper_half_range x)).
+Qed.
 Lemma binary k a g s r t :
   step P (exec P k)
     (Return [Const (W g);Ld32H a (Var 3) (Var 4) false;Ld32H a (Var 3) (Var 4) true])
@@ -57,9 +63,7 @@ Proof.
   destruct (ld64 (heap s) (tierA a (locals s 3)) (locals s 4)) as [x|err];
     cbn [bind];[|discriminate].
   intro Run. injection Run as Flag Last. subst r. intros _.
-  split;apply Small;unfold Low;cbn [retVal hd tl].
-  - rewrite A.half32b_low,A.low_half_unsigned. exact (proj2 (A.lower_half_range x)).
-  - rewrite A.half32b_high,A.high_half_unsigned. exact (proj2 (A.upper_half_range x)).
+  split;apply Small;[exact (proj1 (halves x))|exact (proj2 (halves x))].
 Qed.
 Lemma param k es s r t :
   step P (exec P k) (Return (Const (W 4)::es)) s = Ok (r,t) ->
