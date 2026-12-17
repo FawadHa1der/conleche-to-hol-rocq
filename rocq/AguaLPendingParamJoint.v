@@ -64,15 +64,15 @@ Proof.
     Table Cache Other Stable Raw Run.
   assert (Active : PCode.active root = true) by
     (unfold G.ordinary in Ordinary;apply andb_true_iff in Ordinary;exact (proj1 Ordinary)).
-  pose proof (AguaLPendingParamSlpPath.names _ _ _ _ Active Other Names) as Slp.
+  pose proof (AguaLPendingParamSlpPath.names root fuel args m Active Other Names) as Slp.
   pose proof (V.singleton _ Names) as One.
-  pose proof (O.sources _ _ _ _ Active Raw (N.names _ _ _ _ Active No One) Slp) as Sources.
-  pose proof (D.params _ _ _ _ Active Sources Ordinary Table) as Params.
-  destruct (A.advance _ _ _ _ base _ _ _ Allowed Ordinary Pass No Outside Route Node Entry Bound
+  pose proof (O.sources root fuel args m Active Raw (N.names root fuel args m Active No One) Slp) as Sources.
+  pose proof (D.params root fuel args m Active Sources Ordinary Table) as Params.
+  destruct (A.advance root fuel args m base graph vs t Allowed Ordinary Pass No Outside Route Node Entry Bound
     Seen Good Rows One Cache Stable Params Run) as (Effects & Project & Sort & _ & End).
   pose proof (V.preserved _ _ (AguaLPendingNameFrame.call _ _ _ _ _ _ Active Run) Names) as After.
   exact (conj Effects (conj Project (conj Sort
-    (conj After (conj (D.final _ _ _ _ Active Sources _ _ Ordinary Run Table) End))))).
+    (conj After (conj (D.final root fuel args m Active Sources vs t Ordinary Run Table) End))))).
 Qed.
 
 Theorem both m count last j pc v g k s t f base graph :

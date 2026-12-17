@@ -235,6 +235,23 @@ Record ParentResult b G input pins origin v : Prop := {
   pr_length : 10 <= U (address (List.length pins))
 }.
 
+Local Lemma moved_slot d i v : NameSlot d i v -> NameSlot (setReg d RAX (W 2)) i v.
+Proof. exact (fun H => H). Qed.
+Local Lemma same_slot d i v limit : NameSlot d i v -> NameSlot (compared d limit) i v.
+Proof. exact (fun H => H). Qed.
+Local Lemma saved_handle d : NameSlot (savedIndex d) 2 (W 0).
+Proof.
+  apply (reader_slot_other (setReg (savedCursor d) RAX (W 2)) 6 2
+    (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
+  apply moved_slot.
+  apply (reader_slot_other (savedHandle d) 3 2 (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
+  exact (name_slot_store d 2 (W 0)).
+Qed.
+
+Local Lemma compared_slot d limit i v :
+  NameSlot d i v -> NameSlot (compared (compared d limit) (W 2)) i v.
+Proof. intro H. exact (same_slot _ i v (W 2) (same_slot d i v limit H)). Qed.
+
 Theorem check_parent b G input pins extra origin r u :
   LayoutOk G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra -> ParentOffStack b G ->
@@ -258,11 +275,7 @@ Proof.
   pose proof (parent_rax b G input pins origin y (W 2) Y) as A.
   destruct (parent_store b G input pins origin a 6 (W 2) Layout Apart A ltac:(lia))
     as [Own48 [Z Same48]].
-  assert (Handle : NameSlot z 2 (W 0)).
-  { apply (reader_slot_other a 6 2 (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
-    change (NameSlot y 2 (W 0)).
-    apply (reader_slot_other x 3 2 (W 2) (W 0) ltac:(lia) ltac:(lia) ltac:(lia)).
-    exact (name_slot_store d 2 (W 0)). }
+  pose proof (saved_handle d) as Handle.
   assert (Cursor : NameSlot y 3 (W 2)) by exact (name_slot_store x 3 (W 2)).
   assert (Index : NameSlot z 6 (W 2)) by exact (name_slot_store a 6 (W 2)).
   destruct (parent_length b G input pins extra origin z Layout Table Match Z) as [Length Fit].
@@ -276,11 +289,13 @@ Proof.
   exists (parentState b d limit),rest. split; [exact Exec|]. split.
   - constructor.
     + reflexivity.
-    + change (ParentFrame b G input pins origin (compared (compared z limit) (W 2))).
-      apply compared_frame, compared_frame. exact Z.
-    + exact Handle.
-    + exact (reader_slot_other a 6 3 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia) Cursor).
-    + exact Index.
+    + exact (compared_frame b G input pins origin _ (W 2)
+        (compared_frame b G input pins origin z limit Z)).
+    + exact (compared_slot z limit 2 _ Handle).
+    + apply (compared_slot z limit 3 (W 2)).
+      exact (reader_slot_other a 6 3 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia)
+        (moved_slot _ _ _ Cursor)).
+    + exact (compared_slot z limit 6 _ Index).
     + reflexivity.
     + exact (cr_cursor _ _ _ _ _ _ Result).
     + exact Fit.
