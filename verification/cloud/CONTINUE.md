@@ -365,7 +365,9 @@ passed the open-site comparison in both directions. The [integrated
 replay](evidence/hol-rows-111-166-v7/README.md) then loaded all sources,
 emitted 320 exports and 42 declarations and stopped at declaration 43,
 SOURCE_BULK_RESIDUAL_HEAD. Its fresh quotation has two independent
-type variables. Registration remains at row 110.
+type variables. The [next replay and independent review](evidence/hol-rows-111-166-v8/README.md)
+passed all 56 sources, 320 closed exports, 154 declarations, three
+types and six witnesses. Registration now reaches row 166.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
@@ -507,11 +509,17 @@ It stopped with unsolved goals in Source_bulk_inference_frames.
 The [isolated repair](evidence/hol-chained-frames-trials-v1/README.md)
 passed all 36 statements. The [ninth replay and review](evidence/hol-linux-knot-65-110-v9/README.md)
 passed through row 110. All 288 exports, 102 declaration equations,
-four new types and eight witnesses matched. This gives a checked
-mathematical prefix of **451** and leaves 1,307 rows in this sequence.
-For the next run use the reviewed result digest
-`a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9`
-with `/workspace/.proof-native/hol-linux-knot-65-110-v9`.
+four new types and eight witnesses matched. The [row 166 review](evidence/hol-rows-111-166-v8/component-review.json)
+extends the mathematical prefix from 451 to **507**. There are 1,251
+sources remaining in this sequence. Keep both predecessor builds.
+
+| Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
+| --- | --- |
+| hol-linux-knot-65-110-v9 | `a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9` |
+| hol-rows-111-166-v8 | `8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d` |
+
+The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
+has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
 
 [OCaml compilation](replay_hol_knot.py) groups up to 16 adjacent
 files with identical arguments, including all opens, search paths
