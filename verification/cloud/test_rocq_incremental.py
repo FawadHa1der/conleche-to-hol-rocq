@@ -115,10 +115,57 @@ class IncrementalTests(unittest.TestCase):
         alias.symlink_to(self.origin, target_is_directory=True)
         self.assertEqual(origins.hash(alias / 'A.vo'), origins.hash(self.origin / 'A.vo'))
         origins.recheck()
+        origins.release_for_kernel()
         alias.unlink()
         alias.symlink_to(other, target_is_directory=True)
         with self.assertRaisesRegex(RuntimeError, 'origin path changed during use'):
             origins.recheck()
+
+    def test_release_preserves_every_file_check(self):
+        origins = self.origins()
+        origins.module(self.origin, 'B')
+        hashes, spellings = origins.hashes.copy(), origins._resolved.copy()
+        self.assertTrue(origins.documents and origins.contexts and origins.verified)
+        origins.recheck()
+        origins.release_for_kernel()
+        self.assertFalse(origins.documents or origins.contexts or origins.verified)
+        self.assertEqual((origins.hashes, origins._resolved), (hashes, spellings))
+        with patch.object(inc, 'sha', wraps=inc.sha) as hashed:
+            origins.recheck()
+        self.assertCountEqual([c.args[0] for c in hashed.call_args_list], hashes.keys())
+        (self.origin / 'evidence/B/command.log').write_text('changed')
+        with self.assertRaisesRegex(RuntimeError, 'origin changed during use'):
+            origins.recheck()
+
+    @unittest.skipUnless(hasattr(os, 'posix_fadvise') and Path('/proc/self/fd').is_dir(), 'Linux')
+    def test_origin_advice_only_on_regular_canonical_files(self):
+        target = self.origin / 'A.vo'
+        link = self.root / 'linked'
+        link.symlink_to(target)
+        before = target.read_bytes()
+        with patch.object(inc.os, 'posix_fadvise', side_effect=OSError('unsupported')) as hint:
+            for p in [self.origin, link, self.root / 'absent']:
+                inc._advise_origin(p)
+            hint.assert_not_called()
+            inc._advise_origin(target)
+            hint.assert_called_once()
+            self.assertEqual(hint.call_args.args[1:], (0, 0, os.POSIX_FADV_DONTNEED))
+            with self.assertRaises(OSError):
+                os.fstat(hint.call_args.args[0])
+        self.assertEqual(target.read_bytes(), before)
+
+    def test_original_object_change_after_release_invalidates_build(self):
+        release = inc.Origins.release_for_kernel
+        def changed(origins):
+            release(origins)
+            (self.origin / 'A.vo').write_text('changed')
+        log = 'CONTEXT SUMMARY\n' + ''.join('* ' + c + ' <none>\n' for c in inc.fresh.CATEGORIES)
+        with patch.object(inc.Origins, 'release_for_kernel', changed):
+            with self.assertRaisesRegex(RuntimeError, 'origin changed during use'):
+                self.fixture_build(kernel_log=log)
+        result = json.loads((self.root / 'build/result.json').read_text())
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['recursive_kernel_checked'])
 
     def test_changed_metadata_between_hash_and_read_rejected(self):
         origins = self.origins()

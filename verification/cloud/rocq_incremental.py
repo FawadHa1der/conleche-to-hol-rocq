@@ -5,12 +5,14 @@ Successful compiler receipts justify object reuse, not proof acceptance or an
 accepted partial certificate. Compile-only mode is explicitly diagnostic.
 """
 import argparse
+import gc
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import traceback
 
 import rocq_fresh_v2 as fresh
@@ -529,6 +531,37 @@ class Origins:
         for path, digest in self.hashes.items():
             need(sha(path) == digest, 'origin changed during use: ' + str(path))
 
+    def release_for_kernel(self):
+        """Discard parsed staging records after selection and preflight.
+
+        Both the canonical paths and every original spelling remain pinned.
+        The post-kernel recheck resolves them again and reads every file.
+        """
+        self.documents.clear()
+        self.contexts.clear()
+        self.verified.clear()
+        gc.collect()
+        if hasattr(os, 'posix_fadvise') and hasattr(os, 'POSIX_FADV_DONTNEED'):
+            for path in self.hashes:
+                if path.is_relative_to('/workspace/.proof-native'):
+                    _advise_origin(path)
+
+
+def _advise_origin(path):
+    """Best-effort read-cache hint on completed inputs, outside proof commands."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            info = os.fstat(fd)
+            if (stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid()
+                    and os.readlink(f'/proc/self/fd/{fd}') == str(path)):
+                os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+        finally:
+            os.close(fd)
+    except OSError:
+        # Only the hint is optional. Neither content check uses this handler.
+        return
+
 
 def inspect_origins(origins):
     rows = []
@@ -751,6 +784,7 @@ def run_build(args, tools, tool_hashes, library_hashes, runtime, origins):
         if not args.compile_only:
             need(len(markers) == len(order), 'incomplete build before kernel')
             origins.recheck(); guard()
+            origins.release_for_kernel()
             need(fresh.libraries(args.prefix.resolve()) == library_hashes, 'toolchain/library changed')
             inputs = [build / (name + suffix) for name in order for suffix in ('.v', '.vo')]
             # Keep the constant trace in the ordinary, hashed command log for
