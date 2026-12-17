@@ -88,6 +88,13 @@ Theorem value_status b G input pins m s :
   regs d RAX = regs (machine s) RAX /\ regs d RDX = W 0 /\
   MemRel G m (dmem d) /\ ProgramResults G [regs (machine s) RAX] d.
 Proof.
+  assert (finish : forall d, Slice (replyStart b) replyOctets (dmem d) ->
+      Direct 2 (State d (offset (replyStart b) 133)) (State (setReg d RDX (W 0)) (finishPC b))).
+  { intros d C.
+    eapply (direct_step d (State (setReg d RDX (W 0)) (offset (replyStart b) 140))
+      (reply_133 b) C); [mov_zero|].
+    eapply (direct_step (setReg d RDX (W 0)) (State (setReg d RDX (W 0)) (finishPC b))
+      (reply_140 b) C); [intro bits; reflexivity|apply direct_end]. }
   intros Low High Layout Table Apart PC Base Heap Image Source.
   destruct s as [u p].
   cbn [pc machine] in PC,Base,Heap,Image |- *. subst p.
@@ -113,9 +120,7 @@ Proof.
       * exact (write_result G d6 7 42896 _ _ Table B6 eq_refl O7).
       * eapply (direct_step d7 (State d8 (offset (replyStart b) 133)) (reply_122 b) C7).
         -- exact (write_result G d7 8 42904 _ _ Table B7 eq_refl O8).
-        -- eapply (direct_step d8 _ (reply_133 b) C8); [mov_zero|].
-           eapply (direct_step (successful G u) _ (reply_140 b) C8);
-             [intro bits; reflexivity|apply direct_end].
+        -- exact (finish d8 C8).
   - split; [|exact (conj eq_refl (conj eq_refl (conj H8 Results)))].
     constructor.
     + exact I8.

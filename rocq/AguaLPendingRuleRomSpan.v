@@ -231,7 +231,8 @@ Lemma bigger k f args m vs t :
   run P k f args m = Ok (vs,t) -> PoolSmall t /\ span m <= span t.
 Proof.
   intros Safe Small Run.
-  exact (call _ _ _ _ _ _ (all_fuel k) Safe Small (from_run _ _ _ _ _ _ Run)).
+  exact (call k f args (State m (localsInit [])) vs (State t (localsInit []))
+    (all_fuel k) Safe Small (from_run _ _ _ _ _ _ Run)).
 Qed.
 
 End AguaLPendingRuleRomSpan.
