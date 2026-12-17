@@ -87,6 +87,10 @@ Proof.
     exact (conj eq_refl (conj Zero (conj eq_refl (st_space _ _ _ _ _ Store)))).
 Qed.
 
+Local Lemma release_fuel d :
+  regs (released d) R14 = regs (burned d) R14.
+Proof. reflexivity. Qed.
+
 Lemma entered b G m d s :
   LayoutOk G -> 0 <= b -> 2633170 + b < wordModulus -> Stored b G m d s ->
   0 < U (regs (machine s) R14) ->
@@ -104,7 +108,7 @@ Proof.
   - rewrite <- (st_fuel _ _ _ _ _ Store). reflexivity.
   - right. rewrite <- (st_fuel _ _ _ _ _ Store).
     split; [reflexivity|]. split; [exact Pos|]. split.
-    + exact (burned_positive_value (nextArgs (machine s)) Pos).
+    + rewrite release_fuel. exact (burned_positive_value (machine s) Pos).
     + split.
       * rewrite (release_stack G _ Layout (st_bounds _ _ _ _ _ Store)).
         pose proof (st_space _ _ _ _ _ Store). lia.
