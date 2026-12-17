@@ -42,3 +42,16 @@ receipts, outputs, next input maps, plan and preview. The runtime
 [request](request.gz) has 6,643 inputs. The [admission](admission.gz)
 and [driver prefix](driver-prefix.gz) are preserved independently
 of the eventual runtime outcome. No proof credit at admission.
+
+## Completed scheduled run
+
+[All 139 commands](driver.log) passed, including the 1,412.743-second
+runtime. The [terminal status](verify-driver.log) matches the launch
+and driver result. The [runtime evidence](inspect-run.log) matches
+the original request, admission, driver prefix and 6,643 inputs.
+This run loaded 1,165 units including all earlier initializers.
+The [verified archive](verify-archive.log) preserves all 3,124 entries
+of the working build. Preserve both earlier failures separately.
+
+The successful command alone gives no new source credit. Require
+independent reconstruction and review before updating coverage.
