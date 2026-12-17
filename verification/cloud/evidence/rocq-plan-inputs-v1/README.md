@@ -101,3 +101,14 @@ regenerate the index from partial data or ignore failed hash checks.
 All [11 fixture tests](tests.log) passed.
 The tests leave live files unchanged. Review the current inventory
 before applying any storage change.
+
+## Reviewed input copies
+
+The [first index](b62e33c64ff053d30a93783dea9bbf5dea44025022b868da9f3c3adb98d77f72.json)
+covers 157 pairs with 365,712,304 raw bytes and 60,535,615 encoded
+bytes. For this batch use the following digest.
+
+    p=b62e33c64ff053d30a93783dea9bbf5dea44025022b868da9f3c3adb98d77f72
+
+Keep all frames alongside the earlier inputs under the private cache.
+Current compilers and retry plans use the separate build-local files.

@@ -81,3 +81,8 @@ proof credit. `proof_acceptance=false`, `full_port_complete=false`.
 Use `58f9d7dd507cb59e5845eb7b7270380f9869a484f06a52d287ebf1b9c62ca663` for `p`.
 The [manifest](manifest.json) matches the second failure and all
 3,134 archive entries. Only the duplicate runtime log is eligible.
+
+The [application](retired.json) matched the [dry run](before.json).
+The [archive verification](verify-after.json) and [repeat dry run](checked.json)
+passed with no remaining changes. The published archive and all other
+runtime files are unchanged.

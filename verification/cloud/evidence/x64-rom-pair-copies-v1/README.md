@@ -107,3 +107,7 @@ local command input and output in v1 through v8 and from the
 eighth run's compiler origin hash inventory. Keep the full v7
 origin for the [focused trial](../x64-rom-tail-focus-v1/README.md)
 and the [successful v8 build](../x64-rom-pair-report-v8/README.md).
+
+The [dry run](before.json) and [application](retired.json) agree.
+The [repeat check](checked.json) verified the retained compiles and
+found zero remaining changes in all six trials.
