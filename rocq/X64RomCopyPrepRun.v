@@ -89,10 +89,10 @@ Proof.
   eapply (range_steps (i:=654%nat) (n:=5%nat) (Q:=Q) d (W 4294967296) (W 2) (W 0)
     (op_654 b) (op_661 b) (op_666 b) (op_672 b) (op_677 b) (op_682 b)
     (live_image F) Length Size Pos Bound).
-  intros e [Keep Next RCX RDX].
+  intros e [Keep Next KeepC KeepD].
   pose proof (live_same e F Keep) as E.
   assert (At : regs e RDX = regs e R15).
-  { rewrite RDX, Reg. symmetry. exact (same_table _ _ Keep). }
+  { rewrite KeepD, Reg. symmetry. exact (same_table _ _ Keep). }
   pose proof (proj2 (copy_descriptors Table (live_parent E) At)) as Read.
   eapply (dest_pointer b e (headerBase G 0) Q (live_image E) Read
     (reader_slot_unchanged _ _ _ _ Keep Pos)).
@@ -112,7 +112,7 @@ Proof.
   - exact (reader_slot_unchanged _ _ _ _ AllSame (ar_tier _ _ _ _ _ _ Prior)).
   - exact (reader_slot_unchanged _ _ _ _ AllSame (ar_index _ _ _ _ _ _ Prior)).
   - exact (eq_trans Next' (eq_trans Next Count)).
-  - exact (eq_trans RCX' (eq_trans RCX Src)).
+  - exact (eq_trans RCX' (eq_trans KeepC Src)).
   - exact Dst.
   - exact Acc.
   - exact Source.

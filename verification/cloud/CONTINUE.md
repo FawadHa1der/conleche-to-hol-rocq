@@ -165,6 +165,13 @@ included. Worker invariants, temporary reads and reader installation
 remain explicit premises. The [next drafts](evidence/agua-worker-copy-prep-v2/README.md)
 use earlier guarded reads and locate the reader's 428 bytes in the
 loaded text. They were outside the 108-target request.
+The [worker retry](evidence/agua-worker-copy-prep-v3/README.md)
+compiled AguaLPendingTempReadSites.both. After separating local
+assignments from the continuation, the [reader retry](evidence/x64-rom-copy-prep-v3/README.md)
+compiled all 1,559 modules through X64RomMappedPrep.mapped_copy_prep.
+The numeric suffix reaches 212 ticks at rom_name +707, before the
+stores. Use these two compiler origins for the next combined check.
+Neither result has yet passed the recursive audit.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
