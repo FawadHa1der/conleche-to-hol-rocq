@@ -64,7 +64,7 @@ Qed.
 Lemma release56_sp d : regs (release56 d) RSP = offset (regs d RSP) 56.
 Proof.
   change (add (W 56) (regs d RSP) = offset (regs d RSP) 56).
-  rewrite add_comm. reflexivity.
+  unfold X64Words.add. rewrite Z.add_comm. reflexivity.
 Qed.
 
 Lemma reject_steps b d ret n Q :

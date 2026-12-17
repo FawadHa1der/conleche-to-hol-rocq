@@ -1,0 +1,58 @@
+(** One assumption traversal for the whole selection. The report
+    must print a closed context before any kernel review. *)
+From ConLeche Require Import X64ParCompactBytes
+  X64ParCompactCall
+  X64ParCompactRun
+  X64DriverParCompact
+  X64CheckAResultBytes
+  X64CheckAResultRead
+  X64CheckAResultSteps
+  X64DriverCheckAReturn
+  X64DriverCheckAComplete.
+
+Print Assumptions ConLeche.X64ParCompactBytes.X64ParCompactBytes.after_compact
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_piece
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_slice
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_0
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_5
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_10
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_14
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_18
+  ConLeche.X64ParCompactBytes.X64ParCompactBytes.compact_op_24
+  ConLeche.X64ParCompactCall.X64ParCompactCall.spill_keeps
+  ConLeche.X64ParCompactCall.X64ParCompactCall.compact_carry
+  ConLeche.X64ParCompactCall.X64ParCompactCall.compact_branch
+  ConLeche.X64ParCompactCall.X64ParCompactCall.compact_call
+  ConLeche.X64ParCompactCall.X64ParCompactCall.compact_zero
+  ConLeche.X64ParCompactCall.X64ParCompactCall.compact_transfer
+  ConLeche.X64ParCompactRun.X64ParCompactRun.compact_binding
+  ConLeche.X64ParCompactRun.X64ParCompactRun.compact_incoming
+  ConLeche.X64ParCompactRun.X64ParCompactRun.run_compact
+  ConLeche.X64ParCompactRun.X64ParCompactRun.compact_cases
+  ConLeche.X64DriverParCompact.X64DriverParCompact.after_compact_ready
+  ConLeche.X64DriverParCompact.X64DriverParCompact.after_compact_halt
+  ConLeche.X64DriverParCompact.X64DriverParCompact.par_compact
+  ConLeche.X64DriverParCompact.X64DriverParCompact.after_fold_trace
+  ConLeche.X64DriverParCompact.X64DriverParCompact.abi_compact
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_piece
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_slice
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_op_0
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_op_5
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_op_15
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_op_22
+  ConLeche.X64CheckAResultBytes.X64CheckAResultBytes.result_op_25
+  ConLeche.X64CheckAResultRead.X64CheckAResultRead.result_read
+  ConLeche.X64CheckAResultSteps.X64CheckAResultSteps.result_steps
+  ConLeche.X64CheckAResultSteps.X64CheckAResultSteps.result_frame
+  ConLeche.X64CheckAResultSteps.X64CheckAResultSteps.result_transfer
+  ConLeche.X64DriverCheckAReturn.X64DriverCheckAReturn.checked_return
+  ConLeche.X64DriverCheckAReturn.X64DriverCheckAReturn.checked_stop
+  ConLeche.X64DriverCheckAReturn.X64DriverCheckAReturn.checked_front_halt
+  ConLeche.X64DriverCheckAReturn.X64DriverCheckAReturn.checked_fold_halt
+  ConLeche.X64DriverCheckAReturn.X64DriverCheckAReturn.checked_compact_halt
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.compact_outcome
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.fold_outcome
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.front_outcome
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.observed_return
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.reserved_error
+  ConLeche.X64DriverCheckAComplete.X64DriverCheckAComplete.reader_return.
