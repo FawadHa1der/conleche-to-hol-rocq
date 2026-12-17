@@ -51,7 +51,15 @@ Definition CountSource input pins m :=
 Lemma pins_argument input pins h a t u m v r initial x final :
   AguaL.locals (give (pinsState input pins h a t u m v r initial) 2 x final) 0 =
     regs (machine initial) RDI.
-Proof. exact (intern_argument input pins initial). Qed.
+Proof.
+  assert (Keep : forall s : AguaL.state,
+      AguaL.locals (give (give (give (give (give s 2 (W 0) h)
+        2 (regs (machine a) RAX) t) 1 (regs (machine u) RAX) m)
+        2 (regs (machine v) RAX) r) 2 x final) 0 = AguaL.locals s 0).
+  { intro s. reflexivity. }
+  unfold pinsState, frontState, preludeState.
+  rewrite Keep. exact (intern_argument input pins initial).
+Qed.
 
 Lemma pins_source input pins h a t u m v r final w :
   SourceReturned input pins (afterPinsValue input pins h a t u m v r) final w ->
