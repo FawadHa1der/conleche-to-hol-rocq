@@ -34,3 +34,15 @@ the actual failure. Recheck every affected source hash and comparison.
 Static work only. The projected 174 targets require new compiler
 receipts and a separately registered full kernel profile.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Source and instruction comparison
+
+The [independent check](source_check.py) uses objdump on the pinned
+byte literals in memory and reconstructs all 181 capacity groups.
+It [matched](source-check.log) 39 call and pin instruction widths,
+14 signed transfers, 186 guard branches, the skipped block and 55
+AND instructions. It also checked both query lists and the four
+unchanged entry premises. The success counts only apply under the
+existing input and cut conditions. The short and mismatch cases
+are local results. Reproduce with `python3 -B verification/cloud/evidence/agua-worker-pins-build-v1/source_check.py`
+from the repository root. This gives no execution or kernel credit.
