@@ -18,8 +18,8 @@ from hol_knot_split_segment import FIRST, LAST, tactics
 from linux_job import sha
 from replay_hol_stage2 import CLOUD, prefix_digest, require
 
-RESULT1128 = None
-REV1128 = None
+RESULT1128 = '8e532ac66afcc1723dc8dbab13a9f77e9c2a849a7c10a5fc3eeff5c94027366d'
+REV1128 = 'e31098d1b19f8bace83446fe814c708a8a020ee2a76c21240f0f5c2fae43ea1f'
 ROWS = (*previous.ROWS, 1128)
 HISTORY_TEMPLATE = 'be7b5a6973e2cc95be7cae881211e731ee5e9a86fe6f2eb2ccb0e05986a88bab'
 HERE = Path(__file__).resolve().parent

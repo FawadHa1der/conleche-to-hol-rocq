@@ -62,3 +62,14 @@ observer digest changed. All 25 proposed fields agree with the
 independent preview. The [38 driver and registry tests](../hol-rows-1351-1417-v1/runner-tests-projection.log)
 and 15 reviewer tests are offline checks. Both controls follow the
 version 3 history retry. Its actual result and review are still required.
+
+## History v3 accepted
+
+The driver and reviewer now bind the observed [history result](../hol-rows-1002-1128-v3/driver-exit.json)
+and [independent review](../hol-rows-1002-1128-v3/component-review.json).
+The [runner](runner-static-bound.json) and [independent](offline-bound.json)
+previews both match their earlier projections byte for byte. The joined
+previews also match. All [38 shared tests](../hol-rows-1351-1417-v1/runner-tests-bound.log),
+[15 split tests](tests-bound.log) and [six joined tests](../hol-rows-1351-1417-v1/tests-bound.log)
+passed again. No new split exports have been accepted. The joined
+tail still requires actual result and review digests from this run.
