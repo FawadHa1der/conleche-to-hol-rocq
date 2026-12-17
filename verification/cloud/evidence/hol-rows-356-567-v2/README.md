@@ -48,3 +48,14 @@ processes. Check driver.log, driver-exit.json and the original
 attempt directory before considering another launch. Startup
 includes reconstruction of the five earlier builds. No acceptance
 is inferred from an empty log or any individual successful command.
+
+## Runtime admission
+
+All 191 compilation commands, the link and the linked unit inventory
+reported success. The [inspection](inspect-start.log) matched the
+[driver prefix](driver-prefix.gz) to the preview and each attempt,
+checked the evidence digests of the 193 receipts and followed their
+cumulative input and output maps up to the [runtime request](request.gz).
+Its 5,602 input files include the generated objects. The [admission
+record](admission.gz) belongs to that same attempt. The mathematical
+replay and both reviews are still pending at this checkpoint.
