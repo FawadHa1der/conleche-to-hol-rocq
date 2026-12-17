@@ -15,6 +15,7 @@ CASES = (
     (j.FIRST, 'dae599916db40e4bfb9e9c8ef7ed0df3cc6dd4d4e0c86e006e404966fa7b3bf6'),
     ('agua-worker-eq-audit-v1', '5a663d063717244bf883f5fc8d9b78e874e2297d0b791531dcdefda7089f6bf7'),
     ('agua-worker-presize-audit-v3', '6961cbd4d113d37e0e61f0301e8469b4dd3709d8782418d61e515addcfb82db9'),
+    ('agua-worker-first-miss-audit-v1', '44545982250a52006e951a21c6fb17b187cd6522861eda88f27b251af8cc281c'),
     ('agua-worker-presize-audit-v2', '3075e42c85b2b875b5ca90db94394030010dbd39f65d0dc2489011d3e6ae5022'),
 )
 

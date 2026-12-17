@@ -195,6 +195,25 @@ WORKER_PRESIZE_TARGETS = (
 )
 WORKER_PRESIZE_CLOSURE_SHA256 = '907fd9f019da539aff299bffa064601d4f0a00437e74d1fb009348867dd5fc01'
 
+WORKER_FIRST_MISS_TARGETS = WORKER_PRESIZE_TARGETS + (
+    'AguaLPendingRuleDeclKeep',
+    'AguaLPendingRuleHeaders',
+    'AguaLPendingRulePublish',
+    'AguaLPendingRuleBasis',
+    'AguaLPendingRuleBasisRom',
+    'AguaLPendingRuleRomSpan',
+    'AguaLPendingRuleRomCi',
+    'AguaLPendingRuleRomRow',
+    'AguaLPendingRuleRomResolved',
+    'X64DriverNumericOrdered',
+    'X64ReplyMapped',
+    'X64DriverNumericAligned',
+    'X64DriverNumericReturn',
+    'X64ReaderMapped',
+    'X64AlignedReaderReplyAssumptions',
+)
+WORKER_FIRST_MISS_CLOSURE_SHA256 = 'f311726ec420443893f1c4b591eee36b11b4f5db725fd2dc3fdd5bc1ca66c8e6'
+
 
 def joint_profiles():
     # These audits all pin an ordered target list and its entire dependency graph.
@@ -210,6 +229,7 @@ def joint_profiles():
         'agua-worker-call': ('worker-call', WORKER_CALL_TARGETS, WORKER_CALL_CLOSURE_SHA256),
         'agua-worker-eq': ('worker-eq', WORKER_EQ_TARGETS, WORKER_EQ_CLOSURE_SHA256),
         'agua-worker-presize': ('worker-presize', WORKER_PRESIZE_TARGETS, WORKER_PRESIZE_CLOSURE_SHA256),
+        'agua-worker-first-miss': ('worker-first-miss', WORKER_FIRST_MISS_TARGETS, WORKER_FIRST_MISS_CLOSURE_SHA256),
     }
 
 

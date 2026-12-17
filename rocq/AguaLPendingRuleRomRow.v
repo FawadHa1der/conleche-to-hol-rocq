@@ -123,7 +123,7 @@ Proof.
   - split;[lia|]. intros x Inside Outside.
     rewrite (Cells x ltac:(lia)). exact (proj2 Earlier _ Inside Outside).
   - rewrite (Read j ltac:(lia)),(Read (j+1) ltac:(lia)).
-    exact (conj Base (conj Count (conj Low ltac:(lia)))).
+    refine (conj Base (conj Count (conj Low _))). rewrite <- High. exact Growth.
 Qed.
 
 (** Consume only leading primitive statements. The test on stores
@@ -197,11 +197,12 @@ Proof.
     destruct (bind_ok Run) as [j [Read Rest]]. destruct (bind_ok Rest) as [v [_ Last]].
     destruct (bound j (words (heap s) (tier0 136)));[|discriminate].
     injection Last as Signal Final. subst t. cbn [heap setHeap].
-    exact (single _ _ _ _ _ (inside _ _ _ Loc Read ltac:(pose proof (limit (heap s));lia))).
+    exact (single (heap s) j v (U (locals s 1)) (U (locals s 1)+11)
+      (inside i s j Loc Read ltac:(pose proof (limit (heap s));lia))).
   - destruct (bind_ok Run) as [vs [_ Rest]].
     destruct (bind_ok Rest) as [[replies u] [Call Last]].
     injection Last as Signal Final. subst t. rewrite setLocs_heap.
-    exact (reading _ _ _ _ _ _ _ _ Safe Small (as_run _ _ _ _ _ _ Call)).
+    exact (reading k f vs (heap s) replies (heap u) _ _ Safe Small (as_run k f vs s replies u Call)).
 Qed.
 
 Section Loaded.
@@ -392,8 +393,9 @@ Proof.
   assert (Placed0 : Placed (heap u) (locals s 1) cut).
   { unfold Placed. rewrite Base,Count. intro Many.
     split;[lia|]. split;[exact Hi|].
-    exact (AguaLPendingRuleRecursor.FromRom input pins k _ _ _ _ _ _ _ _
-      Path eq_refl Run ltac:(intros;reflexivity)). }
+    refine (AguaLPendingRuleRecursor.FromRom input pins k _ _ (add (locals s 0) (W 8))
+      (hd (W 0) bases) (hd (W 0) counts) replies u (heap u) Path _ Run _);
+      [reflexivity|intros j Index;reflexivity]. }
   assert (Unchanged : locals (setLocs u [0%nat] replies) 1 = locals s 1).
   { cbn [setLocs setLoc locals Nat.eqb]. rewrite (@invoke_locals _ _ _ _ _ _ _ Run). reflexivity. }
   destruct (expressions_frame _ _ _ Later

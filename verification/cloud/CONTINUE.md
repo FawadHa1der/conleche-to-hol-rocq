@@ -320,6 +320,16 @@ The [full retry](evidence/agua-worker-first-miss-build-v5/README.md)
 reused 6,788 compiles but failed in write_record. See the
 [isolated repair](evidence/agua-rule-rom-ci-focus-v1/README.md).
 
+The [sixth attempt](evidence/agua-worker-first-miss-build-v6/README.md)
+checked the dispatch proof. The [seventh](evidence/agua-worker-first-miss-build-v7/README.md)
+checked all 6,791 compiles and 30 closed reports covering 2,249 names.
+The ROM rows now supply the header premise for reached successful env_push
+calls, given both initial invariants. The next [195-target
+selection](evidence/agua-worker-first-miss-audit-v1/comparison.json)
+includes the unchanged 180-target graph and the additions for the mapped
+reader and worker publication. Compiler checks alone give no recursive
+or full correspondence result.
+
 This instance uses a [sparse checkout](evidence/historical-checkout-v3/README.md)
 for 550 historic archives beyond the [earlier layer](evidence/historical-checkout-v2/README.md)
 of 115 historical Rocq logs and 33 historical archive parts.
