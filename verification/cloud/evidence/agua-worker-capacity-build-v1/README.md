@@ -40,3 +40,14 @@ the inputs with `rocq_plan_delta.py unpack` using the original
 agua-elf-request-rows-v1 plan via the agua-output-report-v1 delta.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Assumption checks
+
+The [preview](reports-preview.json) covers all 1,505 qualified names
+in 318 files, grouped into 12 commands. The [tests](reports-tests.log)
+reproduced the exact terminal ranges and receipts of the ten groups
+already compiled, including all 44 history names. From this directory
+use the pinned Python with `-B test_reports.py --previous -v`.
+The two new groups await compilation. After verifying a successful
+compiler origin, use `-B reports.py --finish BUILD` from this directory
+to verify all 12 against the actual selected artifacts.
