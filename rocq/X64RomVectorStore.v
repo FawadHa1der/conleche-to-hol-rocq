@@ -94,6 +94,19 @@ Proof.
   - exact (proj2 (proj2 Room)).
 Qed.
 
+Local Lemma at_store_regs b G d len r :
+  r <> RAX -> r <> RCX -> r <> RDX ->
+  regs (machine (atStore b G d len)) r = regs d r.
+Proof.
+  intros A C D. unfold atStore, written, vectorAddress, checkedIndex, loadedIndex,
+    vectorWrite, heapWrite, savedBoth, savedHandle, pinWrite.
+  cbn [machine regs setMem setReg setFlags].
+  rewrite !putReg_other by assumption. reflexivity.
+Qed.
+
+Local Lemma heap_sp G d : regs (vectorWrite G (savedBoth d)) RSP = regs d RSP.
+Proof. reflexivity. Qed.
+
 Lemma stored_result b G m d len :
   FrameBounds G d 5 -> U (regs d RSP) - Z.of_nat (stackLow G) = 1073741664 ->
   U (regs d R15) = Z.of_nat (tableAddress G) -> VectorRoom m ->
@@ -103,9 +116,16 @@ Lemma stored_result b G m d len :
   Stored b G m d (atStore b G d len).
 Proof.
   intros Bounds Space Table Room t M Image Read Slots.
-  exact (stored_fields b G m d t (atStore b G d len)
-    Bounds Space Table Room M Image Read Slots (stored_pc b) (at_store_memory b G d len)
-    eq_refl eq_refl eq_refl eq_refl).
+  refine (stored_fields b G m d t (atStore b G d len)
+    Bounds Space Table Room M Image Read Slots _ _ _ _ _ _).
+  - exact (stored_pc b).
+  - exact (at_store_memory b G d len).
+  - transitivity (regs d RSP).
+    + apply at_store_regs; discriminate.
+    + symmetry. exact (heap_sp G d).
+  - apply at_store_regs; discriminate.
+  - apply at_store_regs; discriminate.
+  - apply at_store_regs; discriminate.
 Qed.
 
 (** Resolve the concrete stack displacement before using the local's
