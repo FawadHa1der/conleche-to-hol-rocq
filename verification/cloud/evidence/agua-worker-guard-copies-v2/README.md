@@ -96,3 +96,12 @@ logical bytes. The [published pins](pins.log) and [plan](plan.json)
 refer to the same superseded trials and later compiler origin.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Applied recovery index
+
+[Preflight](before.json) and [application](retired.json) agreed on all
+three trials. The [post-check](checked.json) found zero remaining
+changes. Free space increased by 1,123,729,408 bytes from the
+[initial](space-before.log) to the [checked](space-checked.log)
+sample. The original working trees require restoration as described
+above before live inspection. The evidence archives are unchanged.

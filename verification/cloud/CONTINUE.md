@@ -215,6 +215,11 @@ the 7,186-library audit for the handoff and typed observations.
 No new kernel credit yet. Before rechecking the entire v1 tree or using it
 directly as a compiler origin, [restore its duplicate working
 objects](evidence/agua-worker-guard-copies-v1/README.md).
+For the three later failed trials use the [second recovery
+index](evidence/agua-worker-guard-copies-v2/README.md) before
+checking their complete working trees. This freed 1.12 GB.
+All original compiler inputs and outputs, the checked 7,186-library
+build, its five origins and the successful fifth trial remain live.
 
 For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged
