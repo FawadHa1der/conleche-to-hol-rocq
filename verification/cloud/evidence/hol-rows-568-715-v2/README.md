@@ -31,3 +31,12 @@ with the new monitor and driver and a fresh v2 build directory.
 Reconstruct with the same driver and --check. Save checked-replay.json
 and run review.py --last 715 --version 2 only after success.
 No new replay credit. `full_port_complete=false`.
+
+## Runtime admission
+
+The [prefix check](inspect-start.log) matched the preview and the
+first 138 command receipts in sequence, including each output and
+subsequent input map. The [saved request](request.gz) contains
+6,653 runtime inputs. The [driver prefix](driver-prefix.gz) and
+[admission](admission.gz) are preserved separately. This checkpoint
+claims no runtime result.
