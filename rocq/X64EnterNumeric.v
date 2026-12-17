@@ -113,7 +113,8 @@ Lemma match_push b n Q d i width r :
   EnterPath b (Datatypes.S n) Q (State d (prologuePC b i)).
 Proof.
   intros Fits Loaded Op [Owned Apart] Next. eapply enter_step; [exact Fits|exact Loaded|exact Op| |].
-  { unfold EffectAt. cbn [pushOp interp readOp]. rewrite readReg64. apply stable_write. }
+  { unfold EffectAt. cbn [pushOp interp readOp]. rewrite readReg64.
+    unfold writeMem. destruct (load 8 (dmem d) (sub (regs d RSP) (W 8))); exact I. }
   cbn [pushOp interp readOp]. rewrite readReg64. apply writeMem_wp.
   split; [exact Owned|]. cbn [All]. apply Next. apply keep_enter; assumption.
 Qed.

@@ -65,7 +65,7 @@ Proof.
   change ((if eqb (add (offset (checkModePC b 29) 2) (W 25)) (checkModePC b 56)
     then Some (JumpIf CNE ".Lca_check_1E",2%nat) else None) =
     Some (JumpIf CNE ".Lca_check_1E",2%nat)).
-  rewrite relative_address, (mode_local b 29 2 25 56 eq_refl).
+  rewrite relative_address, (mode_local b 29 (Z.of_nat 2) 25 56 eq_refl).
   change ((if eqb (checkModePC b 56) (checkModePC b 56)
     then Some (JumpIf CNE ".Lca_check_1E",2%nat) else None) =
     Some (JumpIf CNE ".Lca_check_1E",2%nat)).
@@ -79,7 +79,7 @@ Proof.
   change ((if eqb (add (offset (checkModePC b 64) 2) (W 25)) (checkModePC b 91)
     then Some (JumpIf CNE ".Lca_check_21E",2%nat) else None) =
     Some (JumpIf CNE ".Lca_check_21E",2%nat)).
-  rewrite relative_address, (mode_local b 64 2 25 91 eq_refl).
+  rewrite relative_address, (mode_local b 64 (Z.of_nat 2) 25 91 eq_refl).
   change ((if eqb (checkModePC b 91) (checkModePC b 91)
     then Some (JumpIf CNE ".Lca_check_21E",2%nat) else None) =
     Some (JumpIf CNE ".Lca_check_21E",2%nat)).
