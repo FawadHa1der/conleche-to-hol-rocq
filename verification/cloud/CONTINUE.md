@@ -733,6 +733,10 @@ Check the actual definition order before the next replay. Keep the
 accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
 before historical inspection of that failure. The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
 requires a fully reviewed predecessor before execution.
+The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) leaves
+603, 604, 606 and 612 pending until immediately after 1128. Track
+contiguous and total coverage separately. The decoder must consume a
+reviewed scheduled predecessor and preserve these four obligations.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
