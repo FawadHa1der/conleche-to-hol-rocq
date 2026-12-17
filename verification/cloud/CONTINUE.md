@@ -640,10 +640,11 @@ extended it to 538. The [row 286 review](evidence/hol-rows-198-286-v1/README.md)
 extended it to 627. The [row 355 review](evidence/hol-rows-287-355-v1/README.md)
 extended it to 696. The [row 567 review](evidence/hol-rows-356-567-v2/README.md)
 extended it to 908. The [scheduled review](evidence/hol-rows-568-715-v3/README.md)
-covers **1,052 of 1,758** mathematical sources with 706 remaining.
+reached 1,052. The [decoder review](evidence/hol-rows-716-1001-v3/README.md)
+covers **1,338 of 1,758** mathematical sources with 420 remaining.
 The contiguous prefix contains 943 sources through row 602.
-The next scheduled row is 716. Keep all seven reviewed builds.
-The current review digest is `63b7bbe877f962a1d72dd51b24a21e44045aa7696b6378b01c8829295a800697`.
+The next scheduled row is 1002. Keep all eight reviewed builds.
+The current review digest is `7c65f46546b11ea182351808c12226f5d049b2152b6363e2acd790f04e0f73a9`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
@@ -654,6 +655,7 @@ The current review digest is `63b7bbe877f962a1d72dd51b24a21e44045aa7696b6378b01c
 | hol-rows-287-355-v1 | `6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366` |
 | hol-rows-356-567-v2 | `2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24` |
 | hol-rows-568-715-v3 | `2ccf0a4f2f74b9090a6226f0c29f436783bd02f9f6f00b2618803b7ff1c8713c` |
+| hol-rows-716-1001-v3 | `6468eabf79dc25d1e1b5543dab689dce5bbf4feaf40f57b432cab49a39cdf3e1` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -779,11 +781,10 @@ initialized all 286 modules, then stopped at the first three-coordinate
 class predecessor theorem. Restore the [archived request, receipt and
 runtime log copies](evidence/hol-decoder-storage-v1/README.md) before
 historical inspection of this failed build. The [retry](evidence/hol-rows-716-1001-v3/README.md)
-requires a reversible bijection of the generated types, the full
-776 export checks, all 98 declarations and the same deferred rows
-603, 604, 606 and 612. Keep the 1,052 accepted sources and 943-source
-contiguous prefix until reconstruction and independent review. The [history
-replay](evidence/hol-rows-1002-1128-v1/README.md) must include them
+passed reconstruction and independent review, including the generated
+type bijections, all 776 export checks and 98 declarations. The [history
+replay](evidence/hol-rows-1002-1128-v2/README.md) must include the
+four deferred rows 603, 604, 606 and 612
 immediately after 1128. Track contiguous and total coverage separately.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350

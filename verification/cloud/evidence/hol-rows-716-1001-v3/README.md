@@ -47,3 +47,21 @@ chain. The [request](request.gz) binds all 8,115 runtime inputs.
 The [fixed prefix](driver-prefix.gz) records the driver output before
 runtime completion. The final command and both reviews remain pending
 at this checkpoint. No additional sources are credited here.
+
+## Completed replay and independent review
+
+After the launch checkpoint, [all 284 commands](inspect-run.log)
+passed. The last command ran for 1,928.03 seconds. The driver result
+SHA-256 is `6468eabf79dc25d1e1b5543dab689dce5bbf4feaf40f57b432cab49a39cdf3e1`.
+[Reconstruction](checked-replay.json) reproduced the audit. The
+[independent review](component-review.json) accepted 286 further
+mathematical sources, 776 closed exports and 98 declarations, with
+the three axioms and 34 rewrites preserved. No source changes were
+required. The [archive comparison](verify-archive.log) matched 5,003
+members, including the complete command logs.
+
+This gives 1,338 of 1,758 mathematical sources and 1,453 registered
+units. The contiguous prefix stays at 943 sources through row 602.
+Rows 603, 604, 606 and 612 remain scheduled after 1128. Keep the
+full predecessor chain for the [history replay](../hol-rows-1002-1128-v2/README.md).
+This is a component result. `proof_acceptance=false` and `full_port_complete=false`.

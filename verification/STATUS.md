@@ -7,8 +7,8 @@ passed 112 recursive targets and 7,186 libraries with four empty
 assumption categories. The mapped x64 path reaches the first
 intern_nstr call 240 numeric steps after the anonymous miss. The
 worker still requires initial table and read facts. The [HOL Light
-component review](cloud/evidence/hol-rows-568-715-v3/README.md)
-covers 1,052 of 1,758 mathematical sources. The contiguous prefix
+component review](cloud/evidence/hol-rows-716-1001-v3/README.md)
+covers 1,338 of 1,758 mathematical sources. The contiguous prefix
 ends at row 602. Rows 603, 604, 606 and 612 await row 1128.
 The [x64 return selection](cloud/evidence/x64-rom-check-return-v6/README.md)
 compiled all 1,787 modules. Four closed reports cover 593 distinct names.
