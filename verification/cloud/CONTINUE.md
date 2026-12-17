@@ -284,9 +284,11 @@ rom_names_to call through the anonymous miss, preserving earlier
 targets. Prove Live and Published across the other publishers.
 
 The [180-target recursive request](evidence/agua-worker-presize-audit-v2/README.md)
-preserves the earlier 167 and 174 target selections. Check its live
-or terminal state before launching any proof. The 7,664 modules
-require 15,336 inputs and independent kernel and progress checks.
+preserves the earlier 167 and 174 target selections. It stopped on
+the live memory reserve with 481 library starts. The [retry](evidence/agua-worker-presize-audit-v3/README.md)
+keeps the same graph and limits. Check its live or terminal state before
+launching any proof. The 7,664 modules require 15,336 inputs and
+independent kernel and progress checks.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
 for 115 historical Rocq logs and 33 historical archive parts.
