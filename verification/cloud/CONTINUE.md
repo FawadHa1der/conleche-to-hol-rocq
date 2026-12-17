@@ -205,7 +205,12 @@ for the guarded entry and list producers. The [remaining two
 drafts](evidence/agua-worker-nstr-guard-v1/README.md) include the
 phase-A handoff and typed list observation.
 
-For live inspection of superseded working directories, first check
+For historical inspection of any of the [45 closed compiler
+trials](evidence/rocq-staged-sources-v1/README.md), restore staged
+sources first. This also applies before reviewing the original coqdep
+paths or selecting those directories as compiler origins. The shared
+storage operation recovered 2.39 GB of filesystem space.
+For live inspection of superseded object caches, check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
 for the nine affected stores. See the refused [Agua](evidence/agua-effects-working-copies-v1/README.md)
 and [Main](evidence/main-stop-acquired-copies-v1/README.md) requests,

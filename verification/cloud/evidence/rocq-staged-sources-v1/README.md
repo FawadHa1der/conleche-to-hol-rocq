@@ -56,3 +56,24 @@ five direct origins are outside this roster. Pin the plan with
 ```sh
 digest=f166955996697b86b344080d99886acd02a54440f91f13200c5cb7095680833e
 ```
+
+## Applied and verified
+
+The [dry run](before.json) matched the [applied operation](retired.json).
+Before applying the full plan, [retirement](trial-retire.json) and
+[restoration](trial-restore.json) on x64-rom-reader-v1 reproduced all
+758 files and 12,166,478 bytes. The [next restore inspection](trial-check.json)
+had no remaining work. Each build passed a complete post-operation
+comparison. The [second retirement inspection](checked.json) found
+zero remaining copies across all 45 directories. Free space increased
+from [7,652,478,976](space-before.log) to [10,039,406,592 bytes](space-checked.log).
+Filesystem allocation differs from the sum of logical file sizes.
+
+For a historical inspection, restore staged sources before the object
+caches. Use the matching trial name from the plan in place of BUILD.
+
+```sh
+python3 -B verification/cloud/rocq_staged_sources.py restore \
+  --sha256 f166955996697b86b344080d99886acd02a54440f91f13200c5cb7095680833e \
+  --only BUILD --apply
+```
