@@ -283,6 +283,11 @@ retry for further work. Follow the actual stream from the first
 rom_names_to call through the anonymous miss, preserving earlier
 targets. Prove Live and Published across the other publishers.
 
+For further grouped reports, the [extension verifier](evidence/rocq-report-extension-v1/README.md)
+reproduced the exact preview and all 20 presize compiler results.
+Pass a pinned previous coverage record and a reviewed new roster.
+Keep every earlier compiler result and check the full graph on retries.
+
 The [180-target recursive request](evidence/agua-worker-presize-audit-v2/README.md)
 preserves the earlier 167 and 174 target selections. It stopped on
 the live memory reserve with 481 library starts. The [retry](evidence/agua-worker-presize-audit-v3/README.md)
