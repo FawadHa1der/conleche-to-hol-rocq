@@ -675,10 +675,12 @@ extended it to 627. The [row 355 review](evidence/hol-rows-287-355-v1/README.md)
 extended it to 696. The [row 567 review](evidence/hol-rows-356-567-v2/README.md)
 extended it to 908. The [scheduled review](evidence/hol-rows-568-715-v3/README.md)
 reached 1,052. The [decoder review](evidence/hol-rows-716-1001-v3/README.md)
-covers **1,338 of 1,758** mathematical sources with 420 remaining.
-The contiguous prefix contains 943 sources through row 602.
-The next scheduled row is 1002. Keep all eight reviewed builds.
-The current review digest is `7c65f46546b11ea182351808c12226f5d049b2152b6363e2acd790f04e0f73a9`.
+reached 1,338 mathematical sources including 943 through row 602.
+The [history replay and independent review](evidence/hol-rows-1002-1128-v3/README.md)
+cover **1,469 of 1,758** mathematical sources with 289 remaining.
+Rows 603, 604, 606 and 612 now complete the prefix through row 1128.
+The next scheduled row is 1129. Keep all nine reviewed builds.
+The current review digest is `e31098d1b19f8bace83446fe814c708a8a020ee2a76c21240f0f5c2fae43ea1f`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
@@ -690,6 +692,7 @@ The current review digest is `7c65f46546b11ea182351808c12226f5d049b2152b6363e2ac
 | hol-rows-356-567-v2 | `2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24` |
 | hol-rows-568-715-v3 | `2ccf0a4f2f74b9090a6226f0c29f436783bd02f9f6f00b2618803b7ff1c8713c` |
 | hol-rows-716-1001-v3 | `6468eabf79dc25d1e1b5543dab689dce5bbf4feaf40f57b432cab49a39cdf3e1` |
+| hol-rows-1002-1128-v3 | `8e532ac66afcc1723dc8dbab13a9f77e9c2a849a7c10a5fc3eeff5c94027366d` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -837,15 +840,15 @@ integrated replay and registration review remain open. Both previews
 give no additional HOL prefix credit.
 
 The [tail inventory](hol_knot_tail_sources.py) accounts for the last
-67 sources. For the live retry chain, start from the reviewed decoder.
+67 sources. For the live retry chain, start from the reviewed history.
 Bind only observed result and review digests, one predecessor at a time.
 Keep the older versions in place as pinned controls. Use the repository
 root for the new schedules and their matching monitors.
 
 | Range | Prepared successor | Required predecessor |
 | --- | --- | --- |
-| 1002–1128 and the four deferred rows | [History v2](evidence/hol-rows-1002-1128-v2/README.md) | Decoder v3 |
-| 1129–1350 | [Split v3](evidence/hol-rows-1129-1350-v3/README.md) | History v2 |
+| 1002–1128 and the four deferred rows | [History v3 passed](evidence/hol-rows-1002-1128-v3/README.md) | Decoder v3 |
+| 1129–1350 | [Split v3](evidence/hol-rows-1129-1350-v3/README.md) | History v3 |
 | 1351–1417 | [Joined tail](evidence/hol-rows-1351-1417-v1/README.md) | Split v3 |
 
 The joined selection uses the original four observers in sequence.
