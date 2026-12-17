@@ -88,9 +88,9 @@ Proof.
 Qed.
 
 Local Lemma release_fuel d :
-  regs (released d) R14 = regs (burned (nextArgs d)) R14.
+  regs (namesRelease d) R14 = regs d R14.
 Proof.
-  unfold released, namesRelease. cbn [regs setReg setFlags].
+  unfold namesRelease. cbn [regs setReg setFlags].
   rewrite putReg_other by discriminate. reflexivity.
 Qed.
 
@@ -118,7 +118,8 @@ Proof.
   - rewrite <- (st_fuel _ _ _ _ _ Store). reflexivity.
   - right. rewrite <- (st_fuel _ _ _ _ _ Store).
     split; [reflexivity|]. split; [exact Pos|]. split.
-    + rewrite release_fuel, burned_positive_value; rewrite args_fuel; [reflexivity|exact Pos].
+    + unfold released. rewrite release_fuel. unfold tested.
+      rewrite burned_positive_value; rewrite args_fuel; [reflexivity|exact Pos].
     + split.
       * rewrite (release_stack G _ Layout (st_bounds _ _ _ _ _ Store)).
         pose proof (st_space _ _ _ _ _ Store). lia.
