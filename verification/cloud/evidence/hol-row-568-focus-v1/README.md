@@ -18,3 +18,17 @@ Python interpreter with -B -u and the exact monitor, driver and
 build paths for a fresh run.
 
 `proof_acceptance=false`, `registry_credit=0`, `full_port_complete=false`.
+
+## Linux result
+
+Both [command receipts](inspect.log) and the [driver exit](verify-driver.log)
+passed. Compilation took 1.353 seconds and the isolated run took
+55.661 seconds. The [trace](verify-trace.log) contains the exact five
+OK markers and 22 balanced calls. The initial optional count check
+expected all 21 tactic sites to run and left check-trace.log empty.
+The NIL rewrite closed its goal, so the final NIL MESON_TAC had no
+goal. The corrected check requires exactly that one unused site,
+the preceding zero-goal result and the full theorem sequence.
+
+The [archive](build.tar.zst.sha256) matched the live build. No new
+HOL catalogue sources are accepted by this diagnostic.

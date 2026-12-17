@@ -14,10 +14,11 @@ import sys
 import hol_knot_extension as ext
 import hol_knot_decoder_segment as decoder
 import hol_knot_irun as previous
+import hol_knot_irun_retry as retry
 import hol_knot_inductive as irun
 import hol_knot_nat as nat
 import hol_knot_pins as pins
-import hol_irun_exit
+import hol_irun_retry_exit
 import hol_parallel_hashes as current
 from linux_job import sha
 import replay_hol_knot as knot
@@ -29,6 +30,8 @@ REV715 = None
 ROWS = (*previous.ROWS, 715)
 CHECKERS = {
     **previous.CHECKERS,
+    **retry.CHECKERS,
+    CLOUD / 'hol_knot_irun_retry.py': '695d3784ef24f3eb0618b5b8bee4e2288bb28ab8ddce7b63203b39ed287cc3ff',
     CLOUD / 'hol_knot_irun.py': 'd73a6c7444dc1a5086583018bf79ab0f47652f45ad16e5b463ce992f588fb3f4',
     CLOUD / 'hol_knot_decoder_segment.py': '9d379e3792d00aba42e255bde89074c8d43fbd9fe09969520e7e6e2b20d61eb3',
     CLOUD / 'hol_decoder_exit.py': 'b228e28e2ebafa5e020b11f3d174f12514974658bd4a56f7a09b40fcb567963d',
@@ -101,7 +104,11 @@ def check_review(record, audit, origins):
             and record['preserved_axioms'] == 3 and record['preserved_rewrites'] == 34
             and record['snapshots'] == dict(LFP=[3, 2558, 34, 83, 2718], IRUN=[3, 2606, 34, 83, 2766])
             and len(record['generated_type_renamings']) == audit['renamings']
-            and record['source_changes'] == 0 and record['abbreviations'] == dict(
+            and type(record['statements_changed']) is int and record['statements_changed'] == 0
+            and record['command_inputs'] == 6653
+            and all(type(report[k]) is type(value) and report[k] == value
+                    for report in (record, audit) for k, value in retry.tactics.changes().items())
+            and record['abbreviations'] == dict(
                 snapshots=151, added=[], final_names=['nat_pin_set', 'source_promise_payload', 'string'],
                 full_port_complete=False), 'incomplete row 715 component review')
     require((record['first'], record['last']) == (audit['first'], audit['last']) == (568, 715)
@@ -128,11 +135,11 @@ def review_inputs(origins, audit):
     require(len(proofs) == 3 and record['relation_witness_sha256'] == {
         key: hashlib.sha256(bytes.fromhex(value)).hexdigest() for key, value in proofs.items()
     }, 'changed relation witnesses')
-    argv = [sys.executable, '-B', '-u', 'verification/cloud/hol_knot_irun.py', '--build', str(root)]
+    argv = [sys.executable, '-B', '-u', 'verification/cloud/hol_knot_irun_retry.py', '--build', str(root)]
     for row, (path, pin) in zip(ROWS[:-1], origins[:-1], strict=True):
         argv.extend([f'--through{row}', str(path), pin])
     argv.extend(['--review-sha256', previous.REV567, '--last', '715', '--execute'])
-    end = hol_irun_exit.verify(argv)
+    end = hol_irun_retry_exit.verify(argv)
     require(end['exit_code'] == end['wait_status'] == 0 and end['signal'] is None
             and end['result_sha256'] == digest, 'unverified row 715 process exit')
     files = ['driver-start.json', 'driver-exit.json', 'launch-tool-return.json', 'driver.log']
@@ -155,13 +162,13 @@ def reviewed_recipe(build, origins, review_sha256):
     result = json.loads(checked_bytes(path, pin))
     checked_bytes(CLOUD / 'evidence' / root.name / 'component-review.json', REV715)
     plan, jobs, files, inputs, aliases, search, linked, loaded, units, log, prefix = (
-        previous.prepare(root, 715, origins[:-1], previous.REV567))
+        retry.prepare(root, 715, origins[:-1], previous.REV567))
 
     def restore(where, last):
         require(where == root and last == 715, 'different predecessor request')
         return (plan, jobs, files.copy(), inputs.copy(), aliases, search, linked, loaded, units, log, prefix)
 
-    audit = previous.reconstruct(root, 715, restore, previous.lineage(origins[:-1], previous.REV567))
+    audit = retry.reconstruct(root, 715, restore, previous.lineage(origins[:-1], previous.REV567))
     require(root in search and build not in search and not any(
         p in Path(key).parents for key in inputs for p in (root, build)), 'mixed recipe paths')
     ext.bind(inputs, review_inputs(origins, audit))
@@ -200,8 +207,8 @@ def prepare(build, last, origins, review_sha256):
     lineage(origins, review_sha256)
     require(Path(__file__).resolve() == CLOUD / 'hol_knot_decoder.py'
             and all(Path(mod.__file__).resolve() == CLOUD / Path(mod.__file__).name
-                    for mod in (decoder, irun, irun.sources, irun.audit, nat, previous, pins,
-                                hol_irun_exit, current, ext, knot)),
+                    for mod in (decoder, irun, irun.sources, irun.audit, nat, previous, retry, retry.tactics, pins,
+                                hol_irun_retry_exit, current, ext, knot)),
             'expected installed replay modules')
     controls = {}
     ext.bind(controls, CHECKERS)
@@ -304,7 +311,7 @@ def main(argv=None):
     parser.add_argument('--last', type=int, default=1001)
     for row in ROWS:
         parser.add_argument(f'--through{row}', nargs=2, metavar=('BUILD', 'SHA256'))
-    parser.add_argument('--review-sha256', help='reviewed row 567 component-review.json digest')
+    parser.add_argument('--review-sha256', help='reviewed row 715 component-review.json digest')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--execute', action='store_true')
     mode.add_argument('--check', action='store_true')

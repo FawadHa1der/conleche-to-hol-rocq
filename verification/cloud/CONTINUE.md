@@ -722,6 +722,11 @@ statements, declarations and checked source bindings. Keep the
 three relation witnesses and count the least relation once in the
 full registry. No additional mathematical sources are credited
 until replay, reconstruction and independent review all pass.
+All five [isolated proofs](evidence/hol-row-568-focus-v1/README.md)
+ran successfully with the bounded tactics. The [full retry](evidence/hol-rows-568-715-v2/README.md)
+starts from the reviewed row 567 state. Keep its original and staged
+source pins distinct. The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
+requires a fully reviewed predecessor before execution.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive

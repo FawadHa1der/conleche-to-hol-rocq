@@ -49,7 +49,10 @@ class Source(unittest.TestCase):
         self.assertEqual(r.checker_pins(), c.digest(r.DRIVER.read_bytes()))
         self.assertEqual(driver.RESULT715, r.RESULT715)
         self.assertEqual(driver.REV715, r.REV715)
-        prev = r.prior_checker()
+        retry = r.prior_checker()
+        self.assertEqual(retry.BUILD, r.NATIVE/'hol-rows-568-715-v2')
+        self.assertEqual(retry.summary(), driver.retry.tactics.changes())
+        prev = retry.base
         self.assertEqual(prev.prior_checker().DRIVERS['linux_job_parallel.py'], r.PARALLEL_SHA)
         self.assertNotEqual(prev.prior_checker().ext.s2.RUNNER_SHA, r.PARALLEL_SHA)
         with self.assertRaises(ValueError):
@@ -57,7 +60,12 @@ class Source(unittest.TestCase):
         with patch.object(r, 'DRIVER_TEMPLATE', '0'*64), self.assertRaises(ValueError):
             r.checker_pins()
         with patch.object(r, 'REV715', None), self.assertRaisesRegex(ValueError, 'unverified'):
-            r.predecessor(prev, prev.prior_checker())
+            r.predecessor(retry, prev.prior_checker())
+        with patch.object(r, 'IRUN_REVIEW','0'*64), self.assertRaises(ValueError):
+            r.prior_checker()
+        with patch.object(r, 'RESULT715','0'*64), patch.object(r,'REV715','a'*64), \
+             patch.object(r,'PRIOR',retry.ORIGINAL), self.assertRaisesRegex(ValueError, 'wrong IRUN retry build'):
+            r.predecessor(retry, prev.prior_checker())
 
     def test_reject_edits(self):
         prior, plan, files, units, opens, control = batch(829)
@@ -133,9 +141,51 @@ class Inventory(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'driver change'):
                 r.original_driver(result, review)
 
-    def test_exact_inherited_objects_and_control_inventory(self):
-        prev = r.prior_checker()
+    def test_retry_handoff(self):
+        # Only catalogue bytes and pinned reviewer code are read. Replace the
+        # authenticated live boundary with synthetic records and inspect every
+        # argument forwarded to the real v2 review helpers.
+        retry = r.prior_checker()
+        prev = retry.base
         lfp = prev.prior_checker()
+        prefix = prev.controls.preview_prefix(715)
+        plan, files, units, opens, control = retry.recipe(prefix)
+        parent = dict(baseline_units=prefix[:-2],loaded_units=prefix[-2:])
+        jobs = [object() for _ in range(139)]
+        record = dict(review_sha256='c'*64, command_inputs=6653, proof_acceptance=False,
+                      full_port_complete=False, bootstrap_sha256=c.digest(b'boot'+control),
+                      observer_sha256=prev.controls.OBSERVER_SHA)
+        checked = dict(runtime_log_sha256='runtime',proof_acceptance=False,full_port_complete=False)
+        prior = dict(inputs=dict.fromkeys(range(6653)),baseline_units=list(range(428)),
+                     loaded_units=list(range(739))+c.PREVIOUS)
+        audit = {'synthetic':True}
+        with patch.object(r,'RESULT715','a'*64), patch.object(r,'REV715','b'*64), \
+             patch.object(r.os,'chdir'), patch.object(lfp,'read',side_effect=[record,checked]) as read, \
+             patch.object(prev,'predecessor',return_value=(parent,'prior.log','prior hash',b'boot')), \
+             patch.object(prev,'schedule',return_value=jobs) as schedule, \
+             patch.object(prev,'inventory',return_value={'stage':'v2'}) as source, \
+             patch.object(retry,'inventory',return_value={'exact':'inputs'}) as extended, \
+             patch.object(prev,'verify_evidence',return_value=(checked,prior,audit,'runtime.log')) as verify, \
+             patch.object(r,'check_previous') as review:
+            result = r.predecessor(retry,lfp)
+        self.assertEqual(read.call_args_list[0].args,(r.FOLDER/'component-review.json','b'*64))
+        self.assertEqual(read.call_args_list[1].args,(r.FOLDER/'checked-replay.json','c'*64))
+        self.assertEqual(result[:4],(prior,'runtime.log','runtime',b'boot'+control))
+        self.assertTrue(callable(result[4]))
+        schedule.assert_called_once_with(parent,units,opens,retry.BUILD)
+        files[r.ext.BOOT] = b'boot'+control
+        source.assert_called_once_with(lfp,parent,'prior.log','prior hash',retry.BUILD,plan,files,r.IRUN_DRIVER)
+        extended.assert_called_once_with({'stage':'v2'},jobs)
+        guard,*rest = verify.call_args.args
+        self.assertIsInstance(guard,retry.RetryExit)
+        self.assertIs(guard.verifier,lfp)
+        self.assertEqual(guard.monitor.DRIVER,'verification/cloud/hol_knot_irun_retry.py')
+        self.assertEqual(rest,[parent,prefix,retry.BUILD,plan,files,units,jobs,{'exact':'inputs'}])
+        review.assert_called_once_with(retry,record,checked,audit)
+
+    def test_exact_inherited_objects_and_control_inventory(self):
+        retry = r.prior_checker()
+        lfp = retry.base.prior_checker()
         prior = Path('/synthetic/irun')
         build = Path('/synthetic/decoder')
         log = prior/'evidence'/'runtime'/'command.log'
@@ -143,6 +193,10 @@ class Inventory(unittest.TestCase):
         old = {str(prior/'old.ml'): 'source', str(prior/'knot-plan.json'): 'discard',
                str(prior/r.ext.BOOT): 'replace', str(prior/'boot.cmi'): 'excluded',
                '/synthetic/external': 'keep'}
+        old.update({str(path):pin for path,pin in retry.EXTRA.items()})
+        source = str(r.CLOUD.parents[1]/'hol-light'/retry.NAME)
+        old[source] = retry.SOURCE_SHA
+        old[str(prior/retry.NAME)] = retry.STAGED_SHA
         for u in loaded:
             for suffix in ('.cmo', '.cmi'):
                 name = u.lower()+suffix
@@ -167,7 +221,7 @@ class Inventory(unittest.TestCase):
 
         with patch.object(r, 'PRIOR', prior), patch.object(r, 'FOLDER', Evidence('root')), \
              patch.object(r, 'OLD', Evidence('component-review.json')), patch.object(lfp, 'sha', return_value='pin'):
-            result = r.inventory(prev, lfp, origin, log, 'verified log', build, plan, files, c.digest(r.DRIVER.read_bytes()))
+            result = r.inventory(retry, lfp, origin, log, 'verified log', build, plan, files, c.digest(r.DRIVER.read_bytes()))
             self.assertEqual(result[str(build/'old.ml')], 'source')
             self.assertEqual(result[str(build/r.ext.BOOT)], c.digest(files[r.ext.BOOT]))
             self.assertNotIn(str(prior/'old.ml'), result)
@@ -184,9 +238,12 @@ class Inventory(unittest.TestCase):
             self.assertEqual({k: result[k] for k in bound}, bound)
             for path, h in driver.CHECKERS.items():
                 self.assertEqual(result[str(path)], h)
+            for path in [source,str(prior/retry.NAME),*map(str,retry.EXTRA)]:
+                with self.subTest(path=path), patch.dict(old,{path:'changed'}), self.assertRaises(ValueError):
+                    r.inventory(retry, lfp, origin, log, 'verified log', build, plan, files, 'driver')
             old[str(r.CLOUD/'linux_job_parallel.py')] = 'invalid'
             with self.assertRaisesRegex(ValueError, 'input conflict'):
-                r.inventory(prev, lfp, origin, log, 'verified log', build, plan, files, 'driver')
+                r.inventory(retry, lfp, origin, log, 'verified log', build, plan, files, 'driver')
 
 
 NUM = _type('num')
@@ -195,7 +252,7 @@ TRUE = ('c', 'T', BOOL)
 
 
 def prior_steps():
-    prior = r.prior_checker()
+    prior = r.prior_checker().base
     earlier = prior.controls.preview_prefix(568)
     plan, _, units, _, _ = prior.recipe(earlier, 568)
     old, new, proofs, _ = fixture(plan)
@@ -301,12 +358,13 @@ class Decoder(unittest.TestCase):
             prev.mathematical_review(old, new, plan, bad, checked, deque(events))
 
     def test_prior_review(self):
+        retry = r.prior_checker()
         prev, _, _, _, audit, _, _ = self.before
         proofs = audit['auxiliary_witnesses']
         common = dict(first=568, last=715, inductive_relations=[prev.HEAD], relation_witnesses=3,
                       commands=139, plan_sha256=prev.controls.PLAN_SHA, audit_sha256='audit',
                       runtime_log_sha256='runtime', result_sha256='result', declarations=47,
-                      new_constants=48, type_witnesses=0)
+                      new_constants=48, type_witnesses=0, **retry.summary())
         checked = dict(**common, audit_reproduced=True, sources=148, registered_units=1169,
                        exports=453, new_types={}, new_definitions=48, renamings=1)
         abbr = dict(audit['abbreviations'], snapshots=151)
@@ -316,17 +374,28 @@ class Decoder(unittest.TestCase):
                       closed_exports=453, bodies=dict(new_definition=44, new_recursive_definition=3),
                       new_type_operators=0, new_basic_definitions=48, preserved_axioms=3, preserved_rewrites=34,
                       snapshots=dict(LFP=list(c.LFP_BASE), IRUN=list(c.BASE)), generated_type_renamings=['U.x'],
-                      source_changes=0, abbreviations=abbr, relation_witness_sha256={
+                      statements_changed=0, command_inputs=6653, abbreviations=abbr, relation_witness_sha256={
                           name: c.digest(bytes.fromhex(value)) for name, value in proofs.items()})
         report = dict(audit, abbreviations=abbr)
         with patch.object(r, 'RESULT715', 'result'):
-            r.check_previous(prev, record, checked, report)
+            r.check_previous(retry, record, checked, report)
+            for field, value in [('source_changes',0), ('source_changes',True),
+                                 ('changed_module','Other'), ('tactic_changes',retry.CHANGES[::-1]),
+                                 ('original_source_sha256',retry.STAGED_SHA),
+                                 ('staged_source_sha256',retry.SOURCE_SHA)]:
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    r.check_previous(retry, {**record,field:value}, checked, report)
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    r.check_previous(retry, record, {**checked,field:value}, report)
+            for field,value in [('statements_changed',False),('statements_changed',1),('command_inputs',6650)]:
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    r.check_previous(retry, {**record,field:value}, checked, report)
             for field, value in [('relation_witnesses', 0), ('inductive_relations', []),
                                  ('type_witnesses', 3), ('new_constants', 47), ('new_definitions', 47)]:
                 with self.subTest(field=field), self.assertRaises(ValueError):
-                    r.check_previous(prev, record, {**checked, field: value}, report)
+                    r.check_previous(retry, record, {**checked, field: value}, report)
             with self.assertRaisesRegex(ValueError, 'witnesses'):
-                r.check_previous(prev, dict(record, relation_witness_sha256={}), checked, report)
+                r.check_previous(retry, dict(record, relation_witness_sha256={}), checked, report)
 
     def test_order_constant(self):
         n, d, i = [('v', x, NUM) for x in 'ndi']

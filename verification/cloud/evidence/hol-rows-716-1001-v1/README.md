@@ -39,3 +39,14 @@ python3 -B compare.py
 
 The preview excludes live predecessor authentication. This batch
 has not been launched.
+
+## Successor of the bounded relation proof
+
+The successor now requires the [v2 predecessor](../hol-rows-568-715-v2/README.md)
+and authenticates the original and staged source, the retry monitor
+and full input inventory. The two result pins remain unset. The new
+[42 driver tests](retry-controllers.log) and [15 independent tests](retry-tests.log)
+passed. Both the [runner](retry-driver.json) and [review](retry-offline.json)
+previews match the original files byte for byte. These tests include
+a synthetic handoff only. The complete previous replay, reconstruction
+and independent review must succeed before adding the live pins.

@@ -27,7 +27,7 @@ def temp(test):
 
 class Preview(unittest.TestCase):
     def test_boundaries(self):
-        with patch.object(run.previous, 'prepare', side_effect=AssertionError), \
+        with patch.object(run.retry, 'prepare', side_effect=AssertionError), \
              patch.object(run.current, 'execute', side_effect=AssertionError), \
              patch.object(run.knot, 'execute', side_effect=AssertionError):
             for last, counts in [(716,(1,4,2)), (1001,(286,776,98))]:
@@ -155,8 +155,8 @@ class Predecessor(unittest.TestCase):
             clone[3][str(root/'old')] = 'prior execution only'
             return dict(audit_sha256=digest(b'fixture audit'),runtime_log_sha256=digest(b'fixture log'))
         with patch.object(run,'CLOUD',parent),patch.object(run,'REV715',review_hash), \
-             patch.object(run,'RESULT715',digest(result)),patch.object(run.previous,'prepare',return_value=prep), \
-             patch.object(run.previous,'reconstruct',side_effect=reconstruct) as check, \
+             patch.object(run,'RESULT715',digest(result)),patch.object(run.retry,'prepare',return_value=prep), \
+             patch.object(run.retry,'reconstruct',side_effect=reconstruct) as check, \
              patch.object(run,'review_inputs',return_value={report:review_hash}):
             recipe = run.reviewed_recipe(build,origins,review_hash)
             self.assertEqual(check.call_count,1)
@@ -188,7 +188,7 @@ class Predecessor(unittest.TestCase):
         saved = json.dumps(dict(auxiliary_witnesses=proofs)).encode()
         (evidence/'knot-audit.json').write_bytes(saved)
         previous = [(Path(str(i)),v) for i,v in enumerate(EARLIER)]
-        common = dict(first=568, last=715, plan_sha256=run.previous.PLAN715, commands=139,
+        common = dict(**run.retry.tactics.changes(), first=568, last=715, plan_sha256=run.previous.PLAN715, commands=139,
                       result_sha256=h, audit_sha256=digest(saved), runtime_log_sha256='a'*64,
                       inductive_relations=[run.previous.HEAD], relation_witnesses=3,
                       type_witnesses=0, declarations=47, new_constants=48,
@@ -204,7 +204,7 @@ class Predecessor(unittest.TestCase):
                       closed_exports=453, new_type_operators=0, generated_type_renamings=[],
                       new_basic_definitions=48, preserved_axioms=3, preserved_rewrites=34,
                       snapshots=dict(LFP=[3,2558,34,83,2718], IRUN=[3,2606,34,83,2766]),
-                      bodies=dict(new_definition=44, new_recursive_definition=3), source_changes=0,
+                      bodies=dict(new_definition=44, new_recursive_definition=3), statements_changed=0, command_inputs=6653,
                       relation_witness_sha256={key:digest(bytes.fromhex(v)) for key,v in proofs.items()},
                       abbreviations=dict(snapshots=151, added=[], full_port_complete=False,
                                          final_names=['nat_pin_set','source_promise_payload','string']))
@@ -216,18 +216,21 @@ class Predecessor(unittest.TestCase):
         for f in ('driver-start.json','driver-exit.json','launch-tool-return.json','driver.log'):
             (root/f).write_bytes(b'fixture')
         end = dict(wait_status=0,exit_code=0,signal=None,result_sha256=h)
-        with patch.object(run,'CLOUD',folder),patch.object(run.hol_irun_exit,'verify',return_value=end) as verify:
+        with patch.object(run,'CLOUD',folder),patch.object(run.hol_irun_retry_exit,'verify',return_value=end) as verify:
             bindings = run.review_inputs(origins,checked)
             self.assertEqual(len(bindings),6)
+            self.assertEqual(verify.call_args.args[0][3],'verification/cloud/hol_knot_irun_retry.py')
             self.assertEqual(verify.call_args.args[0][-3:],['--last','715','--execute'])
             (root/'terminal-tool-return.json').write_bytes(b'fixture')
             self.assertEqual(len(run.review_inputs(origins,checked)),7)
             for key,value in [('previous_review_sha256',h),('component_replay_accepted',False),
-                              ('source_changes',1),('proof_acceptance',True),('preserved_axioms',4),
+                              ('source_changes',0),('statements_changed',1),('command_inputs',6650),
+                              ('staged_source_sha256',h),('tactic_changes',[]),('changed_module','Other'),('proof_acceptance',True),('preserved_axioms',4),
                               ('mathematical_prefix_after',1055),('relation_witnesses',0),('bodies',{})]:
                 with self.subTest(key=key),self.assertRaises(ValueError):
                     run.check_review({**record,key:value},checked,origins)
-            for key,value in [('inductive_relations',[]),('relation_witnesses',2),('audit_reproduced',False),('full_port_complete',True),
+            for key,value in [('inductive_relations',[]),('relation_witnesses',2),('source_changes',True),
+                              ('original_source_sha256',h),('tactic_changes',[]),('audit_reproduced',False),('full_port_complete',True),
                               ('knot166_result_sha256','0'*64),('plan_sha256','0'*64)]:
                 with self.subTest(key=key),self.assertRaises(ValueError):
                     run.check_review(record,{**checked,key:value},origins)

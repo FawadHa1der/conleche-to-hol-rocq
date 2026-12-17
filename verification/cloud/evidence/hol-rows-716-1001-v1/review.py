@@ -31,11 +31,11 @@ from decoder_review import (AUDITOR, TERMINAL, FIRST, LAST, BASE, LFP_BASE, PREV
 RESULT715 = None
 REV715 = None
 NATIVE = Path('/workspace/.proof-native')
-PRIOR = NATIVE / 'hol-rows-568-715-v1'
+PRIOR = NATIVE / 'hol-rows-568-715-v2'
 FOLDER = CLOUD / 'evidence' / PRIOR.name
 OLD = FOLDER / 'component-review.json'
-IRUN_REVIEW = '5c8fb514948e6338eee3ba6d853fded2ced207e6613f1c11067b89fe1196fc29'
-DRIVER_TEMPLATE = '98aa8c382fa014ad3cac93737845fcb8870eba58a19bfa7b19b724e0916acfc9'
+IRUN_REVIEW = 'b2407aabda9a8664be2e3b5392a3e3df607f543f37c7732c359da5355ce3715f'
+DRIVER_TEMPLATE = 'b87eed4e0c7618983fc8272d46570e468e1dcb45dd50f42c98fdf1b5fd8ab514'
 CONTROL_SHA = 'fd617a73bfd9d97b245950dde734845d727df7a0ad8f7c6a8578398a54d204de'
 PARALLEL_SHA = '660522709059b1d6f20ecad7053bcee098923a872f2defff7e86ff02af1b5586'
 MONITOR_SHA = 'b228e28e2ebafa5e020b11f3d174f12514974658bd4a56f7a09b40fcb567963d'
@@ -65,13 +65,15 @@ def original_driver(result, review):
 def prior_checker():
     """Load only the exact reviewed independent IRUN checker."""
     path = FOLDER / 'review.py'
-    controls.read(path, IRUN_REVIEW)
+    data = controls.read(path, IRUN_REVIEW)
     spec = importlib.util.spec_from_file_location('_irun_checkpoint', path)
     verifier = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(verifier)
-    require(verifier.CLOUD == CLOUD and verifier.PARALLEL_SHA == PARALLEL_SHA
-            and verifier.checker_pins() == IRUN_DRIVER and verifier.PRIOR.name == 'hol-rows-356-567-v2'
-            and verifier.controls.BASE == LFP_BASE and verifier.HEAD == 'source_fueledRun',
+    exec(compile(data, str(path), 'exec'), vars(verifier))
+    verifier.checker_pins()
+    prev = verifier.base
+    require(verifier.CLOUD == CLOUD and verifier.BUILD == PRIOR and prev.PARALLEL_SHA == PARALLEL_SHA
+            and verifier.OLD_DRIVER == IRUN_DRIVER and prev.PRIOR.name == 'hol-rows-356-567-v2'
+            and prev.controls.BASE == LFP_BASE and prev.HEAD == 'source_fueledRun',
             'wrong inherited checker or supervisor')
     return verifier
 
@@ -86,8 +88,14 @@ def checker_pins():
     return original_driver(RESULT715, REV715)
 
 
-def check_previous(prev, record, checked, audit):
+def check_previous(retry, record, checked, audit):
     """Cross-check the ordinary and inductive results against the first seven steps."""
+    prev = retry.base
+    retry.check_summary(record)
+    retry.check_summary(checked)
+    require(type(record['statements_changed']) is int and record['statements_changed'] == 0
+            and type(record['command_inputs']) is int and record['command_inputs'] == 6653,
+            'wrong IRUN retry scope or input count')
     require(record['component_replay_accepted'] is True and record['previous_review_sha256'] == prev.REV567
             and record['mathematical_prefix_before'] == 908 and record['mathematical_prefix_after'] == 1056
             and record['mathematical_sources_added'] == checked['sources'] == 148
@@ -105,7 +113,7 @@ def check_previous(prev, record, checked, audit):
             and record['preserved_axioms'] == 3 and record['preserved_rewrites'] == 34
             and record['snapshots'] == dict(LFP=list(LFP_BASE), IRUN=list(BASE))
             and len(record['generated_type_renamings']) == checked['renamings']
-            and record['source_changes'] == 0 and record['abbreviations'] == audit['abbreviations'] == dict(
+            and record['abbreviations'] == audit['abbreviations'] == dict(
                 snapshots=151, added=[], final_names=['nat_pin_set', 'source_promise_payload', 'string'],
                 full_port_complete=False), 'incomplete IRUN component review')
     require((record['first'], record['last']) == (checked['first'], checked['last']) == (568, 715)
@@ -118,22 +126,26 @@ def check_previous(prev, record, checked, audit):
             {key: digest(bytes.fromhex(value)) for key, value in proofs.items()}, 'changed relation witnesses')
 
 
-def predecessor(prev, lfp):
-    """Rebuild and authenticate both the prior recipe and the witness-bearing audit."""
-    require(RESULT715 is not None and REV715 is not None, 'row 715 still unverified')
+def predecessor(retry, lfp):
+    """Authenticate the exact v2 driver, staged source, receipts and relation audit."""
+    require(all(type(h) is str and re.fullmatch('[a-f0-9]{64}', h) for h in (RESULT715, REV715)),
+            'row 715 still unverified')
+    require(retry.BUILD == PRIOR, 'wrong IRUN retry build')
+    prev = retry.base
     os.chdir(CLOUD.parents[1])
     record = lfp.read(OLD, REV715)
     checked = lfp.read(FOLDER / 'checked-replay.json', record['review_sha256'])
     lfp.flags(record, checked)
     parent, log, log_hash, boot = prev.predecessor(lfp)
     earlier = parent['baseline_units'] + parent['loaded_units']
-    plan, files, units, opens, control = prev.recipe(earlier, 715)
+    plan, files, units, opens, control = retry.recipe(earlier)
     files[ext.BOOT] = boot + control
     jobs = prev.schedule(parent, units, opens, PRIOR)
     expected = prev.inventory(lfp, parent, log, log_hash, PRIOR, plan, files, IRUN_DRIVER)
-    replay, prior, audit, old_log = prev.verify_evidence(lfp, parent, earlier, PRIOR, plan, files, units,
-                                                        jobs, expected)
-    check_previous(prev, record, checked, audit)
+    guard = retry.RetryExit(lfp, retry.checker_pins())
+    replay, prior, audit, old_log = prev.verify_evidence(guard, parent, earlier, PRIOR, plan, files, units,
+                                                        jobs, retry.inventory(expected, jobs))
+    check_previous(retry, record, checked, audit)
     require(replay == checked and len(jobs) == 139 and len(prior['inputs']) == record['command_inputs']
             and len(prior['baseline_units']) == 428 and len(prior['loaded_units']) == 741
             and prior['loaded_units'][-2:] == PREVIOUS and record['bootstrap_sha256'] == digest(files[ext.BOOT])
@@ -177,8 +189,9 @@ def schedule(prior, units, opens, build):
     return jobs
 
 
-def inventory(prev, lfp, prior, old_log, log_hash, build, plan, files, driver_hash):
+def inventory(retry, lfp, prior, old_log, log_hash, build, plan, files, driver_hash):
     """Derive the next input set from the authenticated, complete row 715 map."""
+    prev = retry.base
     old = prior['inputs']
     expected = {}
     def put(path, h):
@@ -202,6 +215,15 @@ def inventory(prev, lfp, prior, old_log, log_hash, build, plan, files, driver_ha
         put(CLOUD/name, h)
     put(prev.DRIVER, IRUN_DRIVER)
     put(prev.MONITOR, prev.MONITOR_SHA)
+    # Both v1 drivers and the retry trio remain external inputs. Only the
+    # inherited staged copy carries the repair. The source pin stays original.
+    for path, pin in retry.EXTRA.items():
+        controls.read(path, pin)
+        require(old.get(str(path)) == pin, 'missing or changed retry control')
+        put(path, pin)
+    require(expected.get(str(build/retry.NAME)) == retry.STAGED_SHA
+            and expected.get(str(CLOUD.parents[1]/'hol-light'/retry.NAME)) == retry.SOURCE_SHA,
+            'wrong inherited IRUN source pair')
     put(SEGMENT, SEGMENT_SHA)
     put(DRIVER, driver_hash)
     put(MONITOR, MONITOR_SHA)
@@ -269,15 +291,16 @@ def review(last, version):
     folder = CLOUD/'evidence'/build.name
     require(HERE == folder, 'wrong evidence directory')
     driver_hash = checker_pins()
-    prev = prior_checker()
+    retry = prior_checker()
+    prev = retry.base
     lfp = prev.prior_checker()
-    prior, old_log, log_hash, boot, verify_prior = predecessor(prev, lfp)
+    prior, old_log, log_hash, boot, verify_prior = predecessor(retry, lfp)
     earlier = prior['baseline_units']+prior['loaded_units']
     plan, files, units, opens, control = recipe(earlier, last)
     files[ext.BOOT] = boot + control
     jobs = schedule(prior, units, opens, build)
     require(last != LAST or len(jobs) == 284, 'changed complete schedule')
-    expected = inventory(prev, lfp, prior, old_log, log_hash, build, plan, files, driver_hash)
+    expected = inventory(retry, lfp, prior, old_log, log_hash, build, plan, files, driver_hash)
     checked, result, audit, log = verify_evidence(prev, lfp, prior, earlier, build, plan, files, units, jobs, expected)
     middle, state, formulas, less = raw_review(old_log, log, earlier, units, audit, plan,
                                               lfp.prior_equations, verify_prior)
@@ -306,7 +329,7 @@ def main():
     args = parser.parse_args()
     if args.offline:
         checker_pins()
-        prior_checker().prior_checker()
+        prior_checker().base.prior_checker()
         output = source_fixture(args.last)
     else:
         output = review(args.last, args.version)
