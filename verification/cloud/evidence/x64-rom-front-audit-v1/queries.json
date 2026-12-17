@@ -1,0 +1,606 @@
+{
+  "report": "X64FrontAuditAssumptions",
+  "files": 74,
+  "names": 448,
+  "queries": {
+    "AguaLReservedTail": [
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.reserved_tail",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.guarded_step",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.store_step",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.execute_tail",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.finish_pair",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.publish_ok",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.room_call",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.room_walk",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.accept_same",
+      "ConLeche.AguaLReservedTail.AguaLReservedTail.reserved_room"
+    ],
+    "X64RomLsBytes": [
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_address",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.after_ls_address",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_piece",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_image",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_step",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_rel",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_0",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_4",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_11",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_18",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_22",
+      "ConLeche.X64RomLsBytes.X64RomLsBytes.ls_op_28"
+    ],
+    "X64RomLsFrame": [
+      "ConLeche.X64RomLsFrame.X64RomLsFrame.ls_carry",
+      "ConLeche.X64RomLsFrame.X64RomLsFrame.ls_entry"
+    ],
+    "X64RomLsCall": [
+      "ConLeche.X64RomLsCall.X64RomLsCall.ls_prepare",
+      "ConLeche.X64RomLsCall.X64RomLsCall.ls_exhausted_steps",
+      "ConLeche.X64RomLsCall.X64RomLsCall.ls_call_steps",
+      "ConLeche.X64RomLsCall.X64RomLsCall.ls_transfer"
+    ],
+    "X64RomLsRun": [
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_lookup",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_label",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_frame",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_incoming",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_stack",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_depth",
+      "ConLeche.X64RomLsRun.X64RomLsRun.run_ls",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_rax",
+      "ConLeche.X64RomLsRun.X64RomLsRun.ls_cases"
+    ],
+    "X64RomLsRestore": [
+      "ConLeche.X64RomLsRestore.X64RomLsRestore.reserved_slot",
+      "ConLeche.X64RomLsRestore.X64RomLsRestore.ls_restored"
+    ],
+    "X64DriverRomLs": [
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.vector_room",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.returned_tail",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.list_failed",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.list_value",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.after_second",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.extend_paired",
+      "ConLeche.X64DriverRomLs.X64DriverRomLs.mapped_list"
+    ],
+    "X64ReservedRows": [
+      "ConLeche.X64ReservedRows.X64ReservedRows.linked_slice",
+      "ConLeche.X64ReservedRows.X64ReservedRows.reserved_step",
+      "ConLeche.X64ReservedRows.X64ReservedRows.reserved_relative"
+    ],
+    "X64ReservedSlots": [
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.spill_result",
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.saved_slot",
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.current_slot",
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.unsigned_be",
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.guard_flag",
+      "ConLeche.X64ReservedSlots.X64ReservedSlots.fuel_flag"
+    ],
+    "X64ReservedEntry": [
+      "ConLeche.X64ReservedEntry.X64ReservedEntry.reserved_entry"
+    ],
+    "X64ReservedSteps": [
+      "ConLeche.X64ReservedSteps.X64ReservedSteps.guard_steps",
+      "ConLeche.X64ReservedSteps.X64ReservedSteps.handle_steps",
+      "ConLeche.X64ReservedSteps.X64ReservedSteps.checked_steps",
+      "ConLeche.X64ReservedSteps.X64ReservedSteps.entered_steps"
+    ],
+    "X64ReservedCall": [
+      "ConLeche.X64ReservedCall.X64ReservedCall.rejected",
+      "ConLeche.X64ReservedCall.X64ReservedCall.exhausted",
+      "ConLeche.X64ReservedCall.X64ReservedCall.reserved_transfer"
+    ],
+    "X64ReservedRestore": [
+      "ConLeche.X64ReservedRestore.X64ReservedRestore.reserved_restored"
+    ],
+    "X64ReservedRun": [
+      "ConLeche.X64ReservedRun.X64ReservedRun.reserved_incoming",
+      "ConLeche.X64ReservedRun.X64ReservedRun.reserved_space",
+      "ConLeche.X64ReservedRun.X64ReservedRun.reserved_depth",
+      "ConLeche.X64ReservedRun.X64ReservedRun.run_reserved_internal",
+      "ConLeche.X64ReservedRun.X64ReservedRun.reserved_rax",
+      "ConLeche.X64ReservedRun.X64ReservedRun.reserved_cases"
+    ],
+    "X64RomZeroBytes": [
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.after_zero_address",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_piece",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_slice",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_0",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_5",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_15",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_20",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_26",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_30",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_op_36",
+      "ConLeche.X64RomZeroBytes.X64RomZeroBytes.zero_rows"
+    ],
+    "X64RomZeroCall": [
+      "ConLeche.X64RomZeroCall.X64RomZeroCall.zero_transfer",
+      "ConLeche.X64RomZeroCall.X64RomZeroCall.zero_restored"
+    ],
+    "X64RomZeroRun": [
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.zero_lookup",
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.zero_label",
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.zero_frame",
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.zero_results",
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.run_zero",
+      "ConLeche.X64RomZeroRun.X64RomZeroRun.zero_cases"
+    ],
+    "X64RomSuccBytes": [
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.after_succ_address",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_piece",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_slice",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_0",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_5",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_15",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_20",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_26",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_31",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_35",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_op_41",
+      "ConLeche.X64RomSuccBytes.X64RomSuccBytes.succ_rows"
+    ],
+    "X64RomSuccCall": [
+      "ConLeche.X64RomSuccCall.X64RomSuccCall.succ_transfer",
+      "ConLeche.X64RomSuccCall.X64RomSuccCall.succ_restored"
+    ],
+    "X64RomSuccRun": [
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.succ_lookup",
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.succ_label",
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.succ_frame",
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.succ_results",
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.run_succ",
+      "ConLeche.X64RomSuccRun.X64RomSuccRun.succ_cases"
+    ],
+    "X64RomSortBytes": [
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.after_sort_address",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_piece",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_slice",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_0",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_5",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_15",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_20",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_26",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_31",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_35",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_op_41",
+      "ConLeche.X64RomSortBytes.X64RomSortBytes.sort_rows"
+    ],
+    "X64RomSortCall": [
+      "ConLeche.X64RomSortCall.X64RomSortCall.sort_transfer",
+      "ConLeche.X64RomSortCall.X64RomSortCall.sort_restored"
+    ],
+    "X64RomSortRun": [
+      "ConLeche.X64RomSortRun.X64RomSortRun.sort_lookup",
+      "ConLeche.X64RomSortRun.X64RomSortRun.sort_label",
+      "ConLeche.X64RomSortRun.X64RomSortRun.sort_frame",
+      "ConLeche.X64RomSortRun.X64RomSortRun.sort_results",
+      "ConLeche.X64RomSortRun.X64RomSortRun.run_sort",
+      "ConLeche.X64RomSortRun.X64RomSortRun.sort_cases"
+    ],
+    "X64RomPublishBytes": [
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_address",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_piece",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_image",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_0",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_5",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_15",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_20",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_26",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_31",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_38",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_45",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_50",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_57",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_64",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_69",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_76",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_83",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_90",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_97",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_104",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_106",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_113",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_op_117",
+      "ConLeche.X64RomPublishBytes.X64RomPublishBytes.publish_rows"
+    ],
+    "X64RomPublishGuard": [
+      "ConLeche.X64RomPublishGuard.X64RomPublishGuard.publish_ready",
+      "ConLeche.X64RomPublishGuard.X64RomPublishGuard.publish_guard"
+    ],
+    "X64RomPublishSteps": [
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.handle_address",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.handle_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.ls_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.zero_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.sort_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.count_address",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.count_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.return_steps",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.handle_memory",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.count_memory",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.handle_register",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.count_register",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.returned_memory",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.returned_rax",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.returned_register",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.returned_sp",
+      "ConLeche.X64RomPublishSteps.X64RomPublishSteps.returned_unsigned"
+    ],
+    "X64RomPublishCell": [
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.update_room",
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.update_written",
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.cell_change",
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.four_cells",
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.move_cells",
+      "ConLeche.X64RomPublishCell.X64RomPublishCell.write_cell"
+    ],
+    "X64RomPublishFrame": [
+      "ConLeche.X64RomPublishFrame.X64RomPublishFrame.write_start",
+      "ConLeche.X64RomPublishFrame.X64RomPublishFrame.write_advance",
+      "ConLeche.X64RomPublishFrame.X64RomPublishFrame.write_handle",
+      "ConLeche.X64RomPublishFrame.X64RomPublishFrame.write_count"
+    ],
+    "X64RomPublishResult": [
+      "ConLeche.X64RomPublishResult.X64RomPublishResult.release_post",
+      "ConLeche.X64RomPublishResult.X64RomPublishResult.release_distance",
+      "ConLeche.X64RomPublishResult.X64RomPublishResult.release_result"
+    ],
+    "X64RomPublishReturn": [
+      "ConLeche.X64RomPublishReturn.X64RomPublishReturn.frame_code",
+      "ConLeche.X64RomPublishReturn.X64RomPublishReturn.publish_steps",
+      "ConLeche.X64RomPublishReturn.X64RomPublishReturn.publish_return",
+      "ConLeche.X64RomPublishReturn.X64RomPublishReturn.publish_complete"
+    ],
+    "X64ReservedTrace": [
+      "ConLeche.X64ReservedTrace.X64ReservedTrace.wide",
+      "ConLeche.X64ReservedTrace.X64ReservedTrace.narrow",
+      "ConLeche.X64ReservedTrace.X64ReservedTrace.exit_branch",
+      "ConLeche.X64ReservedTrace.X64ReservedTrace.guarded_call"
+    ],
+    "X64DriverReservedCalls": [
+      "ConLeche.X64DriverReservedCalls.X64DriverReservedCalls.after_sort",
+      "ConLeche.X64DriverReservedCalls.X64DriverReservedCalls.after_succ",
+      "ConLeche.X64DriverReservedCalls.X64DriverReservedCalls.after_zero",
+      "ConLeche.X64DriverReservedCalls.X64DriverReservedCalls.after_list",
+      "ConLeche.X64DriverReservedCalls.X64DriverReservedCalls.resume_list"
+    ],
+    "X64RomReturnStart": [
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.all_both",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.guard_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.tail_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.prologue_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.call_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.mode_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.cap_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.body_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.pin_join",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.reaches_both",
+      "ConLeche.X64RomReturnStart.X64RomReturnStart.measured"
+    ],
+    "X64RomReturnOrigin": [
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.saved_pc_address",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.at_intern_word",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.word_bytes",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.as_name_return",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.through_reader",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.saved_origin",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.keep_return",
+      "ConLeche.X64RomReturnOrigin.X64RomReturnOrigin.suffix_return"
+    ],
+    "X64RomReturnVector": [
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.reader_return_word",
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.suffix_words",
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.vector_above",
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.replay_store",
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.replay_jump",
+      "ConLeche.X64RomReturnVector.X64RomReturnVector.after_vector"
+    ],
+    "X64RomReturnPair": [
+      "ConLeche.X64RomReturnPair.X64RomReturnPair.restored_fifth",
+      "ConLeche.X64RomReturnPair.X64RomReturnPair.first_saved",
+      "ConLeche.X64RomReturnPair.X64RomReturnPair.second_saved",
+      "ConLeche.X64RomReturnPair.X64RomReturnPair.through_list",
+      "ConLeche.X64RomReturnPair.X64RomReturnPair.through_pair"
+    ],
+    "X64DriverReservedReturn": [
+      "ConLeche.X64DriverReservedReturn.X64DriverReservedReturn.through_names",
+      "ConLeche.X64DriverReservedReturn.X64DriverReservedReturn.after_miss",
+      "ConLeche.X64DriverReservedReturn.X64DriverReservedReturn.mapped_reserved"
+    ],
+    "X64FrontCallBytes": [
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.after_intern_address",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.after_builtin_address",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.after_front_address",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.after_prepare_address",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.after_all_pins_address",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.check_a_chunk",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.check_a_slice",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.builtin_piece",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.builtin_slice",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.builtin_rows",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.front_piece",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.front_slice",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.front_rows",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.allPins_piece",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.allPins_slice",
+      "ConLeche.X64FrontCallBytes.X64FrontCallBytes.allPins_rows"
+    ],
+    "X64FrontCallFrame": [
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.published_caller",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.check_frame",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.counter_test",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.nullary_entry",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.other_local",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.restore_local",
+      "ConLeche.X64FrontCallFrame.X64FrontCallFrame.restore_caller"
+    ],
+    "X64FrontCall": [
+      "ConLeche.X64FrontCall.X64FrontCall.three_steps",
+      "ConLeche.X64FrontCall.X64FrontCall.four_steps",
+      "ConLeche.X64FrontCall.X64FrontCall.counter_zero",
+      "ConLeche.X64FrontCall.X64FrontCall.nullary_transfer"
+    ],
+    "X64FrontRun": [
+      "ConLeche.X64FrontRun.X64FrontRun.builtin_binding",
+      "ConLeche.X64FrontRun.X64FrontRun.front_binding",
+      "ConLeche.X64FrontRun.X64FrontRun.all_pins_binding",
+      "ConLeche.X64FrontRun.X64FrontRun.front_space",
+      "ConLeche.X64FrontRun.X64FrontRun.run_nullary",
+      "ConLeche.X64FrontRun.X64FrontRun.returned_at",
+      "ConLeche.X64FrontRun.X64FrontRun.front_cases"
+    ],
+    "AguaLCheckLoadedFront": [
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.actual_frontend",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.install_tail",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.nullary_step",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.after_accept_calls",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.front_test",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.run_frontend",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.walk_frontend",
+      "ConLeche.AguaLCheckLoadedFront.AguaLCheckLoadedFront.published_frontend"
+    ],
+    "X64DriverFrontPair": [
+      "ConLeche.X64DriverFrontPair.X64DriverFrontPair.source_stop",
+      "ConLeche.X64DriverFrontPair.X64DriverFrontPair.execute_leg",
+      "ConLeche.X64DriverFrontPair.X64DriverFrontPair.after_published",
+      "ConLeche.X64DriverFrontPair.X64DriverFrontPair.continue_returned"
+    ],
+    "X64CheckAOuter": [
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.cells",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.bytes",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.below_at",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.below_word",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.between",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.post",
+      "ConLeche.X64CheckAOuter.X64CheckAOuter.returned"
+    ],
+    "X64CheckASaved": [
+      "ConLeche.X64CheckASaved.X64CheckASaved.cap_saved",
+      "ConLeche.X64CheckASaved.X64CheckASaved.presize_slots"
+    ],
+    "X64CheckAPrefix": [
+      "ConLeche.X64CheckAPrefix.X64CheckAPrefix.measured_slots"
+    ],
+    "X64CheckAPresize": [
+      "ConLeche.X64CheckAPresize.X64CheckAPresize.checker_sizes",
+      "ConLeche.X64CheckAPresize.X64CheckAPresize.abi_headers",
+      "ConLeche.X64CheckAPresize.X64CheckAPresize.headers_apart",
+      "ConLeche.X64CheckAPresize.X64CheckAPresize.after_presize",
+      "ConLeche.X64CheckAPresize.X64CheckAPresize.after_intern"
+    ],
+    "X64CheckAOrigin": [
+      "ConLeche.X64CheckAOrigin.X64CheckAOrigin.outer_reader",
+      "ConLeche.X64CheckAOrigin.X64CheckAOrigin.saved_return",
+      "ConLeche.X64CheckAOrigin.X64CheckAOrigin.keep_slots",
+      "ConLeche.X64CheckAOrigin.X64CheckAOrigin.suffix_outer"
+    ],
+    "X64CheckAVector": [
+      "ConLeche.X64CheckAVector.X64CheckAVector.reader_outer",
+      "ConLeche.X64CheckAVector.X64CheckAVector.outer_words",
+      "ConLeche.X64CheckAVector.X64CheckAVector.vector_outer",
+      "ConLeche.X64CheckAVector.X64CheckAVector.after_outer_vector"
+    ],
+    "X64CheckACalls": [
+      "ConLeche.X64CheckACalls.X64CheckACalls.spill_call",
+      "ConLeche.X64CheckACalls.X64CheckACalls.pair_frame",
+      "ConLeche.X64CheckACalls.X64CheckACalls.list_entry",
+      "ConLeche.X64CheckACalls.X64CheckACalls.guarded_frame",
+      "ConLeche.X64CheckACalls.X64CheckACalls.after_return",
+      "ConLeche.X64CheckACalls.X64CheckACalls.carry_leg"
+    ],
+    "X64CheckAReturned": [
+      "ConLeche.X64CheckAReturned.X64CheckAReturned.carry_published",
+      "ConLeche.X64CheckAReturned.X64CheckAReturned.carry_sort",
+      "ConLeche.X64CheckAReturned.X64CheckAReturned.carry_succ",
+      "ConLeche.X64CheckAReturned.X64CheckAReturned.carry_zero",
+      "ConLeche.X64CheckAReturned.X64CheckAReturned.resume_slots"
+    ],
+    "X64CheckAPair": [
+      "ConLeche.X64CheckAPair.X64CheckAPair.through_list",
+      "ConLeche.X64CheckAPair.X64CheckAPair.through_pair"
+    ],
+    "X64DriverCheckASlots": [
+      "ConLeche.X64DriverCheckASlots.X64DriverCheckASlots.through_names",
+      "ConLeche.X64DriverCheckASlots.X64DriverCheckASlots.after_miss",
+      "ConLeche.X64DriverCheckASlots.X64DriverCheckASlots.mapped_reserved"
+    ],
+    "X64FrontDecisionBytes": [
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_address",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.prepare_return",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.check_return_chunk",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_piece",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.return_piece",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_slice",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.return_slice",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_0",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_5",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_11",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_13",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_20",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_25",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_27",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_31",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.decision_op_37",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.return_op_0",
+      "ConLeche.X64FrontDecisionBytes.X64FrontDecisionBytes.return_op_4"
+    ],
+    "X64FrontDecisionSteps": [
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.decision_flag",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.decision_steps",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.release56_sp",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.reject_steps",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.prepare_flag",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.prepare_guard_steps",
+      "ConLeche.X64FrontDecisionSteps.X64FrontDecisionSteps.prepare_steps"
+    ],
+    "X64FrontDecisionFrame": [
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.return_word",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.name_unique",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.decision_keeps",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.rejected_sp",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.rejected_unsigned",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.rejected_result",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.rejected_at",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.prepare_zero",
+      "ConLeche.X64FrontDecisionFrame.X64FrontDecisionFrame.prepare_entry"
+    ],
+    "X64FrontDecision": [
+      "ConLeche.X64FrontDecision.X64FrontDecision.decide_front"
+    ],
+    "X64PrepareRun": [
+      "ConLeche.X64PrepareRun.X64PrepareRun.prepare_binding",
+      "ConLeche.X64PrepareRun.X64PrepareRun.prepare_space",
+      "ConLeche.X64PrepareRun.X64PrepareRun.run_prepare",
+      "ConLeche.X64PrepareRun.X64PrepareRun.restore_prepared",
+      "ConLeche.X64PrepareRun.X64PrepareRun.restore_prepare",
+      "ConLeche.X64PrepareRun.X64PrepareRun.prepared_at",
+      "ConLeche.X64PrepareRun.X64PrepareRun.prepare_cases"
+    ],
+    "X64DriverFrontDecision": [
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.keep_outer",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.prepare_outer",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.source_branch",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.rejected_source",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.accepted_source",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.prepare_observation",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.observe_decision",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.follow_leg",
+      "ConLeche.X64DriverFrontDecision.X64DriverFrontDecision.observe_pair"
+    ],
+    "X64FrontRejectSource": [
+      "ConLeche.X64FrontRejectSource.X64FrontRejectSource.prefix_fuel",
+      "ConLeche.X64FrontRejectSource.X64FrontRejectSource.checked_capacity",
+      "ConLeche.X64FrontRejectSource.X64FrontRejectSource.checked_walk",
+      "ConLeche.X64FrontRejectSource.X64FrontRejectSource.rejected_program"
+    ],
+    "X64DriverFrontReturned": [
+      "ConLeche.X64DriverFrontReturned.X64DriverFrontReturned.observe_returned",
+      "ConLeche.X64DriverFrontReturned.X64DriverFrontReturned.observe_rejection"
+    ],
+    "AguaLInstallSource": [
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.install_tail_shape",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.response_call",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.final_response",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.compact_response",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.fold_response",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.first_load",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.install_response",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.advanced_argument",
+      "ConLeche.AguaLInstallSource.AguaLInstallSource.intern_argument"
+    ],
+    "X64InstallCountBytes": [
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_jump",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.install_args",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.compare_piece",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_piece",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.compare_slice",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.chunk100_slice",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_slice",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.compare_op_0",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.compare_op_5",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_op_0",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_op_6",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_op_13",
+      "ConLeche.X64InstallCountBytes.X64InstallCountBytes.count_op_16"
+    ],
+    "X64InstallCountRead": [
+      "ConLeche.X64InstallCountRead.X64InstallCountRead.count_location",
+      "ConLeche.X64InstallCountRead.X64InstallCountRead.checked_count_size",
+      "ConLeche.X64InstallCountRead.X64InstallCountRead.abi_count_size",
+      "ConLeche.X64InstallCountRead.X64InstallCountRead.count_metadata"
+    ],
+    "X64InstallCountSteps": [
+      "ConLeche.X64InstallCountSteps.X64InstallCountSteps.count_flag",
+      "ConLeche.X64InstallCountSteps.X64InstallCountSteps.count_guard_steps",
+      "ConLeche.X64InstallCountSteps.X64InstallCountSteps.count_address",
+      "ConLeche.X64InstallCountSteps.X64InstallCountSteps.count_success_steps"
+    ],
+    "X64InstallCount": [
+      "ConLeche.X64InstallCount.X64InstallCount.slot_three_keeps",
+      "ConLeche.X64InstallCount.X64InstallCount.count_error",
+      "ConLeche.X64InstallCount.X64InstallCount.count_found",
+      "ConLeche.X64InstallCount.X64InstallCount.load_count"
+    ],
+    "X64DriverAllPins": [
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.pins_argument",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.pins_source",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.count_ready",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.after_all_pins",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.execute_all_pins",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.after_prepare",
+      "ConLeche.X64DriverAllPins.X64DriverAllPins.abi_install"
+    ],
+    "X64CheckASibling": [
+      "ConLeche.X64CheckASibling.X64CheckASibling.sibling_entry",
+      "ConLeche.X64CheckASibling.X64CheckASibling.saved_word",
+      "ConLeche.X64CheckASibling.X64CheckASibling.sibling_restored"
+    ],
+    "X64CheckASiblingRun": [
+      "ConLeche.X64CheckASiblingRun.X64CheckASiblingRun.sibling_space",
+      "ConLeche.X64CheckASiblingRun.X64CheckASiblingRun.run_sibling",
+      "ConLeche.X64CheckASiblingRun.X64CheckASiblingRun.sibling_at",
+      "ConLeche.X64CheckASiblingRun.X64CheckASiblingRun.sibling_cases"
+    ],
+    "X64InstallFoldBytes": [
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.after_fold",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_piece",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_slice",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_0",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_7",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_12",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_19",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_23",
+      "ConLeche.X64InstallFoldBytes.X64InstallFoldBytes.fold_op_29"
+    ],
+    "X64InstallFoldCall": [
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.before_burn",
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.fold_carry",
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.fold_branch",
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.fold_call",
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.fold_zero",
+      "ConLeche.X64InstallFoldCall.X64InstallFoldCall.fold_transfer"
+    ],
+    "X64InstallFoldRun": [
+      "ConLeche.X64InstallFoldRun.X64InstallFoldRun.fold_binding",
+      "ConLeche.X64InstallFoldRun.X64InstallFoldRun.fold_incoming",
+      "ConLeche.X64InstallFoldRun.X64InstallFoldRun.run_fold",
+      "ConLeche.X64InstallFoldRun.X64InstallFoldRun.fold_cases"
+    ],
+    "X64DriverInstallFold": [
+      "ConLeche.X64DriverInstallFold.X64DriverInstallFold.after_fold_ready",
+      "ConLeche.X64DriverInstallFold.X64DriverInstallFold.after_fold_halt",
+      "ConLeche.X64DriverInstallFold.X64DriverInstallFold.install_fold",
+      "ConLeche.X64DriverInstallFold.X64DriverInstallFold.abi_fold"
+    ],
+    "X64InstallFoldSource": [
+      "ConLeche.X64InstallFoldSource.X64InstallFoldSource.checked_reply",
+      "ConLeche.X64InstallFoldSource.X64InstallFoldSource.checked_error",
+      "ConLeche.X64InstallFoldSource.X64InstallFoldSource.checked_halt",
+      "ConLeche.X64InstallFoldSource.X64InstallFoldSource.checked_compact"
+    ]
+  },
+  "report_sha256": "51819fe1139a628b54c0270a661b8ef487b02f7eda9c3a5a7f1b6e194786891a",
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
