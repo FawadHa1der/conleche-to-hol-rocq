@@ -10,12 +10,15 @@ worker still requires initial table and read facts. The [HOL Light
 component review](cloud/evidence/hol-rows-716-1001-v3/README.md)
 covers 1,338 of 1,758 mathematical sources. The contiguous prefix
 ends at row 602. Rows 603, 604, 606 and 612 await row 1128.
-The [mapped x64 guard](cloud/evidence/x64-rom-guard-prefix-v1/README.md)
-compiled all 1,809 modules. Six closed reports cover 663 distinct names.
+The [mapped x64 store proof](cloud/evidence/x64-rom-store-prefix-v4/README.md)
+compiled all 1,817 modules. Seven closed reports cover 702 distinct names.
 Under reader inputs, a high address bound and separated mapped checker
-text, the first 24 steps agree on the descriptor store state and remaining
-stream. The theorem classifies possible earlier returns. Alignment from
-the stores onward and recursive checking remain open.
+text, the first 10,928 steps agree through ca_enter on the same choice
+stream. The theorem classifies earlier returns. The [worker
+report](cloud/evidence/agua-worker-rules-audit-v5/README.md) closes
+618 queries across 177 files after 6,345 successful compiler results.
+The worker still requires handoff histories, table and graph facts,
+and source premises. Both additions await recursive kernel checking.
 Follow the [continuation
 guide](cloud/CONTINUE.md) for newer checks and the exact remaining
 conditions. These overlapping checks leave both end-to-end ports open.

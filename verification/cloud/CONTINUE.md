@@ -235,12 +235,18 @@ comparison](evidence/x64-rom-check-agreement-v2/README.md) adds the
 reserved return and setup derivations, fuel comparison and classified
 exits. The [numeric guard](evidence/x64-rom-guard-prefix-v1/README.md)
 extends it to 1,809 modules, 23 targets and six closed reports for 663
-names. Use this x64 compiler origin. The 24 steps from ca_start reach
-storesStart with the same remaining choice stream. Keep the early
-return case for callers inside the code. Align the 10,901 descriptor
-steps and three-instruction tail next. The [worker selection](evidence/agua-worker-rules-audit-v1/README.md)
-combines the pending reports for 618 names. Verify all report sources
-and closed logs before the integrated audit. The latest recursive result still covers
+names. The [mapped stores](evidence/x64-rom-store-prefix-v4/README.md)
+extend this to 1,817 modules, 25 targets and 702 names in seven closed
+reports. Use the latter as the x64 compiler origin. At 10,928 steps
+the original stream reaches ca_enter. Keep the possible earlier
+terminal inside the mapped text. Align the prologue and mode check next.
+
+The [worker report](evidence/agua-worker-rules-audit-v5/README.md)
+compiled all 6,345 modules. Its 618 queries cover 177 files, including
+the two conditional call effects under the rule-history premise.
+The log, receipt and independent query reconstruction matched.
+The worker and x64 extensions await recursive checking. The latest
+recursive result still covers
 112 targets and 7,186 libraries.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v1/README.md)
