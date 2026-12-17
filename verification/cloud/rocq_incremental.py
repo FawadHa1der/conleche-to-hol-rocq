@@ -87,6 +87,15 @@ EFFECTS_TARGETS = ROWS_TARGETS + (
     'AguaLPendingMissOrdered',
 )
 EFFECTS_CLOSURE_SHA256 = '0828395e19c98d0a9b72b95849a4eac8c7361398f61e1ccbd9bb668583030851'
+# The first seven worker and reader roots already end the effects roster.
+WORKER_READER_TARGETS = EFFECTS_TARGETS + (
+    'X64DriverRomParent', 'AguaLPendingExprOrdered', 'AguaLPendingChildOrdered',
+    'AguaLPendingChildArrayOrdered', 'X64DriverRomWord', 'AguaLPendingKeyOrdered',
+    'AguaLPendingNameHeaders', 'AguaLPendingMemoSortFlow', 'X64DriverRomSpan',
+    'AguaLPendingMemoSortValues', 'AguaLPendingJointOrdered', 'AguaLPendingParamOrdered',
+    'AguaLPendingParamJoint', 'X64DriverRomScan',
+)
+WORKER_READER_CLOSURE_SHA256 = 'c007df1180127428d23e4baade12816a0639809d2f710a9015404b336dace7d2'
 
 
 def joint_profiles():
@@ -98,6 +107,7 @@ def joint_profiles():
         'agua-boot': ('boot', BOOT_TARGETS, BOOT_CLOSURE_SHA256),
         'agua-rows': ('rows', ROWS_TARGETS, ROWS_CLOSURE_SHA256),
         'agua-effects': ('effects', EFFECTS_TARGETS, EFFECTS_CLOSURE_SHA256),
+        'agua-worker-reader': ('worker-reader', WORKER_READER_TARGETS, WORKER_READER_CLOSURE_SHA256),
     }
 
 

@@ -1061,6 +1061,55 @@ class IncrementalTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'effects dependency'):
                 inc.validate_profile('agua-effects', changed, targets)
 
+    def test_worker_reader_profile_joins_the_two_exact_plans(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+
+        def delta(name):
+            return json.loads((evidence / name / 'delta.json').read_bytes())
+
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+        shared, _ = unpack(base, delta('agua-output-report-v1'))
+
+        def selection(name):
+            plan, pins = unpack(shared, delta(name))
+            return inc.validate_plan(json.loads(plan), json.loads(pins))
+
+        retained, effects, first = selection('agua-effects-audit-v2')
+        added, joined, second = selection('agua-worker-reader-joined-v1')
+        order, entries, targets = selection('agua-worker-reader-audit-v1')
+        self.assertEqual((len(first), len(second)), (94, 21))
+        self.assertEqual(second[:7], first[-7:])
+        self.assertEqual(first + second[7:], targets)
+        self.assertEqual(tuple(targets), inc.WORKER_READER_TARGETS)
+        self.assertEqual((len(order), len(targets), sum(len(v['imports']) for v in entries.values())),
+                         (7117, 108, 96572))
+        self.assertEqual(order, retained + [m for m in added if m not in effects])
+        self.assertEqual((len(effects), len(joined), len(joined.keys() - effects.keys())), (7032, 4012, 85))
+        self.assertEqual(entries, effects | joined)
+        self.assertEqual(entries, joined | effects)
+        self.assertEqual(inc.closure(entries, first), effects.keys())
+        self.assertEqual(inc.closure(entries, second), joined.keys())
+        self.assertEqual(inc.closure(entries, second[:7]), joined.keys() & effects.keys())
+        inc.validate_profile('agua-effects', effects, first)
+        inc.validate_profile('agua-worker-reader', entries, targets)
+        for bad in (first, second, first + second, targets[:-1], targets[1:], targets + targets[:1],
+                    first + second[7:][::-1], first[::-1] + second[7:], first[:-7] + second[7:]):
+            with self.assertRaisesRegex(RuntimeError, 'worker-reader targets'):
+                inc.validate_profile('agua-worker-reader', entries, bad)
+        for name, change in [('AguaLELFChecker', {'imports': []}),
+                             ('AguaLPendingPromoteReports', {'sha256': '0' * 64}),
+                             ('AguaLPendingMissOrdered', {'imports': []}),
+                             ('AguaLPendingStackFrame', {'sha256': '0' * 64}),
+                             ('AguaLPendingParamJoint', {'imports': []}),
+                             ('X64DriverRomScan', {'sha256': '0' * 64})]:
+            changed = {**entries, name: {**entries[name], **change}}
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'worker-reader dependency'):
+                inc.validate_profile('agua-worker-reader', changed, targets)
+
+    def test_worker_reader_checks_retain_full_kernel_guards(self):
+        self.check_extended_kernel_guards('agua-worker-reader', 'WORKER_READER')
+
     def test_effects_checks_retain_full_kernel_guards(self):
         self.check_extended_kernel_guards('agua-effects', 'EFFECTS')
 
