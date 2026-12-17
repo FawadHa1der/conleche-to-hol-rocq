@@ -55,7 +55,7 @@ command checks all candidates without changing them, the second applies
 the operation, and the last must report zero changes. Record each result.
 
 ```sh
-p='<reviewed SHA-256 of the new plan>'
+p=5eb8032c1eb2a13bfc20c840b18678cd19453c8a2494881bab16da98ddf3d556
 python3 -B "$tool" retire --manifest-sha256 "$m" --sha256 "$p"
 python3 -B "$tool" retire --manifest-sha256 "$m" --sha256 "$p" --apply
 python3 -B "$tool" retire --manifest-sha256 "$m" --sha256 "$p"
@@ -86,3 +86,13 @@ and its original pins to restore v1 independently. For a new retirement
 under the first batch or a full new plan there, restore v2 first because
 it acts as that batch’s verified successor. Never mix the two plan digests
 or regenerate a plan from a sparse trial.
+
+## Pinned selection
+
+All [62 tests](tests.log) passed. The [independent review](review.py)
+recomputed the eligible sets against every original command record.
+The [result](review.log) covers 11,737 copies and 1,099,904,959
+logical bytes. The [published pins](pins.log) and [plan](plan.json)
+refer to the same superseded trials and later compiler origin.
+
+`proof_acceptance=false`, `full_port_complete=false`.
