@@ -28,6 +28,7 @@ import hol_iota_tactics
 import hol_whnf_tactics
 import hol_whnf_memo_tactic
 import hol_restore
+import hol_knot_open_site as open_site
 import hol_knot_wildcards as wildcards
 import hol_set_audit as sets
 from linux_job import sha
@@ -38,6 +39,7 @@ import replay_hol_stage3 as s3
 
 CACHE = CLOUD / 'hol_knot_cache_arithmetic.ml'
 PINS = {
+    Path(open_site.__file__).resolve(): 'b401a42ec6831831327c2d13b683951fdc6ffa97ccc7c9d3e5d587ff09870623',
     Path(hol_walk_field_tactics.__file__).resolve(): '5d5db4e4923ad92209fd4b0a8329a1190e26f64dfea8c123d317b4a7a460e29a',
     Path(hol_equality_knot_tactics.__file__).resolve(): '5796a85b562ef13cf7b9534fe5c5dedad2fc011a259ae4a1b55e188b2baa53a3',
     Path(hol_ordered_comparison_tactics.__file__).resolve(): '412049212301a6cdb8f850979d0cc5e77a25ca5f055d62aae8bfe3b1b2f37ff1',
@@ -154,7 +156,7 @@ def extension(prior, inputs, last):
     require(len(set(prior + units)) == len(prior + units), 'duplicate extension unit')
     # Check original bindings before staging. The observer reparses exactly the staged terms.
     wildcards.stage(plan, files)
-    files[AUDITOR.lower() + '.ml'] = knot.render(plan, 'NEXT_')
+    files[AUDITOR.lower() + '.ml'] = open_site.render(plan)
     files[TERMINAL.lower() + '.ml'] = b'let () = print_endline "NEXT_END"\n'
     return plan, files, units, opens
 
@@ -257,8 +259,11 @@ def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
     require(not tail, 'trailing knot events')
     records = [['NEXT_LOADING', units[4]]] + [
         row.split('\t') for row in observe('\n'.join(lines))]
+    records, site = open_site.verify(records, final, plan)
     report = knot.audit_records(after, final, plan, records, linked + loaded + SUPPORT,
                                 units[4:], AUDITOR, TERMINAL, 'NEXT_')
+    if site is not None:
+        report['open_site'] = site
     report['finite_sets'] = support
     return report
 
