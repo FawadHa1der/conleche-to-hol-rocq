@@ -160,3 +160,125 @@ class Superseded(unittest.TestCase):
             fcntl.flock(f, fcntl.LOCK_EX)
             with self.assertRaises(BlockingIOError):
                 self.run_case()
+
+    def trace_fixture(self):
+        # The first archive represents a historical tar whose file times
+        # were rounded to whole seconds. The second uses the retry format.
+        tar = {k: c.retry.Entry(v.mode, v.mtime // 10**9 * 10**9, v.data)
+               for k, v in self.trees[self.a][0].items()}
+        self.stack.enter_context(patch.multiple(
+            c, PINS={'older':'pin'}, TRACE_TAR={self.a:'tar-pin'}, TRACE_RETRY={self.b:'retry-pin'}))
+
+        def pin(path, key):
+            if path == c.TRACE_INDEX:
+                self.assertEqual(key, self.sha)
+                return self.raw
+            expected = {c.BASE_ARCHIVE:c.retry.V4,
+                        c.EVIDENCE/self.a/'build.tar.gz':'tar-pin',
+                        c.EVIDENCE/self.b/'build.retry.xz':'retry-pin'}
+            self.assertEqual(key, expected[path])
+            return path.parent.name
+
+        def archive(name):
+            if name == c.BASE_ARCHIVE.parent.name:
+                return 'base', {}
+            self.assertEqual(name, self.a)
+            return name, tar
+
+        def validate(name, tree, objects=None):
+            if objects is not None:
+                self.assertEqual(objects, self.trees[name][1])
+            if name == self.a:
+                # history_times independently checks the exact indexed
+                # timestamps. The synthetic validator compares all bytes.
+                self.assertEqual({k:v.data for k,v in tree.items()}, {k:v.data for k,v in tar.items()})
+            else:
+                self.assertEqual(tree, self.trees[name][0])
+
+        self.stack.enter_context(patch.object(c, 'committed', side_effect=pin))
+        self.stack.enter_context(patch.object(c.retry, 'read_base', side_effect=archive))
+        self.stack.enter_context(patch.object(c.retry, 'validate', side_effect=validate))
+        self.trace = c.execute('plan', batch='trace')
+        self.raw = c.encode(self.trace) + b'\n'
+        self.sha = c.digest(self.raw)
+
+    def test_trace_roundtrip_and_single_restore(self):
+        self.assertNotIn('times', self.plan)
+        self.trace_fixture()
+        self.assertEqual(self.trace['copies'], self.plan['copies'])
+        self.assertEqual(self.trace['archives'], {self.a:'tar-pin', self.b:'retry-pin'})
+        self.assertEqual(set(self.trace['times']), {self.a})
+        self.assertEqual(self.trace['times'][self.a]['root_ns'], self.trees[self.a][0][''].mtime)
+        expected = {self.a:1, self.b:1}
+        self.assertEqual(c.execute('retire', self.sha, batch='trace')['changes'], expected)
+        self.assertEqual(c.execute('retire', self.sha, True, batch='trace')['changes'], expected)
+        self.assertEqual(c.execute('retire', self.sha, True, batch='trace')['bytes'], 0)
+        for n in expected:
+            for leaf in ('Protected.vo', 'Fresh.vo', 'DifferentSource.vo'):
+                self.assertTrue((self.root/n/leaf).exists())
+        c.execute('restore', self.sha, True, self.a, batch='trace')
+        self.assertTrue((self.root/self.a/'Copy.vo').exists())
+        self.assertFalse((self.root/self.b/'Copy.vo').exists())
+        c.execute('restore', self.sha, True, batch='trace')
+        for n in expected:
+            self.assertEqual(c.retry.scan(self.root/n, objects=True), self.trees[n])
+        self.assertEqual(c.execute('plan', batch='trace'), self.trace)
+
+    def test_trace_archive_groups_and_roster(self):
+        self.assertEqual(set(c.TRACE_TAR), {'agua-elf-main-return-v5', 'agua-elf-return-trace-v1',
+                                          'agua-pending-source-match-v2', 'agua-pending-verdict-v9',
+                                          'agua-source-pending-v4'})
+        self.assertEqual(set(c.TRACE_RETRY), {'agua-pending-erec-suffix-v9', 'x64-main-read-local-v3'})
+        for name in (self.a, c.AUDIT, 'agua-ordered-effects-v8', 'main-stop-acquired-v1',
+                     'agua-worker-copy-loop-v7', 'x64-rom-copy-loop-v10', 'agua-pending-verdict-v8'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                c.execute('retire', self.sha, True, name, batch='trace')
+        for name in [self.a, next(iter(c.COPY_PINS)), next(iter(c.TRACE_TAR))]:
+            with patch.object(c, 'TRACE_RETRY', {name:'overlap'}), self.assertRaises(ValueError):
+                c.execute('plan', batch='trace')
+
+    def test_trace_rejects_missing_or_extra_time_records(self):
+        self.trace_fixture()
+        for times in (None, {}, {self.a:{}, self.b:{}}):
+            self.raw = c.encode(dict(self.trace, times=times)) + b'\n'
+            self.sha = c.digest(self.raw)
+            with self.assertRaisesRegex(ValueError, 'historical time roster'):
+                c.execute('retire', self.sha, True, self.b, batch='trace')
+            self.assertTrue((self.root/self.b/'Copy.vo').exists())
+
+    def test_trace_changed_tar_time_fails_even_within_same_second(self):
+        self.trace_fixture()
+        path = self.root/self.a/'receipt.json'
+        stamp = path.stat().st_mtime_ns ^ 1
+        os.utime(path, ns=(stamp, stamp))
+        for action in ('retire', 'restore'):
+            with self.assertRaisesRegex(ValueError, 'historical times changed'):
+                c.execute(action, self.sha, True, batch='trace')
+        self.assertTrue((self.root/self.a/'Copy.vo').exists())
+
+    def test_trace_only_restore_can_repair_root_time(self):
+        self.trace_fixture()
+        root = self.root/self.a
+        stamp = root.stat().st_mtime_ns ^ 1
+        os.utime(root, ns=(stamp, stamp))
+        with self.assertRaisesRegex(ValueError, 'historical times changed'):
+            c.execute('retire', self.sha, True, batch='trace')
+        c.execute('restore', self.sha, True, self.a, batch='trace')
+        self.assertEqual(c.retry.scan(root, objects=True), self.trees[self.a])
+
+    def test_trace_restore_rechecks_actual_root_time(self):
+        self.trace_fixture()
+        root = self.root/self.a
+        stamp = root.stat().st_mtime_ns ^ 1
+        os.utime(root, ns=(stamp, stamp))
+        with patch.object(c, 'change'), self.assertRaisesRegex(ValueError, 'historical times changed'):
+            c.execute('restore', self.sha, True, self.a, batch='trace')
+
+    def test_trace_retry_keeps_exact_time_check_before_first_removal(self):
+        self.trace_fixture()
+        path = self.root/self.b/'receipt.json'
+        stamp = path.stat().st_mtime_ns ^ 1
+        os.utime(path, ns=(stamp, stamp))
+        with self.assertRaisesRegex(ValueError, 'non-object tree changed'):
+            c.execute('retire', self.sha, True, batch='trace')
+        self.assertTrue((self.root/self.a/'Copy.vo').exists())

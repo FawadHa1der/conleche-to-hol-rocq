@@ -3,7 +3,8 @@
 Use only while all proof and build directories are idle. No compiler output
 or command input is retired. The checkout, original indexes and the entire
 kernel audit remain untouched. Rehydrate old direct origins before reusing
-them or checking historical paths. Example from the repository root:
+them or checking historical paths. Use the same --batch for every operation
+on a given index (initial, copy or trace). Example from the repository root:
 
     python3 -B verification/cloud/rocq_superseded_copies.py plan > verification/cloud/evidence/rocq-superseded-copies-v1/index.json
     # Commit the index, then use its SHA-256 for every operation.
@@ -22,7 +23,7 @@ from linux_job import DEFAULT_LOCK
 import rocq_diagnostic_archive as retry
 from rocq_diagnostic_archive import digest, directory, encode, need, parse
 from rocq_refused_copies import BASE, EVIDENCE, FLAGS, committed, read_member, restore_one
-from rocq_startup_copies import check_rows, matches, metadata, single_file
+from rocq_startup_copies import check_rows, history_times, matches, metadata, single_file
 
 AUDIT = 'agua-worker-reader-audit-v1'
 INDEX = EVIDENCE / 'rocq-superseded-copies-v1/index.json'
@@ -66,6 +67,23 @@ COPY_PINS = {
 }
 
 
+# Five full tar archives and two compact retry archives. Full archives
+# retain the live nanosecond timestamps in the index, as in main-closed.
+# Do not add the active origins or parents of other recovery indexes.
+TRACE_INDEX = EVIDENCE / 'rocq-superseded-copies-v3/index.json'
+TRACE_TAR = {
+    'agua-elf-main-return-v5': '98fadf3857cd81347d9bfe40f562a92d8fb5677d43c1cdafedecfe67ac29aa22',
+    'agua-elf-return-trace-v1': '2400d202d206afed9de454b752e2260730fa3edfa3b057da30129246b58fc28a',
+    'agua-pending-source-match-v2': '0e269c072449f0f02059c5339f277ea38c71e10f29d73d5612a0811bbe7d7436',
+    'agua-pending-verdict-v9': '1abf6f626d32a6fe7c005cd2a3ccb2ed577da05db8eebbed1334e0ef05b7c34e',
+    'agua-source-pending-v4': 'c64d6f798ed4afb60949350749dd2f883668ec1dc335d2ec54c487aabf741ae5',
+}
+TRACE_RETRY = {
+    'agua-pending-erec-suffix-v9': '310c9be6d2b228c88161d61b33100be3a40953ce9b97082fb35395e367473c77',
+    'x64-main-read-local-v3': 'f7663816bd177ac6c6ac2718d285754db24b94513f1bd0c0037d076f7fc499bd',
+}
+
+
 def recovery_source(fd):
     """Read the pinned, completed audit's exact source and object input set."""
     published = {k: committed(EVIDENCE / AUDIT / k, v) for k, v in AUDIT_PINS.items()}
@@ -100,7 +118,8 @@ def recovery_source(fd):
 def select(name, tree, audited):
     """Select only redundant successful reuses. Protect every command's inputs and outputs."""
     result = parse(tree['result.json'].data)
-    need((name in PINS or name in COPY_PINS) and result['status'] == 'compiled_diagnostic_not_kernel_checked'
+    need((name in PINS or name in COPY_PINS or name in TRACE_TAR or name in TRACE_RETRY)
+         and result['status'] == 'compiled_diagnostic_not_kernel_checked'
          and result['compile_only'] is True and result['recursive_kernel_checked'] is False
          and not result['failed_modules'] and not result['blocked_modules'], 'not a selected diagnostic')
     build = BASE / name
@@ -140,11 +159,23 @@ def compare(fd, anchor, leaf, key, saved=None):
     return payload, row, sig
 
 
-def prepare(name, fd, base, anchor, audited, action, saved, pins):
-    root, tree = retry.decode(base, retry.V4, committed(EVIDENCE / name / 'build.retry.xz', pins[name]))
+def prepare(name, fd, base, anchor, audited, action, saved, pins, times, *, post=False):
+    if name in TRACE_TAR:
+        root, tree = retry.read_base(committed(EVIDENCE / name / 'build.tar.gz', pins[name]))
+    else:
+        root, tree = retry.decode(base, retry.V4, committed(EVIDENCE / name / 'build.retry.xz', pins[name]))
     need(root == name, 'wrong build')
     actual, objects = retry.scan_fd(fd, objects=True)
-    matches(tree, actual, action)
+    # Only restore may repair a changed directory time. Its final check
+    # must see the exact saved root timestamp after the repair.
+    phase = 'check' if post else action
+    if name in TRACE_TAR:
+        bound = None if saved is None else times[name]
+        times[name] = history_times(tree, actual, phase, bound)
+        stamp = times[name]['root_ns']
+    else:
+        matches(tree, actual, phase)
+        stamp = tree[''].mtime
     # Each original .vo named by a command must still be present. For
     # prior retirements substitute only the verified recovery digests.
     retry.validate(name, tree)
@@ -158,7 +189,7 @@ def prepare(name, fd, base, anchor, audited, action, saved, pins):
         need((sig is not None) == (leaf in objects), 'working inventory changed')
         if (action == 'retire' and sig is not None) or (action == 'restore' and sig is None):
             pending.append(leaf)
-    return rows, pending, tree[''].mtime
+    return rows, pending, stamp
 
 
 def change(name, fd, staging, anchor, rows, pending, stamp, retiring):
@@ -184,8 +215,12 @@ def change(name, fd, staging, anchor, rows, pending, stamp, retiring):
 
 
 def execute(action, checksum=None, apply=False, only=None, batch='initial'):
-    need(batch in ('initial', 'copy') and PINS.keys().isdisjoint(COPY_PINS), 'bad batch')
-    pins, location = (PINS, INDEX) if batch == 'initial' else (COPY_PINS, COPY_INDEX)
+    groups = (PINS, COPY_PINS, TRACE_TAR, TRACE_RETRY)
+    need(len(set().union(*groups)) == sum(map(len, groups)), 'overlapping archive groups')
+    batches = {'initial': (PINS, INDEX), 'copy': (COPY_PINS, COPY_INDEX),
+               'trace': ({**TRACE_TAR, **TRACE_RETRY}, TRACE_INDEX)}
+    need(batch in batches, 'bad batch')
+    pins, location = batches[batch]
     need(action in ('plan', 'retire', 'restore') and (action != 'plan' or not (checksum or apply or only))
          and (only is None or only in pins), 'bad action or build')
     with ExitStack() as stack:
@@ -199,10 +234,15 @@ def execute(action, checksum=None, apply=False, only=None, batch='initial'):
         audited = recovery_source(anchor)
         _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
         saved = None
+        times = {}
         if action != 'plan':
             record = parse(committed(location, checksum))
             saved = record['copies']
             need(set(saved) == pins.keys(), 'wrong index roster')
+            if batch == 'trace':
+                times = record.get('times')
+                need(type(times) is dict and times.keys() == TRACE_TAR.keys(),
+                     'wrong historical time roster')
         copies = {} if saved is None else dict(saved)
         names = (only,) if only else tuple(pins)
         targets = {n: stack.enter_context(directory(BASE / n)) for n in names}
@@ -214,17 +254,20 @@ def execute(action, checksum=None, apply=False, only=None, batch='initial'):
         work = {}
         for name, fd in targets.items():
             copies[name], pending, stamp = prepare(name, fd, base, anchor, audited, action,
-                                                   None if saved is None else saved[name], pins)
+                                                   None if saved is None else saved[name], pins, times)
             work[name] = pending, stamp
         index = dict(schema=1, audit=AUDIT, bindings=AUDIT_PINS, archives=pins, base=retry.V4,
                      copies=copies, **FLAGS)
+        if batch == 'trace':
+            index['times'] = times
         if action == 'plan':
             return index
         need(digest(encode(index) + b'\n') == checksum, 'different recovery index')
         if apply:
             for name, (pending, stamp) in work.items():
                 change(name, targets[name], staging, anchor, copies[name], pending, stamp, action == 'retire')
-                _, remain, _ = prepare(name, targets[name], base, anchor, audited, action, copies[name], pins)
+                _, remain, _ = prepare(name, targets[name], base, anchor, audited, action,
+                                       copies[name], pins, times, post=True)
                 need(not remain, 'incomplete update: ' + name)
         return dict(action=action, applied=apply, sha256=checksum, audit=AUDIT,
                     changes={n: len(rows) for n, (rows, _) in work.items()},
@@ -235,8 +278,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
     parser.add_argument('--sha256')
-    parser.add_argument('--batch', choices=('initial', 'copy'), default='initial')
-    parser.add_argument('--only', choices=sorted(PINS.keys() | COPY_PINS.keys()))
+    parser.add_argument('--batch', choices=('initial', 'copy', 'trace'), default='initial')
+    parser.add_argument('--only', choices=sorted(set().union(PINS, COPY_PINS, TRACE_TAR, TRACE_RETRY)))
     parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
     sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.only, args.batch)) + b'\n')
