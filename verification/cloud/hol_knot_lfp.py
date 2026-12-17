@@ -19,6 +19,7 @@ import hol_knot_nat_segment as nat
 import hol_knot_pins as pins
 import hol_knot_nat as previous
 import hol_knot_lfp_segment as lfp
+import hol_parallel_hashes as current
 import hol_nat_exit
 from linux_job import sha
 import replay_hol_knot as knot
@@ -30,6 +31,8 @@ RESULT355 = '6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366'
 REV355 = 'cb973a0d3f3cb663b1ddf4fcdffdea0becb2f824d494bb7f67846762b0633bba'
 ROWS = (*previous.ROWS, 355)
 CHECKERS = {
+    CLOUD / 'hol_parallel_hashes.py': 'f5490413295d6125b1590d3aca41e48ca3d9e62aa320ecd3c9efe847b91bdcfd',
+    CLOUD / 'linux_job_parallel.py': '660522709059b1d6f20ecad7053bcee098923a872f2defff7e86ff02af1b5586',
     CLOUD / 'hol_knot_nat.py': '271378154b54a931a4eab5a3cff31b3215f493edc9999c517516d130c3059824',
     CLOUD / 'hol_knot_nat_segment.py': '02bbd5cb49122f09ec54d79f9a4d62958cfad4c70eadd951a82ef0d880a8ba68',
     CLOUD / 'hol_knot_lfp_segment.py': '4a88b6d3a15d310fc0d76d8cf77cba1dc46e97f302c388fe0815f53747eb191c',
@@ -190,6 +193,7 @@ def prepare(build, last, origins, review_sha256):
             'expected installed replay modules')
     controls = {}
     ext.bind(controls, CHECKERS)
+    ext.bind(controls, current.supervisor_files())
     ext.bind(controls, {Path(__file__).resolve(): sha(__file__)})
     jobs, files, inputs, aliases, search, linked, loaded, prior_log, prefix = (
         reviewed_recipe(build, origins, review_sha256))
@@ -223,7 +227,7 @@ def main(argv=None):
     build = args.build.absolute()
     require(build == build.resolve() and build.exists() == args.check, 'wrong build directory')
     if args.check:
-        report = check.reconstruct(build, 356, args.last,
+        report = current.reconstruct(build, 356, args.last,
                                    lambda p, n: prepare(p, n, origins, args.review_sha256),
                                    lfp.audit_run, source)
         print(json.dumps(report, indent=2))
@@ -238,7 +242,7 @@ def main(argv=None):
                           preview_only=not args.execute, source_only=False, predecessor_checked=True,
                           proof_acceptance=False, full_port_complete=False)), flush=True)
     if args.execute:
-        knot.execute(build, prepared, lfp.audit_run, source)
+        current.execute(build, prepared, lfp.audit_run, source)
 
 
 if __name__ == '__main__':

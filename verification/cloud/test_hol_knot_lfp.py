@@ -27,6 +27,7 @@ def temp(test):
 class Preview(unittest.TestCase):
     def test_boundaries(self):
         with patch.object(run.previous, 'prepare', side_effect=AssertionError), \
+             patch.object(run.current, 'execute', side_effect=AssertionError), \
              patch.object(run.knot, 'execute', side_effect=AssertionError):
             for last, counts in [(356,(1,6,1)), (567,(212,810,107))]:
                 report = run.static_preview(last)
@@ -45,6 +46,8 @@ class Preview(unittest.TestCase):
     def test_missing_or_partial_authorization(self):
         with patch.object(run, 'prepare', side_effect=AssertionError), \
              patch.object(run.check, 'reconstruct', side_effect=AssertionError), \
+             patch.object(run.current, 'reconstruct', side_effect=AssertionError), \
+             patch.object(run.current, 'execute', side_effect=AssertionError), \
              patch.object(run.knot, 'execute', side_effect=AssertionError):
             for args in (['--execute'], ['--check'], ['--through110','A',EARLIER[0]],
                          ['--review-sha256','b'*64]):

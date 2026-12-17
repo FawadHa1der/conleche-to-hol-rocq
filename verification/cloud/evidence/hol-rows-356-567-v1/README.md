@@ -31,3 +31,10 @@ source counts. The registry delta needs the actual runtime state.
 
 `component_replay_accepted=false`, `proof_acceptance=false`,
 `full_port_complete=false`.
+
+## Superseded before launch
+
+This directory contains a preview only. The [next request](../hol-rows-356-567-v2/README.md)
+retains all 194 commands and the same source, observer and continuation
+hashes. Its runner hashes large files concurrently for each input sweep.
+For reproduction of this original preview use commit `248e11767`.
