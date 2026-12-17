@@ -6,7 +6,25 @@ all direct imports. Six new roots add 15 modules. The [comparison](comparison.js
 matched an independent full traversal of 6,703 sources and 95,880
 imports. The replan took 1.404 seconds and the full traversal took
 9.384 seconds. The larger kernel projection preserves all 174
-previous targets and adds six more. Both require actual execution.
+previous targets and adds six more. Recursive checking is pending.
+
+## Partial compilation
+
+The [driver](driver-exit.json) exited 1 with a single timeout after
+300.212 seconds. The last logged tactic in `AguaLPendingRuleSum.go`
+was `assumption.` immediately before `Qed.` There is no completed
+timing for that command. `AguaLPendingRuleStored` was blocked.
+The [verified archive](verify.json) preserves the interrupted command.
+The [new objects](new-compiler-outputs.tar.gz) preserve all thirteen
+new successful outputs. [Origin checks](check-origins.log) verified
+6,701 successful compiles including all 6,688 inherited entries.
+
+Run [partial_reports.py](partial_reports.py) on the retained result
+for the [18 closed commands](partial.json) covering 1,693 distinct
+names. These include the 73 new x64 queries verified against the
+separate manifest and the inherited 15 reports with unchanged
+source, receipt and log hashes. No credit is taken here for the
+remaining two groups or the pending recursive audit.
 
 ## Proof scope
 
