@@ -1549,7 +1549,7 @@ TACTICS = {
         ],
     ),
     'Source_choice_values': (
-        'a974265cf1bf7d6563af780e38db4cf7768c016b9f7d5c4f75f032444327f0ae',
+        'fa92de963eba53388add71a81f1522e092c58477cccd0072cc46f993de7b7715',
         [
             # SOURCE_NONEMPTY_INHABITED
             (br'''
@@ -1568,10 +1568,10 @@ TACTICS = {
   SUBGOAL_THEN `st_mem S minor(source_nonemptyMinorType S intro A motive)` ASSUME_TAC THENL
    [EXPAND_TAC "minor" THEN REWRITE_TAC[SOURCE_NONEMPTY_MINOR_TYPE] THEN
     MATCH_MP_TAC ST_LAMV_MEM THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THEN X_GEN_TAC `a:V` THEN DISCH_TAC THEN
+    CONJ_TAC THEN (X_GEN_TAC `a:V` THEN DISCH_TAC THEN
     SUBGOAL_THEN `st_mem S (st_app S (st_app S intro A)a)(st_app S nonempty A)` ASSUME_TAC THENL
      [MATCH_MP_TAC SOURCE_NONEMPTY_INTRO_MEMBER THEN EXISTS_TAC `u:num` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    ASM_SIMP_TAC[SOURCE_TRUTH_ISTY; ST_MEM_TRUTHVAL] THEN EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[];
+    ASM_SIMP_TAC[SOURCE_TRUTH_ISTY; ST_MEM_TRUTHVAL] THEN EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[]);
     ALL_TAC] THEN
   let head=REWRITE_RULE[SOURCE_NONEMPTY_REC_TYPE] (ASSUME `st_mem S recursor(source_nonemptyRecType S nonempty intro u)`) in
   MP_TAC(List.fold_left (sp_apply (ASSUME `SetTheory S`)) head

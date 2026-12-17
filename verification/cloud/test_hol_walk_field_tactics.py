@@ -47,6 +47,16 @@ def after_knot_specialization(case, row, archived):
     case.assertNotIn(new, archived)
     changed = archived.replace(old, new)
     case.assertEqual(changed.replace(new, old), archived)
+    if row == 153:
+        # In the first THENL branch, keep all tactics after CONJ_TAC
+        # together so that the nested THENL gets its own two goals.
+        case.assertEqual(digest(changed), 'a974265cf1bf7d6563af780e38db4cf7768c016b9f7d5c4f75f032444327f0ae')
+        for before, after in (
+                (b'CONJ_TAC THEN X_GEN_TAC `a:V` THEN DISCH_TAC THEN', b'CONJ_TAC THEN (X_GEN_TAC `a:V` THEN DISCH_TAC THEN'),
+                (b'ASM_SIMP_TAC[SOURCE_TRUTH_ISTY; ST_MEM_TRUTHVAL] THEN EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[];', b'ASM_SIMP_TAC[SOURCE_TRUTH_ISTY; ST_MEM_TRUTHVAL] THEN EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[]);')):
+            case.assertEqual(changed.count(before), 1)
+            case.assertNotIn(after, changed)
+            changed = changed.replace(before, after)
     return changed
 
 
@@ -219,6 +229,15 @@ class WalkField(unittest.TestCase):
             root = 'hol-walk-145' if i < 151 else 'hol-guard-151'
             data = archive.extractfile(root + '/' + key).read()
             self.assertEqual(self.files[key], after_knot_specialization(self, i, data))
+
+    def test_choice_grouping(self):
+        unit = self.rows[153]['unit']
+        before = self.before[unit]
+        _, proofs = bodies(before)
+        tactic = proofs['SOURCE_NONEMPTY_INHABITED']
+        self.assertIn(b'CONJ_TAC THEN (X_GEN_TAC `a:V` THEN DISCH_TAC THEN', tactic)
+        self.assertIn(b'EXISTS_TAC `a:V` THEN ASM_REWRITE_TAC[]);', tactic)
+        self.assertEqual(before, self.files[unit.lower() + '.ml'])
 
     def test_reject_early_lexer_edit(self):
         row = copy.deepcopy(self.rows[147])
