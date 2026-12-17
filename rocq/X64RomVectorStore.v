@@ -45,10 +45,16 @@ Proof.
   rewrite Same. reflexivity.
 Qed.
 
+Local Lemma written_memory G t len :
+  dmem (written G t len) = dmem (vectorWrite G t).
+Proof.
+  unfold written. apply write_memory. reflexivity.
+Qed.
+
 Local Lemma at_store_memory b G d len :
   dmem (machine (atStore b G d len)) = dmem (vectorWrite G (savedBoth d)).
 Proof.
-  exact (write_memory G (vectorAddress G (savedBoth d) len) (savedBoth d) eq_refl).
+  unfold atStore. cbn [machine]. exact (written_memory G (savedBoth d) len).
 Qed.
 
 Local Lemma saved_change b t u :
