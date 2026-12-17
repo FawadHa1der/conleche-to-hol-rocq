@@ -50,6 +50,27 @@ Proof.
   unfold offset in Above. rewrite U_W, Z.mod_small in Above by lia. lia.
 Qed.
 
+(** Check the two indices in Z. Rewriting the binary length from
+    arena_words avoids normalizing a list with 2^32 elements. *)
+Local Lemma copy_indices input pins :
+  (0 < List.length (AguaL.words (nanonPushed input pins) (AguaL.tier0 0)))%nat /\
+  (1 < List.length (AguaL.words (nanonPushed input pins) (AguaL.tier0 0)))%nat.
+Proof.
+  split; apply Nat2Z.inj_lt; rewrite arena_words; reflexivity.
+Qed.
+
+(** Match the copy loop's byte extension exactly, independently of the
+    physical machine used to certify the descriptor and its array. *)
+Local Lemma stack_copied G m d t j ch q :
+  LayoutOk G -> MemRel G m (dmem d) ->
+  dom64 (layoutTable G) (AguaL.tier0 0) = true ->
+  (j < List.length (AguaL.words m (AguaL.tier0 0)))%nat ->
+  InStack G (Z.to_nat (U q)) -> dmem (copied t G j ch) q = dmem t q.
+Proof.
+  intros Layout M Dom J Stack.
+  exact (stack_cell G m d t 0 j (W (UB ch)) q Layout M Dom J Stack).
+Qed.
+
 Lemma stack_copy b G input pins origin d q :
   LayoutOk G -> layoutTable G = checkerTable -> ParentFrame b G input pins origin d ->
   InStack G (Z.to_nat (U q)) -> U (regs origin RSP) <= U q ->
@@ -59,13 +80,13 @@ Proof.
   pose proof (pf_memory _ _ _ _ _ _ Parent) as M.
   pose proof (pf_stack _ _ _ _ _ _ Parent) as Top.
   pose proof (proj1 arena_slot) as Dom. rewrite <- Table in Dom.
-  pose proof (arena_words input pins) as N.
+  destruct (copy_indices input pins) as [First Second].
   transitivity (dmem (afterFirst d G) q).
-  - exact (stack_cell G (nanonPushed input pins) d (afterFirst d G) 0 1 (W 113) q
-      Layout M Dom ltac:(lia) Stack).
+  - exact (stack_copied G (nanonPushed input pins) d (afterFirst d G) 1 (B 113) q
+      Layout M Dom Second Stack).
   - transitivity (dmem (openLoop d G) q).
-    + exact (stack_cell G (nanonPushed input pins) d (openLoop d G) 0 0 (W 69) q
-        Layout M Dom ltac:(lia) Stack).
+    + exact (stack_copied G (nanonPushed input pins) d (openLoop d G) 0 (B 69) q
+        Layout M Dom First Stack).
     + transitivity (dmem d q).
       * exact (stack_local G d 104 (copyLimit G) q Layout (pf_bounds _ _ _ _ _ _ Parent)
           ltac:(lia) ltac:(lia)).
