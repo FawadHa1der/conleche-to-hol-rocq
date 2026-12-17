@@ -144,7 +144,7 @@ Proof.
     as (args & values & u0 & Args & Call & DoneCall).
   assert (Cursor : poolTop (heap d) = poolTop (heap s)).
   { exact (AguaLPendingTempListPiPromote.sound (Datatypes.S k)
-      (Call [5%nat] "promote_l" [Var 0;Var 4]) _ Normal d eq_refl (eq_trans (exec_unroll P k _ _) Level) High). }
+      (AguaL.Call [5%nat] "promote_l" [Var 0;Var 4]) _ Normal d eq_refl (eq_trans (exec_unroll P k _ _) Level) High). }
   subst d. pose proof (@invoke_locals _ _ _ _ _ _ _ Call) as SameLocals.
   cbn [heap setLocs setLoc] in Cursor.
   split.

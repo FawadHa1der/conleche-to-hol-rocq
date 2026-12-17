@@ -56,7 +56,7 @@ Proof.
     assert (Limit : 0 <= j < U n) by (unfold j;unfold Covers in Hit;lia).
     destruct (address o n j Room Limit) as [Tag Base].
     assert (At : poolIndex (add o (W j)) = x).
-    { apply U_injective. unfold j in Base. lia. }
+    { apply U_injective. unfold j in Base |- *. lia. }
     apply (proj1 (Forall_forall _ _) All). apply in_map_iff. exists (Z.to_nat j).
     split;[|apply in_seq;lia]. rewrite Z2Nat.id by lia.
     unfold poolRead. rewrite Tag,high,At. reflexivity.

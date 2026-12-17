@@ -109,7 +109,7 @@ Proof.
     rewrite Slot. reflexivity. }
   pose proof (head _ _ _ _ _ ToStore Store) as Tail.
   exact (@Descend _ _ _ _ _ _ _ _ _ _ [depth;add src (W 1);sub n (W 1);add base (W 1)] _
-    (@First _ _ _ _ _ _ _ _ _ Tail) eq_refl (AguaLEnvPromoteSlice.list_code Levels)).
+    (@First _ _ _ _ _ _ _ _ _ Tail) eq_refl (AguaLEnvPromoteSlice.list_code AguaLArenaPromotionList.Levels)).
 Qed.
 
 Theorem writes depth k m src n d t ws :
@@ -134,7 +134,7 @@ Proof.
         (AguaLPendingTempListPiPrefix.tables input pins fuel) k
         "promote_l_list" [5%nat] [Var 0;Var 4] (prefix m depth src n d x) depth x vs after
         (@First _ _ _ _ _ _ _ _ _ Here) eq_refl Call Input). }
-    destruct (AguaLEnvPromoteSlice.element Levels k [depth;x] m vs after Call) as [Same _].
+    destruct (AguaLEnvPromoteSlice.element AguaLArenaPromotionList.Levels k [depth;x] m vs after Call) as [Same _].
     destruct (IH Next (tail _ _ _ _ _ (move _ _ _ _ Same Before) More Small)) as [Keeps Fill].
     destruct (prepend after t d n _ More Slot Small Keeps Fill) as [Kept Done].
     exact (conj (chain _ _ _ (frame _ _ Same) Kept) Done).
