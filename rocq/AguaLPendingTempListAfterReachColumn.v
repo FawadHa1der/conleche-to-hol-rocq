@@ -178,6 +178,3 @@ Theorem loaded_column input pins fuel owner k c s :
   site fuel (loaded input pins) owner k c s -> special owner = false -> Column (heap s).
 Proof. intros Path Outside. exact (reached _ _ _ _ _ _ Path Outside (zero input pins)). Qed.
 End AguaLPendingTempListAfterReachColumn.
-Print Assumptions AguaLPendingTempListAfterReachColumn.zero
-  AguaLPendingTempListAfterReachColumn.sound
-  AguaLPendingTempListAfterReachColumn.loaded_column.

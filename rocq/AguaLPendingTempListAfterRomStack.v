@@ -150,6 +150,3 @@ Theorem loaded_stack input pins fuel owner k c s :
   site fuel (loaded input pins) owner k c s -> Narrow (heap s).
 Proof. intro Path. exact (reached _ _ _ _ _ _ Path (zero input pins)). Qed.
 End AguaLPendingTempListAfterRomStack.
-Print Assumptions AguaLPendingTempListAfterRomStack.zero
-  AguaLPendingTempListAfterRomStack.sound
-  AguaLPendingTempListAfterRomStack.loaded_stack.

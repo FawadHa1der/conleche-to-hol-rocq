@@ -126,6 +126,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterHigh.
-Print Assumptions AguaLPendingTempListAfterHigh.jump
-  AguaLPendingTempListAfterHigh.reached
-  AguaLPendingTempListAfterHigh.high.

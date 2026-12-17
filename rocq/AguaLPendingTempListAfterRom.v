@@ -131,7 +131,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Writes Fresh)).
 Qed.
 End AguaLPendingTempListAfterRom.
-Print Assumptions AguaLPendingTempListAfterRom.stores
-  AguaLPendingTempListAfterRom.inserts
-  AguaLPendingTempListAfterRom.persistent
-  AguaLPendingTempListAfterRom.both.

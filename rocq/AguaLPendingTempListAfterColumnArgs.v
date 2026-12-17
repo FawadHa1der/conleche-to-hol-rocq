@@ -142,5 +142,3 @@ Proof.
 Qed.
 End Root.
 End AguaLPendingTempListAfterColumnArgs.
-Print Assumptions AguaLPendingTempListAfterColumnArgs.checked
-  AguaLPendingTempListAfterColumnArgs.level AguaLPendingTempListAfterColumnArgs.path.

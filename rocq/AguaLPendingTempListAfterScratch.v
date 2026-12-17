@@ -112,7 +112,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Writes Fresh)).
 Qed.
 End AguaLPendingTempListAfterScratch.
-Print Assumptions AguaLPendingTempListAfterScratch.cannot_insert
-  AguaLPendingTempListAfterScratch.inserts
-  AguaLPendingTempListAfterScratch.persistent
-  AguaLPendingTempListAfterScratch.both.

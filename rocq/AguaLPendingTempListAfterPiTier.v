@@ -178,5 +178,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterPiTier.
-Print Assumptions AguaLPendingTempListAfterPiTier.check
-  AguaLPendingTempListAfterPiTier.sound.

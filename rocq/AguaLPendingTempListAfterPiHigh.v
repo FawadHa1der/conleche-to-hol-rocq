@@ -191,6 +191,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterPiHigh.
-Print Assumptions AguaLPendingTempListAfterPiHigh.verify
-  AguaLPendingTempListAfterPiHigh.high
-  AguaLPendingTempListAfterPiHigh.before.

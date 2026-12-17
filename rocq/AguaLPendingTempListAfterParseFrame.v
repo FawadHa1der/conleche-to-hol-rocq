@@ -108,6 +108,3 @@ Proof.
   - exact (extend _ _ _ _ Written Small Slot).
 Qed.
 End AguaLPendingTempListAfterParseFrame.
-Print Assumptions AguaLPendingTempListAfterParseFrame.called
-  AguaLPendingTempListAfterParseFrame.get AguaLPendingTempListAfterParseFrame.finish
-  AguaLPendingTempListAfterParseFrame.append.

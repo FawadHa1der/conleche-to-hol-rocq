@@ -74,4 +74,3 @@ Proof.
   unfold poolRead,readWord. rewrite headers. exact (FilledIn j Limit).
 Qed.
 End AguaLPendingTempListAfterPiCopy.
-Print Assumptions AguaLPendingTempListAfterPiCopy.copy.

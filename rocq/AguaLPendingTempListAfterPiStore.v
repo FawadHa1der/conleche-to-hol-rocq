@@ -193,6 +193,3 @@ Theorem tier k a e j value s u :
 Proof. intros Path Read. exact (path _ _ _ _ Path eq_refl u Read). Qed.
 End Actual.
 End AguaLPendingTempListAfterPiStore.
-Print Assumptions AguaLPendingTempListAfterPiStore.checked
-  AguaLPendingTempListAfterPiStore.lists
-  AguaLPendingTempListAfterPiStore.tier.

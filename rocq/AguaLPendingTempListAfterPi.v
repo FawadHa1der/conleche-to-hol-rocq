@@ -76,5 +76,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListAfterPi.
-Print Assumptions AguaLPendingTempListAfterPi.transfer
-  AguaLPendingTempListAfterPi.payload.

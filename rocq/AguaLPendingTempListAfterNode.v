@@ -105,5 +105,3 @@ Theorem payload owner k outputs args s o n :
 Proof. intros Which Path. exact (reached _ _ _ _ Path Which eq_refl o n). Qed.
 End Root.
 End AguaLPendingTempListAfterNode.
-Print Assumptions AguaLPendingTempListAfterNode.build
-  AguaLPendingTempListAfterNode.payload.

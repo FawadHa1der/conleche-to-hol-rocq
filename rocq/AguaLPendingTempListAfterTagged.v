@@ -151,6 +151,3 @@ Theorem tier owner k a e i value s u :
 Proof. intros Path Pick Read. exact (reached _ _ _ _ Path Pick u Read). Qed.
 End Actual.
 End AguaLPendingTempListAfterTagged.
-Print Assumptions AguaLPendingTempListAfterTagged.headers
-  AguaLPendingTempListAfterTagged.reached
-  AguaLPendingTempListAfterTagged.tier.

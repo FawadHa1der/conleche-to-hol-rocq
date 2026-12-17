@@ -125,5 +125,3 @@ Proof.
   exact (sound k _ _ _ _ (found _ check _ _ Find eq_refl) Body).
 Qed.
 End AguaLPendingTempListAfterPiFrame.
-Print Assumptions AguaLPendingTempListAfterPiFrame.check
-  AguaLPendingTempListAfterPiFrame.level.

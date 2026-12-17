@@ -84,6 +84,3 @@ Proof.
   unfold memoRehash in Loop. exact (rehash _ _ _ _ _ _ _ _ _ Loop Start).
 Qed.
 End AguaLPendingTempListAfterColumn.
-Print Assumptions AguaLPendingTempListAfterColumn.frame
-  AguaLPendingTempListAfterColumn.value AguaLPendingTempListAfterColumn.fresh
-  AguaLPendingTempListAfterColumn.rehash AguaLPendingTempListAfterColumn.grow.

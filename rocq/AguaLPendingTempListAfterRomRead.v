@@ -152,6 +152,3 @@ Proof.
 Qed.
 End Root.
 End AguaLPendingTempListAfterRomRead.
-Print Assumptions AguaLPendingTempListAfterRomRead.checked
-  AguaLPendingTempListAfterRomRead.level
-  AguaLPendingTempListAfterRomRead.path.

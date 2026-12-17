@@ -91,5 +91,3 @@ Theorem store owner k a tier j e s v :
 Proof. intros Which Path. exact (reached _ _ _ _ Path Which v). Qed.
 End Root.
 End AguaLPendingTempListAfterListStores.
-Print Assumptions AguaLPendingTempListAfterListStores.list_body
-  AguaLPendingTempListAfterListStores.store.

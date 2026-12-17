@@ -74,5 +74,3 @@ Proof.
   - intros y Diff. rewrite Diff,(@invoke_locals _ _ _ _ _ _ _ Call). reflexivity.
 Qed.
 End AguaLPendingTempListAfterReserve.
-Print Assumptions AguaLPendingTempListAfterReserve.room
-  AguaLPendingTempListAfterReserve.returned.

@@ -89,5 +89,3 @@ Proof.
   exact (writes P k (State (heap s) (localsInit xs)) r last Start Small Run).
 Qed.
 End AguaLPendingTempListAfterColumnPut.
-Print Assumptions AguaLPendingTempListAfterColumnPut.code
-  AguaLPendingTempListAfterColumnPut.writes AguaLPendingTempListAfterColumnPut.put.

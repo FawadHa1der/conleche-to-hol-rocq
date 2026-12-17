@@ -115,5 +115,3 @@ Proof.
   subst r. exists o,n. exact (conj eq_refl Width).
 Qed.
 End AguaLPendingTempListAfterParseLoop.
-Print Assumptions AguaLPendingTempListAfterParseLoop.iteration
-  AguaLPendingTempListAfterParseLoop.loop AguaLPendingTempListAfterParseLoop.parse.

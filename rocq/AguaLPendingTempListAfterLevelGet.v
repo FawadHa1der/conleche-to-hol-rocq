@@ -84,5 +84,3 @@ Proof.
   exact (proj1 (negb_true_iff _) Tree).
 Qed.
 End AguaLPendingTempListAfterLevelGet.
-Print Assumptions AguaLPendingTempListAfterLevelGet.packed
-  AguaLPendingTempListAfterLevelGet.read AguaLPendingTempListAfterLevelGet.loaded_read.

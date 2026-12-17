@@ -139,5 +139,3 @@ Theorem published owner k outputs args s values :
 Proof. intro Path. exact (reached _ _ _ _ Path eq_refl values). Qed.
 End Loaded.
 End AguaLPendingTempListAfterPiArm.
-Print Assumptions AguaLPendingTempListAfterPiArm.checked
-  AguaLPendingTempListAfterPiArm.published.

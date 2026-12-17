@@ -153,6 +153,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterTier.
-Print Assumptions AguaLPendingTempListAfterTier.closed
-  AguaLPendingTempListAfterTier.capacity
-  AguaLPendingTempListAfterTier.sound.

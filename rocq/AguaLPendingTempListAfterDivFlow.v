@@ -89,5 +89,3 @@ Proof.
     injection Done as Eq. subst vs. exact Before.
 Qed.
 End AguaLPendingTempListAfterDivFlow.
-Print Assumptions AguaLPendingTempListAfterDivFlow.checked
-  AguaLPendingTempListAfterDivFlow.silent AguaLPendingTempListAfterDivFlow.active.

@@ -127,6 +127,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Writes Fresh)).
 Qed.
 End AguaLPendingTempListAfterParsed.
-Print Assumptions AguaLPendingTempListAfterParsed.stores AguaLPendingTempListAfterParsed.inserts
-  AguaLPendingTempListAfterParsed.persistent
-  AguaLPendingTempListAfterParsed.both.

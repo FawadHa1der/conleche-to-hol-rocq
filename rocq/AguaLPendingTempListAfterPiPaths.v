@@ -116,4 +116,3 @@ Theorem source k outputs args s o n :
 Proof. intro Path. exact (reached _ _ _ _ Path eq_refl eq_refl o n). Qed.
 End Loaded.
 End AguaLPendingTempListAfterPiPaths.
-Print Assumptions AguaLPendingTempListAfterPiPaths.source.

@@ -132,5 +132,3 @@ Proof.
       (AguaLPendingTempListAfterPiFrame.level _ _ _ _ _ _ Level) Slot Small Keep FilledTail).
 Qed.
 End AguaLPendingTempListAfterPiLoop.
-Print Assumptions AguaLPendingTempListAfterPiLoop.actual
-  AguaLPendingTempListAfterPiLoop.copy.

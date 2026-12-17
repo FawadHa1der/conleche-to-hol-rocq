@@ -68,6 +68,3 @@ Theorem tier k a e i value s u :
 Proof. intros Path Read. exact (reached _ _ _ _ Path eq_refl u Read). Qed.
 End Actual.
 End AguaLPendingTempListAfterName.
-Print Assumptions AguaLPendingTempListAfterName.decimal
-  AguaLPendingTempListAfterName.entry
-  AguaLPendingTempListAfterName.tier.

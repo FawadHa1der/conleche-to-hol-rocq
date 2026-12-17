@@ -143,6 +143,3 @@ Proof.
   - intro u. apply words_set64_other. discriminate.
 Qed.
 End AguaLPendingTempListAfterRomCopy.
-Print Assumptions AguaLPendingTempListAfterRomCopy.grow
-  AguaLPendingTempListAfterRomCopy.loop
-  AguaLPendingTempListAfterRomCopy.stack.

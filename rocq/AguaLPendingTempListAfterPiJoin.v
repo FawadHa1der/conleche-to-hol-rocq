@@ -109,7 +109,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Writes Fresh)).
 Qed.
 End AguaLPendingTempListAfterPiJoin.
-Print Assumptions AguaLPendingTempListAfterPiJoin.stores
-  AguaLPendingTempListAfterPiJoin.insertions
-  AguaLPendingTempListAfterPiJoin.persistent
-  AguaLPendingTempListAfterPiJoin.both.

@@ -95,5 +95,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterDivEntry.
-Print Assumptions AguaLPendingTempListAfterDivEntry.start
-  AguaLPendingTempListAfterDivEntry.path AguaLPendingTempListAfterDivEntry.input_tier.
