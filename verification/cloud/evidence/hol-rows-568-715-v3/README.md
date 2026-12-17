@@ -34,3 +34,11 @@ and give no new source credit before successful replay, reconstruction
 and independent review.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Runtime admission
+
+The [prefix check](inspect-start.log) verified the 138 completed
+receipts, outputs, next input maps, plan and preview. The runtime
+[request](request.gz) has 6,643 inputs. The [admission](admission.gz)
+and [driver prefix](driver-prefix.gz) are preserved independently
+of the eventual runtime outcome. No proof credit at admission.
