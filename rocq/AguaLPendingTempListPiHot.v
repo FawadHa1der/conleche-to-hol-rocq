@@ -119,4 +119,3 @@ Theorem cursor owner k outputs args s o n :
 Proof. intros Which Path. exact (reached _ _ _ _ Path Which eq_refl o n). Qed.
 End Actual.
 End AguaLPendingTempListPiHot.
-Print Assumptions AguaLPendingTempListPiHot.cursor.

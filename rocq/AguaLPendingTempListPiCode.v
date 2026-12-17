@@ -95,4 +95,3 @@ Proof.
   change (isolated name = true) in Code. rewrite Main in Code. discriminate.
 Qed.
 End AguaLPendingTempListPiCode.
-Print Assumptions AguaLPendingTempListPiCode.ordinary_site AguaLPendingTempListPiCode.parent.

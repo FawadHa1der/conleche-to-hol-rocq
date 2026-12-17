@@ -69,6 +69,3 @@ Proof.
     (AguaLPendingTempListPiRows.inputs input pins m Rows)).
 Qed.
 End AguaLPendingTempListPiResolved.
-Print Assumptions AguaLPendingTempListPiResolved.tables AguaLPendingTempListPiResolved.remaining
-  AguaLPendingTempListPiResolved.persistent AguaLPendingTempListPiResolved.both
-  AguaLPendingTempListPiResolved.selected_remaining AguaLPendingTempListPiResolved.selected_persistent.

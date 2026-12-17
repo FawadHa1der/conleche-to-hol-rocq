@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -29,6 +30,40 @@ class Queries(unittest.TestCase):
         for entries in ({}, {'A': []}, {'A': ['ConLeche.A.A.x'] * 2}, {'B': ['ConLeche.A.A.x']}):
             with self.assertRaises(RuntimeError):
                 group.report(entries)
+
+    def test_preserve_entire_dependencies(self):
+        base = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.enterContext(patch.object(group, 'ROOT', base))
+        (base / 'rocq').mkdir()
+        raw = {'A': b'Module A.\nEnd A.\nPrint Assumptions A.x.\n',
+               'B': b'Module B.\nEnd B.\n',
+               'C': b'Module C.\nEnd C.\nPrint Assumptions C.y.\n'}
+        rows = {}
+        for name, source in raw.items():
+            relative = 'rocq/' + name + '.v'
+            (base / relative).write_bytes(source)
+            rows[name] = dict(path=relative, imports=[], sha256=group.digest(source))
+        old = dict(modules=rows, order=list(rows), targets=list(rows))
+        self.enterContext(patch.object(group.joint, 'project', side_effect=lambda ns: SimpleNamespace(
+            plan=old if ns == ['old'] else {'modules': {}})))
+        self.enterContext(patch.object(group.subprocess, 'check_output',
+                                       side_effect=lambda args, cwd: raw[Path(args[-1]).stem]))
+        args = ('old', 'origin', 'b'*40, 'Q')
+        for keep in ([], ['B', 'B'], ['B', 'Z'], ['A', 'B', 'C']):
+            with self.assertRaises(RuntimeError):
+                group.verify(*args, stage=True, preserve=keep)
+            self.assertFalse((base/'rocq/Q.v').exists())
+        record = group.verify(*args, stage=True, preserve=['B', 'C'])
+        self.assertEqual(record, group.verify(*args, preserve=['C', 'B']))
+        self.assertEqual(record['queries'], {'A': ['ConLeche.A.A.x']})
+        self.assertEqual(record['preserved'], {k: group.digest(raw[k]) for k in ['B', 'C']})
+        for name in ['B', 'C']:
+            path = base / rows[name]['path']
+            self.assertEqual(path.read_bytes(), raw[name])
+            path.write_bytes(raw[name] + b' ')
+            with self.assertRaises(RuntimeError):
+                group.verify(*args, preserve=['B', 'C'])
+            path.write_bytes(raw[name])
 
     def test_closed(self):
         self.assertIn('33.712 secs', group.closed_context(CLOSED))

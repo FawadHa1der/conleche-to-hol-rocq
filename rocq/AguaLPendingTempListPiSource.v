@@ -100,5 +100,3 @@ Proof.
     (member _ _ _ _ _ _ _ _ _ _ _ Event Start)).
 Qed.
 End AguaLPendingTempListPiSource.
-Print Assumptions AguaLPendingTempListPiSource.member
-  AguaLPendingTempListPiSource.inputs.

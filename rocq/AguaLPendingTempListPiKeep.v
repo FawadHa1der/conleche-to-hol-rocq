@@ -171,4 +171,3 @@ Proof.
   exact (sound k _ _ _ _ (found _ check _ _ Find eq_refl) Body).
 Qed.
 End AguaLPendingTempListPiKeep.
-Print Assumptions AguaLPendingTempListPiKeep.level.

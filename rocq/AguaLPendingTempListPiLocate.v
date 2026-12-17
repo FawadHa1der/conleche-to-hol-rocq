@@ -169,4 +169,3 @@ Theorem origin k start :
 Proof. intro Path. exact (proj2 (path _ _ _ _ Path) eq_refl eq_refl). Qed.
 End Actual.
 End AguaLPendingTempListPiLocate.
-Print Assumptions AguaLPendingTempListPiLocate.origin.

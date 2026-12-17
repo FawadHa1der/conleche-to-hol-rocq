@@ -93,5 +93,3 @@ Proof.
     + injection Body as _ End. subst last. left. exact Row.
 Qed.
 End AguaLPendingTempListPiIntern.
-Print Assumptions AguaLPendingTempListPiIntern.result
-  AguaLPendingTempListPiIntern.other_rows AguaLPendingTempListPiIntern.unchanged.

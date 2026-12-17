@@ -103,4 +103,3 @@ Proof.
     exact (AguaLPendingTempListAfterCopy.prepend m out base n v Zero Slot Small Keep FilledTail).
 Qed.
 End AguaLPendingTempListScratchIwCopy.
-Print Assumptions AguaLPendingTempListScratchIwCopy.alloc AguaLPendingTempListScratchIwCopy.copy.

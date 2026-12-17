@@ -116,4 +116,3 @@ Proof.
   - subst name. exact (divmod _ _ _ Lookup).
 Qed.
 End AguaLPendingTempListPiDiv.
-Print Assumptions AguaLPendingTempListPiDiv.reached.

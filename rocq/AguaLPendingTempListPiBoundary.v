@@ -111,4 +111,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiBoundary.
-Print Assumptions AguaLPendingTempListPiBoundary.closed AguaLPendingTempListPiBoundary.initial.

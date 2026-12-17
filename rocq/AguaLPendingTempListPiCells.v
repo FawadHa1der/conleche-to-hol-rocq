@@ -88,5 +88,3 @@ Proof.
   cbn [copy8w]. apply IH. apply store;[intros _ _ _;apply AguaLPendingTempListAfterCells.byte_value|exact Before].
 Qed.
 End AguaLPendingTempListPiCells.
-Print Assumptions AguaLPendingTempListPiCells.payload AguaLPendingTempListPiCells.store
-  AguaLPendingTempListPiCells.byte_copy.

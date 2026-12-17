@@ -25,4 +25,3 @@ Proof.
     Hand (selected input pins Writes)).
 Qed.
 End AguaLPendingTempListScratchRows.
-Print Assumptions AguaLPendingTempListScratchRows.selected AguaLPendingTempListScratchRows.persistent.

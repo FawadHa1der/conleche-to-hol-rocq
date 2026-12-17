@@ -150,4 +150,3 @@ Proof.
   split;[rewrite write_top;lia|]. unfold cell. rewrite read_word_here by exact Write. exact Width.
 Qed.
 End AguaLPendingTempListScratchIwVector.
-Print Assumptions AguaLPendingTempListScratchIwVector.cons AguaLPendingTempListScratchIwVector.singleton.

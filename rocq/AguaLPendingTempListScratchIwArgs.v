@@ -131,4 +131,3 @@ Theorem arguments owner k outputs args s values :
 Proof. intros Path Args. exact (path _ _ _ _ Path eq_refl values Args). Qed.
 End Actual.
 End AguaLPendingTempListScratchIwArgs.
-Print Assumptions AguaLPendingTempListScratchIwArgs.arguments.

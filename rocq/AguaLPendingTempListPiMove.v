@@ -88,4 +88,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiMove.
-Print Assumptions AguaLPendingTempListPiMove.simple AguaLPendingTempListPiMove.commit.

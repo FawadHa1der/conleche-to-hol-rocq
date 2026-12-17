@@ -60,4 +60,3 @@ Proof.
   exact (proj1 (Forall_forall _ _) Width h Member).
 Qed.
 End AguaLPendingTempListScratchFresh.
-Print Assumptions AguaLPendingTempListScratchFresh.all AguaLPendingTempListScratchFresh.fresh.

@@ -84,5 +84,3 @@ Proof.
     exact (AguaLPendingTempListPiReflag.preserve v _ Start).
 Qed.
 End AguaLPendingTempListPiFrame.
-Print Assumptions AguaLPendingTempListPiFrame.kept
-  AguaLPendingTempListPiFrame.preserve AguaLPendingTempListPiFrame.store.

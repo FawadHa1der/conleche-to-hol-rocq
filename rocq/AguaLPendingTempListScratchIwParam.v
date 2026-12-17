@@ -66,4 +66,3 @@ Proof.
     + subst c. exact (IH _ _ _ _ Call).
 Qed.
 End AguaLPendingTempListScratchIwParam.
-Print Assumptions AguaLPendingTempListScratchIwParam.vector.

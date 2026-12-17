@@ -152,5 +152,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiRows.
-Print Assumptions AguaLPendingTempListPiRows.physical
-  AguaLPendingTempListPiRows.typed_rows AguaLPendingTempListPiRows.inputs.

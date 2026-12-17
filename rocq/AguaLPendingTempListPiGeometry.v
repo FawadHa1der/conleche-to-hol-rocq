@@ -83,5 +83,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiGeometry.
-Print Assumptions AguaLPendingTempListPiGeometry.reached AguaLPendingTempListPiGeometry.live
-  AguaLPendingTempListPiGeometry.rows.

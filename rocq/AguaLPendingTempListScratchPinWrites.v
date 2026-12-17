@@ -176,4 +176,3 @@ Proof.
 Qed.
 End Root.
 End AguaLPendingTempListScratchPinWrites.
-Print Assumptions AguaLPendingTempListScratchPinWrites.returned AguaLPendingTempListScratchPinWrites.path.

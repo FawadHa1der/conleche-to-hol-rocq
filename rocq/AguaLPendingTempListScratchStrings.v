@@ -113,4 +113,3 @@ Theorem argument owner k outputs args s vs :
 Proof. intros Path Eval. exact (proj2 (path _ _ _ _ Path _ Eval) eq_refl). Qed.
 End Actual.
 End AguaLPendingTempListScratchStrings.
-Print Assumptions AguaLPendingTempListScratchStrings.argument.

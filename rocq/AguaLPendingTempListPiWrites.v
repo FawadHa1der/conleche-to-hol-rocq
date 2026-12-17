@@ -81,4 +81,3 @@ Qed.
 
 End Actual.
 End AguaLPendingTempListPiWrites.
-Print Assumptions AguaLPendingTempListPiWrites.primary.

@@ -138,5 +138,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiPrefix.
-Print Assumptions AguaLPendingTempListPiPrefix.reached
-  AguaLPendingTempListPiPrefix.present AguaLPendingTempListPiPrefix.tables.

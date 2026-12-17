@@ -97,5 +97,3 @@ Proof.
     exact (framed _ _ _ (distinct _ _ _ _ Different Frame) (Start g)).
 Qed.
 End AguaLPendingTempListPiUpdate.
-Print Assumptions AguaLPendingTempListPiUpdate.own
-  AguaLPendingTempListPiUpdate.distinct AguaLPendingTempListPiUpdate.update.

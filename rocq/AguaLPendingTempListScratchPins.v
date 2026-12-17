@@ -149,4 +149,3 @@ Theorem loaded_pins input pins fuel owner k c s :
   site fuel (loaded input pins) owner k c s -> Narrow (heap s).
 Proof. intro Path. exact (reached _ _ _ _ _ _ Path (zero input pins)). Qed.
 End AguaLPendingTempListScratchPins.
-Print Assumptions AguaLPendingTempListScratchPins.loaded_pins.

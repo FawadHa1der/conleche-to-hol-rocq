@@ -85,4 +85,3 @@ Proof.
 Qed.
 End Reflag.
 End AguaLPendingTempListPiReflag.
-Print Assumptions AguaLPendingTempListPiReflag.preserve.

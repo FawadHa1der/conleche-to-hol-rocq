@@ -164,4 +164,3 @@ Proof.
 Qed.
 End Root.
 End AguaLPendingTempListScratchIwReady.
-Print Assumptions AguaLPendingTempListScratchIwReady.ready AguaLPendingTempListScratchIwReady.narrow.

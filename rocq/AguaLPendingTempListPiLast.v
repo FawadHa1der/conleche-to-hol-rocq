@@ -89,4 +89,3 @@ Proof.
   end.
 Qed.
 End AguaLPendingTempListPiLast.
-Print Assumptions AguaLPendingTempListPiLast.strict.

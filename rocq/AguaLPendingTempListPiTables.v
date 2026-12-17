@@ -44,4 +44,3 @@ Proof.
   - exact (read_framed_word_store _ _ _ _ _ _ _ _ _ Frame Source).
 Qed.
 End AguaLPendingTempListPiTables.
-Print Assumptions AguaLPendingTempListPiTables.level AguaLPendingTempListPiTables.framed.

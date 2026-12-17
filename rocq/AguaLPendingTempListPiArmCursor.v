@@ -75,4 +75,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiArmCursor.
-Print Assumptions AguaLPendingTempListPiArmCursor.reached.

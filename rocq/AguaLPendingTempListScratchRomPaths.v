@@ -104,4 +104,3 @@ Theorem payload k outputs args s o n :
 Proof. intro Path. exact (reached _ _ _ _ Path eq_refl eq_refl o n). Qed.
 End Root.
 End AguaLPendingTempListScratchRomPaths.
-Print Assumptions AguaLPendingTempListScratchRomPaths.payload.

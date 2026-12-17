@@ -99,4 +99,3 @@ Proof.
     eq_refl Run).
 Qed.
 End AguaLPendingTempListPiPromote.
-Print Assumptions AguaLPendingTempListPiPromote.promote.

@@ -2,6 +2,8 @@
 
 Compare with the frozen pre-grouping plan. The proof files may change only
 by moving their final Print Assumptions commands into the new report.
+Explicitly preserved dependencies retain their entire original source,
+including any separate assumption checks. Their hashes are verified too.
 The existing targets remain roots. The report adds one target and must
 compile successfully before the selection can be used.
 """
@@ -52,7 +54,7 @@ From ConLeche Require Import """ + '\n  '.join(entries) + '.\n\n' + QUERY + '\n 
         name for names in entries.values() for name in names) + '.\n').encode()
 
 
-def verify(previous, origin, head, target, stage=False):
+def verify(previous, origin, head, target, stage=False, preserve=()):
     need(re.fullmatch('[0-9a-f]{40}', head) and NAME.fullmatch(target), 'invalid commit or target')
     old = joint.project([previous]).plan
     prior = joint.project([origin]).plan
@@ -61,15 +63,21 @@ def verify(previous, origin, head, target, stage=False):
          'compiler source disagreement')
     new = [n for n in old['order'] if n not in prior['modules']]
     need(target not in modules and set(new) <= closure(modules, old['targets']), 'wrong extension')
-    names, prefixes = {}, {}
+    untouched = set(preserve)
+    need(len(untouched) == len(preserve) and untouched <= set(new), 'invalid preserved dependencies')
+    names, prefixes, retained = {}, {}, {}
     for module in new:
         row = modules[module]
         relative = 'rocq/' + module + '.v'
         need(NAME.fullmatch(module) and row['path'] == relative, 'non-local source')
         raw = subprocess.check_output(['git', 'show', head + ':' + relative], cwd=ROOT)
         need(digest(raw) == row['sha256'], 'unmatched source: ' + module)
-        prefix, names[module] = split_query(module, raw)
         path = ROOT / relative
+        if module in untouched:
+            need(not path.is_symlink() and path.read_bytes() == raw, 'preserved source changed: ' + module)
+            retained[module] = row['sha256']
+            continue
+        prefix, names[module] = split_query(module, raw)
         need(not path.is_symlink() and path.read_bytes() == (raw if stage else prefix),
              'proof prefix changed: ' + module)
         prefixes[path] = prefix
@@ -83,6 +91,7 @@ def verify(previous, origin, head, target, stage=False):
     need(not destination.is_symlink() and destination.read_bytes() == expected and
          all(path.read_bytes() == expected for path, expected in prefixes.items()), 'report mismatch')
     return dict(previous=previous, origin=origin, commit=head, report=target, files=len(names),
+                **({'preserved': retained} if retained else {}),
                 names=sum(map(len, names.values())), queries=names, report_sha256=digest(expected),
                 proof_acceptance=False, full_port_complete=False)
 
@@ -139,5 +148,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for key in ('previous', 'origin', 'head', 'target'):
         parser.add_argument(key)
+    parser.add_argument('--preserve', action='append', default=[], metavar='MODULE',
+                        help='verify an unchanged dependency, retaining all of its commands')
     parser.add_argument('--stage', action='store_true', help='apply to pristine uncompiled drafts')
     print(json.dumps(verify(**vars(parser.parse_args())), indent=2))

@@ -78,4 +78,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiCursor.
-Print Assumptions AguaLPendingTempListPiCursor.cursor AguaLPendingTempListPiCursor.fresh.

@@ -112,4 +112,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListScratchOne.
-Print Assumptions AguaLPendingTempListScratchOne.payload AguaLPendingTempListScratchOne.store.

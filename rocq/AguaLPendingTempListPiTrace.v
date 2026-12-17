@@ -142,4 +142,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiTrace.
-Print Assumptions AguaLPendingTempListPiTrace.reached.

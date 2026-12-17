@@ -125,4 +125,3 @@ Proof.
   rewrite Equal in Old. exact (append _ _ _ _ _ _ Tier Room _ _ _ Old).
 Qed.
 End AguaLPendingTempListPiAppend.
-Print Assumptions AguaLPendingTempListPiAppend.same AguaLPendingTempListPiAppend.push.

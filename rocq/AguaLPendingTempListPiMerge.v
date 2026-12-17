@@ -45,4 +45,3 @@ Proof.
     (AguaLPendingGraphReset.levels _ _ f Stores Bound)).
 Qed.
 End AguaLPendingTempListPiMerge.
-Print Assumptions AguaLPendingTempListPiMerge.graph AguaLPendingTempListPiMerge.reset.

@@ -61,4 +61,3 @@ Theorem live : Live initial.
 Proof. exact (stores _ _ graph). Qed.
 End Entry.
 End AguaLPendingTempListPiInitial.
-Print Assumptions AguaLPendingTempListPiInitial.graph AguaLPendingTempListPiInitial.live.

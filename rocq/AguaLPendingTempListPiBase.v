@@ -180,4 +180,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListPiBase.
-Print Assumptions AguaLPendingTempListPiBase.cases AguaLPendingTempListPiBase.reached.

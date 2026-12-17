@@ -84,4 +84,3 @@ Proof.
   - intro u. apply words_set64_other. discriminate.
 Qed.
 End AguaLPendingTempListScratchStack.
-Print Assumptions AguaLPendingTempListScratchStack.filled AguaLPendingTempListScratchStack.stack.

@@ -79,4 +79,3 @@ Proof.
   unfold good in Code. rewrite Main in Code. exact Code.
 Qed.
 End AguaLPendingTempListPiShape.
-Print Assumptions AguaLPendingTempListPiShape.ordinary_site.

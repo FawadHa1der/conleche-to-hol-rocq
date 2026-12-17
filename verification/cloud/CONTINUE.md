@@ -224,10 +224,17 @@ The [eleven-instruction return](evidence/x64-rom-eq-return-v3/README.md)
 also compiled. It carries the four saved traversal slots to
 rom_names_to on success, preserving the exhaustion alternative.
 The [twelve list modules](evidence/agua-worker-list-stores-v2/README.md)
-compiled in two attempts. Include the four list targets and the
-[vector store](evidence/x64-rom-eq-vector-v1/README.md) alongside the
-interner and worker selections after compiler verification of the
-vector. The new modules await recursive checking.
+compiled in two attempts. The [paired report](evidence/x64-rom-pair-report-v5/README.md)
+compiled the vector store and four reader modules. Continue from the
+[tail diagnostic](evidence/x64-rom-pair-report-v7/README.md) before
+joining the [list call](evidence/x64-rom-list-call-v1/README.md) and
+[guarded calls](evidence/x64-rom-reserved-calls-v1/README.md).
+The [worker selection](evidence/agua-worker-scratch-report-v1/README.md)
+retains all earlier roots and groups 265 named assumption queries
+in three reports. Verify every report's source and closed compiler
+log against its original names. Require a full compiler origin
+check and recursive kernel review for the combined selection.
+The new modules await recursive checking.
 
 Before historical inspection of Main reachable v1 or race v1, use
 [the recovery index](evidence/main-stop-diagnostic-copies-v1/README.md)
