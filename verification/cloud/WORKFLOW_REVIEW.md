@@ -375,7 +375,8 @@ exports and 19 declaration checks. The [remaining inventory](evidence/hol-linux-
 recorded 1,353 pending entries at that point. The next 46 rows passed,
 leaving 1,307 in the plan. The [row 115 proof changes](evidence/hol-comparison-focus-v1/README.md)
 passed six focused proofs in both runs. The [integrated review](evidence/hol-rows-111-166-v8/README.md)
-then passed rows 111–166, leaving 1,251 sources in this sequence.
+then passed rows 111–166. The [next replay](evidence/hol-rows-167-197-v1/README.md)
+passed through row 197, leaving 1,220 sources in this sequence.
 The actual x64 unified run covers eight kernels and 22 bounded properties.
 The checked matching path reaches ca_f_intern_nanon after both initial
 ROM tags. The complete checker machine theorem remains open. These partial and overlapping counts cannot establish an

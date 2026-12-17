@@ -526,13 +526,16 @@ The [isolated repair](evidence/hol-chained-frames-trials-v1/README.md)
 passed all 36 statements. The [ninth replay and review](evidence/hol-linux-knot-65-110-v9/README.md)
 passed through row 110. All 288 exports, 102 declaration equations,
 four new types and eight witnesses matched. The [row 166 review](evidence/hol-rows-111-166-v8/component-review.json)
-extends the mathematical prefix from 451 to **507**. There are 1,251
-sources remaining in this sequence. Keep both predecessor builds.
+extended the mathematical prefix from 451 to 507. The [row 197 review](evidence/hol-rows-167-197-v1/README.md)
+extends it to **538 of 1,758** with 1,220 sources remaining. The next
+row is 198. Keep all three builds. The latest review digest is
+`7c644ac3342e18ccfbce4bb5ef418ab5fb51cedafc31dfb98e8edba5ddb67452`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
 | hol-linux-knot-65-110-v9 | `a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9` |
 | hol-rows-111-166-v8 | `8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d` |
+| hol-rows-167-197-v1 | `cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -594,9 +597,10 @@ python3 -B verification/cloud/hol_knot_pins.py --build /workspace/.proof-native/
 
 The [reviewed preview](evidence/hol-pins-handoff-v1/README.md)
 compares both recipe paths and validates the reviewed digests.
-For a fresh execution, create the matching evidence directory first.
-Preserve the launch and terminal tool returns alongside the monitor
-records. Use the interpreter from the reviewed predecessor.
+The following command was used for the completed row 197 replay.
+Keep the existing build intact. Use the same interpreter for its
+reconstruction. For a new execution choose an unused build path,
+create its matching evidence directory and record the tool returns.
 
 ```sh
 PY=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12
