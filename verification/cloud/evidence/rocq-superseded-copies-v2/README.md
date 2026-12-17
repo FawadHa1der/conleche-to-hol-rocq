@@ -17,3 +17,7 @@ python3 -B verification/cloud/rocq_superseded_copies.py restore --batch copy --s
 ```
 
 This is a working storage change only. `full_port_complete=false`.
+
+The [dry run](dry-run.json) and [operation](retire-tool.json)
+matched the same 12,999 objects. The tool verified the resulting
+working directories. Free disk rose to [9,640,353,792 bytes](after.log).

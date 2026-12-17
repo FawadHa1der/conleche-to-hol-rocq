@@ -156,8 +156,8 @@ checked all 765 compiles through both character reads. For the matching
 execution, scan_trace reaches rom_name + 470 at tick 168 from the miss.
 The [integration](evidence/agua-worker-reader-joined-v1/README.md)
 revalidated all 4,012 compiles and both dependency passes across 21
-targets, with no failed or blocked modules. Use that build as a live
-compiler origin. The [108-target kernel audit](evidence/agua-worker-reader-audit-v1/README.md)
+targets, with no failed or blocked modules. Restore that older
+working directory before direct use. The [108-target kernel audit](evidence/agua-worker-reader-audit-v1/README.md)
 checked the earlier 94 targets and the 14 additional roots. All 7,117
 libraries were visited once in 6,833.514 seconds, with four empty
 assumption categories. Both the joint parameter and scan proofs are
@@ -189,6 +189,9 @@ Before selecting the failed Race v2, Drain v1 or Verdict v5 builds as
 direct origins, restore [these copies](evidence/main-closed-copies-v1/README.md).
 The [superseded compiler index](evidence/rocq-superseded-copies-v1/README.md)
 covers 61,315 reused objects in 15 older compile-only diagnostics.
+The [second index](evidence/rocq-superseded-copies-v2/README.md)
+covers 12,999 additional copies from the earlier joined build,
+worker constructor, reader scan and three copy diagnostics.
 Restore any affected directory before using it directly. Retain the
 live 7,117-library kernel audit as their recovery source. Archived
 evidence and the current compiler origins remain intact.
