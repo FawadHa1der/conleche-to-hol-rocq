@@ -10,7 +10,9 @@ Import X64Words X64 X64Proofs X64Memory X64CheckAPinStart
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module X64RomScanSteps.
-Local Opaque load.
+Local Lemma resume_finished (s : X64.state) : resume 0 (fun v => v = s) s.
+Proof. reflexivity. Qed.
+Local Opaque resume X64.store load.
 
 Lemma get_byte {c b i width n Q r a} d ch :
   BlockRow c b i width (W 0) (MovZX8 r a) -> BlockImage c b (dmem d) ->
@@ -31,15 +33,17 @@ Definition afterChar b d ch :=
 Lemma char_index {d ch} i : regs d RAX = i -> regs (charNext d ch) RAX = add (W 1) i.
 Proof. intro Index. change (add (W 1) (regs d RAX) = add (W 1) i). now rewrite Index. Qed.
 
+Local Lemma cmp_acc_below d v :
+  test CB (status (cmpAcc d v)) = (U (regs (cmpAcc d v) RAX) <? U v).
+Proof. exact (cmp_unsigned_below (regs d RAX) v). Qed.
+
 Lemma char_branch {d} b ch i :
   regs d RAX = i ->
   afterChar b d ch = if U (add (W 1) i) <? 12 then romNameOffset b 412 else romNameOffset b 443.
 Proof.
   intro Index. unfold afterChar.
-  change (test CB (status (charNext d ch))) with
-    (test CB (subFlags (regs (charNext d ch) RAX) (W 12)
-      (sub (regs (charNext d ch) RAX) (W 12)))).
-  rewrite cmp_unsigned_below, (@char_index d ch i Index). reflexivity.
+  unfold charNext. rewrite cmp_acc_below. fold (charNext d ch).
+  rewrite (@char_index d ch i Index). reflexivity.
 Qed.
 
 Lemma one_char b d ch n Q :
@@ -90,7 +94,8 @@ Proof.
   eapply (set_slot d (W 12) (op_443 b) Image Index Owned).
   eapply (get_slot (scanSpill d) (W 12) (op_448 b) Kept Slot).
   eapply (cmp_slot (setReg (scanSpill d) RAX (W 12)) (W 12) (op_453 b) Kept EndWord).
-  eapply (take (scanCheck d) (op_458 b) Kept eq_refl). reflexivity.
+  eapply (take (scanCheck d) (op_458 b) Kept eq_refl).
+  exact (resume_finished (State (scanCheck d) (romNameOffset b 470))).
 Qed.
 
 End X64RomScanSteps.

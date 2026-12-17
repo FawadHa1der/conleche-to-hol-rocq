@@ -18,7 +18,7 @@ Open Scope Z_scope.
 Open Scope list_scope.
 Unset Implicit Arguments.
 Module X64RomSpanRun.
-Local Opaque load checkerTable nanonPushed AguaCheckerInlinedData0001.
+Local Opaque resume X64.store load checkerTable nanonPushed AguaCheckerInlinedData0001.
 
 Lemma pin_limit {b G input pins extra origin d} :
   LayoutOk G -> layoutTable G = checkerTable ->
@@ -112,7 +112,7 @@ Proof.
   pose proof (prepare_steps b d 21 Q Image (wr_cursor _ _ _ _ _ _ Result)
     Own6 (live_image X) Size Own7 Middle) as Steps.
   assert (Run : resume 26 Q u).
-  { rewrite <- (wr_pc _ _ _ _ _ _ Result) in Steps. destruct u. exact Steps. }
+  { exact (resume_at_pc _ _ _ _ (wr_pc _ _ _ _ _ _ Result) Steps). }
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
   change (v = State a (romNameOffset b 412)) in Eq. subst v.
   exists (State a (romNameOffset b 412)),rest. split; [exact Exec|].

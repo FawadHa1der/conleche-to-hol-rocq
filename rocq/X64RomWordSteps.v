@@ -20,7 +20,9 @@ Open Scope Z_scope.
 Open Scope list_scope.
 Unset Implicit Arguments.
 Module X64RomWordSteps.
-Local Opaque load checkerTable nanonPushed AguaCheckerInlinedData0001.
+Local Lemma resume_finished (s : X64.state) : resume 0 (fun v => v = s) s.
+Proof. reflexivity. Qed.
+Local Opaque resume X64.store load checkerTable nanonPushed AguaCheckerInlinedData0001.
 
 Definition WordOffStack b G :=
   forall i, WordRange i -> ~ InStack G (Z.to_nat (U (romNameOffset b i))).
@@ -36,6 +38,16 @@ Proof. exact (pin_sp_address d 56). Qed.
 Lemma word_sp32 d : addr d (slot RSP 32) = offset (regs d RSP) 32.
 Proof. exact (pin_sp_address d 32). Qed.
 
+Local Lemma owned32 d :
+  (exists old, load 8 (dmem d) (offset (regs d RSP) 32) = Some old) <->
+  (exists old, load 8 (dmem (setReg d RAX (W 2)))
+    (offset (regs (setReg d RAX (W 2)) RSP) 32) = Some old).
+Proof. split; exact (fun H => H). Qed.
+
+Local Lemma rax_slot d i v :
+  NameSlot d i v -> NameSlot (setReg d RAX (W 2)) i v.
+Proof. exact (fun H => H). Qed.
+
 Lemma spill_steps b d :
   WordImage b (dmem d) -> regs d RAX = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 56) = Some old) ->
@@ -47,20 +59,21 @@ Lemma spill_steps b d :
   resume 5 (fun s => s = wordState b d) (State d (romNameOffset b 252)).
 Proof.
   intros Image Two Own56 x X Scratch Own32 z Z Tag.
-  eapply (word_step b _ _ d _ _ _ _ (op_252 b)); [exact Image|].
+  refine (word_step b 4%nat (fun s => s = wordState b d) d _ _ _ _ (op_252 b) Image _).
   cbn [interp readOp]. rewrite readReg64, Two. cbn [writeRM]. rewrite word_sp56.
   apply writeMem_wp. split; [exact Own56|].
-  eapply (word_step b _ _ x _ _ _ _ (op_257 b)); [exact X|].
+  refine (word_step b 3%nat (fun s => s = wordState b d) x _ _ _ _ (op_257 b) X _).
   cbn [interp readOp readRM]. apply readMem_wp. exists (U (W 2)).
   split; [rewrite word_sp56; exact Scratch|]. rewrite W_U, writeReg64. cbn [All].
-  eapply (word_step b _ _ (reloaded d) _ _ _ _ (op_262 b)); [exact X|].
+  refine (word_step b 2%nat (fun s => s = wordState b d) (reloaded d) _ _ _ _ (op_262 b) X _).
   cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite word_sp32.
-  apply writeMem_wp. split; [exact Own32|].
-  eapply (word_step b _ _ z _ _ _ _ (op_267 b)); [exact Z|].
+  apply writeMem_wp. split; [exact (proj1 (owned32 x) Own32)|].
+  refine (word_step b 1%nat (fun s => s = wordState b d) z _ _ _ _ (op_267 b) Z _).
   cbn [interp readRM]. apply readMem_wp. exists (U (W 1)).
   split; [rewrite name_sp8; exact Tag|]. rewrite W_U. cbn [readOp All].
-  eapply (word_step b _ _ (testedTag d) _ _ _ _ (op_273 b)); [exact Z|].
-  cbn [interp]. change (test CNE (status (testedTag d))) with false. reflexivity.
+  refine (word_step b 0%nat (fun s => s = wordState b d) (testedTag d) _ _ _ _ (op_273 b) Z _).
+  cbn [interp]. change (test CNE (status (testedTag d))) with false.
+  cbn [All]. exact (resume_finished (wordState b d)).
 Qed.
 
 Lemma saved_slot d i v :
@@ -69,6 +82,7 @@ Lemma saved_slot d i v :
 Proof.
   intros Bound Not7 Not4 Slot.
   apply (reader_slot_other (reloaded d) 4 i (W 2) v ltac:(lia) Bound ltac:(lia)).
+  apply (rax_slot (wordScratch d) i v).
   exact (reader_slot_other d 7 i (W 2) v ltac:(lia) Bound ltac:(lia) Slot).
 Qed.
 
@@ -89,6 +103,14 @@ Record WordResult b G input pins origin v : Prop := {
   wr_source : AguaL.ld8x8 (nanonPushed input pins) (AguaL.ArrBytes pinsArray) (W 2) =
     AguaL.Ok (regs (machine v) RAX)
 }.
+
+Local Lemma word_chain z x a q :
+  dmem z q = dmem (setReg x RAX (W 2)) q -> dmem x q = dmem a q ->
+  dmem (setFlags z (subFlags (W 1) (W 1) (sub (W 1) (W 1)))) q = dmem a q.
+Proof.
+  intros Z X. change (dmem z q = dmem x q) in Z.
+  exact (eq_trans Z X).
+Qed.
 
 Theorem read_word b G input pins extra origin u :
   LayoutOk G -> layoutTable G = checkerTable ->
@@ -121,12 +143,12 @@ Proof.
   assert (Code32 : WordImage b (dmem z)).
   { apply (word_image_frame b _ _ Code56). intros i Range. exact (Same32 _ (Apart i Range)). }
   assert (Scratch : NameSlot x 7 (W 2)) by exact (name_slot_store a 7 (W 2)).
-  pose proof (spill_steps b a Image eq_refl Own56 Code56 Scratch Own32 Code32
+  pose proof (spill_steps b a Image eq_refl Own56 Code56 Scratch (proj2 (owned32 x) Own32) Code32
     (pf_tag _ _ _ _ _ _ Z)) as Tail.
   pose proof (load_steps b d limit (pinBase G) 5 (fun s => s = wordState b a)
     Image (pr_index _ _ _ _ _ _ Result) Length Fit Base Read Tail) as Steps.
   assert (Run : resume 14 (fun v => v = wordState b a) u).
-  { rewrite <- (pr_pc _ _ _ _ _ _ Result) in Steps. destruct u. exact Steps. }
+  { exact (resume_at_pc _ _ _ _ (pr_pc _ _ _ _ _ _ Result) Steps). }
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
   change (v = wordState b a) in Eq. subst v.
   exists (wordState b a),rest. split; [exact Exec|]. split.
@@ -137,7 +159,7 @@ Proof.
     + exact (saved_slot a 2 (W 0) ltac:(lia) ltac:(lia) ltac:(lia) (pr_handle _ _ _ _ _ _ Result)).
     + exact (saved_slot a 3 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_cursor _ _ _ _ _ _ Result)).
     + exact (saved_slot a 6 (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (pr_index _ _ _ _ _ _ Result)).
-    + exact (reader_slot_other r 4 7 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia) Scratch).
+    + exact (reader_slot_other r 4 7 (W 2) (W 2) ltac:(lia) ltac:(lia) ltac:(lia) (rax_slot x 7 (W 2) Scratch)).
     + exact (name_slot_store r 4 (W 2)).
     + reflexivity.
     + exact (pr_next _ _ _ _ _ _ Result).
@@ -145,7 +167,7 @@ Proof.
     + reflexivity.
     + exact Fit.
     + exact (source_word input pins extra Match).
-  - split; [reflexivity|]. intros q Off. exact (eq_trans (Same32 q Off) (Same56 q Off)).
+  - split; [reflexivity|]. intros q Off. exact (word_chain z x a q (Same32 q Off) (Same56 q Off)).
 Qed.
 
 End X64RomWordSteps.

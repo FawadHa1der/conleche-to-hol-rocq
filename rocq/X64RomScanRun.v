@@ -17,7 +17,7 @@ Open Scope Z_scope.
 Open Scope list_scope.
 Unset Implicit Arguments.
 Module X64RomScanRun.
-Local Opaque load checkerTable nanonPushed AguaCheckerInlinedData0001.
+Local Opaque resume X64.store load checkerTable nanonPushed AguaCheckerInlinedData0001.
 
 Lemma scan_keep {d i v} :
   NameSlot d i v -> (i <= 14)%nat -> i <> 9%nat ->
@@ -76,7 +76,7 @@ Proof.
   pose (Q := fun s => s = State t (romNameOffset b 470)).
   pose proof (two_chars b d 4 Q Image Index EndWord First Second Tail) as Steps.
   assert (Run : resume 18 Q u).
-  { rewrite <- (sr_pc _ _ _ _ _ _ Result) in Steps. destruct u. exact Steps. }
+  { exact (ConLeche.X64RomParentSteps.X64RomParentSteps.resume_at_pc _ _ _ _ (sr_pc _ _ _ _ _ _ Result) Steps). }
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
   change (v = State t (romNameOffset b 470)) in Eq. subst v.
   exists (State t (romNameOffset b 470)),rest. split; [exact Exec|].
