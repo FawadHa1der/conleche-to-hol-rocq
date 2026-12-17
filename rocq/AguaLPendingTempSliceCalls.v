@@ -164,7 +164,8 @@ Proof.
   split;[apply plain;reflexivity|]. intros v Second.
   destruct (D.called _ _ _ _ _ _ Second) as (ys & ws & b & Eval & Read & End).
   change (Ok [locals s 0] = Ok ys) in Eval. injection Eval as Eq. subst ys v.
-  destruct (L.read _ _ _ _ _ Lists Read) as [Same Span]. subst b.
+  destruct (L.read k (setLocs s [5%nat;6%nat;7%nat] vs) (locals s 0) ws b
+    Lists Read) as [Same Span]. subst b.
   split;[exact I|]. intros w Assign0. cbn [step] in Assign0.
   destruct (bind_ok Assign0) as [z [_ Done]]. injection Done as Eq. subst w.
   apply stop. apply stop. split;[|intros;apply plain;reflexivity].
