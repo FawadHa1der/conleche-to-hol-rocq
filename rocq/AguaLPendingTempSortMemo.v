@@ -51,9 +51,9 @@ Proof.
     destruct (D.called _ _ _ _ _ _ Again) as (xs & reply & u & _ & Probe & First).
     destruct (D.after _ _ _ _ _ _ _ _ Put) as (c & Store & Result).
     destruct (D.called _ _ _ _ _ _ Store) as (ys & out & w & _ & Write & Second).
-    cbn [step evalArgs evalE bind] in Result. injection Result as Flag Final. subst r c.
-    change (Low (locals w 8)). rewrite (@invoke_locals _ _ _ _ _ _ _ Write).
-    subst b. change (Low (locals u 8)). rewrite (@invoke_locals _ _ _ _ _ _ _ Probe).
+    cbn [step evalArgs evalE bind] in Result. injection Result as Flag Final. subst r.
+    change (Low (locals c 8)). rewrite Second. change (Low (locals w 8)). rewrite (@invoke_locals _ _ _ _ _ _ _ Write).
+    rewrite First. change (Low (locals u 8)). rewrite (@invoke_locals _ _ _ _ _ _ _ Probe).
     exact (proj1 (Z.leb_gt _ _) Narrow).
 Qed.
 Section Route.
