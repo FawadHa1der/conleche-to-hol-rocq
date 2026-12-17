@@ -632,6 +632,11 @@ procedure](evidence/hol-rows-198-286-v1/README.md) uses a distinct
 runner and waitpid monitor. These previews confer no replay credit.
 Keep the three reviewed builds and the existing disk reserve.
 
+The [natural operation preview](evidence/hol-nat-ops-preview-v1/README.md)
+checks both polymorphic equations at row 287 in the source plan
+through 355. The projected registry depends on rows 198–286.
+Bind the reviewed live predecessor before executing any extension.
+
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
 definitions and the split pending datatype. Its [typed audit](hol_knot_inductive_audit.py)
