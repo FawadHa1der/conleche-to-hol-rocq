@@ -101,17 +101,57 @@ Proof.
     intros x nx y ny dst m vs t Small Room Run;
     destruct (@invoke_body _ _ _ _ _ _ _ _ go_code (from_run _ _ _ _ _ _ Run))
       as (sig & last & Body & Values & Final); [rewrite exec_zero in Body;discriminate|].
-  rewrite exec_unroll in Body. cbn [AguaCheckerSourceFn1603 body] in Body. reduce_body Body.
-  destruct (X64Words.eqb nx (W 0)) eqn:Left;reduce_body Body.
-  { injection Body as Signal Done. subst last.
-    apply (f_equal heap) in Final. cbn [heap] in Final. subst t.
-    apply empty. apply X64Words.eqb_spec in Left. subst nx.
-    rewrite zero_unsigned. pose proof (U_range ny). lia. }
-  destruct (X64Words.eqb ny (W 0)) eqn:Right;reduce_body Body.
-  { injection Body as Signal Done. subst last.
-    apply (f_equal heap) in Final. cbn [heap] in Final. subst t.
-    apply empty. apply X64Words.eqb_spec in Right. subst ny.
-    rewrite zero_unsigned. pose proof (U_range nx). lia. }
+  assert (TakeBranch : forall test rest s r u,
+    step P (exec P k) (Seq (Ite test (Return [Const (W 0)]) Skip) rest) s = Ok (r,u) ->
+    (evalC test s = Ok true /\ u = s) \/
+    (evalC test s = Ok false /\ step P (exec P k) rest s = Ok (r,u))).
+  { intros test rest s r u H. cbn [step] in H.
+    destruct (evalC test s) as [[|]|err] eqn:E; cbn [step evalArgs evalE bind] in H;
+      [| |discriminate H].
+    - injection H as Flag StateEq. left. split;[first [exact E|reflexivity]|now subst u].
+    - right. split;[first [exact E|reflexivity]|exact H]. }
+  assert (TakeAssign : forall slot expr rest s r u,
+    step P (exec P k) (Seq (Assign slot expr) rest) s = Ok (r,u) ->
+    exists v, step P (exec P k) rest (setLoc s slot v) = Ok (r,u)).
+  { intros slot expr rest s r u H. cbn [step] in H.
+    destruct (evalE expr s) as [v|err];cbn [bind] in H;[exists v;exact H|discriminate H]. }
+  assert (TakeCall : forall outputs f es rest s r u,
+    step P (exec P k) (Seq (Call outputs f es) rest) s = Ok (r,u) ->
+    exists actual replies result,
+      evalArgs es s = Ok actual /\
+      run P k f actual (heap s) = Ok (replies,result) /\
+      step P (exec P k) rest (setLocs (State result (locals s)) outputs replies) = Ok (r,u)).
+  { intros outputs f es rest s r u H. cbn [step] in H.
+    destruct (evalArgs es s) as [actual|err] eqn:A;cbn [bind] in H;[|discriminate H].
+    rewrite invoke_from_run in H.
+    destruct (run P k f actual (heap s)) as [[replies result]|err] eqn:C;
+      cbn [bind] in H;[|discriminate H].
+    exists actual,replies,result. split; [first [exact A|reflexivity]|].
+    split; [first [exact C|reflexivity]|exact H]. }
+  assert (TakeStore : forall a x0 y0 rest s r u,
+    step P (exec P k) (Seq (St64 a x0 y0) rest) s = Ok (r,u) ->
+    exists i v, evalE x0 s = Ok i /\ evalE y0 s = Ok v /\
+      bound i (words (heap s) (tier0 a)) = true /\
+      step P (exec P k) rest
+        (State (set64 (heap s) (tier0 a) i v) (locals s)) = Ok (r,u)).
+  { intros a x0 y0 rest s r u H. cbn [step] in H.
+    destruct (evalE x0 s) as [i|err] eqn:X;cbn [bind] in H;[|discriminate H].
+    destruct (evalE y0 s) as [v|err] eqn:Y;cbn [bind] in H;[|discriminate H].
+    destruct (bound i (words (heap s) (tier0 a))) eqn:B;cbn [bind] in H;[|discriminate H].
+    exists i,v. split;[first [exact X|reflexivity]|]. split;[first [exact Y|reflexivity]|].
+    split;[first [exact B|reflexivity]|exact H]. }
+  rewrite exec_unroll in Body. cbn [AguaCheckerSourceFn1603 body] in Body.
+  destruct (TakeBranch _ _ _ _ _ Body) as [[Halt Done]|[Guard Continue]].
+  { subst last. apply (f_equal heap) in Final. cbn [heap] in Final. subst t.
+    apply empty. pose proof (U_range nx). pose proof (U_range ny).
+    reduce_body Halt. destruct (X64Words.eqb nx (W 0)) eqn:Left; cbn [bind] in Halt.
+    - apply X64Words.eqb_spec in Left. subst nx. rewrite zero_unsigned. lia.
+    - reduce_body Halt. injection Halt as Right. apply X64Words.eqb_spec in Right.
+      subst ny. rewrite zero_unsigned. lia. }
+  reduce_body Guard. destruct (X64Words.eqb nx (W 0)) eqn:Left;cbn [bind] in Guard;
+    [discriminate Guard|].
+  reduce_body Guard. injection Guard as Right.
+  clear Body. rename Continue into Body.
   pose proof (AguaLPendingBasisWidth.pred nx Left) as DecX.
   pose proof (AguaLPendingBasisWidth.pred ny Right) as DecY.
   pose proof (U_range (sub nx (W 1))) as RX. pose proof (U_range (sub ny (W 1))) as RY.
@@ -119,38 +159,36 @@ Proof.
     Z.min (U nx) (U ny) - 1) by lia.
   assert (Inc : U (add dst (W 1)) = U dst + 1)
     by (apply AguaLPendingBlockRecord.offset;lia).
-  do 5 match type of Body with
-  | context [ld64 ?state ?array ?i] =>
-      let v := fresh "value" in
-      destruct (ld64 state array i) as [v|err];reduce_body Body;[|discriminate Body]
+  do 5 (let v := fresh "value" in let More := fresh "More" in
+    destruct (TakeAssign _ _ _ _ _ _ Body) as [v More];
+    clear Body;rename More into Body).
+  destruct (TakeCall _ _ _ _ _ _ _ Body) as (params & bits & mid & _ & Bits & More).
+  clear Body. cbn [heap setLoc] in Bits.
+  destruct (TakeCall _ _ _ _ _ _ _ More) as (args & bases & reserved & Read & Alloc & Stores).
+  clear More. cbn [evalArgs evalE bind] in Read. injection Read as Args. subst args.
+  cbn [heap setLocs setLoc] in Alloc.
+  rename Stores into Body.
+  do 12 (
+    let i := fresh "i" in let v := fresh "v" in
+    let X := fresh "Address" in let Y := fresh "Value" in
+    let Slot := fresh "Slot" in let More := fresh "More" in
+    let Addr := fresh "Addr" in let Val := fresh "Val" in
+    destruct (TakeStore _ _ _ _ _ _ _ Body) as (i & v & X & Y & Slot & More);
+    clear Body;
+    cbn [evalE evalBin bind setLocs setLoc locals localsInit nth Nat.eqb hd tl] in X,Y;
+    injection X as Addr;injection Y as Val;subst i v;
+    cbn [heap setLocs setLoc locals] in Slot,More;rename More into Body).
+  destruct (TakeCall _ _ _ _ _ _ _ Body) as (nextArgs & replies & after & Eval & Tail & End).
+  clear Body.
+  cbn [evalArgs evalE evalBin bind setLocs setLoc locals localsInit nth Nat.eqb hd tl] in Eval.
+  injection Eval as Next. subst nextArgs.
+  cbn [heap] in Tail.
+  match type of Tail with
+  | run _ _ "sum_rules_go" _ ?updated = _ => set (written := updated) in Tail
   end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc] in Body.
-  match type of Body with
-  | context [run ?prog ?fuel "rec_rule_bits" ?args ?start] =>
-      destruct (run prog fuel "rec_rule_bits" args start) as [[bits mid]|err] eqn:Bits;
-        reduce_body Body;[|discriminate Body]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc] in Body.
-  destruct (run P k "erec_alloc" [W 11] mid) as [[bases reserved]|err] eqn:Alloc;
-    reduce_body Body;[|discriminate].
-  do 11 match type of Body with
-  | context [if bound ?i ?xs then _ else _] =>
-      let Slot := fresh "Slot" in
-      destruct (bound i xs) eqn:Slot;reduce_body Body;[|discriminate Body]
-  end.
-  match type of Body with
-  | context [if bound dst ?xs then _ else _] =>
-      destruct (bound dst xs) eqn:Write;reduce_body Body;[|discriminate Body]
-  end.
-  rewrite invoke_from_run in Body. cbn [heap setLoc setHeap] in Body.
-  match type of Body with
-  | context [run _ _ "sum_rules_go" _ ?updated] => set (written := updated) in Body
-  end.
-  destruct (run P k "sum_rules_go"
-    [root;pref;add x (W 1);sub nx (W 1);add y (W 1);sub ny (W 1);add dst (W 1)] written)
-    as [[replies after]|err] eqn:Tail; reduce_body Body;[|discriminate].
-  injection Body as Signal Done. subst last.
-  apply (f_equal heap) in Final. cbn [heap setLoc] in Final. subst t.
+  cbn [step evalArgs evalE bind setLocs setLoc] in End.
+  injection End as Signal Done. subst last.
+  apply (f_equal heap) in Final. cbn [heap setLocs setLoc] in Final. subst t.
   pose proof (call_pool _ _ _ _ _ _ _ (from_run _ _ _ _ _ _ Bits) Small) as Small1.
   change (PoolSmall mid) in Small1.
   pose proof (proj2 (AguaLPendingRuleRecursor.reservation _ _ _ _ _ Small1 Alloc)) as High.
@@ -173,7 +211,7 @@ Proof.
     change (iw reserved q = iw m q).
     rewrite (quiet _ "erec_alloc" _ _ _ _ eq_refl Alloc q).
     exact (quiet _ "rec_rule_bits" _ _ _ _ eq_refl Bits q).
-  - unfold written,iw. apply read_word_here. exact Write.
+  - unfold written,iw. apply read_word_here. assumption.
   - split.
     + unfold written. rewrite store200,!AguaLPendingRuleNested.unchanged. lia.
     + intro Mode. exfalso. apply Mode. unfold written,cell.

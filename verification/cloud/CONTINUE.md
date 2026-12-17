@@ -272,14 +272,21 @@ worker and x64 targets. Use this origin for subsequent additions.
 The 15 closed commands cover 1,605 names. The direct signed-address
 proof compiled in 2.106 seconds under the original policy after a
 300-second timeout. Use the same equality elimination on similar
-decoder proofs. Follow the same choice stream beyond presize_tables
-and keep the earlier-target case. Derive the nonempty table sources
-and preservation across other publishers.
+decoder proofs.
 
-The current combined kernel projection has 174 targets and 7,649
-modules. Preserve the earlier plan and register a separately pinned
-profile with all of these targets before the recursive check.
-Require the real reports and component reviews before updating coverage.
+The [presize retry](evidence/agua-worker-presize-build-v2/README.md)
+passed 6,703 modules and 65 targets. Its 20 closed commands cover
+1,715 names. The sum proof now decomposes interpreter steps with
+an abstract continuation. It compiled in 17.479 seconds after
+a 300-second timeout, with all statements unchanged. Use the successful
+retry for further work. Follow the actual stream from the first
+rom_names_to call through the anonymous miss, preserving earlier
+targets. Prove Live and Published across the other publishers.
+
+The [180-target recursive request](evidence/agua-worker-presize-audit-v2/README.md)
+preserves the earlier 167 and 174 target selections. Check its live
+or terminal state before launching any proof. The 7,664 modules
+require 15,336 inputs and independent kernel and progress checks.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
 for 115 historical Rocq logs and 33 historical archive parts.

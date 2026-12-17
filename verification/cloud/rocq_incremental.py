@@ -174,6 +174,27 @@ WORKER_EQ_TARGETS = WORKER_CALL_TARGETS + (
 )
 WORKER_EQ_CLOSURE_SHA256 = '1efca399b94483daeaa63bf53f56881586280268f753c6d3ff07f162b810ddff'
 
+WORKER_PRESIZE_TARGETS = (
+    WORKER_EQ_TARGETS[:WORKER_EQ_TARGETS.index('AguaLPendingRuleHistories') + 1]
+    + ('AguaLPendingRuleRecursor',)
+    + WORKER_EQ_TARGETS[WORKER_EQ_TARGETS.index('AguaLPendingRuleHistories') + 1:]
+    + (
+        'X64DriverNumericCapacity',
+        'X64AlignedCapacityAssumptions',
+        'AguaLPendingRuleCopies',
+        'AguaLPendingRuleBanks',
+        'X64DriverNumericPins',
+        'X64AlignedPinsAssumptions',
+        'AguaLPendingRulePointers',
+        'AguaLPendingRuleNested',
+        'AguaLPendingRuleSum',
+        'AguaLPendingRuleStored',
+        'X64DriverNumericPresize',
+        'X64AlignedPresizeAssumptions',
+    )
+)
+WORKER_PRESIZE_CLOSURE_SHA256 = '907fd9f019da539aff299bffa064601d4f0a00437e74d1fb009348867dd5fc01'
+
 
 def joint_profiles():
     # These audits all pin an ordered target list and its entire dependency graph.
@@ -188,6 +209,7 @@ def joint_profiles():
         'agua-worker-copy': ('worker-copy', WORKER_COPY_TARGETS, WORKER_COPY_CLOSURE_SHA256),
         'agua-worker-call': ('worker-call', WORKER_CALL_TARGETS, WORKER_CALL_CLOSURE_SHA256),
         'agua-worker-eq': ('worker-eq', WORKER_EQ_TARGETS, WORKER_EQ_CLOSURE_SHA256),
+        'agua-worker-presize': ('worker-presize', WORKER_PRESIZE_TARGETS, WORKER_PRESIZE_CLOSURE_SHA256),
     }
 
 

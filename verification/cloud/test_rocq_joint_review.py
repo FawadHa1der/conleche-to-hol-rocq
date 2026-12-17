@@ -14,6 +14,7 @@ from rocq_joint_review import digest, encode, inc, read, sha
 CASES = (
     (j.FIRST, 'dae599916db40e4bfb9e9c8ef7ed0df3cc6dd4d4e0c86e006e404966fa7b3bf6'),
     ('agua-worker-eq-audit-v1', '5a663d063717244bf883f5fc8d9b78e874e2297d0b791531dcdefda7089f6bf7'),
+    ('agua-worker-presize-audit-v2', '3075e42c85b2b875b5ca90db94394030010dbd39f65d0dc2489011d3e6ae5022'),
 )
 
 
