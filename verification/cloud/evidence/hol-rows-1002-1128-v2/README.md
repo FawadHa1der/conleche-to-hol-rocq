@@ -31,3 +31,12 @@ driver and the independent reviewer now require them. Repeating the
 gave byte-identical output. All [16 driver tests](runner-tests-bound.log)
 and [20 independent tests](tests-bound.log) passed again. This binding
 does not add any history replay credit.
+
+## Disk admission
+
+The monitored [launch](driver-start.json) checked the predecessor
+and staged 8,969 inputs. The [first disk check](driver.log) rejected
+execution because less than 8 GiB was free. No compiler, link or
+runtime commands started. The [exit](driver-exit.json) and
+[archive](verify-archive.log) preserve the attempt. It adds no
+mathematical coverage. Use a fresh build for the next attempt.
