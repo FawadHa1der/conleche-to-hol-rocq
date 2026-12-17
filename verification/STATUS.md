@@ -2,7 +2,7 @@
 
 ## Current direction — 2026-12-17
 
-The [latest Linux audit](cloud/evidence/agua-worker-call-audit-v1/README.md)
+The [latest combined Linux audit](cloud/evidence/agua-worker-call-audit-v1/README.md)
 passed 112 recursive targets and 7,186 libraries with four empty
 assumption categories. The mapped x64 path reaches the first
 intern_nstr call 240 numeric steps after the anonymous miss. The
@@ -19,9 +19,14 @@ presize_tables after 375,322 steps for matching pins unless an
 earlier target intervenes. The worker proofs cover record allocation
 and bank insertion. Nonempty table sources, other publishers and
 preservation to handoff remain open.
-The [shutdown criterion](cloud/evidence/main-stop-contention-v1/README.md)
-characterizes reachability within the suffix model. Its five queries
-closed across 1,747 compiles. All these additions await recursive checking.
+The worker and x64 additions await recursive checking.
+
+The [shutdown audit](cloud/evidence/main-stop-contention-kernel-v1/README.md)
+passed 28 recursive targets and 1,747 libraries. All four assumption
+categories were empty. Within the modeled suffix, a schedule reaches
+Next exactly when no worker owns the mutex at PopRunning, under Valid
+and SetBegin. The witness needs at most 26 steps. The runtime and
+fairness obligations remain.
 Follow the [continuation
 guide](cloud/CONTINUE.md) for newer checks and the exact remaining
 conditions. These overlapping checks leave both end-to-end ports open.

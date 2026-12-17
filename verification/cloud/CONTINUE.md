@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-nine further recursive checks passed. The closures overlap.
+Thirty further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -42,6 +42,7 @@ Twenty-nine further recursive checks passed. The closures overlap.
 | [Ordered worker effects and x64 parent return](evidence/agua-effects-audit-v2/README.md) | 7,032 | 98 numeric ticks from the miss. Worker call, service and installation simulations remain conditional. |
 | [Worker parameters and x64 reader](evidence/agua-worker-reader-audit-v1/README.md) | 7,117 | 168 numeric ticks from the miss. Raw temporary reads, ABI and installation premises remain. |
 | [Worker slices and internal x64 calls](evidence/agua-worker-call-audit-v1/README.md) | 7,186 | 240 numeric ticks from the miss. Three read sites, entry conditions and all compiler exits remain. |
+| [Shutdown contention criterion](evidence/main-stop-contention-kernel-v1/README.md) | 1,747 | Modeled suffix under Valid and SetBegin. Fairness, complete installation and runtime correspondence remain open. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -253,12 +254,12 @@ adds 44 names in one closed query, for
 allocation bounds and preservation to handoff. Keep all earlier worker
 and x64 targets in the combined audit.
 
-The [shutdown criterion](evidence/main-stop-contention-v1/README.md)
-compiled with five closed queries across 1,747 modules. Schedule its
-28-target recursive check with the Main profile. This concerns the
-suffix model. Runtime correspondence remains open. The worker, x64 and
-shutdown additions await recursive checking. The latest combined
-recursive result covers 112 targets and 7,186 libraries.
+The [shutdown kernel audit](evidence/main-stop-contention-kernel-v1/README.md)
+passed 28 targets, 1,747 libraries and 3,502 actual inputs.
+All four assumption categories were empty. Preserve the compiler
+origin and the recursive evidence. The worker and x64 additions
+await recursive checking. Their latest combined recursive result
+covers 112 targets and 7,186 libraries.
 
 The [combined audit plan](evidence/agua-worker-eq-audit-v1/README.md)
 selects all 7,634 receipts for 167 targets. Before using the superseded
@@ -278,8 +279,6 @@ and preservation across other publishers.
 The current combined kernel projection has 174 targets and 7,649
 modules. Preserve the earlier plan and register a separately pinned
 profile with all of these targets before the recursive check.
-The [Main plan](evidence/main-stop-contention-kernel-v1/README.md)
-retains its separate profile and silent recursive request.
 Require the real reports and component reviews before updating coverage.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
