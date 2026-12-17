@@ -28,8 +28,8 @@ from decoder_review import (AUDITOR, TERMINAL, FIRST, LAST, BASE, LFP_BASE, PREV
 
 
 # Fill these two values only after the actual IRUN review has passed.
-RESULT715 = None
-REV715 = None
+RESULT715 = '2ccf0a4f2f74b9090a6226f0c29f436783bd02f9f6f00b2618803b7ff1c8713c'
+REV715 = '63b7bbe877f962a1d72dd51b24a21e44045aa7696b6378b01c8829295a800697'
 NATIVE = Path('/workspace/.proof-native')
 PRIOR = NATIVE / 'hol-rows-568-715-v3'
 FOLDER = CLOUD / 'evidence' / PRIOR.name

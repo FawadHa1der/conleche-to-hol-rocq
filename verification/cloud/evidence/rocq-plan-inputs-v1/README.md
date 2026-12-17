@@ -112,3 +112,9 @@ bytes. For this batch use the following digest.
 
 Keep all frames alongside the earlier inputs under the private cache.
 Current compilers and retry plans use the separate build-local files.
+
+The [dry run](before-157.json) and [application](applied-157.json)
+matched. All [157 pairs verified](verified-157.json) after compression.
+The [independent comparison](review-157.log) matched all 300 files
+with a build-local counterpart. All 314 cached files were checked
+against their own original bytes and hashes.

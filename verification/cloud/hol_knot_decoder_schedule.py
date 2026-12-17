@@ -29,8 +29,8 @@ import replay_hol_knot as knot
 from replay_hol_stage2 import CLOUD, checked_bytes, prefix_digest, require
 from replay_hol_stage3 import commands
 
-RESULT715 = None
-REV715 = None
+RESULT715 = '2ccf0a4f2f74b9090a6226f0c29f436783bd02f9f6f00b2618803b7ff1c8713c'
+REV715 = '63b7bbe877f962a1d72dd51b24a21e44045aa7696b6378b01c8829295a800697'
 ROWS = (*previous.ROWS, 715)
 CHECKERS = {
     **previous.CHECKERS,

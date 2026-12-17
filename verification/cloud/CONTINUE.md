@@ -224,17 +224,23 @@ The [eleven-instruction return](evidence/x64-rom-eq-return-v3/README.md)
 also compiled. It carries the four saved traversal slots to
 rom_names_to on success, preserving the exhaustion alternative.
 The [twelve list modules](evidence/agua-worker-list-stores-v2/README.md)
-compiled in two attempts. The [paired report](evidence/x64-rom-pair-report-v5/README.md)
-compiled the vector store and four reader modules. Continue from the
-[tail diagnostic](evidence/x64-rom-pair-report-v7/README.md) before
-joining the [list call](evidence/x64-rom-list-call-v1/README.md) and
-[guarded calls](evidence/x64-rom-reserved-calls-v1/README.md).
-The [worker selection](evidence/agua-worker-scratch-report-v1/README.md)
-retains all earlier roots and groups 265 named assumption queries
-in three reports. Verify every report's source and closed compiler
+compiled in two attempts. The [repaired vector tail](evidence/x64-rom-tail-focus-v1/README.md)
+and [paired selection](evidence/x64-rom-pair-report-v8/README.md)
+passed all 1,702 compiles and both grouped reports for 99 names.
+Use v8 as the new compiler origin. Extend it with the [list call](evidence/x64-rom-list-call-v1/README.md),
+[guarded calls](evidence/x64-rom-reserved-calls-v1/README.md)
+and [return address](evidence/x64-rom-reserved-return-v1/README.md).
+The [worker selection](evidence/agua-worker-scratch-writes-v1/README.md)
+retains all earlier roots and groups 361 named assumption queries
+in four reports. Verify every report's source and closed compiler
 log against its original names. Require a full compiler origin
 check and recursive kernel review for the combined selection.
 The new modules await recursive checking.
+
+For the private cache of 157 planner input pairs, use the
+[lossless index](evidence/rocq-plan-inputs-v1/README.md) before
+reading any of those raw cache paths. The build-local plans remain
+available for ordinary retries.
 
 Before rechecking the full working trees of paired ROM v1–6,
 use the [paired recovery index](evidence/x64-rom-pair-copies-v1/README.md).
@@ -618,9 +624,11 @@ extended the mathematical prefix from 451 to 507. The [row 197 review](evidence/
 extended it to 538. The [row 286 review](evidence/hol-rows-198-286-v1/README.md)
 extended it to 627. The [row 355 review](evidence/hol-rows-287-355-v1/README.md)
 extended it to 696. The [row 567 review](evidence/hol-rows-356-567-v2/README.md)
-covers **908 of 1,758** mathematical sources with 850 remaining.
-The next row is 568. Keep all six reviewed builds. The current
-review digest is `bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d7f`.
+extended it to 908. The [scheduled review](evidence/hol-rows-568-715-v3/README.md)
+covers **1,052 of 1,758** mathematical sources with 706 remaining.
+The contiguous prefix contains 943 sources through row 602.
+The next scheduled row is 716. Keep all seven reviewed builds.
+The current review digest is `63b7bbe877f962a1d72dd51b24a21e44045aa7696b6378b01c8829295a800697`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
@@ -630,6 +638,7 @@ review digest is `bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d
 | hol-rows-198-286-v1 | `393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997` |
 | hol-rows-287-355-v1 | `6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366` |
 | hol-rows-356-567-v2 | `2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24` |
+| hol-rows-568-715-v3 | `2ccf0a4f2f74b9090a6226f0c29f436783bd02f9f6f00b2618803b7ff1c8713c` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -741,16 +750,17 @@ All five [isolated proofs](evidence/hol-row-568-focus-v1/README.md)
 ran successfully with the bounded tactics. The [full retry](evidence/hol-rows-568-715-v2/README.md)
 passed row 568 initialization but stopped in row 603. Nine names in
 Source_container_generated_history were unbound at definition time.
-Check the actual definition order before the next replay. Keep the
-accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
+The failure kept the accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
 before historical inspection of that failure. For v2 use its
 [separate log index](evidence/hol-log-storage-v7/README.md).
 The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
 requires a fully reviewed predecessor before execution.
-The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) leaves
-603, 604, 606 and 612 pending until immediately after 1128. Track
-contiguous and total coverage separately. The decoder must consume a
-reviewed scheduled predecessor and preserve these four obligations.
+The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) passed
+reconstruction and independent review, adding 144 sources and 447
+closed exports. The [scheduled decoder](evidence/hol-rows-716-1001-v2/README.md)
+must preserve pending rows 603, 604, 606 and 612. The [history
+replay](evidence/hol-rows-1002-1128-v1/README.md) must include them
+immediately after 1128. Track contiguous and total coverage separately.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive

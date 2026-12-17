@@ -55,3 +55,24 @@ of the working build. Preserve both earlier failures separately.
 
 The successful command alone gives no new source credit. Require
 independent reconstruction and review before updating coverage.
+
+## Reviewed result
+
+[Reconstruction](checked-replay.json) reproduced the audit. The
+[independent review](component-review.json) verified 447 closed exports,
+42 declaration bodies and the least relation source_fueledRun with its
+rules, induction and cases theorems. The registration delta contains
+43 constants and 43 basic definitions. The same three axioms, 34
+rewrites and three abbreviations remain. Binding comparisons account
+for nine exports and four declarations up to alpha equivalence. No
+theorem statement changed.
+
+This adds 144 sources to the previous 908. The first 943 mathematical
+sources are contiguous through catalogue row 602. Another 109 were
+checked after that gap. The total is 1,052 of 1,758, leaving 706.
+The [scheduled decoder](../hol-rows-716-1001-v2/README.md) preserves
+all four outstanding IDs. The [history segment](../hol-rows-1002-1128-v1/README.md)
+must restore them after row 1128.
+
+`component_replay_accepted=true`, `proof_acceptance=false`,
+`full_port_complete=false`.
