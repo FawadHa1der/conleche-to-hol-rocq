@@ -252,6 +252,18 @@ Local Lemma compared_slot d limit i v :
   NameSlot d i v -> NameSlot (compared (compared d limit) (W 2)) i v.
 Proof. intro H. exact (same_slot _ i v (W 2) (same_slot d i v limit H)). Qed.
 
+Local Opaque X64.store.
+
+Lemma resume_at_pc n Q s p :
+  pc s = p -> resume n Q (State (machine s) p) -> resume n Q s.
+Proof. destruct s. intros E. subst p. exact (fun H => H). Qed.
+
+Local Lemma moved_owned d :
+  (exists old, load 8 (dmem (setReg d RAX (W 2)))
+    (offset (regs (setReg d RAX (W 2)) RSP) 48) = Some old) ->
+  (exists old, load 8 (dmem d) (offset (regs d RSP) 48) = Some old).
+Proof. exact (fun H => H). Qed.
+
 Theorem check_parent b G input pins extra origin r u :
   LayoutOk G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra -> ParentOffStack b G ->
@@ -281,9 +293,9 @@ Proof.
   destruct (parent_length b G input pins extra origin z Layout Table Match Z) as [Length Fit].
   pose proof (twelve_steps b d limit Image (cr_handle _ _ _ _ _ _ Result)
     (cr_cursor _ _ _ _ _ _ Result) Own16 (pf_image _ _ _ _ _ _ X) Own24
-    (pf_image _ _ _ _ _ _ Y) Cursor Own48 (pf_image _ _ _ _ _ _ Z) Index Length Fit) as Steps.
+    (pf_image _ _ _ _ _ _ Y) Cursor (moved_owned y Own48) (pf_image _ _ _ _ _ _ Z) Index Length Fit) as Steps.
   assert (Run : resume 12 (fun v => v = parentState b d limit) u).
-  { rewrite <- (cr_pc _ _ _ _ _ _ Result) in Steps. destruct u. exact Steps. }
+  { exact (resume_at_pc _ _ _ _ (cr_pc _ _ _ _ _ _ Result) Steps). }
   destruct (runs _ _ _ Run bits) as [v [rest [Exec Eq]]].
   change (v = parentState b d limit) in Eq. subst v.
   exists (parentState b d limit),rest. split; [exact Exec|]. split.
