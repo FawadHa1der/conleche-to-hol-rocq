@@ -48,7 +48,9 @@ Proof.
   intros p k loc Parent Size Count Cursor. split.
   - rewrite generated_cursor_shape.
     cbn [step evalE bind heap locals]. rewrite Cursor, Count.
-    unfold bound. rewrite control_room. reflexivity.
+    unfold bound. rewrite control_room.
+    change (U (W 0) <? 256) with true. cbn [bind setHeap locals].
+    rewrite Cursor. reflexivity.
   - change (Ok [loc 2%nat; W 0; loc 4%nat] = Ok [W 0; W 0; W 2]).
     rewrite Parent, Size. reflexivity.
 Qed.
