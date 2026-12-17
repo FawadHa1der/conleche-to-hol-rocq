@@ -338,7 +338,11 @@ theorem in rows 145–146. It loaded through row 152 and stopped at
 `Source_choice_values` in row 153. The [choice diagnostic](evidence/hol-choice-focus-v1/README.md)
 reproduced four goals for two branches. Grouping the proof after
 CONJ_TAC with two parentheses made all three focused targets pass.
-Registration remains at row 110.
+The [longer diagnostic](evidence/hol-choice-through-reduce-v1/README.md)
+passed all 58 slots in rows 153–166. The [integrated run](evidence/hol-rows-111-166-v6/README.md)
+loaded all 56 sources but failed in the observer at declaration 17,
+SOURCE_CACHED_LIFT_FUELED. Check the free site parameter against the
+original definition before replaying. Registration remains at row 110.
 
 The [ordered worker plan](evidence/agua-ordered-workers-v1/README.md)
 selects nine targets together. The forecast found 5,836 matching receipts
