@@ -103,7 +103,7 @@ Proof.
   pose (P := ReservedTransfer b G h j reload dest (nextPC p reload) d).
   destruct (Z_lt_ge_dec (U (regs d RAX)) 4294967296) as [Valid|Wide].
   2: { assert (Large : 4294967296 <= U (regs d RAX)) by lia.
-       pose (Q := P 4).
+       pose (Q := P 4%nat).
        assert (Stop : Q (State (capChecked d j) (pinErrorPC b))).
        { left. split; [reflexivity|]. exact (rejected b G h d j Large Memory Code Keep). }
        assert (Run : resume 4 Q u).

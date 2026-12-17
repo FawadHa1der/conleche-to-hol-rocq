@@ -101,7 +101,7 @@ Proof.
   pose proof (Linked _ Low High Code) as Image.
   pose (P := NullaryTransfer b G h dest (offset p 20) d).
   destruct (Z.eq_dec (U (regs d R14)) 0) as [Zero|NZ].
-  - pose (Q := P 3).
+  - pose (Q := P 3%nat).
     assert (Stop : Q (State (checked d) (exhaustedPC b))).
     { left. split; [reflexivity|]. exact (counter_zero b G h d Zero Memory Code Keep). }
     assert (Run : resume 3 Q u).
@@ -110,7 +110,7 @@ Proof.
       unfold nextBranch. rewrite Zero. exact (done Q _ Stop). }
     exists 3%nat. exact (runs _ _ _ Run bits).
   - assert (Pos : 0 < U (regs d R14)) by (pose proof (U_range (regs d R14)); lia).
-    pose (Q := P 4).
+    pose (Q := P 4%nat).
     assert (Enter : Q (called dest (offset p 20) d)).
     { right. split; [reflexivity|].
       exact (nullary_entry b G h dest (offset p 20) d Layout Apart Bounds Room Space

@@ -43,7 +43,7 @@ Proof.
   pose (P := Transfer b G h d).
   destruct (frontPass d) eqn:Decision.
   - destruct (Z.eq_dec (U (regs d R14)) 0) as [Zero|NZ].
-    + pose (Q := P 5).
+    + pose (Q := P 5%nat).
       assert (Stop : Q (State (counted d) (exhaustedPC b))).
       { right. split; [exact Decision|]. left. split; [reflexivity|].
         exact (prepare_zero b G h d Zero Memory Code Keep). }
@@ -53,7 +53,7 @@ Proof.
         unfold fuelPC. rewrite Zero. exact (done Q _ Stop). }
       exists 5%nat. exact (runs _ _ _ Run bits).
     + assert (Pos : 0 < U (regs d R14)) by (pose proof (U_range (regs d R14)); lia).
-      pose (Q := P 6).
+      pose (Q := P 6%nat).
       assert (Enter : Q (preparing b d)).
       { right. split; [exact Decision|]. right. split; [reflexivity|].
         exact (prepare_entry b G h d Layout Apart Bounds Room Space Table Pos Memory Code). }
@@ -64,7 +64,7 @@ Proof.
       exists 6%nat. exact (runs _ _ _ Run bits).
   - destruct (return_word G h d Layout Full Mem) as [ret Read].
     pose proof (return_slice b _ Low High Code) as Exit.
-    pose (Q := P 7).
+    pose (Q := P 7%nat).
     assert (Back : Q (State (rejected d) ret)).
     { left. split; [exact Decision|]. split; [reflexivity|].
       exact (rejected_result b G h d ret Layout Full Space Table Read Memory Code Keep). }

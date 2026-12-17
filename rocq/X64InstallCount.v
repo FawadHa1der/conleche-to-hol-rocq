@@ -126,7 +126,7 @@ Proof.
   pose proof (count_metadata G m (slotSaved d 2) Layout Table Memory Base) as Meta.
   pose (P := CountOutcome b G m d).
   destruct (Z.eq_dec (U (countLen m)) 0) as [Empty|Nonzero].
-  - pose (Q := P 3).
+  - pose (Q := P 3%nat).
     assert (Stop : Q (State (compared d m) (pinErrorPC b))).
     { left. split; [reflexivity|]. exact (count_error b G m d Meta Empty Memory Code First). }
     assert (Run : resume 3 Q u).
@@ -137,7 +137,7 @@ Proof.
   - assert (Pos : 0 < U (countLen m)) by (pose proof (U_range (countLen m)); lia).
     destruct (spill_result b G m (sampled G d m) 3 ltac:(lia)
       Layout Bounds Memory Apart Code) as [Room [Updated [Loaded Second]]].
-    pose (Q := P 6).
+    pose (Q := P 6%nat).
     assert (Start : Q (State (captured G d m) (installArgsPC b))).
     { right. split; [reflexivity|].
       exact (count_found b G m d Meta Pos Space Base Fuel Updated Loaded First Second). }

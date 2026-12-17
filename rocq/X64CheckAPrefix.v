@@ -77,10 +77,10 @@ Theorem measured_slots b d target base size ip pp sp input pins extra :
   let G := abiLayout checkerTable base ip (List.length input) pp (List.length pins) in
   ReachesPresize b d (fun _ s => Slots b G (machine s)).
 Proof.
-  unfold ReaderInputs.
-  intros (Call & Size & Input & Pins & _ & Code & Mode & Guard & Stores & Placement &
+  intros Inputs Low High G. unfold ReaderInputs in Inputs.
+  destruct Inputs as (Call & Size & Input & Pins & _ & Code & Mode & Guard & Stores & Placement &
     Loaded & Apart & Image & Outside & Cap & Place & Body & BodyPlace & Pin & PinPlace &
-    Equal & Total & TotalPlace & _) Low High G.
+    Equal & Total & TotalPlace & _).
   assert (Fits : PinFits b) by (unfold PinFits; lia).
   pose proof (checker_driver_through_pins b d target base size ip pp sp input pins Call Size
     Input Pins Fits Code Mode Guard Stores Placement Loaded Apart Image Outside Cap Place

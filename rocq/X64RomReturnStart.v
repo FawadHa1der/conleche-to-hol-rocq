@@ -85,10 +85,10 @@ Theorem measured b d target base size ip pp sp input pins extra :
   let G := abiLayout checkerTable base ip (List.length input) pp (List.length pins) in
   ReachesPresize b d (PresizeDistance G).
 Proof.
-  unfold ReaderInputs.
-  intros (Call & Size & Input & Pins & _ & Code & Mode & Guard & Stores & Placement &
+  intros Inputs Low High G. unfold ReaderInputs in Inputs.
+  destruct Inputs as (Call & Size & Input & Pins & _ & Code & Mode & Guard & Stores & Placement &
     Loaded & Dispatch & Image & Outside & Cap & Place & Body & BodyPlace & Pin & PinPlace &
-    Equal & Total & TotalPlace & _) Low High G.
+    Equal & Total & TotalPlace & _).
   assert (Fits : TotalFits b) by (unfold TotalFits; lia).
   pose proof (checker_through_presize b d target base size ip pp sp input pins extra
     Call Size Input Pins Fits Code Mode Guard Stores Placement Loaded Dispatch Image Outside
