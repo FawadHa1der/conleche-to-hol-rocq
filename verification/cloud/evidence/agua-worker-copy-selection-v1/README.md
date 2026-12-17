@@ -51,3 +51,21 @@ entry. Its body and general execution correspondence remain open.
 
 `recursive_kernel_checked=false`, `proof_acceptance=false`,
 `full_port_complete=false`.
+
+## Evidence review
+
+The [source check](check-origins.log) verifies that the union of the
+three saved plans has the pinned target order and dependency graph.
+Run [check_audit.py](check_audit.py) with the interpreter above and
+`--origins` for that check, `--start` after kernel admission or
+`--finish` once the driver has exited. The last mode first checks
+the live request, every marker, dependency and object, and the
+original wait status. It then calls the [receipt inspector](closed_run.py).
+
+A [regression test](test_closed_run.py) exercised the inspector
+on the earlier 7,117-library audit. The [first test](receipt-test.log)
+exposed a missing terminal-response reader. After the fix, the
+[retest](receipt-retest.log) verified all six command receipts,
+61,515 resource samples and the four empty categories. It also
+rejected a substituted wait status. These results apply only to
+the historical build. The 65 additional modules still need coqchk.
