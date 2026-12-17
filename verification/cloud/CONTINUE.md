@@ -1,5 +1,13 @@
 # Continue the full port in Codex Cloud
 
+**Paused at the user's request on 2026-12-17.** After reading this guide
+and [the migration baseline](../CLOUD_HANDOFF.json), use the
+[latest continuation instructions](RESUME.md). The 195-target checker
+[exited on request](evidence/agua-worker-first-miss-audit-v3/README.md).
+The combined 180-target audit remains the last successful one. The
+[Lean4Lean universe bridge](evidence/lean4lean-universes-v1/README.md)
+passed separately. The full port remains incomplete.
+
 ## Current direction — 2026-12-17
 
 **The full port remains incomplete.** The independent Linux rebuild passed
