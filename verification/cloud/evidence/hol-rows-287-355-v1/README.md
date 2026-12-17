@@ -46,3 +46,13 @@ command requires the four original builds and an unused build path.
 ```sh
 exec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u verification/cloud/hol_nat_exit.py verification/cloud/hol_knot_nat.py --build /workspace/.proof-native/hol-rows-287-355-v1 --through110 /workspace/.proof-native/hol-linux-knot-65-110-v9 a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9 --through166 /workspace/.proof-native/hol-rows-111-166-v8 8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d --through197 /workspace/.proof-native/hol-rows-167-197-v1 cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42 --through286 /workspace/.proof-native/hol-rows-198-286-v1 393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997 --review-sha256 f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418 --last 355 --execute
 ```
+
+## Live runtime
+
+The [preview](preview.json) matched the source selection and verified
+all four predecessors. The [launch record](launch-tool-return.json)
+and [saved prefix](driver-prefix.gz) cover the first 54 compiler
+commands, link and object inventory check. The [request](request.gz)
+has 4,552 inputs. The [admission record](admission.gz) matches
+the [same runtime attempt](inspect-start.log). Inspect this attempt
+before considering any new launch.
