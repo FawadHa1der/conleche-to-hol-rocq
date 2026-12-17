@@ -21,7 +21,7 @@ Unset Implicit Arguments.
 Module AguaLPendingRuleStartSlice.
 Local Notation P := AguaCheckerSourceProgram.
 
-Lemma kind : sliceKind (W 1) = Levels.
+Lemma kind : sliceKind (W 1) = AguaLArenaPromotionList.Levels.
 Proof. reflexivity. Qed.
 Lemma different : X64Words.eqb (W 1) (W 0) = false.
 Proof. reflexivity. Qed.
@@ -58,10 +58,10 @@ Proof.
     (resume mid depth src n bases) = Ok true).
   { change (Ok (X64Words.eqb (W 1) (W 1)) = Ok true). now rewrite X64Words.eqb_refl. }
   pose proof (@Branch _ _ _ _ _ _ _ _ _ _ _ (@First _ _ _ _ _ _ _ _ _ ToLevels) LevelTag) as Inside.
-  change (At "promote_slice" (Datatypes.S k) (sliceBranch Levels)
+  change (At "promote_slice" (Datatypes.S k) (sliceBranch AguaLArenaPromotionList.Levels)
     (resume mid depth src n bases)) in Inside. unfold sliceBranch in Inside.
   exact (@Descend _ _ _ _ _ _ _ _ _ _ [depth;src;n;hd (W 0) bases] _
-    (@First _ _ _ _ _ _ _ _ _ Inside) eq_refl (AguaLEnvPromoteSlice.list_code Levels)).
+    (@First _ _ _ _ _ _ _ _ _ Inside) eq_refl (AguaLEnvPromoteSlice.list_code AguaLArenaPromotionList.Levels)).
 Qed.
 Theorem selected k depth src n s vs t :
   Started k depth src n (heap s) ->
@@ -77,7 +77,7 @@ Proof.
   destruct (run P k "erec_alloc" [n] (heap s))
     as [[bases mid]|err] eqn:Alloc; [|discriminate].
   cbv zeta in Run.
-  destruct (promoteList P Levels k mid depth src n (hd (W 0) bases))
+  destruct (promoteList P AguaLArenaPromotionList.Levels k mid depth src n (hd (W 0) bases))
     as [last|err] eqn:Copied; [|discriminate].
   injection Run as Values Final. subst vs t.
   destruct (AguaLPendingRuleStartIw.allocation _ _ _ _ _ Alloc) as [Frame _].

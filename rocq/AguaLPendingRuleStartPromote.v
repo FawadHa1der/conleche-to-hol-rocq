@@ -24,7 +24,7 @@ Local Notation P := AguaCheckerSourceProgram.
 
 Local Notation Low := AguaLPendingTempHandles.Low.
 Local Notation Direct := AguaLPendingTempListPiResult.Direct.
-Local Notation row := (AguaLEnvPromoteSlice.Writes Levels).
+Local Notation row := (AguaLEnvPromoteSlice.Writes AguaLArenaPromotionList.Levels).
 Local Opaque AguaCheckerSourceProgram W U exec invoke run ld64 bound set64 add sub X64Words.eqb.
 Definition Source m src n := forall j, 0 <= j < U n ->
   Direct (readWord m (tier0 136) (add src (W j))).
