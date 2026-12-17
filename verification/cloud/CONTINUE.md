@@ -207,7 +207,12 @@ phase-A handoff and typed list observation.
 The [first compiler result](evidence/agua-worker-nstr-entry-v1/README.md)
 verified 17 new compiles. The [second](evidence/agua-worker-nstr-entry-v2/README.md)
 verified nine more. The [third request](evidence/agua-worker-nstr-entry-v3/README.md)
-uses v2 directly. Before rechecking the entire v1 tree or using it
+compiled five more. The [fourth](evidence/agua-worker-nstr-entry-v4/README.md)
+compiled the mapped guard and return on one execution. The reached
+outcome can still be machine exhaustion. The [fifth](evidence/agua-worker-nstr-entry-v5/README.md)
+compiled all 4,065 modules, including the 40 new ones. Use it alongside
+the 7,186-library audit for the handoff and typed observations.
+No new kernel credit yet. Before rechecking the entire v1 tree or using it
 directly as a compiler origin, [restore its duplicate working
 objects](evidence/agua-worker-guard-copies-v1/README.md).
 

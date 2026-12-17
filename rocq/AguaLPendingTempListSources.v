@@ -80,11 +80,11 @@ Proof.
     + apply String.eqb_eq in Many. subst f. rewrite AguaLPendingPoolLists.lists_code in Lookup.
       injection Lookup as Eq. subst fd.
       exact (AguaLPendingTempListProducers.many k (heap s) values
-        (hot _ _ _ _ _ _ eq_refl Path) (proj1 Narrow _ _ _ _ _ _ Path Args)).
+        (hot _ _ _ "spn_ls" _ _ eq_refl Path) (proj1 Narrow _ _ _ _ _ _ Path Args)).
     + apply String.eqb_eq in One. subst f. rewrite AguaLPendingPoolLists.str_code in Lookup.
       injection Lookup as Eq. subst fd.
       exact (AguaLPendingTempListProducers.one k (heap s) values
-        (hot _ _ _ _ _ _ eq_refl Path) (proj2 Narrow _ _ _ _ _ _ Path Args)).
+        (hot _ _ _ "str_ls1" _ _ eq_refl Path) (proj2 Narrow _ _ _ _ _ _ Path Args)).
 Qed.
 Theorem inputs : AguaLPendingTempListPublish.Inputs root fuel actual initial.
 Proof.
