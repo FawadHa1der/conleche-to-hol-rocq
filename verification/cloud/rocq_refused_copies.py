@@ -1,9 +1,12 @@
-"""Recoverable .vo storage for the single refused 94-target audit on Linux.
+"""Recoverable .vo storage for the refused Main and Agua audits on Linux.
 
-Only operate on idle proof trees. The successful build, two compiler
+Only operate on idle proof trees. The successful builds, compiler
 origins, all command evidence and all Git archives are read-only here.
-The 7,032 refused-request .vo copies have never served a kernel process.
-Keep this audit out of later origin lists until restored.
+No kernel read these files. The supervisor hashed them before admission.
+Keep each refused audit out of later origin lists until restored.
+For Main, add --main-attempt 2 or 3 to every command and use
+verification/cloud/evidence/main-stop-acquired-copies-v1/index-v2.json
+or index-v3.json respectively. Commit and pin each index independently.
 
 python3 -B verification/cloud/rocq_refused_copies.py plan > verification/cloud/evidence/agua-effects-working-copies-v1/index.json
 # Commit the index and record its SHA-256 before applying either operation.
@@ -14,6 +17,7 @@ python3 -B verification/cloud/rocq_refused_copies.py restore --sha256 DIGEST --a
 import argparse
 from contextlib import ExitStack
 import ctypes
+from dataclasses import dataclass
 import fcntl
 import os
 from pathlib import Path
@@ -55,7 +59,50 @@ PINS = {
         'kernel-receipt.json': 'da5ec664f7133934405b4123bfbe30de85ff7e61b7f15190ba523ad1189c5e41',
     },
 }
+MAIN_PINS = {
+    'main-stop-acquired-v2': {
+        'build.tar.gz': 'f94acbfe3bf52566126a88aa5921cdafdd8e64e410186e386d9aaa110c3d478a',
+        'driver.log': '7f62ad78f64f5d905f94b7b366ef681db6b120d7aec999da8baa83e5a58c45dd',
+        'launch-tool-return.json': '3accced266d370197f152af1781a90fc308ecd7ada27e8d17bc59025a5c7edde',
+        'terminal-tool-return.json': '2ec97f37514e3328bcfb5ab8a13d635f986ecdf5957f95fcbbd96b0969132745',
+    },
+    'main-stop-acquired-v3': {
+        'build.tar.gz': '54ca94fad3f58dcd517fa2f8ea4caf83d8123e4d41cac98b4a6d773853c9ea2c',
+        'driver.log': 'fc1737020b78b972f8f3e62ce6390b5245a798cf4615ddf61861cd1af767c8dd',
+        'launch-tool-return.json': '8925c1386e8c1ffb39f087d90f0035b4a6b72ae452903433a8447d08e78c987b',
+        'terminal-tool-return.json': '9d4e6d94cdb5f192be162425b7f9ff3acdbdcfd0e81252d6a6ae75204fe199c9',
+    },
+    'main-stop-acquired-v4': {
+        'build.tar.gz': '58e445e4306a466c306349caead903709054882f66d3d21abd4372041452de23',
+        'driver.log': '3b0abf4d0d9da5980703f21eb800df0c0aadeaa2936410583775995c95a2aacd',
+        'launch-tool-return.json': '721d10903e8f349623296a5c267a74be5d041cc8e510d19fa57404d3e5971f9b',
+        'terminal-tool-return.json': 'addb3a2e8d27a68cfe9e403e05e17031de3827e60424b464bd56369186c6f520',
+        'kernel-receipt.json': 'ed48069d07486bac7d86b3f8bfbde0519d73d018e007f6ca82acda6b25162576',
+    },
+}
+MAIN_PARENT = 'main-stop-acquired-v1'
+MAIN_IDENTITY = 'e6bddf5db889327d2ab3d63f2834212bd614258791ad7ca8d7d945772c218dc8'
 FLAGS = dict(proof_acceptance=False, full_port_complete=False)
+
+
+@dataclass(frozen=True)
+class Case:
+    old: str
+    checked: str
+    origins: dict
+    pins: dict
+    index: Path
+    profile: str
+
+
+def selection(attempt):
+    if attempt is None:
+        return Case(OLD, OK, ORIGINS, PINS, INDEX, 'agua-effects')
+    need(type(attempt) is int and attempt in (2, 3), 'invalid Main attempt')
+    old = f'main-stop-acquired-v{attempt}'
+    checked = 'main-stop-acquired-v4'
+    return Case(old, checked, {MAIN_PARENT: 1743}, {k: MAIN_PINS[k] for k in (old, checked)},
+                EVIDENCE / f'main-stop-acquired-copies-v1/index-v{attempt}.json', 'main')
 
 
 def committed(path, checksum):
@@ -66,19 +113,23 @@ def committed(path, checksum):
     return raw
 
 
-def verify_run(name, tree, records):
+def verify_run(case, name, tree, records):
     """Bind both historical checks to their reviewed command evidence."""
     build = BASE / name
     result = parse(tree['result.json'].data)
     identity = parse(tree['identity.json'].data)
     session = parse(records['launch-tool-return.json'])['result']['session_id']
-    total = sum(ORIGINS.values())
+    total = sum(case.origins.values())
+    # Main predates --keep-going and its per-module failure maps.
+    if case.profile == 'main':
+        need('blocked_modules' not in result and 'failed_modules' not in result, 'unexpected legacy status')
+    else:
+        need(not result['blocked_modules'] and not result['failed_modules'], 'incomplete reuse')
     modules = result['reused_modules']
     need(len(set(modules)) == len(modules) == total and not result['compiled_modules']
-         and not result['blocked_modules'] and not result['failed_modules']
          and result['compile_only'] is result['partial_certificate_issued'] is False
-         and identity['profile'] == 'agua-effects'
-         and [row['path'] for row in identity['origins']] == [str(BASE / parent) for parent in ORIGINS]
+         and identity['profile'] == case.profile
+         and [row['path'] for row in identity['origins']] == [str(BASE / parent) for parent in case.origins]
          and len(result['commands']) == 6, 'not the reviewed reuse-only audit')
     for j, ref in enumerate(result['commands']):
         path = Path(ref['receipt'])
@@ -96,7 +147,20 @@ def verify_run(name, tree, records):
     need(all(doc[k] is False for doc in (result, identity) for k in FLAGS)
          and Path(receipt['command'][0]).name == 'coqchk' and not receipt['expected_outputs'],
          'audit flags or kernel command')
-    if name == OLD:
+    if case.profile == 'main':
+        need(identity['origins'][0]['identity_sha256'] == MAIN_IDENTITY, 'different Main origin')
+        need({k for k in receipt['inputs'] if k.endswith('.vo')} ==
+             {str(build / (n + '.vo')) for n in modules}, 'different Main object inputs')
+        if name == case.old:
+            attempt = path.parent.relative_to(build)
+            need({k for k in tree if Path(k).parent == attempt} ==
+                 {str(attempt / k) for k in ('request.json', 'admission.json', 'receipt.json')},
+                 'unexpected kernel files')
+            admission = parse(tree[str(attempt / 'admission.json')].data)
+            need(admission['effective_headroom_bytes'] < 23 * 2**30
+                 and receipt['policy']['reserve_bytes'] == 7 * 2**30
+                 and receipt['policy']['rss_cap_bytes'] == 16 * 2**30, 'different Main admission')
+    if name == case.old:
         terminal = parse(records['terminal-tool-return.json'])
         need(terminal['arguments']['session_id'] == session and terminal['result']['exit_code'] == 1
              and result['status'] == 'failed' and result['recursive_kernel_checked'] is False
@@ -105,11 +169,17 @@ def verify_run(name, tree, records):
              and receipt['failure'] == 'RuntimeError: insufficient measured headroom for cap plus reserve',
              'not the admission refusal')
     else:
-        exit_record = parse(records['driver-exit.json'])
-        need(exit_record['session'] == session and exit_record['observed_wait_code'] == 0
-             and exit_record['launch_sha256'] == digest(records['launch-tool-return.json'])
-             and exit_record['result_sha256'] == digest(tree['result.json'].data)
-             and exit_record['receipt_sha256'] == digest(raw) and raw == records['kernel-receipt.json']
+        if case.profile == 'main':
+            terminal = parse(records['terminal-tool-return.json'])
+            need(terminal['arguments']['session_id'] == session and terminal['result']['exit_code'] == 0,
+                 'Main retry did not exit successfully')
+        else:
+            exit_record = parse(records['driver-exit.json'])
+            need(exit_record['session'] == session and exit_record['observed_wait_code'] == 0
+                 and exit_record['launch_sha256'] == digest(records['launch-tool-return.json'])
+                 and exit_record['result_sha256'] == digest(tree['result.json'].data)
+                 and exit_record['receipt_sha256'] == digest(raw), 'driver exit differs')
+        need(raw == records['kernel-receipt.json']
              and result['status'] == 'recursive_kernel_checked_not_correspondence_accepted'
              and result['recursive_kernel_checked'] is True and result['kernel_receipt'] == ref
              and receipt['status'] == 'command_passed_not_proof_accepted' and receipt['exit_code'] == 0
@@ -117,7 +187,7 @@ def verify_run(name, tree, records):
              'missing successful independent retry')
     lineage = result['origin_metadata_and_artifact_hashes']
     rows = {}
-    counts = dict.fromkeys(ORIGINS, 0)
+    counts = dict.fromkeys(case.origins, 0)
     for module in modules:
         need(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', module), 'invalid module')
         leaf = module + '.vo'
@@ -127,27 +197,27 @@ def verify_run(name, tree, records):
         original = marker['original_compile_receipt']
         origin = Path(parent['path']).parents[1].name
         key = marker['object_sha256']
-        need(origin in ORIGINS and marker['module'] == module
+        need(origin in case.origins and marker['module'] == module
              and marker['kind'] == 'reused_successful_linux_compile'
              and parent['path'] == str(BASE / origin / relative)
              and lineage[parent['path']] == parent['sha256']
              and lineage[original['receipt']] == original['receipt_sha256']
-             and not Path(original['receipt']).is_relative_to(BASE / OLD)
+             and not Path(original['receipt']).is_relative_to(BASE / case.old)
              and receipt['inputs'][str(build / leaf)] == lineage[str(BASE / origin / leaf)] == key,
              'unexpected lineage for ' + module)
         rows[leaf] = (key, origin, digest(tree[relative].data))
         counts[origin] += 1
-    need(counts == ORIGINS, 'origin counts')
+    need(counts == case.origins, 'origin counts')
     return rows
 
 
-def reviewed(name, fd, action, saved):
-    records = {key: committed(EVIDENCE / name / key, pin) for key, pin in PINS[name].items()}
+def reviewed(case, name, fd, action, saved):
+    records = {key: committed(EVIDENCE / name / key, pin) for key, pin in case.pins[name].items()}
     root, tree = archive.read_base(records.pop('build.tar.gz'))
     need(root == name, 'archive root')
     actual, _ = archive.scan_fd(fd)
     times = history_times(tree, actual, action, saved)
-    return verify_run(name, tree, records), times
+    return verify_run(case, name, tree, records), times
 
 
 def read_member(fd, leaf):
@@ -164,13 +234,13 @@ def read_member(fd, leaf):
     return data, attrs, signature
 
 
-def object_pair(dirs, leaf, spec, saved=None):
+def object_pair(case, dirs, leaf, spec, saved=None):
     key, origin, _ = spec
-    payload, _, _ = read_member(dirs[OK], leaf)
+    payload, _, _ = read_member(dirs[case.checked], leaf)
     need(digest(payload) == key and read_member(dirs[origin], leaf)[0] == payload,
          'recovery copies differ: ' + leaf)
     try:
-        data, attrs, sig = read_member(dirs[OLD], leaf)
+        data, attrs, sig = read_member(dirs[case.old], leaf)
     except FileNotFoundError:
         need(saved is not None, 'missing original working copy: ' + leaf)
         attrs, sig = saved[2:], None
@@ -207,12 +277,12 @@ def restore_one(staging, target, leaf, attrs, payload):
             pass
 
 
-def change(staging, dirs, specs, rows, pending, retiring, stamp):
-    target = dirs[OLD]
+def change(case, staging, dirs, specs, rows, pending, retiring, stamp):
+    target = dirs[case.old]
     try:
         for leaf in pending:
-            data, row, sig = object_pair(dirs, leaf, specs[leaf], rows[leaf])
-            with directory(BASE / OLD) as current:
+            data, row, sig = object_pair(case, dirs, leaf, specs[leaf], rows[leaf])
+            with directory(BASE / case.old) as current:
                 need(os.path.samestat(os.fstat(current), os.fstat(target)), 'working tree replaced')
             if retiring:
                 need(sig == archive.snapshot(os.stat(leaf, dir_fd=target, follow_symlinks=False)),
@@ -226,7 +296,8 @@ def change(staging, dirs, specs, rows, pending, retiring, stamp):
         os.fsync(target)
 
 
-def execute(action, checksum=None, apply=False):
+def execute(action, checksum=None, apply=False, main_attempt=None):
+    case = selection(main_attempt)
     need(action in ('plan', 'retire', 'restore') and (action != 'plan' or not (checksum or apply)), 'bad action')
     with ExitStack() as stack:
         lock_parent = stack.enter_context(directory(DEFAULT_LOCK.parent))
@@ -235,24 +306,27 @@ def execute(action, checksum=None, apply=False):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         native = stack.enter_context(directory(BASE))
         fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        dirs = {n: stack.enter_context(directory(BASE / n)) for n in (OLD, OK, *ORIGINS)}
+        dirs = {n: stack.enter_context(directory(BASE / n)) for n in (case.old, case.checked, *case.origins)}
         need(len({(os.fstat(fd).st_dev, os.fstat(fd).st_ino) for fd in dirs.values()}) == len(dirs),
              'aliased directories')
-        raw = committed(INDEX, checksum) if action != 'plan' else None
+        if case.profile == 'main':
+            parent = dirs[MAIN_PARENT]
+            need(digest(single_file(parent, 'identity.json')) == MAIN_IDENTITY, 'different live Main origin')
+        raw = committed(case.index, checksum) if action != 'plan' else None
         saved = parse(raw) if raw is not None else None
-        specs, times = reviewed(OLD, dirs[OLD], action, saved['times'] if saved is not None else None)
-        retry, checked = reviewed(OK, dirs[OK], 'check', saved['checked'] if saved is not None else None)
+        specs, times = reviewed(case, case.old, dirs[case.old], action, saved['times'] if saved is not None else None)
+        retry, checked = reviewed(case, case.checked, dirs[case.checked], 'check', saved['checked'] if saved is not None else None)
         need(specs == retry, 'different compiler markers or objects')
-        live = {n for n in os.listdir(dirs[OLD]) if n.endswith('.vo')}
-        retained = {n for n in os.listdir(dirs[OK]) if n.endswith('.vo')}
+        live = {n for n in os.listdir(dirs[case.old]) if n.endswith('.vo')}
+        retained = {n for n in os.listdir(dirs[case.checked]) if n.endswith('.vo')}
         need(live <= specs.keys() == retained, 'unexpected object set')
         rows = {}
         for leaf in sorted(specs):
-            _, row, sig = object_pair(dirs, leaf, specs[leaf], saved['copies'][leaf] if saved is not None else None)
+            _, row, sig = object_pair(case, dirs, leaf, specs[leaf], saved['copies'][leaf] if saved is not None else None)
             need((sig is not None) == (leaf in live), 'object set changed')
             rows[leaf] = row
-        index = dict(schema=1, source=OLD, checked_source=OK, times=times, checked=checked,
-                     copies=rows, pins=PINS, **FLAGS)
+        index = dict(schema=1, source=case.old, checked_source=case.checked, times=times, checked=checked,
+                     copies=rows, pins=case.pins, **FLAGS)
         if action == 'plan':
             return index
         need(encode(index) + b'\n' == raw, 'wrong committed index')
@@ -260,12 +334,12 @@ def execute(action, checksum=None, apply=False):
         pending = sorted(live if retiring else specs.keys() - live)
         if apply:
             staging = stack.enter_context(directory(BASE / 'recovery'))
-            need(os.fstat(staging).st_dev == os.fstat(dirs[OLD]).st_dev, 'restore requires one filesystem')
-            change(staging, dirs, specs, rows, pending, retiring, times['root_ns'])
+            need(os.fstat(staging).st_dev == os.fstat(dirs[case.old]).st_dev, 'restore requires one filesystem')
+            change(case, staging, dirs, specs, rows, pending, retiring, times['root_ns'])
             expected = set() if retiring else set(specs)
-            need({n for n in os.listdir(dirs[OLD]) if n.endswith('.vo')} == expected, 'unfinished operation')
+            need({n for n in os.listdir(dirs[case.old]) if n.endswith('.vo')} == expected, 'unfinished operation')
             for leaf in specs:
-                _, _, sig = object_pair(dirs, leaf, specs[leaf], rows[leaf])
+                _, _, sig = object_pair(case, dirs, leaf, specs[leaf], rows[leaf])
                 need((sig is not None) == (leaf in expected), 'post-check failed')
         return dict(action=action, applied=apply, index_sha256=checksum, verified=len(rows),
                     changes=len(pending), bytes=sum(rows[k][-1] for k in pending), **FLAGS)
@@ -276,5 +350,6 @@ if __name__ == '__main__':
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
     parser.add_argument('--sha256')
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--main-attempt', type=int, choices=(2, 3))
     args = parser.parse_args()
-    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply)) + b'\n')
+    sys.stdout.buffer.write(encode(execute(args.action, args.sha256, args.apply, args.main_attempt)) + b'\n')
