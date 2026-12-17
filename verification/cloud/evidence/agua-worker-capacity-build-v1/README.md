@@ -46,8 +46,9 @@ agua-elf-request-rows-v1 plan via the agua-output-report-v1 delta.
 The [preview](reports-preview.json) covers all 1,505 qualified names
 in 318 files, grouped into 12 commands. The [tests](reports-tests.log)
 reproduced the exact terminal ranges and receipts of the ten groups
-already compiled, including all 44 history names. From this directory
-use the pinned Python with `-B test_reports.py --previous -v`.
+already compiled, including all 44 history names. From the repository
+root, set `d=verification/cloud/evidence/agua-worker-capacity-build-v1`
+and use the pinned Python with `-B "$d/test_reports.py" --previous -v`.
 The two new groups await compilation. After verifying a successful
-compiler origin, use `-B reports.py --finish BUILD` from this directory
-to verify all 12 against the actual selected artifacts.
+compiler origin, use `-B "$d/reports.py" --finish BUILD` from the same
+repository root to verify all 12 against the actual selected artifacts.

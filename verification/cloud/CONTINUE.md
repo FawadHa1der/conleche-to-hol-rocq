@@ -265,6 +265,14 @@ selects all 7,634 receipts for 167 targets. Before using the superseded
 worker rules v1–4 or store prefix v1–3 trees directly, restore their
 [duplicate working copies](evidence/agua-worker-copies-v6/README.md).
 
+The [next combined compiler plan](evidence/agua-worker-capacity-build-v1/README.md)
+selects the worker recursor and paired x64 capacity execution together.
+It preserves the two standalone traversals and all 55 targets. If it
+passes, extend the pending recursive plan to all 170 targets in one
+audit with separately pinned controls. The [Main plan](evidence/main-stop-contention-kernel-v1/README.md)
+retains its separate profile and silent recursive request.
+Require the real reports and component reviews before updating coverage.
+
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
 for 115 historical Rocq logs and 33 historical archive parts.
 The working tree and Git hashes matched for every file. Use the linked

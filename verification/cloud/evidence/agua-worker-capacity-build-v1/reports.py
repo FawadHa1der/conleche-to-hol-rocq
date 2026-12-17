@@ -38,7 +38,7 @@ def roster():
         provisional(record)
         if path.endswith('/queries.json'):
             name = record['report']
-            source = (Path('rocq') / (name + '.v')).read_bytes()
+            source = (EVIDENCE.parents[2] / 'rocq' / (name + '.v')).read_bytes()
             need(name not in bundles and record['files'] == len(record['queries'])
                  and source == report(record['queries']) and digest(source) == record['report_sha256'],
                  'changed query group ' + name)
@@ -73,7 +73,7 @@ def run(name=None):
     summary = overview(groups)
     if name is None:
         for module, expected in groups.items():
-            raw = (Path('rocq') / (module + '.v')).read_bytes()
+            raw = (EVIDENCE.parents[2] / 'rocq' / (module + '.v')).read_bytes()
             matches = list(QUERY.finditer(raw))
             need(len(matches) == raw.count(b'Print Assumptions') == 1
                  and matches[0][1].decode().split() == expected and matches[0].end() == len(raw),
