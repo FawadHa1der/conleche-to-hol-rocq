@@ -1,0 +1,63 @@
+--- a/focus_committed.py
++++ b/focus_committed.py
+@@ -179,2 +179,9 @@
+-    need(tree[1][2] == model._app(constant,*args)
+-         and primitive == _alpha(model._bind(None,args,tree[2])), 'different GoodB equation or body')
++    # GEN_ALL follows frees of the whole equation, whereas the kernel
++    # abstracts the right side in the left-hand application's order.
++    head, parameters = tree[1][2], []
++    while head[0] == 'a':
++        parameters.append(head[2])
++        head = head[1]
++    parameters.reverse()
++    need(head == constant and len(parameters) == len(args) and set(parameters) == set(args)
++         and primitive == _alpha(model._bind(None,parameters,tree[2])), 'different GoodB equation or body')
+--- a/test_focus_committed.py
++++ b/test_focus_committed.py
+@@ -72,0 +73,46 @@
++    def test_good_quantifier_order(self):
++        # Synthetic well-typed equality only. The replay still requires
++        # the original reparsed quotation and the full observed definition.
++        m = f.model
++        schema = m.good_type(m.ERR_VAR,m.GROUP_VAR)
++        types = {}
++        constants = {m.GOOD:schema, '!':m._fun(m._fun(('var','A'),m.BOOL),m.BOOL),
++                     '=':m._fun(('var','A'),('var','A'),m.BOOL), '_0':m.NUM}
++        state = dict(types=types,constants=constants)
++
++        def atom(s):
++            return str(len(s)) + ':' + s
++
++        def encode(t):
++            tag = t[0]
++            if tag == 'var':
++                return 'v' + atom(t[1])
++            if tag == 'con':
++                types[t[1]] = len(t[2])
++                return 't' + atom(t[1]) + '[' + ''.join(map(encode,t[2])) + ']'
++            if tag in ('v','c'):
++                return tag + atom(t[1]) + encode(t[2])
++            return tag + '(' + encode(t[1]) + ')(' + encode(t[2]) + ')'
++
++        x,formal = schema,[]
++        for n in ('ds','B','slots','vis','k','result'):
++            formal.append(('v',n,x[2][0]))
++            x = x[2][1]
++        k = formal[4]
++        value = m._eq(m.NUM,k,k)
++        def equation(order, parameters):
++            lhs = m._app(('c',m.GOOD,schema),*parameters)
++            return encode(m._all(order,m._eq(m.BOOL,lhs,value))).encode().hex()
++
++        reordered = [formal[i] for i in (0,5,1,2,4,3)]
++        original = equation(reordered,formal)
++        canonical = m._alpha(m._bind(None,formal,value))
++        f.check_good(state,original,original,canonical)
++        with self.assertRaises(ValueError):
++            f.check_good(state,original,equation(formal,formal),canonical)
++        with self.assertRaises(ValueError):
++            f.check_good(state,original,original,m._alpha(m._bind(None,reordered,value)))
++        altered = equation(reordered,[*formal[:4],('c','_0',m.NUM),formal[5]])
++        with self.assertRaises(ValueError):
++            f.check_good(state,altered,altered,canonical)
++
