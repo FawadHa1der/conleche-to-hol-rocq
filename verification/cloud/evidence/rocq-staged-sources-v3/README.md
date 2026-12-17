@@ -111,3 +111,10 @@ The [archive comparison](review.json) verified the [plan](plan.json)
 for 32 historical trials and 105,861 staged sources. Keep this
 digest for dry runs, application and recovery. The [initial disk
 record](space-before.log) precedes planning.
+
+The [dry run](before.json) matched the [applied inventory](retired.json)
+across all 32 trials. The [follow-up](checked.json) found zero files
+remaining to retire. Free space went from 8,309,116,928 to
+[9,838,256,128 bytes](space-checked.log) over the planning and recovery
+interval. Use the pinned plan to restore the exact staged sources
+before consulting superseded trials. No proof status changed.
