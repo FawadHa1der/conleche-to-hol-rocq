@@ -73,7 +73,7 @@ Proof.
     injection Run as Eq. subst b. split;[|intros;exact I]. intros _ x Eval.
     change (Ok (digit (locals a 5)) = Ok x) in Eval.
     injection Eval as Same. subst x. apply digit_range.
-  - split;[exact I|]. intros t _. split;[split;exact I|intros;exact I].
+  - split;[exact I|]. intros _ _. split;[split;exact I|intros;exact I].
 Qed.
 Lemma reached fuel initial owner k c s :
   site fuel initial owner k c s -> owner = "name_rec_i" -> Width k c s.

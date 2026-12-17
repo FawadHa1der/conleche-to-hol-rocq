@@ -96,7 +96,7 @@ Proof.
     destruct (pair _ _ _ Both) as [A B]. destruct value;assumption.
   - exact (IH Which).
   - pose proof (IH Which) as Start. destruct Start as [F [S _]].
-    exact (conj F (conj S (keep _ _ _ _ (IH Which) Body))).
+    exact (conj F (conj S (keep k a s mid (IH Which) Body))).
   - subst f. rewrite AguaLPendingPoolLists.str_code in Lookup. injection Lookup as Eq. subst fd.
     split;[reflexivity|]. split;[reflexivity|].
     exact (AguaLPendingTempListScratchStrings.argument _ _ _ _ _ _ _ _ Path Args).

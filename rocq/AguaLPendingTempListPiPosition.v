@@ -118,7 +118,7 @@ Proof.
   cbn [body AguaCheckerSourceFn1303].
   do 2 (split;[apply plain;reflexivity|];intros ? _ _).
   proceed c Read. rewrite (AguaLPendingSliceDirect.loaded _ 4 _ _ Read).
-  proceed d Tier. next d Tier. proceed e Index. next e Index.
+  proceed d TierStep. next d TierStep. proceed e IndexStep. next e IndexStep.
   apply guarded;reflexivity.
 Qed.
 Lemma more k s tail :

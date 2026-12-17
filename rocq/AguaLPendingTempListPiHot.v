@@ -84,6 +84,9 @@ Proof.
   injection Eval as X Y. subst o n. exact (eq_trans Same Cursor).
 Qed.
 Local Ltac published :=
+  let Slot := fresh "Slot" in
+  let Store := fresh "Store" in let Eval := fresh "Eval" in
+  let last := fresh "last" in let o := fresh "o" in let n := fresh "n" in
   split;[apply plain;reflexivity|];intros last Store _;
   cbn [step evalE bind] in Store;
   match type of Store with

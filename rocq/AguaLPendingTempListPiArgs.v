@@ -97,10 +97,10 @@ Proof.
   cbn [body AguaCheckerSourceFn1343].
   do 4 (split;[apply plain;reflexivity|];intros ? _ _).
   split;[apply plain;reflexivity|]. intros u Run Path.
-  split;[apply plain;reflexivity|]. intros t Find _.
+  split;[apply plain;reflexivity|]. intros foundState Find _.
   split;[|intros;exact I]. intros _ vs Eval.
   cbn [evalArgs evalE bind] in Eval. injection Eval as Eq. subst vs.
-  change (Low (locals t 5)). rewrite (keep _ _ _ _ _ Find).
+  change (Low (locals foundState 5)). rewrite (keep _ _ _ _ _ Find).
   exact (arm _ _ _ _ Path Run).
 Qed.
 Theorem path owner n c s : At owner n c s ->
