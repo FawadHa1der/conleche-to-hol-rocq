@@ -75,3 +75,9 @@ python3 -B "$tool" --generation 2 verify --sha256 "$p"
 
 The second replay remains incomplete. This storage operation gives no
 proof credit. `proof_acceptance=false`, `full_port_complete=false`.
+
+## Reviewed manifest
+
+Use `58f9d7dd507cb59e5845eb7b7270380f9869a484f06a52d287ebf1b9c62ca663` for `p`.
+The [manifest](manifest.json) matches the second failure and all
+3,134 archive entries. Only the duplicate runtime log is eligible.

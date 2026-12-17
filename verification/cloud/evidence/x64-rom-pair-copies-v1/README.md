@@ -97,3 +97,13 @@ python3 -B "$tool" restore --sha256 "$p"
 ```
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Reviewed plan
+
+Use `39652b470390d0bc7c4c569c2d6972c03257c7b8b90100e7164cefbabd542590` for `p`.
+The [live plan](plan.json) verified 9,571 copies totaling
+772,265,079 logical bytes. The selection is disjoint from every
+local command input and output in v1 through v8 and from the
+eighth run's compiler origin hash inventory. Keep the full v7
+origin for the [focused trial](../x64-rom-tail-focus-v1/README.md)
+and the [successful v8 build](../x64-rom-pair-report-v8/README.md).

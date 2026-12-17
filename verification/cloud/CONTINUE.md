@@ -236,6 +236,11 @@ log against its original names. Require a full compiler origin
 check and recursive kernel review for the combined selection.
 The new modules await recursive checking.
 
+Before rechecking the full working trees of paired ROM v1–6,
+use the [paired recovery index](evidence/x64-rom-pair-copies-v1/README.md).
+Keep v7, v8, the worker-call audit and all original compilation
+inputs, outputs and receipts available.
+
 Before historical inspection of Main reachable v1 or race v1, use
 [the recovery index](evidence/main-stop-diagnostic-copies-v1/README.md)
 for 3,431 duplicate objects. Preserve Main acquired v4 as their source.
@@ -738,7 +743,9 @@ passed row 568 initialization but stopped in row 603. Nine names in
 Source_container_generated_history were unbound at definition time.
 Check the actual definition order before the next replay. Keep the
 accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
-before historical inspection of that failure. The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
+before historical inspection of that failure. For v2 use its
+[separate log index](evidence/hol-log-storage-v7/README.md).
+The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
 requires a fully reviewed predecessor before execution.
 The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) leaves
 603, 604, 606 and 612 pending until immediately after 1128. Track
