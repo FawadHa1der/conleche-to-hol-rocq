@@ -1,14 +1,17 @@
-"""Reversible storage of redundant staged Rocq sources in closed failed retries.
+"""Reversible storage of redundant staged Rocq sources in superseded retries.
 
 Run only on idle builds. Plan from complete source trees, commit PLAN, then
 pin its SHA256 for every action. Updates are dry runs without --apply.
 Restore sources before inspecting historical coqdep inputs, recovering any
 object cache for that build, or reusing the directory as an origin.
-The Git retry and base archives suffice. No object data or cache is read.
+Generations 3 and 4 also require the published recovery indexes. No object data or cache is read.
 After an interruption run restore to completion before resuming retirement.
 The default generation 1 retains its original plan and commands. For the
 27 earlier Agua retries use --generation 2 on every action and save the
 plan in verification/cloud/evidence/rocq-staged-sources-v2/plan.json.
+
+Use --generation 3 for the 32 further compact retries and --generation 4
+for the 21 historical full archives. Each has a separate committed plan.
 
     python3 -B verification/cloud/rocq_staged_sources.py plan > verification/cloud/evidence/rocq-staged-sources-v1/plan.json
     python3 -B verification/cloud/rocq_staged_sources.py retire --sha256 DIGEST
@@ -18,6 +21,7 @@ plan in verification/cloud/evidence/rocq-staged-sources-v2/plan.json.
 import argparse
 from contextlib import ExitStack
 import fcntl
+import gzip
 import os
 from pathlib import Path
 import re
@@ -61,6 +65,89 @@ V2_RECORDS = 'c2fd94184f710cb1a0bd2ef15be7b1407d09451612c0b254dc895a64bbbf7afc'
 V2_EARLY = tuple(f'agua-pending-erec-suffix-v{i}' for i in range(5, 9))
 V2_SUCCESS = 'agua-pending-erec-suffix-v9'
 SUMMARY = 'rocq-retry-archive-v1/summary.json'
+
+
+# Only trials already covered by the exact working-object recovery indexes
+# are eligible. These two immutable lists are disjoint from generations 1/2,
+# the direct audit origins, current diagnostics and original recovery parents.
+NEW_MANIFESTS = {
+    3: '170475b134914b3996525afaec44ebef747a64097bfff4cca6e516090f8eb7a4',
+    4: '522bafb11d38cb25622d61fc98a9f63d9257f2838ac98b78e27552cb9d3100f4',
+}
+OLDER = {
+    PLAN: 'f166955996697b86b344080d99886acd02a54440f91f13200c5cb7095680833e',
+    PLAN_V2: '98cdc6ab22a076fdd892b69ebf5d1aec59ba8da50dd239f4500730b0dcc965c5',
+}
+OTHER_PROTECTED = frozenset(('agua-worker-nstr-entry-v5','x64-rom-eq-return-v3',
+                             'agua-worker-list-stores-v2','agua-ordered-effects-v8',
+                             'main-stop-acquired-v1','main-stop-cleanup-v9'))
+
+
+def recent(generation):
+    folder = EVIDENCE/f'rocq-staged-sources-v{generation}'
+    record = parse(committed(folder/'manifest.json', NEW_MANIFESTS[generation]))
+    trials = record['trials']
+    old = set().union(*(parse(committed(k,v))['trials'] for k,v in OLDER.items()))
+    need(record['schema'] == generation and trials and all(record[k] is False for k in FLAGS)
+         and not trials.keys() & (PROTECTED | OTHER_PROTECTED | old)
+         and set(record['prior']) == {r['object_index'] for r in trials.values()},
+         'wrong manifest or protected origin')
+    # Bind every historical time digest to the prior checked object index.
+    # Never load a live object or require a private recovery store.
+    for index,pin in record['prior'].items():
+        raw = committed(EVIDENCE/index,pin)
+        doc = parse(gzip.decompress(raw) if index.endswith('.gz') else raw)
+        for name,row in trials.items():
+            if row['object_index'] != index:
+                continue
+            need(copies.RETRY_NAME.fullmatch(name) and 'audit' not in name
+                 and name in doc.get('copies',doc) and type(row['failed']) is bool
+                 and SHA256.fullmatch(row['archive']), 'wrong superseded trial')
+            if generation == 4:
+                need(row['times'] == doc['times'][name], 'different historical timestamp digest')
+                sidecar = committed(EVIDENCE/name/'build.tar.gz.sha256',row['publication'])
+                need(sidecar.decode().split()[0] == row['archive'], 'wrong historical archive')
+            else:
+                key = SUMMARY if name == V2_SUCCESS else name+'/archive.json'
+                summary = parse(committed(EVIDENCE/key,row['publication']))
+                need(summary['base_sha256'] == retry.V4 and all(summary[k] is False for k in FLAGS),
+                     'wrong retry summary')
+                if name == V2_SUCCESS:
+                    summary, = [r for r in summary['retries'] if r['build'] == name]
+                    need(summary['compared'] is True and summary['full_archive_equal'] is True,
+                         'unverified early trial')
+                need(summary['build'] == name and summary['archive_sha256'] == row['archive']
+                     and summary['reused'] == row['count']
+                     and bool(summary['failed'] or summary['resource_stop']) == row['failed'],
+                     'different trial summary')
+        del doc,raw
+    pins = {n:r['archive'] for n,r in trials.items()}
+    need(len(set(pins.values())) == len(pins), 'duplicate trial archive')
+    return folder/'plan.json', pins, trials
+
+
+def historical(fd, tree, selected, action, spec, saved):
+    # A tar may round nanosecond mtimes. The previous object index binds
+    # the true times of ALL paths. Store just the selected source times in
+    # this plan so a partial recovery can recheck that entire binding.
+    actual, _ = retry.scan_fd(fd)
+    if saved is not None:
+        need(saved.keys() == selected.keys()
+             and all(type(v) is int and 0 <= v < 2**63 for v in saved.values()),
+             'wrong historical source times')
+    for leaf in selected.keys() - actual.keys():
+        need(saved is not None and action != 'plan', 'incomplete historical tree')
+        item = tree[leaf]
+        actual[leaf] = retry.Entry(item.mode,saved[leaf],item.data)
+    copies.history_times(tree,actual,action,spec['times'])
+    stamps = {leaf:actual[leaf].mtime for leaf in selected}
+    need(saved is None or stamps == saved, 'different historical mtimes')
+    for path,item in tree.items():
+        stamp = actual[path].mtime if path else spec['times']['root_ns']
+        tree[path] = retry.Entry(item.mode,stamp,item.data)
+    for leaf in selected:
+        selected[leaf][2] = stamps[leaf]
+    return stamps
 
 
 def roster_v2():
@@ -127,12 +214,17 @@ def roster():
     return archives
 
 
-def sources(name, tree):
+def sources(name, tree, spec=None):
     """The only eligible files are staged copies of successfully reused modules."""
-    retry.validate(name, tree)
+    if spec is not None and name in copies.origins.TIMED_STOPS:
+        report = committed(EVIDENCE/name/'timed-stop.json', copies.origins.TIMED_STOPS[name])
+        retry.validate_interrupted(name,tree,report)
+    else:
+        retry.validate(name, tree)
     result = parse(tree['result.json'].data)
-    need(result['status'] == 'failed' and result['compile_only'] is True
-         and result['recursive_kernel_checked'] is False, 'not a closed failed diagnostic')
+    expected = ('failed' if spec is None or spec['failed'] else 'compiled_diagnostic_not_kernel_checked')
+    need(result['status'] == expected and result['compile_only'] is True
+         and result['recursive_kernel_checked'] is False, 'not the selected closed diagnostic')
     root = BASE / name
     keep = set()
     for i, ref in enumerate(result['commands']):
@@ -172,15 +264,25 @@ def validate_live(fd, tree, selected, action):
     return missing
 
 
-def inspect(name, fd, base, pin, action):
-    raw = committed(EVIDENCE / name / 'build.retry.xz', pin)
-    root, tree = retry.decode(base, retry.V4, raw)
+def inspect(name, fd, base, pin, action, spec=None, prior=None):
+    full = base is None
+    if full:
+        root, tree = retry.read_base(committed(EVIDENCE/name/'build.tar.gz',pin))
+    else:
+        raw = committed(EVIDENCE / name / 'build.retry.xz', pin)
+        root, tree = retry.decode(base, retry.V4, raw)
     need(root == name, 'different retry name')
-    selected = sources(name, tree)
+    selected = sources(name, tree, spec)
+    extra = {}
+    if full:
+        saved = None if prior is None else prior['source_times']
+        extra['source_times'] = historical(fd,tree,selected,action,spec,saved)
     missing = validate_live(fd, tree, selected, action)
     # Bind all filenames, SHA256 digests, modes, mtimes and lengths compactly.
     row = dict(selection_sha256=digest(encode(selected)), count=len(selected),
-               bytes=sum(r[-1] for r in selected.values()))
+               bytes=sum(r[-1] for r in selected.values()), **extra)
+    if spec is not None:
+        need(row['count'] == spec['count'] and row['bytes'] == spec['bytes'], 'wrong selection totals')
     pending = (selected.keys() - missing if action == 'retire' else
                missing if action == 'restore' else set())
     return row, tree, selected, pending
@@ -235,7 +337,7 @@ def roundtrip(native, mode, stamp):
 
 
 def execute(action, checksum=None, apply=False, only=None, *, generation=1):
-    need(type(generation) is int and generation in (1, 2), 'invalid generation')
+    need(type(generation) is int and generation in (1, 2, 3, 4), 'invalid generation')
     need(action in ('plan', 'retire', 'restore') and
          (not (checksum or apply or only) if action == 'plan'
           else isinstance(checksum, str) and SHA256.fullmatch(checksum)), 'invalid request')
@@ -246,12 +348,19 @@ def execute(action, checksum=None, apply=False, only=None, *, generation=1):
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         native = stack.enter_context(directory(BASE))
         fcntl.flock(native, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        pins = roster() if generation == 1 else roster_v2()
+        specs = {}
+        if generation in NEW_MANIFESTS:
+            plan_path,pins,specs = recent(generation)
+        else:
+            pins = roster() if generation == 1 else roster_v2()
+            plan_path = PLAN if generation == 1 else PLAN_V2
         need(only is None or only in pins, 'unreviewed build')
-        raw = None if action == 'plan' else committed(PLAN if generation == 1 else PLAN_V2, checksum)
+        raw = None if action == 'plan' else committed(plan_path,checksum)
         rows = {} if raw is None else parse(raw)['trials']
         need(raw is None or set(rows) == set(pins), 'trial roster changed')
-        _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
+        base = None
+        if generation != 4:
+            _, base = retry.read_base(committed(BASE_ARCHIVE, retry.V4))
         names = [only] if only else sorted(pins)
         fds = {n:stack.enter_context(directory(BASE / n)) for n in names}
         stats = [os.fstat(fd) for fd in [native, *fds.values()]]
@@ -263,7 +372,7 @@ def execute(action, checksum=None, apply=False, only=None, *, generation=1):
         blocks = files = 0
         for name, fd in fds.items():
             # All selected builds must pass before the first update.
-            row, tree, selected, pending = inspect(name, fd, base, pins[name], action)
+            row, tree, selected, pending = inspect(name, fd, base, pins[name], action, specs.get(name), rows.get(name))
             rows[name] = row
             work[name] = pending_summary(selected, pending)
             if action == 'restore' and os.fstat(fd).st_mtime_ns != tree[''].mtime:
@@ -276,7 +385,10 @@ def execute(action, checksum=None, apply=False, only=None, *, generation=1):
             del tree, selected, pending
         source = (dict(manifests=list(MANIFESTS)) if generation == 1 else
                   dict(archive_set_sha256=V2_ARCHIVES, publication_set_sha256=V2_RECORDS))
-        plan = dict(schema=generation, base=retry.V4, archives=pins, trials=rows, **source, **FLAGS)
+        if generation in NEW_MANIFESTS:
+            source = dict(manifest_sha256=NEW_MANIFESTS[generation])
+        plan = dict(schema=generation, base=retry.V4 if generation != 4 else None,
+                    archives=pins, trials=rows, **source, **FLAGS)
         if action == 'plan':
             return plan
         need(encode(plan) + b'\n' == raw, 'plan differs from verified trials')
@@ -292,7 +404,7 @@ def execute(action, checksum=None, apply=False, only=None, *, generation=1):
                 if not work[name][0] and name not in repairs:
                     continue
                 # Keep peak memory bounded to one trial and the shared base.
-                row, tree, selected, pending = inspect(name, fd, base, pins[name], action)
+                row, tree, selected, pending = inspect(name, fd, base, pins[name], action, specs.get(name), rows.get(name))
                 need(row == rows[name] and pending_summary(selected, pending) == work[name],
                      'changed before update')
                 change(name, fd, native, tree, selected, pending, action == 'retire')
@@ -306,7 +418,7 @@ def execute(action, checksum=None, apply=False, only=None, *, generation=1):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('plan', 'retire', 'restore'))
-    parser.add_argument('--generation', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--generation', type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument('--sha256')
     parser.add_argument('--only')
     parser.add_argument('--apply', action='store_true')

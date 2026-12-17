@@ -433,7 +433,7 @@ class LegacySources(SourceFixtures, unittest.TestCase):
             s.execute('retire', self.sha, True, generation=2)
         with self.assertRaises(ValueError):
             s.execute('retire', self.key, True)
-        for bad in [True, '2', 0, 3]:
+        for bad in [True, '2', 0, 5]:
             with self.assertRaises(ValueError):
                 s.execute('plan', generation=bad)
         self.assertTrue(self.first.exists() and self.other.exists())
