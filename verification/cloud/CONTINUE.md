@@ -301,6 +301,18 @@ objects for the next reader and worker compiles. This result leaves
 the first-miss alignment, other publishers, the rest of
 checker execution and the final correspondence obligations open.
 
+The [next reader and worker selection](evidence/agua-worker-first-miss-build-v1/README.md)
+projects 195 joint targets. The [second build](evidence/agua-worker-first-miss-build-v2/README.md)
+compiled the numeric path to the first anonymous miss.
+The [third](evidence/agua-worker-first-miss-build-v3/README.md) checked
+the worker ROM bound. The [fourth](evidence/agua-worker-first-miss-build-v4/README.md)
+compiled the physical result and status proof, then encountered a
+restore index error and a refused worker command. No new recursive
+audit yet. Keep v3 and v4 available. Before full historical inspection
+or direct use of v1 or v2, [restore the duplicate
+objects](evidence/agua-worker-first-miss-copies-v1/README.md) from
+the retained 180-target audit.
+
 This instance now uses a [sparse checkout](evidence/historical-checkout-v2/README.md)
 for 115 historical Rocq logs and 33 historical archive parts.
 The working tree and Git hashes matched for every file. Use the linked
