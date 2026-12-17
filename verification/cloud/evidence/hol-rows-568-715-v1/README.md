@@ -58,3 +58,13 @@ The [full preview](preview.json) verified all six predecessor builds
 and the pinned review. It selected 139 commands for the 148 sources
 and the same relation and witnesses as the offline comparison.
 The preview executes no proof commands.
+
+## Live replay
+
+The [prefix check](inspect-start.log) compared the launch preview
+with the actual driver output and checked all 138 completed command
+receipts in sequence. The 136 compilation commands, link and object
+inventory passed. The [runtime request](request.gz) binds all
+6,650 inputs. The [admission](admission.gz) and [driver prefix](driver-prefix.gz)
+are saved before the runtime exits. Replay and independent review
+are pending.
