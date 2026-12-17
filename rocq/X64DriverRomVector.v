@@ -100,4 +100,3 @@ Proof.
 Qed.
 
 End X64DriverRomVector.
-Print Assumptions X64DriverRomVector.vector_trace X64DriverRomVector.mapped_vector_store.

@@ -99,5 +99,3 @@ Lemma original_image b m : BlockImage vectorBlock b m -> RomNamesImage b m.
 Proof. unfold RomNamesImage. rewrite <- (names_pc b). exact (fun H => H). Qed.
 
 End X64RomVectorBytes.
-Print Assumptions X64RomVectorBytes.vector_image X64RomVectorBytes.op_96
-  X64RomVectorBytes.op_109 X64RomVectorBytes.op_139 X64RomVectorBytes.op_149.

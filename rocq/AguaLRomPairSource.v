@@ -96,6 +96,3 @@ Lemma second_success k c h x m :
 Proof. reflexivity. Qed.
 
 End AguaLRomPairSource.
-Print Assumptions AguaLRomPairSource.at_reader AguaLRomPairSource.failed_reader
-  AguaLRomPairSource.pair_resume AguaLRomPairSource.pair_after_success
-  AguaLRomPairSource.second_error AguaLRomPairSource.second_success.

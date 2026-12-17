@@ -138,5 +138,3 @@ Proof.
 Qed.
 
 End X64RomPairFrame.
-Print Assumptions X64RomPairFrame.abi_stack_size X64RomPairFrame.post_bounds
-  X64RomPairFrame.spill_cursor X64RomPairFrame.second_entry.

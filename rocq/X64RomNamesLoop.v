@@ -155,5 +155,3 @@ Proof.
 Qed.
 
 End X64RomNamesLoop.
-Print Assumptions X64RomNamesLoop.names_label X64RomNamesLoop.classify_names
-  X64RomNamesLoop.run_names_loop.

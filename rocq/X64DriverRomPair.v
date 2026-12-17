@@ -175,5 +175,3 @@ Proof.
 Qed.
 
 End X64DriverRomPair.
-Print Assumptions X64DriverRomPair.after_first X64DriverRomPair.extend_first
-  X64DriverRomPair.paired_trace X64DriverRomPair.mapped_rom_pair.

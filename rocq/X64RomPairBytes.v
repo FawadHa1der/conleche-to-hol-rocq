@@ -191,5 +191,3 @@ Proof.
 Qed.
 
 End X64RomPairBytes.
-Print Assumptions X64RomPairBytes.pair_image X64RomPairBytes.pair_step
-  X64RomPairBytes.op_26 X64RomPairBytes.op_32 X64RomPairBytes.after_pair_address.

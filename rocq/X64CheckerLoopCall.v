@@ -88,4 +88,3 @@ Proof.
     exact (original_exit b G f fd d target fuel vs m final Image Exit).
 Qed.
 End X64CheckerLoopCall.
-Print Assumptions X64CheckerLoopCall.original_exit X64CheckerLoopCall.checker_loop_call.

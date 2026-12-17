@@ -126,5 +126,3 @@ Proof.
 Qed.
 
 End X64RomPairCall.
-Print Assumptions X64RomPairCall.prepare_args X64RomPairCall.exhausted_steps
-  X64RomPairCall.call_steps X64RomPairCall.transfer.

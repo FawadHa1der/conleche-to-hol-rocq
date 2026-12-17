@@ -151,4 +151,3 @@ Proof.
 Qed.
 
 End AguaLRomNameHistory.
-Print Assumptions AguaLRomNameHistory.history_sound AguaLRomNameHistory.account_walk.

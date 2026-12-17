@@ -36,4 +36,3 @@ Proof.
   cbn zeta in Source. rewrite (st_bound _ _ _ _ _ Store) in Source. exact Source.
 Qed.
 End X64RomVectorSource.
-Print Assumptions X64RomVectorSource.vector_source.

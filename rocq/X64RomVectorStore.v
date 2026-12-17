@@ -97,4 +97,3 @@ Proof.
 Qed.
 
 End X64RomVectorStore.
-Print Assumptions X64RomVectorStore.first_store.

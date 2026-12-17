@@ -134,5 +134,3 @@ Proof.
 Qed.
 
 End X64RomVectorSteps.
-Print Assumptions X64RomVectorSteps.access_steps X64RomVectorSteps.out_of_fuel
-  X64RomVectorSteps.tail_jump.

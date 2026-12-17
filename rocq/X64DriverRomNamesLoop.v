@@ -121,5 +121,3 @@ Proof.
 Qed.
 
 End X64DriverRomNamesLoop.
-Print Assumptions X64DriverRomNamesLoop.continue_names X64DriverRomNamesLoop.names_trace
-  X64DriverRomNamesLoop.mapped_names_loop.

@@ -114,4 +114,3 @@ Proof.
 Qed.
 
 End X64RomNamesRemaining.
-Print Assumptions X64RomNamesRemaining.remaining_cases X64RomNamesRemaining.run_remaining.

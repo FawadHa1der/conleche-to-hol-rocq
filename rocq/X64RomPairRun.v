@@ -140,5 +140,3 @@ Proof.
 Qed.
 
 End X64RomPairRun.
-Print Assumptions X64RomPairRun.pair_source X64RomPairRun.depth_ok
-  X64RomPairRun.second_cases X64RomPairRun.run_second.

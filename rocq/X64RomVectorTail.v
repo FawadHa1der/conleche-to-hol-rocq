@@ -138,4 +138,3 @@ Proof.
 Qed.
 
 End X64RomVectorTail.
-Print Assumptions X64RomVectorTail.next_entry X64RomVectorTail.next_or_exhausted.

@@ -161,4 +161,3 @@ Proof.
 Qed.
 
 End X64RomVectorMemory.
-Print Assumptions X64RomVectorMemory.first_room X64RomVectorMemory.vector_write.
