@@ -82,8 +82,13 @@ Proof.
       (abiLayout checkerTable base ip (List.length input) pp (List.length pins))
       (seqLayout checkerTable base 240 241 242 132) (checkerDriverFirst input pins))
       sp d target (checkerDriverResult input pins) t).
-    { rewrite (marked_layout _ _ input pins vs m (regs u RAX) First Value Large), Result.
-      exact Final. }
+    { assert (transport : forall G H r z,
+        G = H -> r = z -> ReturnedAt H sp d target z t -> ReturnedAt G sp d target r t).
+      { intros G H r z -> -> Post. exact Post. }
+      exact (transport _ _ _ _
+        (marked_layout (abiLayout checkerTable base ip (List.length input) pp (List.length pins))
+          (seqLayout checkerTable base 240 241 242 132)
+          input pins vs m (regs u RAX) First Value Large) Result Final). }
     pose proof (driver_verdict base ip pp sp input pins d target t Return) as Verdict.
     assert (Post : CheckerReturn b base size ip pp sp input pins d target t).
     { split.

@@ -74,7 +74,7 @@ Proof.
   - pose proof (proj2 (ve_both _ _ _ _ _ _ Win)) as Value.
     destruct Cases as [[Resource|(err & _ & _ & _ & Error)]|[h Done]].
     + right. left. exact Resource.
-    + rewrite Value in Error. discriminate.
+    + rewrite Value in Error. discriminate Error.
     + pose proof (proj2 (nr_source _ _ _ _ _ _ Done)) as Other.
       rewrite Value in Other. injection Other as Equal Memory. subst h.
       right. right. left. exists m. exact (conj Win (conj Done Equal)).
@@ -87,7 +87,7 @@ Proof.
         right. right. right. exists err.
         exact (conj Live (conj (eq_trans Exact Error) (conj Error (conj Why How)))).
       * pose proof (proj2 (nr_source _ _ _ _ _ _ Done)) as Value.
-        rewrite Error in Value. discriminate.
+        rewrite Error in Value. discriminate Value.
 Qed.
 
 Definition JointReply b d target base size ip pp sp input pins bits steps terminal rest a y last :=
