@@ -193,6 +193,11 @@ The [next worker and interner drafts](evidence/agua-worker-rule-nstr-selection-v
 are outside this request. Their joint source selection adds twelve
 modules. Check the original audit's result before using it as a
 compiler origin. The drafts have no compile or kernel credit.
+Use the [combined selection](evidence/agua-worker-nstr-return-v1/README.md)
+for the next diagnostic. It includes the twelve drafts and eleven new
+sources on the replacement reads and the first string return. The PIE
+bytes and hash constants match. The machine outcome still allows
+exhaustion.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
