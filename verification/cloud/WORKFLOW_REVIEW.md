@@ -368,6 +368,29 @@ matched all command requests, inputs, files and registry entries.
 The live replay still runs every initializer and requires a new
 independent component review.
 
+### Measured changes for the return path
+
+Three proof conversions hit the 300-second compiler limit in separate
+builds. The proof now establishes a local equality for an arbitrary
+list or state first. Only its final application supplies the concrete
+ROM or saved machine state. The trials yield no reusable objects.
+The complete selection recompiles each change under the standard limit.
+
+| Conversion | Earlier stop | Focused compile | Ordinary compile |
+| --- | ---: | ---: | ---: |
+| [Entry argument](evidence/x64-rom-check-argument-focus-v1/README.md) | 300.16 s | 3.32 s | [1.53 s](evidence/x64-rom-check-return-v3/README.md) |
+| [Vector memory](evidence/x64-rom-check-vector-focus-v1/README.md) | 300.21 s | 3.66 s | [2.06 s](evidence/x64-rom-check-return-v4/README.md) |
+| [Five slot updates](evidence/x64-rom-check-outer-argument-focus-v1/README.md) | 300.11 s | 3.35 s | [3.87 s](evidence/x64-rom-check-return-v5/README.md) |
+
+The [frontend report](evidence/x64-rom-check-return-v6/closed-X64FrontAuditAssumptions.json)
+checked 448 names from 74 files in 43.953 seconds inside Print
+Assumptions. The [separate comparison](evidence/x64-rom-check-return-v6/recheck-merged.json)
+matches all eight prior query lists and the final command range.
+Short diagnostic timeouts can save time during proof development.
+Keep the ordinary limit for the grouped reports because the query
+alone approaches the 45-second diagnostic limit. The recursive
+kernel audit remains a separate requirement.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general

@@ -227,15 +227,17 @@ The [twelve list modules](evidence/agua-worker-list-stores-v2/README.md)
 compiled in two attempts. The [repaired vector tail](evidence/x64-rom-tail-focus-v1/README.md)
 and [paired selection](evidence/x64-rom-pair-report-v8/README.md)
 passed all 1,702 compiles and both grouped reports for 99 names.
-Use v8 as the new compiler origin. Extend it with the [list call](evidence/x64-rom-list-call-v1/README.md),
-[guarded calls](evidence/x64-rom-reserved-calls-v1/README.md)
-and [return address](evidence/x64-rom-reserved-return-v1/README.md).
-The [worker selection](evidence/agua-worker-scratch-writes-v1/README.md)
-retains all earlier roots and groups 361 named assumption queries
-in four reports. Verify every report's source and closed compiler
-log against its original names. Require a full compiler origin
-check and recursive kernel review for the combined selection.
-The new modules await recursive checking.
+The [check_a return selection](evidence/x64-rom-check-return-v6/README.md)
+extends them with the list, sibling calls, return slots, frontend,
+installation, compaction and both normal exits. Use v6 as the new
+x64 compiler origin. All 1,787 compiler results and four reports
+for 593 distinct names passed. The endpoint assumes ReaderInputs,
+Setup and a reserved-return trace. Keep all 18 roots for the joint
+recursive audit. The [worker selection](evidence/agua-worker-param-start-v1/README.md)
+requires an ordinary build and the [merged queries](evidence/agua-worker-list-audit-v1/README.md)
+plus its new report. Verify all report sources and closed logs before
+the integrated audit. The latest recursive result still covers
+112 targets and 7,186 libraries.
 
 For the private cache of 157 planner input pairs, use the
 [lossless index](evidence/rocq-plan-inputs-v1/README.md) before

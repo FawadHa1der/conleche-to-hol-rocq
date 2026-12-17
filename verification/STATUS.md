@@ -10,9 +10,11 @@ worker still requires initial table and read facts. The [HOL Light
 component review](cloud/evidence/hol-rows-568-715-v3/README.md)
 covers 1,052 of 1,758 mathematical sources. The contiguous prefix
 ends at row 602. Rows 603, 604, 606 and 612 await row 1128.
-The [paired x64 selection](cloud/evidence/x64-rom-pair-report-v8/README.md)
-compiled all 1,702 modules with two closed assumption reports.
-It still awaits recursive checking. Follow the [continuation
+The [x64 return selection](cloud/evidence/x64-rom-check-return-v6/README.md)
+compiled all 1,787 modules. Four closed reports cover 593 distinct names.
+The check_a return theorem requires reader inputs, setup and the
+reserved-return trace. These additions await recursive checking.
+Follow the [continuation
 guide](cloud/CONTINUE.md) for newer checks and the exact remaining
 conditions. These overlapping checks leave both end-to-end ports open.
 

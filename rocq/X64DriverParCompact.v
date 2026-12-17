@@ -35,7 +35,7 @@ Lemma after_compact_ready b G input pins u m s final vs t :
   CompactSuccess b G m u s final vs t ->
   ReturnReady b G input pins final t.
 Proof.
-  intros [_ [PC Arg] Source] [_ [Value [_ [RAX [Frame At]]]]].
+  intros [_ [PC Arg] Source] [_ [Value [_ [ResultEq [Frame At]]]]].
   constructor.
   - exact At.
   - split.
@@ -44,7 +44,7 @@ Proof.
     + exact (sl_word _ _ Frame 0 _ ltac:(lia)
         (spill_keeps (machine u) 0 _ ltac:(lia) ltac:(lia) Arg)).
   - change (compactCall (regs (machine u) RAX) (W 0) m = AguaL.Ok (vs,t)) in Value.
-    intros initial Zero. rewrite (Source initial Zero), Value, RAX. reflexivity.
+    intros initial Zero. rewrite (Source initial Zero), Value, ResultEq. reflexivity.
 Qed.
 
 Definition CompactHalt b G input pins u m s final :=

@@ -38,14 +38,14 @@ Lemma after_fold_ready b G input pins u m s final vs t :
   FoldSuccess b G m u s final vs t ->
   CompactReady b G input pins final t.
 Proof.
-  intros [_ [PC Arg] _ _ Source] [_ [Value [_ [RAX [Frame At]]]]].
+  intros [_ [PC Arg] _ _ Source] [_ [Value [_ [ResultEq [Frame At]]]]].
   constructor.
   - exact At.
   - split.
     + exact (sl_word _ _ Frame 7 _ ltac:(lia) PC).
     + exact (sl_word _ _ Frame 0 _ ltac:(lia) Arg).
   - change (foldCall (regs (machine u) RAX) m = AguaL.Ok (vs,t)) in Value.
-    intros initial Zero. rewrite (Source initial Zero), Value, RAX. reflexivity.
+    intros initial Zero. rewrite (Source initial Zero), Value, ResultEq. reflexivity.
 Qed.
 
 Definition FoldHalt b G input pins u m s final :=
