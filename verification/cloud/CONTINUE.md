@@ -766,7 +766,14 @@ requires a fully reviewed predecessor before execution.
 The [scheduled replay](evidence/hol-rows-568-715-v3/README.md) passed
 reconstruction and independent review, adding 144 sources and 447
 closed exports. The [scheduled decoder](evidence/hol-rows-716-1001-v2/README.md)
-must preserve pending rows 603, 604, 606 and 612. The [history
+initialized all 286 modules, then stopped at the first three-coordinate
+class predecessor theorem. Restore the [archived request, receipt and
+runtime log copies](evidence/hol-decoder-storage-v1/README.md) before
+historical inspection of this failed build. The [retry](evidence/hol-rows-716-1001-v3/README.md)
+requires a reversible bijection of the generated types, the full
+776 export checks, all 98 declarations and the same deferred rows
+603, 604, 606 and 612. Keep the 1,052 accepted sources and 943-source
+contiguous prefix until reconstruction and independent review. The [history
 replay](evidence/hol-rows-1002-1128-v1/README.md) must include them
 immediately after 1128. Track contiguous and total coverage separately.
 

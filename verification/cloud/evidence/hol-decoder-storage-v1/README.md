@@ -32,3 +32,9 @@ For retirement of the verified duplicates, use `retire` in place of
 validates the retained files. Inodes and change times may differ.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+Commit `da810f4ed` published the recovery manifest before retirement.
+The [dry check](dry-retire.json) and [applied change](retired.json)
+agreed on 567 copies. [Verification](post-verify.json) found no
+remaining duplicates. The [restore preview](post-restore.json)
+recovered the original inventory and byte count without writing.
