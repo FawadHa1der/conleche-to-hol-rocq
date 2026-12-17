@@ -17,3 +17,11 @@ Keep the same batch argument on every operation. No live change was
 made by the tests.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Live inventory
+
+The [worker plan](plan.json) has SHA-256
+`35875e06e3790f9ce3b64c205b917832fa7d1c1d8d9cd5e471d217a8597ecaab`.
+The three pinned stores hold 4,064 distinct objects plus 7,893
+duplicate compressed copies totaling 334,409,463 bytes. The check
+requires equal compressed bytes and verifies every expanded digest.
