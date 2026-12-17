@@ -233,9 +233,12 @@ installation, compaction and both normal exits. All 1,787 compiler
 results and four reports for 593 distinct names passed. The [mapped
 comparison](evidence/x64-rom-check-agreement-v2/README.md) adds the
 reserved return and setup derivations, fuel comparison and classified
-exits. Use agreement v2 as x64 compiler origin. Keep all 21 roots and
-five closed reports for 625 names. The separate streams still need trace
-alignment. The [worker selection](evidence/agua-worker-rules-audit-v1/README.md)
+exits. The [numeric guard](evidence/x64-rom-guard-prefix-v1/README.md)
+extends it to 1,809 modules, 23 targets and six closed reports for 663
+names. Use this x64 compiler origin. The 24 steps from ca_start reach
+storesStart with the same remaining choice stream. Keep the early
+return case for callers inside the code. Align the 10,901 descriptor
+steps and three-instruction tail next. The [worker selection](evidence/agua-worker-rules-audit-v1/README.md)
 combines the pending reports for 618 names. Verify all report sources
 and closed logs before the integrated audit. The latest recursive result still covers
 112 targets and 7,186 libraries.
