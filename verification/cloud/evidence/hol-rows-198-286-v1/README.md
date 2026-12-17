@@ -21,3 +21,14 @@ credit.
 ```
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Runtime admission
+
+The [live preview](preview.json) verified the three reviewed
+predecessors. After 80 compile commands, link and ocamlobjinfo, the
+[driver prefix](driver-prefix.gz) reached the [runtime request](request.gz)
+with 4,053 inputs and [admission](admission.gz) under the existing
+limits. The [record](inspect-start.log) identifies the attempt.
+The runtime command uses /usr/bin/env -i with the pinned ocamlrun.
+Check this exact process and its full evidence before any new attempt.
+There is no proof credit from compiler success or runtime admission.
