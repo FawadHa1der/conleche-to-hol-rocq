@@ -46,6 +46,29 @@ Proof.
   rewrite (@char_index d ch i Index). reflexivity.
 Qed.
 
+Local Lemma loop_jump b d n Q :
+  BlockImage scanBlock b (dmem d) ->
+  resume n Q (State d (if test CB (status d)
+                       then romNameOffset b 412 else romNameOffset b 443)) ->
+  resume (Datatypes.S n) Q (State d (romNameOffset b 441)).
+Proof.
+  intros Image Next. eapply (block_step d (op_441 b) Image).
+  cbn [interp]. destruct (test CB (status d)); exact Next.
+Qed.
+
+Local Lemma char_tail b d n Q :
+  BlockImage scanBlock b (dmem d) -> NameSlot d 12 (W 12) ->
+  let t := cmpAcc (addAcc d (W 1)) (W 12) in
+  resume n Q (State t (if test CB (status t)
+                       then romNameOffset b 412 else romNameOffset b 443)) ->
+  resume (3+n) Q (State d (romNameOffset b 432)).
+Proof.
+  intros Image EndWord t Next.
+  eapply (sum_imm d (op_432 b) Image).
+  eapply (cmp_slot (addAcc d (W 1)) (W 12) (op_436 b) Image EndWord).
+  exact (loop_jump b t n Q Image Next).
+Qed.
+
 Lemma one_char b d ch n Q :
   BlockImage scanBlock b (dmem d) -> CharReads d ch -> NameSlot d 12 (W 12) ->
   resume n Q (State (charNext d ch) (afterChar b d ch)) ->
@@ -57,11 +80,7 @@ Proof.
   eapply (block_step (savedClass d ch) (op_426 b) Image).
   cbn [interp]. rewrite readReg64. cbn [readOp All].
   eapply (fall (classTest d ch) (op_430 b) Image eq_refl).
-  eapply (sum_imm (classTest d ch) (op_432 b) Image).
-  eapply (cmp_slot (addAcc (classTest d ch) (W 1)) (W 12) (op_436 b) Image EndWord).
-  eapply (block_step (charNext d ch) (op_441 b) Image).
-  cbn [interp]. unfold afterChar in Next.
-  destruct (test CB (status (charNext d ch))); exact Next.
+  exact (char_tail b (classTest d ch) n Q Image EndWord Next).
 Qed.
 
 Definition afterE d := charNext d (B 69).

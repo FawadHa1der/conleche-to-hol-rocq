@@ -20,8 +20,8 @@ Open Scope Z_scope.
 Open Scope list_scope.
 Unset Implicit Arguments.
 Module X64RomWordSteps.
-Local Lemma resume_finished (s : X64.state) : resume 0 (fun v => v = s) s.
-Proof. reflexivity. Qed.
+Local Lemma tag_done (Q : X64.state -> Prop) s : Q s -> resume 0 Q s.
+Proof. exact (fun H => H). Qed.
 Local Opaque resume X64.store load checkerTable nanonPushed AguaCheckerInlinedData0001.
 
 Definition WordOffStack b G :=
@@ -48,6 +48,22 @@ Local Lemma rax_slot d i v :
   NameSlot d i v -> NameSlot (setReg d RAX (W 2)) i v.
 Proof. exact (fun H => H). Qed.
 
+Local Definition tagFlags := subFlags (W 1) (W 1) (sub (W 1) (W 1)).
+
+Local Lemma tag_steps b (Q : X64.state -> Prop) z :
+  WordImage b (dmem z) -> NameSlot z 1 (W 1) ->
+  Q (State (setFlags z tagFlags) (romNameOffset b 279)) ->
+  resume 2 Q (State z (romNameOffset b 267)).
+Proof.
+  intros Z Tag Next.
+  refine (word_step b 1%nat Q z _ _ _ _ (op_267 b) Z _).
+  cbn [interp readRM]. apply readMem_wp. exists (U (W 1)).
+  split; [rewrite name_sp8; exact Tag|]. rewrite W_U. cbn [readOp All].
+  refine (word_step b 0%nat Q (setFlags z tagFlags) _ _ _ _ (op_273 b) Z _).
+  cbn [interp]. change (test CNE (status (setFlags z tagFlags))) with false.
+  cbn [All]. apply tag_done. exact Next.
+Qed.
+
 Lemma spill_steps b d :
   WordImage b (dmem d) -> regs d RAX = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 56) = Some old) ->
@@ -68,12 +84,7 @@ Proof.
   refine (word_step b 2%nat (fun s => s = wordState b d) (reloaded d) _ _ _ _ (op_262 b) X _).
   cbn [interp readOp]. rewrite readReg64. cbn [writeRM]. rewrite word_sp32.
   apply writeMem_wp. split; [exact (proj1 (owned32 x) Own32)|].
-  refine (word_step b 1%nat (fun s => s = wordState b d) z _ _ _ _ (op_267 b) Z _).
-  cbn [interp readRM]. apply readMem_wp. exists (U (W 1)).
-  split; [rewrite name_sp8; exact Tag|]. rewrite W_U. cbn [readOp All].
-  refine (word_step b 0%nat (fun s => s = wordState b d) (testedTag d) _ _ _ _ (op_273 b) Z _).
-  cbn [interp]. change (test CNE (status (testedTag d))) with false.
-  cbn [All]. exact (resume_finished (wordState b d)).
+  exact (tag_steps b (fun s => s = wordState b d) z Z Tag eq_refl).
 Qed.
 
 Lemma saved_slot d i v :
