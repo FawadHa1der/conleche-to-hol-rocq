@@ -239,6 +239,13 @@ plus its new report. Verify all report sources and closed logs before
 the integrated audit. The latest recursive result still covers
 112 targets and 7,186 libraries.
 
+This instance now uses a [sparse checkout](evidence/historical-checkout-v1/README.md)
+for 115 historical Rocq logs and 25 archived native failure parts.
+The working tree and Git hashes matched for every file. Use the linked
+restore instructions before an affected historical review, native
+archive extraction or full checkout audit. The local setting does
+not change a fresh clone.
+
 For the private cache of 157 planner input pairs, use the
 [lossless index](evidence/rocq-plan-inputs-v1/README.md) before
 reading any of those raw cache paths. The build-local plans remain

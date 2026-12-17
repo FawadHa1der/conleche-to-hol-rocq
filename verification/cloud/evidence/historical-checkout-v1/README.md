@@ -57,3 +57,12 @@ python3 -B "$d/verify.py" --sparse
 
 The complete per-file SHA-256 map must be identical before and after.
 This operation provides no proof credit. `full_port_complete=false`.
+
+## Measured result on this instance
+
+The full [preflight](before.json) and [Git object review](after.json)
+matched all 140 files. [Available disk](after-space.log) increased by
+4,838,932,480 bytes to 13,476,057,088 bytes. The working tree uses
+the exact 141-line non-cone rule file. Git holds all bytes on this
+instance and in the pushed history. Use the restore procedure above
+before running affected historical checks or a full checkout audit.
