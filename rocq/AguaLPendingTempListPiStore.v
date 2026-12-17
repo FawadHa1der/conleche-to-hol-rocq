@@ -104,5 +104,3 @@ Proof.
     exact (single _ _ _ _ _ (constructor_schema_wf CParam) H).
 Qed.
 End AguaLPendingTempListPiStore.
-Print Assumptions AguaLPendingTempListPiStore.stores
-  AguaLPendingTempListPiStore.cleared.

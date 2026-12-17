@@ -95,5 +95,3 @@ Proof.
     intros i _ Bad. discriminate Bad.
 Qed.
 End AguaLPendingTempListAfterFrontierInsert.
-Print Assumptions AguaLPendingTempListAfterFrontierInsert.unchanged
-  AguaLPendingTempListAfterFrontierInsert.special.

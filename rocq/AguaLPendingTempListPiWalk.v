@@ -181,4 +181,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiWalk.
-Print Assumptions AguaLPendingTempListPiWalk.narrow.

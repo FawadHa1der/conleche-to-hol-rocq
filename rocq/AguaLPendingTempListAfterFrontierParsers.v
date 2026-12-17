@@ -76,5 +76,3 @@ Proof.
   intros n v H _. exact (escaped_one _ _ _ _ _ Good Other H).
 Qed.
 End AguaLPendingTempListAfterFrontierParsers.
-Print Assumptions AguaLPendingTempListAfterFrontierParsers.decimal
-  AguaLPendingTempListAfterFrontierParsers.escaped.

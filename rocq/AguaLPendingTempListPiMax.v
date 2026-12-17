@@ -154,4 +154,3 @@ Proof.
   subst r vs. exact Fit.
 Qed.
 End AguaLPendingTempListPiMax.
-Print Assumptions AguaLPendingTempListPiMax.low.

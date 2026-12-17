@@ -103,5 +103,3 @@ Proof.
   - exact (sound k _ (code _ _ Parser Lookup) _ _ _ Body).
 Qed.
 End AguaLPendingTempListAfterPublishParse.
-Print Assumptions AguaLPendingTempListAfterPublishParse.code
-  AguaLPendingTempListAfterPublishParse.sound AguaLPendingTempListAfterPublishParse.parse.

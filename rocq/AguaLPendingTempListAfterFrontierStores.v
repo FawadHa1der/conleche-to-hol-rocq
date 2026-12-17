@@ -103,6 +103,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Writes Fresh)).
 Qed.
 End AguaLPendingTempListAfterFrontierStores.
-Print Assumptions AguaLPendingTempListAfterFrontierStores.stores
-  AguaLPendingTempListAfterFrontierStores.persistent
-  AguaLPendingTempListAfterFrontierStores.both.

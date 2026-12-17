@@ -108,5 +108,3 @@ Proof.
   pose proof (observed_length_le (tierA 0 (poolTier (poolTop (heap s)))) (heap s)). lia.
 Qed.
 End AguaLPendingTempListAfterFrontierOffsets.
-Print Assumptions AguaLPendingTempListAfterFrontierOffsets.at_count
-  AguaLPendingTempListAfterFrontierOffsets.pass_count AguaLPendingTempListAfterFrontierOffsets.start.

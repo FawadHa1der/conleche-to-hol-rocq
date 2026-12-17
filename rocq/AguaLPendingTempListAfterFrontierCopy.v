@@ -120,5 +120,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterFrontierCopy.
-Print Assumptions AguaLPendingTempListAfterFrontierCopy.continued
-  AguaLPendingTempListAfterFrontierCopy.separate AguaLPendingTempListAfterFrontierCopy.reached.

@@ -151,5 +151,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterFrontierReach.
-Print Assumptions AguaLPendingTempListAfterFrontierReach.reached
-  AguaLPendingTempListAfterFrontierReach.position.

@@ -68,5 +68,3 @@ Proof.
   injection Tail as Flag End. subst r vs. exact Small.
 Qed.
 End AguaLPendingTempListPiWrapper.
-Print Assumptions AguaLPendingTempListPiWrapper.found
-  AguaLPendingTempListPiWrapper.low.

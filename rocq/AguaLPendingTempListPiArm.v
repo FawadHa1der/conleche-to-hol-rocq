@@ -101,4 +101,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiArm.
-Print Assumptions AguaLPendingTempListPiArm.result.

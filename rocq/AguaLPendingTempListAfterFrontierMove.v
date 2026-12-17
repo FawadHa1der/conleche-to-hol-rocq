@@ -106,5 +106,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterFrontierMove.
-Print Assumptions AguaLPendingTempListAfterFrontierMove.plain
-  AguaLPendingTempListAfterFrontierMove.commit AguaLPendingTempListAfterFrontierMove.specialized.

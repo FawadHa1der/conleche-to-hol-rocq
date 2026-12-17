@@ -105,5 +105,3 @@ Proof.
     as [_ [Final Ctl]]. rewrite Final. exact (reset_memory _ _ Cap Pt Ctl).
 Qed.
 End AguaLPendingTempListAfterFrontierReset.
-Print Assumptions AguaLPendingTempListAfterFrontierReset.reached
-  AguaLPendingTempListAfterFrontierReset.reset.

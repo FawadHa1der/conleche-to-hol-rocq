@@ -97,5 +97,3 @@ Proof.
   - apply andb_true_iff in Good as [A Keep]. right. exists j. exact (conj A (conj Keep Start)).
 Qed.
 End AguaLPendingTempListAfterFrontierCode.
-Print Assumptions AguaLPendingTempListAfterFrontierCode.keeps
-  AguaLPendingTempListAfterFrontierCode.scoped.

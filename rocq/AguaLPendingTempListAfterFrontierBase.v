@@ -103,5 +103,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterFrontierBase.
-Print Assumptions AguaLPendingTempListAfterFrontierBase.entry
-  AguaLPendingTempListAfterFrontierBase.low.

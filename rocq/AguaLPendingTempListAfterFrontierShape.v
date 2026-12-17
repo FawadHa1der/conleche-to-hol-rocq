@@ -81,5 +81,3 @@ Lemma open_site owner : isolated owner = false ->
   AguaLPendingSliceCapacity.isolated owner = false.
 Proof. unfold isolated. intro Main. exact (proj2 (proj1 (orb_false_iff _ _) Main)). Qed.
 End AguaLPendingTempListAfterFrontierShape.
-Print Assumptions AguaLPendingTempListAfterFrontierShape.ordinary_site
-  AguaLPendingTempListAfterFrontierShape.parent.

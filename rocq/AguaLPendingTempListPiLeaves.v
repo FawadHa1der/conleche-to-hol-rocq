@@ -61,4 +61,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiLeaves.
-Print Assumptions AguaLPendingTempListPiLeaves.remaining.

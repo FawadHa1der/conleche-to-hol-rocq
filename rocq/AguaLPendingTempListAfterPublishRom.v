@@ -104,5 +104,3 @@ Theorem cursor k outputs args s o n :
 Proof. intro Path. exact (reached _ _ _ _ Path eq_refl eq_refl o n). Qed.
 End Root.
 End AguaLPendingTempListAfterPublishRom.
-Print Assumptions AguaLPendingTempListAfterPublishRom.restore
-  AguaLPendingTempListAfterPublishRom.cursor.

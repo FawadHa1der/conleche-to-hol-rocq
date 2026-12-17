@@ -111,5 +111,3 @@ Proof.
     exact (conj Top (conj eq_refl (conj eq_refl (conj eq_refl Space)))).
 Qed.
 End AguaLPendingTempListAfterFrontierUtf8.
-Print Assumptions AguaLPendingTempListAfterFrontierUtf8.byte_position
-  AguaLPendingTempListAfterFrontierUtf8.emitter.

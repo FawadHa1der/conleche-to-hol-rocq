@@ -103,5 +103,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiResult.
-Print Assumptions AguaLPendingTempListPiResult.memo
-  AguaLPendingTempListPiResult.promoted.

@@ -128,5 +128,3 @@ Proof.
 Qed.
 End Loaded.
 End AguaLPendingTempListPiArgs.
-Print Assumptions AguaLPendingTempListPiArgs.checked
-  AguaLPendingTempListPiArgs.path.

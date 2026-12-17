@@ -96,5 +96,3 @@ Proof.
     injection Test as Check. exact (one _ _ (conj Start (proj1 (Z.ltb_lt _ _) Check))).
 Qed.
 End AguaLPendingTempListAfterFrontierMad.
-Print Assumptions AguaLPendingTempListAfterFrontierMad.rom
-  AguaLPendingTempListAfterFrontierMad.mad.

@@ -75,5 +75,3 @@ Proof.
     Small Hand (persistent _ _ _ _ Hand Fresh)).
 Qed.
 End AguaLPendingTempListAfterPublished.
-Print Assumptions AguaLPendingTempListAfterPublished.stores
-  AguaLPendingTempListAfterPublished.persistent AguaLPendingTempListAfterPublished.both.

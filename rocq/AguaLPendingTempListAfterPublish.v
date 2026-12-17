@@ -117,6 +117,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterPublish.
-Print Assumptions AguaLPendingTempListAfterPublish.empty
-  AguaLPendingTempListAfterPublish.node AguaLPendingTempListAfterPublish.rom
-  AguaLPendingTempListAfterPublish.publications.

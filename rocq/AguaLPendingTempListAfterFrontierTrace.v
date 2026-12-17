@@ -124,5 +124,3 @@ Proof.
 Qed.
 End Actual.
 End AguaLPendingTempListAfterFrontierTrace.
-Print Assumptions AguaLPendingTempListAfterFrontierTrace.sound
-  AguaLPendingTempListAfterFrontierTrace.reached.

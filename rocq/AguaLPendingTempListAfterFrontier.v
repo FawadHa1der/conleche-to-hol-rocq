@@ -102,6 +102,3 @@ Proof.
   intro Old. split;[exact (Next Old)|]. rewrite End,Sum. pose proof (U_range n). lia.
 Qed.
 End AguaLPendingTempListAfterFrontier.
-Print Assumptions AguaLPendingTempListAfterFrontier.initial
-  AguaLPendingTempListAfterFrontier.preserve AguaLPendingTempListAfterFrontier.old_cell
-  AguaLPendingTempListAfterFrontier.push AguaLPendingTempListAfterFrontier.allocated.

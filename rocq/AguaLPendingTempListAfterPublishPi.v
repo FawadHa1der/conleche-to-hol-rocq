@@ -54,5 +54,3 @@ Proof.
   exact (reserved _ _ _ _ _ _ (AguaLPendingSliceWrites.small input pins _ _ _ _ At) Run).
 Qed.
 End AguaLPendingTempListAfterPublishPi.
-Print Assumptions AguaLPendingTempListAfterPublishPi.reserved
-  AguaLPendingTempListAfterPublishPi.cursor.

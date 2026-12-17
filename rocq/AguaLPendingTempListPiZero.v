@@ -84,4 +84,3 @@ Proof.
   subst r vs. exact Width.
 Qed.
 End AguaLPendingTempListPiZero.
-Print Assumptions AguaLPendingTempListPiZero.low.
