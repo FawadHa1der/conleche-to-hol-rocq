@@ -56,3 +56,26 @@ commands, link and object inventory check. The [request](request.gz)
 has 4,552 inputs. The [admission record](admission.gz) matches
 the [same runtime attempt](inspect-start.log). Inspect this attempt
 before considering any new launch.
+
+## Reviewed replay
+
+All 57 commands passed. The [runtime](inspect-run.log) took 972.62
+seconds with peak sampled RSS of 583,843,840 bytes. The [process
+check](verify-driver.log) matched the terminal tool return and real
+driver status. The saved prefix and runtime controls matched the
+completed attempt. The [full archive](build.tar.gz.sha256) includes
+the 505,052,039-byte raw runtime log and matched the live build.
+
+The [reconstruction](checked-replay.json) reproduced the audit and
+verified all 4,552 inputs. The [independent review](component-review.json)
+accepted 69 unchanged sources, 294 closed exports and 26 basic definitions.
+It checked both operation equations with their four- and three-variable
+maps, the renamed type in the recurrence laws and 72 abbreviation
+snapshots. The three axioms and 34 rewrites were preserved. Registered
+units increased from 734 to 805. Mathematical sources increased from
+627 to 696 of 1,758. There are 1,062 sources remaining in this sequence.
+
+The result SHA-256 is `6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366`.
+The review SHA-256 is `cb973a0d3f3cb663b1ddf4fcdffdea0becb2f824d494bb7f67846762b0633bba`.
+This is a component review. The next row is 356.
+`proof_acceptance=false` and `full_port_complete=false` remain in force.

@@ -557,9 +557,10 @@ passed through row 110. All 288 exports, 102 declaration equations,
 four new types and eight witnesses matched. The [row 166 review](evidence/hol-rows-111-166-v8/component-review.json)
 extended the mathematical prefix from 451 to 507. The [row 197 review](evidence/hol-rows-167-197-v1/README.md)
 extended it to 538. The [row 286 review](evidence/hol-rows-198-286-v1/README.md)
-covers **627 of 1,758** mathematical sources with 1,131 remaining.
-The next row is 287. Keep all four builds. The latest review digest is
-`f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418`.
+extended it to 627. The [row 355 review](evidence/hol-rows-287-355-v1/README.md)
+covers **696 of 1,758** mathematical sources with 1,062 remaining.
+The next row is 356. Keep all five reviewed builds. The current
+review digest is `cb973a0d3f3cb663b1ddf4fcdffdea0becb2f824d494bb7f67846762b0633bba`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
@@ -567,6 +568,7 @@ The next row is 287. Keep all four builds. The latest review digest is
 | hol-rows-111-166-v8 | `8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d` |
 | hol-rows-167-197-v1 | `cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42` |
 | hol-rows-198-286-v1 | `393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997` |
+| hol-rows-287-355-v1 | `6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -653,13 +655,12 @@ passed 321 closed exports, 29 definitions and the unchanged registry
 checks. Keep the four reviewed builds and the existing disk reserve.
 
 The [natural operation preview](evidence/hol-nat-ops-preview-v1/README.md)
-checks both polymorphic equations at row 287 in the source plan
-through 355. The projected registry depends on rows 198–286.
-Bind the reviewed live predecessor before executing any extension.
-The [separate runner](evidence/hol-nat-runner-v1/README.md) and
-[independent reviewer](evidence/hol-rows-287-355-v1/README.md)
-are now pinned to both the row 286 result and its component review.
-Run the live preview and recheck the disk reserve before launching.
+checks both polymorphic equations at row 287. The [live replay and
+independent review](evidence/hol-rows-287-355-v1/README.md) verified
+both maps, all 294 closed exports and 26 basic definitions. Retain
+the full records and all earlier initializers for the extension
+beginning at row 356. Check the source and observer requirements
+through row 567 before scheduling the next batch.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive

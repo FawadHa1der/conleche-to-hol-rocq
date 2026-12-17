@@ -7,8 +7,8 @@ passed 112 recursive targets and 7,186 libraries with four empty
 assumption categories. The mapped x64 path reaches the first
 intern_nstr call 240 numeric steps after the anonymous miss. The
 worker still requires initial table and read facts. The [HOL Light
-component review](cloud/evidence/hol-rows-198-286-v1/README.md)
-covers 627 of 1,758 mathematical sources. Follow the [continuation
+component review](cloud/evidence/hol-rows-287-355-v1/README.md)
+covers 696 of 1,758 mathematical sources. Follow the [continuation
 guide](cloud/CONTINUE.md) for newer checks and the exact remaining
 conditions. These overlapping checks leave both end-to-end ports open.
 
