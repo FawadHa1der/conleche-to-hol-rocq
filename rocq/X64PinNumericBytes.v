@@ -50,7 +50,14 @@ Local Lemma transferred b i width f name delta :
   pinTransfer b (pinOffset b i) width f name delta = Some (f name,width) ->
   (if eqb (add (offset (pinOffset b i) width) (W delta)) (pinLabels b name)
    then Some (f name,width) else None) = Some (f name,width).
-Proof. rewrite relative_address. exact (fun H => H). Qed.
+Proof.
+  unfold pinTransfer. intro H.
+  exact (@eq_ind_r word (W (U (pinOffset b i) + Z.of_nat width + delta))
+    (fun p => (if eqb p (pinLabels b name) then Some (f name,width) else None)
+       = Some (f name,width))
+    H (add (offset (pinOffset b i) width) (W delta))
+    (X64MatchedSegment.relative_address (pinOffset b i) width delta)).
+Qed.
 
 Local Lemma fixed_byte labels p next r a d :
   Fixed (EffectAt labels p next (MovZX8 r a) d).

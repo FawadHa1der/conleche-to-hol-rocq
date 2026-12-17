@@ -239,16 +239,16 @@ names. The [mapped stores](evidence/x64-rom-store-prefix-v4/README.md)
 extend this to 1,817 modules, 25 targets and 702 names in seven closed
 reports. At 10,928 steps the original stream reaches ca_enter.
 The [mode and dispatch proof](evidence/x64-rom-check-a-prefix-v2/README.md)
-adds 29 steps to ca_f_check_a. Use this origin with 1,822 modules, 27
-targets and eight closed reports for 743 names. Keep the earlier return
-case for a target inside the mapped text. Align the capacity check next.
+adds 29 steps to ca_f_check_a. Its 1,822 modules include 27 targets
+and eight closed reports for 743 names. Keep the earlier return
+case for a target inside the mapped text.
 
 The [worker report](evidence/agua-worker-rules-audit-v5/README.md)
 compiled all 6,345 modules. Its 618 queries cover 177 files, including
 the two conditional call effects under the rule-history premise.
 The log, receipt and independent query reconstruction matched.
-Use the [rule-history extension](evidence/agua-worker-rule-histories-v1/README.md)
-as worker compiler origin. It adds 44 names in one closed query, for
+The [rule-history extension](evidence/agua-worker-rule-histories-v1/README.md)
+adds 44 names in one closed query, for
 6,346 modules and 25 targets. Derive the required source histories,
 allocation bounds and preservation to handoff. Keep all earlier worker
 and x64 targets in the combined audit.
@@ -265,11 +265,20 @@ selects all 7,634 receipts for 167 targets. Before using the superseded
 worker rules v1–4 or store prefix v1–3 trees directly, restore their
 [duplicate working copies](evidence/agua-worker-copies-v6/README.md).
 
-The [next combined compiler plan](evidence/agua-worker-capacity-build-v1/README.md)
-selects the worker recursor and paired x64 capacity execution together.
-It preserves the two standalone traversals and all 55 targets. If it
-passes, extend the pending recursive plan to all 170 targets in one
-audit with separately pinned controls. The [Main plan](evidence/main-stop-contention-kernel-v1/README.md)
+The [combined compiler run](evidence/agua-worker-pins-build-v3/README.md)
+passed all 6,688 modules and 59 targets, preserving the earlier
+worker and x64 targets. Use this origin for subsequent additions.
+The 15 closed commands cover 1,605 names. The direct signed-address
+proof compiled in 2.106 seconds under the original policy after a
+300-second timeout. Use the same equality elimination on similar
+decoder proofs. Follow the same choice stream beyond presize_tables
+and keep the earlier-target case. Derive the nonempty table sources
+and preservation across other publishers.
+
+The current combined kernel projection has 174 targets and 7,649
+modules. Preserve the earlier plan and register a separately pinned
+profile with all of these targets before the recursive check.
+The [Main plan](evidence/main-stop-contention-kernel-v1/README.md)
 retains its separate profile and silent recursive request.
 Require the real reports and component reviews before updating coverage.
 

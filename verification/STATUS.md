@@ -11,15 +11,14 @@ component review](cloud/evidence/hol-rows-1002-1128-v3/README.md)
 covers 1,469 of 1,758 mathematical sources. The contiguous prefix
 now reaches row 1128 and includes rows 603, 604, 606 and 612.
 There are 289 mathematical sources left in the catalogue.
-The [mapped x64 proof](cloud/evidence/x64-rom-check-a-prefix-v2/README.md)
-compiled all 1,822 modules. Eight closed reports cover 743 distinct names.
-Under reader inputs, a high address bound and separated mapped checker
-text, the first 10,957 steps agree through ca_f_check_a on the same
-choice stream. The theorem classifies earlier returns. The [worker
-report](cloud/evidence/agua-worker-rules-audit-v5/README.md) closes
-618 queries across 177 files. The [history extension](cloud/evidence/agua-worker-rule-histories-v1/README.md)
-covers 44 more names and brings the selection to 6,346 compiles.
-Initial histories, table and graph facts, and source premises remain.
+The [combined compiler run](cloud/evidence/agua-worker-pins-build-v3/README.md)
+passed all 6,688 modules. Its 15 closed reports cover 859 x64 and
+746 worker names. Under reader inputs, the high address bound and
+separated mapped checker text, the same choice stream reaches
+presize_tables after 375,322 steps for matching pins unless an
+earlier target intervenes. The worker proofs cover record allocation
+and bank insertion. Nonempty table sources, other publishers and
+preservation to handoff remain open.
 The [shutdown criterion](cloud/evidence/main-stop-contention-v1/README.md)
 characterizes reachability within the suffix model. Its five queries
 closed across 1,747 compiles. All these additions await recursive checking.
