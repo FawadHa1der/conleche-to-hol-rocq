@@ -19,11 +19,6 @@ Open Scope string_scope.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLPendingTempSliceOrdered.
-Module H := AguaLPendingTempMemoOrdered.
-Module D := AguaLPendingParamFlow.
-Module M := AguaLPendingMemoSortRows.
-Module C := AguaLPendingLocalCalls.
-Module A := AguaLPendingTempSliceCalls.
 
 Theorem both m count last j pc v g k s t f base graph :
   Ready m -> Visit m count last j pc v g k s t ->
@@ -31,17 +26,17 @@ Theorem both m count last j pc v g k s t f base graph :
   Observed graph (iwResetMemory (heap s)) -> Tables (iwResetMemory (heap s)) ->
   Sorts (iwResetMemory (heap s)) ->
   AguaLPendingNameHeaders.Headers (iwResetMemory (heap s)) ->
-  D.Table (iwResetMemory (heap s)) -> M.Table (iwResetMemory (heap s)) ->
-  A.Reads "infer" (inner f) [W 0;v;W 0;type_word (vg pc)] (iwResetMemory (heap s)) ->
-  A.Reads "whnf" (depth f) [W 0;v;W 0;head_word (types f)] (inferred f) ->
-  C.Effects "infer" (inner f) [W 0;v;W 0;type_word (vg pc)] (iwResetMemory (heap s)) base /\
-  C.Effects "whnf" (depth f) [W 0;v;W 0;head_word (types f)] (inferred f) base.
+  AguaLPendingParamFlow.Table (iwResetMemory (heap s)) -> AguaLPendingMemoSortRows.Table (iwResetMemory (heap s)) ->
+  AguaLPendingTempSliceCalls.Reads "infer" (inner f) [W 0;v;W 0;type_word (vg pc)] (iwResetMemory (heap s)) ->
+  AguaLPendingTempSliceCalls.Reads "whnf" (depth f) [W 0;v;W 0;head_word (types f)] (inferred f) ->
+  AguaLPendingLocalCalls.Effects "infer" (inner f) [W 0;v;W 0;type_word (vg pc)] (iwResetMemory (heap s)) base /\
+  AguaLPendingLocalCalls.Effects "whnf" (depth f) [W 0;v;W 0;head_word (types f)] (inferred f) base.
 Proof.
   intros Start Event Flow Seen Good Rows Headers Table Cache Infer Whnf.
-  exact (H.both m count last j pc v g k s t f base graph
+  exact (AguaLPendingTempMemoOrdered.both m count last j pc v g k s t f base graph
     Start Event Flow Seen Good Rows Headers Table Cache
-    (A.reads "infer" _ _ _ ltac:(split;discriminate) Infer)
-    (A.reads "whnf" _ _ _ ltac:(split;discriminate) Whnf)).
+    (AguaLPendingTempSliceCalls.reads "infer" _ _ _ ltac:(split;discriminate) Infer)
+    (AguaLPendingTempSliceCalls.reads "whnf" _ _ _ ltac:(split;discriminate) Whnf)).
 Qed.
 End AguaLPendingTempSliceOrdered.
 Print Assumptions AguaLPendingTempSliceOrdered.both.
