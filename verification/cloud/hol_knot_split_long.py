@@ -70,19 +70,55 @@ def controls(inputs):
     ext.bind(inputs, {Path(__file__).resolve():sha(__file__)})
 
 
+IRUN_PAIR = (irun.AUDITOR,irun.TERMINAL)
+
+
+def check_prior(prior):
+    """The 715 observer and terminal end the first 1165 registry entries."""
+    require(len(prior) == len(set(prior)) == 1586 and tuple(prior[1163:1165]) == IRUN_PAIR
+            and prior[1162] == 'Source_recursor_value' and prior[1165] == 'Source_union_rec',
+            'wrong inherited IRUN registry positions')
+
+
 def selection(prior, inputs, last=LAST):
     require(type(last) is int and last == LAST, 'wrong split endpoint')
     controls(inputs)
-    return split.extension(prior,inputs)
+    # The shared renderer temporarily names its observer and terminal IRUN.
+    # Reserve those two identifiers only while building that template. The
+    # actual selector, compiler dependencies, load roster and audit use the
+    # complete unmodified registry, including the original IRUN controls.
+    if len(prior) == 1586:
+        check_prior(prior)
+    elif prior != preview_prior():
+        require(prior == preview_prior(with_controls=True),'unexpected source-only registry')
+    template = prior
+    if any(u in prior for u in IRUN_PAIR):
+        require(all(prior.count(u) == 1 for u in IRUN_PAIR),'missing or repeated IRUN control')
+        at = prior.index(irun.AUDITOR)
+        require(tuple(prior[at:at+2]) == IRUN_PAIR,'nonadjacent IRUN controls')
+        template = prior[:at]+prior[at+2:]
+    plan,files,units,opens = split.extension(template,inputs)
+    require(plan == irun.sources.select(FIRST,LAST,prior,inputs)
+            and not set(IRUN_PAIR).intersection(units),'changed full split selection')
+    split.registry(prior,plan,units)
+    return plan,files,units,opens
 
 
-def static_preview(last=LAST):
-    require(type(last) is int and last == LAST, 'wrong split endpoint')
+def preview_prior(with_controls=False):
+    """The independent source-only fixture omits historical observer units."""
     rows = previous.previous.catalogue()
     names = {r['unit'] for r in rows}
     needed = {u for row in rows[FIRST-1:LAST] for u in row['dependency_units']}
     prior = [rows[i-1]['unit'] for i in semantic.schedule(1,FIRST-1)] + sorted(needed-names)
-    prior += [knot.ARITH_UNIT, history.AUDITOR, history.TERMINAL]
+    if with_controls:
+        position = prior.index('Source_union_rec')
+        prior[position:position] = IRUN_PAIR
+    return prior + [knot.ARITH_UNIT, history.AUDITOR, history.TERMINAL]
+
+
+def static_preview(last=LAST):
+    require(type(last) is int and last == LAST, 'wrong split endpoint')
+    prior = preview_prior(with_controls=True)
     plan, files, units, opens = selection(prior,{},last)
     control = split.continuation(plan,units)
     return dict(first=FIRST, last=LAST, sources=len(plan['ordered_sources']), units=len(units),
@@ -175,6 +211,7 @@ def prepare(build, last, origins, review_sha256):
         build,origins,previous,1128,REV1128,previous.REV1001,hol_history_retry_exit,
         check_review,history,1453,1586)
     ext.bind(inputs,pins)
+    check_prior(linked+loaded)
     plan,extra,units,opens = selection(linked+loaded,inputs,last)
     require(not files.keys() & extra.keys(), 'duplicate staged file')
     files.update(extra)
@@ -186,6 +223,7 @@ def prepare(build, last, origins, review_sha256):
 def audit_run(log, prior_log, linked, loaded, units, prefix, plan):
     require(prior_log is not None and loaded[-2:] == [history.AUDITOR,history.TERMINAL],
             'missing history replay')
+    check_prior(linked+loaded)
     split.staged_bindings(log.parents[2],plan)
     with prior_log.open('rb') as before, log.open('rb') as after:
         require(prefix_digest(before) == prefix_digest(after) == prefix, 'changed HOL prefix')

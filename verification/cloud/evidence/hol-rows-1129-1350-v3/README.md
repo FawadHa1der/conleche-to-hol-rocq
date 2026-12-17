@@ -26,3 +26,21 @@ passes reconstruction and independent review. Set both real pins in the
 driver and reviewer before the [monitored launch](../../hol_split_long_exit.py).
 Require a new reconstruction and `review.py --version 3` on the actual
 registry. `proof_acceptance=false` and `full_port_complete=false`.
+
+## Regression with the complete inherited registry
+
+The static preview used to omit the two IRUN controls from row 715.
+The renderer temporarily used their names again and stopped with
+`duplicate segment unit` before producing the renamed split controls.
+The [regression](../../test_hol_knot_joined_registry.py) reproduces
+the exception from the pinned row 715 archive and extends that roster
+using both original source recipes. The revised driver requires both
+original control names at their exact positions. It reserves those
+names during temporary rendering only, checks the generated plan
+against the full selector and checks the complete registry again.
+
+The [three regression tests](../hol-rows-1351-1417-v1/registry-tests.log)
+include absent, duplicated and reordered names. The [driver](runner-tests-registry.log)
+and [independent](tests-registry.log) tests pass again. Both preview
+files are byte-identical to the earlier proposal. Keep all actual
+registry entries and historical controls for execution and review.

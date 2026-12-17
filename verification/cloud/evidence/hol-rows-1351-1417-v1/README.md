@@ -52,3 +52,17 @@ uses `commands`. The [per-stage check](compare.py) matches both
 standalone previews as well. No live replay has been credited here.
 
 `proof_acceptance=false` and `full_port_complete=false`.
+
+## Retaining both controls inherited from row 715
+
+The [full-registry regression](../../test_hol_knot_joined_registry.py)
+starts with the published row 715 result and projects each source
+selection through row 1417. It detected an IRUN name collision in the
+[split renderer](../hol-rows-1129-1350-v3/README.md). The [revised
+driver tests](runner-tests-registry.log), [review tests](tests-registry.log)
+and [three full-registry tests](registry-tests.log) pass with all
+1,887 proposed units accounted for. The driver and independent
+previews remain byte-identical to their earlier versions. The
+projection does not run the mathematical proofs.
+
+Reproduce the added regression with `PYTHONPATH=verification/cloud python3 -B -m unittest -v test_hol_knot_joined_registry`.

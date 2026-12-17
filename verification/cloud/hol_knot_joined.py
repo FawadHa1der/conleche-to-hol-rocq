@@ -31,7 +31,7 @@ ROOT = Path('/workspace/.proof-native/hol-rows-1351-1417-v1')
 PRIOR = ROOT.with_name('hol-rows-1129-1350-v3')
 HERE = Path(__file__).resolve().parent
 PREV = Path(previous.__file__).resolve().parent
-SPLIT_TEMPLATE = 'fdb663f3f87b396c1c1b675fe6814cbe97d5d5e3ae7093ae8e397f51f015a2ef'
+SPLIT_TEMPLATE = '2b242d51199716dc45f10d1022f2db2205046c3efda43afe49df9d3568e73335'
 CHECKERS = {
     **previous.CHECKERS,
     **target.CHECKERS,
