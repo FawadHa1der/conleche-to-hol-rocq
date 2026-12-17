@@ -5,11 +5,11 @@
 From Stdlib Require Import Lists.List Strings.String Arith.PeanoNat ZArith.ZArith
   micromega.Lia.
 From ConLeche Require Import X64Words X64 X64Memory X64MemoryFrames
-  X64DeclineBytes X64SetupStoreBytes X64SetupTailBytes X64DecodeChecker
+  X64DeclineBytes X64SetupStoreBytes X64SetupTailBytes X64DecodeRM X64DecodeChecker
   X64DecodeCheckerPrefix X64SizedImage X64NumericDecode X64NumericExecution
   X64ExecutionBound X64AlignedPrefix X64GuardNumericBytes.
 Import ListNotations X64Words X64 X64Memory X64MemoryFrames
-  X64DeclineBytes X64SetupStoreBytes X64SetupTailBytes X64DecodeChecker
+  X64DeclineBytes X64SetupStoreBytes X64SetupTailBytes X64DecodeRM X64DecodeChecker
   X64DecodeCheckerPrefix X64SizedImage X64NumericDecode X64NumericExecution
   X64ExecutionBound X64AlignedPrefix X64GuardNumericBytes.
 Open Scope Z_scope.
@@ -122,23 +122,106 @@ Qed.
 Lemma literal_word lit : W (decodedLiteral lit) = W (literalZ lit).
 Proof. destruct lit; [apply wide_word|reflexivity]. Qed.
 
+(** Relate the decoders at the list level. Avoid reducing comparisons
+    on a nested Z expression containing eight symbolic UB projections. *)
+Local Lemma unsigned_payload xs :
+  unsignedLE (List.length xs) xs = Some (X64DeclineBytes.littleEndian (map UB xs)).
+Proof.
+  induction xs as [|a xs IH]; [reflexivity|].
+  cbn [List.length unsignedLE X64DeclineBytes.littleEndian map].
+  rewrite IH. reflexivity.
+Qed.
+
+Local Lemma signed_payload64 xs : List.length xs = 8%nat ->
+  signedLE 8 xs = Some (signed64 (X64DeclineBytes.littleEndian (map UB xs))).
+Proof.
+  intro N. pose proof (unsigned_payload xs) as Read. rewrite N in Read.
+  change (option_map signed64 (unsignedLE 8 xs) =
+    Some (signed64 (X64DeclineBytes.littleEndian (map UB xs)))).
+  rewrite Read. reflexivity.
+Qed.
+
+Local Lemma signed_payload32 xs : List.length xs = 4%nat ->
+  signedLE 4 xs = Some (signExtend32 (X64DeclineBytes.littleEndian (map UB xs))).
+Proof.
+  intro N. pose proof (unsigned_payload xs) as Read. rewrite N in Read.
+  change (option_map signExtend32 (unsignedLE 4 xs) =
+    Some (signExtend32 (X64DeclineBytes.littleEndian (map UB xs)))).
+  rewrite Read. reflexivity.
+Qed.
+
+Local Lemma signed_payload8 a : signedLE 1 [a] = Some (signExtend8 (UB a)).
+Proof.
+  change (Some (signExtend8 (UB a + 256 * 0)) = Some (signExtend8 (UB a))).
+  now rewrite Z.mul_0_r, Z.add_0_r.
+Qed.
+
+Local Opaque signedLE signed64 signExtend32 signExtend8 X64DeclineBytes.littleEndian.
+
+Local Lemma load_wide p xs z : signedLE 8 xs = Some z ->
+  decodeAt noLabels (targetName (loadOp z)) p (B 72 :: B 184 :: xs) =
+    Some (loadOp z,10%nat).
+Proof.
+  intro Read.
+  change (widen 2 (match signedLE 8 xs with
+    | Some v => Some (loadOp v,8%nat) | None => None end) = Some (loadOp z,10%nat)).
+  rewrite Read. reflexivity.
+Qed.
+
+Local Lemma load_narrow p xs z : signedLE 4 xs = Some z ->
+  decodeAt noLabels (targetName (loadOp z)) p (B 72 :: B 199 :: B 192 :: xs) =
+    Some (loadOp z,7%nat).
+Proof.
+  intro Read.
+  change (widen 2 (match signedLE 4 xs with
+    | Some v => Some (loadOp v,5%nat) | None => None end) = Some (loadOp z,7%nat)).
+  rewrite Read. reflexivity.
+Qed.
+
 Lemma numeric_load p lit :
   decodeAt noLabels (targetName (loadOp (decodedLiteral lit))) p (literalBytes lit) =
     Some (loadOp (decodedLiteral lit),List.length (literalBytes lit)).
-Proof. destruct lit; reflexivity. Qed.
+Proof.
+  destruct lit as [a b c d e f g h|a b c d];
+    cbn [decodedLiteral literalZ literalBytes List.length].
+  - apply load_wide. apply signed_payload64. reflexivity.
+  - apply load_narrow. apply signed_payload32. reflexivity.
+Qed.
+
+Local Lemma write_by_rm p xs r z n :
+  decodeRM 73 xs = Some (r,Mem (Addr R8 None z),n) ->
+  decodeAt noLabels (targetName (writeOp r z)) p (B 73 :: B 137 :: xs) =
+    Some (writeOp r z,(2+n)%nat).
+Proof.
+  intro Dec.
+  change (widen 2 (decodeMove 73 137 xs) = Some (writeOp r z,(2+n)%nat)).
+  unfold decodeMove. rewrite Dec. reflexivity.
+Qed.
+
+Local Lemma write_rm8 src xs :
+  decodeRM 73 (B (64 + sourceBits src) :: xs) =
+    option_map (fun z => (sourceReg src,Mem (Addr R8 None z),2%nat)) (signedLE 1 xs).
+Proof. destruct src; reflexivity. Qed.
+
+Local Lemma write_rm32 src xs :
+  decodeRM 73 (B (128 + sourceBits src) :: xs) =
+    option_map (fun z => (sourceReg src,Mem (Addr R8 None z),5%nat)) (signedLE 4 xs).
+Proof. destruct src; reflexivity. Qed.
 
 Lemma numeric_write p src dx :
   let op := writeOp (sourceReg src) (dispZ dx) in
   decodeAt noLabels (targetName op) p (writeBytes src dx) =
     Some (op,List.length (writeBytes src dx)).
 Proof.
-  cbn zeta. destruct dx as [|a|a c d e].
-  - destruct src; reflexivity.
-  - replace (dispZ (Disp8 a)) with (signExtend8 (UB a + 256 * 0))
-      by (rewrite Z.mul_0_r, Z.add_0_r; reflexivity).
-    destruct src; reflexivity.
-  - destruct src; reflexivity.
+  cbn zeta. destruct dx as [|a|a c d e]; cbn [writeBytes dispZ List.length].
+  - apply write_by_rm with (n := 1%nat). destruct src; reflexivity.
+  - apply write_by_rm with (n := 2%nat).
+    rewrite write_rm8, signed_payload8. reflexivity.
+  - apply write_by_rm with (n := 5%nat).
+    rewrite write_rm32, (signed_payload32 [a;c;d;e] eq_refl). reflexivity.
 Qed.
+
+Local Transparent signedLE signed64 signExtend32 signExtend8 X64DeclineBytes.littleEndian.
 
 Lemma load_effect p next lit d :
   EffectAt noLabels p next (loadOp (decodedLiteral lit)) d =
