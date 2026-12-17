@@ -32,3 +32,26 @@ limits. The [record](inspect-start.log) identifies the attempt.
 The runtime command uses /usr/bin/env -i with the pinned ocamlrun.
 Check this exact process and its full evidence before any new attempt.
 There is no proof credit from compiler success or runtime admission.
+
+## Reviewed replay
+
+All 83 commands passed. The [verified process exit](verify-driver.log)
+agrees with the [terminal return](terminal-tool-return.json).
+The [runtime](inspect-run.log) took 827.81 seconds with peak sampled
+RSS of 517,517,312 bytes. The saved request, admission and driver
+prefix matched the completed run. The [full build](build.tar.gz.sha256)
+includes the 465,960,650-byte runtime log. It was compared against the
+original files.
+
+The [reconstruction](checked-replay.json) matched the audit and all
+4,053 inputs. The [independent review](component-review.json) accepted
+89 unchanged sources, 321 closed exports and 29 basic definitions.
+It checked 92 abbreviation snapshots and preserved the three axioms
+and 34 rewrites. Registered units increased from 643 to 734. The
+mathematical prefix increased from 538 to 627 of 1,758, leaving
+1,131 sources in this sequence. The next row is 287.
+
+The result SHA-256 is `393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997`.
+The review SHA-256 is `f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418`.
+This is a component review. `proof_acceptance=false` and
+`full_port_complete=false` remain in force.

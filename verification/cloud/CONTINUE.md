@@ -553,15 +553,17 @@ passed all 36 statements. The [ninth replay and review](evidence/hol-linux-knot-
 passed through row 110. All 288 exports, 102 declaration equations,
 four new types and eight witnesses matched. The [row 166 review](evidence/hol-rows-111-166-v8/component-review.json)
 extended the mathematical prefix from 451 to 507. The [row 197 review](evidence/hol-rows-167-197-v1/README.md)
-extends it to **538 of 1,758** with 1,220 sources remaining. The next
-row is 198. Keep all three builds. The latest review digest is
-`7c644ac3342e18ccfbce4bb5ef418ab5fb51cedafc31dfb98e8edba5ddb67452`.
+extended it to 538. The [row 286 review](evidence/hol-rows-198-286-v1/README.md)
+covers **627 of 1,758** mathematical sources with 1,131 remaining.
+The next row is 287. Keep all four builds. The latest review digest is
+`f8637596fc496b45974422ce1f9b0b02519484aee84f5c1fd14484c96c0ee418`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
 | hol-linux-knot-65-110-v9 | `a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9` |
 | hol-rows-111-166-v8 | `8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d` |
 | hol-rows-167-197-v1 | `cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42` |
+| hol-rows-198-286-v1 | `393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -643,10 +645,9 @@ replacing `--execute` with `--check`. Independent review is required
 before counting any additional sources.
 
 The [row 198–286 previews](evidence/hol-post-handoff-v1/README.md)
-agree on 89 unchanged sources and 83 commands. The [next execution
-procedure](evidence/hol-rows-198-286-v1/README.md) uses a distinct
-runner and waitpid monitor. These previews confer no replay credit.
-Keep the three reviewed builds and the existing disk reserve.
+agree on 89 unchanged sources and 83 commands. The [reviewed replay](evidence/hol-rows-198-286-v1/README.md)
+passed 321 closed exports, 29 definitions and the unchanged registry
+checks. Keep the four reviewed builds and the existing disk reserve.
 
 The [natural operation preview](evidence/hol-nat-ops-preview-v1/README.md)
 checks both polymorphic equations at row 287 in the source plan
