@@ -178,6 +178,6 @@ Proof.
     (pin _ _ _ _ _ _ _ _ _ _ _ _ Small Hand Event)).
 Qed.
 End AguaLPendingTempListHandoff.
-Print Assumptions AguaLPendingTempListHandoff.visit.
-Print Assumptions AguaLPendingTempListHandoff.pin.
-Print Assumptions AguaLPendingTempListHandoff.both.
+Print Assumptions AguaLPendingTempListHandoff.visit
+  AguaLPendingTempListHandoff.pin
+  AguaLPendingTempListHandoff.both.

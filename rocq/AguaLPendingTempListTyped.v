@@ -60,6 +60,6 @@ Proof.
     rewrite Eq; exact (encoded_words_fit key).
 Qed.
 End AguaLPendingTempListTyped.
-Print Assumptions AguaLPendingTempListTyped.persistent.
-Print Assumptions AguaLPendingTempListTyped.columns.
-Print Assumptions AguaLPendingTempListTyped.observed.
+Print Assumptions AguaLPendingTempListTyped.persistent
+  AguaLPendingTempListTyped.columns
+  AguaLPendingTempListTyped.observed.
