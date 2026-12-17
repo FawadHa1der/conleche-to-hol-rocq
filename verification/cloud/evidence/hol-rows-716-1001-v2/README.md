@@ -26,3 +26,12 @@ root for driver tests. Both driver and independent source previews
 for both scheduled segments reproduced their exact previous bytes.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Linux launch
+
+The [driver prefix](driver-prefix.gz) records 281 compilation commands,
+the link and the linked unit inventory. All 283 commands reported
+success. The [receipt chain](inspect-start.log) accounts for the 8,112
+inputs in the [runtime request](request.gz), including 3,009 files
+local to this build. The [admission](admission.gz) starts the separate
+kernel replay. These launch records alone give no proof credit.
