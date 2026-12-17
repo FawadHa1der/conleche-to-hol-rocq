@@ -180,6 +180,7 @@ and [Main](evidence/main-stop-acquired-copies-v1/README.md) requests,
 worker retries [1–3](evidence/agua-worker-copies-v1/README.md),
 [4–9](evidence/agua-worker-copies-v2/README.md) and
 [10–12 and focused reader retries](evidence/agua-worker-copies-v3/README.md),
+[worker and copy diagnostics](evidence/agua-worker-copies-v4/README.md),
 and the HOL [row 145](evidence/hol-log-storage-v2/README.md) and
 [row 153](evidence/hol-log-storage-v3/README.md) and
 [row 115 observer](evidence/hol-log-storage-v4/README.md) and

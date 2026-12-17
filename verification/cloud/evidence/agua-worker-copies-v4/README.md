@@ -16,3 +16,7 @@ python3 -B verification/cloud/rocq_startup_copies.py restore \
 ```
 
 This changes working storage only. `full_port_complete=false`.
+
+The [launch](compact-launch.json) and [exit](compact-poll-1.json)
+record successful retirement of the indexed copies after readback.
+[Space after compaction](space-after.log) was 9,714,733,056 bytes.
