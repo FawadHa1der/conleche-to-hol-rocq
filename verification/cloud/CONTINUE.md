@@ -237,17 +237,28 @@ exits. The [numeric guard](evidence/x64-rom-guard-prefix-v1/README.md)
 extends it to 1,809 modules, 23 targets and six closed reports for 663
 names. The [mapped stores](evidence/x64-rom-store-prefix-v4/README.md)
 extend this to 1,817 modules, 25 targets and 702 names in seven closed
-reports. Use the latter as the x64 compiler origin. At 10,928 steps
-the original stream reaches ca_enter. Keep the possible earlier
-terminal inside the mapped text. Align the prologue and mode check next.
+reports. At 10,928 steps the original stream reaches ca_enter.
+The [mode and dispatch proof](evidence/x64-rom-check-a-prefix-v2/README.md)
+adds 29 steps to ca_f_check_a. Use this origin with 1,822 modules, 27
+targets and eight closed reports for 743 names. Keep the earlier return
+case for a target inside the mapped text. Align the capacity check next.
 
 The [worker report](evidence/agua-worker-rules-audit-v5/README.md)
 compiled all 6,345 modules. Its 618 queries cover 177 files, including
 the two conditional call effects under the rule-history premise.
 The log, receipt and independent query reconstruction matched.
-The worker and x64 extensions await recursive checking. The latest
-recursive result still covers
-112 targets and 7,186 libraries.
+Use the [rule-history extension](evidence/agua-worker-rule-histories-v1/README.md)
+as worker compiler origin. It adds 44 names in one closed query, for
+6,346 modules and 25 targets. Derive the required source histories,
+allocation bounds and preservation to handoff. Keep all earlier worker
+and x64 targets in the combined audit.
+
+The [shutdown criterion](evidence/main-stop-contention-v1/README.md)
+compiled with five closed queries across 1,747 modules. Schedule its
+28-target recursive check with the Main profile. This concerns the
+suffix model. Runtime correspondence remains open. The worker, x64 and
+shutdown additions await recursive checking. The latest combined
+recursive result covers 112 targets and 7,186 libraries.
 
 This instance now uses a [sparse checkout](evidence/historical-checkout-v1/README.md)
 for 115 historical Rocq logs and 25 archived native failure parts.
