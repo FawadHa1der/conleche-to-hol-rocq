@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-eight further recursive checks passed. The closures overlap.
+Twenty-nine further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -41,6 +41,7 @@ Twenty-eight further recursive checks passed. The closures overlap.
 | [Mapped CLI, worker rows and installation cases](evidence/agua-rows-audit-v1/README.md) | 6,868 | Phase A cursor updates and the first failed worker visit. Full call and installation simulations remain open. |
 | [Ordered worker effects and x64 parent return](evidence/agua-effects-audit-v2/README.md) | 7,032 | 98 numeric ticks from the miss. Worker call, service and installation simulations remain conditional. |
 | [Worker parameters and x64 reader](evidence/agua-worker-reader-audit-v1/README.md) | 7,117 | 168 numeric ticks from the miss. Raw temporary reads, ABI and installation premises remain. |
+| [Worker slices and internal x64 calls](evidence/agua-worker-call-audit-v1/README.md) | 7,186 | 240 numeric ticks from the miss. Three read sites, entry conditions and all compiler exits remain. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -184,15 +185,16 @@ The [110-target selection](evidence/agua-worker-copy-selection-v1/README.md)
 was expanded before execution. The [slice integration](evidence/agua-worker-copy-loop-v7/README.md)
 reduces recursive reads to three entry sites. The [numeric call proof](evidence/x64-rom-copy-loop-v10/README.md)
 covers internal entries with register arguments, retaining all
-exit cases. Use the [112-target audit](evidence/agua-worker-call-audit-v1/README.md).
-Keep all five listed compiler origins live. The next reader step is
+exit cases. The [112-target audit](evidence/agua-worker-call-audit-v1/README.md)
+passed all 7,186 libraries and the compiler origin review. Keep the
+checked build and all five listed compiler origins live. The next reader step is
 to instantiate the numeric call for intern_nstr at the current state,
 including the exact loaded image, argument, heap, stack and fuel
 conditions. The compiler theorem still allows exhaustion.
 The [next worker and interner drafts](evidence/agua-worker-rule-nstr-selection-v1/README.md)
 are outside this request. Their joint source selection adds twelve
-modules. Check the original audit's result before using it as a
-compiler origin. The drafts have no compile or kernel credit.
+modules. Use the checked 7,186-module build as the compiler origin.
+The drafts have no compile or kernel credit.
 The [combined selection](evidence/agua-worker-nstr-return-v1/README.md)
 has been extended before execution. It includes the twelve drafts and eleven new
 sources on the replacement reads and the first string return. The PIE

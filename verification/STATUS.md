@@ -1,6 +1,18 @@
 # Port completion status
 
-## Current direction — 2026-12-16
+## Current direction — 2026-12-17
+
+The [latest Linux audit](cloud/evidence/agua-worker-call-audit-v1/README.md)
+passed 112 recursive targets and 7,186 libraries with four empty
+assumption categories. The mapped x64 path reaches the first
+intern_nstr call 240 numeric steps after the anonymous miss. The
+worker still requires initial table and read facts. The [HOL Light
+component review](cloud/evidence/hol-rows-167-197-v1/README.md)
+covers 538 of 1,758 mathematical sources. Follow the [continuation
+guide](cloud/CONTINUE.md) for newer checks and the exact remaining
+conditions. These overlapping checks leave both end-to-end ports open.
+
+## Earlier Linux results — 2026-12-16
 
 **The full port remains incomplete.** The independent Linux rebuild passed
 all 694 fresh compiles and recursive Rocq checking of the eight targets and

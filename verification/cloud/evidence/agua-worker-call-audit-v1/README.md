@@ -52,3 +52,31 @@ After a disconnect, check this attempt, the driver process, its Linux
 wait status and the final receipts before considering a new request.
 Each count in a progress snapshot records libraries started. Only a
 completed kernel run and review can advance the checked boundary.
+
+## Completed kernel check
+
+The [same Linux process](driver-exit.json) exited normally with
+status zero. The [terminal tool return](terminal-tool-return.json)
+agrees. The [closed review](inspect-finish.log) verified the five
+preflight commands, both coqdep reports and all 14,380 inputs. The
+[recursive kernel summary](kernel-summary.txt) has four empty
+assumption categories. All 7,186 ConLeche libraries were checked for
+the 112 targets. This includes 69 modules beyond the 7,117-library
+audit and all of its earlier entries.
+
+The [kernel receipt](kernel-receipt.json) covers 7,318.66 seconds and
+62,885 samples. Peak sampled group RSS was 12,712,427,520 bytes and
+the minimum headroom was 7,778,095,104 bytes. All ten [snapshots](inspect-prefixes.log)
+matched the original attempt. The [archive](build.tar.gz.sha256) was
+compared to the build, excluding object files. The [compiler review](check-origins.log)
+hashed 91,467 files and verified all 7,186 successes with no missing
+markers. Keep this build and its origins available.
+
+This check covers the 240-step mapped call from the anonymous miss
+and the general register-argument theorem. It excludes the newer
+interner specialization, allocation guard and worker list proofs.
+Machine exhaustion, the remaining reader and installation, worker
+correspondence and both end-to-end ports remain open.
+
+`recursive_kernel_checked=true`, `proof_acceptance=false`,
+`full_port_complete=false`.
