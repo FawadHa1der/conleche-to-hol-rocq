@@ -250,6 +250,10 @@ index](evidence/rocq-staged-sources-v2/README.md) covers staged
 sources from 27 earlier failed startup and branch trials. Restore
 those sources before recovering a whole object batch or rechecking
 a historical build. The second index freed another 1.25 GB.
+For the [32 later compact retries](evidence/rocq-staged-sources-v3/README.md),
+restore the selected staged sources before earlier object recovery or
+historical inspection. This includes the previous worker guard, Eq
+return and list runs used at launch by the retained diagnostics.
 For live inspection of superseded object caches, check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
 for the nine affected stores and the [worker cache restore step](evidence/rocq-cold-cache-v2/README.md)

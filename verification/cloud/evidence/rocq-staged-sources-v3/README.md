@@ -103,3 +103,11 @@ or successor restoration.
 [83 fixture and regression tests](tests.log) passed.
 The tests leave live files unchanged. Review the current inventory
 before applying any storage change.
+
+## Reviewed plan for generation 3
+
+Use `0fc85c61cf35f78fde539f25a1b611d2ffa939b75ce2ed15f3f7f32e1d27f024` for `p`.
+The [archive comparison](review.json) verified the [plan](plan.json)
+for 32 historical trials and 105,861 staged sources. Keep this
+digest for dry runs, application and recovery. The [initial disk
+record](space-before.log) precedes planning.
