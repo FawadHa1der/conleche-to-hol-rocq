@@ -135,66 +135,83 @@ Proof.
   rewrite call_stack, (@call_sp_unsigned G t Room). lia.
 Qed.
 
-Local Lemma call_names b G h t arg :
+(** Keep the state and return-word fact symbolic while building both
+    records. A rewrite on data transports a load without evaluating it. *)
+Local Lemma return_at s u ret : machine s = u ->
+  load 8 (dmem u) (regs u RSP) = Some (U ret) ->
+  load 8 (dmem (machine s)) (regs (machine s) RSP) = Some (U ret).
+Proof. intros At Word. rewrite At. exact Word. Qed.
+
+Local Lemma call_names b G h arg s :
   0 <= b -> 2633170 + b < wordModulus ->
-  MemRel G h (dmem (callState t (afterPair b))) ->
-  FrameBounds G (callState t (afterPair b)) 0 ->
-  LoadedImage (checkerImage b) (dmem (callState t (afterPair b))) ->
-  Distance G (callState t (afterPair b)) = 1073741704 ->
-  U (regs t R15) = Z.of_nat (tableAddress G) ->
-  regs t RDI = arg -> regs t R8 = W 16 -> regs t R9 = W 55 ->
-  RomNamesEntry b G h arg (W 16) (W 55) (afterPair b)
-    (State (callState t (afterPair b)) (romNamesPC b)).
+  pc s = romNamesPC b ->
+  MemRel G h (dmem (machine s)) -> FrameBounds G (machine s) 0 ->
+  LoadedImage (checkerImage b) (dmem (machine s)) ->
+  Distance G (machine s) = 1073741704 ->
+  U (regs (machine s) R15) = Z.of_nat (tableAddress G) ->
+  load 8 (dmem (machine s)) (regs (machine s) RSP) = Some (U (afterPair b)) ->
+  regs (machine s) RDI = arg -> regs (machine s) R8 = W 16 -> regs (machine s) R9 = W 55 ->
+  RomNamesEntry b G h arg (W 16) (W 55) (afterPair b) s.
 Proof.
-  intros Low High Mem Stack Loaded Dist Table Arg Count Base.
-  constructor; cbn [machine pc].
-  - reflexivity.
+  intros Low High PC Mem Stack Loaded Dist Table Ret Arg Count Base.
+  constructor.
+  - exact PC.
   - exact Mem.
   - exact Stack.
   - unfold Distance in Dist. lia.
-  - rewrite call_register by discriminate. exact Table.
-  - apply call_return_word.
-  - rewrite call_register by discriminate. exact Arg.
-  - rewrite call_register by discriminate. exact Count.
-  - rewrite call_register by discriminate. exact Base.
+  - exact Table.
+  - exact Ret.
+  - exact Arg.
+  - exact Count.
+  - exact Base.
   - exact (original_image b _ (vector_image b _ Low High Loaded)).
 Qed.
 
-Local Lemma second_from_registers b G h d t :
+Local Lemma second_from_registers b G h d t s :
   LayoutOk G -> LayoutApart (checkerImage b) G -> 0 <= b -> 2633170 + b < wordModulus ->
   FrameBounds G d 5 -> CallRoom G d -> Distance G d = 1073741712 ->
   U (regs d R15) = Z.of_nat (tableAddress G) -> 0 < U (regs d R14) ->
   MemRel G h (dmem (saved d)) -> LoadedImage (checkerImage b) (dmem (saved d)) ->
-  t = pairBurn d -> regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
+  s = pairEntered b d -> pc s = romNamesPC b -> machine s = callState t (afterPair b) ->
+  regs t RSP = regs d RSP -> dmem t = dmem (saved d) ->
   regs t R15 = regs d R15 ->
   regs t RDI = regs d RAX -> regs t R8 = W 16 -> regs t R9 = W 55 ->
   U (regs t R14) = U (regs d R14) - 1 ->
-  SecondEntry b G h d (State (callState t (afterPair b)) (romNamesPC b)).
+  SecondEntry b G h d s.
 Proof.
   intros Layout Apart Low High Bounds Room Space Table Pos Memory Image
-    StateEq SP Same Base Arg Count Index Burn.
+    StateEq PC Result SP Same Base Arg Count Index Burn.
   assert (StackT : FrameBounds G t 5).
   { unfold FrameBounds, frameTop. rewrite SP. exact Bounds. }
   assert (RoomT : CallRoom G t).
   { unfold CallRoom. rewrite SP. exact Room. }
   assert (SpaceT : Distance G t = 1073741712).
   { unfold Distance. rewrite SP. exact Space. }
-  assert (BaseT : U (regs t R15) = Z.of_nat (tableAddress G)).
-  { rewrite Base. exact Table. }
+  assert (Kept : forall r, r <> RSP -> regs (machine s) r = regs t r).
+  { intros r Other. rewrite Result. exact (@call_register t (afterPair b) r Other). }
   rewrite <- Same in Memory, Image.
   destruct (@physical_call_push G h t 5 (afterPair b) Layout Memory StackT RoomT)
     as [Mem Stack].
   pose proof (push_image b G t (afterPair b) StackT RoomT Apart Image) as Loaded.
   pose proof (call_distance G t (afterPair b) RoomT SpaceT) as Dist.
-  constructor; cbn [machine].
-  - rewrite StateEq. reflexivity.
+  pose proof (return_at s (callState t (afterPair b)) (afterPair b) Result
+    (@call_return_word t (afterPair b))) as Ret.
+  pose proof (pair_local d t (afterPair b) SP Same) as Slot.
+  pose proof (pair_above d t (afterPair b) SP Same) as Above.
+  rewrite <- Result in Mem, Stack, Loaded, Dist, Slot, Above.
+  constructor.
+  - exact StateEq.
   - exact Loaded.
-  - exact (call_names b G h t (regs d RAX) Low High Mem Stack Loaded Dist BaseT Arg Count Index).
+  - refine (call_names b G h (regs d RAX) s Low High PC Mem Stack Loaded Dist _ Ret _ _ _).
+    + rewrite (Kept R15 ltac:(discriminate)), Base. exact Table.
+    + rewrite (Kept RDI ltac:(discriminate)). exact Arg.
+    + rewrite (Kept R8 ltac:(discriminate)). exact Count.
+    + rewrite (Kept R9 ltac:(discriminate)). exact Index.
   - exact Dist.
   - exact Pos.
-  - rewrite call_register by discriminate. exact Burn.
-  - exact (pair_local d t (afterPair b) SP Same).
-  - exact (pair_above d t (afterPair b) SP Same).
+  - rewrite (Kept R14 ltac:(discriminate)). exact Burn.
+  - exact Slot.
+  - exact Above.
 Qed.
 
 Theorem second_entry b G h d :
@@ -205,8 +222,10 @@ Theorem second_entry b G h d :
   SecondEntry b G h d (pairEntered b d).
 Proof.
   intros Layout Apart Low High Bounds Room Space Table Pos Memory Image.
-  exact (second_from_registers b G h d (pairBurn d) Layout Apart Low High Bounds Room
-    Space Table Pos Memory Image eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl
+  exact (second_from_registers b G h d (pairBurn d) (pairEntered b d)
+    Layout Apart Low High Bounds Room Space Table Pos Memory Image
+    eq_refl eq_refl eq_refl
+    eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl
     (burned_positive_value (pairArgs d) Pos)).
 Qed.
 

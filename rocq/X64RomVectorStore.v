@@ -1,16 +1,16 @@
 (** Compose the two local writes, length check and array write. The
     +113 state witnesses the physical word as well as vectorStore. *)
 From Stdlib Require Import Lists.List ZArith.ZArith micromega.Lia.
-From ConLeche Require Import X64Words X64 X64Memory X64InternEntrySteps X64NanonPushMemory
+From ConLeche Require Import X64Words X64 X64Memory X64CheckAPinStart X64RomNamesHead X64InternEntrySteps X64NanonPushMemory
   X64RomNamesBytes X64RomNameBytes X64RomBlock X64RomParentSteps X64RomEqRun X64RomEqCaller
   X64RomVectorBytes X64RomVectorMemory X64RomVectorSteps X64CodeOverlay X64InternalImage
   X64AbiMemRelHidden X64NanonResumeNumeric X64ExecutionBound X64NumericExecution
-  AguaL AguaLPhysicalLayout AguaLPhysicalMemory AguaLPhysicalFrame AguaCheckerTable.
-Import X64Words X64 X64Memory X64InternEntrySteps X64NanonPushMemory
+  AguaL AguaLPhysicalLayout AguaLPhysicalMemory AguaLStatementPost AguaLPhysicalFrame AguaCheckerTable.
+Import X64Words X64 X64Memory X64CheckAPinStart X64RomNamesHead X64InternEntrySteps X64NanonPushMemory
   X64RomNamesBytes X64RomNameBytes X64RomBlock X64RomParentSteps X64RomEqRun X64RomEqCaller
   X64RomVectorBytes X64RomVectorMemory X64RomVectorSteps X64CodeOverlay X64InternalImage
   X64AbiMemRelHidden X64NanonResumeNumeric X64ExecutionBound X64NumericExecution
-  AguaLPhysicalLayout AguaLPhysicalMemory AguaLPhysicalFrame.
+  AguaLPhysicalLayout AguaLPhysicalMemory AguaLStatementPost AguaLPhysicalFrame.
 Open Scope Z_scope.
 Unset Implicit Arguments.
 Module X64RomVectorStore.
@@ -34,6 +34,60 @@ Record Stored b G m d s : Prop := {
 Definition atStore b G d len :=
   State (written G (savedBoth d) len) (romNameOffset b 1066).
 
+
+(** The model of the write and the instruction trace differ in the scratch
+    registers and flags only. Compare their memories before putting either
+    memory beneath load, or the conversion checker may normalize the stores. *)
+Local Lemma write_memory G x y :
+  dmem x = dmem y -> dmem (vectorWrite G x) = dmem (vectorWrite G y).
+Proof.
+  intro Same. unfold vectorWrite, heapWrite. cbn [setMem dmem].
+  rewrite Same. reflexivity.
+Qed.
+
+Local Lemma at_store_memory b G d len :
+  dmem (machine (atStore b G d len)) = dmem (vectorWrite G (savedBoth d)).
+Proof.
+  exact (write_memory G (vectorAddress G (savedBoth d) len) (savedBoth d) eq_refl).
+Qed.
+
+Local Lemma saved_change b t u :
+  dmem u = dmem t -> regs u RSP = regs t RSP ->
+  SavedSlots b t -> SavedSlots b u.
+Proof.
+  intros Memory SP [Cursor Count Index Handle Ret].
+  constructor; unfold NameSlot; rewrite Memory, SP.
+  - exact Cursor.
+  - exact Count.
+  - exact Index.
+  - exact Handle.
+  - exact Ret.
+Qed.
+
+Local Lemma stored_fields b G m d t s :
+  FrameBounds G d 5 -> U (regs d RSP) - Z.of_nat (stackLow G) = 1073741664 ->
+  U (regs d R15) = Z.of_nat (tableAddress G) -> VectorRoom m ->
+  MemRel G (vectorHeap m) (dmem t) -> LoadedImage (checkerImage b) (dmem t) ->
+  load 8 (dmem t) (cell G 128 1) = Some (U (W 67108864)) -> SavedSlots b t ->
+  pc s = romNamesOffset b 113 -> dmem (machine s) = dmem t ->
+  regs (machine s) RSP = regs t RSP -> regs (machine s) RSP = regs d RSP ->
+  regs (machine s) R15 = regs d R15 -> regs (machine s) R14 = regs d R14 ->
+  Stored b G m d s.
+Proof.
+  intros Bounds Space Table Room M Image Read Slots PC Memory Top SP Base Fuel.
+  constructor.
+  - exact PC.
+  - rewrite Memory. exact Read.
+  - rewrite Memory. exact M.
+  - rewrite Memory. exact Image.
+  - exact (saved_change b t (machine s) Memory Top Slots).
+  - unfold FrameBounds, frameTop. rewrite SP. exact Bounds.
+  - rewrite SP. exact Space.
+  - rewrite Base. exact Table.
+  - exact Fuel.
+  - exact (proj2 (proj2 Room)).
+Qed.
+
 Lemma stored_result b G m d len :
   FrameBounds G d 5 -> U (regs d RSP) - Z.of_nat (stackLow G) = 1073741664 ->
   U (regs d R15) = Z.of_nat (tableAddress G) -> VectorRoom m ->
@@ -43,19 +97,20 @@ Lemma stored_result b G m d len :
   Stored b G m d (atStore b G d len).
 Proof.
   intros Bounds Space Table Room t M Image Read Slots.
-  constructor.
-  - exact (stored_pc b).
-  - exact Read.
-  - exact M.
-  - exact Image.
-  - destruct Slots as [Cursor Count Index Handle Ret].
-    constructor; [exact Cursor|exact Count|exact Index|exact Handle|exact Ret].
-  - exact Bounds.
-  - exact Space.
-  - exact Table.
-  - reflexivity.
-  - exact (proj2 (proj2 Room)).
+  exact (stored_fields b G m d t (atStore b G d len)
+    Bounds Space Table Room M Image Read Slots (stored_pc b) (at_store_memory b G d len)
+    eq_refl eq_refl eq_refl eq_refl).
 Qed.
+
+(** Resolve the concrete stack displacement before using the local's
+    memory for subsequent instruction reads. *)
+Local Lemma local_write b G m d i off v :
+  off = (8*i)%nat ->
+  LayoutOk G -> LayoutApart (checkerImage b) G -> FrameBounds G d 5 ->
+  MemRel G m (dmem d) -> LoadedImage (checkerImage b) (dmem d) -> (i < 5)%nat ->
+  let t := pinWrite d off v in
+  OwnedAt d i /\ MemRel G m (dmem t) /\ LoadedImage (checkerImage b) (dmem t).
+Proof. intro E. subst off. exact (vector_local b G m d i v). Qed.
 
 Theorem first_store b G m v out :
   LayoutOk G -> layoutTable G = checkerTable -> LayoutApart (checkerImage b) G ->
@@ -70,9 +125,9 @@ Proof.
   pose proof (eq_mem _ _ _ _ _ Eq) as M.
   pose proof (eq_table _ _ _ _ _ Eq) as Base.
   pose proof (rs_bounds _ _ _ Slots) as Bounds.
-  destruct (vector_local b G m d 3 (W 67108864) Layout Apart Bounds M Loaded ltac:(lia))
+  destruct (local_write b G m d 3 24 (W 67108864) eq_refl Layout Apart Bounds M Loaded ltac:(lia))
     as [Own3 [M1 L1]].
-  destruct (vector_local b G m (savedHandle d) 0 (W 12) Layout Apart Bounds M1 L1 ltac:(lia))
+  destruct (local_write b G m (savedHandle d) 0 0 (W 12) eq_refl Layout Apart Bounds M1 L1 ltac:(lia))
     as [Own0 [M2 L2]].
   pose proof (saved_slots b G d Slots) as Saved.
   destruct (vector_write b G m (savedBoth d) Layout Table Apart Bounds M2 L2 Room Saved)
