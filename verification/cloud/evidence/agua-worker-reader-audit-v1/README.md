@@ -36,3 +36,32 @@ matching receipt for every selected module. The [100 tests](tests.log)
 include profile roster, ordering and source mutation checks. These are
 preflight results. The driver repeats its receipt checks before the
 kernel invocation.
+
+## Recursive check passed
+
+The [kernel receipt](kernel-receipt.json) records 6,833.514 seconds,
+61,515 samples, 11,387,494,400 bytes peak group RSS and a minimum
+15,348,862,976 bytes headroom. Both the [driver](verify-driver.log)
+and [terminal tool](terminal-tool-return.json) exited zero. The
+[finish review](inspect-finish.log) verified all six receipts and
+exactly one visit to each of 7,117 project libraries. The
+[11 earlier snapshots](inspect-prefixes.log) match the original trace.
+All four [assumption categories](kernel-summary.txt) are empty.
+
+This request has 108 targets and 96,572 imports. The kernel consumed
+14,242 inputs, reusing 7,032 compiler results from the effects build and
+85 more from the joined worker and reader. The [origin check](check-origins.log)
+revalidated all 7,117 results across 89,706 files. The [archive](build.tar.gz)
+was compared with the completed build, excluding object copies, and
+[hashed](build.tar.gz.sha256). To reconstruct the provisional source
+inputs use source-plan.json and source-pins.json from that archive.
+
+The numeric reader now reaches rom_name + 470 at tick 168 from the first
+anonymous lookup miss. ReaderInputs and placement of span and scanBlock
+remain hypotheses. The ordered parameter proof retains the initial
+worker conditions and raw temporary-read premises for infer and whnf.
+The newer copy preparation, mapped-text and reduced worker drafts were
+outside this request. No final correspondence follows.
+
+`recursive_kernel_checked=true`, `proof_acceptance=false`,
+`full_port_complete=false`.

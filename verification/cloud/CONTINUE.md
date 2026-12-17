@@ -9,7 +9,7 @@ has four empty assumption categories. See the [result and scope](evidence/fresh6
 The earlier 692-module attempt and paused recovery route retain their original
 status. No historical project objects entered the fresh build.
 
-Twenty-seven further recursive checks passed. The closures overlap.
+Twenty-eight further recursive checks passed. The closures overlap.
 
 | Checked result | Modules | Remaining boundary |
 | --- | ---: | --- |
@@ -40,6 +40,7 @@ Twenty-seven further recursive checks passed. The closures overlap.
 | [Open worker, pins and mapped main](evidence/agua-boot-audit-v1/README.md) | 6,237 | Open scratch at worker entry, mapped fallback and return with modeled services. Worker and installation premises remain. |
 | [Mapped CLI, worker rows and installation cases](evidence/agua-rows-audit-v1/README.md) | 6,868 | Phase A cursor updates and the first failed worker visit. Full call and installation simulations remain open. |
 | [Ordered worker effects and x64 parent return](evidence/agua-effects-audit-v2/README.md) | 7,032 | 98 numeric ticks from the miss. Worker call, service and installation simulations remain conditional. |
+| [Worker parameters and x64 reader](evidence/agua-worker-reader-audit-v1/README.md) | 7,117 | 168 numeric ticks from the miss. Raw temporary reads, ABI and installation premises remain. |
 
 The [open-worker compiler run](evidence/agua-open-startup-all-v1/README.md)
 verified 6,199 modules, including 53 revised ordered inputs.
@@ -156,10 +157,14 @@ execution, scan_trace reaches rom_name + 470 at tick 168 from the miss.
 The [integration](evidence/agua-worker-reader-joined-v1/README.md)
 revalidated all 4,012 compiles and both dependency passes across 21
 targets, with no failed or blocked modules. Use that build as a live
-compiler origin. The 94-target recursive audit still ends at tick 98.
-The newer scan and joint parameter proofs await recursive checking,
-and the worker initial invariants and reader installation conditions
-remain explicit premises.
+compiler origin. The [108-target kernel audit](evidence/agua-worker-reader-audit-v1/README.md)
+checked the earlier 94 targets and the 14 additional roots. All 7,117
+libraries were visited once in 6,833.514 seconds, with four empty
+assumption categories. Both the joint parameter and scan proofs are
+included. Worker invariants, temporary reads and reader installation
+remain explicit premises. The [next drafts](evidence/agua-worker-copy-prep-v2/README.md)
+use earlier guarded reads and locate the reader's 428 bytes in the
+loaded text. They were outside the 108-target request.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)
