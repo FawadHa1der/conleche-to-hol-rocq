@@ -59,6 +59,18 @@ Proof.
   rewrite cmp_unsigned_above_equal, (proj2 (Z.ltb_lt _ _) Less). reflexivity.
 Qed.
 
+Local Lemma limit_tail b d limit n Q :
+  BlockImage copyBlock b (dmem d) -> NameSlot d 13 limit ->
+  U (regs d RCX) < U limit ->
+  resume n Q (State (checkSrc d limit) (romNameOffset b 727)) ->
+  resume (2+n) Q (State d (romNameOffset b 720)).
+Proof.
+  intros Image Slot Less Next.
+  eapply (compare_src d limit (op_720 b) Image Slot).
+  exact (fall (checkSrc d limit) (op_725 b) Image (below_limit d limit Less) Next).
+Qed.
+Local Opaque checkSrc.
+
 Lemma begin_copy b d limit n Q :
   BlockImage copyBlock b (dmem d) -> NameSlot d 7 (W 2) ->
   add (regs d RCX) (W 2) = limit -> U (regs d RCX) < U limit ->
@@ -72,10 +84,10 @@ Proof.
   eapply (get_slot d (W 2) (op_707 b) Code Count).
   eapply (add_register (setReg d RAX (W 2)) (op_712 b) Code).
   eapply (set_slot (limitSum d) limit (op_715 b) Code Sum Own).
-  eapply (compare_src (spillLimit d limit) limit (op_720 b) NextCode Saved).
-  exact (fall (checkSrc (spillLimit d limit) limit) (op_725 b) NextCode
-    (below_limit (spillLimit d limit) limit Less) Next).
+  unfold enter in Next.
+  exact (limit_tail b (spillLimit d limit) limit n Q NextCode Saved Less Next).
 Qed.
+Local Transparent checkSrc.
 
 Definition moved d ch dst :=
   setMem (setReg d RAX (W (UB ch))) (X64.store 8 (dmem d) dst (U (W (UB ch)))).

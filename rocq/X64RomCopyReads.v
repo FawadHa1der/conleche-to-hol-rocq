@@ -53,14 +53,28 @@ Lemma copied_pins input pins : AguaL.bytes (copiedE input pins) pinsArray =
   AguaL.bytes (nanonPushed input pins) pinsArray.
 Proof. unfold copiedE. rewrite byte_frame. reflexivity. Qed.
 
+Local Lemma pure_cells pins extra :
+  pins = AguaCheckerInlinedData0001 ++ extra ->
+  nth_error pins 10 = Some (B 69) /\ nth_error pins 11 = Some (B 113).
+Proof.
+  intro Prefix. destruct scan_pin_prefix as [rest First].
+  rewrite Prefix, First. split; reflexivity.
+Qed.
+Local Lemma select_cell (xs ys : list byte) i x :
+  xs = ys -> nth_error ys i = Some x -> nth_error xs i = Some x.
+Proof. intros Eq Read. now rewrite Eq. Qed.
+
 Lemma pin_cells input pins extra :
   pins = AguaCheckerInlinedData0001 ++ extra ->
   nth_error (AguaL.bytes (nanonPushed input pins) pinsArray) 10 = Some (B 69) /\
   nth_error (AguaL.bytes (copiedE input pins) pinsArray) 11 = Some (B 113).
 Proof.
   intro Prefix.
-  rewrite copied_pins, pushed_bytes, Prefix.
-  destruct scan_pin_prefix as [rest First]. rewrite First. split; reflexivity.
+  destruct (pure_cells pins extra Prefix) as [E q].
+  split.
+  - exact (select_cell _ _ 10 _ (pushed_bytes input pins) E).
+  - exact (select_cell _ _ 11 _ (eq_trans (copied_pins input pins)
+      (pushed_bytes input pins)) q).
 Qed.
 
 Lemma pin_cell G m bytes j ch :

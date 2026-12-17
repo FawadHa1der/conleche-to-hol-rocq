@@ -123,6 +123,13 @@ Record CopyResult b G input pins origin v : Prop := {
   copy_source : CopySource input pins
 }.
 
+Local Lemma room_from_cell (xs ys : list byte) :
+  xs = ys -> nth_error xs 11 = Some (B 113) -> (12 <= List.length ys)%nat.
+Proof.
+  intros Eq Read. subst ys. change (11 < List.length xs)%nat.
+  apply nth_error_Some. rewrite Read. discriminate.
+Qed.
+
 Theorem read_copy b G input pins extra origin u :
   FrameAccess copyBlock b G -> Protected b G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra ->
@@ -138,9 +145,7 @@ Proof.
   pose proof (pf_memory _ _ _ _ _ _ (cp_frame _ _ _ _ _ _ Prior)) as M.
   destruct (pin_cells input pins extra Prefix) as [E q].
   assert (Room : (12 <= List.length (AguaL.bytes (nanonPushed input pins) pinsArray))%nat).
-  { rewrite copied_pins in q.
-    change (11 < List.length (AguaL.bytes (nanonPushed input pins) pinsArray))%nat.
-    apply nth_error_Some. rewrite q. discriminate. }
+  { exact (room_from_cell _ _ (copied_pins input pins) q). }
   destruct (source_window G _ _ Table Layout M Room) as [Start More].
   destruct (open_copy b G input pins origin u Access Table Prior Image Start)
     as [First [Keep [Locals Open]]].
