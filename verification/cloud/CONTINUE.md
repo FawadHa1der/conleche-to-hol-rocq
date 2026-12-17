@@ -220,6 +220,12 @@ index](evidence/agua-worker-guard-copies-v2/README.md) before
 checking their complete working trees. This freed 1.12 GB.
 All original compiler inputs and outputs, the checked 7,186-library
 build, its five origins and the successful fifth trial remain live.
+The [eleven-instruction return](evidence/x64-rom-eq-return-v3/README.md)
+also compiled. It carries the four saved traversal slots to
+rom_names_to on success, preserving the exhaustion alternative.
+Next cover the vector store. Include this root and the [two
+worker roots](evidence/agua-worker-list-handoff-v1/README.md) in
+the next recursive request after compiler verification.
 
 For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged

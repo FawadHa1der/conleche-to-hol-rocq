@@ -96,6 +96,38 @@ Proof.
         exact (proj2 (@table_pos64_bounds _ _ (touched_dom G a Table Target))).
 Qed.
 
+(** Keep the two commit writes symbolic. The copied machine is needed
+    only when chaining this frame with the preceding copy frame. *)
+Local Lemma args_mem d : dmem (argsReady d) = dmem d.
+Proof. reflexivity. Qed.
+
+Local Lemma spill_mem d :
+  dmem (pinWrite (setReg d RAX (W 0)) 40 (W 0)) = dmem (pinWrite d 40 (W 0)).
+Proof. reflexivity. Qed.
+
+Local Lemma commit_mem G d :
+  dmem (postCommit G d) = dmem (pinWrite (committed G d) 40 (W 0)).
+Proof.
+  unfold postCommit. rewrite args_mem. exact (spill_mem (committed G d)).
+Qed.
+
+Local Lemma commit_stack G input pins d q :
+  LayoutOk G -> layoutTable G = checkerTable ->
+  FrameBounds G d 14 -> MemRel G (copiedEq input pins) (dmem d) ->
+  InStack G (Z.to_nat (U q)) -> U (regs d RSP) + 112 <= U q ->
+  dmem (postCommit G d) q = dmem d q.
+Proof.
+  intros Layout Table Bounds M Stack Above. rewrite commit_mem.
+  transitivity (dmem (committed G d) q).
+  - assert (Fits : (40 + 8 <= 112)%nat) by lia.
+    exact (stack_local G (committed G d) 40 (W 0) q Layout Bounds Fits Above).
+  - pose proof (proj1 control_slot) as Dom. rewrite <- Table in Dom.
+    assert (Fit : (0 < List.length (AguaL.words (copiedEq input pins) (AguaL.tier0 1)))%nat).
+    { apply Nat2Z.inj_lt. rewrite control_room. reflexivity. }
+    exact (stack_cell G (copiedEq input pins) d (summed d) 1 0 (W 2) q
+      Layout M Dom Fit Stack).
+Qed.
+
 Lemma entry_keeps b G input pins origin v q :
   LayoutOk G -> layoutTable G = checkerTable ->
   OuterSlots b G origin -> StringEntryResult b G input pins origin v ->
@@ -109,8 +141,10 @@ Proof.
   pose proof (cp_frame _ _ _ _ _ _ Prep) as Parent.
   pose proof (pf_stack _ _ _ _ _ _ Parent) as Top.
   pose proof (outer_space _ _ _ Outer) as Space.
+  assert (CopySP : regs (machine c) RSP = regs (machine p) RSP).
+  { rewrite After. reflexivity. }
   assert (SP : regs (machine u) RSP = regs (machine p) RSP).
-  { rewrite Post, After. reflexivity. }
+  { rewrite Post. exact CopySP. }
   assert (Room : CallRoom G (burned (machine u))).
   { unfold CallRoom. rewrite burned_frame by discriminate. rewrite SP. lia. }
   transitivity (dmem (machine u) q).
@@ -118,18 +152,13 @@ Proof.
     intros [j [J Eq]]. subst q.
     rewrite (@call_byte_unsigned G (burned (machine u)) j Room J) in Above.
     rewrite burned_frame in Above by discriminate. rewrite SP in Above. lia.
-  - rewrite Post, After. transitivity (dmem (committed G (afterSecond (machine p) G)) q).
-    + exact (stack_local G (committed G (afterSecond (machine p) G)) 40 (W 0) q Layout
-        (pf_bounds _ _ _ _ _ _ Parent) ltac:(lia)
-        ltac:(change (U (regs (machine p) RSP) + 112 <= U q); lia)).
-    + transitivity (dmem (afterSecond (machine p) G) q).
-      * pose proof (proj1 control_slot) as Dom. rewrite <- Table in Dom.
-        assert (Fit : (0 < List.length (AguaL.words (copiedEq input pins) (AguaL.tier0 1)))%nat).
-        { apply Nat2Z.inj_lt. rewrite control_room. reflexivity. }
-        exact (stack_cell G (copiedEq input pins) (machine c) (afterSecond (machine p) G)
-          1 0 (W 2) q Layout (loop_mem _ _ _ _ _ _ (copy_final _ _ _ _ _ _ Copy))
-          Dom Fit Stack).
-      * exact (stack_copy b G input pins origin (machine p) q Layout Table Parent Stack Above).
+  - rewrite Post. transitivity (dmem (machine c) q).
+    + pose proof (copy_final _ _ _ _ _ _ Copy) as LoopEnd.
+      apply (commit_stack G input pins (machine c) q Layout Table
+        (loop_bounds _ _ _ _ _ _ LoopEnd) (loop_mem _ _ _ _ _ _ LoopEnd) Stack).
+      rewrite CopySP, Top. exact Above.
+    + rewrite After.
+      exact (stack_copy b G input pins origin (machine p) q Layout Table Parent Stack Above).
 Qed.
 
 Lemma outer_slot b G input pins origin v m u i value :
