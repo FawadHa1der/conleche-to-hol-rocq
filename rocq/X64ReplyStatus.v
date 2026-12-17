@@ -121,13 +121,25 @@ Proof.
       * eapply (direct_step d7 (State d8 (offset (replyStart b) 133)) (reply_122 b) C7).
         -- exact (write_result G d7 8 42904 _ _ Table B7 eq_refl O8).
         -- exact (finish d8 C8).
-  - split; [|exact (conj eq_refl (conj eq_refl (conj H8 Results)))].
-    constructor.
-    + exact I8.
-    + constructor; [reflexivity|].
-      exact (@pres_trans G (stackHigh G) (dmem u) (dmem d6) (dmem d8)
-        P6 (@pres_trans G (stackHigh G) _ _ _ P7 P8)).
-    + right. rewrite Source. exact (conj eq_refl (conj Results H8)).
+  - assert (done : forall d, LoadedImage (checkerImage b) (dmem d) ->
+      Pres G (stackHigh G) (dmem u) (dmem d) ->
+      regs d RBP = regs u RBP -> regs d RAX = regs u RAX ->
+      MemRel G m (dmem d) ->
+      ProgramResults G [regs u RAX] (setReg d RDX (W 0)) ->
+      let z := setReg d RDX (W 0) in
+      Status b G input pins (State u (afterCall b)) z /\
+      regs z RAX = regs u RAX /\ regs z RDX = W 0 /\
+      MemRel G m (dmem z) /\ ProgramResults G [regs u RAX] z).
+    { intros d C P BP AX H R z.
+      split; [|exact (conj AX (conj eq_refl (conj H R)))].
+      constructor.
+      - exact C.
+      - constructor; assumption.
+      - right. rewrite Source. exact (conj eq_refl (conj R H)). }
+    exact (done d8 I8
+      (@pres_trans G (stackHigh G) (dmem u) (dmem d6) (dmem d8)
+        P6 (@pres_trans G (stackHigh G) (dmem d6) (dmem d7) (dmem d8) P7 P8))
+      eq_refl eq_refl H8 Results).
 Qed.
 
 Theorem normal_status b G input pins m s :

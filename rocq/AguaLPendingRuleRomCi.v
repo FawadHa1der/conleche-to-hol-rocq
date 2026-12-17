@@ -421,7 +421,9 @@ Proof.
   destruct (filled m6 (locals s 3) (hd (W 0) bases) (hd (W 0) counts)
     Earlier ltac:(lia) Slot7 Slot8) as [Base Count].
   refine (returned k _ _ _ (locals s 3) (hd (W 0) bases) (hd (W 0) counts) vs u All Earlier
-    _ Base Count Path eq_refl Invoke).
+    _ _ _ Path eq_refl Invoke).
+  2: exact Base.
+  2: exact Count.
   cbn [heap]. rewrite !AguaLPendingRuleNested.unchanged. exact Top.
 Qed.
 
