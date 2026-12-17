@@ -160,11 +160,11 @@ class Copies(unittest.TestCase):
             pins = cache.archive_pins(batch)
             for name in runs:
                 self.assertFalse(name.startswith(('agua-open-', 'agua-concrete-', 'agua-pin-')))
-                ext = 'build.tar.gz' if batch == 'history' else 'build.retry.xz'
+                ext = 'build.tar.gz' if batch in cache.FULL_ARCHIVES else 'build.retry.xz'
                 self.assertRegex(pins[name+'/'+ext], '^[a-f0-9]{64}$')
         self.assertTrue(names.isdisjoint([cache.origins.STARTUP, cache.origins.ORDERED,
                                           cache.origins.QUEUE, *cache.origins.AUDIT_ORIGINS]))
-        for batch in ['branches','history']:
+        for batch in ['branches', *cache.FULL_ARCHIVES]:
             with patch.dict(cache.PINS,{batch:'0'*64}), self.assertRaisesRegex(ValueError,'archive selection'):
                 cache.archive_pins(batch)
 
@@ -180,7 +180,7 @@ class Copies(unittest.TestCase):
                 self.assertEqual([c.args[0].index_sha256 for c in run.call_args_list],[self.key]*2)
                 self.assertEqual(run.call_args_list[0].args[1], run.call_args_list[1].args[1])
                 paths.append(run.call_args_list[0].args[1])
-        self.assertEqual(len(set(paths)),3)
+        self.assertEqual(len(set(paths)),len(cache.BATCHES))
         self.assertEqual(paths[0],cache.STORE)
 
     def test_full_archive_metadata_precision_and_pinned_times(self):
@@ -202,6 +202,37 @@ class Copies(unittest.TestCase):
                 cache.history_times(tree,dict(actual,source=replacement),'restore',saved)
         with self.assertRaisesRegex(ValueError,'paths'):
             cache.history_times(tree,dict(actual,extra=tree['source']),'save')
+
+    def test_main_closed_exact_members_and_pins(self):
+        batch = 'main-closed'
+        self.assertEqual(cache.BATCHES[batch], ('main-stop-race-v2', 'main-stop-install-drain-v1',
+                                                 'agua-pending-verdict-v5'))
+        pins = cache.archive_pins(batch)
+        self.assertEqual(set(pins), {name + '/build.tar.gz' for name in cache.MAIN_CLOSED})
+        for name in cache.MAIN_CLOSED:
+            with patch.object(retry, 'read_base', return_value=(name, {})) as load, \
+                    patch.object(retry, 'validate'), patch.object(cache, 'pinned_file', return_value=b'raw') as read:
+                cache.archived(None, pins, name, read)
+                key = name + '/build.tar.gz'
+                read.assert_called_once_with(cache.origins.EV / key, pins[key])
+                load.assert_called_once_with(b'raw')
+
+    def test_main_closed_external_command_object_rejected(self):
+        race, drain, verdict = cache.MAIN_CLOSED
+        path = cache.origins.BASE / drain
+        def entry(doc):
+            return retry.Entry(0o600, 0, retry.encode(doc))
+        tree = {'result.json':entry(dict(status='failed', compile_only=True, recursive_kernel_checked=False,
+                                    commands=[dict(receipt=str(path/'receipt'))], reused_modules=[]))}
+        for name in (race, verdict):
+            for inputs, outputs in [({str(cache.origins.BASE/name/'Dep.vo'):self.key}, []),
+                                    ({}, [str(cache.origins.BASE/name/'Target.vo')])]:
+                tree['receipt'] = entry(dict(inputs=inputs, expected_outputs=outputs))
+                with self.assertRaisesRegex(ValueError, 'external command object'):
+                    cache.select(drain, tree, 'main-closed')
+
+    def test_main_closed_full_archive_restore(self):
+        self.fixture_round_trip('main-closed')
 
     def test_private_round_trip_both_new_batches(self):
         for batch in ('branches','history'):
@@ -242,7 +273,7 @@ class Copies(unittest.TestCase):
             raw = (store/'index.json').read_bytes()
             index = retry.parse(raw)
             self.assertEqual(set(index[name]), {'Dup.vo'})
-            self.assertEqual('times' in index,batch=='history')
+            self.assertEqual('times' in index,batch in cache.FULL_ARCHIVES)
             for action in ('check','compact','check','restore','restore'):
                 run(action,retry.digest(raw))
                 self.assertEqual(validate.call_args.args[2],expected)

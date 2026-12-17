@@ -3,6 +3,11 @@
 
 Never touch the final compiler origin, a newly compiled file, a direct
 compiler input, or any archived evidence. Run outside all proof jobs.
+
+Restore --batch main-closed before selecting Race v2, Drain v1, or
+Verdict v5 as a direct compiler origin or checking their entire lineage.
+Drain selected Race directly. The retained copies include every object
+named by a compiler command in these three directories.
 """
 import argparse
 import ctypes
@@ -23,7 +28,7 @@ MANIFESTS = Path(__file__).absolute().with_name('retry-manifests')
 SHA256 = re.compile(r'[a-f0-9]{64}')
 RETRY_NAME = re.compile(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)+-v[1-9][0-9]*')
 # Explicit lists, never infer eligibility from the set of working directories.
-# The two additional batches have independent cache generations and indexes.
+# Each batch has independent cache generations and indexes.
 BRANCHES = (
     'agua-guards-and-map-v2', 'agua-guards-and-map-v3',
     'agua-ordered-workers-v1', 'agua-ordered-workers-v2',
@@ -35,8 +40,11 @@ BRANCHES = (
 )
 HISTORY = ('agua-elf-tail-queue-v1', *(f'agua-pending-erec-suffix-v{i}' for i in (2, 3, 4)),
            *(f'agua-elf-main-return-v{i}' for i in (1, 3, 4)))
-BATCHES = {'startup': RUNS, 'branches': BRANCHES, 'history': HISTORY}
+MAIN_CLOSED = ('main-stop-race-v2', 'main-stop-install-drain-v1', 'agua-pending-verdict-v5')
+BATCHES = {'startup': RUNS, 'branches': BRANCHES, 'history': HISTORY, 'main-closed': MAIN_CLOSED}
+FULL_ARCHIVES = ('history', 'main-closed')
 PINS = {
+    'main-closed': '4bdf7168e2144d7e731fc4913b97b1050ef04bff566d8506cdbe741d10c5363d',
     'branches': '14018ebe9171c9fa9aae3e2b972472a6ec7d4a3a0ac89cadead2a5fcca9c2353',
     'history': '9215a853292e91fd71f9c4b0ff25cc49fd47cc94b80fadc26972dc776a1960b7',
 }
@@ -45,8 +53,8 @@ PINS = {
 def archive_pins(batch):
     if batch == 'startup':
         return origins.startup_archives()
-    if batch == 'history':
-        keys = [n + '/build.tar.gz' for n in HISTORY]
+    if batch in FULL_ARCHIVES:
+        keys = [n + '/build.tar.gz' for n in BATCHES[batch]]
         pins = {k: (origins.EV / (k + '.sha256')).read_text().split()[0] for k in keys}
     else:
         # v7 and three other copy-only retries are absent from the cold
@@ -114,6 +122,11 @@ def select(name, tree, batch='startup', *, reviewed=None):
     for ref in result['commands']:
         local = Path(ref['receipt']).relative_to(folder)
         rc = parse(tree[str(local)].data)
+        # The full archive verifier already checks the exact staged input
+        # set. Refuse a cross-directory object reference in this batch too.
+        if batch == 'main-closed':
+            need(all(Path(p).parent == folder for p in (*rc['inputs'], *rc['expected_outputs'])
+                     if p.endswith('.vo')), 'external command object')
         protected.update(rc['inputs'])
         protected.update(rc['expected_outputs'])
     candidates = {}
@@ -269,7 +282,7 @@ def update(source, store, rows, action, stamp):
 
 
 def archived(base, pins, name, read=retry.read_path):
-    if name in HISTORY:
+    if name in HISTORY or name in MAIN_CLOSED:
         key = name + '/build.tar.gz'
         root, tree = retry.read_base(read(origins.EV / key, pins[key]))
     else:
@@ -286,13 +299,13 @@ def run(args, store_path):
     batch, manifest = args.batch, getattr(args, 'manifest_sha256', None)
     if manifest is None:
         names, pins = BATCHES[batch], archive_pins(batch)
-        read = retry.read_path
+        read = pinned_file if batch == 'main-closed' else retry.read_path
     else:
         need(batch is None, 'select either a manifest or a fixed batch')
         names, pins = manifest_pins(manifest)
         read = pinned_file
     base = None
-    if batch != 'history':
+    if batch not in FULL_ARCHIVES:
         _, base = retry.read_base(read(
             origins.EV / 'agua-pending-erec-suffix-v4/build.tar.gz', retry.V4))
     times = {}
@@ -311,7 +324,7 @@ def run(args, store_path):
                  and index['manifest_sha256'] == manifest and type(index['copies']) is dict,
                  'different cache manifest')
             index = index['copies']
-        if batch == 'history':
+        if batch in FULL_ARCHIVES:
             times = index.pop('times')
             need(set(times) == set(names), 'different historical time roster')
         need(set(index) == set(names), 'different cache selection')
@@ -322,7 +335,7 @@ def run(args, store_path):
             candidates = select(name, tree, batch, reviewed=names if manifest is not None else None)
             with retry.directory(origins.BASE / name) as source:
                 actual, objects = retry.scan_fd(source, objects=True)
-                if batch == 'history':
+                if batch in FULL_ARCHIVES:
                     times[name] = history_times(tree, actual, args.action, None if saving else times[name])
                     stamp = times[name]['root_ns']
                 else:
@@ -340,7 +353,7 @@ def run(args, store_path):
                 update(source, store, rows, args.action, stamp)
                 if args.action in ('restore', 'compact'):
                     actual, objects = retry.scan_fd(source, objects=True)
-                    if batch == 'history':
+                    if batch in FULL_ARCHIVES:
                         history_times(tree, actual, 'check', times[name])
                     else:
                         need(actual == tree, 'changed non-object tree')
@@ -352,7 +365,7 @@ def run(args, store_path):
             print(name, len(rows), sum(v[-1] for v in rows.values()), flush=True)
             del tree
         if saving:
-            record = dict(index, times=times) if batch == 'history' else index
+            record = dict(index, times=times) if batch in FULL_ARCHIVES else index
             if manifest is not None:
                 record = {'manifest_sha256': manifest, 'copies': index}
             raw = retry.encode(record)

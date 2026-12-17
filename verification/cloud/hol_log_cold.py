@@ -37,6 +37,10 @@ class Pin(NamedTuple):
 
 # Immutable archive sidecars, prior failed reviews, and failed receipt hashes.
 PINS = {
+    "hol-rows-111-166-v6": Pin(
+        "4bf2bb69013cb6a8df61652eb5ffe40e35bdfae14ac533fdd0dab95aa016957a",
+        "a218c8797ba55f1e26e501d2ef1357918bf459b9ed024d17397455239b4b7fcc",
+        "54df5edcf06460e96bb44f983333db4d0e567a125b0d7559e32c368cfa0ab034"),
     "hol-rows-111-166-v5": Pin(
         "5268728c962768494df1a84173857dce23a011148a69414465f9dba185db3837",
         "ce13cca8b9c9607e524f19d9680ae54cfdcad8637fe6a07c70a0eb40694bd914",
