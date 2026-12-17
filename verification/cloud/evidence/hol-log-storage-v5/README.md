@@ -10,3 +10,6 @@ python3 -B verification/cloud/hol_log_cold.py restore verification/cloud/evidenc
 ```
 
 `full_port_complete=false`.
+
+The [tool return](apply-tool.json) confirms retirement of this one
+unpacked file. The next reviewer reads the committed archive directly.
