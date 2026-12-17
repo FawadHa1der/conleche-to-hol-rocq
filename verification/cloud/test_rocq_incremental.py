@@ -1107,6 +1107,52 @@ class IncrementalTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'worker-reader dependency'):
                 inc.validate_profile('agua-worker-reader', changed, targets)
 
+    def test_worker_copy_profile_preserves_all_three_source_graphs(self):
+        from rocq_plan_delta import unpack
+        evidence = inc.CLOUD / 'evidence'
+
+        def delta(name):
+            return json.loads((evidence / name / 'delta.json').read_bytes())
+
+        base = (evidence / 'agua-elf-request-rows-v1/plan.json').read_bytes()
+        shared, _ = unpack(base, delta('agua-output-report-v1'))
+
+        def selection(name):
+            plan, pins = unpack(shared, delta(name))
+            return inc.validate_plan(json.loads(plan), json.loads(pins))
+
+        prior, original, first = selection('agua-worker-reader-audit-v1')
+        memo, worker, second = selection('agua-worker-copy-loop-v4')
+        call, reader, third = selection('x64-rom-copy-loop-v9')
+        order, entries, targets = selection('agua-worker-copy-selection-v1')
+        self.assertEqual((len(first), len(second), len(third)), (108, 1, 1))
+        self.assertEqual(targets, first + second + third)
+        self.assertEqual(tuple(targets), inc.WORKER_COPY_TARGETS)
+        self.assertEqual((len(order), sum(len(v['imports']) for v in entries.values())), (7182, 97968))
+        self.assertEqual(entries, original | worker | reader)
+        self.assertEqual(order, list(dict.fromkeys(prior + memo + call)))
+        known = set()
+        for group, source, count in [(first, original, 7117), (second, worker, 35), (third, reader, 30)]:
+            self.assertEqual(inc.closure(entries, group), source.keys())
+            self.assertEqual({k: entries[k] for k in source}, source)
+            self.assertEqual(len(source.keys() - known), count)
+            known.update(source)
+        inc.validate_profile('agua-worker-copy', entries, targets)
+        for bad in (first, first + second, first + third, first + third + second, targets + second,
+                    first[::-1] + second + third):
+            with self.assertRaisesRegex(RuntimeError, 'worker-copy targets'):
+                inc.validate_profile('agua-worker-copy', entries, bad)
+        for module in ['AguaLPendingParamJoint', 'AguaLPendingTempMemoTable', 'X64RomCommitRun',
+                       'X64DriverRomStringCall', 'AguaLPendingTempMemoOrdered']:
+            for change in [{'imports': []}, {'sha256': '0' * 64}]:
+                changed = {**entries, module: {**entries[module], **change}}
+                with self.subTest(module=module, change=change), self.assertRaisesRegex(
+                        RuntimeError, 'worker-copy dependency'):
+                    inc.validate_profile('agua-worker-copy', changed, targets)
+
+    def test_worker_copy_checks_retain_full_kernel_guards(self):
+        self.check_extended_kernel_guards('agua-worker-copy', 'WORKER_COPY')
+
     def test_worker_reader_checks_retain_full_kernel_guards(self):
         self.check_extended_kernel_guards('agua-worker-reader', 'WORKER_READER')
 

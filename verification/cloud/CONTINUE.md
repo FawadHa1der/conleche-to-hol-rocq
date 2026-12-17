@@ -170,8 +170,20 @@ compiled AguaLPendingTempReadSites.both. After separating local
 assignments from the continuation, the [reader retry](evidence/x64-rom-copy-prep-v3/README.md)
 compiled all 1,559 modules through X64RomMappedPrep.mapped_copy_prep.
 The numeric suffix reaches 212 ticks at rom_name +707, before the
-stores. Use these two compiler origins for the next combined check.
-Neither result has yet passed the recursive audit.
+stores. The [constructor proof](evidence/agua-worker-copy-loop-v3/README.md)
+and [memo proof](evidence/agua-worker-copy-loop-v4/README.md) derive
+the sort widths and live memo-slot bound for infer and whnf.
+Substitution and lookup requirements and the initial invariants remain.
+The [two stores](evidence/x64-rom-copy-loop-v4/README.md) reach tick
+229. The [cursor and argument setup](evidence/x64-rom-copy-loop-v8/README.md)
+reaches 237. The [mapped call](evidence/x64-rom-copy-loop-v9/README.md)
+reaches ca_f_intern_nstr at tick 240 from the first anonymous miss
+with the expected return address. This remains a conditional path
+under ReaderInputs, base bounds, loaded text and separation.
+Use the [110-target joint selection](evidence/agua-worker-copy-selection-v1/README.md)
+for the next recursive check. Its 65 new modules have compiler results
+only. Keep the previous kernel directory, worker copy loop v4 and x64
+copy loop v9 as the three live origins.
 
 For live inspection of superseded working directories, first check
 [the shared cache restore step](evidence/rocq-cold-cache-v1/README.md)

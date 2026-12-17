@@ -98,6 +98,14 @@ WORKER_READER_TARGETS = EFFECTS_TARGETS + (
 WORKER_READER_CLOSURE_SHA256 = 'c007df1180127428d23e4baade12816a0639809d2f710a9015404b336dace7d2'
 
 
+# Recheck all earlier roots alongside worker memo preservation and the
+# first mapped call to string interning, including their shared imports.
+WORKER_COPY_TARGETS = WORKER_READER_TARGETS + (
+    'AguaLPendingTempMemoOrdered', 'X64DriverRomStringCall',
+)
+WORKER_COPY_CLOSURE_SHA256 = 'f13df02e20b6975f300bc845d98ae6d5717043d6b27b0e4a3d3930c5525e34cf'
+
+
 def joint_profiles():
     # These audits all pin an ordered target list and its entire dependency graph.
     return {
@@ -108,6 +116,7 @@ def joint_profiles():
         'agua-rows': ('rows', ROWS_TARGETS, ROWS_CLOSURE_SHA256),
         'agua-effects': ('effects', EFFECTS_TARGETS, EFFECTS_CLOSURE_SHA256),
         'agua-worker-reader': ('worker-reader', WORKER_READER_TARGETS, WORKER_READER_CLOSURE_SHA256),
+        'agua-worker-copy': ('worker-copy', WORKER_COPY_TARGETS, WORKER_COPY_CLOSURE_SHA256),
     }
 
 

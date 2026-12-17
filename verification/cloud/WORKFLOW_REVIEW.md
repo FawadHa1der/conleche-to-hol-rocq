@@ -345,6 +345,21 @@ test. The same theorem went from a 45-second timeout to a 2.372-second
 compile. For other long sequences the local write or read can often
 be checked separately before instantiating its continuation.
 
+### Joint selection and HOL preparation
+
+The [next selection](evidence/agua-worker-copy-selection-v1/README.md)
+preserves all 108 earlier targets and adds the memo and call results.
+A full parse and a pinned retry reproduced the same 7,182-module
+plan and pins in 9.2898 and 0.8463 seconds respectively. The earlier
+kernel check took 6,833.514 seconds. Keep both new results in one
+recursive request to avoid repeating that common closure.
+
+The [pin handoff](evidence/hol-pins-handoff-v1/README.md) avoids
+preparing the same HOL predecessor twice. The two-directory check
+matched all command requests, inputs, files and registry entries.
+The live replay still runs every initializer and requires a new
+independent component review.
+
 ## Remaining work
 
 Beyond that batch, substantial proof work remains in both systems: general
