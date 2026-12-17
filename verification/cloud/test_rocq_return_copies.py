@@ -20,9 +20,19 @@ V1,V2,V3,V4,V5 = e.TARGETS
 CURRENT = e.CURRENT
 
 
+class FocusInputs(unittest.TestCase):
+    def test_protect_direct_inputs_before_opening_any_tree(self):
+        with patch.object(e, 'review', side_effect=AssertionError('opened a tree')):
+            for only in (None, V2, V3, V4):
+                with self.subTest(only=only), self.assertRaisesRegex(ValueError, 'direct focus inputs'):
+                    e.execute('retire', 'a'*64, True, only)
+
+
 class Objects(unittest.TestCase):
     def setUp(self):
         stack = ExitStack()
+        # The simulated trees have no external focus consumers.
+        stack.enter_context(patch.object(e, 'FOCUS_ORIGINS', frozenset()))
         self.addCleanup(stack.close)
         self.root = Path(stack.enter_context(TemporaryDirectory())).resolve()
         lock = self.root/'lock'

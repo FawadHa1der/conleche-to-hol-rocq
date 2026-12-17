@@ -21,6 +21,9 @@ from rocq_plan_delta import unpack
 
 PREFIX = 'x64-rom-check-return-v'
 TARGETS = tuple(PREFIX + str(i) for i in range(1, 6))
+# Live inputs to separate focused coqdep and coqc runs are outside SERIES.
+# See rocq_focus_inputs.py and the published focus-inputs.json.
+FOCUS_ORIGINS = frozenset(TARGETS[1:4])
 CURRENT = PREFIX + '6'
 PARENT = 'x64-rom-pair-report-v8'
 SERIES = (PARENT, *TARGETS, CURRENT)
@@ -289,6 +292,9 @@ def execute(action,checksum=None,apply=False,only=None):
     need(action in ('plan','retire','restore') and (only is None or only in TARGETS)
          and (not (checksum or apply or only) if action == 'plan'
               else isinstance(checksum,str) and guard.SHA256.fullmatch(checksum)), 'invalid request')
+    if action == 'retire' and apply:
+        selected = TARGETS if only is None else (only,)
+        need(FOCUS_ORIGINS.isdisjoint(selected), 'protected direct focus inputs')
     manifest = review()
     with ExitStack() as stack:
         parent = stack.enter_context(directory(guard.DEFAULT_LOCK.parent))
