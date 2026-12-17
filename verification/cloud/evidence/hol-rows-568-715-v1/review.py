@@ -29,8 +29,8 @@ from irun_review import (AUDITOR, TERMINAL, FIRST, LAST, BASE, HEAD, PREVIOUS, a
 
 
 # Fill these two values only after the actual LFP review has passed.
-RESULT567 = None
-REV567 = None
+RESULT567 = '2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24'
+REV567 = 'bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d7f'
 NATIVE = Path('/workspace/.proof-native')
 PRIOR = NATIVE / 'hol-rows-356-567-v2'
 FOLDER = CLOUD / 'evidence' / PRIOR.name

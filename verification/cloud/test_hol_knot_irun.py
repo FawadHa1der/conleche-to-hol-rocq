@@ -177,6 +177,43 @@ class Predecessor(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run.reviewed_recipe(root,origins,review_hash)
 
+    def test_audit_review_and_exit_join(self):
+        folder = temp(self)
+        root = folder/'evidence'/'prior'
+        root.mkdir(parents=True)
+        folder567 = run.CLOUD/'evidence'/'hol-rows-356-567-v2'
+        raw = run.checked_bytes(folder567/'component-review.json',run.REV567)
+        record = json.loads(raw)
+        replay = run.checked_bytes(folder567/'checked-replay.json',record['review_sha256'])
+        checked = json.loads(replay)
+        h = run.RESULT567
+        origins = [(Path(str(i)),v) for i,v in enumerate(EARLIER)] + [(root,h)]
+        (root/'checked-replay.json').write_bytes(replay)
+        (root/'component-review.json').write_bytes(raw)
+        for f in ('driver-start.json','driver-exit.json','launch-tool-return.json','driver.log'):
+            (root/f).write_bytes(b'fixture')
+        end = dict(wait_status=0,exit_code=0,signal=None,result_sha256=h)
+        with patch.object(run,'CLOUD',folder),patch.object(run.hol_lfp_exit,'verify',return_value=end) as verify:
+            bindings = run.review_inputs(origins,checked)
+            self.assertEqual(len(bindings),6)
+            self.assertEqual(verify.call_args.args[0][-3:],['--last','567','--execute'])
+            (root/'terminal-tool-return.json').write_bytes(b'fixture')
+            self.assertEqual(len(run.review_inputs(origins,checked)),7)
+            for key,value in [('previous_review_sha256',h),('component_replay_accepted',False),
+                              ('source_changes',1),('proof_acceptance',True),('preserved_axioms',4),
+                              ('mathematical_prefix_after',907),('bodies',{})]:
+                with self.subTest(key=key),self.assertRaises(ValueError):
+                    run.check_review({**record,key:value},checked,origins)
+            for key,value in [('audit_reproduced',False),('full_port_complete',True),
+                              ('knot166_result_sha256','0'*64),('plan_sha256','0'*64)]:
+                with self.subTest(key=key),self.assertRaises(ValueError):
+                    run.check_review(record,{**checked,key:value},origins)
+            with patch.dict(end,signal=9),self.assertRaises(ValueError):
+                run.review_inputs(origins,checked)
+            (root/'checked-replay.json').write_bytes(replay+b' ')
+            with self.assertRaises(ValueError):
+                run.review_inputs(origins,checked)
+
 
 class Boundary(unittest.TestCase):
     before = (b'CLOUD_START\nNAT_MULTI_PARSE\tx\nCLOUD_STAGE2_STATE_END\tNAT\nLFP_BEGIN\n'

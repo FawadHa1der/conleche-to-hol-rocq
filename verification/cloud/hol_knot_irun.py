@@ -24,8 +24,8 @@ import replay_hol_knot as knot
 from replay_hol_stage2 import CLOUD, checked_bytes, prefix_digest, require
 from replay_hol_stage3 import commands
 
-RESULT567 = None
-REV567 = None
+RESULT567 = '2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24'
+REV567 = 'bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d7f'
 ROWS = (*previous.ROWS, 567)
 CHECKERS = {
     CLOUD / 'hol_parallel_hashes.py': 'f5490413295d6125b1590d3aca41e48ca3d9e62aa320ecd3c9efe847b91bdcfd',

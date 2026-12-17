@@ -30,3 +30,26 @@ Then run the independent review from the checkout root.
 ```
 
 No new replay credit. `proof_acceptance=false`, `full_port_complete=false`.
+
+## Pinned predecessor
+
+The [reviewed row 567 result](../hol-rows-356-567-v2/README.md) now
+supplies both digests. All [41 runner tests](runner-pinned-tests.log)
+and [10 reviewer tests](pinned-tests.log) passed after pinning. Both
+offline previews were byte-identical to their unpinned versions.
+From the checkout root, preview the complete live predecessor chain
+with an unused build directory.
+
+```sh
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -B -u verification/cloud/hol_knot_irun.py --build /workspace/.proof-native/hol-rows-568-715-v1 \
+  --through110 /workspace/.proof-native/hol-linux-knot-65-110-v9 a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9 \
+  --through166 /workspace/.proof-native/hol-rows-111-166-v8 8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d \
+  --through197 /workspace/.proof-native/hol-rows-167-197-v1 cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42 \
+  --through286 /workspace/.proof-native/hol-rows-198-286-v1 393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997 \
+  --through355 /workspace/.proof-native/hol-rows-287-355-v1 6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366 \
+  --through567 /workspace/.proof-native/hol-rows-356-567-v2 2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24 \
+  --review-sha256 bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d7f --last 715
+```
+
+Execution requires the monitored driver and normal resource checks.
+Preserve any failed attempts. No new replay credit.
