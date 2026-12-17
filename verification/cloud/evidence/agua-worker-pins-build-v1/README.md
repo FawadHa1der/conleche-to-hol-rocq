@@ -1,0 +1,36 @@
+# Check rule insertion and the pin loop after the capacity build
+
+This [source comparison](comparison.json) extends the [first combined
+selection](../agua-worker-capacity-build-v1/README.md) by seven files.
+It preserves the existing dependency graph and all prior targets.
+It matches the full 6,688-module traversal and all 95,479 imports.
+The initial and revised proof drafts differ in two local case splits in
+[RuleCopies](../../../../rocq/AguaLPendingRuleCopies.v). The [check](compare.py)
+removes proof bodies and requires identical remaining bytes, including
+all statements. The [initial copy](initial/AguaLPendingRuleCopies.v.txt)
+and plan are preserved. There are 48 additional worker queries
+and [52 additional x64 queries](queries.json).
+
+The proposed [bank update](../../../../rocq/AguaLPendingRuleBanks.v)
+follows the invocation of `cons_block_recs_push` through eleven-word
+descriptor copies, a nine-word header and publication. Nonempty
+tables still require source descriptors from array 200 and vector
+provenance. The vector witness supplies a matching site and preserved
+cell values. Ordering that site in the same execution, handling
+other publishers and maintaining the invariant through handoff
+still require proof.
+
+The [pin comparison](../../../../rocq/X64DriverNumericPins.v) extends
+the numeric execution across the length guard and the comparison
+of 21,375 bytes. Its success arm targets presize at step 375,322.
+The short-input and mismatch results use the error path. Preserve
+the same remaining choice stream and the possibility of an earlier
+return. The later miss continuation still needs alignment.
+
+Run `compare.py` from the repository root with the pinned Python.
+If compiler errors require changes, preserve both this proposal and
+the actual failure. Recheck every affected source hash and comparison.
+
+Static work only. The projected 174 targets require new compiler
+receipts and a separately registered full kernel profile.
+`proof_acceptance=false`, `full_port_complete=false`.
