@@ -84,3 +84,6 @@ python3 -B "$tool" verify --sha256 "$p"
 
 The original replay remains failed. This procedure grants zero proof
 credit. `proof_acceptance=false` and `full_port_complete=false`.
+
+The [original eight cases](tests.log) and [expanded suite](tests-restore.log)
+passed. The expanded suite includes the temporary restore exercise.
