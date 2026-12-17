@@ -99,7 +99,8 @@ Proof.
     + pose proof (AguaLPendingPoolArithmetic.worker _ _ _ _ _ _ Check) as Kept.
       pose proof (AguaLPendingScratchPool.slices _ _ Inputs
         (AguaLPendingScratchPool.high _ _ _ _ Enter) Kept) as Pool.
-      pose proof (AguaLPendingPersistentFrame.worker _ _ _ _ _ _ Flag Check) as Frame.
+      pose proof (AguaLPendingPersistentFrame.worker k v g
+        (setLoc (setLoc (setLocs entered [4%nat] evs) 2 g) 3 v) cvs t Flag Check) as Frame.
       exact (drop _ _ _ _ Drop (carry _ _
         (AguaLPendingPoolHistory.active _ _ Frame) (proj1 (proj2 Pool))
         (enter _ _ _ _ Enter Table))).
