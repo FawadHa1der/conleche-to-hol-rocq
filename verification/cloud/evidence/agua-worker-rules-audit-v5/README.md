@@ -13,3 +13,24 @@ The [plan](retry-plan.json) rehashes all 6,345 sources and reparses
 reports, pins and matching compiler origins again.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler result
+
+The [driver](verify-driver.log) exited successfully. The [origin
+review](check-origins.log) verified all 6,345 compiler results across
+79,119 files. There were 6,336 matching reuses and 9 new
+compiles. No modules failed or were blocked. The [archive](verify.json)
+matched all 12,804 files. The new objects are [saved separately](new-compiler-outputs.tar.gz.sha256).
+
+The [closed context](closed-AguaLWorkerRulesAssumptions.json) is
+bound to the successful compiler receipt. The separate
+[reconstruction](recheck-merged.json) reproduces the original 529
+worker and 89 rule queries from 177 files and checks the corresponding
+[log](merged.log). That second check alone does not verify receipts.
+
+AguaLPendingRuleStartResolved.both gives infer and whnf effects
+assuming the ordered visit and handoff, graph, table, sort and name
+facts, parameter sources and rule histories. Deriving all these facts
+from the initial machine and maintaining the histories are still open.
+
+These additions await recursive kernel checking. `full_port_complete=false`.
