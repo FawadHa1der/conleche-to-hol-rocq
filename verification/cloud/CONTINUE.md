@@ -584,9 +584,10 @@ four new types and eight witnesses matched. The [row 166 review](evidence/hol-ro
 extended the mathematical prefix from 451 to 507. The [row 197 review](evidence/hol-rows-167-197-v1/README.md)
 extended it to 538. The [row 286 review](evidence/hol-rows-198-286-v1/README.md)
 extended it to 627. The [row 355 review](evidence/hol-rows-287-355-v1/README.md)
-covers **696 of 1,758** mathematical sources with 1,062 remaining.
-The next row is 356. Keep all five reviewed builds. The current
-review digest is `cb973a0d3f3cb663b1ddf4fcdffdea0becb2f824d494bb7f67846762b0633bba`.
+extended it to 696. The [row 567 review](evidence/hol-rows-356-567-v2/README.md)
+covers **908 of 1,758** mathematical sources with 850 remaining.
+The next row is 568. Keep all six reviewed builds. The current
+review digest is `bd9530609e64ee04ceaa4f9867f06b79540296a1c689f21430f56ded7c591d7f`.
 
 | Build under `/workspace/.proof-native/` | Reviewed result SHA-256 |
 | --- | --- |
@@ -595,6 +596,7 @@ review digest is `cb973a0d3f3cb663b1ddf4fcdffdea0becb2f824d494bb7f67846762b0633b
 | hol-rows-167-197-v1 | `cb7287bd77aded3dd06820bf6d632b49c5901aa2b51948050818a8493d47ad42` |
 | hol-rows-198-286-v1 | `393bc17bfa040b60ead8c8c66f15d27a26a32aeabd54d6f59d3fb0788c6e8997` |
 | hol-rows-287-355-v1 | `6678900ac8cec6c160f8d8a75868e00751561d67a6781ef590057d9e3f3a3366` |
+| hol-rows-356-567-v2 | `2b313825a8239a44d9a581de83a55e59905d23f9dd123d8629761f973fc0ea24` |
 
 The [row 166 component review](evidence/hol-rows-111-166-v8/component-review.json)
 has SHA-256 `ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c`.
@@ -684,14 +686,21 @@ The [natural operation preview](evidence/hol-nat-ops-preview-v1/README.md)
 checks both polymorphic equations at row 287. The [live replay and
 independent review](evidence/hol-rows-287-355-v1/README.md) verified
 both maps, all 294 closed exports and 26 basic definitions. Retain
-the full records and all earlier initializers for the extension
-beginning at row 356. The [new monitored request](evidence/hol-rows-356-567-v2/README.md)
-through row 567 has started. Check its process and receipts first.
-The [new supervisor](evidence/hol-sha256-v1/README.md) only overlaps
-input hashing within a sweep. Each command runs separately with
-the same limits. The historical receipt pins are unchanged. New
-rows require successful replay, reconstruction and independent
-review before extending the 696-source boundary.
+the full records and all earlier initializers. The [replay through
+row 567](evidence/hol-rows-356-567-v2/README.md) passed all 194
+commands, reconstruction and independent review. The complete
+archive uses Zstandard. Its 212 additional sources have 810 closed
+exports, 107 declarations and one datatype. The [new supervisor](evidence/hol-sha256-v1/README.md)
+overlaps input hashing within each sweep. Every command still
+runs separately with the same limits. All historical receipt pins
+are unchanged.
+
+The [next independent review](evidence/hol-rows-568-715-v1/README.md)
+covers source_fueledRun and its consumers. Start with the
+[runner checks](evidence/hol-irun-runner-v1/README.md). Keep the
+three relation witnesses and count the least relation once in the
+full registry. No additional mathematical sources are credited
+until replay, reconstruction and independent review all pass.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive

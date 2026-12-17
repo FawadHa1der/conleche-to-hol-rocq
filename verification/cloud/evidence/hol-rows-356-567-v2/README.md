@@ -83,3 +83,19 @@ zstd -qdc "$d/build.tar.zst" | tar -df - -C /workspace/.proof-native
 
 This checkpoint records successful execution. Replay reconstruction
 and independent review are required before crediting the segment.
+
+## Reviewed replay
+
+The [reconstruction](checked-replay.json) reproduced the audit,
+command input maps and all five preceding results. The [independent
+review](component-review.json) accepted 212 unchanged mathematical
+sources and 810 closed exports. It checked 78 direct and 29 recursive
+definitions, the new source_lfp_datum type, two witnesses and 15
+projections. The registry gained 111 constants and 109 basic definitions.
+All three axioms and 34 rewrites were preserved. The two changes of
+bound names in declarations and two in exports passed typed checks.
+
+The accepted prefix grew from 696 to **908 of 1,758** sources.
+There are 1,019 registered OCaml units. The [next selection](../hol-rows-568-715-v1/README.md)
+begins at row 568. The remaining 850 sources and the end-to-end
+correspondences remain open. `full_port_complete=false`.
