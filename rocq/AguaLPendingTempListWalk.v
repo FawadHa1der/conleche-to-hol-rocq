@@ -73,7 +73,9 @@ Proof.
   injection Done as Signal End. subst flag next.
   cbn [step evalArgs evalE bind] in Last. injection Last as Return LastState. subst t.
   cbn [recursive evalArgs evalE bind locals setHeap] in Eval. injection Eval as Eq. subst vs.
-  destruct (IH _ _ _ _ Call) as [KeepAll FilledTail]. unfold Result. rewrite setLocs_heap.
+  destruct (IH _ _ _ _ Call) as [KeepAll FilledTail].
+  (* A singleton output list only updates the local register. *)
+  change (Keep (heap s) (heap u) /\ Filled (heap u) (locals s 2) (locals s 1)).
   exact (prepend (heap s) (heap u) (locals s 2) (locals s 1) (locals s x)
     (proj1 (Z.leb_gt _ _) Narrow) Slot More KeepAll FilledTail).
 Qed.

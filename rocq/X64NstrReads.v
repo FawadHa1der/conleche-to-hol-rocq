@@ -3,11 +3,11 @@
     reader's arena commit. The string slots were never presized. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words AguaL AguaLArrayWrites AguaLBceState
-  AguaLArenaMemory AguaLAbiBinaryValues AguaLCheckLoadedPresize
+  AguaLArenaMemory AguaLArenaWriteRecord AguaLAbiBinaryValues AguaLCheckLoadedPresize
   AguaLCheckLoadedNanonFind AguaLCheckLoadedNanonPush AguaCheckerTable
   X64NanonPushReads X64RomCopyPrepSource X64RomCommitSource.
 Import ListNotations X64Words AguaL AguaLArrayWrites AguaLBceState
-  AguaLArenaMemory AguaLAbiBinaryValues AguaLCheckLoadedPresize
+  AguaLArenaMemory AguaLArenaWriteRecord AguaLAbiBinaryValues AguaLCheckLoadedPresize
   AguaLCheckLoadedNanonFind AguaLCheckLoadedNanonPush
   X64NanonPushReads X64RomCopyPrepSource X64RomCommitSource.
 Open Scope Z_scope.
@@ -37,14 +37,57 @@ Proof.
   rewrite nth_setAt, word_index_eq, Diff. reflexivity.
 Qed.
 
+(** Factor the frame calculation through word projections. In particular,
+    do not reduce getZ on the nested concrete heap to compare two reads. *)
+Lemma control_write m j v :
+  words (set64 m (tier0 1) j v) (tier0 1) =
+    setZ (words m (tier0 1)) (U j) v.
+Proof. reflexivity. Qed.
+
+Local Opaque set64.
+Lemma control_words input pins :
+  words (nanonPushed input pins) (tier0 1) =
+  words (set64 (presized input pins) (tier0 1) (W 34) (W 1)) (tier0 1).
+Proof.
+  unfold nanonPushed. rewrite !control_write.
+  rewrite !words_set64_other by discriminate. reflexivity.
+Qed.
+
+Lemma copied_control input pins :
+  words (copiedEq input pins) (tier0 1) =
+  words (set64 (presized input pins) (tier0 1) (W 34) (W 1)) (tier0 1).
+Proof.
+  unfold copiedEq, copiedE.
+  rewrite words_set64_other by discriminate.
+  rewrite words_set64_other by discriminate.
+  exact (control_words input pins).
+Qed.
+
+Lemma advanced_control input pins i :
+  ld64 (advancedHeap input pins) (tier0 1) i =
+  ld64 (set64 (set64 (presized input pins) (tier0 1) (W 34) (W 1))
+    (tier0 1) (W 0) (W 2)) (tier0 1) i.
+Proof.
+  unfold advancedHeap, ld64. rewrite !control_write.
+  rewrite copied_control, control_write. reflexivity.
+Qed.
+
+Lemma advanced_slots input pins i :
+  ld64 (advancedHeap input pins) (tier0 36) i =
+  ld64 (presized input pins) (tier0 36) i.
+Proof.
+  unfold advancedHeap, copiedEq, copiedE, nanonPushed, ld64.
+  rewrite !words_set64_other by discriminate. reflexivity.
+Qed.
+
+Local Opaque ld64 advancedHeap.
 Lemma control_zero input pins i :
   X64Words.eqb (W 0) i = false -> X64Words.eqb (W 34) i = false ->
   U i < 256 ->
   ld64 (advancedHeap input pins) (tier0 1) i = Ok (W 0).
 Proof.
   intros Cursor Nanon Fit.
-  change (ld64 (set64 (set64 (presized input pins) (tier0 1) (W 34) (W 1))
-    (tier0 1) (W 0) (W 2)) (tier0 1) i = Ok (W 0)).
+  rewrite advanced_control.
   rewrite skip_control by exact Cursor. rewrite skip_control by exact Nanon.
   apply presized_zero_read.
   - cbn [In]. unfold tier0. intuition discriminate.
@@ -55,13 +98,12 @@ Lemma slot_zero input pins i : U i < 8 ->
   ld64 (advancedHeap input pins) (tier0 36) i = Ok (W 0).
 Proof.
   intro Fit.
-  change (ld64 (presized input pins) (tier0 36) i = Ok (W 0)).
+  rewrite advanced_slots.
   apply presized_zero_read.
   - cbn [In]. unfold tier0. intuition discriminate.
   - pose proof (proj2 nstr_room). lia.
 Qed.
 
-Local Opaque advancedHeap.
 Lemma find_reads input pins :
   let m := advancedHeap input pins in
   ld64 m (tier0 36) (W 0) = Ok (W 0) /\

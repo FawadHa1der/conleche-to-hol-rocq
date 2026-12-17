@@ -76,8 +76,5 @@ Proof.
   - intro Eq. apply (f_equal U) in Eq. rewrite !U_W in Eq. discriminate.
 Qed.
 End X64InternalImage.
-Print Assumptions X64InternalImage.checker_host.
-Print Assumptions X64InternalImage.nstr_pc.
-Print Assumptions X64InternalImage.error_pc.
-Print Assumptions X64InternalImage.abort_pc.
-Print Assumptions X64InternalImage.exhausted_pc.
+Print Assumptions X64InternalImage.checker_host X64InternalImage.nstr_pc
+  X64InternalImage.error_pc X64InternalImage.abort_pc X64InternalImage.exhausted_pc.

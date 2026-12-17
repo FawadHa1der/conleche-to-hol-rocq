@@ -1,7 +1,7 @@
 (** The string and list helpers publish either pin 53 or the first
     return value of str_param_sort. The latter is the parameter handle
     obtained before the calls to intern_succ and intern_sort. *)
-From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.
+From Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat ZArith.ZArith.
 From ConLeche Require Import X64Words AguaL AguaLStage AguaLBceLoads AguaLBceState
   AguaLArenaMemory AguaLArenaPromotionList AguaLProtectedArray AguaLPendingNameFrame
   AguaLPendingLqPath AguaLPendingPersistentCode AguaLPendingWorkerGraphCode
@@ -50,10 +50,10 @@ Proof.
   change (Low (locals c 1)).
   assert (Back : locals c 1 = locals b 1).
   { destruct (AguaLPendingPinReadLevel.called _ _ _ _ _ _ Third) as (ys & ws & v & _ & Invoke & Eq).
-    subst c. change (locals v 1 = locals b 1). now rewrite (@invoke_locals _ _ _ _ _ _ _ Invoke). }
+    rewrite Eq. change (locals v 1 = locals b 1). now rewrite (@invoke_locals _ _ _ _ _ _ _ Invoke). }
   assert (Earlier : locals b 1 = locals a 1).
   { destruct (AguaLPendingPinReadLevel.called _ _ _ _ _ _ Second) as (ys & ws & v & _ & Invoke & Eq).
-    subst b. change (locals v 1 = locals a 1). now rewrite (@invoke_locals _ _ _ _ _ _ _ Invoke). }
+    rewrite Eq. change (locals v 1 = locals a 1). now rewrite (@invoke_locals _ _ _ _ _ _ _ Invoke). }
   rewrite Back,Earlier,Last.
   exact Narrow.
 Qed.

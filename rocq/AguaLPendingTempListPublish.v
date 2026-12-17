@@ -97,7 +97,7 @@ Proof.
   injection Done as Signal Last. subst flag mid.
   pose proof (read_only_step _ _ _ AguaLPendingTempListRead.closed
     (read_only_exec _ _ AguaLPendingTempListRead.closed k) b _ r t Safe Rest) as Final.
-  rewrite Final,setLocs_heap. exact (publish _ _ _ _ _ _ _ _ (@First _ _ _ _ _ _ _ _ _ Path) Eval Call).
+  rewrite Final,setLocs_heap. exact (publish _ _ _ _ _ _ _ _ (@AguaLPendingLqPath.First _ _ _ _ _ _ _ _ _ Path) Eval Call).
 Qed.
 Lemma single k : Good "str_ls1" k (body AguaCheckerSourceFn1549).
 Proof.
