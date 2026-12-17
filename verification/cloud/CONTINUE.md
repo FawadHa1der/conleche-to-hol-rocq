@@ -641,6 +641,8 @@ The [natural operation preview](evidence/hol-nat-ops-preview-v1/README.md)
 checks both polymorphic equations at row 287 in the source plan
 through 355. The projected registry depends on rows 198–286.
 Bind the reviewed live predecessor before executing any extension.
+The [separate runner](evidence/hol-nat-runner-v1/README.md) keeps execution
+disabled until both the row 286 result and independent review are pinned.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
