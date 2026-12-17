@@ -339,8 +339,10 @@ paths or selecting those directories as compiler origins. The shared
 storage operation recovered 2.39 GB of filesystem space. A [second
 index](evidence/rocq-staged-sources-v2/README.md) covers staged
 sources from 27 earlier failed startup and branch trials. Restore
-those sources before recovering a whole object batch or rechecking
-a historical build. The second index freed another 1.25 GB.
+their [second metadata selection](evidence/rocq-reuse-review-v2/README.md)
+before the staged sources and any earlier object recovery or historical
+review. The second index freed 1.25 GB and the metadata pass recovered
+another 0.54 GB.
 For the [32 later compact retries](evidence/rocq-staged-sources-v3/README.md),
 restore the selected staged sources before earlier object recovery or
 historical inspection. This includes the previous worker guard, Eq
