@@ -264,6 +264,15 @@ Local Lemma moved_owned d :
   (exists old, load 8 (dmem d) (offset (regs d RSP) 48) = Some old).
 Proof. exact (fun H => H). Qed.
 
+Local Lemma off_stack_chain z y x d limit q :
+  dmem z q = dmem (setReg y RAX (W 2)) q ->
+  dmem y q = dmem x q -> dmem x q = dmem d q ->
+  dmem (compared (compared z limit) (W 2)) q = dmem d q.
+Proof.
+  intros Z Y X. change (dmem z q = dmem y q) in Z.
+  exact (eq_trans Z (eq_trans Y X)).
+Qed.
+
 Theorem check_parent b G input pins extra origin r u :
   LayoutOk G -> layoutTable G = checkerTable ->
   pins = AguaCheckerInlinedData0001 ++ extra -> ParentOffStack b G ->
@@ -311,7 +320,8 @@ Proof.
     + reflexivity.
     + exact (cr_cursor _ _ _ _ _ _ Result).
     + exact Fit.
-  - intros q Off. exact (eq_trans (Same48 q Off) (eq_trans (Same24 q Off) (Same16 q Off))).
+  - intros q Off. exact (off_stack_chain z y x d limit q
+      (Same48 q Off) (Same24 q Off) (Same16 q Off)).
 Qed.
 
 End X64RomParentSteps.
