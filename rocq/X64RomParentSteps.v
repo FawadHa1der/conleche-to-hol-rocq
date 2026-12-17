@@ -125,6 +125,52 @@ Proof.
 Qed.
 
 
+Local Lemma length_read d limit :
+  load 8 (dmem d) (addr d (slot R15 1488)) = Some (U limit) ->
+  load 8 (dmem d) (addr (plusEight d) (slot R15 1488)) = Some (U limit).
+Proof. exact (fun H => H). Qed.
+
+Local Lemma length_guard b n (Q : X64.state -> Prop) d limit :
+  ParentImage b (dmem d) ->
+  load 8 (dmem d) (addr d (slot R15 1488)) = Some (U limit) ->
+  10 <= U limit ->
+  resume n Q (State (compared d limit) (romNameOffset b 186)) ->
+  resume (Datatypes.S (Datatypes.S n)) Q (State (plusEight d) (romNameOffset b 177)).
+Proof.
+  intros Code Read Fit Next.
+  refine (compare_read b (Datatypes.S n) Q d 177 7 (slot R15 1488) limit
+    (op_177 b) Code (length_read d limit Read) _).
+  refine (parent_step b n Q (compared d limit) _ _ _ _ (op_184 b) Code _).
+  cbn [interp].
+  assert (Fall : test CA (status (compared d limit)) = false) by exact (at_most_length limit Fit).
+  rewrite Fall. exact Next.
+Qed.
+
+Local Lemma cursor_guard b (Q : X64.state -> Prop) d :
+  ParentImage b (dmem d) -> NameSlot d 6 (W 2) ->
+  Q (State (compared d (W 2)) (romNameOffset b 209)) ->
+  resume 2 Q (State (plusEight d) (romNameOffset b 195)).
+Proof.
+  intros Code Slot Next.
+  refine (compare_read b 1%nat Q d 195 5 (slot RSP 48) (W 2) (op_195 b) Code _ _).
+  { rewrite parent_sp48. exact Slot. }
+  refine (parent_step b 0%nat Q (compared d (W 2)) _ _ _ _ (op_200 b) Code _).
+  cbn [interp]. change (test CAE (status (compared d (W 2)))) with true.
+  cbn [All]. apply resume_done. exact Next.
+Qed.
+
+Local Lemma final_four b (Q : X64.state -> Prop) d :
+  ParentImage b (dmem d) -> NameSlot d 6 (W 2) ->
+  Q (State (compared d (W 2)) (romNameOffset b 209)) ->
+  resume 4 Q (State d (romNameOffset b 186)).
+Proof.
+  intros Code Slot Next.
+  refine (reload b 3%nat Q d 186 (slot RSP 48) (op_186 b) Code _ _).
+  { rewrite parent_sp48. exact Slot. }
+  refine (plus b 2%nat Q d 191 (op_191 b) Code _).
+  exact (cursor_guard b Q d Code Slot Next).
+Qed.
+
 Lemma twelve_steps b d limit :
   ParentImage b (dmem d) -> regs d RAX = W 0 -> regs d RDI = W 2 ->
   (exists old, load 8 (dmem d) (offset (regs d RSP) 16) = Some old) ->
@@ -153,20 +199,8 @@ Proof.
   refine (reload b 7%nat _ z 168 (slot RSP 48) (op_168 b) Z _ _).
   { rewrite parent_sp48. exact Index. }
   refine (plus b 6%nat _ z 173 (op_173 b) Z _).
-  refine (compare_read b 5%nat _ z 177 7 (slot R15 1488) limit (op_177 b) Z Length _).
-  pose (t := compared z limit).
-  refine (parent_step b 4%nat _ t _ _ _ _ (op_184 b) Z _).
-  cbn [interp].
-  assert (Fall : test CA (status t) = false) by exact (at_most_length limit Fit).
-  rewrite Fall. cbn [All].
-  refine (reload b 3%nat _ t 186 (slot RSP 48) (op_186 b) Z _ _).
-  { rewrite parent_sp48. exact Index. }
-  refine (plus b 2%nat _ t 191 (op_191 b) Z _).
-  refine (compare_read b 1%nat _ t 195 5 (slot RSP 48) (W 2) (op_195 b) Z _ _).
-  { rewrite parent_sp48. exact Index. }
-  refine (parent_step b 0%nat _ (checked d limit) _ _ _ _ (op_200 b) Z _).
-  cbn [interp]. change (test CAE (status (checked d limit))) with true.
-  cbn [All]. apply resume_done. reflexivity.
+  refine (length_guard b 4%nat _ z limit Z Length Fit _).
+  refine (final_four b _ (compared z limit) Z Index _). reflexivity.
 Qed.
 
 Local Transparent resume.

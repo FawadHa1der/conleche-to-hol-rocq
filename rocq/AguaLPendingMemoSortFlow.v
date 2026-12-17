@@ -17,7 +17,7 @@ Module AguaLPendingMemoSortFlow.
 Local Notation P := AguaCheckerSourceProgram.
 Module F := AguaLPendingMemoSortFrame.
 Module G := AguaLPendingWorkerGraphCode.
-Local Opaque AguaCheckerSourceProgram W U exec invoke set64.
+Local Opaque AguaCheckerSourceProgram W U exec set64.
 Section Route.
 Variable root : string.
 Variable fuel : nat.

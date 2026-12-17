@@ -133,7 +133,7 @@ Local Ltac do_assign := sequence;apply assign;[intros Eq;discriminate Eq|cbv bet
 Lemma initial k s : A.Scope "infer_forall" k (body AguaCheckerSourceFn0760) s Any Any.
 Proof.
   cbn [body AguaCheckerSourceFn0760].
-  do_guard. intros _. do_call. intros ? ? _ _. do_call. intros vs m After _.
+  do_guard. intros _. do_call. intros firstReply initialHeap _ _. do_call. intros vs m After _.
   do_guard. intros _. do_assign. intros u Tier.
   change (Ok (R.Tier (hd (W 0) vs)) = Ok u) in Tier. injection Tier as T. subst u.
   do_assign. intros i _. do_guard. intros Open. do_guard. intros Count.
@@ -171,7 +171,7 @@ Proof.
   - intros _. do_assign. intros ? _. do_assign. intros ? _.
     do_guard. intros _. do_guard. intros _.
     do_assign. intros ? _. do_assign. intros ? _.
-    do_call. intros ? m1 Inst S1. do_call. intros ? m2 Infer S2. do_call. intros vs m Whnf S3.
+    do_call. intros instReplies m1 Inst S1. do_call. intros inferReplies m2 Infer S2. do_call. intros vs m Whnf S3.
     do_guard. intros _. do_assign. intros tier Tier.
     change (Ok (R.Tier (hd (W 0) vs)) = Ok tier) in Tier. injection Tier as T. subst tier.
     do_assign. intros i _. do_guard. intros Open. do_guard. intros Count.
