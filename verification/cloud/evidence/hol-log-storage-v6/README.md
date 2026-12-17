@@ -87,3 +87,8 @@ credit. `proof_acceptance=false` and `full_port_complete=false`.
 
 The [original eight cases](tests.log) and [expanded suite](tests-restore.log)
 passed. The expanded suite includes the temporary restore exercise.
+
+The published [manifest](manifest.json) has SHA-256
+`2da999d9ed94b8501550d882ea51ee938342693a6dcdeb7f34059eaa6871477f`.
+All 3,134 archive entries were enumerated. The archived log matched
+the surviving 558,177,934 bytes. Use this digest for recovery.

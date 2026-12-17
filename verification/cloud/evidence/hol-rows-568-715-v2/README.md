@@ -40,3 +40,18 @@ subsequent input map. The [saved request](request.gz) contains
 6,653 runtime inputs. The [driver prefix](driver-prefix.gz) and
 [admission](admission.gz) are preserved separately. This checkpoint
 claims no runtime result.
+
+## Incomplete replay at row 603
+
+Command 139 initialized Source_fueled_run and reached its 36th
+new source, Source_container_generated_history. HOL rejected the
+definition with nine unbound names. See the [failure inspection](inspect-failure.log)
+for the precise diagnostic. The [monitor](verify-driver.log) recorded
+a normal driver exit with code 1. The runtime exited 2 after 1,336.30
+seconds and peaked at 666,558,464 sampled bytes. Its prefix, admission,
+request, 6,653 inputs, receipt and evidence hashes were checked.
+
+The [archive](build.tar.zst.sha256) matches the [3,134 original entries](verify-archive.log).
+No audit, reconstruction or review succeeded. Keep both failed attempts.
+Resolve the definition dependencies before another replay. No new sources
+are credited. `proof_acceptance=false`, `full_port_complete=false`.

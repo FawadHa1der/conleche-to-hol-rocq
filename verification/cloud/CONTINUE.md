@@ -724,8 +724,11 @@ full registry. No additional mathematical sources are credited
 until replay, reconstruction and independent review all pass.
 All five [isolated proofs](evidence/hol-row-568-focus-v1/README.md)
 ran successfully with the bounded tactics. The [full retry](evidence/hol-rows-568-715-v2/README.md)
-starts from the reviewed row 567 state. Keep its original and staged
-source pins distinct. The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
+passed row 568 initialization but stopped in row 603. Nine names in
+Source_container_generated_history were unbound at definition time.
+Check the actual definition order before the next replay. Keep the
+accepted prefix at 908. Restore the [v1 runtime log](evidence/hol-log-storage-v6/README.md)
+before historical inspection of that failure. The [decoder preflight](evidence/hol-rows-716-1001-v1/README.md)
 requires a fully reviewed predecessor before execution.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
