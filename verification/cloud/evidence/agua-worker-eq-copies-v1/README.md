@@ -82,3 +82,23 @@ and change times are outside the archive format. Never regenerate the
 plan from a sparse trial or waive a changed digest.
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+All [nine tests](tests.log) passed. The live plan excludes every
+original command input and output. The [successful successor](../agua-worker-list-stores-v2/README.md)
+is the current worker selection.
+
+## Reviewed selection
+
+The [worker index](plan.json) has SHA-256
+`9e0e45cae60c339d5fb009e7743633c666a6bf99b66f2a294628a38f52072017`.
+The live comparison identified 9,118 duplicate objects
+with 682,602,849 logical bytes. The roster and hashes were checked before
+retirement. Each entry is a single object basename.
+
+| Trial | Eligible objects |
+|---|---:|
+| [agua-worker-list-stores-v1](../agua-worker-list-stores-v1/README.md) | 5,952 |
+| [x64-rom-eq-return-v1](../x64-rom-eq-return-v1/README.md) | 1,554 |
+| [x64-rom-eq-return-v2](../x64-rom-eq-return-v2/README.md) | 1,612 |
+
+`proof_acceptance=false`, `full_port_complete=false`.
