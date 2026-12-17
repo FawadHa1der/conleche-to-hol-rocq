@@ -14,3 +14,20 @@ account for the possibility of early return. Execution from ca_enter
 to the anonymous miss still needs alignment.
 
 This is a source plan. `proof_acceptance=false`, `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 1,809 verified reuses, 0 new successes,
+1 direct failures and 7 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 3,675 files and the [origin check](check-origins.log) verified
+1,809 successful compiles across 25,006 files.
+
+The sole new compiler command reached the wall limit in
+X64StoreNumericBytes.numeric_load. The timing trace ends immediately
+after Proof. The next tactic destructs the literal then attempts
+reflexivity on the full symbolic payload. The seven dependent modules
+did not compile in this attempt. Preserve the exact decoder and all
+public proof statements when factoring the payload calculation.
+
+No new kernel credit is claimed. `full_port_complete=false`.
