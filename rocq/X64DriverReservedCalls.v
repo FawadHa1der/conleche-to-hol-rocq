@@ -54,12 +54,12 @@ Definition Returned ls zero : ResumeAt :=
 Definition ThroughSort ls zero : ResumeAt :=
   Trace 3 true (internSortPC b) (afterSort b) "intern_sort" AguaCheckerInlinedFn0831
     (finishSort ls zero) (Returned ls zero).
-Definition ThroughSucc ls : ResumeAt :=
+Definition ThroughSucc ls : ResumeAt := fun n u rest m =>
   Trace 2 true (internSuccPC b) (afterSucc b) "intern_succ" AguaCheckerInlinedFn0832
-    (finishSucc ls) (ThroughSort ls).
-Definition ThroughZero : ResumeAt :=
+    (finishSucc ls) (ThroughSort ls (regs (machine u) RAX)) n u rest m.
+Definition ThroughZero : ResumeAt := fun n u rest m =>
   Trace 1 false (internZeroPC b) (afterZero b) "intern_zero" AguaCheckerInlinedFn0833
-    finishZero ThroughSucc.
+    finishZero (ThroughSucc (regs (machine u) RAX)) n u rest m.
 
 Lemma after_sort ls zero succ n u rest m :
   Setup b G -> drive numericExecute n y bits = Some (u,rest) ->
@@ -115,7 +115,7 @@ Proof.
   intros SetupOk Before Good L Ret.
   refine (guarded_call b G input pins y bits (afterZero b) succOctets 2 true
     (internSuccPC b) "intern_succ" AguaCheckerInlinedFn0832 (finishSucc ls)
-    (ThroughSort ls) n u rest m ltac:(lia) (succ_slice b) (succ_rows b)
+    (ThroughSort ls (regs (machine u) RAX)) n u rest m ltac:(lia) (succ_slice b) (succ_rows b)
     succ_lookup (succ_label b) eq_refl ltac:(rewrite succ_frame; lia) succ_results
     SetupOk Before Good _).
   intros count s final last t Whole [At [_ Restored]].
@@ -134,7 +134,7 @@ Proof.
   intros SetupOk Before Good Ret.
   refine (guarded_call b G input pins y bits (afterLs b) zeroOctets 1 false
     (internZeroPC b) "intern_zero" AguaCheckerInlinedFn0833 finishZero
-    ThroughSucc n u rest m ltac:(lia) (zero_slice b) (zero_rows b)
+    (ThroughSucc (regs (machine u) RAX)) n u rest m ltac:(lia) (zero_slice b) (zero_rows b)
     zero_lookup (zero_label b) eq_refl ltac:(rewrite zero_frame; lia) zero_results
     SetupOk Before Good _).
   intros count s final last t Whole [At [_ Restored]].

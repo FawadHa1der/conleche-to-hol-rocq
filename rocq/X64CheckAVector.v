@@ -96,7 +96,9 @@ Qed.
 Local Lemma store_memory b G d len :
   dmem (machine (atStore b G d len)) = dmem (vectorWrite G (savedBoth d)).
 Proof.
-  unfold atStore, written. cbn [machine]. apply write_memory. reflexivity.
+  assert (Written : forall t, dmem (written G t len) = dmem (vectorWrite G t)).
+  { intro t. unfold written. apply write_memory. reflexivity. }
+  exact (Written (savedBoth d)).
 Qed.
 
 Lemma vector_outer b G m d len :

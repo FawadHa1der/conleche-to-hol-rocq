@@ -53,12 +53,12 @@ Definition Returned ls zero : ResumeAt :=
 Definition ThroughSort ls zero : ResumeAt :=
   Trace 3 true (internSortPC b) (afterSort b) "intern_sort" AguaCheckerInlinedFn0831
     (finishSort ls zero) (Returned ls zero).
-Definition ThroughSucc ls : ResumeAt :=
+Definition ThroughSucc ls : ResumeAt := fun n u rest m =>
   Trace 2 true (internSuccPC b) (afterSucc b) "intern_succ" AguaCheckerInlinedFn0832
-    (finishSucc ls) (ThroughSort ls).
-Definition ThroughZero : ResumeAt :=
+    (finishSucc ls) (ThroughSort ls (regs (machine u) RAX)) n u rest m.
+Definition ThroughZero : ResumeAt := fun n u rest m =>
   Trace 1 false (internZeroPC b) (afterZero b) "intern_zero" AguaCheckerInlinedFn0833
-    finishZero ThroughSucc.
+    finishZero (ThroughSucc (regs (machine u) RAX)) n u rest m.
 
 Lemma carry_published ls zero n u rest m :
   Setup b G -> Slots b G (machine u) ->
