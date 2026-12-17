@@ -312,8 +312,10 @@ command inputs, outputs and failures. Their combined storage savings
 were 1.29 GB.
 
 For historical inspection of any of the [45 closed compiler
-trials](evidence/rocq-staged-sources-v1/README.md), restore staged
-sources first. This also applies before reviewing the original coqdep
+trials](evidence/rocq-staged-sources-v1/README.md), restore the
+[reuse markers and summaries](evidence/rocq-reuse-review-v1/README.md)
+first, then the staged sources. The metadata pass recovered another
+1.18 GB. This also applies before reviewing the original coqdep
 paths or selecting those directories as compiler origins. The shared
 storage operation recovered 2.39 GB of filesystem space. A [second
 index](evidence/rocq-staged-sources-v2/README.md) covers staged

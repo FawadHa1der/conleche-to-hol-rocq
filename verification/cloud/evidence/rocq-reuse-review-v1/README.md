@@ -101,3 +101,27 @@ Reserve space for the selected independent copies and one inode per file, includ
 Then restore the matching rocq-staged-sources generation, any shared cold cache required by the object-recovery procedure, and the earlier object copies. For a batch-wide prior recovery, restore the metadata and staged sources for every member of that batch, even when members span generations. Only then perform a full historical comparison, replay, or direct reuse. Do not run this metadata tool against trees already rehydrated at a lower layer.
 
 This storage work gives no proof credit. proof_acceptance=false and full_port_complete=false.
+
+## Generation 1 applied
+
+The [committed plan](plan.json) has SHA-256
+`aa802bc311f6b0857e1c81c8e692836c9538c63c310654be85bbe46ecb11bcab`. It
+covers 168,205 records in 45 closed trials. The
+[trial retirement](trial-retire.json) and [full trial recovery](trial-restore.json)
+matched 761 files and 3,917,829 bytes. The [next preview](trial-checked.json)
+had no further changes. All five current origin checks reproduced
+their published logs byte for byte.
+
+The [full operation](retired.json) covered 847,535,911 logical bytes.
+The [post-check](checked.json) found zero changes and the
+[restore preview](restore-preview.json) matched every per-trial
+count. Filesystem availability rose to 7,498,694,656 bytes, about
+1.18 GB above the preflight value. The [origin hashes after retirement](origins-after.log)
+match [those after the trial](origins-trial.log). Reproduce those
+checks with the original Python, `-B verification/cloud/rocq_incremental.py`,
+the installed Linux prefix, one `--origin` per invocation and
+`--check-origins`. Compare stdout against the named published log.
+
+Use generation 1 and the digest above when recovering these 45
+trees. Restore this metadata layer before the matching staged
+sources, caches and objects. No proof result changes.
