@@ -214,5 +214,105 @@ class TestRecovery(unittest.TestCase):
                     tool.operation(BUILD, BUILD, action, pin)
 
 
+class TestSecondFailure(unittest.TestCase):
+    def test_receipt_generation_must_match_every_field(self):
+        case = tool.V2
+        build = BUILD.parent / case.name
+        result, receipt = records()
+        last = result['commands'][-1]
+        last.update(cwd=str(build), attempt=str(build / case.runtime), receipt_sha256=case.receipt)
+        receipt.update(cwd=str(build), inputs={str(i): 'pin' for i in range(6653)})
+        result['inputs'] = dict(receipt['inputs'])
+        files = receipt['evidence_files']
+        files.update({'request.json': case.request, 'admission.json': case.admission,
+                      'command.log': case.log_sha})
+        valid = tool.verify_failure(build, result, receipt)
+        self.assertEqual(valid['knot-result.json'], case.result)
+        self.assertEqual(valid[str(case.runtime / 'receipt.json')], case.receipt)
+        self.assertEqual(len(valid), 6)
+        for obj, change in ((last, dict(receipt_sha256=tool.RECEIPT)),
+                            (last, dict(attempt=str(build / tool.RUNTIME))),
+                            (files, {'request.json': tool.REQUEST}),
+                            (files, {'admission.json': tool.ADMISSION}),
+                            (files, {'command.log': tool.LOG_SHA})):
+            with patch.dict(obj, change), self.assertRaises(ValueError):
+                tool.verify_failure(build, result, receipt)
+        for invalid in (BUILD, BUILD.parent / 'hol-rows-568-715-v3'):
+            with self.assertRaises(ValueError):
+                tool.verify_failure(invalid, result, receipt)
+        result['inputs'] = receipt['inputs'] = records()[1]['inputs']
+        with self.assertRaises(ValueError):
+            tool.verify_failure(build, result, receipt)
+
+    def test_default_and_explicit_cli(self):
+        with patch.object(tool, 'operation', return_value={}) as run, \
+                patch.object(tool.sys, 'stdout', Mock()):
+            for flags, version in (([], 1), (['--generation', '1'], 1), (['--generation', '2'], 2)):
+                with patch.object(tool.sys, 'argv', ['storage', *flags, 'plan']):
+                    tool.main()
+                    run.assert_called_with(Path.cwd(), tool.NATIVE, action='plan', generation=version)
+        with patch.object(tool, 'Inputs', side_effect=AssertionError('unexpected I/O')):
+            for invalid in (0, 3, True, '2', None):
+                with self.assertRaises(ValueError):
+                    tool.operation(BUILD, BUILD.parent, 'plan', generation=invalid)
+
+    def test_synthetic_v2_roundtrip_and_manifest_isolation(self):
+        payload = b'IRUN_LOADING\tSource_container_generated_history\nFailure\n'
+        case = tool.V2._replace(log_bytes=len(payload), log_sha=digest(payload))
+        log = str(case.runtime / 'command.log')
+        tree = FakeTar(case.name)
+        tree.members = tree.members[:1]
+        expected = {'knot-result.json': digest(b'result'), log: case.log_sha}
+        tree.add(case.name + '/knot-result.json', b'result')
+        tree.add(case.name + '/' + log, payload)
+        with ExitStack() as stack:
+            root = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
+            lock = root / 'lock'
+            lock.touch()
+            stack.enter_context(patch.multiple(tool, V2=case, LOCK=lock, MEMBERS=3))
+            stack.enter_context(patch.object(tool.cold, 'git_bytes'))
+            publication = stack.enter_context(patch.object(tool, 'publication'))
+            stack.enter_context(patch.object(tool, 'evidence', return_value=expected))
+            def inspect(archive, build, hashes, live, output=None):
+                return tool.compare(tree, build, hashes, live, output)
+            stack.enter_context(patch.object(tool, 'inspect', side_effect=inspect))
+            def run(action, *args):
+                return tool.operation(root, root, action, *args, generation=2)
+            target = root / case.name / log
+            target.parent.mkdir(parents=True)
+            target.write_bytes(payload)
+            target.chmod(0o444)
+            original = target.stat()
+            stamp = target.parent.stat().st_mtime_ns
+            plan = run('plan')
+            self.assertEqual(publication.call_args.args[2], case.name)
+            self.assertEqual(plan['published_sha256'], case.pins)
+            self.assertEqual((plan['name'], plan['attempt']), (case.name, case.attempt))
+            self.assertNotEqual(case.manifest, tool.MANIFEST)
+            manifest = root / case.manifest
+            manifest.parent.mkdir(parents=True)
+            mixed = tool.canonical(dict(plan, name=tool.NAME, attempt=tool.ATTEMPT))
+            manifest.write_bytes(mixed)
+            with self.assertRaisesRegex(ValueError, 'manifest differs'):
+                run('retire', digest(mixed), True)
+            raw = tool.canonical(plan)
+            pin = digest(raw)
+            manifest.write_bytes(raw)
+            self.assertEqual(run('retire', pin)['change_bytes'], len(payload))
+            self.assertTrue(target.exists())
+            run('retire', pin, True)
+            self.assertFalse(target.exists())
+            self.assertEqual(run('retire', pin)['change_bytes'], 0)
+            self.assertEqual(run('restore', pin)['change_bytes'], len(payload))
+            run('restore', pin, True)
+            self.assertTrue(run('verify', pin)['initially_present'])
+            self.assertEqual(target.parent.stat().st_mtime_ns, stamp)
+            current = target.stat()
+            for key in ('st_mode', 'st_size', 'st_atime_ns', 'st_mtime_ns', 'st_uid', 'st_gid'):
+                self.assertEqual(getattr(original, key), getattr(current, key))
+            self.assertEqual(target.read_bytes(), payload)
+
+
+
 if __name__ == '__main__':
     unittest.main()
