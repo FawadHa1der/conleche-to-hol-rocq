@@ -20,7 +20,9 @@ BRANCH = r'''    if name = "Source_nat_wf_pins.SOURCE_NAT_PIN_CONSTRUCTOR" then 
       let pairs = type_match (scheme parsed) (scheme actual) [] in
       let valid vars = List.length (List.sort_uniq compare vars) = 25 &&
         List.for_all (fun ty -> is_vartype ty && generated ty) vars in
-      if List.length pairs <> 25 || not (valid (List.map fst pairs)) ||
+      if scheme actual <> get_const_type "source_mkNatPinSet" ||
+         List.exists (fun ty -> List.mem ty (List.map fst pairs)) (List.map snd pairs) ||
+         List.length pairs <> 25 || not (valid (List.map fst pairs)) ||
          not (valid (List.map snd pairs))
       then failwith "invalid pin constructor type map";
       let reverse = List.map (fun (a,b) -> (b,a)) pairs in
@@ -85,17 +87,20 @@ def check_pin_parse(original, actual, schema):
     source = constructor_fields(_schema(original))
     require(_schema(actual) == schema, 'specialized pin constructor')
     target = constructor_fields(schema)
+    require(set(source).isdisjoint(target), 'expected independent pin type variable names')
     mapping = dict(zip(source, target, strict=True))
 
-    def visit(tree):
+    def visit(tree, mapping):
         if not isinstance(tree, tuple):
             return tree
         if tree[:1] == ('var',):
             require(tree in mapping, 'extra pin constructor variable')
             return mapping[tree]
-        return tuple(visit(node) for node in tree)
+        return tuple(visit(node, mapping) for node in tree)
 
-    require(visit(original) == actual, 'pin constructor parse mismatch')
+    require(visit(original, mapping) == actual
+            and visit(actual, dict(zip(target, source, strict=True))) == original,
+            'pin constructor parse mismatch')
     return {left[1]: right[1] for left, right in mapping.items()}
 
 

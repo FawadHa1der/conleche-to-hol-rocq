@@ -577,10 +577,25 @@ row 197. For the full command preview use
 python3 -B verification/cloud/hol_knot_pins.py --build /workspace/.proof-native/hol-pins-preview --last 567
 ```
 
-Only after reviewing both predecessors, supply `--through110 BUILD SHA256`
-and `--through166 BUILD SHA256` with each reviewed result digest.
-Use `--execute` in a fresh directory and `--check` on the completed
-build. No replay of this range has yet run.
+The [reviewed preview](evidence/hol-pins-handoff-v1/README.md)
+compares both recipe paths and validates the reviewed digests.
+For a fresh execution, create the matching evidence directory first.
+Preserve the launch and terminal tool returns alongside the monitor
+records. Use the interpreter from the reviewed predecessor.
+
+```sh
+PY=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12
+exec "$PY" -B -u verification/cloud/hol_pins_exit.py verification/cloud/hol_knot_pins.py \
+  --build /workspace/.proof-native/hol-rows-167-197-v1 \
+  --through110 /workspace/.proof-native/hol-linux-knot-65-110-v9 a3eb0eed1d24e52fc251588e99aacf10ea75001143276c0e506bf526ea64efd9 \
+  --through166 /workspace/.proof-native/hol-rows-111-166-v8 8e91b39bb52c303eba1396aed8ce5109a92756a958764db0f1b052b6206dea5d \
+  --review-sha256 ace94d03b6b4fd32c3932f9b538289f614dc80abaaa5d2aa64fb4ae89fbe193c \
+  --last 197 --execute
+```
+
+For reconstruction use the same command without the monitor,
+replacing `--execute` with `--check`. Independent review is required
+before counting any additional sources.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive
