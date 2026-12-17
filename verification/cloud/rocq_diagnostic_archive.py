@@ -337,6 +337,19 @@ def decode(base, base_hash, data):
 
 def validate(name, tree, objects=None):
     """Check internal Linux build joins. No path in any JSON file is opened."""
+    return _validate(name, tree, objects, None)
+
+
+def validate_interrupted(name, tree, report, objects=None):
+    """Storage only. Check one of three published operator-interrupted verdict runs."""
+    from restore_rocq_origins import TIMED_STOPS
+    need(name in TIMED_STOPS and digest(report) == TIMED_STOPS[name], 'unreviewed operator stop')
+    tool = parse(report)['result']
+    need(tool['exit_code'] == 0, 'failed operator stop')
+    return _validate(name, tree, objects, parse(tool['output']))
+
+
+def _validate(name, tree, objects, manual):
     files = {p:i.data for p,i in tree.items() if i.data is not None}
     hashes = {p:digest(data) for p,data in files.items()}
     def doc(path):
@@ -491,6 +504,25 @@ def validate(name, tree, objects=None):
             if ok:
                 need(n in new and all(markers[n][k]==v for k,v in ref.items())
                      and markers[n]['resource_policy']==rc['policy'], 'compile receipt mismatch')
+            elif manual is not None and j == len(refs)-1:
+                # As in restore_rocq_origins.timed_stop, join the recorded
+                # worker identity to the exact request, runtime and final log.
+                leader = rc['leader']
+                need(n not in all_seen and result['failure'] == 'unexpected compiler failure'
+                     and identity.get('keep_going') is True and flags == ['-time']
+                     and rc['status'] == 'command_failed' and rc['exit_code'] == -15
+                     and rc['failure'] == 'RuntimeError: nonzero command exit'
+                     and manual['action'] == 'operator stop in timed diagnostic'
+                     and manual['signal'] == 'SIGTERM' and all(manual[k] is False for k in FLAGS)
+                     and manual['request'] == prefix+folder+'request.json'
+                     and 0 < manual['elapsed'] <= rc['elapsed_seconds']
+                     and manual['pid'] == leader['pid'] == leader['pgrp']
+                     and all(manual['identity'][k] == leader[k]
+                             for k in ('pid', 'ppid', 'pgrp', 'start_ticks'))
+                     and manual['log_sha256'] == ev['command.log']
+                     and files[folder+'command.log'].splitlines()[-1] == manual['last'].encode(),
+                     'wrong operator stop')
+                stop = n
             elif rc['status']=='resource_stopped' and n in failed:
                 # A supervised compiler timeout can block just its dependency
                 # subtree. Legacy terminal stops remain outside all_seen.
@@ -519,6 +551,8 @@ def validate(name, tree, objects=None):
             need(not rc.get('outputs'), 'unexpected output on failure')
     need(receipts=={p for p in files if p.startswith('evidence/') and p.endswith('/receipt.json')},
          'unlisted receipts')
+    if manual is not None:
+        need(stop is not None and rc['status'] == 'command_failed', 'missing operator stop')
     sequence = order['order']
     end = sequence.index(stop) if stop else len(sequence)
     need(all_seen==set(sequence[:end]), 'incomplete build result')
@@ -536,7 +570,8 @@ def validate(name, tree, objects=None):
         need(result['status']=='compiled_diagnostic_not_kernel_checked' and not blocked
              and not result.get('failure'), 'wrong successful status')
     return {'build':name,'modules':len(names),'new':len(new),'reused':len(reused),
-            'failed':len(failed),'blocked':len(blocked),'resource_stop':stop,
+            'failed':len(failed),'blocked':len(blocked),'resource_stop':stop if manual is None else None,
+            **({} if manual is None else {'operator_stop':stop}),
             'commands':len(receipts),'files':len(files),'directories':len(tree)-len(files),
             'retained_bytes':sum(map(len,files.values())), **FLAGS}
 
