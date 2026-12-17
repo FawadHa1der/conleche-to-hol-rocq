@@ -232,6 +232,14 @@ vector. The new modules await recursive checking.
 Before historical inspection of Main reachable v1 or race v1, use
 [the recovery index](evidence/main-stop-diagnostic-copies-v1/README.md)
 for 3,431 duplicate objects. Preserve Main acquired v4 as their source.
+For source pending v2–v3 and x64 main call v1 use the
+[source index](evidence/rocq-superseded-copies-v4/README.md). For
+interrupted verdict v6–v8 use the [interruption index](evidence/rocq-superseded-copies-v5/README.md).
+Both require the worker-reader audit. For Eq return v1–v2 and worker
+list stores v1 use the [worker index](evidence/agua-worker-eq-copies-v1/README.md)
+and keep the worker-call audit. All nine trials retain their original
+command inputs, outputs and failures. Their combined storage savings
+were 1.29 GB.
 
 For historical inspection of any of the [45 closed compiler
 trials](evidence/rocq-staged-sources-v1/README.md), restore staged

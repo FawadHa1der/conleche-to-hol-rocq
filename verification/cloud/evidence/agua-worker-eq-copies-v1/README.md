@@ -102,3 +102,14 @@ retirement. Each entry is a single object basename.
 | [x64-rom-eq-return-v2](../x64-rom-eq-return-v2/README.md) | 1,612 |
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Result
+
+The [applied operation](retired.json) matched the [dry run](before.json).
+All [post-operation checks](checked.json) passed with zero changes
+remaining. Retain the live worker-call audit. Restore before full
+historical review, use as a direct compiler origin or re-archiving.
+
+```sh
+python3 -B verification/cloud/rocq_worker_eq_copies.py restore --sha256 9e0e45cae60c339d5fb009e7743633c666a6bf99b66f2a294628a38f52072017 --apply
+```

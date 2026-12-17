@@ -20,3 +20,14 @@ retirement. Each entry is a single object basename.
 | [agua-pending-verdict-v8](../agua-pending-verdict-v8/README.md) | 1,924 |
 
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Result
+
+The [applied operation](retired.json) matched the [dry run](before.json).
+All [post-operation checks](checked.json) passed with zero changes
+remaining. Retain the live worker-reader audit. Restore before full
+historical review, use as a direct compiler origin or re-archiving.
+
+```sh
+python3 -B verification/cloud/rocq_superseded_copies.py restore --batch interrupted --sha256 9a2e018334974a005f832634fc0908dcd03476b43a75116ebf8786ad7463c7d2 --apply
+```
