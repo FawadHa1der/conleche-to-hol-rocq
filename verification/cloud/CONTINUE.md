@@ -685,8 +685,13 @@ checks both polymorphic equations at row 287. The [live replay and
 independent review](evidence/hol-rows-287-355-v1/README.md) verified
 both maps, all 294 closed exports and 26 basic definitions. Retain
 the full records and all earlier initializers for the extension
-beginning at row 356. Check the source and observer requirements
-through row 567 before scheduling the next batch.
+beginning at row 356. The [new monitored request](evidence/hol-rows-356-567-v2/README.md)
+through row 567 has started. Check its process and receipts first.
+The [new supervisor](evidence/hol-sha256-v1/README.md) only overlaps
+input hashing within a sweep. Each command runs separately with
+the same limits. The historical receipt pins are unchanged. New
+rows require successful replay, reconstruction and independent
+review before extending the 696-source boundary.
 
 The [inductive preview](hol_knot_inductive.py) for rows 568–1350
 covers 783 sources, 2,264 exports, 277 direct definitions, 66 recursive

@@ -37,3 +37,14 @@ Run the following from the same checkout with the same interpreter.
 
 Live replay and independent acceptance are pending.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+## Live execution
+
+The [monitored launch](launch-tool-return.json) began at
+2026-12-17 08:38:20 UTC. The [initial check](inspect-launch.log)
+matched the recorded argv, interpreter, monitor, driver and helper
+pins. The [start record](driver-start.json) identifies the exact
+processes. Check driver.log, driver-exit.json and the original
+attempt directory before considering another launch. Startup
+includes reconstruction of the five earlier builds. No acceptance
+is inferred from an empty log or any individual successful command.
