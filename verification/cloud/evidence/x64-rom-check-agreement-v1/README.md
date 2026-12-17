@@ -17,3 +17,18 @@ The [mapped result](../x64-rom-check-mapped-v1/README.md) and
 reader hypotheses. Relating the two execution traces remains open.
 
 `proof_acceptance=false` and `full_port_complete=false`.
+
+## Compiler diagnostic
+
+The driver exited 1 with 1,792 verified reuses, 5 new successes,
+1 direct failures and 3 blocked modules. The [driver check](verify-driver.log)
+matched the terminal tool return. The [archive](verify.json) matched
+all 3,686 files and the [origin check](check-origins.log) verified
+1,797 successful compiles across 24,705 files.
+
+The X64CheckAFuel timeout left two comparison modules and the combined
+assumptions report blocked. The last completed tactic selected the
+second case of source_exhausted. A [focused diagnostic](../x64-rom-check-fuel-focus-v1/README.md)
+checks the contradiction in Run explicitly.
+
+No new kernel credit is claimed. `full_port_complete=false`.
