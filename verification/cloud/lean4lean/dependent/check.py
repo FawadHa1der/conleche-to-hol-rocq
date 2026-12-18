@@ -15,7 +15,7 @@ CONTROLS = {
     CLOUD / "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
     CLOUD / "rocq_fresh_v2.py": "437f1a1d9c950bb555b89a3ac7daf54d8e9eab6cceafea5e34f63e5af53120fa",
     CLOUD / "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
-    HERE / "pins.json": "7e21066e7325b3e4b98e0095b9afd1ad9313823f1da0a4fbb7c4297775e543f7",
+    HERE / "pins.json": "d36bec4496074f9fd9988cd819ab2d824c5025b05e80b5f1ed9346471125a1fd",
 }
 LIBS = "cc65b4fbb5302fc0c7cea21d686f386dd22e81e817d5c364f0ce5b09e19d01ed"
 
@@ -41,7 +41,7 @@ def query_names(source):
     stack = []
     names = []
     for line in source.splitlines():
-        match = re.fullmatch(r"(Module|End|Print Assumptions) (\w+)\.", line)
+        match = re.fullmatch(r"(Module|End|Print Assumptions) (\w+(?:\.\w+)*)\.", line)
         if match:
             command, name = match.groups()
             if command == "Module":
