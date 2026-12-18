@@ -1,168 +1,190 @@
 # Dependent observers and Lean4Lean injectivity
 
-This branch studies the four fields of [DefEqInjectivity](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/PatternConfluence.v#L650-L673)
-in the pinned Rocq port. The initial target is `venv_empty`. Arbitrary well-formed
-environments can add equations contradicting head separation, as shown in
-[InjectivityPreservation](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/InjectivityPreservation.v#L42-L68).
-This work is separate from the paused con-leche and con-agua release audits.
+**All four fields of the pinned Rocq record are proved in the empty
+environment.** LeanPort's existing preservation theorem now gives all
+four for every pure environment. For arbitrary declarative histories the
+universal statement is false. We give a family of dependent recursors
+for which the dividing line can be decided by a single universe evaluation.
 
-## First reductions
+[Proof guide](PROOF.md) · [Applications](APPLICATIONS.md) ·
+[Collapse tests](collapse/README.md) · [Selector spectrum](spectrum/README.md) ·
+[Isolated audit](../../evidence/lean4lean-injectivity-v1/README.md) ·
+[The LeanPort record][record] · [Previous model experiment](../README.md)
 
-* [StrengthReduction](StrengthReduction.v) characterizes the entire fourth field by
-  conservativity of adding a single oldest variable of type `Π X : Sort u, X`
-  for scoped endpoints. The proof simulates an arbitrary insertion by applying
-  that variable to the inserted type. Removing this last assumption remains open.
-* [StratChain](StratChain.v) maps equality of types at any sort to equality
-  of `Π _ : T, ⊥` at literal Prop. This lets two conversions at different
-  universe levels compose before cancellation. The uniqueness theorem here
-  **requires** cancellation and sort injectivity.
-* [Nest](Nest.v) gives actual typing and congruence proofs for nested products
-  with de Bruijn variables. Variables used as types must have a sort in the
-  original context. Their observation uses independent proposition probes.
+## What is proved
 
-## Replaying the research branch
+The following are the statements of [Joint.Injectivity](Injectivity.v).
+The bare names on the right come from the unmodified LeanPort sources.
 
-The [manifest](pins.json) extends the [previous comparison](../README.md).
-Run from this repository's root, with a checkout of the LeanPort repository at
-the pinned revision, the pinned Linux toolchain and an unused build path.
+```coq
+Theorem empty_injectivity : DefEqInjectivity venv_empty.
+Theorem pure_injectivity E : VEnvPureWF E -> DefEqInjectivity E.
+```
+
+The empty environment has no global constants or extra equations. **Its
+local contexts can be arbitrary well-formed dependent telescopes**, even
+ones with an assumption of falsehood. The judgments include universes,
+impredicative Prop, dependent products, variables, applications, lambdas,
+β, η, conversion and proof irrelevance. The result quantifies over arbitrary
+numbers of universe parameters. There is no restriction to a grammar
+of endpoints, a conversion algorithm or a fuel bound.
+
+| Scope | Result | Source |
+|---|---|---|
+| Empty globals | Sort injection, stratified Π cancellation, sort/Π separation, two-way arbitrary-cut weakening | [Injectivity](Injectivity.v) |
+| Pure globals | Same record after well-formed constant and ordinary definition steps | [LeanPort preservation][preserve] |
+| Scheduled declaration histories | Same record given a schedule of fresh constants, ordinary definitions and already derivable equations | [PureMoreTrace](PureMoreTrace.v), [strict extension](PureMoreWitness.v) |
+| Finite cyclic aliases with a shared signature | Transfer via one opaque representative per undirected component and definitions for its other names | [PureMoreAliases](PureMoreAliases.v) |
+| The Eq and quotient example | Fields one and three | [PullFields](PullFields.v) |
+| Every `VEnvWF` or every `VEnvTraceWF` | Refuted. The predicates have the same extension here | [TraceBoundary](TraceBoundary.v) |
+
+The isolated [recursive check](../../evidence/lean4lean-injectivity-v1/README.md)
+covers 19 imported LeanPort modules and 74 local proof modules. It found
+no axioms or unsafe kernel assumptions. No con-leche library or set-theory
+parameter enters that proof. Some applications below explicitly quantify
+over models. A check that a theorem has no global assumptions still leaves
+all hypotheses in its statement.
+
+## What became of the double predicate?
+
+The [original construction](../Continuation.v) uses
+
+```text
+observe(A, B) = Π x : A, ((B(x) → Prop) → Prop).
+```
+
+In the set model, if A is empty, looking at fibres over actual elements
+cannot recover B. This limitation remains. The new proof changes the
+observation. It tracks *typed syntax in an extended context*. There is
+always a variable `x : A` in that context, even when A has no closed
+inhabitant. No semantic point needs to be converted into a source term.
+
+[`double_pure`](Double.v) proves, for any pure environment and well-formed Γ,
+
+```text
+Γ ⊢ observe(A, B) ≡ observe(C, D) at some common type
+    ↔
+Γ ⊢ (Π x : A, B(x)) ≡ (Π x : C, D(x)) at some common type.
+```
+
+Both are equivalent to equality of the domains at a sort and of the
+fibres at a sort in Γ, x : A. The observer can change universe. The proof
+of injectivity comes first. Cancellation of the two predicate binders
+is then a corollary. The [classifier](Heterogeneous.v) goes further and
+recovers the *entire typed judgment* from one comparison of propositions.
+
+## Where the general theorem fails
+
+LeanPort already [refutes unrestricted well-formedness][bad]. Requiring a
+history appears stronger. In the pinned [inductive declaration relation][decl]
+a typed equation can be the only entry in a block of iota rules.
+[`trace_exact`](TraceBoundary.v) translates each such step into a declaration.
+Requiring a constructor still allows the Eq example with a foreign rule.
+Even requiring two different constructor patterns cannot suffice when
+proof irrelevance makes their arguments definitionally equal
+([ProofBranches](ProofBranches.v)).
+
+A sharper test uses one block with **only the two expected branch
+computations**. For any scoped level expression v with U parameters,
+[Elimination](Elimination.v) constructs the following signatures and
+checks the closed lambda abstractions of both equations.
+
+```text
+B : Prop                 L R : B
+rec : Π (P : B → Sort v), P L → P R → Π b : B, P b
+rec P l r L ≡ l          rec P l r R ≡ r
+```
+
+Write E for the successful addition of this block to the empty
+environment. [`elimination_family`](EliminationExact.v) proves existence
+of such a one-step history for every scoped v. These four tests agree.
+
+| Test | Statement |
+|---|---|
+| Structural | `DefEqInjectivity E` |
+| Semantic | v evaluates to zero for every universe assignment |
+| Executable | `vlevel_eval (repeat 1 U) v = 0` |
+| One closed typing | With `⊥ = Π P : Prop, P`, the identity `λ x : ⊥, x` **cannot** be typed at `⊥` in zero universe parameters |
+
+See [EliminationExact](EliminationExact.v), [ErasedRank](ErasedRank.v)
+and [EliminationWitness](EliminationWitness.v). The last test excludes
+one particular term. It makes no claim that every proof of bottom is
+impossible in every injective environment. Pure axioms can postulate bottom.
+
+**Why it works.** In context `P, l : P L, r : P R`, proof irrelevance gives
+`L ≡ R`. Apply the two closed computation equations at the three fresh
+arguments. Congruence of the recursor and conversion along `P R ≡ P L`
+give `l ≡ r : P L`. Taking a constant motive now makes *every* two
+inhabitants of each type at that rank equal.
+
+At a positive specialization `n+1`, take `X : Sort n`. The types
+`Π _ : Prop, X` and `Π _ : (Prop → Prop), X` both inhabit `Sort n`
+because `imax(1,n) = n` even when n is zero. Erasure equates them.
+Cancelling their domains equates a sort with a product. Conversely, at
+level zero the closed rules already follow from proof irrelevance and
+the constants can be added safely. The all-ones test decides universal
+zero for this level language. It does **not** decide arbitrary equality.
+
+The closed witness is independent of v and U. Erasure at level one equates
+all propositions. At higher levels, first equate two constant functions
+into Prop with a suitably large inhabited domain, then apply them at
+one point. Now `⊥ → ⊥` converts to `⊥`. In the other direction, uniqueness
+of typing and product cancellation would equate `⊥` and `Prop` as the
+domains of those two products. This violates head separation.
+
+## One fixed comparison and the stronger collapse test
+
+Write K(v) and K′(v) for the two projections that return respectively
+x and y from `X : Sort v, x : X, y : X`. In **any** well-formed E,
+[GenericRank](collapse/GenericRank.v) shows their equality at some
+common type is equivalent to scope of v and proof irrelevance at
+every instance of v. The numerical levels with this property form
+an [initial segment](spectrum/README.md). For the recursor family,
+injectivity holds exactly when K(1) and K′(1) are distinct.
+
+With a free universe parameter u the same construction detects
+complete collapse. [CollapseTest](collapse/CollapseTest.v)
+shows that K(u) ≡ K′(u) is equivalent to `Sort u : Prop` and to the
+complete collapse of typing and equality down to scope, well-scoped
+levels and constant lookup with the right arity. This holds in every
+well-formed environment. [Unbounded](collapse/Unbounded.v) derives it
+for the two-branch recursor at every unbounded motive level. For a
+fixed positive motive we establish the bad typing and failure of
+injectivity. We leave the extent of that collapse open.
+
+## Relation to Lean, trust and replay
+
+LeanPort here means [the Rocq port at 5aaf5789][port]. Compare the three
+source statements in [Injectivity.lean][lean3] and the reverse direction
+in [UniqueTyping.lean][lean4]. The original Lean [environment definition][env]
+delegates inductive admission to [Inductive.lean][ind], where the two
+definitions are unfinished at that revision. This work leaves those Lean
+files unchanged. There is no checked translation of the Rocq proofs back to
+Lean here. The negative examples concern the pinned declarative predicate.
+They establish no acceptance by a production Lean kernel or by an executable
+admission procedure.
+
+For the structural theorem alone use the [isolated driver](core/README.md).
+For the larger comparison run the following from the repository root
+with the pinned Linux toolchain and a fresh destination.
 
 ```sh
 python3 -B verification/cloud/lean4lean/dependent/check.py /path/to/lean4lean-to-rocq-hol /path/to/new-build
 ```
 
-The driver checks source hashes, runs supervised compiles and assumption
-queries and recursively checks all modules. A closed proof of an implication
-does not supply the antecedent. No imported kernel file is modified.
+[Comparison audit](../../evidence/lean4lean-observers-v1/README.md) ·
+[Collapse audit](../../evidence/lean4lean-collapse-v1/README.md) ·
+[Spectrum audit](../../evidence/lean4lean-spectrum-v1/README.md) ·
+[Manifest](pins.json) · [Driver](check.py) · [License](../LeanPort-LICENSE) ·
+[Notice](../LeanPort-NOTICE). All results here are separate from the paused
+end-to-end con-leche and con-agua audit. Both release flags remain false.
 
-## Sort fields and product depth
-
-[EquationsFields](EquationsFields.v) proves fields one and three in the empty
-environment given a ConLeche `SetTheory` instance. No restriction to consistent
-contexts is necessary. [Pointed codes](EquationsCodes.v) store a chosen element
-of every carrier, letting [soundness](EquationsEval.v) test judgments under
-arbitrary well-formed contexts. The model intentionally supports an inhabitant
-of bottom. It is useful for distinguishing syntax and cannot establish consistency.
-[StratReduction](StratReduction.v) shows how plain cancellation at sorts plus
-sort injectivity recovers the full depth-sensitive second field. Cancellation
-is a hypothesis of this result.
-
-[NestModel](NestModel.v) and [NestProbes](NestProbes.v) give an exact observation
-criterion on the variable and product fragment, with an optimal nonempty family
-of binary probes that identifies the free indices. This count is per universe
-valuation. It excludes the bound-variable valuations inside product observations.
-
-## Two closed tests
-
-[TwoTests](TwoTests.v) combines [StratClosed](StratClosed.v) and
-[StrengthClosed](StrengthClosed.v). Given a `SetTheory` instance,
-`DefEqInjectivity venv_empty` is **equivalent** to the conjunction below.
-The same conjunction characterizes injectivity for every `VEnvPureWF`
-environment, by LeanPort's preservation theorem.
-
-1. For equality at literal Prop of two closed types
-   `Π Γ, Π _ : (Π x : A, B), ⊥` and `Π Γ, Π _ : (Π x : A', B'), ⊥`,
-   recover typed domain and body equalities in the open contexts.
-2. For closed terms `x,y` with equal constant lambdas over
-   `Π X : Sort u, X`, recover an equality of `x,y` in the empty context.
-   No prior typing of the bodies in the empty context is required.
-
-Both tests still quantify over universe parameters. Pointwise semantic equality
-alone does not return a LeanPort typing derivation.
-
-[TraceBoundary](TraceBoundary.v) proves that the pinned declarative
-`VEnvTraceWF` condition admits exactly the same environments as `VEnvWF`.
-One declaration suffices to contradict separation. Keep the port's Eq block and
-prepend an unrelated equation to its list of iota rules. The current declarative
-condition tests both sides for typing and closure. It does not tie the added
-equation to a recursor. This example concerns that specific relation in the
-Rocq port. It makes no assertion of acceptance by the executable Lean kernel.
-
-[NestTransfer](NestTransfer.v) and [NestKernel](NestKernel.v) connect the
-transformed and original type expressions directly through ConLeche judgments.
-
-## Removing the model hypothesis
-
-[Residual](Residual.v) proves both two-test equivalences **without any model
-hypothesis**. [SepFields](SepFields.v) gives exactly the first and third
-fields in the empty environment. The [machine](SepMachine.v) fills any
-well-formed context with default values. A [partial equivalence relation](SepCode.v)
-at each universe rank relates computations. [Products](SepProduct.v) into
-Prop use the indiscrete relation, so classifying them can sample the fibre at
-one distinguished point. This avoids descending into arbitrarily large domain
-universes. [Soundness](SepSound.v) covers the full strong judgments.
-
-[PullFields](PullFields.v) extends the sort results to pure environments and
-certain declaration traces, including an Eq and quotient example.
-[StrengthGuards](StrengthGuards.v) gives another equivalence whose conclusions
-as well as premises use only empty term contexts.
-
-## Arbitrary dependent fibres
-
-[EquationsReflection](EquationsReflection.v) proves a different statement.
-Given a `SetTheory` instance, arbitrary definitionally equal products in
-the empty environment have equal interpreted domains and pointwise equal
-interpreted fibres for **every** valuation in the pointed model. The key
-is to fix a base evaluation, then quantify over a second layer of tests
-on the domain and graph of the fibre codes. [EquationsDisplay](EquationsDisplay.v)
-and [EquationsLifting](EquationsLifting.v) show why a test can vary without
-perturbing the input it inspects. Even impredicative products work. The
-conclusion here is semantic. Product cancellation in [Residual](Residual.v)
-requires actual LeanPort equalities.
-
-## What the depth and context conditions buy
-
-* [DepthForcesSorts](DepthForcesSorts.v) shows that field two alone forces
-  field one for every `VEnvWF` environment. Two depth-one derivations for
-  `Π _:Prop, Sort u` and `Π _:Prop, Sort v` force the two result universes
-  to agree. Ordinary product cancellation plus sort injectivity is equivalent
-  to the depth-sensitive field.
-* [StratEndpoints](StratEndpoints.v) puts even the reverse weakening test
-  into a closed proposition. It uses `Π z:⊥ᵤ, Π P:T z → Prop, P x`. Here
-  the hidden type may still depend on the absurd assumption. The argument
-  must be recovered back in the empty context.
-* [NestFields](NestFields.v) recovers the exact depths on the nested
-  fragment and proves weakening in both directions given original `nWF`
-  witnesses. [NestReflect](NestReflect.v) proves structural matching
-  equivalent to LeanPort equality for those endpoints under `SetTheory`.
-  No restriction on intermediate expressions in an equality is imposed.
-* [TraceCollapse](TraceCollapse.v) shows how a single extra polymorphic
-  equation between products with identical domains can collapse judgmental
-  equality via proof irrelevance. Its premise is absent from `venv_empty`.
-
-## Syntactic injectivity by varying a predicate on syntax
-
-[ThreeFields](ThreeFields.v) combines [EquationsCancel](EquationsCancel.v)
-with the depth reconstruction. Given a set hierarchy and informative excluded
-middle for syntax decoding, this gives three full fields for `venv_empty`
-and uniqueness of types up to sorted equality. It leaves exactly
-`constant_bottom_faithful`. Unlike the first two-layer model, the fibres
-of [this construction](EquationsSyntax.v) are indexed by actual typed terms.
-A test sees the domain and the open codomain themselves after substitution.
-[StratProbe](StratProbe.v) shows that one may use membership in the
-congruence class of the pair as the test. [EquationsFundamental](EquationsFundamental.v)
-proves invariance under every constructor of strong equality. The critical
-instantiation is the identity substitution.
-
-[PointSort](PointSort.v), [SubjectHeads](SubjectHeads.v) and
-[StratWhnf](StratWhnf.v) separately prove weak-head exposure and the
-proof-or-computation dichotomy without either premise.
-
-## Removing both premises from product cancellation
-
-[EmptyKernel](EmptyKernel.v) derives the first three fields and
-`empty_unique` with **no model or decision premise**.
-[SepSite](SepSite.v) fixes a target context. Its relation records how
-corresponding product heads must be related in that context and under the
-domain. This is an invariant to be proved. [SepWorldPi](SepWorldPi.v) checks
-product formation, [SepInterpret](SepInterpret.v) handles all strong equality
-rules, and [SepCancel](SepCancel.v) constructs the identity valuation using
-stuck variables. Reading its result on explicit product heads yields both
-LeanPort judgments. Universe rank uniqueness for types is proved first by a
-separate, simpler semantics. This ordering avoids assuming type uniqueness
-in the proof of product cancellation.
-
-[RecoverCut](RecoverCut.v) reconstructs typing of the smaller context and
-endpoints from conversion reflection at already well-typed endpoints.
-The application case recovers the function's product shape by weak-head
-reduction before checking the argument. Thus `empty_only_typed` isolates
-the remaining conversion problem at a common type.
+[record]: https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/PatternConfluence.v#L650-L673
+[preserve]: https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/InjectivityPreservation.v#L2984-L3032
+[bad]: https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/InjectivityPreservation.v#L42-L68
+[decl]: https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/EnvDeclTheory.v#L1310-L1349
+[port]: https://github.com/FawadHa1der/lean4lean-to-rocq-hol/tree/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq
+[lean3]: https://github.com/digama0/lean4lean/blob/8223d223ed98661882e95d9d6a7126df7097cd76/Lean4Lean/Theory/Typing/Injectivity.lean#L11-L34
+[lean4]: https://github.com/digama0/lean4lean/blob/8223d223ed98661882e95d9d6a7126df7097cd76/Lean4Lean/Theory/Typing/UniqueTyping.lean#L172-L174
+[env]: https://github.com/digama0/lean4lean/blob/8223d223ed98661882e95d9d6a7126df7097cd76/Lean4Lean/Theory/Typing/Env.lean
+[ind]: https://github.com/digama0/lean4lean/blob/8223d223ed98661882e95d9d6a7126df7097cd76/Lean4Lean/Theory/Inductive.lean

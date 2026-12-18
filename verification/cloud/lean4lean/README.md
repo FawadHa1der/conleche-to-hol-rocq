@@ -1,5 +1,11 @@
 # What can one Lean kernel prove about another?
 
+> **Follow-up.** [Dependent observers and Lean4Lean injectivity](dependent/README.md)
+> proves all four structural fields for empty and pure environments,
+> recovers open dependent judgments, and gives counterexamples for
+> unrestricted histories. The open questions in the earlier account below
+> motivated that work. The empty-domain limitation of the set model remains.
+
 **Two results connect the actual Rocq developments.** One is computational. A fixed
 term with two lambdas turns LeanPort's public inference function into an exact test
 of con-leche universe semantics. The other is a proof transfer. For a fragment of
