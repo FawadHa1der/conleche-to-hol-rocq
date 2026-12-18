@@ -15,7 +15,7 @@ CONTROLS = {
     CLOUD / "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
     CLOUD / "rocq_fresh_v2.py": "437f1a1d9c950bb555b89a3ac7daf54d8e9eab6cceafea5e34f63e5af53120fa",
     CLOUD / "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
-    HERE / "pins.json": "8bc3f4c63fb4bd3f92c915d2861805b5937ca90b9b4e503159c102f0dc433314",
+    HERE / "pins.json": "9d6963723702ea06dd455d198737d5ac61845f2e63f1e06ea7d03e716fb3a8f4",
 }
 LIBS = "cc65b4fbb5302fc0c7cea21d686f386dd22e81e817d5c364f0ce5b09e19d01ed"
 
