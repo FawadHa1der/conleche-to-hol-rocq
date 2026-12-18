@@ -128,3 +128,21 @@ requires actual LeanPort equalities.
 * [TraceCollapse](TraceCollapse.v) shows how a single extra polymorphic
   equation between products with identical domains can collapse judgmental
   equality via proof irrelevance. Its premise is absent from `venv_empty`.
+
+## Syntactic injectivity by varying a predicate on syntax
+
+[ThreeFields](ThreeFields.v) combines [EquationsCancel](EquationsCancel.v)
+with the depth reconstruction. Given a set hierarchy and informative excluded
+middle for syntax decoding, this gives three full fields for `venv_empty`
+and uniqueness of types up to sorted equality. It leaves exactly
+`constant_bottom_faithful`. Unlike the first two-layer model, the fibres
+of [this construction](EquationsSyntax.v) are indexed by actual typed terms.
+A test sees the domain and the open codomain themselves after substitution.
+[StratProbe](StratProbe.v) shows that one may use membership in the
+congruence class of the pair as the test. [EquationsFundamental](EquationsFundamental.v)
+proves invariance under every constructor of strong equality. The critical
+instantiation is the identity substitution.
+
+[PointSort](PointSort.v), [SubjectHeads](SubjectHeads.v) and
+[StratWhnf](StratWhnf.v) separately prove weak-head exposure and the
+proof-or-computation dichotomy without either premise.
