@@ -108,3 +108,23 @@ and [EquationsLifting](EquationsLifting.v) show why a test can vary without
 perturbing the input it inspects. Even impredicative products work. The
 conclusion here is semantic. Product cancellation in [Residual](Residual.v)
 requires actual LeanPort equalities.
+
+## What the depth and context conditions buy
+
+* [DepthForcesSorts](DepthForcesSorts.v) shows that field two alone forces
+  field one for every `VEnvWF` environment. Two depth-one derivations for
+  `Π _:Prop, Sort u` and `Π _:Prop, Sort v` force the two result universes
+  to agree. Ordinary product cancellation plus sort injectivity is equivalent
+  to the depth-sensitive field.
+* [StratEndpoints](StratEndpoints.v) puts even the reverse weakening test
+  into a closed proposition. It uses `Π z:⊥ᵤ, Π P:T z → Prop, P x`. Here
+  the hidden type may still depend on the absurd assumption. The argument
+  must be recovered back in the empty context.
+* [NestFields](NestFields.v) recovers the exact depths on the nested
+  fragment and proves weakening in both directions given original `nWF`
+  witnesses. [NestReflect](NestReflect.v) proves structural matching
+  equivalent to LeanPort equality for those endpoints under `SetTheory`.
+  No restriction on intermediate expressions in an equality is imposed.
+* [TraceCollapse](TraceCollapse.v) shows how a single extra polymorphic
+  equation between products with identical domains can collapse judgmental
+  equality via proof irrelevance. Its premise is absent from `venv_empty`.
