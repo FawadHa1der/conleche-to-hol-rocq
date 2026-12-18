@@ -1,0 +1,718 @@
+{
+  "lean_revision": "5aaf5789ca978a823f2bca76d8882281b61cdf79",
+  "lean_url": "https://github.com/FawadHa1der/lean4lean-to-rocq-hol",
+  "con_revision": "d4cb0b1e6bf5b0cfb03ba81e08d52dfee71e67f4",
+  "files": [
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/SetTheory.v",
+      "sha256": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
+      "blob": "501de69de23f2a7b6ad580aa3a4f3a4247b54698"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/Syntax.v",
+      "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+      "blob": "5feafb7d69b4f1d052e29e0ff60c66756d51018a"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/LevelCompare.v",
+      "sha256": "a00c4b2145b1cb15600c5dae2b8cf30c792b64f8187ab1ae499c6b0d9e260a5f",
+      "blob": "7403803cda50d2d32eaed9cce8aa4916bc82d53d"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Syntax.v",
+      "sha256": "fac3c186bfcc9ae0561c779f91219fd31efb63f44ede258b03af82512281369c",
+      "blob": "a0e809925f2cc3f9e8a4a1cd34033afc6c1278b8"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Universes.v",
+      "sha256": "02ff6fd5992c02834b60945f4ac9d932ac8d718014a71b37699a53e8bce680ba",
+      "blob": "33f726335fe5f9328aa311ced08d5216c9115ceb"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/UniverseSoundness.v",
+      "sha256": "70a67808ae9c565ca500c6763e2be62b6d2b5b9f6a0b8797d32b670f2034c1c2",
+      "blob": "779df93f1db603b00935d65835fd21b0b82aea58"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/EagerPolicy.v",
+      "sha256": "0459cb2bd3216a97529ac4a989f6d852596c22d889e7fbf0e6a09634223f0d5d",
+      "blob": "408726f9be7f4a1e2fc576887892eea16f72df69"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/NatProbeDispatch.v",
+      "sha256": "2a1e459d961938cd72de218fa8a8a4b7106ea4678c8c9956c1c9347a2b707356",
+      "blob": "55e5601d5fd6c2ed8d67e7043bc4f1d8a362d568"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/WhnfPolicy.v",
+      "sha256": "11fbaf070bcd0fd972c02f1541a82f10634b84ef6301794cda1580aaa8943be6",
+      "blob": "dc78657b6611821e176a3b7c036bff6aca2e3618"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Checker.v",
+      "sha256": "8b16a933824426fdfd106ed2b9bafeb21bedf76dd7b264810be97a1539687346",
+      "blob": "377442eb828a001c6ec0ebe8feae5ce576151d96"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/SemanticModel.v",
+      "sha256": "b440adc9d519670a44a3366f7bf07691d9bb1e84d545618195ce0bc9ae383bf6",
+      "blob": "6b05c15a5223fbfb1d78256b263b283086d4f15b"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/DeclarativeTyping.v",
+      "sha256": "0fd2a294b33bd77620e014af072e8105595828613da234ab7310f28adb19d56c",
+      "blob": "7df56903ceacc29c77e2820cece8c8d2932575c5"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/LevelSat.v",
+      "sha256": "8a7d317280c01ddcaa94045e3c5956b86f13854e327d0f438635a69a72a62bee",
+      "blob": "ffe2f2f0bb2b6c50eb682b88ac0f3e2e8d70309a"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/BlockParts.v",
+      "sha256": "4e4896a8375e8010e32aed88855a9b0b130470b0b00ec8431efc6df31e943bae",
+      "blob": "c7cdd07c34f1aa5489bc581dd1311a7c2f867458"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/SyntaxEquality.v",
+      "sha256": "b99f4f246daed69324d1a94a3527a59b7d49f65561652d7be30f9a1cca0ee358",
+      "blob": "eafd707f3918fe58237fc3546b8ca1fb61ff14ce"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreLiteralGuards.v",
+      "sha256": "a8af2c6993ca4646169ca3c4820bd80f404b1d10a42fcbe2d42cfee0de173624",
+      "blob": "96ca617ef97588ec287e0f7345cb0290d9252de8"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/BlockInstall.v",
+      "sha256": "bc116c60d0d60ca79248da81c526d079592dc7b93b771ba5a984be9e6d720ecc",
+      "blob": "2f9d0f668d30e7e88372fb4eb0b29372f87508f6"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/BasisSyntax.v",
+      "sha256": "f64cabd5361e852f89110fe4b4da0eaaf5859d7d2d560e54866ed8ccb966de29",
+      "blob": "61a1d61f3231d84acf48dd148b0cb98c7dc37d20"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/IotaExecution.v",
+      "sha256": "4d7dc3e54d7ddc61c0ed57aa50734ab372b8d493624663cd9aa369cd69ec2c6c",
+      "blob": "dbe9b970fd8797e08dc4e4d61a7d84986d052d6d"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreLiterals.v",
+      "sha256": "cc13da791207848bcea86eba9edf9a900424a35ae60dfb3efbe347ec56db0508",
+      "blob": "fe825cac3db47dcde04fd7cc33a36f6f58ecd7aa"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/MajorPreparation.v",
+      "sha256": "fb82cb68b85c21fe3a4ec9b43542bcef8217cdf0758e73a8d8765c8443dca86a",
+      "blob": "c63d9b750c216c2e555528514bdce53de9657f21"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreNative.v",
+      "sha256": "8e4ba5d570a25da2f6728da6543baac7a23be30a2a726c3e744a76ebbcdcbc6f",
+      "blob": "9299bdd38553c3f541ee0f333d6f3e9aaef82f5d"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreReduction.v",
+      "sha256": "c872809678266c9b452afe47cc942e13f5fa897f4a6399455d044086dc26c542",
+      "blob": "25c47eadb60a12b5ffc394310d248de6e94ed73b"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/ListInstantiation.v",
+      "sha256": "1b226085c9b9c2e5c94fdbf0d1acc65b1efe25141322fa292e7e9007fa91a18d",
+      "blob": "bcd3657eaa13fa7f3024fa26dca7f2564f27b4e0"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreInference.v",
+      "sha256": "f17469eca9ed1f468d489c3c2e86896403d2df298bc055d20b9eb264628ae075",
+      "blob": "cac12870a987cf591de16307b4592dd47e3150db"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/PropRead.v",
+      "sha256": "e4d1008ceada6b4d3bb998d3983e2315ddad3824a3251154cb93f25ab97373b5",
+      "blob": "219b272bddfae2c8b0679204dfb550c1ab1b65c9"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreCertificates.v",
+      "sha256": "d676a00f9db3b21784d72ae27ab1dea244842a6e15bd7c69eede4814bea6063e",
+      "blob": "2811e9af8a484f9b07e11314ffca025e96bed234"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreDefEq.v",
+      "sha256": "72abe9921a2f94de353a7c98fa11418870629dcce01bf9e2cff980a45a4ad71f",
+      "blob": "695339f7eb6e83c7d3a1fe9d0ca249fd07f97f6a"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CoreKnot.v",
+      "sha256": "c5fb13319e28110215e5fd0489d4927f0c449f5285871f41762e96ed077adf1f",
+      "blob": "29d0e2fca050e770b5e4e36c7270cefdf3a67cc5"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/Denotes.v",
+      "sha256": "acfa1da90d9fbf5efd46768a7db553d1a21d01ec607cce7622708c239b08d4c1",
+      "blob": "7f111fb0f4aae2392e05165ae44558a7b6c6f3c8"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/Semantics.v",
+      "sha256": "129187c0713920579e746c9813bc37a3b75b86081e8589a8ebe94709df8bb962",
+      "blob": "4f12df83ab39f088ef601f1370e760575b19b0bd"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/Kernel.v",
+      "sha256": "c8f57c3a17c81a071bc206f3abee6a4c03f93ce4ba6f4ff47832ebfe140922af",
+      "blob": "db34b59f6517b9e8e9ca26364ee8b7676741c834"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CachedMap.v",
+      "sha256": "f46941c9b305c894c2acc159114dcab25fed5111a71f4ef2a431cddf5c494594",
+      "blob": "8081abdffdae68ef534b339614f27006c67e40e0"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CachedState.v",
+      "sha256": "37cc46b08b1ab9f383790d9238691fec90078ba8a28844612c650b53d13f183e",
+      "blob": "aa00a7927e6536d1a929cc45d462cdb753aec5ed"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/CachedLevels.v",
+      "sha256": "656dcb79da16e5a764e58ec292f2987f940f4e47979e6a095bed2e9beb71a083",
+      "blob": "87e521732cba8fb068deaecd5658e9e0fb312d7d"
+    },
+    {
+      "namespace": "ConLeche",
+      "path": "rocq/X64Words.v",
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+      "blob": "d48151dbc0648b02d54ee31bb4a21df95a5e312a"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/AtomComplete.v",
+      "sha256": "fa562813c4032b530f0b36c25706fee67587c072a79f759334fd628f47ab3961",
+      "blob": "5ac5456c97a1228672e4f689c27d7469c88d9731"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Axis.v",
+      "sha256": "ffc8c53f37b050ed7953ce3f4e66fd7a8370201c1c1aaa11ea55251f969c3ca5",
+      "blob": "cd45a142c1aeed5d92722465c4bf4e9f3c80c677"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/AxisSplit.v",
+      "sha256": "5bc0d54ca927e6d50a1db826b93b8eb8591d0a24e8da5cb81183e12986b2cc92",
+      "blob": "a3d13eb5897008c2a95795b1b845cc4a39d8f285"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/BinaryGrowth.v",
+      "sha256": "294a5b305a4f39ff97bd87430e2908e04c23f6d76ef3a708eda79403e7cfbc16",
+      "blob": "e69ffc620c201711c568e26479386578c361b1c2"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/BinderProbe.v",
+      "sha256": "b7f7a15d8f8f8e21e21f2a8df25ddccaa0c9c03d56244d4b8165f202878232c6",
+      "blob": "bf217eced11897cf0237aec31c0d8644b4a52bb1"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/ConObserve.v",
+      "sha256": "acd8807066e342ba928ccb6b7116c57f9378e48ecf86062e9b7bfd983feb2ca9",
+      "blob": "832a3797e7bf7650a79d38780dd537285b7e453c"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Continuation.v",
+      "sha256": "6405e9c12a298c1fedf97e186d240103c3d9b8f7534e055524af21db00bebe43",
+      "blob": "bc6ad9dd6c1eed0a8c224bf2d75c8763c3ff8d12"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/DecodeCNF.v",
+      "sha256": "9f715506872c8cb42cfa09127fa9d1aa4c1e52c37df357eb434f5482749793ba",
+      "blob": "34a9bc162cb51dfeb66ba7b82da7861f3e324812"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/EveryName.v",
+      "sha256": "4fae7bd633ec95d0042f851b7612d92bd97493dd215af2951726d3b1d91e5ff0",
+      "blob": "9a99ac6f02f9297ac7027ea8acd7886ef53f840b"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/GuardInvariant.v",
+      "sha256": "208ea65abad4c6aebadb42237c098e3be2850049be22509d02dcdddbf6a1f4ed",
+      "blob": "68c448a5932c29b636b957a5a6c3c052e91b6361"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Judgments.v",
+      "sha256": "47560408a08dc96f0cb19316651f1c0dc8cb44efe0b97323cc3593274b2c6a34",
+      "blob": "6295603e122d887114c31f3d133fbf0257592273"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/KernelBinder.v",
+      "sha256": "de342cac761927ca70f6b3f3659f1ec8f17ec05e446ab441bca420be9841b82a",
+      "blob": "4168430c0eaaa6a784d2386da8cab48a9f5fa987"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/KnotBinder.v",
+      "sha256": "b6b2511bd284373d8b8bb8b0e6390ca83515c73789a7c08b4ae15fce4271c83d",
+      "blob": "1dcec55f5bdfc4b12e4caee49d36a21250fcad4d"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/KnotProbe.v",
+      "sha256": "42b6c293c183cdef3f866701ca29e447651cb7addca4570e580af6a1127fc306",
+      "blob": "976601c7953684f21b722f8de4ab79ede7d0638d"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/LevelDecision.v",
+      "sha256": "9e0e75634fa61d28e2c5d8f4183b0eef18aa9d1ec488949a0fb0d03ad39e750d",
+      "blob": "b71e5335b66c7e7f40e7dcef33d99fdcb88f1182"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Opposite.v",
+      "sha256": "5aae106de2420a5d6db115942d754966ec30f0675472a87e2cad15977d987790",
+      "blob": "0763cd79471d4fbd5bcfd9d9f2b8cff508a55301"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Optimal.v",
+      "sha256": "1b281fff2ef3347bc452f93d8f023e9dc0563688c77c8450ac4ecf120da3e131",
+      "blob": "0e8d08afb77afc4cf63223abbf97f59f6b5b6e08"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/ProductBoundary.v",
+      "sha256": "69a19d488ea3c8f2d2826edeef7ecd032ca247f00cbbcff134685b9d41bf4d6b",
+      "blob": "a61885804ab966fabbacc7af59e2576802f7d174"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/ProductProbe.v",
+      "sha256": "0fec84b1e47fe8078fcea482010e9f37b5a85cf664a32b26a1c28a4b43ab9543",
+      "blob": "67f0f8b41d0822f21b781a936647ff96e67d855d"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Propagation.v",
+      "sha256": "3a96a9e7f81c1e4c5ae4db01c5cf43f04d8977ed74fc2d22f8e8d26ae35c8b9c",
+      "blob": "78db3d04d845082edf7418576f538fceed95f32c"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/RelationalProbe.v",
+      "sha256": "0a92209fe0d01c93cf8b3842a99d500487d96317c89e794178c70814b3522efc",
+      "blob": "bd5f52f981cf026612313bece122999740e6a013"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Repair.v",
+      "sha256": "5297e4914e52f035f96d294df700ada57b4c9357ab00c1ef63ca6db5170bfa29",
+      "blob": "2db9f90bea12e0a2ec0ff24b190fdde841f4d087"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Sharp.v",
+      "sha256": "4d35e6c19f163b1d636d2bcf531cbe4d82521492b9ab283ff22512983e15162d",
+      "blob": "4ef81eadfc9b40120e18288db5a03d92449eecf5"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/SparseSearch.v",
+      "sha256": "017243794d57ae595540237934c59505c21816ee3808ca6fb584ce85645214ec",
+      "blob": "219746a167774fb1d9a053988c9ba72f282b6367"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/TaggedKernel.v",
+      "sha256": "babac1ad7a75300bda9c2607912aceba5c2692c920054bc023248e3e0e3e2f47",
+      "blob": "9f5c2ef0fe9529ec747c09f892b6caf225711ed2"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/TaggedTree.v",
+      "sha256": "c4275846067f11a37cddb54db401adfb47b67f46cf471ef09294445f57ae9592",
+      "blob": "a015f2d994128e02446ece53eca93ff3c502e6cf"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Transfer.v",
+      "sha256": "1e03cebbe984607664925c7f82fdccb31b496805fc0571c924e862683aea73f3",
+      "blob": "c90b46b0d854ce339d5df0cfe9baa1eacf02f15a"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/TreeReflection.v",
+      "sha256": "e13fdc2b96873e9d7614ab40f6fd2ef30c37bc1c0770e496711d12636d62efc5",
+      "blob": "727d4e2cc02888341b46f02d0ce0a9ad6c10dd4c"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/Triangle.v",
+      "sha256": "9d1e11bee97b6cc7bf0adc1c279734435b1b4978e14e1821a57d010187625c25",
+      "blob": "a17ef031c4b7c16974a4657a1136da11b12a8a97"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/TypedProbe.v",
+      "sha256": "9cbb591bdd9329d0944cad8cd67bfe21e61501c1d5fd3eff4c68645a5cebff3d",
+      "blob": "ca3ccfc8cfc50f5eca59cc2915c11eb4dcaf712d"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/UniverseBridge.v",
+      "sha256": "18a410afd7d30ef3233aa012483373be383114ea0abbadc2227aff2975f2f5b5",
+      "blob": "9b761125fde15b2de6f703d0075f5ef8a836d167"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/TypingLemmas.v",
+      "sha256": "ff9e8bc94167e89f7b354607eee0faf0d07d23afb5402788233561e27db564d8",
+      "blob": "d5ffd7b5cf07a3bc4992796b34913fb727685e10"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/SubstTheory.v",
+      "sha256": "1b45f6940cccc854c5a258f3872b230b38c6b611d2ea4cc871243918436cd249",
+      "blob": "343720bab1d7711d22d70c1ee48c306abc57a46e"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/StrongTyping.v",
+      "sha256": "c7001b800c0f5df33278605e20a06b0a5e06b9733a6e4bfc346e6b421694c4fb",
+      "blob": "0868d8d4ca5e56ba5dc9b6b8658544f648b9fada"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/PatternConfluence.v",
+      "sha256": "375021b48050d3dfb6fc09b09b9c0d9c92ae82a75e3633fca888d26cf4194f12",
+      "blob": "7db8955aef21937a35f6ca9e6f4d1873f290465a"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/InductiveUtils.v",
+      "sha256": "d2fc8ff2134dc9cbc977e22669445d2cb150cdbfb35c5896fa5e41d95b46cfbb",
+      "blob": "c3b287f7eab3fc5baf7c24652db162a3f5faeac2"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Primitives.v",
+      "sha256": "ff65590190a051e45460f4ebe12a8ca746a4e4e573b810b6f643b50e21f665b6",
+      "blob": "229e0f0c50a0f6774fb98531b85f0c288be50591"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Declarations.v",
+      "sha256": "c6df333989265d84b9cd1aa81a011db63f46b4b02d1fc8acc44e09b4db3fc488",
+      "blob": "f32f12ee345b4b19e05b69895bc7233dfdf985e2"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/Quotient.v",
+      "sha256": "bedc3b8bbdc8efde0ad685a49a15fdae2c23bf172f8c89135bca5eff79886ea5",
+      "blob": "305f287cde7603314409fe07ab67890dea4c08f4"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/EnvDeclTheory.v",
+      "sha256": "4aff5c4b4152eb253d2cddf85ffefc2d1fb579ac7b9ef2b69c00961f5797322e",
+      "blob": "259b9857bd1263ecdc9febfe2b9bcdc5f84db1c0"
+    },
+    {
+      "namespace": "LeanPort",
+      "path": "rocq/InjectivityPreservation.v",
+      "sha256": "59637ba304303a3666e8bf362beca9e045e2f2c72ea962e85be45c555d334470",
+      "blob": "5975ce246b3824f629d000ad30b82702300f1293"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/dependent/Nest.v",
+      "sha256": "d0b7194fb3cacaee7df4957ecce9ae5e895cdb4d9602be80c3d6fbb508fdfbb1",
+      "blob": "e90552ce3f611e05b7c7e8f32da26142e7674457"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/dependent/StratChain.v",
+      "sha256": "a29dbede3c4d350a849c8ee9566cd4b4cfd16dac3967974964195875bb93fff1",
+      "blob": "9a3eb09df95f9eedfe8368ded8ab8290da5112da"
+    },
+    {
+      "namespace": "Joint",
+      "path": "verification/cloud/lean4lean/dependent/StrengthReduction.v",
+      "sha256": "5d0081ce1d4aa06ec262d2f08fd6cbe6f0acad95edba8d3c7bf6f228c41dc121",
+      "blob": "67b8da534f45327f278c5428d8607da014cf3214"
+    }
+  ],
+  "assumptions": {
+    "AtomComplete": [
+      "atom_separates",
+      "atom_probe_exact"
+    ],
+    "Axis": [
+      "two_axis_probes",
+      "stable_arm"
+    ],
+    "AxisSplit": [
+      "split_stable",
+      "split_arm"
+    ],
+    "BinaryGrowth": [
+      "binary_growth"
+    ],
+    "BinderProbe": [
+      "probe_params_unique",
+      "infer_decision",
+      "infer_probe_exact",
+      "cnf_acceptance",
+      "cnf_mismatch",
+      "cnf_binder_size"
+    ],
+    "ConObserve": [
+      "eObserve_denotes",
+      "eObserve_interp",
+      "eObserve_exact",
+      "eObserve_forget",
+      "eObserve_liftN",
+      "eObserve_inst",
+      "eObserve_instL"
+    ],
+    "Continuation": [
+      "predicates_typed",
+      "observe_typed",
+      "observe_reads",
+      "observe_universe",
+      "observe_exact",
+      "no_observation_decoder",
+      "double_is_first",
+      "observe_liftN",
+      "observe_inst",
+      "observe_instL"
+    ],
+    "DecodeCNF": [
+      "separator_iff",
+      "decode_any",
+      "cnf_positive",
+      "cnf_separator",
+      "cnf_solution",
+      "cnf_negative",
+      "contradiction_verdict",
+      "forced_literal",
+      "canonical_decodes",
+      "canonical_separator_iff"
+    ],
+    "EveryName": [
+      "round_trip",
+      "exchange",
+      "decision_total",
+      "decision_exact",
+      "decision_negative",
+      "sparse_witness",
+      "con_success",
+      "con_zero"
+    ],
+    "GuardInvariant": [
+      "normalize_level_depth",
+      "normalize_level_invariant"
+    ],
+    "Judgments": [
+      "kernel_triangle",
+      "cache_path",
+      "invalid_transitive_insert",
+      "cache_positive",
+      "zero_reply",
+      "sort_semantics",
+      "sort_countermodel",
+      "strict_gap"
+    ],
+    "KernelBinder": [
+      "binder_requires_conversion",
+      "kernel_binder_iff",
+      "kernel_binder_sound"
+    ],
+    "KnotBinder": [
+      "knot_binder_case",
+      "knot_binder_relational"
+    ],
+    "KnotProbe": [
+      "knot_application",
+      "knot_controls",
+      "knot_unchecked"
+    ],
+    "LevelDecision": [
+      "probe_sparse",
+      "negative_witness",
+      "small_model",
+      "exact_equality",
+      "exact_order"
+    ],
+    "Opposite": [
+      "switch_iff",
+      "switch_requires_jump"
+    ],
+    "Optimal": [
+      "alphabet_classification",
+      "optimal_alphabet"
+    ],
+    "ProductBoundary": [
+      "product_kernel",
+      "sort_reflection",
+      "sort_domain_reflection",
+      "family_typed",
+      "family_collapses",
+      "domain_loss",
+      "family_separated",
+      "reads_unique"
+    ],
+    "ProductProbe": [
+      "probe_exact",
+      "probe_refines_product",
+      "probe_separates_domains",
+      "no_probe_decoder"
+    ],
+    "Propagation": [
+      "tower_typed",
+      "tower_successor_inhabited",
+      "tower_reads",
+      "tower_successor_strict",
+      "tower_separated",
+      "tower_beta_separated"
+    ],
+    "RelationalProbe": [
+      "defeq_sorts_iff",
+      "kernel_identity_iff",
+      "kernel_identity_separation"
+    ],
+    "Repair": [
+      "patched_exact",
+      "patched_equiv_exact",
+      "patched_preserves",
+      "patched_equiv_preserves"
+    ],
+    "Sharp": [
+      "sharp_family_size",
+      "sharp_lean",
+      "sharp_con",
+      "two_values_fail",
+      "small_values_fail",
+      "unique_optimal_values",
+      "sharp_witness"
+    ],
+    "SparseSearch": [
+      "exhaustive",
+      "sparse_eq_exact",
+      "leaf_count",
+      "thirty_clauses"
+    ],
+    "TaggedKernel": [
+      "kernelObs_infer",
+      "kernelObs_interp",
+      "kernelObs_ready",
+      "kernel_to_lean",
+      "empty_kernel_to_lean"
+    ],
+    "TaggedTree": [
+      "treeObserved_typed",
+      "tree_reads",
+      "tree_live",
+      "tree_reflection"
+    ],
+    "Transfer": [
+      "determinate_agreement",
+      "strict_repair",
+      "combined_exact",
+      "binder_transfer",
+      "binder_strict",
+      "repaired_inference",
+      "mismatch_solution",
+      "repair_cnf",
+      "bounded_exact",
+      "bounded_inference"
+    ],
+    "TreeReflection": [
+      "treeObserved_typed",
+      "tree_reads",
+      "tree_occupied",
+      "tree_reflection"
+    ],
+    "Triangle": [
+      "triangle",
+      "no_exact_keys",
+      "splitting_first"
+    ],
+    "TypedProbe": [
+      "identity_beta",
+      "typed_beta_witness",
+      "lean_application",
+      "lean_controls"
+    ],
+    "UniverseBridge": [
+      "semantics_iff",
+      "comparison_sound",
+      "sort_rule",
+      "prop_exact",
+      "cnf_semantics",
+      "sat_excludes_both",
+      "single_clause_excludes_both",
+      "different_verdicts"
+    ],
+    "Nest": [
+      "raw_typed",
+      "match_across",
+      "match_typed",
+      "vseen_typed"
+    ],
+    "StratChain": [
+      "strat_probe_map",
+      "strat_probe_trans",
+      "strat_unique_strong",
+      "strat_unique",
+      "strat_retype"
+    ],
+    "StrengthReduction": [
+      "single_to_bottom",
+      "weakening_iff_bottom",
+      "weakening_iff_bottom_empty"
+    ]
+  }
+}
