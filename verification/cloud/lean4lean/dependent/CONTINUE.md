@@ -1,0 +1,66 @@
+# Continuing the injectivity work
+
+The research branch is `research/dependent-observers` in
+`FawadHa1der/conleche-to-hol-rocq`. It began at `e865133ac`. No changes
+to the LeanPort repository are needed to replay. For the independent
+end-to-end project use [the cloud handoff](../../CONTINUE.md). Its flags
+remain false. Keep its raw audit inputs separate from this research.
+
+## Re-establish the baseline
+
+1. Read the [scope table](README.md), [proof guide](PROOF.md) and
+   [applications](APPLICATIONS.md). Verify the four evidence archives
+   using `python3 -B verification/cloud/lean4lean/dependent/review_all.py`
+   at the root. The command works offline with only this checkout.
+2. Use LeanPort at `5aaf5789ca978a823f2bca76d8882281b61cdf79`. With
+   both Git histories available add `--git --lean-root /path/to/lean4lean-to-rocq-hol`.
+   This session verified all 65 LeanPort source files by blob ID against
+   the pinned recursive GitHub tree and by SHA-256 against the manifests.
+3. Use [spectrum/check.py](spectrum/check.py) for a combined isolated
+   replay of injectivity and all the elimination results. Use
+   [check.py](check.py) for the broader comparison. They overlap.
+   Select separate unused destinations. On this worker the respective
+   command intervals were about 161 seconds and 687 seconds.
+4. For a new proof preserve the historical source hashes. One convenient
+   workflow is to create an additional manifest of the transitive imports
+   and new files, with a fresh supervised driver and evidence directory.
+   Include explicit assumption queries, including the qualified names
+   of constants in nested modules. The offline checks validate evidence
+   integrity. Only the prover and recursive kernel check validate a new proof.
+
+## Highest-value next experiments
+
+**A realistic admission invariant.** `VEnvTraceWF` alone cannot work
+by [trace_exact](TraceBoundary.v). Take the actual premises for a
+single safe inductive admission and compare them with [Elim.decl](Elimination.v).
+Test that this family is ruled out at each positive target. A general
+soundness proof must also cover other blocks. Distinct patterns by
+themselves do not guarantee distinct inputs to a recursor.
+For the next positive result, pick a small data type with elimination
+into Type and genuine computational equations. Check if a typed
+interpretation can retain the neutral head of a stuck eliminator while
+validating the two equations at constructors. The current schedules
+only cover rules already derivable at a stage or expressible by the
+specified definitions. The existing Eq plus quotient result supplies
+sort fields alone. Neither case follows from the initial segment law.
+
+**The missing bounded case.** With motive `Sort 1`, we have a proof
+of bottom and a refutation of injectivity. To show that total collapse
+still fails, it suffices by [sort_test](collapse/CollapseTest.v) to exclude
+one judgment `Sort u : Prop` for a free parameter u. An approach to try is
+to merge the low universes in the pointed model while retaining high
+sort tags. Check the product case before the rest. Products with a large
+domain and positive small fibre can have high rank, while products into
+Prop have rank zero. A uniform shift of all levels need not preserve
+`imax`. An alternative is to derive the single generic typing and use
+`sort_test` in the opposite direction. Neither result is claimed here.
+
+**A Lean implementation.** Start with `VEnv.empty` and the statements
+of the four fields. The two new technical ingredients worth porting
+first are [typed observations](SepSite.v) and the
+[comparison tree interface](StrengthCompare.v). Test them against
+open contexts with an assumption of bottom. Keep the original two
+depth inputs in the target statement. Before generalizing to `VEnv.WF`,
+specify the two unfinished inductive operations in the referenced Lean
+source. The Rocq counterexamples are tests for proposed specifications,
+not a counterexample to every possible implementation of those operations.

@@ -6,7 +6,7 @@ four for every pure environment. For arbitrary declarative histories the
 universal statement is false. We give a family of dependent recursors
 for which the dividing line can be decided by a single universe evaluation.
 
-[Searchable theorem index](index.html) · [Proof guide](PROOF.md) · [Applications](APPLICATIONS.md) ·
+[Continuation notes](CONTINUE.md) · [Searchable theorem index](index.html) · [Proof guide](PROOF.md) · [Applications](APPLICATIONS.md) ·
 [Collapse tests](collapse/README.md) · [Selector spectrum](spectrum/README.md) ·
 [Isolated audit](../../evidence/lean4lean-injectivity-v1/README.md) ·
 [The LeanPort record][record] · [Previous model experiment](../README.md)
