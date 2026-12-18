@@ -50,3 +50,32 @@ is a hypothesis of this result.
 criterion on the variable and product fragment, with an optimal nonempty family
 of binary probes that identifies the free indices. This count is per universe
 valuation. It excludes the bound-variable valuations inside product observations.
+
+## Two closed tests
+
+[TwoTests](TwoTests.v) combines [StratClosed](StratClosed.v) and
+[StrengthClosed](StrengthClosed.v). Given a `SetTheory` instance,
+`DefEqInjectivity venv_empty` is **equivalent** to the conjunction below.
+The same conjunction characterizes injectivity for every `VEnvPureWF`
+environment, by LeanPort's preservation theorem.
+
+1. For equality at literal Prop of two closed types
+   `Π Γ, Π _ : (Π x : A, B), ⊥` and `Π Γ, Π _ : (Π x : A', B'), ⊥`,
+   recover typed domain and body equalities in the open contexts.
+2. For closed terms `x,y` with equal constant lambdas over
+   `Π X : Sort u, X`, recover an equality of `x,y` in the empty context.
+   No prior typing of the bodies in the empty context is required.
+
+Both tests still quantify over universe parameters. Pointwise semantic equality
+alone does not return a LeanPort typing derivation.
+
+[TraceBoundary](TraceBoundary.v) proves that the pinned declarative
+`VEnvTraceWF` condition admits exactly the same environments as `VEnvWF`.
+One declaration suffices to contradict separation. Keep the port's Eq block and
+prepend an unrelated equation to its list of iota rules. The current declarative
+condition tests both sides for typing and closure. It does not tie the added
+equation to a recursor. This example concerns that specific relation in the
+Rocq port. It makes no assertion of acceptance by the executable Lean kernel.
+
+[NestTransfer](NestTransfer.v) and [NestKernel](NestKernel.v) connect the
+transformed and original type expressions directly through ConLeche judgments.
