@@ -4,11 +4,11 @@
     isolated explicitly below. *)
 From LeanPort Require Import PatternConfluence InjectivityPreservation.
 From Joint Require Import SepCancel DepthForcesSorts StratEndpoints StratReduction
-  PullFields ThreeFields StrengthClosed RecoverCut RecoverTyping.
+  PullFields StrengthClosed RecoverCut RecoverTyping.
 
 Theorem empty_three_fields :
   SortFields venv_empty /\ DepthPiField venv_empty.
-Proof. exact (conj empty_sort_fields (proj1 (from_pi_only empty_sorted_pi))). Qed.
+Proof. exact (conj empty_sort_fields (@strat_pi_inversion _ VEnvWF_empty strat_empty_sorts empty_sorted_pi)). Qed.
 
 Theorem empty_unique {U G e A B} :
   VCtxWF venv_empty U G ->
@@ -26,7 +26,11 @@ Proof. exact (@align_eq empty_sorted_pi U G x y A). Qed.
 
 Theorem empty_one_test :
   DefEqInjectivity venv_empty <-> constant_bottom_faithful venv_empty.
-Proof. exact (proj2 (from_pi_only empty_sorted_pi)). Qed.
+Proof.
+  rewrite (injectivity_iff_constant VEnvWF_empty).
+  pose proof strat_empty_sorts. pose proof empty_sorted_pi.
+  pose proof strat_empty_apart. tauto.
+Qed.
 
 Theorem empty_only_typed :
   DefEqInjectivity venv_empty <-> DownAt.

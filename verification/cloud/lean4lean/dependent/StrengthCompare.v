@@ -19,6 +19,7 @@ Inductive Compare (U : nat) : list VExpr -> VExpr -> VExpr -> Prop :=
 | c_sort G u v :
     vlevel_equiv u v -> Compare U G (VSort u) (VSort v)
 | c_pi G A B C D :
+    VIsDefEqU venv_empty U G A C -> VIsDefEqU venv_empty U (A :: G) B D ->
     Compare U G A C -> Compare U (A :: G) B D ->
     Compare U G (VForallE A B) (VForallE C D)
 | c_lam G A B C D :
