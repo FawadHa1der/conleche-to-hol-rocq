@@ -146,3 +146,23 @@ instantiation is the identity substitution.
 [PointSort](PointSort.v), [SubjectHeads](SubjectHeads.v) and
 [StratWhnf](StratWhnf.v) separately prove weak-head exposure and the
 proof-or-computation dichotomy without either premise.
+
+## Removing both premises from product cancellation
+
+[EmptyKernel](EmptyKernel.v) derives the first three fields and
+`empty_unique` with **no model or decision premise**.
+[SepSite](SepSite.v) fixes a target context. Its relation records how
+corresponding product heads must be related in that context and under the
+domain. This is an invariant to be proved. [SepWorldPi](SepWorldPi.v) checks
+product formation, [SepInterpret](SepInterpret.v) handles all strong equality
+rules, and [SepCancel](SepCancel.v) constructs the identity valuation using
+stuck variables. Reading its result on explicit product heads yields both
+LeanPort judgments. Universe rank uniqueness for types is proved first by a
+separate, simpler semantics. This ordering avoids assuming type uniqueness
+in the proof of product cancellation.
+
+[RecoverCut](RecoverCut.v) reconstructs typing of the smaller context and
+endpoints from conversion reflection at already well-typed endpoints.
+The application case recovers the function's product shape by weak-head
+reduction before checking the argument. Thus `empty_only_typed` isolates
+the remaining conversion problem at a common type.
