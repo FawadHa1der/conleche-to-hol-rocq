@@ -6,7 +6,7 @@ four for every pure environment. For arbitrary declarative histories the
 universal statement is false. We give a family of dependent recursors
 for which the dividing line can be decided by a single universe evaluation.
 
-[Proof guide](PROOF.md) · [Applications](APPLICATIONS.md) ·
+[Searchable theorem index](index.html) · [Proof guide](PROOF.md) · [Applications](APPLICATIONS.md) ·
 [Collapse tests](collapse/README.md) · [Selector spectrum](spectrum/README.md) ·
 [Isolated audit](../../evidence/lean4lean-injectivity-v1/README.md) ·
 [The LeanPort record][record] · [Previous model experiment](../README.md)
@@ -163,6 +163,46 @@ files unchanged. There is no checked translation of the Rocq proofs back to
 Lean here. The negative examples concern the pinned declarative predicate.
 They establish no acceptance by a production Lean kernel or by an executable
 admission procedure.
+
+## Review the evidence
+
+The [offline index](index.html) has 1,158 distinct named queries. Download
+the file and open locally to search by name or audit. Links open the source
+at a fixed revision on GitHub. Run `python3 -B make_index.py --check` and
+`node test_index.cjs` from this directory to check generation, links and
+control handlers.
+
+| Fresh build | Libraries | Closed queries | Contents |
+|---|---:|---:|---|
+| [Injectivity](../../evidence/lean4lean-injectivity-v1/README.md) | 93 | 262 | Structural theorem and pure preservation |
+| [Observers](../../evidence/lean4lean-observers-v1/README.md) | 360 | 1,116 | Applications in both Rocq projects through the monomorphic witness |
+| [Collapse](../../evidence/lean4lean-collapse-v1/README.md) | 107 | 358 | Structural theorem, recursors and generic collapse tests |
+| [Spectrum](../../evidence/lean4lean-spectrum-v1/README.md) | 108 | 367 | Collapse replay plus the initial segment law |
+
+The four audits overlap. Their union contains 65 LeanPort, 26 ConLeche
+and 273 Joint libraries. This covers all 242 local Rocq files in this
+directory and its subdirectories. The other 31 Joint sources are from
+the earlier comparison. Each isolated audit excludes ConLeche.
+
+Run the combined integrity check from the repository root with Python 3.10+
+and no prover. It checks the manifests, command archives, summaries and
+local coverage. Add `--lean-root /path/to/lean4lean-to-rocq-hol` to
+verify external bytes. Add `--git` with that option for Git tree checks
+when both repositories have the pinned commits. For a source export,
+`--git --lean-tree /path/to/tree.json` accepts the recursive GitHub tree
+at the pinned LeanPort commit in place of its Git directory. This last
+option trusts the provenance of the supplied tree.
+
+```sh
+python3 -B verification/cloud/lean4lean/dependent/review_all.py
+```
+
+The following fresh replays require the [recorded Linux environment](../../CONTINUE.md#rebuild-the-proof-environment)
+with Rocq 9.2.0 and OCaml 5.4.1. The drivers check the complete pinned
+binary and library digests, so matching version strings alone may be
+insufficient. The default prefix is
+`/workspace/.proof-native/opam/conleche-linux`. Use `--prefix` for
+a matching installation elsewhere.
 
 For the structural theorem alone use the [isolated driver](core/README.md).
 For the larger comparison run the following from the repository root
