@@ -33,3 +33,20 @@ python3 -B verification/cloud/lean4lean/dependent/check.py /path/to/lean4lean-to
 The driver checks source hashes, runs supervised compiles and assumption
 queries and recursively checks all modules. A closed proof of an implication
 does not supply the antecedent. No imported kernel file is modified.
+
+## Sort fields and product depth
+
+[EquationsFields](EquationsFields.v) proves fields one and three in the empty
+environment given a ConLeche `SetTheory` instance. No restriction to consistent
+contexts is necessary. [Pointed codes](EquationsCodes.v) store a chosen element
+of every carrier, letting [soundness](EquationsEval.v) test judgments under
+arbitrary well-formed contexts. The model intentionally supports an inhabitant
+of bottom. It is useful for distinguishing syntax and cannot establish consistency.
+[StratReduction](StratReduction.v) shows how plain cancellation at sorts plus
+sort injectivity recovers the full depth-sensitive second field. Cancellation
+is a hypothesis of this result.
+
+[NestModel](NestModel.v) and [NestProbes](NestProbes.v) give an exact observation
+criterion on the variable and product fragment, with an optimal nonempty family
+of binary probes that identifies the free indices. This count is per universe
+valuation. It excludes the bound-variable valuations inside product observations.
