@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the two universe checkers meet</title>
+<style>
+:root{color-scheme:light;--ink:#172b39;--teal:#006c60;--rust:#a84222;--rule:#cbd6d1;--dim:#4b5c63}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;background:#f4f4ed;color:var(--ink);margin:0}
+main{max-width:1050px;margin:auto;padding:40px 4vw}
+h1,h2{font:normal clamp(30px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
+h2{font-size:clamp(26px,3.3vw,37px)}
+header{max-width:820px;margin-bottom:36px}
+p{max-width:70ch;margin:12px 0}
+.kicker,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+section{padding:clamp(17px,3vw,35px);background:#fffefa;border:1px solid var(--rule);border-radius:14px;margin:20px 0;box-shadow:0 4px 10px #13242304}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+input{display:block;width:100%;accent-color:var(--teal);margin:8px 0 15px;cursor:pointer}
+label{display:flex;justify-content:space-between;gap:6px;font-weight:600}
+output{color:var(--teal);font-variant-numeric:tabular-nums}
+code, .formula{font:15px/1.75 ui-monospace,monospace}
+.formula{color:var(--ink);background:#f2f5f0;padding:12px 15px;border-radius:7px;overflow-wrap:anywhere}
+.bad{color:var(--rust)}
+.pos{color:var(--teal)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row b{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--dim)}
+svg{display:block;width:100%;font:14px system-ui;overflow:visible}
+button{background:var(--ink);color:white;border:0;padding:10px 16px;border-radius:6px;font:600 14px system-ui;cursor:pointer}
+button:hover{background:var(--teal)}
+figure{margin:0}
+.result{color:var(--teal);font:normal 28px/1.3 Georgia,serif;margin:15px 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.stat{flex:1 1 180px;padding:14px;background:#eef3f0;border-radius:7px}
+.stat b{display:block;font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.stat:first-child{flex:2 1 280px}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:710px){.split{grid-template-columns:1fr;gap:10px}main{padding-top:24px}}
+</style>
+<main>
+<header>
+<div class="kicker">Con-leche × Lean4Lean &nbsp; / &nbsp; Rocq</div>
+<h1>Where the two universe checkers meet</h1>
+<p>Explore three consequences of one rule. <code>imax(x,y)</code> is zero if y is zero. Otherwise it is the larger of x and y.</p>
+<p class="note">These controls illustrate proved formulas using local JavaScript. The independent Rocq replay is recorded with the research note.</p>
+</header>
+<section>
+<small>01 &nbsp; / &nbsp; A missing edge</small>
+<h2>One equality, two winning arms</h2>
+<div class="split">
+<div>
+<div class="formula">a = p + 1<br>b = imax(p,p) + 1<br>c = max(1, imax(p + 1,p))</div>
+<p>All three terms have the same value for every p. The winning arm inside c changes at zero.</p>
+<label for="p">Parameter p <output id="pv" for="p"></output></label>
+<input type="range" min="0" max="8" value="0" id="p">
+<div class="row"><span>Constant arm</span><b id="constant"></b></div>
+<div class="row"><span>Guarded arm</span><b id="guard"></b></div>
+<p class="result" id="value" aria-live="polite"></p>
+</div>
+<figure>
+<svg viewBox="0 0 400 240" role="img" aria-label="Con-leche accepts a with b and b with c. It returns false for a with c.">
+<path d="M60 181L200 40L340 181" stroke="#006c60" stroke-width="3" fill="none"/>
+<path d="M60 181H340" stroke="#a84222" stroke-width="3" stroke-dasharray="7 5"/>
+<g fill="#fffefa" stroke="#172b39" stroke-width="2"><circle cx="60" cy="181" r="24"/><circle cx="340" cy="181" r="24"/><circle cx="200" cy="40" r="24"/></g>
+<g fill="#172b39" text-anchor="middle" font-size="22"><text x="60" y="188">a</text><text x="340" y="188">c</text><text x="200" y="47">b</text></g>
+<g fill="#006c60" text-anchor="middle" font-weight="600"><text x="86" y="100">Some true</text><text x="314" y="100">Some true</text></g>
+<text x="200" y="206" fill="#a84222" text-anchor="middle" font-weight="600">Some false</text>
+</svg>
+<figcaption class="note">The original con-leche calls compare open expressions. These verdicts stay fixed as you move p. LeanPort and the experimental repair accept the missing edge.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Sharp bound</small>
+<h2>Why two values cannot suffice</h2>
+<p>Find an assignment where the two expressions differ. The sliders stay within the smallest universal bound, D + 2.</p>
+<div class="split">
+<div>
+<label for="depth">Successor depth D <output id="depthv" for="depth"></output></label>
+<input type="range" min="0" max="10" value="3" id="depth">
+<label for="x">x <output id="xv" for="x"></output></label><input type="range" id="x" min="0" max="5" value="4">
+<label for="y">y <output id="yv" for="y"></output></label><input type="range" id="y" min="0" max="5" value="1">
+<label for="z">z <output id="zv" for="z"></output></label><input type="range" id="z" min="0" max="5" value="0">
+<button id="show">Use the unique separator</button>
+</div>
+<div>
+<div class="formula">M = max(y + D, imax(x,z))<br>E = max(M, imax(x,y))</div>
+<p class="result" id="difference" aria-live="polite"></p>
+<div class="row"><span>z = 0</span><b id="zero"></b></div>
+<div class="row"><span>y &gt; 0</span><b id="positive"></b></div>
+<div class="row"><span>x &gt; y + D</span><b id="high"></b></div>
+<p class="note" id="only"></p>
+</div>
+</div>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Cost of normalization</small>
+<h2>Two names and an exponential list</h2>
+<p>Repeat the tautology <code>x ∨ ¬x</code>. Its Boolean meaning stays the same. Each repeated clause duplicates the previous guarded expression in the list-based normalization.</p>
+<label for="copies">Number of copies <output id="copiesv" for="copies"></output></label>
+<input id="copies" type="range" min="1" max="40" value="30">
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Normalized atoms</small><b id="atoms"></b></div>
+<div class="stat"><small>Inference fuel</small><b id="fuel"></b></div>
+<div class="stat"><small>Search leaves</small><b>8</b></div>
+</div>
+<svg id="plot" viewBox="0 0 650 173" role="img" aria-label="Log base two plot of normalized atom count and direct search leaves"></svg>
+<p class="note">Vertical axis in powers of two. Rust shows <code>3 × 2ᵐ + 2</code> atoms. Green shows the eight candidate assignments. One leaf evaluates the input trees. These are different units of work. Neither curve measures elapsed time or RAM.</p>
+</section>
+<footer>Source theorems in Joint.Triangle, Joint.Sharp, Joint.BinaryGrowth and Joint.SparseSearch. Download this HTML file and open it locally. No external assets or network requests.</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const set = (id, value) => { el(id).textContent = value };
+const read = id => { const n = Number(el(id).value); set(id+"v", n); return n };
+const imax = (x,y) => y === 0 ? 0 : Math.max(x,y);
+const atoms = m => 3 * 2**m + 2;
+function winner() {
+  const p = read("p"), g = imax(p+1,p);
+  set("constant",p ? "1" : "1 · wins");
+  set("guard",g + (p ? " · wins" : ""));
+  set("value","a = b = c = " + Math.max(1,g));
+}
+function sharp() {
+  const D = read("depth");
+  for(const id of ["x","y","z"]) el(id).max = D+2;
+  const x=read("x"), y=read("y"), z=read("z");
+  const M=Math.max(y+D,imax(x,z)), E=Math.max(M,imax(x,y));
+  set("difference","M = "+M+"    "+(M===E ? "  ·  equal  ·  " : "  ·  different  ·  ")+"E = "+E);
+  for(const [id,ok] of [["zero",z===0],["positive",y>0],["high",x>D+y]]) {
+    set(id,ok ? "Yes":"No"); el(id).className=ok?"pos":"bad";
+  }
+  set("only","All three tests must pass. Exactly one of the "+((D+3)**3).toLocaleString("en-US")+" bounded triples separates M from E.");
+}
+function cost() {
+  const m=read("copies"), X=i=>58+14.5*(i-1), Y=v=>141-3*Math.log2(v);
+  set("atoms",atoms(m).toLocaleString("en-US"));set("fuel",m*6+17);
+  let svg="";
+  for(const [y,t] of [[3,"2³"],[15,"2¹⁵"],[27,"2²⁷"],[39,"2³⁹"]]) {
+    svg+='<path d="M54 '+(141-3*y)+'H634" stroke="#cbd6d1"/><text x="6" y="'+(146-3*y)+'">'+t+'</text>';
+  }
+  for(const i of [1,10,20,30,40]) svg+='<text x="'+X(i)+'" y="164" text-anchor="middle">'+i+'</text>';
+  svg+='<path d="M58 132H624" stroke="#006c60" stroke-width="3"/>';
+  const line=Array.from({length:40},(_,i)=>X(i+1)+","+Y(atoms(i+1))).join(" ");
+  svg+='<polyline fill="none" stroke="#a84222" stroke-width="3" points="'+line+'"/>';
+  svg+='<path d="M'+X(m)+' 9V141" stroke="#172b39" stroke-dasharray="3 5"/>';
+  for(const [y,c] of [[132,"#006c60"],[Y(atoms(m)),"#a84222"]]) svg+='<circle cx="'+X(m)+'" cy="'+y+'" r="5" fill="'+c+'"/>';
+  el("plot").innerHTML=svg;
+}
+el("p").oninput=winner;
+for(const id of ["depth","x","y","z"]) el(id).oninput=sharp;
+el("show").onclick=()=>{el("x").value=Number(el("depth").value)+2; el("y").value=1; el("z").value=0; sharp()};
+el("copies").oninput=cost;
+winner();sharp();cost();
+</script>
+</html>
