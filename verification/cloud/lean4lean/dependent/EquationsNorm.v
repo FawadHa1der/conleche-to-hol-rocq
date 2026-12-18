@@ -59,7 +59,7 @@ Definition Val U G A x := forall u R, has U G A (VSort u) -> Dec U G A (height U
 Definition Member U G A x := forall D, wf U (D ++ G) ->
   Val U (D ++ G) (Shift D A) (Shift D x).
 
-Print Assumptions Good.
+Print Assumptions Good_ind.
 Print Assumptions stack.
 Print Assumptions Dec.
 Print Assumptions Member.
