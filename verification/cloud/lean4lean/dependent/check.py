@@ -15,7 +15,7 @@ CONTROLS = {
     CLOUD / "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
     CLOUD / "rocq_fresh_v2.py": "437f1a1d9c950bb555b89a3ac7daf54d8e9eab6cceafea5e34f63e5af53120fa",
     CLOUD / "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
-    HERE / "pins.json": "9ca03a91f63a466e7e2cb1c4b858d2d00fda68a75facee3b0c09526471dc200d",
+    HERE / "pins.json": "7e21066e7325b3e4b98e0095b9afd1ad9313823f1da0a4fbb7c4297775e543f7",
 }
 LIBS = "cc65b4fbb5302fc0c7cea21d686f386dd22e81e817d5c364f0ce5b09e19d01ed"
 
@@ -34,6 +34,26 @@ verify_controls()
 sys.path.insert(0, str(CLOUD))
 import linux_job as job
 import rocq_fresh_v2 as fresh
+
+
+def query_names(source):
+    """Qualify the simple queries in these files by their explicit Rocq modules."""
+    stack = []
+    names = []
+    for line in source.splitlines():
+        match = re.fullmatch(r"(Module|End|Print Assumptions) (\w+)\.", line)
+        if match:
+            command, name = match.groups()
+            if command == "Module":
+                stack.append(name)
+            elif command == "End":
+                if stack and stack[-1] == name:
+                    stack.pop()
+            else:
+                names.append(".".join(stack + [name]))
+    if stack or len(names) != source.count("Print Assumptions "):
+        raise ValueError("unsupported query format")
+    return names
 
 
 def main():
@@ -118,7 +138,7 @@ def main():
         log = run("coqc", ["-q"] + flags + [name], [(build / name).with_suffix(".vo")], 300, 4)
         if name.startswith("Joint/"):
             names = queries[Path(name).stem]
-            printed = re.findall(r"^Print Assumptions (\w+)\.$", (build / name).read_text(), re.M)
+            printed = query_names((build / name).read_text())
             require(printed == names and len(set(names)) == len(names) > 0, name)
             require(log.splitlines() == ["Closed under the global context"] * len(names), (name, log))
     verify()
@@ -129,7 +149,7 @@ def main():
     require(log.count("Modules were successfully checked") == 1, "kernel completion")
     reached = re.findall(r"^Checking library: ((?:Joint|LeanPort|ConLeche)\..+)$", log, re.M)
     require(sorted(reached) == sorted(targets), "kernel target set")
-    checked = re.findall(r"^  checking cst:Joint\.(\w+\.\w+)$", log, re.M)
+    checked = re.findall(r"^  checking cst:Joint\.(\w+(?:\.\w+)+)$", log, re.M)
     closed = [mod + "." + q for mod, names in queries.items() for q in names]
     for q in closed:
         require(checked.count(q) == 1, q)
