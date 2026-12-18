@@ -79,3 +79,32 @@ Rocq port. It makes no assertion of acceptance by the executable Lean kernel.
 
 [NestTransfer](NestTransfer.v) and [NestKernel](NestKernel.v) connect the
 transformed and original type expressions directly through ConLeche judgments.
+
+## Removing the model hypothesis
+
+[Residual](Residual.v) proves both two-test equivalences **without any model
+hypothesis**. [SepFields](SepFields.v) gives exactly the first and third
+fields in the empty environment. The [machine](SepMachine.v) fills any
+well-formed context with default values. A [partial equivalence relation](SepCode.v)
+at each universe rank relates computations. [Products](SepProduct.v) into
+Prop use the indiscrete relation, so classifying them can sample the fibre at
+one distinguished point. This avoids descending into arbitrarily large domain
+universes. [Soundness](SepSound.v) covers the full strong judgments.
+
+[PullFields](PullFields.v) extends the sort results to pure environments and
+certain declaration traces, including an Eq and quotient example.
+[StrengthGuards](StrengthGuards.v) gives another equivalence whose conclusions
+as well as premises use only empty term contexts.
+
+## Arbitrary dependent fibres
+
+[EquationsReflection](EquationsReflection.v) proves a different statement.
+Given a `SetTheory` instance, arbitrary definitionally equal products in
+the empty environment have equal interpreted domains and pointwise equal
+interpreted fibres for **every** valuation in the pointed model. The key
+is to fix a base evaluation, then quantify over a second layer of tests
+on the domain and graph of the fibre codes. [EquationsDisplay](EquationsDisplay.v)
+and [EquationsLifting](EquationsLifting.v) show why a test can vary without
+perturbing the input it inspects. Even impredicative products work. The
+conclusion here is semantic. Product cancellation in [Residual](Residual.v)
+requires actual LeanPort equalities.
