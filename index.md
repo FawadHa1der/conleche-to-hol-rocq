@@ -83,8 +83,26 @@ uses a free universe parameter.
 
 ## Evidence
 
-This reconstruction is a mathematical argument. Finite experiments
-test examples. A separate formal model can check the translation under
-explicit rules. A correspondence to LeanPort requires its own proof.
+The standalone Rocq model in Arrows.v proves **embedding**. Under an explicit
+conversion hypothesis, each closed program has every tree type, and a
+beta step between two programs holds exactly when it holds between their
+translations. This checks the reduction argument relative to untyped
+lambda calculus. The model does not derive its hypothesis from LeanPort
+or formalize a Turing machine simulation.
 
 [Research directory](https://github.com/FawadHa1der/conleche-to-hol-rocq/tree/research/dependent-observers/verification/cloud/lean4lean/dependent/arrows)
+
+Run these commands in a fresh directory containing the two source files
+with Node 24 and Coq 8.20.1.
+
+```sh
+node experiment.mjs
+coqc Arrows.v
+coqchk -silent Arrows
+```
+
+The independent JavaScript experiment checks 626 shapes with up to seven
+arrows, six terms per shape, 36 Church products, capture avoidance and
+a one-step loop. Its checking strategy always chooses B for an application
+argument. The control with conversion disabled is incomplete for general
+simple types. The experiment provides finite evidence only.
