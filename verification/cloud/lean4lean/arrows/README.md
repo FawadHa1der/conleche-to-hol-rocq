@@ -100,7 +100,7 @@ translations. This checks the reduction argument relative to untyped
 lambda calculus. The model does not derive its hypothesis from LeanPort
 or formalize a Turing machine simulation.
 
-[Research directory](https://github.com/FawadHa1der/conleche-to-hol-rocq/tree/research/dependent-observers/verification/cloud/lean4lean/dependent/arrows)
+[Research directory](https://github.com/FawadHa1der/conleche-to-hol-rocq/tree/research/dependent-observers/verification/cloud/lean4lean/arrows)
 
 Run these commands in a fresh directory containing the two source files
 with Node 24 and Coq 8.20.1.
