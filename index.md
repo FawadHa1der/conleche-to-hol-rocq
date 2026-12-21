@@ -66,6 +66,16 @@ Thus every untyped beta step has a matching raw step. This gives
 universal computation via the untyped lambda calculus. It takes more
 than a loop to establish that claim.
 
+## How much conversion is needed?
+
+For trees with a single leaf symbol B, even S(1) is stronger than
+necessary for the typing argument. Assume just B ≡ (B → B) and close
+the equation under symmetry, transitivity, reflexivity and arrow
+congruence. Fold both children of a node to B, then fold B → B to B.
+Induction folds every finite tree, including unbalanced ones. The
+Rocq theorem **recursive_type** uses precisely this generated relation.
+It does not imply that arbitrary propositions are equal.
+
 ## What can we observe?
 
 Let D = λ x : B, x x. Then D D steps back to itself. By contrast,
