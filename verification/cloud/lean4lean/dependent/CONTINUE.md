@@ -28,6 +28,14 @@ remain false. Keep its raw audit inputs separate from this research.
    of constants in nested modules. The offline checks validate evidence
    integrity. Only the prover and recursive kernel check validate a new proof.
 
+## Latest research
+
+See the [combined replay guide](../REPLAY.md) and [updated open
+questions](../bounded/CONTINUE.md). The rank-one case, the reduction
+from halting and [the first executable admission comparison](../admission/README.md)
+now have separate evidence. The original proposals below remain for
+context. Their broader generalizations are still open.
+
 ## Highest-value next experiments
 
 **A realistic admission invariant.** `VEnvTraceWF` alone cannot work

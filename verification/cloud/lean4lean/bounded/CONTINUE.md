@@ -29,10 +29,14 @@ is independent.
    than the bottom-annotated image. Try a typed grammar with inert
    arguments and restricted uses of variables. Recheck substitution,
    preservation under binders and pattern matching.
-3. **Admission.** Compare the actual inductive admission premises to
-   the two-branch counterexample. A theorem about `VEnvDeclsWF` gives
-   no acceptance result about an executable checker. For the broader
-   port, the archived 195-root union still needs a complete audit.
+3. **Admission.** [The ordinary gate and concrete fixture](../admission/README.md)
+   now separate the two-constructor histories. `generated_safe` covers
+   any submitted recursor list with fixed inputs B, L, R. Generalize to
+   arbitrary fresh names and constructor orders, or treat a singleton
+   proposition with a non-proof field. Prove when the field being an
+   index changes large elimination. Keep the actual executable test
+   separate from the projection and the full set of environment invariants.
+   The broader 195-root union still needs a complete audit.
 4. **Computation.** [DiagonalSafety.v](../safety/DiagonalSafety.v)
    gives a many-one reduction from the Scott diagonal problem K and
    rules out even a lambda recognizer of preservation on source indices.
@@ -64,6 +68,13 @@ or report a conditional set-theoretic argument as an unconditional proof.
 A smaller syntactic model would avoid those size assumptions.
 
 ## Local replay and recovery
+
+Start with the [combined guide](../REPLAY.md) for the latest full list
+of modules and checks, including the executable extension. Current
+research build directories included `/tmp/census-v1` and
+`/tmp/admission-v1`. They are caches, never substitutes for the archived
+records or a fresh build. The toolchain can be extracted again using
+`bounded/prepare-rocq.sh` and the six packages in `/tmp/sid` if present.
 
 * Verify actual resources and current Git state. This checkout initially
   had 16 GiB cgroup RAM, a four-CPU quota and about 8.6 GiB disk free
