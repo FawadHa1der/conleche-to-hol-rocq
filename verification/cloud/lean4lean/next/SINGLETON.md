@@ -94,21 +94,82 @@ checks the generated block and passes its recursor back through
 `admit_inductive`. The four recursor witnesses are computed once by
 `vm_compute`, and the proofs check the resulting terms by reflexivity.
 
-## Scope and next step
+## From successful admission to a bound on the submitted declaration
 
-For arbitrary admissions, relate the two openings of the constructor
-telescope in [`derive_inductive`](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/Inductive.v#L514-L518).
-The constructor checker validates the prefix before constructors enter
-the environment. The gate reopens the telescope afterwards, with a new
-fresh-name counter. Prove that validation survives this change and
-the counter never decreases, or find a checked counterexample.
+The proof now crosses both openings for a class of ordinary inputs.
+Consider a single family d with a single constructor c. Strip the
+literal Pi binders from the constructor type and peel off the
+applications. Assume that the result head is a constant naming d.
+There are no restrictions on the field domains or the syntax of the
+index arguments. Start with any environment, fuel and proposed
+recursor list for which `admit_inductive` returns `Accept`.
 
-These results concern the pinned Rocq definitions and the stated
-synthetic inputs. They give no verdict on submitted project environments,
-production Lean, or the safety of arbitrary generated recursors.
-The [recursive replay](../../evidence/lean4lean-ranktwo-v1/check.log)
-and [manifest](../../evidence/lean4lean-ranktwo-v1/result.json) include
-`Singleton` and `Eligible` and all 16 of their named assumption queries.
-`IndexGate` is a later extension with 18 additional queries.
+[ArityLimit.arity_gate](ArityLimit.v) proves there is exactly one
+submitted recursor. Let p be the number of universe parameters of d.
+The recursor's universe parameter count is **p or p+1**. In particular,
+the gate decision can be observed in the submitted declaration even
+if the compiler generated a different name for its new level.
+
+* If the checked result level is positive at every assignment,
+  the count is p+1.
+* Otherwise the count is p+1 exactly when every data field appears
+  literally as an entire index argument. If the count is p+1,
+  the number of data fields is at most the index count **in the
+  submitted recursor metadata**. The count concerns fresh field
+  variables at the gate. It does not count occurrences inside terms.
+
+The word data here means the field's inferred sort did not compare
+equal to level zero. A polymorphic level can be zero in some
+valuations and still give a data field. `Eligible.field_zero_exact`
+justifies this reading whenever the executable comparison returns.
+
+### Why the two openings agree
+
+1. [GateTrace.v](GateTrace.v) extracts the actual calls from successful
+   generation. The fresh counter after the family checks is the number
+   of parameters plus the total index count. After constructors it has
+   advanced by the total field count. The parameters therefore occupy
+   a disjoint earlier range. The checker validates the first constructor
+   result before adding the constructors to its environment.
+2. [Reopen.v](Reopen.v) uses weak-head rigidity of these raw
+   inductive heads. The two runs need not produce the same local names.
+   Erasing nonparameter free variables to a common dummy preserves
+   the exact `valid_ind_app` outcome, including parameter comparison
+   and the index restriction on recursive names. The parameter prefix
+   stays intact. No typing claim is made for the dummy expression.
+3. [GateSpine.v](GateSpine.v) discharges lookup and reserved-name
+   conditions from generation. In particular the singleton block
+   cannot match either two-constructor primitive exception.
+   `admitted_indices` obtains the gate criterion from the direct
+   head and success alone. `fixture_limit` applies it to the four
+   parameterized examples and arbitrary proposed recursor lists.
+4. [Emitted.v](Emitted.v) carries the decision through motive and
+   recursor generation. [WireArity.v](WireArity.v) follows the
+   name-based lookup, metadata verification and removal of matched
+   declarations. It recovers the same name, universe parameter count
+   and index count for the unique submitted recursor.
+
+## Why the restriction matters
+
+[HeadGap.v](HeadGap.v) wraps the **entire result** of the original
+constructor in the identity at Prop. In the Direct case the result
+is now `(λ Z : Prop, Z) (B P)`. Its raw head is a lambda. From fuel
+three on, the executable admission accepts the large-elimination
+recursor. Wrapping only the index gives `B ((λ Z : Prop, Z) P)` and
+requires the small one instead. From fuel seven on the checker
+reports these two complete constructor types definitionally equal.
+This tests the boundary of the theorem. It does not refute the
+index bound on inputs outside that boundary.
+
+For arbitrary singleton inputs [arity_observed](ArityLimit.v) still
+recovers the gate bit from the unique proposal, and
+[GateTrace.singleton_gate](GateTrace.v) isolates the remaining
+obligation to revalidate the opened constructor result. Covering
+heads that require reduction, and proving that a generated recursor
+implements sound declarative equations, remain separate goals.
+
+The [proof inventory](REPLAY.md) includes the executable statements.
+The tests give no verdict on submitted con-leche or con-agua project
+environments, production Lean, or the safety of arbitrary recursors.
 
 `full_port_complete=false` and `proof_acceptance=false`.

@@ -30,6 +30,17 @@ remain false. Keep its raw audit inputs separate from this research.
 
 ## Latest research
 
+Start with [the exact selector hierarchy and the promotion
+counterexample](../next/README.md), [the current handoff](../next/CONTINUE.md)
+and [the cumulative replay](../next/REPLAY.md). The bounded cutoff
+question is settled for the two-constructor family. Even all numerical
+equations can fail to detect a symbolic difference in general. The
+[singleton gate](../next/SINGLETON.md) now has a theorem from
+successful direct-head admission to the submitted recursor arity.
+The remainder of this document preserves earlier checkpoints.
+
+## Before the graph models
+
 See the [combined replay guide](../REPLAY.md) and [updated open
 questions](../bounded/CONTINUE.md). The rank-one case, the reduction
 from halting and [the first executable admission comparison](../admission/README.md)

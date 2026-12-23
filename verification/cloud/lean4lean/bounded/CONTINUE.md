@@ -9,7 +9,16 @@ are now proved. See also the [halting and safety reduction](../safety/README.md)
 and [small-term classification](../safety/SMALL.md). Work on GitHub Pages
 is independent.
 
-## Immediate research questions
+## Current status
+
+[The later results](../next/README.md) resolve the higher bounded ranks,
+show that all numerical equations can coexist with symbolic separation
+outside the two-constructor family, and prove the direct-head singleton
+criterion. Use [the new handoff](../next/CONTINUE.md) and the
+[extended replay guide](../next/REPLAY.md) first. The older problem
+statements below explain the starting point.
+
+## Earlier research questions
 
 1. **Higher bounded ranks.** For the two-constructor block with motive
    constantly n ≥ 2, prove or refute S(n+1). S(n) already follows from

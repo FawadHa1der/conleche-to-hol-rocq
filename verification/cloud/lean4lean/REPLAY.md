@@ -5,6 +5,11 @@ The [bounded separation](bounded/README.md), [preservation test](comparison/READ
 and [executable admission result](admission/README.md) share a versioned
 chain of checks. Run these commands from `verification/cloud/lean4lean`.
 
+After the admission stage below, follow [the selector and admission
+extension](next/REPLAY.md) for the complete graph, symbolic level,
+promotion and singleton proofs. The numerical totals below refer
+to the earlier admission checkpoint.
+
 ## Inputs
 
 Use this branch and a separate checkout of
