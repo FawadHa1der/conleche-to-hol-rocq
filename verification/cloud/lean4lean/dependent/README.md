@@ -150,7 +150,9 @@ levels and constant lookup with the right arity. This holds in every
 well-formed environment. [Unbounded](collapse/Unbounded.v) derives it
 for the two-branch recursor at every unbounded motive level. For a
 fixed positive motive we establish the bad typing and failure of
-injectivity. We leave the extent of that collapse open.
+injectivity. The [rank-one separation](../bounded/README.md) rules out
+complete collapse for a motive constantly one. Higher fixed positive
+ranks remain open.
 
 ## Relation to Lean, trust and replay
 

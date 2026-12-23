@@ -91,6 +91,18 @@ rank collapses every higher universe. The earlier
 [complete collapse test](https://github.com/FawadHa1der/conleche-to-hol-rocq/blob/2b232bc3b24f8ecf5eb8efdc1f2ae3b82aeebcc6/verification/cloud/lean4lean/dependent/collapse/README.md)
 uses a free universe parameter.
 
+## New LeanPort results
+
+[The first bounded case](../bounded/README.md) now gives an example
+where every program above inhabits every proposition while the selector
+equalities stop at rank one. [Universal.v](Universal.v) proves the typing
+criterion for the whole two-branch family. [WeakHead.v](WeakHead.v)
+establishes exact weak-head and parallel reduction correspondence, even
+with arbitrary pattern rules. [Diagonal.v](Diagonal.v) gives an internal
+halting obstruction. See [continuation notes](../bounded/CONTINUE.md)
+for the remaining questions and [Exact](EXACT.md) for the standalone
+typing classification.
+
 ## Evidence
 
 The standalone Rocq model in Arrows.v proves **embedding**. Under an explicit

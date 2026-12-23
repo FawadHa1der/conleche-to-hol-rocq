@@ -36,8 +36,9 @@ declarative judgments.
 The last equivalence is specific to that family. In a general well-formed
 environment, S(1) suffices to refute injectivity. Its failure alone has
 not been shown to guarantee injectivity. A fixed positive motive forces
-the erroneous typing above. Whether each bounded positive member avoids
-total collapse remains open here. No converse to the unbounded sufficient
+the erroneous typing above. The [subsequent separation proof](../../bounded/README.md)
+rules out total collapse for a motive constantly one. Higher bounded
+positive ranks remain open. No converse to the unbounded sufficient
 condition for this family is assumed.
 
 To rerun the combined isolated proof, use the [pinned setup](../core/README.md)

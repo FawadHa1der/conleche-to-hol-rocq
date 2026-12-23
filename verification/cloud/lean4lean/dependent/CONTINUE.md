@@ -44,7 +44,12 @@ only cover rules already derivable at a stage or expressible by the
 specified definitions. The existing Eq plus quotient result supplies
 sort fields alone. Neither case follows from the initial segment law.
 
-**The missing bounded case.** With motive `Sort 1`, we have a proof
+**Update on bounded ranks.** [The rank-one separation](../bounded/README.md)
+settles the following question for a motive constantly one. Continue with
+[the higher-rank problems](../bounded/CONTINUE.md). The original question
+and approaches are retained below.
+
+**The original bounded case.** With motive `Sort 1`, we have a proof
 of bottom and a refutation of injectivity. To show that total collapse
 still fails, it suffices by [sort_test](collapse/CollapseTest.v) to exclude
 one judgment `Sort u : Prop` for a free parameter u. An approach to try is
