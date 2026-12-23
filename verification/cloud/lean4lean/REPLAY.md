@@ -77,6 +77,26 @@ relying on indices not mattering lists Corelib.Init.Datatypes.eq_true,
 Stdlib.Logic.EqdepFacts.eq_dep and Corelib.Init.Logic.eq. The complete
 summary is retained in the [record](../evidence/lean4lean-admission-v1/check.log).
 
+## Second build
+
+The [second archive](../evidence/lean4lean-reproduction-v1/) was produced
+from the same source pins with the six packages extracted anew into
+a different directory. The second run started with no project objects.
+All 147 final project object digests matched. The two builds used
+the same prover and machine. This comparison tests reproducibility
+across directories and fresh builds. It supplies no independent
+implementation of the kernel.
+
+The final record has the census, preservation and bounded records
+nested under it. The second bounded compilation logs have the same
+digests as the first, so the first archive supplies those bytes.
+Elapsed times and path-dependent kernel logs are allowed to differ.
+Check both chains, the common digests and the second bounded log with
+
+```sh
+python3 -B admission/reproduce.py --lean-root "$LEAN_ROOT"
+```
+
 ## Offline review and separate experiments
 
 These commands inspect archived evidence and current source digests.

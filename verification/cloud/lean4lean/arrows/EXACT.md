@@ -36,3 +36,8 @@ separate questions.
 Run `sh check-exact.sh` with Coq 8.20.1. The [recorded log](check-exact.log)
 includes both input SHA-256 hashes, five assumption queries from Arrows,
 thirteen from Exact, and the recursive kernel summary for Exact.
+
+The [compressed original](check-exact.log.gz) preserves the checker's
+exact output, including spaces on otherwise blank lines. The text
+copy strips those trailing spaces. A separate replay of the same inputs
+matched the decompressed log byte for byte.
