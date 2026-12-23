@@ -173,50 +173,72 @@ in this range. The converse uses `sort_prop` in Fragment.v and
 the low-rank conversions of Overlap.v. It does not assume semantic
 completeness.
 
-## Open problem on symbolic sort conversion
+## Symbolic sort conversion
 
-**Conjecture, unchecked.** In the minimal theory at rank n ≥ 3, for
-well-formed level expressions u and v, Sort u should have type Sort v
-exactly when either of these conditions holds.
+Numerical cutoffs leave a question about levels with parameters.
+Two levels may agree whenever they are large while differing at
+small values. For instance take α+1 and max(α+1, 2) at n = 4.
+Their values differ only at α = 0, where both universe codes are
+empty. At all other assignments the levels agree. In SortSpectrum.v,
+`single_blind` and `marked_difference` exhibit the lost distinction.
+`symbolic_counterexample` rules out assigning Sort α the type
+Sort max(α+1, 2) in a two-constructor history with motive level 4.
 
-* The successor of u is equivalent to v at all numerical valuations.
-* Both the successor of u and v are at most n−2 at every valuation.
+### Two independently chosen valuations
 
-The first sufficient condition is ordinary conversion. In the second,
-the ceiling dichotomy in Spectrum.v makes both levels equivalent to
-numerals. At levels at most n−2 both sort expressions used as types
-have rank strictly below n. The two paths from `below_bottom` then
-give the required conversion.
+Marked.v defines M(n,m,i,j) using two numerical valuations of one
+level expression. The primary value i selects Uᵢ. At i ≥ n, add
+the **bare atom** exactly when the secondary value j equals the
+chosen natural number m. Keep the cases i < n unchanged. D ignores
+all bare atoms, so the universe decodes to exactly the same set of
+tokens. The new bare atom belongs to D(Uᵢ₊₁), and its only comparison
+is with itself. This explains why `m_pi` and `m_thin` reuse the
+original proofs and `m_sort` needs one new case.
 
-The present semantics alone loses information needed for necessity.
-Take u = α and v = max(α+1, 2), with n ≥ 4. The successor of u and
-v differ only at α = 0, where their numerical values are 1 and 2.
-Both universe codes are then empty. At all other assignments the
-levels agree. Consequently the two codes have equal meanings at
-every assignment although the levels are inequivalent and unbounded.
-This is a counterexample to inferring the stated disjunction from
-equality of the current interpretations. It does not decide the
-LeanPort typing judgment.
+Write shallow(u) for u+2 ≤ n at every valuation. Define link(u,v)
+to hold when the levels are equivalent or both shallow.
+`marked_exact` shows that equality of the two marked codes for all
+m and both valuations is equivalent to link(u,v).
 
-A proposed refinement evaluates every level expression at two
-independent assignments. The primary value i determines the universe
-code as before. Fix a natural m. When i ≥ n, add the **bare atom**
-to that code exactly when the secondary value is m. Keep the cases
-i < n unchanged. This requires no new token constructor. D ignores
-bare atoms, hence decoding the universe still gives the same set of
-tokens. A new bare atom belongs to D(Uᵢ₊₁), and its only comparison
-is with itself. Check `u_sort` with this extra case and adapt
-`eval_levels` by mapping both level assignments. Prove soundness of
-the minimal selector rule separately for this interpretation.
+If either level has some primary value at least n, equality of the
+two codes forces the other primary value to be at least n as well,
+by membership of ty atom. Equality at the bare atom for all m and
+all secondary assignments then forces equivalence at every valuation.
+If neither level reaches n, `high_or_constant` gives two constants.
+The marker for n−1 distinguishes it from every smaller level. The
+remaining possibilities are equal numerals and two shallow levels.
 
-For necessity, if either level has some primary value at least n,
-equality of the two sort codes forces the other primary value to be
-at least n as well, by membership of ty atom. Equality at the bare
-atom for all choices of m and secondary assignment would then force
-equivalence at every valuation. If both levels are always below n,
-the ceiling dichotomy makes both constant. The existing marker for
-n−1 distinguishes it from every smaller level. What remains is either
-equal numerals or the low case in the conjecture.
+### From graph values to LeanPort judgments
+
+MarkedEval.v abstracts the interpretation over the assignment of
+sorts and reuses continuity of the graph operations. MarkedSound.v
+exposes the four requirements on that assignment in `Graph.Hierarchy`.
+It verifies soundness for the marked codes and all instances of a
+selector rule bounded by n. In SortSpectrum.v, `detects_markers`
+propagates this equality along conversion paths and `detects_history`
+transfers it to the indicated two-constructor histories.
+
+SortPath.v gives the converse when S(n) holds. For two shallow
+levels and n ≥ 3, `low_path` uses the ceiling dichotomy of Spectrum.v
+and the conversions through bottom of Overlap.v. For n < 3 the only
+possible pair of shallow levels must be equivalent. Thus for a
+well-formed theory with S(n) and `detects E n`, well-formed levels
+and valid context, the three tests are exact.
+
+| LeanPort question | Criterion |
+| --- | --- |
+| Is there a conversion path between Sort u and Sort v? | link(u,v) |
+| Does Sort u have type Sort v? | link(u+1,v) |
+| Are Sort u and Sort v equal at some common type? | link(u+1,v+1) |
+
+If both sorts have the same type T, `shared_sort_type` gives their
+equality at T. The gap between paths and shared types is genuine.
+At n = 3, Prop and Sort 1 are connected by a path but have no
+common type (`third_gap`). Sorted sort injectivity holds through
+n = 3 under detection and fails under S(4). SortSpectrum.v specializes
+these results to the histories using `sort_paths`, `sort_types`,
+`sort_equalities` and `sort_joint`. Its unbounded motive case uses
+total collapse.
 
 ## Unchecked set-theoretic motivation
 
