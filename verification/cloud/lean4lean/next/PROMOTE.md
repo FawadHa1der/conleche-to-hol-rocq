@@ -201,3 +201,45 @@ and `incomplete` give failure of that equation and of total collapse.
 Finally `only_numerical` classifies every well-formed level v in this
 environment. The selector equation holds exactly when `ceiling v`
 returns a numeral.
+
+## Safety before and after specialization
+
+[PromoteSort.v](PromoteSort.v) gives a test with no selectors in its
+syntax. Take a well-formed level u and an arbitrary typable argument
+x. In this environment `(Sort u) x` has a type exactly when u has a
+finite ceiling. At those levels it has every proposition as a type.
+The proof of impossibility at a free parameter uses a token in the
+interpretation of the operator that cannot occur in a value at a product.
+
+[Parametric.v](Parametric.v) uses the raw program
+
+    test u t = ((render (observe t)) (Sort u)) (Sort u)
+
+where t is a closed term of the source untyped lambda calculus.
+Here closed concerns term variables. The target may still have one
+free *universe* variable α. Before reaching a lambda, compatible
+reduction leaves both sort arguments intact. Standardization and
+`Compatible.return_rigid` ensure the first returned lambda has the
+identity body. Reaching `(Sort u) (Sort u)` is equivalent to weak-head
+termination of t, for every finite-run relation between weak-head
+and compatible reduction with the specified pattern relation.
+
+[PromotionSafety.v](PromotionSafety.v) instantiates the test at α.
+For each closed source t the following facts hold together.
+
+* The generic test inhabits every proposition.
+* Substitute **any** well-formed ground universe expression for α.
+  Every compatible reduct of the resulting term has every proposition
+  type, for any pattern relation.
+* Before substitution, some reachable expression has no type exactly
+  when t weak-head terminates. Preservation of a chosen proposition
+  along all these paths is equivalent to nontermination.
+
+For example `explicit_escape` takes t to be the identity. Its
+generic test reaches the untypable self-application by weak-head
+reduction. Each ground instance passes the stronger compatible test.
+For Scott-coded diagonal inputs, `no_recognizer` excludes a closed
+source term recognizing preservation by halting. The scope is this
+specific representation, success criterion and family of tests.
+This example rules out inferring generic safety from all ground
+instances under `VEnvWF` alone.
