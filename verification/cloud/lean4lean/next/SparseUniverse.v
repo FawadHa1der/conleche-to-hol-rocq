@@ -1,7 +1,9 @@
 (** Universes of graph values. Only a [ty] token consumes a level.
     Arrow tokens reuse the level for every input and the output.
     At the boundary the sole available token is an atom, allowing two
-    distinct values, neither of which can have a nonempty decoding. *)
+    distinct values, neither of which can have a nonempty decoding.
+    Choose the nonempty one for the universe just below the boundary
+    to keep that sort distinct from all products. *)
 From Stdlib Require Import List Arith Lia.
 From LeanPort Require Import SemanticModel.
 From Joint Require Export SparseGraph.
@@ -17,6 +19,7 @@ Inductive room : nat -> token -> Prop :=
 
 Definition U (n i:nat) : Val := fun t =>
   match t with
+  | atom => n = S i
   | ty s => (n = i /\ s = atom) \/ (n < i /\ room (i - n) s)
   | _ => False
   end.
@@ -45,9 +48,10 @@ Lemma u_sort n i : El (U n (S i)) (U n i).
 Proof.
   split.
   - intros [|s|F z] hs; try contradiction.
-    destruct (@room_u n i s hs) as [le r]. right. split; [lia|].
-    replace (S i - n) with (S (i - n)) by lia. now constructor.
-  - intros [|s|F z] t h _ l; try contradiction. now inversion l.
+    + left. exact (conj hs eq_refl).
+    + destruct (@room_u n i s hs) as [le r]. right. split; [lia|].
+      replace (S i - n) with (S (i - n)) by lia. now constructor.
+  - intros [|s|F z] t h _ l; try contradiction; now inversion l.
 Qed.
 
 Lemma u_thin n i A x y : i <= n -> El (U n i) A ->
@@ -84,9 +88,32 @@ Proof.
     + intros f hf. destruct (room_value a (input f hf)) as [d rf].
       eapply room_lift; [exact rf|lia].
     + eapply room_lift; [exact rt|lia].
-  - intros [|s|F t] z h _ l; try contradiction. now inversion l.
+  - intros [|s|F t] z h _ l; try contradiction; now inversion l.
 Qed.
 
+Lemma u_marker n i : n <= S i -> exists t, U n i t /\ (forall A B, ~ pi A B t).
+Proof.
+  intro h. destruct (Nat.eq_dec n (S i)) as [e|ne].
+  - exists atom. split; [exact e|intros A B; simpl; tauto].
+  - exists (ty atom). split; [|intros A B; simpl; tauto].
+    destruct (Nat.eq_dec n i); [left; tauto|right; split; [lia|constructor]].
+Qed.
+
+Lemma u_apart n i : n <= S i -> 0 < i -> ~ eqv (U n i) (U n 0).
+Proof.
+  intros h pos e. destruct (Nat.eq_dec n (S i)) as [a|na].
+  - pose proof (proj1 (e atom) a) as bad. cbn in bad. lia.
+  - destruct (Nat.eq_dec n 0) as [z|nz].
+    + assert (m : U n i (ty (arr [] atom))).
+      { right. split; [lia|constructor; [intros f hf; inversion hf|constructor]]. }
+      destruct (proj1 (e _) m) as [[_ bad]|[bad _]]; [discriminate|lia].
+    + assert (m : U n i (ty atom)).
+      { destruct (Nat.eq_dec n i); [left; tauto|right; split; [lia|constructor]]. }
+      destruct (proj1 (e _) m) as [[bad _]|[bad _]]; lia.
+Qed.
+
+Print Assumptions u_marker.
+Print Assumptions u_apart.
 Print Assumptions room_lift.
 Print Assumptions room_value.
 Print Assumptions u_sort.
