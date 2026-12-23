@@ -4,7 +4,8 @@ Read [the result](README.md) and check the latest branch tip before
 choosing work. Retain the older [full-port instructions](../../RESUME.md)
 and [research recovery notes](../dependent/CONTINUE.md). The previous
 open question about a motive constantly one has a proof in this folder.
-Work on GitHub Pages is independent.
+The [two-way comparison and one-step preservation test](../comparison/README.md)
+are now proved. Work on GitHub Pages is independent.
 
 ## Immediate research questions
 
@@ -16,14 +17,15 @@ Work on GitHub Pages is independent.
    cannot be copied verbatim. S(2) forces Prop ≡ (Π _ : Prop, Prop)
    at Sort 1 and breaks the original head test. The theorem
    `LowRank.thin_cutoff` bounds this particular model.
-2. **Two-way comparison.** `TransferRule.factor_erasing_rule` gives
-   inclusion into a theory with the four fresh signatures and one
-   equation. Prove the reverse direction for the selector equation at
-   the declared motive using `recursor_erases` and `projections_iff`.
-   Then try replacing the four constants by closed terms to obtain
-   conservativity on constant-free judgments without an added context
-   suffix. Use an inhabited proposition for B and one inhabitant for
-   both constructors. A candidate recursor returns its first branch.
+   By `Conservative.same_spectrum` and `Conservative.same_collapse`
+   it suffices to work in `minimal 0 (VLSucc (VLSucc VLZero))` for
+   n = 2. This theory has no constants and just one extra equation.
+2. **Reduction.** The single redex with one free universe parameter
+   detects failure of subject reduction in every noncollapsed positive
+   case. At rank one try strengthening the failure to every closed sort
+   argument, using `RankUnique` along the conversion path returned by
+   `peel_cast`. Seek an operational fragment larger than the program
+   image which is still closed under raw beta reduction.
 3. **Admission.** Compare the actual inductive admission premises to
    the two-branch counterexample. A theorem about `VEnvDeclsWF` gives
    no acceptance result about an executable checker. For the broader

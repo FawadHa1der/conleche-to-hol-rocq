@@ -93,6 +93,11 @@ any pattern relation under an explicit behavioral contract. These
 results concern an internal term with the specified interface. They
 do not quantify over all external algorithms deciding derivability.
 
+The [comparison and preservation theorems](../comparison/README.md)
+reduce the spectrum problem to one additional equation with no constants.
+They also give a single raw beta step outside the compiled image that
+fails to preserve its type in the rank-one case.
+
 ## Replay
 
 From the repository root, with Rocq 9.3.1 and Stdlib 9.2.0, use an
