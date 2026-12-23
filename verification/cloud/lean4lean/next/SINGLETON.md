@@ -61,22 +61,54 @@ the checks does not count as a negative verdict. The earlier
 [branching case](../admission/Gate.v) concerns mutual blocks and
 types with multiple constructors.
 
+## How many indices are needed?
+
+The gate scans the full argument list, including parameters.
+[`gate_indices`](IndexGate.v#L180-L208) proves a stronger statement
+under two explicit conditions. The parameter IDs occupy an earlier
+range of the fresh-name counter, and `valid_ind_app` succeeds on the
+result of the telescope **as reopened at the gate**. Then a returned
+Boolean is true exactly when every field whose sort compares unequal
+to zero occurs as a whole index argument. In particular, **the number
+of such fields cannot exceed the number of indices** if the answer
+is true. [The numbering proofs](IndexGate.v#L37-L104) use the actual
+`open_parameters` and `open_telescope` operations. Distinct fields get
+distinct IDs, and none can match an earlier parameter.
+
+[Four runs](IndexGate.v#L213-L270) use the same family
+`F (P : Prop) (i : Prop) : Prop`, with parameter `P` and one index.
+Each constructor binds `Q : Prop` and a second field `h`.
+
+| Second field | Result | Data fields | Large elimination |
+|---|---|---|---|
+| `h : P` | `F P Q` | 1 | Yes |
+| `h : P` | `F P P` | 1 | No |
+| `h : Prop` | `F P Q` | 2 | No |
+| `h : Prop` | `F P P` | 2 | No |
+
+[`verified_stages` and `index_criterion`](IndexGate.v#L292-L330)
+discharge the conditions in all four runs. [`two_data`](IndexGate.v#L332-L338)
+excludes both two-data-field cases by counting alone. Generation declines
+below three units of fuel. For every fuel from three on, `roundtrip`
+checks the generated block and passes its recursor back through
+`admit_inductive`. The four recursor witnesses are computed once by
+`vm_compute`, and the proofs check the resulting terms by reflexivity.
+
 ## Scope and next step
 
-The general theorem examines the full argument list, including the
-parameter prefix. To conclude occurrence in the **indices** alone
-for arbitrary successful admissions, relate the two openings of the
-constructor telescope in [`derive_inductive`](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/Inductive.v#L514-L518).
+For arbitrary admissions, relate the two openings of the constructor
+telescope in [`derive_inductive`](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/blob/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq/Inductive.v#L514-L518).
 The constructor checker validates the prefix before constructors enter
 the environment. The gate reopens the telescope afterwards, with a new
-fresh-name counter. Prove that the prefix is preserved and excludes
-the newly opened fields, or find a checked counterexample.
+fresh-name counter. Prove that validation survives this change and
+the counter never decreases, or find a checked counterexample.
 
 These results concern the pinned Rocq definitions and the stated
 synthetic inputs. They give no verdict on submitted project environments,
 production Lean, or the safety of arbitrary generated recursors.
 The [recursive replay](../../evidence/lean4lean-ranktwo-v1/check.log)
 and [manifest](../../evidence/lean4lean-ranktwo-v1/result.json) include
-both modules and all 16 of their named assumption queries.
+`Singleton` and `Eligible` and all 16 of their named assumption queries.
+`IndexGate` is a later extension with 18 additional queries.
 
 `full_port_complete=false` and `proof_acceptance=false`.
