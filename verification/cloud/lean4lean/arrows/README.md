@@ -99,7 +99,10 @@ equalities stop at rank one. [Universal.v](Universal.v) proves the typing
 criterion for the whole two-branch family. [WeakHead.v](WeakHead.v)
 establishes exact weak-head and parallel reduction correspondence, even
 with arbitrary pattern rules. [Diagonal.v](Diagonal.v) gives an internal
-halting obstruction. See [continuation notes](../bounded/CONTINUE.md)
+halting obstruction. The [safety reduction](../safety/README.md)
+connects weak-head halting to raw reductions reaching an untypable
+state. [The finite classification](../safety/SMALL.md) gives the exact
+exceptions through eleven nodes. See [continuation notes](../bounded/CONTINUE.md)
 for the remaining questions and [Exact](EXACT.md) for the standalone
 typing classification.
 

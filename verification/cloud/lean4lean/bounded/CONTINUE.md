@@ -5,7 +5,9 @@ choosing work. Retain the older [full-port instructions](../../RESUME.md)
 and [research recovery notes](../dependent/CONTINUE.md). The previous
 open question about a motive constantly one has a proof in this folder.
 The [two-way comparison and one-step preservation test](../comparison/README.md)
-are now proved. Work on GitHub Pages is independent.
+are now proved. See also the [halting and safety reduction](../safety/README.md)
+and [small-term classification](../safety/SMALL.md). Work on GitHub Pages
+is independent.
 
 ## Immediate research questions
 
@@ -20,21 +22,26 @@ are now proved. Work on GitHub Pages is independent.
    By `Conservative.same_spectrum` and `Conservative.same_collapse`
    it suffices to work in `minimal 0 (VLSucc (VLSucc VLZero))` for
    n = 2. This theory has no constants and just one extra equation.
-2. **Reduction.** The single redex with one free universe parameter
-   detects failure of subject reduction in every noncollapsed positive
-   case. At rank one try strengthening the failure to every closed sort
-   argument, using `RankUnique` along the conversion path returned by
-   `peel_cast`. Seek an operational fragment larger than the program
-   image which is still closed under raw beta reduction.
+2. **Reduction.** [Stuck.v](../safety/Stuck.v) now rules out every
+   sort-headed application at rank one. [Strategy.v](../safety/Strategy.v)
+   classifies failures on a family of typed programs by weak-head
+   halting. Seek a decidable sufficient condition for safety larger
+   than the bottom-annotated image. Try a typed grammar with inert
+   arguments and restricted uses of variables. Recheck substitution,
+   preservation under binders and pattern matching.
 3. **Admission.** Compare the actual inductive admission premises to
    the two-branch counterexample. A theorem about `VEnvDeclsWF` gives
    no acceptance result about an executable checker. For the broader
    port, the archived 195-root union still needs a complete audit.
-4. **Computation.** The internal diagonal theorem leaves a different
-   question open. Formalize an external many-one reduction from an
-   established undecidable problem to weak-head termination restricted
-   to well-typed terms, with checked encodings and both directions.
-   Keep the raw evaluator separate from conversion and typing.
+4. **Computation.** [DiagonalSafety.v](../safety/DiagonalSafety.v)
+   gives a many-one reduction from the Scott diagonal problem K and
+   rules out even a lambda recognizer of preservation on source indices.
+   The classifier receives the Scott code of the index p. A stronger
+   goal would feed it literal target syntax. Formalize a translation
+   from Scott-encoded data to a fixed target encoding, proving that a
+   putative decider on target syntax induces one on the indices. Be
+   precise about weak-head observations on encoded data. Alternatively
+   connect the source language to a standard machine model.
 
 ## A possible higher-rank model, currently speculative
 
@@ -73,6 +80,11 @@ A smaller syntactic model would avoid those size assumptions.
   files. Never treat it as audit evidence. In a scratch build use
   `rocq compile -q -Q LeanPort LeanPort -Q Joint Joint Joint/New.v`.
   Start from a new replay if dependencies are absent or have changed.
+* For a new incremental project module in `safety`, see the command
+  in [SMALL.md](../safety/SMALL.md#replay). A completed baseline was
+  available at `/tmp/preserve-v1`. The driver verifies the base sources,
+  objects and logs before copying them to a new build. Include all
+  relevant modules in dependency order. Keep existing drivers frozen.
 * Keep new files outside the historical `dependent` tree since the
   offline reviewer checks coverage of every proof file there. Keep
   frozen inputs and evidence byte-for-byte. Version further manifests,

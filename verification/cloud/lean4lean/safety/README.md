@@ -117,7 +117,10 @@ With Node 24.22.3 the closure machine and substitution tests covered
 ten fixtures and 41,272 closed programs of at most eleven nodes. Both
 costs agreed on 41,267 halts. Three programs repeated an exact state and
 two hit a limit. A cutoff is inconclusive. The experiment tests raw
-execution and does not check declarative typings.
+execution and does not check declarative typings. The [independent
+Rocq classification](SMALL.md) resolves both cutoffs and proves
+exact coverage and counts. The first divergent input outside this
+syntactic test has twelve nodes.
 
 ## Reproduce the proofs
 
