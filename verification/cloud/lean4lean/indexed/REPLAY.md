@@ -5,7 +5,103 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
-## Latest paired replays
+## Nested computation and certified histories
+
+Run the following from `verification/cloud/lean4lean`.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/nested_pair.py --lean-root "$LEAN_ROOT"
+python3 -B next/series.py --lean-root "$LEAN_ROOT"
+python3 -B dependent/review_all.py --git --lean-root "$LEAN_ROOT"
+node indexed/nested.mjs --check
+```
+
+[nested_pair.py](nested_pair.py) checks **28 archives** including all
+the pairs described below. It reuses the unchanged validators, verifies
+the ordered source inventories, parent records and log digests, compares
+both builds and checks all overlapping object digests and compiler logs.
+Pure archive review does not run the kernel. For offline review omit
+`--lean-root` and `--git`. The JavaScript command exercises a separate
+untyped interpreter and its resource predictions.
+
+| New pair | Project libraries | With dependencies | Named queries |
+|---|---:|---:|---:|
+| [Family](../../evidence/lean4lean-family-v1/check.log) and [reproduction](../../evidence/lean4lean-family-reproduction-v1/check.log) | 315 | 482 | 2,199 |
+| [Nested](../../evidence/lean4lean-nested-v1/check.log) and [reproduction](../../evidence/lean4lean-nested-reproduction-v1/check.log) | 294 | 461 | 1,997 |
+
+Both focused pairs started from the two arity parents on the same
+host. The first builds 123 modules above arity, including 20 new
+ones. The second builds 102 above arity, repeating twelve of those
+twenty and adding five. In each of the four builds, every named
+assumption query printed the closed-context response. The driver ran
+`rocq check -o` recursively over every listed project library. The
+safety summaries match the categories described below, including the
+three entries relying on indices not mattering.
+
+| New subject | Modules | Named queries |
+|---|---:|---:|
+| [Cancellation in certified histories](FAMILY.md) | 5 | 33 |
+| [Admission with positive comparison budgets](POSITIVE.md) | 7 | 38 |
+| [Dependent product recovery and its graph limit](PRODUCT.md) | 4 | 43 |
+| [Nested public reductions](NESTED.md) | 9 | 54 |
+
+These are 25 new modules with 168 named queries. Counting shared
+objects and queries once across all archived indexed pairs yields
+**423 project objects and 3,285 named assumption queries**. This
+includes the arity baseline and all 231 indexed modules. These counts
+refer to overlapping research replays. The two project acceptance
+flags remain false.
+
+### Rebuild and extend
+
+Use clean destinations and the [arity parents](../next/REPLAY.md).
+Repeat with the second toolchain and parent for the other build.
+
+```sh
+for tag in family nested; do
+  python3 -B indexed/nested_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag"
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT"
+done
+```
+
+To extend all 231 modules in a future build, use the Bash example
+in the historical section below with the tuple
+`('observe', 'probe', 'oracle', 'family', 'nested')` and change both
+206 checks to 231. Each pair above has its own manifest order.
+
+### Supplemental controls
+
+[PositiveTrial](tests/PositiveTrial.v) demonstrates the lazy-delta
+gap. [MixedTrial](tests/MixedTrial.v) demonstrates a second recursor
+both discarded and reached in an actual seven-action stream. Each
+was compiled and recursively checked in a separate scratch tree,
+with 411 and 412 libraries respectively. Their results are
+outside the pinned evidence and contribute nothing to the union
+counts. The commands below assume trees built with the same toolchain
+and parent, including the earlier observation build.
+
+```sh
+set -e
+for name in PositiveTrial MixedTrial; do
+  dest=$(mktemp -d)
+  if [ "$name" = PositiveTrial ]; then
+    cp -r "$WORK/observe/LeanPort" "$WORK/observe/Joint" "$dest/"
+    cp "$WORK/family/Joint"/Positive*.vo "$dest/Joint/"
+  else
+    cp -r "$WORK/nested/LeanPort" "$WORK/nested/Joint" "$dest/"
+  fi
+  cp "indexed/tests/$name.v" "$dest/"
+  (
+    cd "$dest"
+    rocq compile -Q LeanPort LeanPort -Q Joint Joint "$name.v"
+    rocq check -o -Q LeanPort LeanPort -Q Joint Joint "$name"
+  )
+done
+```
+
+## Earlier observation replays
 
 Run the following from `verification/cloud/lean4lean`.
 

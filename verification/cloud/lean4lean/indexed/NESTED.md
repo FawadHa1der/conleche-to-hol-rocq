@@ -117,6 +117,20 @@ raw evaluator returns B x. Raw equality accepts at 20 while checked
 equality rejects with `TypeMismatch`. The result of raw evaluation
 cannot replace the typing premise.
 
+## A mixed stream outside the inversion theorem
+
+[MixedTrial](tests/MixedTrial.v) uses the seven-event `BodyChecks.ds`.
+It proves the lookup restriction fails. Let a function ignore its
+argument and return a closed Direct computation. Give it an open dual
+recursor application using either the matching or the crossed selector
+at a positive level. Public WHNF returns the same point for all fuels
+from 5 upward and declines below 5 in both cases. Checked equality
+with that point at 24 distinguishes the two inputs. Evaluating the
+crossed dual application itself succeeds at 3 while checked equality
+against that output reports `TypeMismatch`. This is a control for a
+future extension to reached heads. There is no general mixed-run
+reflection theorem here.
+
 ## Independent checks and scope
 
 `node indexed/nested.mjs --check` executes a small untyped de Bruijn

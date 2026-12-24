@@ -35,7 +35,8 @@ The 195-target verification job remains separate.
 **Replace the global Direct-only lookup condition by a per-execution
 certificate.** A useful acceptance test is the actual seven-action
 `BodyChecks.ds` history. It contains the dual family and a transparent
-definition before Direct. [FamilyStream](FamilyStream.v) already covers
+definition before Direct. Use [MixedTrial](tests/MixedTrial.v) as
+the regression test for a discarded argument versus a reached call. [FamilyStream](FamilyStream.v) already covers
 it. `NestedReflect.only` excludes the unrelated dual recursor even when a
 given execution never calls it.
 
