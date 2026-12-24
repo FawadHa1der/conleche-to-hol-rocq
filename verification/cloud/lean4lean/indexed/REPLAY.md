@@ -5,6 +5,85 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## History transport, original bottom and optimal crossing tests
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/horizon_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[horizon_pair.py](horizon_pair.py) runs the unmodified
+[cell_pair.py](cell_pair.py) review first. The combined inventory
+across **118 archives** has **895 distinct project objects**,
+**703 indexed modules** and **6,483 distinct named queries**.
+Omit `--lean-root` for offline review without an upstream byte
+comparison. Both modes review existing evidence. Use `--build`
+to run the compiler and recursive checker again.
+
+| Series | Logs | Project libraries | With dependencies | Closed queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Histories](HORIZON.md) and [equality paths](FLIP.md) | [horizon](../../evidence/lean4lean-horizon-v1/check.log) · [reproduction](../../evidence/lean4lean-horizon-reproduction-v1/check.log) | 544 | 711 | 3,663 | 36 | 194 |
+| [Original bottom](BOTTOM.md) | [bottom](../../evidence/lean4lean-bottom-v1/check.log) · [reproduction](../../evidence/lean4lean-bottom-reproduction-v1/check.log) | 555 | 722 | 3,731 | 32 | 183 |
+| [Critical crossing](GUARD.md) | [guard](../../evidence/lean4lean-guard-v1/check.log) · [reproduction](../../evidence/lean4lean-guard-reproduction-v1/check.log) | 323 | 487 | 2,160 | 7 | 45 |
+| Total added since `c34d41e6e` | | | | | 75 | 422 |
+
+The first two pairs both extend cells. They recompile the 16 price
+modules and share 15 further modules with 79 queries. The last two
+columns count the shared additions once. Guard extends marker.
+All six runs used [extend.py](extend.py) and recursive
+`rocq check -o` on every project target, including inherited ones.
+The reviewer pins each result and parent, verifies the transcripts
+and compares objects and compiler logs, including overlaps between
+extensions of the same parent. Kernel log digests may differ between
+installations. The normalized results must agree.
+
+All 422 new queries closed under the global context. All six
+summaries show predicative Set, disabled rewrite rules and no axioms,
+type-in-type, unsafe fixpoints or assumed positivity. All list
+`eq_true`, `eq_dep` and `eq` under “Inductives relying on indices
+not mattering”. The horizon and bottom pairs also list
+`Joint.WrappedRunPattern.pat`. This is one host and two installations
+of the same kernel. The full port and acceptance audits remain open.
+
+### Reproduce from reviewed parent trees
+
+Use a fresh destination per run. Build cells and marker from arity
+as described below if the respective reviewed parent is absent.
+Repeat for each toolchain with its own paths. All commands start in
+`verification/cloud/lean4lean`.
+
+```sh
+for tag in horizon bottom guard; do
+  parent="$WORK/cells"
+  if [ "$tag" = guard ]; then parent="$WORK/marker"; fi
+  python3 -B indexed/horizon_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$parent" "$WORK/$tag" || exit 1
+done
+```
+
+### Independent controls
+
+The 46 JavaScript programs here include the arrow and next
+experiments, plus 44 indexed scripts. Four new generators also
+produced finite direct controls compiled with both installations.
+The 211 horizon examples include a complete trace over 4,116
+transitions. Flip has 31 examples. Bottom has 229 examples with
+4,306 direct calls. Interleave has 63 examples. These generated
+files are outside the recursive inventories. Guard uses a finite
+JavaScript search. Use a fresh scratch directory and a reviewed
+price tree for the generated examples.
+
+```sh
+for f in arrows/experiment.mjs next/experiment.mjs indexed/*.mjs; do
+  node --check "$f" && node "$f" --check || exit 1
+done
+for tag in horizon flip bottom interleave; do
+  node "indexed/$tag.mjs" --emit > "$SCRATCH/Test$tag.v" || exit 1
+  rocq compile -q -Q "$PRICE/LeanPort" LeanPort -Q "$PRICE/Joint" Joint \
+    "$SCRATCH/Test$tag.v" || exit 1
+done
+```
+
 ## Open programs, admission games and marker repairs
 
 ```sh
