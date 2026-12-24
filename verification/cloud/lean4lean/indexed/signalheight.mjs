@@ -89,13 +89,13 @@ for (let U=2;U<=4;++U) for (let h=1;h<U;++h)
   for (const D of [0,1,2,3,7,14]) obstruction(h,U-h-1,D)
 
 const small={terms:0,positive:0,line:0,axis:0,padded:0,rows:0,overTall:0}
-function random(D,t) {
-  if (!t || !pick(4)) return pick(4) ? variable(pick(2)) : num(pick(D+1))
+function random(D,t,U=2) {
+  if (!t || !pick(4)) return pick(4) ? variable(pick(U)) : num(pick(D+1))
   if (D && !pick(4)) {
     const n=1+pick(D)
-    return shift(random(D-n,t-1),n)
+    return shift(random(D-n,t-1,U),n)
   }
-  return (pick(2) ? max : imax)(random(D,t-1),random(D,t-1))
+  return (pick(2) ? max : imax)(random(D,t-1,U),random(D,t-1,U))
 }
 
 // Width two has an absolute height bound from the cut at 3.
@@ -152,11 +152,63 @@ for (const D of [0,1,2,3,7,14,256,1024]) {
     if (u([1,D+2])<D+2 && u([])===0 && !oracle) ++small.overTall
   }
 }
-console.log(JSON.stringify({stats,small}))
+// Decode fresh answers from one fixed table, including truncation
+// of inputs with extra or missing coordinates. Only capture u while
+// collecting prices, never during interpretation of a future query.
+const tables={terms:0,probes:0,forecasts:0,wrongBase:0}
+function sample(U,D,u) {
+  const support=x=>range(U).map(i=>Number(!!x[i])).join('')
+  const cap=D+2
+  let count=0
+  function ask(x) {
+    assert.ok(peak(x)<=cap)
+    ++count
+    return u(x)
+  }
+  const table=new Map()
+  for (const row of grid(U,[0,1])) {
+    const base=ask(row)
+    assert.ok(base<cap)
+    const slopes=[]
+    row.forEach((v,i)=>{
+      if (!v) return
+      const y=row.slice()
+      y[i]=cap
+      const price=ask(y)
+      if (price>=cap) slopes.push([i,price-cap])
+    })
+    table.set(support(row),{base,slopes})
+  }
+  assert.equal(count,2**U+U*2**(U-1))
+  tables.probes+=count
+  return (x,assumeBound=false)=>{
+    const {base,slopes}=table.get(support(x))
+    const atTop=range(U).every(i=>x[i]>0)
+    const start=assumeBound && atTop ? D+1 : base
+    return slopes.reduce((a,[i,z])=>Math.max(a,x[i]+z),start)
+  }
+}
+for (let U=1;U<=6;++U) for (const D of [0,1,2,3,14,1024]) {
+  for (let i=0;i<64;++i) {
+    const u=random(D,6,U)
+    assert.ok(depth(u)<=D)
+    const predict=sample(U,D,u)
+    ++tables.terms
+    const ones=Array(U).fill(1)
+    if (predict(ones,true)!==u(ones)) ++tables.wrongBase
+    for (const x of [ones,[],...range(24).map(()=>
+      range(pick(U+3)).map(()=>[0,1,2,D+2,pick(2**29)][pick(5)]))]) {
+      assert.equal(predict(x),u(x))
+      ++tables.forecasts
+    }
+  }
+}
+console.log(JSON.stringify({stats,small,tables}))
 if (process.argv.includes('--check')) {
   assert.deepEqual(stats,{
     pairs:36,low:229714,extra:18000,separated:36,scanned:124536,total:33,misses:3
   })
+  assert.deepEqual(tables,{terms:2304,probes:171648,forecasts:59904,wrongBase:1232})
   assert.deepEqual(small,{
     terms:8016,positive:2306,line:1468,axis:6548,padded:8,rows:109,overTall:20
   })

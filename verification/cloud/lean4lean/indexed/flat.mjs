@@ -19,7 +19,7 @@ function pick(n) {
   seed=(Math.imul(seed,1664525)+1013904223)>>>0
   return Math.floor(seed*n/2**32)
 }
-const stats={splits:0,ceilings:0,levels:0,positive:0,grids:0,trees:0,lists:0}
+const stats={splits:0,ceilings:0,levels:0,positive:0,grids:0,trees:0,lists:0,capped:0}
 
 // Exact optimization for a *finite* sample and probe grid, independent
 // of the two proposed strategies. Adaptive probes induce partitions
@@ -75,11 +75,11 @@ function check(h,k) {
   const origin=unit(-1)
   const line=(j,q)=>slots.map(i=>i===d ? q : Number(j===k ? i<h : i===h+j))
   const budget=U+Number(h>1 && k>0)
-  function adaptive(u) {
+  function adaptive(u,q=c) {
     let count=0
     const ask=x=>{ ++count; return u(x) }
     const off=i=>ask(unit(i))===0
-    const free=j=>ask(line(j,c))<c
+    const free=j=>ask(line(j,q))<q
     function decide() {
       if (!h) return slots.some(off)
       if (!k) return free(k) ? ask(origin)===0 : ordinary.some(off)
@@ -151,11 +151,19 @@ function check(h,k) {
     ++stats.ceilings
     const charge=h ? U+k+Number(D>0) : U
     const batch=fixed(D)
+    const height=h ? D+2 : 1
+    // Try the same adaptive tree at the least allowable height.
+    // Its general count proof uses U+2, so this is a separate test.
+    const atCap=u=>x=>{
+      assert.ok(peak(x)<=height)
+      return u(x)
+    }
     const family=D && h ? examples.concat(normal,maximum(normal,offset(zero,1))) : examples
     function verify(u) {
       const answer=oracle(u)
       assert.equal(adaptive(u),answer)
-      assert.equal(batch(u),answer)
+      assert.equal(adaptive(atCap(u),height),answer)
+      assert.equal(batch(atCap(u)),answer)
       ++stats.levels
       if (answer) ++stats.positive
       return answer
@@ -167,6 +175,9 @@ function check(h,k) {
       ++stats.trees
       ++stats.lists
     }
+    const clipped=grid.filter(({x})=>peak(x)<=height)
+    assert.deepEqual(optimize(clipped.map(({x})=>family.map(u=>u(x))),labels),[budget,charge])
+    ++stats.capped
     for (let i=0;i<64;++i) verify(random(D,4))
     if (h) {
       // Height D+1 can hide every constant line. The price at its
@@ -183,6 +194,6 @@ for (let U=1;U<=4;++U) for (let h=0;h<U;++h) check(h,U-h-1)
 console.log(JSON.stringify(stats))
 if (process.argv.includes('--check')) {
   assert.deepEqual(stats,{
-    splits:10,ceilings:40,levels:2912,positive:924,grids:27884,trees:20,lists:20
+    splits:10,ceilings:40,levels:2912,positive:924,grids:27884,trees:20,lists:20,capped:40
   })
 }
