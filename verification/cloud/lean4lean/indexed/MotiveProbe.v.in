@@ -1,0 +1,54 @@
+(** Finite exploratory calculations only. Copy to MotiveProbe.v
+    outside the audited proof trees. See MOTIVE.md for interpretation. *)
+From Stdlib Require Import List Arith Bool.
+From LeanPort Require Import Syntax Checker Declarations.
+From Joint Require Import LimitDecl LimitGate BodyChecks TwinStep SwitchKey SyncSample.
+Import ListNotations.
+Definition fibre x := EApp (EConst nameB [one]) x.
+Definition family := SwitchKey.lam (eT one) (SwitchKey.lam (fibre (EBVar 0))
+  (EPi NameAnon BDefault (fibre (EBVar 1)) (fibre (EBVar 2)))).
+Definition arm b := SwitchKey.lam (tag_type b) (EBVar 0).
+Definition statement b := EPi NameAnon BDefault (tag_type b) (tag_type b).
+Definition gate k c j b :=
+  TwinStep.call one family (arm true) (arm false) (index k c) (major j b).
+Definition code {A} (x:result A) : nat :=
+ match x with Accept _ => 1 | Reject TypeMismatch => 2 | Reject NotDefinitionallyEqual => 3
+ | Reject _ => 4 | Decline OutOfFuel => 0 | Decline _ => 5 end.
+Fixpoint seek (left f:nat) (p:nat -> nat) :=
+  match left with
+  | 0 => 0
+  | S n => match p f with 0 => seek n (S f) p | k => 10*f+k end
+  end.
+Definition probe k c j b d :=
+  let x := gate k c j b in
+  let find := seek 32 0 in
+  [find (fun f => match whnf f ds [] empty_context x with
+                  | Accept e => if expr_eqb e (arm b) then 1 else 7 | y => code y end);
+   find (fun f => code (infer f ds [] empty_context x));
+   find (fun f => match defeq f ds [] empty_context x (arm d) with
+                  | Accept false => 6 | e => code e end);
+   find (fun f => code (check f ds [] empty_context x (statement d)));
+   find (fun f => code (check_defeq f ds [] empty_context x (arm d)));
+   find (fun f => code (admit f ds (InputTheorem fresh [] (statement d) x)))].
+Definition matrix k j := flat_map (fun c => flat_map (fun b =>
+  map (fun d => probe k c j b d) [true;false]) [true;false]) [true;false].
+Definition forecast k c j b d :=
+  let t := 10 * Nat.max 9 (5+k) in
+  let matched := Bool.eqb c b in
+  let agrees := Bool.eqb c d in
+  let typed := matched && agrees in
+  [10 * (3+j) + 1;
+   t + (if matched then 1 else 2);
+   t + (if agrees then 11 else 16);
+   t + (if typed then 1 else 2);
+   t + (if typed then 11 else 2);
+   t + (if typed then 1 else 2)].
+Definition prediction k j := flat_map (fun c => flat_map (fun b =>
+  map (fun d => forecast k c j b d) [true;false]) [true;false]) [true;false].
+Definition failures j :=
+  filter (fun k => negb (list_eqb (list_eqb Nat.eqb) (matrix k j) (prediction k j)))
+    (seq 0 15).
+Eval vm_compute in matrix 0 0.
+Eval vm_compute in matrix 8 14.
+Eval vm_compute in failures 0.
+Eval vm_compute in failures 14.

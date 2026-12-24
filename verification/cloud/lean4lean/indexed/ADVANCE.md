@@ -29,22 +29,21 @@ for verification. The earlier notes below give the history.
    games. Every bound uses a declarative world or numerical levels.
    None supplies an executable collapsing history.
 
-## First experiment for the next run
+## First proof for the next run
 
-**Can an index-dependent motive expose work during type comparison?**
-Keep `BodyChecks.ds`, the two typed Church programs and their delays.
-Try a motive returning `B(i) → B(i)` for index i and major t.
-Give each minor the identity annotated at its constructor's actual
-fibre. First check the universe of B at one, the permitted motive
-universe, and the closed typing of both identities. Test all four
-choices at zero delay under `infer`, `check` with each proposed
-result type, `check_defeq` against both minors and theorem admission.
-Preserve negative outcomes and check separately whether proof
-irrelevance applies at those types. The old constant-motive result
-does not imply any answer on these terms. Then fix the major delay
-and vary the index delay. Seek an all-fuel response theorem with an
-explicit declarative typing and history bridge. If part of this
-motive is unavailable, retain the exact obstruction.
+**Prove the [index-dependent motive experiment](MOTIVE.md).**
+The 240 exploratory cases compare a motive returning B(i) → B(i)
+against the two identity proofs in their respective fibres. With a
+wrong index, raw conversion can reject agreement with the very
+branch returned by evaluation. Verify the first decisive responses
+and their persistence for all fuels. Start with inference in the
+mode that assumes the argument is typed. Use the conversion result
+in [SyncFilter](SyncFilter.v) to test the proof-irrelevance shortcut.
+Then prove declarative typing of the matching calls, rejection of
+the mismatched calls and certified extension on successful admission.
+The observed threshold for checked equality is one unit higher
+on success than on a type mismatch. Keep this as a conjecture until
+the public method equations are proved.
 
 ## Other directions
 
