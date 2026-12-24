@@ -91,10 +91,21 @@ Only the particular two-definition family has the exact threshold
 proved here. The general procedure can miss genuine successes. A
 next target is the alias family in [BinderFuel](THRESHOLD.md).
 At a nontrivial alias, cheap reduction leaves a constant and the first
-alpha check can fail. Extend the operational certificate through a
-bounded number of lazy delta steps and compare its budget with the
-known alias thresholds. Keep the independent semantic comparison and
-the [eta counterexample](OPENIOTA.md).
+alpha check can fail. A separate local Rocq trial proved the conjunction
+below by reflexivity. It lies outside the archived modules and the
+38 named probes. Here env is `BodyConvertedChecks.env` and the input
+is `BinderFuel.example ViaP 2 3 true`.
+
+    meet 1 env [alpha] (inferred 2 true) (header ViaP 2 3 true) = true
+    route NormalReduction 8 env [alpha] empty_context
+      (inferred 2 true) (header ViaP 2 3 true) = false
+    prepare 1 6 env [input] = None
+    admit 8 env input = Accept (returned ViaP 2 3 true)
+
+Extend the operational certificate through a bounded number of lazy
+delta steps and compare its budget with the known alias thresholds.
+Keep the independent semantic comparison and the
+[eta counterexample](OPENIOTA.md).
 
 Compile PositiveCompare, PositiveInfer, PositiveAdmit, PositiveBatch,
 PositiveChecks, PositiveSpine and PositiveFamily in that order above
