@@ -1,5 +1,17 @@
 # Continuing the injectivity work
 
+**Latest checkpoint.** Follow [the current continuation](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). Read [runtime guards](../indexed/DECISION.md),
+[typing](../indexed/DECISION-TYPING.md) and [computed indices](../indexed/SYNC.md).
+For the selector spectrum use [zero faces](../indexed/ZERO-FACE.md),
+[axis prefixes](../indexed/AXIS-PREFIX.md), [hidden recognition](../indexed/HIDDEN.md)
+and [adaptive height](../indexed/HEIGHT.md). The latest admission
+invariant covers [domain trees](../indexed/DOMAIN.md). No general
+injectivity or full-port acceptance has been established.
+`full_port_complete=false` and `proof_acceptance=false`. Older notes follow.
+
+---
+
 **Latest checkpoint.** Start from the [next proofs](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). Read the
 [rank-one collapse criterion](../indexed/ORIGIN.md),

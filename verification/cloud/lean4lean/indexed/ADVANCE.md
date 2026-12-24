@@ -1,3 +1,86 @@
+# Continue from computed indices and optimal recognition
+
+Work on `research/dependent-observers` only. Verify local and remote heads
+before editing. Preserve all historical proof sources and evidence. Keep
+Pages aside and leave both `full_port_complete=false` and
+`proof_acceptance=false`. The older checkpoints follow this one.
+
+## Latest results
+
+* [Decision trees](DECISION.md) relate arbitrary labelled lambda guards,
+  open arrow programs and the two actual reduction relations in both
+  directions. Public misses can return different syntax from active
+  normalization. [Typing](DECISION-TYPING.md) excludes misses. A fixed
+  left index forces a typed terminating guard to choose left in an
+  empty term context.
+* [Computed indices](SYNC.md) support both typed choices. The index
+  and major compute independently. Their agreement is a typing
+  obligation even though the public evaluator ignores the index on
+  a hit. `SyncChoice` separates the answers and has unbounded index
+  cost at constant public cost. The enclosing call has two arbitrary
+  decision trees below it. Only that outer call has a computed index.
+* [Zero faces](ZERO-FACE.md) classify the maximum after one activation.
+  [Axis prefixes](AXIS-PREFIX.md) remove the numerical cut scan for
+  every block whose outputs are semantically imax-free. This condition
+  is decidable with a constructive equivalent expression. The
+  [hidden-level game](HIDDEN.md) now has a matching lower bound for
+  **every** depth and U ≥ 2. The separate [adaptive selector triple
+  problem](HEIGHT.md) has an exact height tradeoff at U = 3 and d = 0.
+* [Admission](DOMAIN.md) covers finite trees under an open P. Comparison
+  examines a prefix through the first crossed leaf. The public
+  declaration check additionally inspects the rightmost depth and
+  width. This gives a certified preparation result for the family.
+
+## Next correspondence
+
+**Test the actual public type checker on the two-program call.**
+Start with `SyncChoice.call k c j b` at k = j = 0 and the certified
+`BodyChecks.ds`. Compare all four b,c cases under public `infer`,
+`check_defeq` and a proposed theorem with the shared goal. Use
+`SyncChoice.iff_index` and `separates` to distinguish erroneous
+acceptance from a fuel decline or unsupported comparison. The
+declarative theorem does not predict which failures the executable
+will report. For an independently readable index, increase k while
+fixing j. Test whether there is an exact infer threshold controlled by
+the index even though `whnf` always costs 3+j. Preserve negative
+mismatches and all historical replays. Then extend `SyncRuntime.active`
+to computed indices at **every** internal node. Track the original
+major on raw misses.
+
+## Other next questions
+
+1. For the semantic imax-free class, test selector equality with
+   access only to evaluations of the input and output levels. The
+   optimal recognition bound concerns a single output. It leaves
+   open the combined adaptive cost of recognizing a block and deciding
+   its spectrum. Try sharing the high-axis witnesses between those tasks.
+   Separate numerical universality from unbounded escape.
+2. Finish positive-depth unary recognition. The finite games suggest
+   two queries for depth one and three from depth two. Try origin,
+   unit and high values. For d ≥ 2, compare max(1, imax(2,x)) against
+   max(2,x), max(1,x) and 1+x. These three alternatives isolate zero,
+   one and the remaining positive heights.
+3. Move from `DomainTree` to a header whose right child makes a neutral
+   application of a variable introduced in the left domain. Test a
+   failed early conversion with an arbitrarily large skipped final
+   guard. Keep a proof of actual `admit` and certified extension.
+4. None of the declarative collapse procedures witnesses an executable
+   collapsing history. Revisit the admissible recursor restrictions
+   before drawing conclusions about Lean4Lean injectivity for the
+   admitted environments.
+
+## Recovery for this checkpoint
+
+The checkout matched GitHub at `f95876e11` on entry, 170 commits after
+`2b232bc3b`. The visible host had about 17 GiB of RAM, a 16 GiB
+cgroup and no swap, with five visible CPUs and quota for four. Free
+disk was about 3.5 GiB. Recheck each value. Use the existing arity
+trees and toolchains if their checks still pass. Follow the
+[replay guide](REPLAY.md) for the pinned pairs. Stagger the largest
+kernel checks. Use a separate scratch copy for experiments.
+
+---
+
 # Continue from rank one and active completion
 
 Work only on `research/dependent-observers`. Fetch and compare before

@@ -1,5 +1,24 @@
 # What an index can recover
 
+**Computed choices.** [Program guards](DECISION.md) give exact
+executable and active results, including failures to dispatch.
+[Typing](DECISION-TYPING.md) rules out a miss and exposes the
+fixed-index restriction. [Independent programs for the index and
+major](SYNC.md) allow both typed choices. Identical public results at
+every fuel can hide a wrong index.
+
+**Universe levels and admission.** [Zero-face growth](ZERO-FACE.md)
+and [semantic imax elimination](AXIS-PREFIX.md) simplify the
+selector spectrum. [Hidden levels](HIDDEN.md) gives the optimal
+adaptive recognition cost at all depths for two or more parameters.
+See also the [height tradeoff for triples](HEIGHT.md) and
+[admission of dependent domain trees](DOMAIN.md).
+
+Start with [next proofs](ADVANCE.md) and the [replay guide](REPLAY.md).
+Earlier checkpoints follow.
+
+---
+
 **New checkpoint.** [Rank one](ORIGIN.md) forces a single-rule
 collapse when no row crosses at the origin. [Adaptive rank queries](ADAPTIVE.md)
 need five evaluations at three parameters and successor depth zero.
