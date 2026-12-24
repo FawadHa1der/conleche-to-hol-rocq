@@ -1,6 +1,15 @@
 # What an index can recover
 
-**Latest work.** [Public reduction with nested recursors](NESTED.md),
+**Current results.** [Wrapped programs](WRAPPED.md) now have an
+exact reduction path starting from the wrapped reading. [Mixed
+histories](MIXED.md) handle reached calls to both generated recursors.
+[Lazy unfolding](LAZY.md) gives a family where hints alone make the
+admission fuel gap unbounded. [Universe sampling](RAYS.md) gives a
+table for every cut of a shared block and the exact minimum number of
+fixed evaluations for level equivalence at every depth. See the
+[continuation guide](ADVANCE.md) and [verification instructions](REPLAY.md).
+
+**Nested checkpoint.** [Public reduction with nested recursors](NESTED.md),
 [cancellation without index comparisons](FAMILY.md),
 [beta admission under binders](POSITIVE.md) and
 [dependent product cancellation](PRODUCT.md) are covered in the

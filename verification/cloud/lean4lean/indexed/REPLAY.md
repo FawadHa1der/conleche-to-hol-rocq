@@ -5,6 +5,92 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Mixed reduction, lazy hints and minimum level tests
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/axis_pair.py --lean-root "$LEAN_ROOT"
+python3 -B next/series.py --lean-root "$LEAN_ROOT"
+python3 -B dependent/review_all.py --git --lean-root "$LEAN_ROOT"
+node indexed/mixed.mjs --check
+node indexed/rays.mjs --check
+node indexed/shallow.mjs --check
+```
+
+[axis_pair.py](axis_pair.py) checks **38 indexed archives**, including
+all the preceding pairs. It pins the ten new manifests and reuses the
+previous pins and frozen validators. Each pair must match in compiled
+object digests, ordered source inventories, compiler outputs and named
+queries. Overlapping modules must also agree across builds from the
+same parent. Parents, timings and raw kernel log digests are separate.
+Omit `--lean-root` and `--git` for offline review. Reviewing archives
+does not run the kernel. The three JavaScript programs are independent
+experiments and make no contribution to the proof counts.
+
+| Pair | Project libraries | With dependencies | Named queries |
+|---|---:|---:|---:|
+| [Twin](../../evidence/lean4lean-twin-v1/check.log) and [reproduction](../../evidence/lean4lean-twin-reproduction-v1/check.log) | 316 | 483 | 2,177 |
+| [Hints](../../evidence/lean4lean-hints-v1/check.log) and [reproduction](../../evidence/lean4lean-hints-reproduction-v1/check.log) | 321 | 488 | 2,250 |
+| [Mixed](../../evidence/lean4lean-mixed-v1/check.log) and [reproduction](../../evidence/lean4lean-mixed-reproduction-v1/check.log) | 314 | 481 | 2,099 |
+| [Axis](../../evidence/lean4lean-axis-v1/check.log) and [reproduction](../../evidence/lean4lean-axis-reproduction-v1/check.log) | 247 | 414 | 1,665 |
+| [Shallow](../../evidence/lean4lean-shallow-v1/check.log) and [reproduction](../../evidence/lean4lean-shallow-reproduction-v1/check.log) | 250 | 417 | 1,684 |
+
+Each build started from its checked arity tree. The driver compiled
+the selected modules and invoked `rocq check -o` recursively on all
+listed project libraries. Every named assumption query reported a
+closed global context. The summaries report no axioms, type-in-type,
+unsafe fixpoints or assumed positivity. Set is predicative and rewrite
+rules are disabled.
+
+**Index reliance.** Both copies of Twin and Hints list
+`Joint.WrappedRunPattern.pat` under “Inductives relying on indices not
+mattering” alongside the historical `eq_true`, `eq_dep` and `eq`.
+The other three new pairs list only those historical entries.
+The reviewer checks this distinction. A closed assumption report
+does not remove that kernel setting dependency.
+
+| New work since the nested checkpoint | Modules | Named queries |
+|---|---:|---:|
+| [Dual indices and mixed reduction](MIXED.md) | 17 | 83 |
+| [Active paths from wrapped programs](WRAPPED.md) | 6 | 57 |
+| [Lazy comparison and admission](LAZY.md) | 10 | 106 |
+| [Level tests, cut intervals and optimality](RAYS.md) | 12 | 68 |
+| Total | 45 | 314 |
+
+Counting shared items once gives **468 distinct project objects and
+3,599 named queries**, including the 192-object arity baseline and
+276 indexed modules. These are overlapping research builds. They
+do not constitute a single combined replay or the full-port audit.
+Both acceptance flags remain false.
+
+### Reproduction
+
+Use the [arity instructions](../next/REPLAY.md) and a fresh output
+directory for every build. Repeat on the second parent and toolchain.
+
+```sh
+for tag in twin hints mixed axis shallow; do
+  python3 -B indexed/axis_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag"
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT"
+done
+```
+
+An initial scratch selection named rays included HiddenProject because
+of a comment in IndexedProject. Both builds stopped there on a missing
+HiddenDecl import. They provide no evidence. The new axis builds used
+actual module imports and clean destinations. No historical proof,
+reviewer or manifest needed a change. Shallow extends that selection
+by RaySmall, RayHalf and RayMinimum.
+
+To extend the whole union, use the historical Bash example for 206
+modules below. Set the tag tuple to
+`('observe', 'probe', 'oracle', 'family', 'nested', 'twin', 'hints', 'mixed', 'axis', 'shallow')`
+and change both count guards to 276. This gives a proposed order for
+a new combined build. Each recorded pair has its own checked order.
+
+---
+
 ## Nested computation and certified histories
 
 Run the following from `verification/cloud/lean4lean`.

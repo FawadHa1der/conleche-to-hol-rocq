@@ -9,7 +9,7 @@ flags false. The older checkpoints below retain their original scope.
 
 ---
 
-**Latest work.** [Public reduction with nested recursors](../indexed/NESTED.md),
+**Nested checkpoint.** [Public reduction with nested recursors](../indexed/NESTED.md),
 [cancellation without index comparisons](../indexed/FAMILY.md),
 [beta admission under binders](../indexed/POSITIVE.md) and
 [dependent product cancellation](../indexed/PRODUCT.md) are covered in the
