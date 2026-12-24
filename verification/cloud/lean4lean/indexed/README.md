@@ -1,6 +1,16 @@
 # What an index can recover
 
-**Latest results** — [Independent universe parameters](INDEPENDENT.md)
+**Latest results** — With a shared selector level and motive,
+[H + 2 recursors suffice and can all be essential](SHARED.md),
+where H is the maximum successor depth of the output levels.
+[One recursor at rank two encodes Boolean satisfiability](CNF.md).
+[Execution and admission](CORRESPONDENCE.md) now cover readable
+lambda paths beyond the compiler image, projection programs,
+composite declaration bodies and terminating bare-constant unfolding.
+The collapse constructions are declarative. The admitted streams
+preserve injectivity.
+
+**Independent extra parameters** — [Independent universe parameters](INDEPENDENT.md)
 give an exact criterion for total collapse. [Executable checks](EXECUTION.md)
 now cover open calls at all checked levels, arbitrary applications of
 identities and mixed admission histories in a restricted fragment.
@@ -23,7 +33,7 @@ For the exact shared-universe spectrum and executable gate for two
 constructors, see [the indexed limit](LIMIT.md). Other results include [the admission correspondence](IotaBridge.v),
 [the two rejected proposals](Contrasts.v), [the open program theorem](LabelledProgram.v)
 and [the strict order on constant-free judgments](LimitOrder.v).
-See [replay](REPLAY.md) for kernel evidence and [continuation](RESEARCH.md)
+See [replay](REPLAY.md) for kernel evidence and [continuation](ADVANCE.md)
 for the remaining work.
 
 ## The gate is sufficient on these inputs and stricter than injectivity

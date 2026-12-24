@@ -186,3 +186,29 @@ A beta-redex in a legitimate theorem header passes actual admission and falls
 outside the endpoint comparison. A next step is to extend the comparison under
 binders and combine alias unfolding with typed beta at the head. The present
 measure bounds consecutive bare-constant unfoldings only.
+
+### An admission experiment under binders
+
+[BodyTrial](tests/BodyTrial.v) varies three counts. Let d be the
+number of aliases from 0 through 3, k the number of intervening
+unused proposition binders and j the number of identity beta
+wrappers. A theorem returns its first bound variable underneath
+those k binders. Its independently supplied product type ends at
+the wrapped alias. The negative control interchanges the two
+constructor indices in the domain.
+
+An extra unfolding need not cost extra fuel. For k = 2 and j = 3,
+the directly wrapped proposition exhausts fuel 8 and succeeds at 9.
+Putting **one alias** inside the wrappers succeeds at 8. The
+opposite index exhausts 8 and rejects at 9 with that alias.
+The trial includes a closed finite example of these outcomes.
+They rule out simply adding the number of aliases to the predicted
+threshold.
+
+The fitted threshold in the file matched all 480 cases for
+k = 0…5 and j = 0…9 at fuels 0…19. A separate range of 240 cases
+with k = 6…11 and j = 10…14 matched at five boundary and control
+fuels each. That gives 10,800 public admission calls. Exploratory
+runs at much greater binder depth were interrupted due to VM cost.
+The formula has no general proof and the trial is outside the
+archived kernel counts.

@@ -1,4 +1,7 @@
-# Continue from independent universes and mixed admission streams
+# Independent universes and mixed admission streams
+
+The current handoff is [ADVANCE.md](ADVANCE.md). This earlier plan
+records the starting point for the shared-rank and application proofs.
 
 Work on `research/dependent-observers` in
 `FawadHa1der/conleche-to-hol-rocq`. Before editing, inspect local

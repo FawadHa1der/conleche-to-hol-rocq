@@ -1,8 +1,9 @@
 # Continuing after the selector and admission proofs
 
-**Latest continuation** — [next questions](../indexed/RESEARCH.md),
-[independent universes](../indexed/INDEPENDENT.md),
-[executable correspondence](../indexed/EXECUTION.md) and
+**Latest continuation** — [next questions](../indexed/ADVANCE.md),
+[shared levels and sharp bounds](../indexed/SHARED.md),
+[Boolean encoding](../indexed/CNF.md),
+[executable correspondence](../indexed/CORRESPONDENCE.md) and
 [paired recursive checks](../indexed/REPLAY.md). The historical
 instructions and open questions below describe the earlier checkpoint.
 

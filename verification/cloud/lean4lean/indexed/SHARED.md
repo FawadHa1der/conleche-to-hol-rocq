@@ -15,6 +15,10 @@ chains of essential rules. The proofs are about LeanPort's **declarative**
 judgments. They do not exhibit successful admission of a collapsing
 block by the executable.
 
+Even the single-recursor case has a nontrivial decision problem.
+[One recursor suffices to encode Boolean satisfiability](CNF.md)
+with maximum output depth one.
+
 ## A six-rule example
 
 Let S(j) mean that the Church selectors which return their first and
