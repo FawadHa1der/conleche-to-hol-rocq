@@ -120,3 +120,13 @@ Proof.
   rewrite strat_numeral_eval. cbn [vlevel_eval]. lia.
 Qed.
 End Board.
+
+Print Assumptions all_ids.
+Print Assumptions rest.
+Print Assumptions ok.
+Print Assumptions ok_rest.
+Print Assumptions wf.
+Print Assumptions opened.
+Print Assumptions eval.
+Print Assumptions scoped.
+Print Assumptions price.
