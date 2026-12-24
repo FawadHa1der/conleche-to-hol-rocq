@@ -5,6 +5,71 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Selector spectrum and named calls
+
+Run the combined review from `verification/cloud/lean4lean`.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/peak_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[peak_pair.py](peak_pair.py) invokes the earlier horizon review
+unchanged. Across **128 archives** it checks **955 distinct project
+objects**, **763 indexed modules** and **6,836 named queries**.
+Omit `--lean-root` to review offline without comparing upstream
+bytes. The inner reviewer with `--controls`
+rejected all 28 independent changes to the four new primary records
+in memory with the outer digest check omitted. It flips each status
+flag, changes the parent digest, drops an object or named query,
+or replaces the kernel command digest. Neither review mode reruns
+the kernel.
+
+| Pair | Rebuild from | Project objects | Libraries | Named queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| routes | marker | 344 | 508 | 2,288 | 14 | 100 |
+| peaks | marker | 363 | 527 | 2,406 | 19 | 118 |
+| reference | cells | 567 | 734 | 3,803 | 12 | 72 |
+| optimal | marker | 350 | 514 | 2,314 | 8 | 35 |
+| Total added since `b3e630e8f` | | | | | 53 | 325 |
+
+The last two columns count additions once. Routes recompiles
+liftguard. Peaks recompiles routes. Reference recompiles bottom.
+Optimal recompiles 26 earlier modules and adds eight.
+The reviewer pins the eight manifests, compares source and object
+digests and compiler logs on their overlaps with earlier extensions,
+and verifies the two sides against distinct parent records. The eight
+fresh builds used the existing [extension driver](extend.py).
+All 325 additional named queries closed under the global context.
+Each recursive `rocq check -o` covered all project targets including
+those inherited from the parent. The summaries report no axioms,
+type-in-type, unsafe recursion or assumed positivity. The three marker
+pairs list the standard equality inductives under indices not
+mattering. The reference pair also lists `Joint.WrappedRunPattern.pat`.
+Neither port flag was enabled.
+
+To rebuild, select one row and use the corresponding verified parent
+**tree** with objects. For example, start with the primary marker tree
+and choose an unused target path.
+
+```sh
+python3 -B indexed/peak_pair.py --lean-root "$LEAN_ROOT" --series peaks \
+  --build /workspace/scratch/marker-v1 /path/to/fresh-peaks
+```
+
+Use `--series routes` or `--series optimal` with marker or `--series reference` with
+cells for the others. Both primary and reproduction parents are
+supported. This run staged the eight build directories in RAM to
+preserve disk for the archives and Git. Do not depend on those
+temporary paths surviving. Budget for a full copy of the parent
+objects across filesystems. [PEAK](PEAK.md) and
+[REFERENCE](REFERENCE.md) give separate finite controls.
+The first peaks preflight caught a module with no assumption queries.
+All nine were added to SignalRouteBoard before both successful builds.
+In the first negative-control run, the verifier rejected the changed
+inventory but the test harness expected a different exception class.
+The harness now checks the actual rejection reason for each change.
+
 ## History transport, original bottom and optimal crossing tests
 
 ```sh

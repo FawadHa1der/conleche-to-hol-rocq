@@ -23,6 +23,11 @@ MODULES = {
     PeakCount PeakCuts PeakSpectrum PeakBatch PeakEdit PeakRepair PeakPack
     PeakLower PeakMachine PeakStatic PeakStaticTwo PeakStaticCost
     """.split(),
+    "optimal": horizon_pair.MODULES["liftguard"] + """
+    SignalRoute SignalRouteTest SignalRouteFast
+    PeakCount PeakCuts PeakSpectrum PeakBatch PeakEdit PeakRepair PeakPack PeakLower PeakMachine
+    PeakDouble PeakSwitch PeakDecision PeakInterpolate PeakSpecial PeakStep PeakSplit PeakExact
+    """.split(),
     "reference": horizon_pair.MODULES["bottom"] + """
     ReferenceType ReferenceInfer ReferenceHistory ReferencePublic
     ReferenceAdmit ReferenceWhnf ReferenceWhnfProgram ReferenceExtend
@@ -37,6 +42,10 @@ PINS = {
     "peaks": (
         "67c0ef20491bfed38fee9e00808c6adddcc646f15f46282429215c2ae9f2ae57",
         "eae79ca527777f6d65601d7ecd1d8054e204695f6e61ccfe8a78b9fc7f2eabe5",
+    ),
+    "optimal": (
+        "d8951957d848350b42bf8815723ed9dae6c72639e4e0ca7ed50b3f16018286a8",
+        "c95d282bd8fbe419cec6489d79cc64a9c4e6031d7add97d133b10dfd49cc844e",
     ),
     "reference": (
         "b45f1ecfe3e4747fc8c904f427ed00cc4529f122a172764198a7ee9fd3df4b63",
@@ -78,8 +87,8 @@ def verify(lean_root):
 
     counts = tuple(len(set().union(*(a[k] for a, _ in records.values())))
                    for k in ("objects", "modules", "closed"))
-    require(counts == (947, 755, 6801), "union count")
-    print(f"126 archives verified, {counts[0]} distinct project objects, "
+    require(counts == (955, 763, 6836), "union count")
+    print(f"128 archives verified, {counts[0]} distinct project objects, "
           f"{counts[1]} indexed modules, {counts[2]} named queries. "
           "Review alone does not execute Rocq.")
     return records
