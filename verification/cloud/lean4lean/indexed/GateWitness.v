@@ -12,7 +12,7 @@ Unset Strict Implicit.
 From Joint Require CrossBase.
 From Joint Require Import SyncFilter SyncDetect.
 From Joint Require GatesMask GatesMaskTyping GatesCount ArrowReader.
-From Joint Require Import GateSpine.
+From Joint Require Import GateMinors.
 Import GatesMask GatesMaskTyping.
 From Joint Require Import GateBill GateEquality GateAdmit.
 
