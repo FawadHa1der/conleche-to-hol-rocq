@@ -60,18 +60,28 @@ Definition resume ps g k z l r choice :=
   | None => Accept (branch z l r)
   end.
 
-Theorem step p t u : ends t u ->
-  exists m, forall ps g k l r,
+Definition clock p t u m := ends t u /\ forall ps g k,
+  whnf_method (checker (S k) ds ps) g (test p t) = timed m k (test p u).
+
+Lemma step_at p t u m : clock p t u m -> forall ps g k l r,
   core (S (S k)) ds ps g (branch (test p t) l r) =
   if m <=? k then resume ps g k (test p t) l r (answer u) else Decline OutOfFuel.
 Proof.
-  intro path. destruct (DecisionCost.cost p path) as [m work]. exists m.
-  intros ps g k l r. etransitivity;[exact (@TwinCore.run ds ps g twin one eq_refl select l r
+  intros [_ work] ps g k l r. etransitivity;[exact (@TwinCore.run ds ps g twin one eq_refl select l r
     (branch_index true) (test p t) [] k)|].
   specialize (work ps g k). unfold timed in work. destruct (m <=? k).
   - rewrite (exposed work). cbn [bind]. rewrite action. destruct (answer u) as [b|];[|reflexivity].
     exact (@arm ds ps g one select l r (branch_index true) (test p t) [] k b).
   - unfold core_to_constructor. rewrite work. reflexivity.
+Qed.
+
+Theorem step p t u : ends t u ->
+  exists m, forall ps g k l r,
+  core (S (S k)) ds ps g (branch (test p t) l r) =
+  if m <=? k then resume ps g k (test p t) l r (answer u) else Decline OutOfFuel.
+Proof.
+  intro path. destruct (DecisionCost.cost p path) as [m work].
+  exists m. exact (step_at (conj path work)).
 Qed.
 
 Lemma quiet_inert z : quiet z -> inert z.
@@ -180,6 +190,7 @@ End Public.
 
 Print Assumptions readable.
 Print Assumptions exposed.
+Print Assumptions step_at.
 Print Assumptions step.
 Print Assumptions quiet_inert.
 Print Assumptions required.
