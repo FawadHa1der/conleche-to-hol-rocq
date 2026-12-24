@@ -5,6 +5,72 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Dependent checking, selector costs and public sort comparison
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/level_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[level_pair.py](level_pair.py) extends the 78-archive review below.
+It checks twelve additional pinned manifests, ordered module lists,
+compiler logs, the archived recursive kernel checks, and agreement
+of overlapping objects. It also verifies the original digest of
+[UniverseCompleteness](UniverseCompleteness.v) after undoing the
+[documented header edits](COMPARISON.md). Omit `--lean-root` to
+review offline. Neither review reruns the kernel.
+
+The union across **90 archives** contains **685 distinct project
+objects** (192 baseline and 493 indexed) and **5,179 distinct named
+assumption queries**. Each row gives counts for one full recursive
+check, repeated on the second toolchain. The last two columns count
+additions since `0e97fc965` once across overlapping pairs.
+
+| Series | Check logs | Project libraries | With dependencies | Closed queries | Added modules | Added queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Support samples](SUPPORT.md) | [support](../../evidence/lean4lean-support-v1/check.log) · [reproduction](../../evidence/lean4lean-support-reproduction-v1/check.log) | 271 | 435 | 1,801 | 6 | 47 |
+| [Penalty spectrum](PENALTY.md) | [ray](../../evidence/lean4lean-ray-v1/check.log) · [reproduction](../../evidence/lean4lean-ray-reproduction-v1/check.log) | 277 | 441 | 1,839 | 12 | 85 |
+| [Dependent checking](MOTIVE-CHECK.md) | [motive](../../evidence/lean4lean-motive-v1/check.log) · [reproduction](../../evidence/lean4lean-motive-reproduction-v1/check.log) | 403 | 570 | 2,786 | 14 | 85 |
+| [Hidden input](WINNER.md) | [winner](../../evidence/lean4lean-winner-v1/check.log) · [reproduction](../../evidence/lean4lean-winner-reproduction-v1/check.log) | 302 | 466 | 2,013 | 16 | 117 |
+| [Comparison](COMPARISON.md) | [compare](../../evidence/lean4lean-compare-v1/check.log) · [reproduction](../../evidence/lean4lean-compare-reproduction-v1/check.log) | 294 | 458 | 1,978 | 10 | 81 |
+| [Leading term](WINDOW.md) | [window](../../evidence/lean4lean-window-v1/check.log) · [reproduction](../../evidence/lean4lean-window-reproduction-v1/check.log) | 306 | 470 | 2,035 | 4 | 22 |
+| Total added | | | | | 62 | 437 |
+
+Of these 62 modules, one with 12 queries is the imported completeness
+proof. The other 61 modules add 425 queries. All 437 closed. The
+twelve recursive `rocq check -o` runs report predicative Set, disabled
+rewrite rules, and no axioms, type-in-type, unsafe fixpoints or
+assumed positivity. Each lists `eq_true`, `eq_dep` and `eq` under
+“Inductives relying on indices not mattering”. Only the motive
+pair also lists `Joint.WrappedRunPattern.pat` among these new runs.
+
+To rebuild, use each installation and its own checked [arity tree](../next/REPLAY.md)
+in turn. Give each series a fresh destination.
+
+```sh
+for tag in support ray motive winner compare window; do
+  python3 -B indexed/level_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag" || exit 1
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT" || exit 1
+done
+```
+
+These independent tests ran from a clean source export with Node
+24.22.3. All 33 passed.
+
+```sh
+for f in arrows/experiment.mjs next/experiment.mjs indexed/*.mjs; do
+  node --check "$f" && node "$f" --check || exit 1
+done
+```
+
+The [360 direct sort goals](COMPARISON.md) and
+[1,304 tree-motive cases](MOTIVE-TREES.md) are separate finite
+tests. The single-leaf case now has [all-fuel proofs](MOTIVE-CHECK.md).
+Earlier checkpoints below retain their original scope. Both
+`full_port_complete=false` and `proof_acceptance=false` remain in
+force.
+
 ## Checking computed gates and deciding collapse from evaluations
 
 ```sh
