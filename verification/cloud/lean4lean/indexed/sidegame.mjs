@@ -91,6 +91,20 @@ for(const [a,b,wrong] of [[3,2,1],[2,3,3]]) {
   assert.ok(!play(f,2,r,wrong).hit)
 }
 
+// The anchor alone need not put q beyond d. Here r is zero
+// because imax turns off when the signal vanishes. At d=2,
+// q=r+1 chooses the outside row of cost 5 instead of the
+// signal row of cost 4. Inspect the pair even though the
+// anchor itself would mask this mistake in the full decision.
+{
+  const u=gate(add(Y,3),T), f=x=>value(u,x), r=f([0,3,0])
+  const q=r+1, wrong=f([0,1,q])<=q+2 ? [0,1,2] : [0,2,1]
+  assert.equal(r,0)
+  assert.equal(f(wrong),5)
+  assert.equal(f([0,1,2]),4)
+  assert.deepEqual(play(f,2,r),{free:false,signal:true,hit:true})
+}
+
 // Revisit the two floors in lastprice.mjs. The observer picks
 // the low signal winner, which the one-probe shortcut omitted.
 for(const floor of [0,5]) {
