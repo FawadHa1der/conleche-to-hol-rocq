@@ -117,6 +117,16 @@ function controls(emit) {
       }
     }
   }
+  // Test whether the height allowance is attained. Two different
+  // assumption slots have the same type. Compare them under d lambdas.
+  const nest=(d,i)=>d ? lam(0,nest(d-1,i+1)) : i
+  for (let d=0;d<=40;++d)
+    check('status (check_defeq n ds [] (ctx [neg;neg]) '+tm(nest(d,0))+' '+tm(nest(d,1))+')',
+      {f:d+3,code:1})
+  // Raw reflexivity is possible even on ill-typed programs.
+  const bad=tm([id(0),id(0)])
+  check('status (defeq n ds [] empty_context '+bad+' '+bad+')',{f:1,code:1})
+  check('status (check_defeq n ds [] empty_context '+bad+' '+bad+')',{f:4,code:mismatch})
   return {total:count, admissions, calls:3*count}
 }
 const emit=process.argv.includes('--emit')
@@ -136,7 +146,7 @@ if (!emit) {
       }
   }
   if (process.argv.includes('--check')) {
-    assert.deepEqual(stats,{total:78,admissions:30,calls:234})
+    assert.deepEqual(stats,{total:121,admissions:30,calls:363})
     assert.deepEqual(counts,[0,868,1808,4888,8820])
   }
   console.log({stats,counts})

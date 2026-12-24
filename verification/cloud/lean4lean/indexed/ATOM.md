@@ -95,22 +95,66 @@ at B(false) → B(false) applied to the first identity succeeds.
 The ordinary typed fragment has [weak-head termination](DLeafMachine.v).
 These results leave the separate [conditional universal typing
 criterion](../arrows/README.md) in place. They do not establish a
-collapsing admitted environment, arbitrary dependent annotations,
-or the executable `check_defeq` theorem on term pairs.
+collapsing admitted environment or arbitrary dependent annotations.
+
+## Equality of two programs
+
+[AtomEquality](AtomEquality.v) now characterizes public `check_defeq`.
+Let I(t) be the first decisive inference fuel computed above. If the
+first program t infers type A, let H be the maximum edge depth of A.
+Use this sufficient fuel for a comparison with u.
+
+    max(I(t), I(u), 3+H)
+
+If the first program fails inference, omit the last term. At or above
+the bound the checked comparison accepts iff the two declarative
+readings are equal at some common type. At every fuel a successful
+comparison implies that declarative judgment. This covers open terms
+in the same typed assumption context. It includes comparisons in
+which either program fails source typing.
+
+[AtomProof](AtomProof.v) proves a separate inference result with
+argument checks disabled. It requires an actual source typing
+derivation. Ordinary well-typed programs preserve their painted
+types even under this internal mode. [AtomCongruence](AtomCongruence.v)
+then proves the 3+H bound for raw conversion at a common type.
+
+* When both terms are lambdas and the alpha shortcut fails, compare
+  their domains first. Equal labels give syntactically identical
+  executable domains. The two pushed contexts therefore coincide,
+  even when the source atoms had different numbers. Recur at the
+  common codomain, which has strictly smaller height.
+* Otherwise the shortcut can finish immediately or the checker can
+  use proof irrelevance. The common type is a proposition.
+  Its universe check needs at most the right depth, and its own
+  reflexive comparison needs at most one plus the height.
+
+The bound may overestimate individual comparisons. For example
+reflexive alpha comparison can skip all the binder descent. The
+finite tests below suggest that the worst case is sharp at every
+height. An all-height lower bound is still open.
 
 ## Independent controls
 
 [atom.mjs](atom.mjs) compares a metered evaluator with a separate
 unmetered source traversal on 16,384 open terms with repetitions.
 There were 868 successes and 1,808 loose-variable, 4,888 non-product
-and 8,820 mismatch results. The generator also emits 78 direct
-controls on 24 selected terms, including 30 admissions. Each control
+and 8,820 mismatch results. The generator also emits 121 direct
+controls. The first 78 cover 24 selected terms and include 30
+admissions. Each control
 checks the fuel just below the predicted threshold, the threshold
 and three units above. It compares the inferred expression on
 success and the status of the other operations. The generated file
-imports none of the Atom proofs. Both installations passed all 234
+imports none of the Atom proofs. Both installations passed all 363
 calls, including the 24-to-25 fork alpha boundary. These finite
 computations are outside the [recursive archive counts](REPLAY.md).
+
+For d from zero through 40, put two distinct assumption variables
+of type B(false) under d identical lambdas. Each pair timed out at
+d+2 and succeeded at d+3 and d+6. Finally compare the ill-typed
+self-application of the identity with itself. Raw `defeq` accepts
+at one. The checked call times out at three and rejects with
+`TypeMismatch` at four.
 
 Run from `verification/cloud/lean4lean` using a fresh scratch
 directory and the reviewed padding tree.

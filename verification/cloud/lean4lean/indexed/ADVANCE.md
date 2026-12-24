@@ -45,35 +45,36 @@ and verify the cached installations and objects before reuse.
 
 ## Next proof to try
 
-**Close the executable equality gap on the ordinary arrow fragment.**
-[DLeafDecide.decision](DLeafDecide.v) computes equality at some common
-declarative type. For the context and term translation in
-[AtomInfer](AtomInfer.v), test whether `check_defeq` eventually
-accepts exactly those pairs. Use the following decomposition.
+**Sharpen checked equality and transport it to wider histories.**
+[AtomEquality](AtomEquality.v) proves soundness at every fuel and
+completeness at max(I(t), I(u), 3+H) in the ordinary fragment.
+Here I is the inference threshold and H is the height of the
+first inferred type, with the last term omitted on inference failure.
+This proves the existential checked-equality converse for
+[DLeafDecide.decision](DLeafDecide.v).
 
-1. Reuse [AtomCost.source](AtomCost.v) for both inference passes and
-   [AtomCompare.compare](AtomCompare.v) for the shared-type test.
-   First prove that any success implies the declarative relation.
-   Then assume the two principal labelled trees agree. A bound must
-   also cover the final raw term comparison.
-2. For two lambdas, `core_quick` compares the domains before recurring
-   on the bodies under the first domain. Use
-   [AtomView](AtomView.v) and a syntactic equality lemma for painted
-   types with equal labels to identify the extended contexts. Track
-   the 256-node alpha shortcut separately if seeking the first fuel.
-3. Otherwise follow `core_proof_irrel`. Prove a counterpart to
-   [AtomInfer.cost](AtomInfer.v) with checking disabled, for terms
-   where `analyze` returns a type. Use [AtomAdmit.zero](AtomAdmit.v)
-   to see that the sort of the inferred type is a proposition.
-   Test the asymmetric cases with open variables, a lambda against
-   an application, and two distinct inhabitants of one proposition.
-   Keep the `I I` and self-application controls for erroneous raw
-   comparisons. Reading successful `defeq` alone as a typing judgment
-   is unsound.
-4. A second direction is transport through certified extension of
-   `ds`. Identify the precise lookup, supported-form and comparison
-   invariants needed to preserve `AtomAdmit.public`. An arbitrary
-   table with matching local slots is insufficient as a premise.
+1. Test sharpness. In the two-slot context [B(false),B(false)]
+   compare the two distinct slots under d lambdas, each with
+   domain B(false). [atom.mjs](atom.mjs) and direct public calls
+   verify the adjacent fuels through d = 40. Prove `core_alpha_eq`
+   always fails by `core_alpha_sound` and unequal variable indices.
+   Each lambda must enter the bodies with one less fuel. At the
+   two distinct variables proof irrelevance needs three. Target
+   an all-d lower bound matching [AtomCongruence](AtomCongruence.v).
+2. For an exact program-specific threshold, split the quick
+   comparison on the 256-node alpha test. Use
+   [AtomProof.unguarded](AtomProof.v) for typed terms and prove a
+   one-fuel lemma for inference with checks disabled. At two units
+   of raw comparison the proposition test may run out of fuel before
+   looking at the second program. Keep the raw self-application
+   counterexample as a negative control.
+3. Extend the result beyond a fixed seven-action history. Identify
+   the lookup, supported-form and comparison invariants needed for
+   [AtomAdmit.public](AtomAdmit.v). Start with an unrelated safe
+   opaque extension at a different fresh name and use a typed
+   program with nested applications. The pure fragment's rigid
+   atoms matter here. [DLeafEscape](DLeafEscape.v) exhibits the
+   loss of a source result type with dependent cells as atoms.
 
 For the shorter games, [spill.mjs](spill.mjs) with `--check --tail`
 meets the protected-suffix lower bound in five additional games
