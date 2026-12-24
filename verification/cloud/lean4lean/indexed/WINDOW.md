@@ -1,5 +1,12 @@
 # The leading cost of deciding collapse with a hidden input
 
+**Update.** [Exact count and optimal split](SPLIT.md) proves the
+formula at the end of this note, attains it on the single-edit
+promise and improves the finite lower bounds. The original bounds
+and experiments are preserved below.
+
+---
+
 For one [declarative row](SHARED.md) of arity U, a question returns the
 value of a hidden level on an arbitrary list of naturals. The algorithm
 is deterministic and adaptive. It may switch sides at every question
