@@ -16,7 +16,7 @@ From Joint Require ShapeSub ShapeLevel ShapeCompare ShapeFrontSort ShapeFrontExp
 
 Definition cost t k c d := Nat.max (cmp_cost t k c d) (3+right_depth t).
 
-From Joint Require ShapePre.
+From Joint Require ShapePre ShapeCross.
 
 Lemma bound t k c d : 9 <= cost t k c d.
 Proof. unfold cost,cmp_cost. lia. Qed.
@@ -37,8 +37,24 @@ Proof.
   unfold family,SwitchKey.lam. cbn [infer_step]. now rewrite small_tree.
 Qed.
 
-Lemma small_cmp t k c j b d :
-  conv 2 (target t k c j b) (statement t d) = Decline OutOfFuel.
+Definition charge t u k c d := Nat.max (S (ShapeCross.fee t u k c d)) (3+right_depth t).
+
+Lemma self t c d : ShapeCross.same t t c d = Bool.eqb c d.
+Proof. induction t;[reflexivity|]. cbn [ShapeCross.same]. now rewrite IHt1,IHt2,andb_diag. Qed.
+
+Lemma self_fee t k c d :
+  ShapeCross.fee t t k c d = Nat.max 8 (4+k) + (if Bool.eqb c d then depth t else left_depth t).
+Proof.
+  induction t as [|a l b r].
+  - destruct (Bool.eqb c d);cbn [ShapeCross.fee depth left_depth];lia.
+  - cbn [ShapeCross.fee depth left_depth]. rewrite self,l,r. destruct (Bool.eqb c d);lia.
+Qed.
+
+Lemma diagonal t k c d : charge t t k c d = cost t k c d.
+Proof. unfold charge,cost,cmp_cost. rewrite self_fee. lia. Qed.
+
+Lemma small_cmp t u k c j b d :
+  conv 2 (target t k c j b) (statement u d) = Decline OutOfFuel.
 Proof.
   unfold conv. change 2 with (S 1). rewrite CrossBase.head_step_eq. unfold defeq_step. cbv zeta.
   set (rec := inference_only _).
@@ -49,11 +65,11 @@ Proof.
   rewrite q,s. unfold core_proof_irrel. now rewrite i.
 Qed.
 
-Lemma compare t k c j b d f :
-  conv f (target t k c j b) (statement t d) =
-  if cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel.
+Lemma cross t u k c j b d f :
+  conv f (target t k c j b) (statement u d) =
+  if charge t u k c d <=? f then Accept (ShapeCross.same t u c d) else Decline OutOfFuel.
 Proof.
-  assert (low : forall m, m < 9 -> (cost t k c d <=? m) = false) by (intros;apply Nat.leb_gt;pose proof (bound t k c d);lia).
+  assert (low : forall m, m < 3 -> (charge t u k c d <=? m) = false) by (intros;apply Nat.leb_gt;unfold charge;lia).
   destruct f as [|[|[|n]]].
   1-3: rewrite low by lia;[reflexivity || apply small_cmp].
   change (S (S (S n))) with (S (2+n)).
@@ -68,19 +84,19 @@ Proof.
     now rewrite ShapeSub.beta. }
   assert (hy : whnf_core_method rec true empty_context y = Accept y) by reflexivity.
   rewrite q,s. cbn [Syntax.bind].
-  pose proof (ShapePre.preliminary t (index k c) (major j b) d n) as p. fold rec (target t k c j b) x y in p.
-  rewrite p. unfold cost.
+  pose proof (ShapePre.preliminary t (index k c) (major j b) (statement u d) n) as p. fold rec (target t k c j b) x y in p.
+  rewrite p. unfold charge.
   destruct (Nat.leb_spec (S (S (right_depth t))) (2+n)) as [ok|small].
   - cbn [Syntax.bind]. rewrite hx,hy. cbn [Syntax.bind core_lazy_delta].
-    unfold rec,y. rewrite ShapeCompare.quick.
-    destruct (Nat.leb_spec (cmp_cost t k c d) (S (2+n))),
-      (Nat.leb_spec (Nat.max (cmp_cost t k c d) (3+right_depth t)) (S (2+n)));try lia;reflexivity.
-  - destruct (Nat.leb_spec (Nat.max (cmp_cost t k c d) (3+right_depth t)) (S (2+n)));[lia|reflexivity].
+    unfold rec,y. rewrite ShapeCross.quick.
+    destruct (Nat.leb_spec (S (ShapeCross.fee t u k c d)) (S (2+n))),
+      (Nat.leb_spec (Nat.max (S (ShapeCross.fee t u k c d)) (3+right_depth t)) (S (2+n)));try lia;reflexivity.
+  - destruct (Nat.leb_spec (Nat.max (S (ShapeCross.fee t u k c d)) (3+right_depth t)) (S (2+n)));[lia|reflexivity].
 Qed.
 
-Theorem public t k c j b d f :
-  defeq f ds [] empty_context (target t k c j b) (statement t d) =
-    if cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel.
+Theorem different_headers t u k c j b d f :
+  defeq f ds [] empty_context (target t k c j b) (statement u d) =
+    if charge t u k c d <=? f then Accept (ShapeCross.same t u c d) else Decline OutOfFuel.
 Proof.
   destruct f as [|f];[reflexivity|].
   assert (ok : core_supported ds (target t k c j b) = true).
@@ -88,10 +104,25 @@ Proof.
     rewrite (ArrowReader.read_supported (ShapeDecl.family_read t) ds),
       (ArrowReader.read_supported (index_read k c) ds),
       (ArrowReader.read_supported (major_read j b) ds). reflexivity. }
-  unfold defeq. rewrite ok,(ArrowReader.read_supported (ShapeDecl.header_read t d) ds).
-  exact (compare t k c j b d (S f)).
+  unfold defeq. rewrite ok,(ArrowReader.read_supported (ShapeDecl.header_read u d) ds).
+  exact (cross t u k c j b d (S f)).
 Qed.
 
+Lemma compare t k c j b d f :
+  conv f (target t k c j b) (statement t d) =
+  if cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel.
+Proof. now rewrite cross,diagonal,self. Qed.
+
+Theorem public t k c j b d f :
+  defeq f ds [] empty_context (target t k c j b) (statement t d) =
+    if cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel.
+Proof. now rewrite different_headers,diagonal,self. Qed.
+
+Print Assumptions self.
+Print Assumptions self_fee.
+Print Assumptions diagonal.
+Print Assumptions cross.
+Print Assumptions different_headers.
 Print Assumptions bound.
 Print Assumptions small_tree.
 Print Assumptions small_call.

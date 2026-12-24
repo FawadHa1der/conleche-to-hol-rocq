@@ -55,9 +55,11 @@ Proof.
   exact h.
 Qed.
 
-Lemma shortcut t k c j b d n :
-  conv (S (2+n)) (gate t k c j b) (arm t d) =
-  if S (right_depth t) <=? 2+n then conv (2+n) (target t k c j b) (statement t d)
+From Joint Require ShapeCross.
+
+Lemma shortcut t u k c j b d n :
+  conv (S (2+n)) (gate t k c j b) (arm u d) =
+  if S (right_depth t) <=? 2+n then conv (2+n) (target t k c j b) (statement u d)
   else Decline OutOfFuel.
 Proof.
   unfold conv at 1. rewrite CrossBase.head_step_eq.
@@ -75,36 +77,42 @@ Proof.
     unfold rec,inference_only. cbn [whnf_method].
     change (2+n) with (S (1+n)).
     rewrite CrossBase.whnf_sort by (unfold kind;apply ShapeFrontSort.checked). reflexivity. }
-  assert (r : infer_method rec empty_context y = Accept (statement t d))
+  assert (r : infer_method rec empty_context y = Accept (statement u d))
     by apply ShapeFrontExpect.arm_unchecked.
   rewrite q,s. unfold core_proof_irrel. rewrite i. cbn [Syntax.bind].
   rewrite sort. cbn [Syntax.bind]. rewrite ShapeLevel.zero.
   destruct (S (right_depth t) <=? 2+n);[|reflexivity].
   cbn [Syntax.bind]. rewrite r. cbn [Syntax.bind].
-  change (defeq_method rec empty_context (target t k c j b) (statement t d))
-    with (conv (2+n) (target t k c j b) (statement t d)).
+  change (defeq_method rec empty_context (target t k c j b) (statement u d))
+    with (conv (2+n) (target t k c j b) (statement u d)).
   destruct (conv _ _ _);reflexivity.
+Qed.
+
+Theorem cross t u k c j b d f :
+  defeq f ds [] empty_context (gate t k c j b) (arm u d) =
+    if S (ShapeTarget.charge t u k c d) <=? f then Accept (ShapeCross.same t u c d) else Decline OutOfFuel.
+Proof.
+  destruct f as [|f];[reflexivity|]. unfold defeq.
+  rewrite (ArrowReader.read_supported (ShapeDecl.term_read t k c j b) ds),
+    (ArrowReader.read_supported (ShapeDecl.answer_read u d) ds).
+  change (conv (S f) (gate t k c j b) (arm u d) =
+    if ShapeTarget.charge t u k c d <=? f then Accept (ShapeCross.same t u c d) else Decline OutOfFuel).
+  assert (low : forall m, m < 3 -> (ShapeTarget.charge t u k c d <=? m) = false)
+    by (intros;apply Nat.leb_gt;unfold ShapeTarget.charge;lia).
+  destruct f as [|[|n]].
+  1-2: rewrite low by lia;reflexivity.
+  change (S (S n)) with (2+n). rewrite shortcut,ShapeTarget.cross.
+  destruct (Nat.leb_spec (S (right_depth t)) (2+n));[reflexivity|].
+  unfold ShapeTarget.charge. destruct (Nat.leb_spec (Nat.max (S (ShapeCross.fee t u k c d)) (3+right_depth t)) (2+n));
+    [lia|reflexivity].
 Qed.
 
 Theorem raw t k c j b d f :
   defeq f ds [] empty_context (gate t k c j b) (arm t d) =
     if raw_cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel.
-Proof.
-  destruct f as [|f];[reflexivity|]. unfold defeq.
-  rewrite (ArrowReader.read_supported (ShapeDecl.term_read t k c j b) ds),
-    (ArrowReader.read_supported (ShapeDecl.answer_read t d) ds).
-  change (conv (S f) (gate t k c j b) (arm t d) =
-    if ShapeTarget.cost t k c d <=? f then Accept (Bool.eqb c d) else Decline OutOfFuel).
-  assert (low : forall m, m < 9 -> (ShapeTarget.cost t k c d <=? m) = false)
-    by (intros;apply Nat.leb_gt;pose proof (ShapeTarget.bound t k c d);lia).
-  destruct f as [|[|n]].
-  1-2: rewrite low by lia;reflexivity.
-  change (S (S n)) with (2+n). rewrite shortcut,ShapeTarget.compare.
-  destruct (Nat.leb_spec (S (right_depth t)) (2+n));[reflexivity|].
-  unfold ShapeTarget.cost. destruct (Nat.leb_spec (Nat.max (cmp_cost t k c d) (3+right_depth t)) (2+n));
-    [lia|reflexivity].
-Qed.
+Proof. rewrite cross,ShapeTarget.diagonal,ShapeTarget.self. reflexivity. Qed.
 
+Print Assumptions cross.
 Print Assumptions apply_pi.
 Print Assumptions prefix.
 Print Assumptions unchecked.

@@ -32,7 +32,7 @@ Proof.
     now rewrite ShapeSub.beta_tag. }
   assert (hy : whnf_core_method rec true empty_context y = Accept y) by reflexivity.
   rewrite q,s. cbn [Syntax.bind].
-  pose proof (ShapePre.preliminary t (branch_index b) (TwinStep.ctor b one) b n) as p.
+  pose proof (ShapePre.preliminary t (branch_index b) (TwinStep.ctor b one) (statement t b) n) as p.
   change (core_proof_irrel rec (2+n) empty_context x y =
     if S (S (right_depth t)) <=? 2+n then Accept None else Decline OutOfFuel) in p. rewrite p. rewrite (proj2 (Nat.leb_le (S (S (right_depth t))) (2+n)) ltac:(lia)).
   cbn [Syntax.bind]. rewrite hx,hy. cbn [Syntax.bind core_lazy_delta].
