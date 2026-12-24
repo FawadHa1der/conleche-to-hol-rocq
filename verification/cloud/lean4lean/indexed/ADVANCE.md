@@ -96,6 +96,13 @@ that filesystem and the cached parent trees each time. Avoid
 overlapping memory-heavy kernel phases. Do not remove other trees
 or historical archives to recover space.
 
+About 16 MiB remained after archiving the four pairs. The next
+large run needs more persistent space or verified temporary storage.
+Two pinned sources, `RangeRank.v` and `RidgeEasy.v`, have a final
+blank line flagged by `git diff --check` against the prior checkpoint.
+They were retained byte-for-byte after replay. Altering these files
+also changes the source pins for both marker extensions.
+
 ## Current checkpoint after `444ec812c`
 
 Read [the exact cost](TRIPLES.md), [the value of a depth bound](DEPTH.md),
