@@ -212,6 +212,8 @@ X64_MODS=(
   agua_driver_outcome
   agua_arena_table_map
   agua_arena_slot_geometry
+  agua_arena_probe
+  agua_driver_guard
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -293,7 +295,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 16 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / ELF / Driver-Outcome / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 18 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -309,4 +311,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 16-module fixed-width x64/L/Arena/Table/Slots/Geometry/ELF/Driver-Outcome suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 18-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome suite verified (exact 3 HOL Light axioms)."
