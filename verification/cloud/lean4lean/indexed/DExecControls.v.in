@@ -1,0 +1,86 @@
+(** Finite LeanPort controls. Deliberately independent of DLeaf and
+    DExec modules, outside the recursive theorem inventory. *)
+From Stdlib Require Import List Arith Bool.
+From LeanPort Require Import Syntax Checker Declarations.
+From Joint Require Import LimitDecl LimitGate BodyChecks TwinStep SwitchKey SyncSample.
+Import ListNotations.
+Definition fibre x := EApp (EConst nameB [one]) x.
+Inductive tree := leaf | fork (a b:tree).
+Fixpoint ty (t:tree) (x:nat -> expr) (p:nat) : expr :=
+  match t with
+  | leaf => x p
+  | fork a b => EPi NameAnon BDefault (ty a x p) (ty b x (S p))
+  end.
+Definition cell a b := EPi NameAnon BDefault a
+  (EPi NameAnon BDefault (EPi NameAnon BDefault b (ESort LZero)) (EApp (EBVar 0) (EBVar 1))).
+Definition arm t b := SwitchKey.lam (ty t (fun _ => cell (tag_type b) (tag_type b)) 0) (EBVar 0).
+Definition statement t b := ty (fork t t) (fun _ => cell (tag_type b) (tag_type b)) 0.
+Definition family t := SwitchKey.lam (eT one) (SwitchKey.lam (fibre (EBVar 0))
+  (ty (fork t t) (fun p => cell (fibre (EBVar p)) (fibre (EBVar (S p)))) 1)).
+Definition gate t k c j b :=
+  TwinStep.call one (family t) (arm t true) (arm t false) (index k c) (major j b).
+Definition code {A} (x:result A) : nat :=
+ match x with Accept _ => 1 | Reject TypeMismatch => 2 | Reject NotDefinitionallyEqual => 3
+ | Reject _ => 4 | Decline OutOfFuel => 0 | Decline _ => 5 end.
+Fixpoint seek (left f:nat) (p:nat -> nat) :=
+  match left with
+  | 0 => 0
+  | S n => match p f with 0 => seek n (S f) p | k => 10*f+k end
+  end.
+Definition probe t k c j b d :=
+  let x := gate t k c j b in
+  let find := seek 40 0 in
+  [find (fun f => match whnf f ds [] empty_context x with
+                  | Accept e => if expr_eqb e (arm t b) then 1 else 7 | y => code y end);
+   find (fun f => code (infer f ds [] empty_context x));
+   find (fun f => match defeq f ds [] empty_context x (arm t d) with
+                  | Accept false => 6 | e => code e end);
+   find (fun f => code (check f ds [] empty_context x (statement t d)));
+   find (fun f => code (check_defeq f ds [] empty_context x (arm t d)));
+   find (fun f => code (admit f ds (InputTheorem fresh [] (statement t d) x)))].
+
+Fixpoint leftward n t := match n with 0 => t | S m => fork (leftward m t) leaf end.
+Fixpoint rightward n t := match n with 0 => t | S m => fork leaf (rightward m t) end.
+Definition L n := leftward n leaf.
+Definition R n := rightward n leaf.
+
+Example basic :
+  [probe leaf 0 true 0 true true;
+   probe leaf 0 true 0 true false;
+   probe leaf 0 true 0 false true;
+   probe (L 15) 0 false 13 false false;
+   probe (R 4) 9 true 4 true true] =
+  [[31;91;131;121;131;121];
+   [31;91;116;102;102;102];
+   [31;92;131;92;92;92];
+   [161;101;281;271;281;271];
+   [71;141;221;211;221;211]].
+Proof. vm_compute. reflexivity. Qed.
+
+Definition ip t := seek 20 0 (fun f =>
+  code (infer f ds [] empty_context (gate t 0 true 0 true))).
+Definition three := fork (L 1) (L 1).
+Definition five := fork three (L 1).
+Definition seven := fork three three.
+Definition sizes := [leftward 5 (fork (L 8) five); leftward 6 (fork (L 7) five);
+    leftward 7 (fork (L 6) five); leftward 8 (fork (L 5) five);
+    leftward 9 (fork (L 4) five); leftward 10 (fork seven (L 1))].
+
+Example spread : map ip (L 14 :: L 15 :: sizes) =
+  [91;101;91;101;111;121;131;141].
+Proof. vm_compute. reflexivity. Qed.
+
+Definition question t k u d f :=
+  code (admit f ds (InputOpaque fresh [] (statement u d) (gate t k true 0 true) false)).
+Definition lprobe u d := map (question (L 4) 4 u d) [9;14;16].
+Example left_trials :
+  [lprobe (L 4) true; lprobe (fork (L 3) (L 1)) true;
+   lprobe (L 4) false; lprobe (L 3) true; lprobe (L 5) true] =
+  [[0;0;1]; [0;0;2]; [0;2;2]; [2;2;2]; [2;2;2]].
+Proof. vm_compute. reflexivity. Qed.
+
+Definition rprobe p := map (question (R 5) 7 (rightward p (L 2)) true) [15;16;17;18;19].
+Example right_trials :
+  map rprobe [0;1;2;3;4;5] =
+  [[2;2;2;2;2];[0;2;2;2;2];[0;0;2;2;2];[0;0;0;2;2];[0;0;0;0;2];[0;0;0;0;0]].
+Proof. vm_compute. reflexivity. Qed.
