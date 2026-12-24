@@ -1,5 +1,12 @@
 # Exact collapse cost on the single-edit promise
 
+**Update.** [Marker-only witnesses](MARKER.md) enlarge the edit
+family and improve the finite lower bound. The original promise
+and split below retain their own exact cost.
+
+---
+
+
 For the [window construction](WINDOW.md) the number of possible
 repairs is the exact worst-case number of queries. **The strongest
 lower bound in this family ceases to use equal groups at arity 13.**
