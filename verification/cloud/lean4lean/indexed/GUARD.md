@@ -95,6 +95,7 @@ from the [paired proofs](REPLAY.md). They concern the declarative
 row and numerical oracle. Real admission of a particular recursor
 and the unrestricted optimum for collapse remain separate problems.
 
-A next step is to test the other cuts with shared valuations. Even
-an exact solution at the critical cut leaves the first crossing,
-intermediate coverage and escape to account for on inputs above r.
+[The origin test](GUARD-RANK.md) accounts for the lower cuts on
+arbitrary inputs, proves an extra query necessary, and gives the
+exact rank cost without the pointwise bound. It also weakens the
+collapse promise to a single observation on the escape ray.

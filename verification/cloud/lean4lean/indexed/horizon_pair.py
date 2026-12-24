@@ -8,12 +8,15 @@ from convert_pair import common
 from pair import EVIDENCE, compare, require, review
 
 
-# Horizon and bottom start at cells. They compile the
-# price modules and shared prerequisites in both pairs. Guard starts at marker.
+# Horizon and bottom recompile price and the common prerequisites over
+# cells. Guard and liftguard both extend marker, with seven shared proofs.
 SHARED = cell_pair.EXTENSIONS["price"][0] + """
     AfterBase AfterWorld AfterAlgebra AfterProgram AfterHistory AfterBatch
     HorizonBase HorizonLazy HorizonTag HorizonReverse HorizonCompare
     HorizonInfer AfterRunReserved HorizonAdmit AfterRun
+""".split()
+GUARD = """
+    GuardLimit GuardSignal GuardMachine GuardDrop GuardBound GuardFocus GuardCover
 """.split()
 MODULES = {
     "horizon": SHARED + """
@@ -22,8 +25,9 @@ MODULES = {
     FlipBoundary FlipBridge FlipTariff FlipClosure FlipDiagonal FlipBind
     FlipDepth FlipOptimal HorizonPath
     """.split(),
-    "guard": """
-        GuardLimit GuardSignal GuardMachine GuardDrop GuardBound GuardFocus GuardCover
+    "guard": GUARD,
+    "liftguard": GUARD + """
+    GuardBudget GuardRaise GuardRaised GuardOrigin GuardRank GuardRay GuardBlock
     """.split(),
     "bottom": SHARED + """
     BottomWorld BottomProgram BottomNormal BottomLevel BottomView BottomCross
@@ -40,6 +44,10 @@ PINS = {
         "cd6a264f964d898e2310da409390c042284eae675556ae2fc119b3d22b3543ca",
         "27b6d48891d39979e62e432f11e9bb5d70798864a26d36978d049fd62da959fd",
     ),
+    "liftguard": (
+        "bc8648c9cf3a7b58c9b2bfe343258b8b6a7d1b70009fe789e89604377224e753",
+        "b1d7d0286495e7d3381cb09f543a7e0a22138013099b6cbb1a8720e8ba1ecb87",
+    ),
     "guard": (
         "7396510814696ccbfe4a60d290e660e75e03c4f1a4aceb935448dadd32aabd2f",
         "49f5e76d22ef03eccef5b70eb386ec0cbb1dc1533cb02d676dff04b6a6e4033a",
@@ -55,7 +63,7 @@ def verify(lean_root):
     records = cell_pair.verify(lean_root)
     overlaps = {"cells": ["price"], "marker": []}
     for name, modules in MODULES.items():
-        parent = "marker" if name == "guard" else "cells"
+        parent = "marker" if name in ("guard", "liftguard") else "cells"
         pins = cell_pair.SERIES[parent][2].values()
         sides = []
         for suffix, base, pin, digest in zip(
@@ -80,8 +88,8 @@ def verify(lean_root):
 
     counts = tuple(len(set().union(*(a[k] for a, _ in records.values())))
                    for k in ("objects", "modules", "closed"))
-    require(counts == (895, 703, 6483), "union count")
-    print(f"118 archives verified, {counts[0]} distinct project objects, "
+    require(counts == (902, 710, 6511), "union count")
+    print(f"120 archives verified, {counts[0]} distinct project objects, "
           f"{counts[1]} indexed modules, {counts[2]} named queries. "
           "Review alone does not execute Rocq.")
     return records
@@ -101,7 +109,7 @@ def main():
         modules = MODULES[args.series]
         pin = extend.check.sha(extend.record(tree) / "result.json")
         base = review(tree, args.lean_root, pin)
-        parent = "marker" if args.series == "guard" else "cells"
+        parent = "marker" if args.series in ("guard", "liftguard") else "cells"
         compare(records[parent][0], base)
         extend.build(tree, out, base, pin, modules)
         compare(records[args.series][0], extend.verify(out, base, pin, modules))

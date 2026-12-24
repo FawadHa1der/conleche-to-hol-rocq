@@ -1,4 +1,4 @@
-# Continue from executable arrow programs and admission costs
+# Continue from the sharp selector test and original bottom correspondence
 
 Use only `research/dependent-observers`. Check current GitHub history
 before building, preserve newer work and the historical audit logs.
@@ -9,7 +9,69 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
-The last replays left about 100 MiB free. If this workspace
+## Start here
+
+Since `c34d41e6e` the branch adds the following results.
+
+* [Original bottom](BOTTOM.md) covers every finite arrow annotation
+  and the full variable, lambda and application grammar. The public
+  procedures have exact predictions at every fuel in every executable
+  environment. The matching declarative theorem assumes VEnvWF and
+  DefEqInjectivity. See [BottomPublic](BottomPublic.v) and
+  [BottomNormal](BottomNormal.v). For the article's self-application
+  the public checker rejects at 6+L despite returning the identity at
+  WHNF fuel two. [BottomSelfObserve](BottomSelfObserve.v) classifies
+  all five measured thresholds after retagging the operator.
+* [Larger histories](HORIZON.md) require only the B lookup for
+  executable transport. The semantic result uses a validated chunked
+  history containing the small block. [BottomRun.checked](BottomRun.v)
+  covers mixed independent batches and rejects reserved names even
+  when declarative installation is possible.
+* [Checked equality paths](FLIP.md) have a two-call realization at
+  unchanged fuel for indexed leaves. Direct comparison costs at most
+  two more units. At original bottom leaves the direct loss is one.
+  Closed examples witness both bounds at every fuel from three onward.
+* [Crossings](GUARD.md) and [selector equality](GUARD-RANK.md) have
+  exact numerical query costs for the marker output. At arity 17,
+  h = 9 and k = 7, the crossing at 18 costs 1,107,979 queries and
+  selector equality at rank 19 costs 1,107,980. For total collapse
+  the latter is an unrestricted lower bound, sharp with the one
+  valuation promise in [GuardRay](GuardRay.v). All results here
+  concern the stated fragments. Keep both port flags false.
+
+### Next proof to try
+
+Decide how many additional queries, if any, total collapse needs
+for the marker output on arbitrary scoped inputs. Start with
+[GuardBlock](GuardBlock.v). Charging the signal gives exactly the
+ranks through U+2 and prevents crossing U+2. Contrast this with
+[GuardRay.escape](GuardRay.v). Test whether the signal can be
+observed while making one of the required inner probes. At zero
+outside support, the active marker price does not depend on t.
+A test with a large t may detect a blocked ray but hide a critical
+witness that exists only at small t. Any adaptive lower bound
+must handle that overlap. [GuardBudget.saving](GuardBudget.v)
+only removes a query when the two inputs agree everywhere the
+reference is positive. The pair in GuardBlock lacks that property.
+
+For the port, move from [independent batches](BottomRun.v) to a
+single real reference to an earlier value. Start with the identity
+at an earlier declared arrow type and compare transparent against
+opaque lookup in application. Use [the history experiment](horizon.mjs)
+as finite controls. Prove an exact lookup and reader invariant
+before trying delta costs. The unresolved beta and delta directions
+in the older notes below still apply.
+
+### Replay and space
+
+This run left under 30 MiB free. Check again before writing. Allow
+room for the Git index as well as compiler and kernel output.
+Read [REPLAY.md](REPLAY.md) first. The eight additional replays
+extend cells or marker. The two new marker pairs are separate
+extensions of the same parents. To reproduce liftguard, include
+the seven guard modules in its ordered list, as
+[horizon_pair.py](horizon_pair.py) does. Preserve the parents,
+audited logs and the older complete-port evidence. If this workspace
 persists, look under `/workspace/scratch` for `cells-v1` and
 `cells-reproduction-v1`. Each can serve as the reviewed parent
 for [extend.py](extend.py). For a follow-up to the ordinary
@@ -56,9 +118,10 @@ and the LeanPort revision before use.
   on that promise gives a stronger unrestricted lower bound. The
   maximizing split changes at odd arity 5 and even arity 18.
 
-## Next proof to try
+## Earlier suggestions at c34d41e6e
 
-**Transport the result to larger histories.**
+The larger-history and symmetry targets below are now addressed by
+[HorizonPublic](HorizonPublic.v) and [FlipPublic](FlipPublic.v).
 [AtomDecision](AtomDecision.v) now predicts both the exact first
 decisive fuel and the final result for public equality, including
 early failures. [AtomPrice](AtomPrice.v) handles the last recursive

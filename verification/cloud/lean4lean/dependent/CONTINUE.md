@@ -1,6 +1,19 @@
 # Continuing the injectivity work
 
-**Latest research.** Start at [the continuation](../indexed/ADVANCE.md)
+**Current results.** Use [the continuation](../indexed/ADVANCE.md)
+and [paired replay guide](../indexed/REPLAY.md). The
+[original bottom interpretation](../indexed/BOTTOM.md) has exact
+public decisions, [mixed histories](../indexed/HORIZON.md) have an
+admission criterion and [bounded equality paths](../indexed/FLIP.md)
+have sharp fuel losses. For the marker output,
+[the numerical rank decision](../indexed/GUARD-RANK.md) now has
+an optimal fixed test against arbitrary input levels. Unrestricted
+total collapse still needs work. Keep `full_port_complete=false`
+and `proof_acceptance=false`. Historical notes follow.
+
+---
+
+**Earlier research.** Start at [the continuation](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). See the new
 [executable arrow-program correspondence](../indexed/ATOM.md),
 [dependent cell histories](../indexed/DLEAF.md),
