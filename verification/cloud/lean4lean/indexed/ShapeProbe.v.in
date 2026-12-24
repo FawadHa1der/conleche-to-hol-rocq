@@ -1,0 +1,89 @@
+(** Exploratory first-response measurements for tree-shaped motives.
+    Outside the recursive replays. See MOTIVE-TREES.md for limits. *)
+From Stdlib Require Import List Arith Bool.
+From LeanPort Require Import Syntax Checker Declarations.
+From Joint Require Import LimitDecl LimitGate BodyChecks TwinStep SwitchKey SyncSample.
+Import ListNotations.
+Definition fibre x := EApp (EConst nameB [one]) x.
+Inductive tree := leaf | fork (a b:tree).
+Fixpoint ty (t:tree) (x:nat -> expr) (p:nat) : expr :=
+  match t with
+  | leaf => x p
+  | fork a b => EPi NameAnon BDefault (ty a x p) (ty b x (S p))
+  end.
+Definition arm t b := SwitchKey.lam (ty t (fun _ => tag_type b) 0) (EBVar 0).
+Definition statement t b := ty (fork t t) (fun _ => tag_type b) 0.
+Definition family t := SwitchKey.lam (eT one) (SwitchKey.lam (fibre (EBVar 0))
+  (ty (fork t t) (fun p => fibre (EBVar p)) 1)).
+Definition gate t k c j b :=
+  TwinStep.call one (family t) (arm t true) (arm t false) (index k c) (major j b).
+Definition code {A} (x:result A) : nat :=
+ match x with Accept _ => 1 | Reject TypeMismatch => 2 | Reject NotDefinitionallyEqual => 3
+ | Reject _ => 4 | Decline OutOfFuel => 0 | Decline _ => 5 end.
+Fixpoint seek (left f:nat) (p:nat -> nat) :=
+  match left with
+  | 0 => 0
+  | S n => match p f with 0 => seek n (S f) p | k => 10*f+k end
+  end.
+Definition probe t k c j b d :=
+  let x := gate t k c j b in
+  let find := seek 40 0 in
+  [find (fun f => match whnf f ds [] empty_context x with
+                  | Accept e => if expr_eqb e (arm t b) then 1 else 7 | y => code y end);
+   find (fun f => code (infer f ds [] empty_context x));
+   find (fun f => match defeq f ds [] empty_context x (arm t d) with
+                  | Accept false => 6 | e => code e end);
+   find (fun f => code (check f ds [] empty_context x (statement t d)));
+   find (fun f => code (check_defeq f ds [] empty_context x (arm t d)));
+   find (fun f => code (admit f ds (InputTheorem fresh [] (statement t d) x)))].
+Definition matrix t k j := flat_map (fun c => flat_map (fun b =>
+  map (fun d => probe t k c j b d) [true;false]) [true;false]) [true;false].
+
+Fixpoint leftmost n := match n with 0 => leaf | S m => fork (leftmost m) leaf end.
+Fixpoint rightmost n := match n with 0 => leaf | S m => fork leaf (rightmost m) end.
+
+Fixpoint depth t :=
+  match t with leaf => 0 | fork a b => S (Nat.max (depth a) (depth b)) end.
+Fixpoint left_depth t :=
+  match t with leaf => 0 | fork a _ => S (left_depth a) end.
+Fixpoint right_depth t :=
+  match t with leaf => 0 | fork _ b => S (right_depth b) end.
+Definition forecast t k c j b d :=
+  let T := Nat.max 9 (5+k) in
+  let i := Nat.max T (5+right_depth t) in
+  let matched := Bool.eqb c b in
+  let agrees := Bool.eqb c d in
+  let typed := matched && agrees in
+  let cmp := T + (if agrees then depth t else left_depth t) in
+  let raw := S (Nat.max cmp (3+right_depth t)) in
+  let price := if matched then Nat.max i cmp else i in
+  [10 * (3+j) + 1;
+   10 * i + (if matched then 1 else 2);
+   10 * raw + (if agrees then 1 else 6);
+   10 * price + (if typed then 1 else 2);
+   if typed then 10 * Nat.max price raw + 1 else 10 * price + 2;
+   10 * price + (if typed then 1 else 2)].
+Definition prediction t k j := flat_map (fun c => flat_map (fun b =>
+  map (fun d => forecast t k c j b d) [true;false]) [true;false]) [true;false].
+Definition validate t k j :=
+  list_eqb (list_eqb Nat.eqb) (matrix t k j) (prediction t k j).
+
+(** Enumerate every ordered tree with n forks. *)
+Fixpoint generate fuel n :=
+  match n, fuel with
+  | 0, _ => [leaf]
+  | S m, 0 => []
+  | S m, S f => flat_map (fun i =>
+      flat_map (fun a => map (fork a) (generate f (m-i))) (generate f i)) (seq 0 (S m))
+  end.
+Definition small := flat_map (fun n => generate n n) (seq 0 6).
+Definition combs :=
+  flat_map (fun n => [leftmost n; rightmost n; fork (rightmost n) leaf]) (seq 0 10).
+Definition results ts k j := (length ts, forallb (fun t => validate t k j) ts).
+Eval vm_compute in results small 0 0.
+Eval vm_compute in results small 8 14.
+Eval vm_compute in results combs 0 0.
+Eval vm_compute in results [leftmost 20; rightmost 6] 8 14.
+Eval vm_compute in results [rightmost 12] 0 0.
+Eval vm_compute in probe (rightmost 12) 0 true 0 true false.
+Eval vm_compute in probe (rightmost 12) 0 true 0 true true.

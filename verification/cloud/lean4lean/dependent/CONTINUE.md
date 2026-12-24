@@ -1,5 +1,17 @@
 # Continuing the injectivity work
 
+**Current results and next proof.** See [the continuation](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). Start with the checked
+[dependent motive](../indexed/MOTIVE-CHECK.md), the
+[history counterexample](../indexed/MOTIVE-HISTORY.md) and the
+[tree experiment](../indexed/MOTIVE-TREES.md). For selector and
+level questions use the [penalty spectrum](../indexed/PENALTY.md),
+[collapse costs](../indexed/WINDOW.md) and [sort comparison](../indexed/COMPARISON.md).
+Keep `full_port_complete=false` and `proof_acceptance=false`. The
+previous checkpoints follow.
+
+---
+
 **Current checkpoint.** See [the next proof targets](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). The [recursive gate
 correspondence](../indexed/GATES.md) now includes exact

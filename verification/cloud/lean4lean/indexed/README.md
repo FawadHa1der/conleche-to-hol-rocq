@@ -1,5 +1,18 @@
 # What an index can recover
 
+Start with [the current results and next proof](ADVANCE.md) and
+the [replay guide](REPLAY.md). [Dependent motives](MOTIVE-CHECK.md)
+separate raw conversion from checked equality. [Opaque declarations](MOTIVE-HISTORY.md)
+show why the original scanned history matters. [Tree-shaped motives](MOTIVE-TREES.md)
+are an experimental extension.
+
+For universes, see [exact identification](IDENTIFY.md) and
+[public sort comparison](COMPARISON.md). For a declarative recursor,
+see [the full support table](SUPPORT.md), [sharp penalty costs](PENALTY.md)
+and the [leading cost with hidden input](WINDOW.md).
+
+---
+
 [Computed gates](GATES.md) handle runtime guards at every node.
 In the [nested Church family](GATE-CHECK.md), only one of 2^N
 programs with identical public evaluation is typable. The theorem

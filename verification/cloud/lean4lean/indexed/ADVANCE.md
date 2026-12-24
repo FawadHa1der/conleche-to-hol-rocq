@@ -1,3 +1,86 @@
+# Continue from dependent checking and the cost of total collapse
+
+Use only `research/dependent-observers`. Check the live remote and
+local edits first. Keep `full_port_complete=false` and
+`proof_acceptance=false`. Leave Pages aside. Preserve the historical
+evidence. The [replay guide](REPLAY.md) separates archive review,
+fresh recursive checks and finite tests.
+
+## Results since 0e97fc965
+
+* [The dependent motive](MOTIVE-CHECK.md) now has exact all-fuel
+  equations. Raw comparison follows the written index even on an
+  ill-typed call. Public inference and checked equality catch it.
+  [Admission](MotiveAdmit.v) covers safe definitions, theorems and
+  safe opaque entries. [History checking](MOTIVE-HISTORY.md)
+  separates the validity of a scanned trace from the soundness of
+  its endpoint, even under a common readable continuation.
+* [Two queries per support](SUPPORT.md) decide the entire declarative
+  selector spectrum with public inputs. The [penalty](PENALTY.md)
+  now has sharp costs for arbitrary depth and without a depth promise.
+  With no promise, deciding whether equality holds at all finite
+  ranks together costs one more query than deciding total collapse
+  on that family. A [hidden input](WINDOW.md) changes
+  the minimax collapse cost to asymptotically U · 2^(U−1), with the
+  same leading term when both sides are hidden.
+* [Identification](IDENTIFY.md) costs exactly 2^U + U · 2^(U−1)
+  evaluations and can attain optimal height at the same time.
+  [Sort comparison](COMPARISON.md) connects this decision to
+  executable `level_equiv` and `check_defeq` and gives exact fuel
+  thresholds. The [imported completeness proof](UniverseCompleteness.v)
+  is credited to the pinned LeanPort source.
+
+## Next proof to try
+
+**Prove the [tree-shaped motive forecast](MOTIVE-TREES.md).** The
+[probe](ShapeProbe.v.in) uses real LeanPort methods. Its predictions
+are experimental. Retain the existing [arbitrary arrow emission and
+weak-head correspondence](MACHINE.md) as a separate result.
+
+1. Start with the level `l(leaf) = 0` and
+   `l(fork a b) = imax(l(a),l(b))`. By induction and
+   [LevelNormalize.profile](LevelNormalize.v), the second projection
+   at l(t), evaluated on any argument, should be one plus t's
+   right depth. Prove the exact sort returned for a tree of
+   fibres, including under every extra binder on a right turn.
+2. Extend [MotiveUnder](MotiveUnder.v) and [MotiveCompare](MotiveCompare.v).
+   Compare each instantiated tree with its closed version. Test the
+   left branch first. Prove cost by maximum depth on agreement
+   and leftmost depth on disagreement. Check the alpha shortcut
+   separately for large terms and for closed minors.
+3. Recover the right-depth contribution of the proof shortcut and
+   the cost of both minors. The empirical formula for inference is
+   max(9, 5+k, 5+R), where k is index delay and R is right depth.
+   Use the all-fuel equations to obtain typed equality and fresh
+   admission. A separate induction must recover the fibre index
+   through arbitrary products for the declarative converse.
+4. For an archive combining the two developments, start from the
+   motive pair. Add `LevelNormalize` and only the extra dependencies
+   actually needed. Compare every shared object with the level pair.
+   Do not rebuild over any old archive.
+
+## Other open questions
+
+* [WindowCount](WindowCount.v) deliberately overcharges the exceptional
+  supports. Count the three classes of enabled positions exactly
+  as in [the experiment](WINDOW.md). The larger problem is the
+  additive gap of order 2^U. Can one lower the input-identification
+  cost for collapse alone, or require extra queries for constant
+  floors as well as unique winners?
+* No admission theorem here constructs a collapsing executable
+  recursor. There is no general injectivity theorem for all accepted
+  histories. The independent [full-port audit](../../CONTINUE.md),
+  including the stopped 195-target run, remains separate.
+
+This host had 17 GiB of visible RAM, a 16 GiB cgroup limit, a
+four-CPU quota, no swap and about 1.3 GiB free disk late in the run.
+Check again before building. Avoid overlapping two large motive
+checks under memory pressure. Keep both toolchain directories,
+their arity parents and the pinned checkout if available. Earlier
+instructions below describe previous checkpoints.
+
+---
+
 # Continue from executable gate checks and sharp selector costs
 
 Stay on `research/dependent-observers`. Check the actual remote head,
