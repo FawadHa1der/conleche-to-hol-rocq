@@ -1,5 +1,11 @@
 # When raw comparison follows the written index
 
+**The forecast below is now proved for every fuel.** See
+[the checker equations and admission bridge](MOTIVE-CHECK.md).
+The original experiment follows unchanged.
+
+---
+
 **Finite executable experiment.** [MotiveProbe.v.in](MotiveProbe.v.in)
 changes the [Church example](GATE-CHECK.md). Use the same certified
 seven-action environment, index with delay k and major with delay j.
