@@ -232,6 +232,8 @@ X64_MODS=(
   x64_code_overlay
   x64_loaded_execution
   x64_numeric_execution
+  x64_sized_host
+  x64_decode_checker
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -313,7 +315,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 36 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 38 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / Sized-Host / Decode-Checker / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -329,4 +331,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 36-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 38-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution/Sized-Host/Decode-Checker suite verified (exact 3 HOL Light axioms)."
