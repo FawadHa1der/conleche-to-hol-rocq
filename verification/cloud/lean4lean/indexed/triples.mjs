@@ -96,6 +96,40 @@ function split(h,k) {
     return finish('filter',replies.some(r=>r<=c))
   }
 
+  // Separate experiment with a public successor-depth upper bound.
+  // One fixed ray height suffices for both cuts. If all outside lines
+  // are charged, the top ray also returns the marker price when free.
+  function bounded(evaluate,bound) {
+    let used=0
+    const ask=x=>{++used;return evaluate(x)}
+    const finish=(path,answer)=>{
+      assert.ok(used<=A+2)
+      return {path,used,answer}
+    }
+    const q=1+Math.max(U,bound+1)
+    const rays=outside.map(j=>ask(line(unit(j),q)))
+    const first=rays.findIndex(v=>v<q)
+    const m=ask(first<0 ? line(point,q) : point)
+    if (first<0 && m>=q)
+      return finish('axes',range(d).map(i=>ask(unit(i))).includes(0))
+    if (ask(unit(-1))!==0) return finish('origin',false)
+
+    // Now a line is free, and m is the price at the marker point.
+    // Omit the expensive side only in the retained high batch.
+    function hit(batch,skip) {
+      const values=(skip<0 ? batch.rest : keep[skip]).map(ask)
+      batch.blocks.forEach(({anchor,side,signal},i)=>{
+        if (i!==skip) values.push(ask(anchor),ask(rays[i]<=q+2 ? signal : side))
+      })
+      assert.equal(values.length,(skip<0 ? A : R+1)-k)
+      assert.ok(values.length<=A-k)
+      return values.some(y=>y<=batch.n)
+    }
+    if (m>b) return finish('low',hit(low,-1))
+    if (first<0 || rays[first]<=c) return finish('direct',true)
+    return finish('filter',hit(high,first))
+  }
+
   // Independent direct evaluation of the public level on concrete rows.
   // Scan every support with every positive coordinate in turn raised to
   // heights 2..c+1. Also try one tall peak above u(1,...,1)+c for escape.
@@ -169,31 +203,95 @@ function split(h,k) {
     assert.equal(hits===full && escape,truth.answer)
     ++stats.grid
   }
-  return {h,k,U,d,b,c,markers,outside,A,low,high,pulse,point,unit,decide,oracle,checkGrid}
+  return {h,k,U,d,b,c,markers,outside,A,low,high,pulse,point,unit,decide,bounded,oracle,checkGrid}
 }
 
 // Scoped input levels as evaluation functions. Constants abbreviate
 // repeated successor of zero. An increment shares the previous result
 // of max(f,imax(succ(f),g)) in the support-price construction.
-const num=n=>()=>n, param=i=>x=>x[i], succ=f=>x=>f(x)+1
-const max=(f,g)=>x=>Math.max(f(x),g(x)), imax=(f,g)=>x=>im(f(x),g(x))
+// Track successor depth in the generator. The bounded observer gets
+// a numeric promise and an ordinary evaluation callback.
+const depths=new WeakMap()
+function track(depth,f) {
+  depths.set(f,depth)
+  return f
+}
+const depth=f=>depths.get(f)
+const num=n=>track(n,()=>n), param=i=>track(0,x=>x[i])
+const shift=(f,n)=>track(depth(f)+n,x=>f(x)+n), succ=f=>shift(f,1)
+const max=(f,g)=>track(Math.max(depth(f),depth(g)),x=>Math.max(f(x),g(x)))
+const imax=(f,g)=>track(Math.max(depth(f),depth(g)),x=>im(f(x),g(x)))
 const join=terms=>terms.reduce(max,num(0)), gate=(ms,z)=>ms.reduce(imax,z)
 function cost(xs) {
   const peak=join(xs)
-  const increment=(f,g)=>x=>{
+  const increment=(f,g)=>track(Math.max(depth(f)+1,depth(g)),x=>{
     const n=f(x)
     return Math.max(n,im(n+1,g(x)))
-  }
+  })
   return imax(succ(xs.reduce(increment,peak)),peak)
 }
 const stats={splits:0,grid:0,syntax:0,random:0,controls:0,total:0,escapeOnly:0,
   numericOnly:0,heavy:0,signal:0,top:0,cheap:0,filter:0,filteredYes:0,
   heavyFull:0,topFull:0,filterFull:0,wrongOffsets:0}
 
+const known={cases:0,zeroDepth:0,shallow:0,boundary:0,axes:0,origin:0,direct:0,low:0,filter:0,
+  lowFull:0,filterFull:0,underTop:0,underSide:0}
+function checkBound(m,u,truth) {
+  const D=depth(u)
+  assert.ok(Number.isSafeInteger(D) && D>=0)
+  const exact=m.bounded(x=>u(x),D)
+  const loose=m.bounded(x=>u(x),D+1009)
+  assert.equal(exact.answer,truth.answer)
+  assert.deepEqual(loose,exact)
+  ++known.cases
+  if (!D) ++known.zeroDepth
+  if (D<=m.U) {
+    // At depth <= U, the marker point and the all-twos row
+    // witness the two cuts regardless of escape or origin.
+    assert.ok(u(m.point)<=m.b && u(range(m.U).fill(2))<=m.c)
+    assert.ok(truth.lower && truth.upper)
+    ++known.shallow
+  }
+  ++known[exact.path]
+  if (exact.used===m.A+2) {
+    assert.ok(['low','filter'].includes(exact.path))
+    ++known[exact.path+'Full']
+  }
+}
+
+// A one-step underestimate can hide the sole free line. Its base
+// attains D+1, so q=D+1 loses the strict comparison on that line.
+// Every nonsignal axis is positive in both controls.
+function boundControls(m) {
+  const {d,markers,outside}=m
+  const D=100003, M=markers.map(param), O=outside.map(param)
+  const t=param(d), axes=join(range(d).map(param))
+  // At depth b=U+1 the lower hit can already fail. Replace the
+  // reference's constant c by the first marker shifted by b.
+  const floor=gate(M,shift(M[0],m.b))
+  const blocker=join([cost(M),imax(cost(range(m.U).map(param)),join(O)),floor])
+  assert.equal(depth(blocker),m.b)
+  const ref=m.oracle(blocker)
+  assert.ok(ref.zero && ref.escape && !ref.lower && ref.upper)
+  assert.deepEqual(m.bounded(x=>blocker(x),m.b),{path:'low',used:m.A+2,answer:false})
+  ++known.boundary
+  const top=join([axes,imax(t,join(O)),gate(M,shift(M[0],D))])
+  const side=join([axes,imax(t,join(O.slice(1))),gate(M,t),imax(shift(O[0],D),O[0])])
+  for (const [u,path,counter] of [[top,'low','underTop'],[side,'filter','underSide']]) {
+    assert.equal(depth(u),D)
+    assert.ok(m.oracle(u).answer && m.decide(u).answer)
+    const ok=m.bounded(x=>u(x),D), short=m.bounded(x=>u(x),D-1)
+    assert.ok(ok.answer && ok.path===path)
+    assert.ok(!short.answer && short.path==='axes')
+    ++known[counter]
+  }
+}
+
 function verify(m,u,kind='controls') {
   ++stats[kind]
   const truth=m.oracle(u), result=m.decide(u)
   m.checkGrid(u,truth)
+  checkBound(m,u,truth)
   assert.equal(result.answer,truth.answer)
   const {answer,path,used}=result
   ++stats[path]
@@ -286,7 +384,6 @@ function controls(m) {
   // side and make the last side essential in the retained batch.
   if (h!==1 || k>2) return
   const j=d-1, y=param(j)
-  const shift=(f,n)=>x=>f(x)+n
   const guard=k===1 ? gate(M,num(c+1))
     : join([L,wire,imax(num(c+1),param(h)),imax(gate(M,num(c+1)),y)])
   for (const e of [2,3]) {
@@ -327,6 +424,7 @@ for (let U=3;U<=7;U++) for (let h=1;h<U-1;h++) {
   const m=split(h,U-1-h)
   ++stats.splits
   controls(m)
+  boundControls(m)
   if (U<=4) for (const u of trees(U,10-U)) verify(m,u,'syntax')
   const {d,c,outside,markers}=m
   const t=param(d), M=markers.map(param)
@@ -344,6 +442,7 @@ for (let U=3;U<=7;U++) for (let h=1;h<U-1;h++) {
   }
 }
 console.log(stats)
+console.log({known})
 
 // Check just the integer identities and budgets at larger widths.
 // No large batches or truth tables are constructed here.
@@ -381,5 +480,13 @@ if (process.argv.includes('--check')) {
     total:22403,escapeOnly:19487,numericOnly:1046,
     heavy:3628,signal:25525,top:1685,cheap:12211,filter:690,filteredYes:655,
     heavyFull:3628,topFull:1135,filterFull:242,wrongOffsets:4
+  })
+}
+
+if (process.argv.includes('--check')) {
+  assert.deepEqual(known,{
+    cases:43739,zeroDepth:13964,shallow:37455,boundary:15,
+    axes:16668,origin:10907,direct:13567,
+    low:1907,filter:690,lowFull:1907,filterFull:242,underTop:15,underSide:15
   })
 }
