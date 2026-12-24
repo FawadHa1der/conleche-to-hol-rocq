@@ -1,5 +1,12 @@
 # When does the fuel answer stop helping?
 
+**Update.** [Exact admission costs](GROUP.md) resolves the shorter
+adaptive games through p = 23, including the exceptional six-bit
+case. It proves a separate fixed-batch lower bound for p ≥ 24.
+
+---
+
+
 **Exactly 28 common turns suffice to make exhaustive search optimal
 at every word length.** With 27 common turns two bits can be recovered
 in two queries. With 28 they require three. This change comes from the

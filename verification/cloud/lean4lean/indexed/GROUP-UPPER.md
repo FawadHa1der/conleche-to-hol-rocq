@@ -73,8 +73,9 @@ Take k = 0, r = 5 and p = 23. The trial 111111 at fuel 11 times out
 on **011111**. The hidden suffix has right depth six and the wrong
 first turn costs nine. The test therefore gives a false positive.
 [GroupProbe.five](GroupProbe.v) proves this for every p ≤ 23.
-The counterexample concerns this particular prefix test. A different
-strategy might succeed with the same budget.
+[The six-bit lower bound](GroupSixLower.v) rules out any six-call
+strategy. [The longer-word strategy](GROUP.md) uses these extra
+timeouts to achieve the optimum at p = 23.
 
 ## Reproduction
 
