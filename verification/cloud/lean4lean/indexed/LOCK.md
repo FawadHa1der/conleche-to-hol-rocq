@@ -35,15 +35,17 @@ P counts the higher-cut winners, excluding the signal pulse.
 | Decision on an arbitrary scoped u | Lower | Upper |
 |---|---:|---:|
 | Numerical collapse | P+2 | P+2 |
-| Total collapse, U ≥ 3 | A+2 | A+k+3 |
+| Total collapse, U ≥ 3 | A+3 | A+k+3 |
 | Total collapse, U = 2 | 2 | 2 |
 
-[FilterTotal.bounds](FilterTotal.v) uses the previous
-[GuardRaised.hidden](GuardRaised.v) lower bound. Its new upper bound
-leaves k+1 queries open. [PeakStaticCost](PeakStaticCost.v) handles
-the smallest width. At h=9 and k=7 we obtain **1,107,980 through
-1,107,988** for total collapse, compared with the previous upper
-bound of 1,111,317. Numerical collapse costs exactly 1,111,298.
+[LastTotal.bounds](LastTotal.v) improves the earlier
+[GuardRaised.hidden](GuardRaised.v) lower bound by one query.
+[FilterTotal.upper](FilterTotal.v) leaves a gap of k. When k=0 the
+cost is now exact at every positive marker count. For h ≥ 2 this
+is h(2^(h−1)−1)+3 by [LastTotal.exact](LastTotal.v).
+[PeakStaticCost](PeakStaticCost.v) handles the smallest width.
+At h=9 and k=7 we obtain **1,107,981 through 1,107,988** for total
+collapse, compared with the previous upper bound of 1,111,317. Numerical collapse costs exactly 1,111,298.
 Thus even the new upper bound saves 3,310 queries against the
 numerical optimum. The two-hidden-level problem has a different
 oracle and different bounds.
@@ -112,6 +114,46 @@ either outcome of the outside search. Including p, the signal axis
 and the shared ceiling gives the same A+k+3 bound. With k=0 the
 marker point itself supplies the line base and no outside search
 is needed.
+
+## A third necessary probe beyond the ordinary winners
+
+For U ≥ 3 the A ordinary price edits form a nonempty finite family.
+Start with the reference r of [the marker construction](PEAK.md).
+It has zero origin but no hit at b. Raise the price on the full
+marker block to an unknown C ≥ c by taking the maximum with G(C).
+Apply the same modification to every ordinary edit.
+
+The raised reference still misses b. Each edited input keeps a hit
+at b because the relevant support has a missing marker. That hit
+lifts to c. The top line has constant value C, so the edited input
+escapes too. On the other hand, shifting the input up to at least
+one destroys its zero at the origin. Adding G(t) to the maximum
+closes the last possible escape. [LastPrice](LastPrice.v) and
+[LastSignal](LastSignal.v) prove these facts for all allowed edits.
+The one-unit bound on each edit ensures outside lines still pay
+their signal, and every ordinary axis costs something.
+
+Choose C large enough to bound every signal on every **unraised**
+edit transcript, a finite set even with arbitrary natural answers.
+Before the first full-marker question the price has no effect.
+[LastReserve.opening](LastReserve.v) transfers that first question
+to the unraised transcript. Each positive path thus needs three
+distinct observations outside the ordinary detection regions.
+
+* A zero of the reference, to distinguish the shift.
+* A full-marker row with signal at most C, at the first activation.
+* A full-marker row with signal above C, to distinguish G(t).
+
+Why can these requirements be added to A on a single path?
+[LastPath.last](LastPath.v) selects the positive edit whose first
+disagreement with the raised reference occurs latest. Its query
+prefix **includes** the disagreement row. Every other edit has
+already been distinguished from the reference somewhere on that
+prefix. The positive path therefore contains all A disjoint
+observations as well as its own three additional ones.
+[LastTotal.count_rows](LastTotal.v) filters the transcript into
+ordinary and reserved queries before counting. This avoids requiring
+the positive and reference paths to coincide after the fork.
 
 ## Exact cost of escape under the zero-origin promise
 
@@ -190,3 +232,23 @@ had escape without total collapse and 3,766 had numerical collapse
 without total collapse. The budget checks use integer arithmetic
 through width 513. These tests helped select the algorithm.
 The general claims above use the linked proofs and [kernel evidence](REPLAY.md).
+
+[The late-disagreement experiment](lastprice.mjs) runs with
+`node indexed/lastprice.mjs --check`. It exercises 1,299 distinct
+ordinary edits in 14 splits at three prices each. All 3,897
+positive paths in the test family distinguished both their shift
+and their signal charge. The latest path saw every ordinary edit.
+
+A negative control tests replacing the low signal winner by a high
+line question. Set h=k=1 and write the valuation as (m,y,t).
+Compare these two scoped levels at F=0 and F=5.
+
+    u_F = max(imax(7,m), imax(max(y+3,t+2,imax(F,t)),y))
+
+Both have origin zero and escape on the top line. The numerical
+inputs agree on the marker point, outside axis, all-ones ceiling,
+the other low winners (0,3,0) and (0,2,1), and outside-line
+samples (0,1,t) for t from 3 to 512. At (0,1,2) the answers are
+4 and 5. Only the former gives the missing low hit. Raising that
+probe loses the distinction. This control rules out that specific
+substitution and gives no lower bound for other algorithms.

@@ -58,7 +58,7 @@ A and C have the shape B → B and f reaches the following threshold.
 
 Here `bill` is the [bottom comparison cost](BottomCompare.v).
 The threshold is independent of d. It measures the checker's fuel
-argument, not elapsed work. With a certificate,
+argument. Runtime can still grow with the amount of work. With a certificate,
 [CallChainPublic.public](CallChainPublic.v) replaces the shape
 condition by the corresponding declarative equality in each order.
 [CallChain](CallChain.v) gives the full result including insufficient
@@ -98,8 +98,8 @@ the root and calls at fuel zero. It is exactly
 At f=R and f=R+1 the count is the same but only the latter succeeds.
 The direct depth-32 computation was interrupted because expansion
 was slow. At that depth the formula gives 8,589,934,591 calls in
-this model. This is a proved count for a specified evaluator,
-not a benchmark of an optimized runtime. The module proves a
+this model. A runtime benchmark would also need to account for
+implementation optimizations. The module proves a
 single-spine shortcut with fallback preserves `level_equiv` for all
 levels and fuel, then uses it to check the large boundary. No
 production checker code changed.

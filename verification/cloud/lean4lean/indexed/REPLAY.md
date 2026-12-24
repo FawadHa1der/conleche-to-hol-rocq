@@ -5,6 +5,28 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Current review including the last-disagreement proof
+
+Run the two `lock_pair.py` commands in the next section. The latest
+version also checks the `last` pair over the primary and reproduction
+marker parents. It recompiles the 41 modules in `prune`, then
+LastPath, LastPrice, LastSignal, LastReserve and LastTotal. See
+[the lower bound](LOCK.md) and the separate finite controls with
+`node indexed/lastprice.mjs --check`. Use `--series last` and a
+verified marker object tree for the corresponding fresh build.
+
+The latest union contains **138 archives**, **992 project objects**,
+**800 indexed modules** and **7,019 named queries**. The review with
+controls tests 35 altered records in memory. The two additional
+recursive replays each cover 362 project libraries, 526 total
+libraries and 2,371 queries. The 25 new queries closed under the
+global context. The kernel summaries have the same three equality
+inductives and no axioms or unsafe features reported, as for the
+earlier marker runs. Together the five pairs add 37 modules and
+183 named assumption checks since `7c4adbe4e`.
+
+The following four-pair counts describe checkpoint `9618e80d4`.
+
 ## Named equality, exact escape and total-collapse bounds
 
 From `verification/cloud/lean4lean`, review the current archives with

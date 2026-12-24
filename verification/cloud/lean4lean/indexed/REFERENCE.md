@@ -1,5 +1,9 @@
 # Named calls, admission and the separate WHNF limit
 
+**Later result.** [Equality on named arrow programs](CALLS.md)
+extends the inference results below to public equality and
+separates the role of typing from the WHNF round limit.
+
 A definition can pass the public checker and have a certified
 declarative history even though asking the same checker for its
 body's weak-head normal form (WHNF) times out at **every** depth

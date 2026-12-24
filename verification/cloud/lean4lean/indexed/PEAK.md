@@ -1,5 +1,11 @@
 # Two cuts decide the numerical spectrum
 
+**Later result.** [Exact escape and tighter bounds](LOCK.md)
+settle the adaptive escape problem for a zero origin and
+establish the total-collapse interval A+3 through A+k+3 above
+width two. This supersedes the total upper bound and the escape
+gap recorded below. The numerical optimum remains P+2.
+
 In the [marker family](MARKER.md), one extra numerical rank
 settles **all** numerical ranks. Total collapse still depends on
 escape. In particular, even knowing that every numerical rank holds

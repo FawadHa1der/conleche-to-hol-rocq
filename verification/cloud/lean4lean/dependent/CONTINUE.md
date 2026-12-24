@@ -9,7 +9,8 @@ typing. [The new selector proofs](../indexed/LOCK.md) settle the
 zero-origin escape cost in every dimension. For a public marker
 output total collapse is strictly cheaper to decide adaptively
 than numerical collapse. The unrestricted total optimum above
-width two remains open within k+1 queries. Keep
+width two is settled for k=0. For positive k the bounds leave a gap
+of k queries. Keep
 `full_port_complete=false` and `proof_acceptance=false`.
 The following notes record earlier checkpoints.
 

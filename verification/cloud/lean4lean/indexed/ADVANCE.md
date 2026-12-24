@@ -1,4 +1,4 @@
-# Continue from named calls and the exact numerical spectrum
+# Continue from named equality and the total-collapse bounds
 
 Use only `research/dependent-observers`. Check current GitHub history
 before building, preserve newer work and the historical audit logs.
@@ -36,13 +36,15 @@ LeanPort checkout at `5aaf5789ca978a823f2bca76d8882281b61cdf79`.
 * [EscapeExact](EscapeExact.v) gives exact adaptive escape costs
   for all marker and outside counts under the zero-origin promise.
   [FilterTotal](FilterTotal.v) lowers the unrestricted upper bound
-  for a single hidden level to A+k+3, leaving a gap of k+1.
+  for a single hidden level to A+k+3. [LastTotal](LastTotal.v)
+  raises the lower bound to A+3 at width at least three, settling
+  every split with k=0 and leaving a gap of k otherwise.
   [FilterStrict](FilterStrict.v) proves that total collapse is
   strictly cheaper to decide than numerical collapse for every
   h ≥ 1. The minimum saving proved is 2^k. At h=9 and k=7 the
   bounds imply a saving of at least 3,310.
-* The latest [reviewer](lock_pair.py) adds eight archives containing
-  32 new modules and 158 new closed queries. Keep the earlier
+* The latest [reviewer](lock_pair.py) adds ten archives containing
+  37 new modules and 183 new closed queries. Keep the earlier
   audits immutable and keep both project flags false.
 
 ### Next proofs
@@ -59,14 +61,16 @@ LeanPort checkout at `5aaf5789ca978a823f2bca76d8882281b61cdf79`.
    that error from reduction. Require the history certificate
    for the declarative iff. Then connect the result to admission
    and the explicit arrow-program computation trace.
-2. For total collapse start with h=2, k=0. The bounds are four
-   and five. Test whether four adaptive queries suffice with
-   unrestricted numeral prices. An attempted extra lower-bound
-   charge for the top line has to address a high full-marker
-   query that also detects deletion of the lower-cut floor.
-   Use [EscapeLock](EscapeLock.v) for prefix-consistent prices
-   and [EscapePack](EscapePack.v) for row replacement. A finite
-   height cap would change the question.
+2. For total collapse start with h=k=1. The bounds are six
+   and seven. [LastPath.last](LastPath.v) puts all ordinary
+   distinctions on a positive execution and [LastReserve](LastReserve.v)
+   forces two additional full-marker questions there. To close
+   the remaining gap, investigate whether a delayed outside price
+   can also require an outside-line question on that path. A
+   price above b may conceal the very edits needed for counting.
+   The [two floors](lastprice.mjs) show why simply moving the
+   low signal winner to a greater height can give a wrong result.
+   The h=2, k=0 decision now costs exactly five.
 3. For k positive the proof of [FilterTotal.outside](FilterTotal.v)
    tries the outside routes before the marker axes. Once one is
    free, a missing marker axis would itself witness the higher
