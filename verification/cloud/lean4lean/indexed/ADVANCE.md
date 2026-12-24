@@ -9,6 +9,93 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Checkpoint following `88578e613`
+
+Start with [stored programs and the limits of sharing](SEEDS.md),
+[simultaneous optimality](SIMULTANEOUS.md) and the [current replay
+guide](REPLAY.md). Prior work lists below are historical. The checkout
+started clean and matched GitHub at
+`88578e613356b5fba3ef1a56a0ab6552acf3420c`. The original research
+checkpoint `2b232bc3b` is an ancestor. LeanPort remained clean at
+`5aaf5789ca978a823f2bca76d8882281b61cdf79`. Use only the research
+branch, preserve historical evidence, leave Pages aside and keep
+`full_port_complete=false` and `proof_acceptance=false`.
+
+Both verification passes in [REPLAY.md](REPLAY.md) succeeded, including
+26 negative controls. Four paired replays add 40 modules and 251
+closed queries. The cumulative review covers 162 archives. Separate
+paired runs cover 179 generated examples and four fixed-fuel tests
+of the nine-declaration candidate. About 6 MiB of persistent space
+remained after the archives were committed.
+
+### Results to build on
+
+* [SeedPublic.admission](SeedPublic.v) covers finite, prefix-linked
+  batches with stored spines, bare names and operator aliases.
+  The final history certifies every body again at the original fuel.
+  Eventual typed WHNF requires room and avoidance of the native hook.
+  Residual public checking and conversion both have exact prices.
+* [SeedSwitch.switch](SeedSwitch.v) gives an admitted 316-declaration
+  table that switches between no normal observations and exact eager
+  reflection of weak-head halting after 317 shared calls. Ordinary
+  public checking holds for the identity test. Arbitrary typing of
+  all lambda programs remains conditional.
+* [SeedSharp](SeedSharp.v) and [SeedAttain](SeedAttain.v) give exact
+  maxima for every positive table size and every
+  nonnegative call count. The minimum sizes for separating the two policies
+  are 632 raw and 633 typed **within the alias grammar**.
+* [Doubling.separation](doubling/Doubling.v) goes outside it. Each
+  successor function applies its predecessor twice. With 17
+  declarations this takes 131,072 rounds. Both public checks
+  succeed at fuel 2. Eager succeeds exactly from 3 and normal never
+  succeeds. No declarative history extension for these bodies yet.
+* [JointBoth.rectangle](JointBoth.v) attains both minimum adaptive
+  count and minimum height for every split and every depth,
+  even with a structural cap on impossible replies. The fixed-list
+  result in [JointFlatList](JointFlatList.v) covers D ≤ U.
+
+### Next work
+
+1. Prove the declarative history bridge for composition. Start with a
+   unary global call whose argument is a bound variable in a one-slot
+   telescope. Use [SeedCheck](SeedCheck.v) on the **body** with
+   that context. Extend the local lambda inference and substitution
+   proofs to this body, then transport through `certificate_iff`.
+   First cover one step, then prove admission and certification at
+   every chain length. Keep scope, freshness and partial WHNF
+   coverage distinct.
+2. Generalize composition to a list of unary operator references
+   under each lambda, allowing any backward edges. Test the recurrence
+   `work(i) = 1 + sum(work(j) for j in body(i))` on pure forwarding
+   chains. Prove a sharp size bound charging all stored calls under
+   binders. The old [sites](SeedMeter.v) stops at a lambda.
+   [Fanout.v](doubling/Fanout.v) checks a nine-declaration example
+   at fixed fuel. [The optimizer](doubling/fanout.mjs) predicts
+   the first crossing at size 41 for the predecessor-power model.
+   Prove the recurrence first, then optimize it. The predicted
+   maximum at size 40 is below the normal round cap.
+   Native names, erased arguments or opaque heads may stop execution
+   early. Test those with [seedcalls.mjs](seedcalls.mjs) before
+   generalizing the exact price. A parser that recovers the
+   finite expansion from a real prefix would remove a manual
+   invariant in [SeedBatch](SeedBatch.v).
+3. For deep fixed lists, determine which ordinary winner demands
+   can share a query with a signal or origin test. Compare the
+   new capped adaptive tree with the separating address regions in
+   [HeightPair](HeightPair.v) before summing lower bounds.
+   This one-hidden-level question remains separate from admission
+   of bad selector declarations and the paused 195-target port audit.
+
+### Space and history
+
+Startup showed 17 GiB guest RAM, 16 GiB cgroup memory, no swap,
+five visible CPUs and four CPU equivalents. Only about 16 MiB was
+free on the overlay. Temporary builds used `/dev/shm` after checking
+the pinned parent trees. Less than 10 MiB remained on persistent
+storage before the last evidence copy. Recheck capacity, choose
+fresh paths and retain the historical records. RAM-backed files
+can disappear. Never assume the cache is still present.
+
 ## Checkpoint following `dd6abb6b5`
 
 Use [linked computation](LINKED.md), [the complete depth and rank

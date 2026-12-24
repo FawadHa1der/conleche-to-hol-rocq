@@ -1,5 +1,25 @@
 # Continuing the injectivity work
 
+**Checkpoint after `88578e613`.** See the
+[current continuation](../indexed/ADVANCE.md), [stored programs](../indexed/SEEDS.md),
+[simultaneous optimum](../indexed/SIMULTANEOUS.md) and
+[replay instructions](../indexed/REPLAY.md).
+
+Named seeds and stored spines now have exact cost, checking,
+conversion, admission and typed residual theorems under the finite
+link invariant. In that fragment, typing changes the least size
+for a policy separation from 632 to 633. Beyond it,
+[Doubling](../indexed/doubling/Doubling.v) proves an exponential
+round count. Seventeen declarations pass public admission and
+produce a checked separator. Next establish its certified
+declarative history and generalize to lists of calls under binders.
+For total collapse both adaptive optima hold at once. The deep
+fixed-list price remains open. Neither direction establishes
+admission of universal selector collapse. Keep both
+`full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint after `dd6abb6b5`.** Begin with the
 [current continuation](../indexed/ADVANCE.md) and [replay guide](../indexed/REPLAY.md).
 [Linked computation](../indexed/LINKED.md) now covers both policies,

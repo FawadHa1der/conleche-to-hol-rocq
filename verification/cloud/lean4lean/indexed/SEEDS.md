@@ -227,6 +227,30 @@ two calls, so it lies outside the finite alias grammar. The proof
 uses public executable checks. A declarative certified-history
 construction for these open lambda bodies remains to be done.
 
+## A smaller finite test with varying call counts
+
+The [fanout experiment](doubling/fanout.mjs) lets each new body
+apply its immediate predecessor a positive number d of times.
+The first entry is the identity. The input invokes the last name
+several times. Charge one per declaration and one per call site,
+**including sites inside the stored lambdas**. The choice
+`[0,2,3,3,4,4,4,4,4]` uses nine declarations and 28 stored calls.
+Four final calls give size 41.
+
+A dynamic program and an enumeration of 102,334,155 candidate chains
+agree on a maximum predicted 96,596 continuations at size 40 and
+128,340 at size 41. An explicit call stack reproduces the latter
+count. This is evidence for a new recurrence, restricted to chains
+of powers of the predecessor. No optimality theorem for this grammar
+is claimed.
+
+[Fanout.v](doubling/Fanout.v) directly tests this particular chain
+against LeanPort. Public batch admission and the input type check
+succeed at fuel 2. At fuel 3 normal WHNF declines for lack of fuel
+and eager WHNF returns the identity. Those four finite conclusions
+are independent of the numerical optimizer. They do not prove the
+predicted number of rounds or quantify over fuel.
+
 ## Finite controls
 
 [seedcalls.mjs](seedcalls.mjs) compares a raw unary evaluator using

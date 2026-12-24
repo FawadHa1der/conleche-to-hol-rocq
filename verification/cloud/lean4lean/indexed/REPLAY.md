@@ -5,6 +5,132 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Linked programs, composition and simultaneous optima
+
+Run from `verification/cloud/lean4lean`. Both commands validate the
+evidence without running Rocq. The second also checks the LeanPort
+source bytes and exercises rejection controls.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/capacity_pair.py
+python3 -B indexed/capacity_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+Both reviews passed. With the LeanPort source supplied, 14 negative
+controls were rejected without outer digest pins and another 12 after
+the digest checks. The controls changed in-memory data only.
+
+[capacity_pair.py](capacity_pair.py) calls [seed_pair.py](seed_pair.py),
+which first calls the historical [policy_pair.py](policy_pair.py).
+[Layers](layers.py) checks the pinned parent inventory and stages
+verified objects without recompiling the parent. Every extension
+compiles into a fresh directory. The final recursive check includes
+all source targets, including inherited objects. The capacity run
+recompiles the 21 seedrun modules against the same linked parent.
+Their source, object and compiler digests must agree on each side.
+
+| Pair | Parent | Project objects | Libraries | Named queries | Added modules | Added queries |
+|---|---|---:|---:|---:|---:|---:|
+| [both](SIMULTANEOUS.md) | signal | 429 | 593 | 2,758 | 6 | 47 |
+| [seedrun](SeedPublic.v) | linked | 595 | 762 | 3,954 | 21 | 119 |
+| [capacity](SeedAttain.v) | linked | 607 | 774 | 4,023 | 12 | 69 |
+| [doubling](doubling/Doubling.v) | LeanPort only | 10 | 174 | 16 | 1 | 16 |
+
+Each row describes **one side of a pair**. Added columns count each
+new claim once in this order. [Doubling](doubling.py) isolates a
+single new proof over the pinned LeanPort objects, importing no
+earlier research module. Its recursive kernel check reaches nine
+LeanPort libraries and the new file. The record includes the
+checked object hashes, exact commands, compressed transcripts and
+all named queries.
+
+In total, 40 new modules and 251 named queries bring the reviewed
+union to **162 archives, 1,123 project objects, 931 indexed modules
+and 7,734 named queries**. The inventory includes six early pairs
+checked on the way to `observe`. Supplementary examples and
+historic helper probes stay outside the union. Both local
+installations report all the new queries closed under the global
+context, matching object hashes and no axioms, type-in-type, unsafe
+(co)fixpoints or assumed positivity. Indices-not-mattering reports
+contain `eq_true`, `eq_dep` and `eq`, plus `Joint.WrappedRunPattern.pat`
+in the two linked extensions. Both status flags remain false.
+
+### Rebuilding
+
+Supply paths to verified parents and **fresh, absent** destinations.
+Source the first cached environment with `. /tmp/sid/env` and repeat
+in a fresh shell with `. /tmp/toolchain-v1/env` and the reproduction
+parents. Check that these toolchains, paths and RAM storage are still
+available. The original builds used the following naming convention,
+with `-reproduction` inserted before `-v1` for the second side.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+export LINKED=/dev/shm/lean4lean-linked-v1
+export SIGNAL=/dev/shm/lean4lean-signal-v1
+# Set WORK to a writable directory with enough space.
+python3 -B indexed/seed_pair.py --lean-root "$LEAN_ROOT" \
+  --series both --build "$SIGNAL" "$WORK/both-new"
+python3 -B indexed/seed_pair.py --lean-root "$LEAN_ROOT" \
+  --series seedrun --build "$LINKED" "$WORK/seedrun-new"
+python3 -B indexed/capacity_pair.py --lean-root "$LEAN_ROOT" \
+  --build "$LINKED" "$WORK/capacity-new"
+python3 -B indexed/doubling.py "$LINKED" "$WORK/doubling-new"
+```
+
+The direct doubling and generated-example scripts require an
+original pinned linked tree. A fresh path can change kernel hashes
+and times. Compare the doubling object and summary with the committed
+records. Recheck actual files each time. The two cached installations
+are reproductions on one host, using the same kernel implementation.
+
+The initial clean build under the unused name `seeds` stopped before
+kernel checking on both sides. The module list put `SeedRetain`
+before its import `SeedEqual`. The local development tree already
+contained that object. Correcting the build order and starting in new
+directories fixed the failure. The failed trees and logs were left
+in RAM storage and are excluded from the archive count.
+
+### Finite experiments
+
+```sh
+node indexed/seedcalls.mjs --check
+node indexed/doubling/rounds.mjs
+python3 -B indexed/seed_examples.py "$LINKED" "$WORK/seed-examples-new"
+```
+
+The last command reruns the generator, checks its output digest and
+compiles the examples and fresh assumption queries. It runs recursive
+`rocq check -o` over the generated module. Both runs closed all 179
+examples and reached 174 libraries with matching objects. See the
+[two recorded summaries](seed_examples.txt). The JavaScript
+comparisons and prediction-only controls are described in
+[SEEDS.md](SEEDS.md). They are distinct from Rocq proofs.
+
+The supplementary variable composition example uses the same
+LeanPort-only dependencies. For each installation and corresponding
+pinned linked parent, run from the same directory as above.
+
+```sh
+node indexed/doubling/fanout.mjs
+mkdir "$WORK/fanout"
+cp indexed/doubling/Fanout.v "$WORK/fanout/"
+(
+  cd "$WORK/fanout"
+  rocq compile -q -noglob -Q "$LINKED/LeanPort" LeanPort Fanout.v
+  rocq check -o -Q "$LINKED/LeanPort" LeanPort Fanout
+  sha256sum Fanout.v Fanout.vo
+)
+```
+
+[Fanout.v](doubling/Fanout.v) checks only admission and typing at
+fuel 2 and the two WHNF outcomes at fuel 3. The 128,340 predicted
+continuations and the numerical search in [fanout.mjs](doubling/fanout.mjs)
+are separate experimental results. The four finite checks are
+outside the main archive count. Compare their
+[recorded summaries](doubling/fanout.txt).
+
 ## Linked computation, collapse and height
 
 Run from `verification/cloud/lean4lean`. The four extensions below
