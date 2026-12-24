@@ -91,9 +91,10 @@ Only the particular two-definition family has the exact threshold
 proved here. The general procedure can miss genuine successes. A
 next target is the alias family in [BinderFuel](THRESHOLD.md).
 At a nontrivial alias, cheap reduction leaves a constant and the first
-alpha check can fail. A separate local Rocq trial proved the conjunction
-below by reflexivity. It lies outside the archived modules and the
-38 named probes. Here env is `BodyConvertedChecks.env` and the input
+alpha check can fail. [PositiveTrial](tests/PositiveTrial.v) proves the conjunction
+below by reflexivity. Its separate recursive check covered 411
+libraries and reported no axioms. It has no pinned manifest and is
+excluded from the 38 named probes. Here env is `BodyConvertedChecks.env` and the input
 is `BinderFuel.example ViaP 2 3 true`.
 
     meet 1 env [alpha] (inferred 2 true) (header ViaP 2 3 true) = true
