@@ -5,7 +5,118 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
-## Review the archived evidence
+## Latest paired replays
+
+Run the following from `verification/cloud/lean4lean`.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/observe_pair.py --lean-root "$LEAN_ROOT"
+python3 -B next/series.py --lean-root "$LEAN_ROOT"
+python3 -B dependent/review_all.py --git --lean-root "$LEAN_ROOT"
+```
+
+[observe_pair.py](observe_pair.py) pins the latest six records, imports
+the earlier pins and checks 24 indexed archives in all. Seven cumulative
+pairs extend the same two arity parents. Five other pairs overlap them.
+Each review checks parent manifests, sources, commands, logged kernel
+summaries and named assumption responses. Matching builds must have
+identical project object digests and compiler outputs. Common files must
+also match between the focused and cumulative builds on each parent.
+Timings, parent records and path-dependent kernel logs are separate.
+Review alone does not run Rocq. Omit `--lean-root` and `--git` for offline
+review. The earlier instructions below still apply to their original
+records.
+
+| Pair | Project libraries | With dependencies | Named queries |
+|---|---:|---:|---:|
+| [Conversion and machine](../../evidence/lean4lean-convert-v1/check.log) and [second build](../../evidence/lean4lean-convert-reproduction-v1/check.log) | 365 | 532 | 2,907 |
+| [Exposure](../../evidence/lean4lean-expose-v1/check.log) and [second build](../../evidence/lean4lean-expose-reproduction-v1/check.log) | 267 | 434 | 1,793 |
+| [Escape cap](../../evidence/lean4lean-cap-v1/check.log) and [second build](../../evidence/lean4lean-cap-reproduction-v1/check.log) | 196 | 360 | 1,199 |
+| [Observation and admission](../../evidence/lean4lean-observe-v1/check.log) and [second build](../../evidence/lean4lean-observe-reproduction-v1/check.log) | 390 | 557 | 3,060 |
+| [One addition and open iota](../../evidence/lean4lean-probe-v1/check.log) and [second build](../../evidence/lean4lean-probe-reproduction-v1/check.log) | 279 | 446 | 1,906 |
+| [Decision and oracle lower bound](../../evidence/lean4lean-oracle-v1/check.log) and [second build](../../evidence/lean4lean-oracle-reproduction-v1/check.log) | 231 | 395 | 1,518 |
+
+The [conversion](CONVERT.md) pair extends the 141 rank modules to 173,
+including ZeroFuel, the guard and signal results, admission thresholds
+and the head machine. The focused exposure and escape-cap pairs added
+four and one distinct modules respectively. These three pairs were
+recovered from completed scratch builds and checked against their
+original parent trees. [convert_pair.py](convert_pair.py) verifies that
+intermediate checkpoint of 370 distinct objects and 2,933 named queries.
+
+The observation pair rebuilds all 178 modules above arity from that
+checkpoint plus 20 new modules covering [automatic admission](AUTO.md),
+[active computation](IOTARUN.md), [typed iota](TYPEDIOTA.md) and
+[sort observations](CUTVIEW.md). The probe pair builds 87 modules above
+arity including two new [one-addition proofs](PROBE.md) and four
+[open-index proofs](OPENIOTA.md). The oracle pair builds 39 modules
+above arity, repeats both one-addition proofs and adds the decision
+procedure and lower bound. Together these three pairs cover **398
+distinct project objects and 3,117 distinct named assumption queries**,
+including the 192 arity objects. This is a union of overlapping checks.
+There are 28 new modules with 184 named queries since the intermediate
+checkpoint.
+
+The six new builds used two local extractions of the same toolchain.
+Each started from a checked arity parent. After compiling each listed
+module in order, the driver ran `rocq check -o` on every project library
+in that build and validated its recursive log. All probes printed the
+closed-context answer. The summaries have the same safety categories
+described below. Both acceptance flags are false.
+
+To reproduce, first follow the [arity instructions](../next/REPLAY.md).
+Choose fresh destinations for each run. Repeat with the other parent
+and toolchain for paired evidence.
+
+```sh
+for tag in observe probe oracle; do
+  python3 -B indexed/observe_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag"
+done
+for tag in convert expose cap; do
+  python3 -B indexed/convert_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag"
+done
+```
+
+To extend all 206 modules in a single fresh build, use the following in
+Bash after reviewing the pins. Append the new module after `"${prior[@]}"`.
+The combined order is a proposed next build. The checked records above
+use separate orders.
+
+```bash
+mapfile -t prior < <(python3 - <<'PY'
+import json
+from pathlib import Path
+seen = set()
+for tag in ('observe', 'probe', 'oracle'):
+    path = Path(f'../evidence/lean4lean-{tag}-v1/result.json')
+    for module in json.loads(path.read_bytes())['modules']:
+        if module not in seen:
+            print(module)
+            seen.add(module)
+assert len(seen) == 206
+PY
+)
+test "${#prior[@]}" -eq 206 &&
+python3 -B indexed/check.py build "$WORK/arity" "$WORK/next" \
+  "${prior[@]}" Candidate --lean-root "$LEAN_ROOT"
+```
+
+Additional JavaScript checks complement the independent runs below.
+
+```sh
+node indexed/guards.mjs --check
+node indexed/signal.mjs --check
+node indexed/probes.mjs --check
+```
+
+The four finite checker trials also completed a separate recursive
+check in a scratch copy of the conversion tree. It has no pinned
+manifest and contributes no libraries or queries to the counts above.
+
+## Earlier rank and zero replays
 
 ```sh
 export LEAN_ROOT=/workspace/leanport
