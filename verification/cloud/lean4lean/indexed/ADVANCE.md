@@ -1,4 +1,4 @@
-# Continue from named equality and the total-collapse bounds
+# Continue from named programs and exact collapse costs
 
 Use only `research/dependent-observers`. Check current GitHub history
 before building, preserve newer work and the historical audit logs.
@@ -9,7 +9,93 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
-## Current checkpoint after `7c4adbe4e`
+## Current checkpoint after `444ec812c`
+
+Read [the exact cost](TRIPLES.md), [the value of a depth bound](DEPTH.md),
+[heterogeneous calls](SPINES.md), [arbitrary program traces](WORDTRACE.md)
+and [the paired checks](REPLAY.md). The earlier work lists below are
+historical. This run started with a clean checkout matching GitHub
+at `444ec812c003342b6058b8fe20faa70df047d42c`. It includes
+`2b232bc3b24f8ecf5eb8efdc1f2ae3b82aeebcc6`. The LeanPort dependency
+is still `5aaf5789ca978a823f2bca76d8882281b61cdf79`.
+
+### What changed
+
+* [SpineRun.replay](SpineRun.v) connects a linked batch of named calls
+  over local arrow programs to admission and certified histories.
+  [SpineEqual](SpineEqual.v) supplies the public and declarative
+  comparison. Two copies of a block suffice to stabilize the type
+  analysis. The [alpha test](SpineObserve.v) can still distinguish
+  equal summaries. Two [reachable tables](SpineTrapProfile.v)
+  show exactly which words have an error hidden from the restricted
+  raw observers. Keep signature and type information in the invariant.
+* [WordTrace](WordTrace.v) relates public normal reduction through
+  those named calls to open, arbitrarily labelled weak-head traces.
+  The round cap and erasure matter separately. [WordScott](WordScott.v)
+  proves the precise boundary at which all closed classifiers satisfy
+  a vacuous observational test. The raw computation theorem does
+  not imply the restricted history types every program.
+* [TripleTotal](TripleTotal.v) closes the single-input adaptive
+  total-collapse gap for the public marker output. The cost is A+3
+  at U ≥ 3 and two at U=2, with A = `MarkerSplit.charge h k`.
+  The numerical optimum divided by this optimum is at most 191/82,
+  attained only at (h,k)=(1,4). [DepthTotal](DepthTotal.v) proves
+  A+2 exactly with a known successor-depth ceiling D ≥ U+2. Exact
+  depth gives the same problem. [DepthSmall](DepthSmall.v) gives
+  U+1 as an upper bound for D ≤ U. At (9,7) the unrestricted total
+  and numerical optima are 1,107,981 and 1,111,298.
+* [The latest review](triple_pair.py) extends the earlier immutable
+  records with four pairs, 43 new modules and 217 new closed queries.
+  Keep the single hidden level distinct from the two-oracle
+  [OutputLower](OutputLower.v) problem.
+
+### Next work
+
+1. Generalize [WordFlow](WordFlow.v) from the two admitted tables
+   to linked declarations. Record the exact lookup, transparency
+   and native reduction conditions of each head in [SpineRun](SpineRun.v).
+   Start with an opaque declaration before an eraser. A blocked
+   unfold can return a stuck term while an opened one discards a
+   divergent argument. Compare normal and eager policies separately.
+   Preserve the empty-universe and assumption-slot requirements unless
+   proved unnecessary. Relate public success to a *typed* trace only
+   under the history and checking premises.
+2. Close D=U+1. In [triples.mjs](triples.mjs) inspect `boundControls`
+   and in [DepthFloor](DepthFloor.v) inspect `needed`. Use the first
+   marker shifted by U+1 and gated by all markers in place of the
+   old floor of depth U+2. Prove lower-hit failure, validity of each
+   edited level, the dropped-floor case and disjointness. The tests
+   give only finite evidence. In particular the new floor can
+   exceed the old reference on a full mask, so
+   [GuardBound.criterion](GuardBound.v) needs its bound rechecked.
+   Try [DepthSmall.boundary](DepthSmall.v) instead. On the all-marker
+   signal line the new floor equals the old one for every signal
+   value. Check escape there. Outside the full mask the floor is
+   disabled, so the old repairs can retain their lower hits.
+   In [GuardBound.extra](GuardBound.v) the dropped-floor probe is
+   used only to obtain one full mask. State the counting step with
+   that premise directly. Below that boundary, optimize
+   the shallow machine. The zero-origin premise of [EscapeExact](EscapeExact.v)
+   and the unrestricted depth used in its lower bound need attention.
+3. Keep the full-port audits separate. No production checker result,
+   admission of a bad selector family or
+   end-to-end port claim follows from the query counts or the two
+   reachable tables.
+
+### Workspace notes
+
+At startup `free` showed about 17 GiB, cgroup memory was 16 GiB,
+CPU quota 400000/100000 across five visible CPUs and swap zero.
+The overlay had 23 MiB left. To keep room for Git and the new
+archives, the single-link development cache
+`/workspace/scratch/finish-dev/.lia.cache` was losslessly compressed
+to `.lia.cache.gz`. Its uncompressed digest before and after was
+`62610a7f4bafb01fce09c3579f47edf4195c9034623e86f7d62cac642472defd`.
+The cached parent object trees were left untouched. Use fresh paths
+under `/dev/shm` for larger builds if space is still tight. Check
+current sizes and toolchain identities again before starting.
+
+## Earlier checkpoint after `7c4adbe4e`
 
 Read [CALLS](CALLS.md), [LOCK](LOCK.md) and the first section of
 [REPLAY](REPLAY.md). The earlier lists of next steps below are

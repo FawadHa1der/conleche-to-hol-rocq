@@ -5,7 +5,124 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
-## Current review including the last-disagreement proof
+## Current review of calls, computation and collapse
+
+Run in `verification/cloud/lean4lean`. A source checkout is optional
+for offline review. With `--lean-root` the driver also checks the
+LeanPort source bytes.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/triple_pair.py
+python3 -B indexed/triple_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[triple_pair.py](triple_pair.py) calls [lock_pair.py](lock_pair.py)
+and then verifies the four new pairs. It checks recorded commands,
+compiler and kernel log digests, closure inventories, named
+assumption queries, source and object hashes, parent records and
+the two false completion flags. Overlapping modules must match their
+earlier siblings. The second command also tests seven in-memory
+changes per new pair without relying on the outer digest. Neither
+review command runs Rocq. Both reviews passed after `31a1395bb`.
+All 28 in-memory changes were rejected.
+
+The cumulative review covers **146 archives**, **1,035 distinct
+project objects**, **843 indexed modules** and **7,236 named
+queries**. This counts the six earlier pairs verified en route to
+`observe` by `joint_pair.verify`. The table shows each recursive
+closure once. The last two columns count additions to the union.
+
+| Pair | Parent | Objects | With dependencies | Queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [spines](SPINES.md) | cells | 598 | 765 | 3,981 | 16 | 93 |
+| [triples](TRIPLES.md) | marker | 380 | 544 | 2,457 | 15 | 61 |
+| [wordflow](WORDTRACE.md) | cells | 574 | 741 | 3,836 | 4 | 18 |
+| [ceiling](DEPTH.md) | marker | 388 | 552 | 2,502 | 8 | 45 |
+
+Each pair was built from two separately checked parents. The
+corresponding compiler outputs and objects agree. The parents and
+kernel transcripts have different hashes. Each run recursively
+checked all project targets including the parent dependencies.
+The 217 new named reports closed under the global context.
+The summaries report no axioms, type-in-type, unsafe fixpoints or
+assumed positivity. They list `eq_true`, `eq_dep` and `eq` as relying
+on indices not mattering. The cells descendants additionally list
+`Joint.WrappedRunPattern.pat` as in their parent. These are repetitions
+of the same kernel implementation. They are separate from the full
+port acceptance audit.
+
+### Rebuilding
+
+Use a reviewed parent object tree for the specified parent, including
+its full `evidence` directory and kernel transcript. The archive in
+Git contains the compact evidence, not the object tree. Use a fresh
+output path for each run. For example, with a verified primary marker
+tree at `$WORK/marker-v1` and Rocq on PATH, run
+
+```sh
+python3 -B indexed/triple_pair.py --lean-root "$LEAN_ROOT" \
+  --series ceiling --build "$WORK/marker-v1" "$WORK/ceiling-new"
+```
+
+Change the series and parent together using the table above. Repeat
+with the other extraction and reproduction parent. Do not overwrite
+an earlier archive. The runs following `444ec812c` used the cached
+`/tmp/sid/env` and `/tmp/toolchain-v1/env` installations, Rocq 9.3.1
+and OCaml 5.5.2. The 32 GiB overlay initially had only 23 MiB free,
+so the new compilations used fresh RAM-backed directories. The host
+reported about 17 GiB of RAM, a 16 GiB cgroup, five visible CPUs,
+four CPU equivalents and no swap. Four simultaneous kernel processes
+left little headroom. Prefer one pair at a time here. A development
+compilation of WordTrace was interrupted to reduce memory pressure.
+Replacing a broad proof search with explicit existential witnesses
+allowed the module to compile. No interrupted job counts as evidence.
+
+### Independent controls
+
+```sh
+for test in spines wordtrace sidegame triples
+do
+  node "indexed/$test.mjs" --check || exit 1
+done
+```
+
+With Node v24.22.3, emit the checker cases to a fresh temporary
+directory. Set `TREE` to the absolute path of a verified cells or
+bottom build. Repeat
+in a different directory with the second installation.
+
+```sh
+cases=$(mktemp -d)
+node indexed/spines.mjs --emit > "$cases/SpineCases.v"
+node indexed/wordtrace.mjs --emit > "$cases/WordCases.v"
+(
+  set -e
+  cd "$cases"
+  for x in SpineCases WordCases
+  do
+    rocq compile -q -noglob -Q "$TREE/LeanPort" LeanPort -Q . Joint "$x.v"
+    sha256sum "$x.v" "$x.vo"
+  done
+)
+```
+
+The generated source digests were
+`f4599e98ed1e01c492204707d46cfb39a0bcc3796c437099b2e3dcdf758597d9`
+and `b4f1793c457c128418b0d855beabd9ca68c4eefdbf6ff5f2279d96e688e6102f`
+respectively. With the `Joint` root shown above the cells builds agreed on
+`72bb226185634bf050262b5a7fdd9eb52cbd34342d3fddab45ac039d0ce060d6`
+and `b162c891d9737eb46f0bac3f05059ca95039e9f530869108caee612068d9f3bf`.
+An earlier control built `SpineCases` at the empty logical root,
+so its object has a different name and digest. Compare objects
+under the same logical root. The two suites cover 438 and 1,152
+finite fuel rows. They are separate from the
+named theorem totals. See the four linked notes for failures of
+alternative rules and exact test domains.
+
+---
+
+## Earlier review including the last-disagreement proof
 
 Run the two `lock_pair.py` commands in the next section. The latest
 version also checks the `last` pair over the primary and reproduction

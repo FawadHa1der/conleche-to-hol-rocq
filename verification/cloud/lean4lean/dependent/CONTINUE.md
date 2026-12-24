@@ -1,5 +1,25 @@
 # Continuing the injectivity work
 
+**Latest checkpoint after `444ec812c`.** Use
+[the continuation](../indexed/ADVANCE.md) and
+[the replay guide](../indexed/REPLAY.md). [Heterogeneous spines](../indexed/SPINES.md)
+now cover admission of linked calls and public equality. Two admitted
+tables agree on the restricted raw observations while differing on
+every word containing a particular call. [Named program traces](../indexed/WORDTRACE.md)
+characterize the round and erasure conditions for preserving arbitrary
+arrow computations and Scott tests. The selector hypothesis for
+universal typing remains separate.
+
+[Total collapse](../indexed/TRIPLES.md) has exact adaptive cost A+3 for
+one hidden level and a public marker output with positive marker count
+and width U ≥ 3. At U=2 it costs two. [A known depth bound](../indexed/DEPTH.md)
+gives cost A+2 exactly for every ceiling D ≥ U+2. For D ≤ U there is
+an upper bound of U+1. The intermediate case D=U+1 remains open.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+The entries below describe previous checkpoints.
+
+---
+
 **Latest checked results.** Start with [the current continuation](../indexed/ADVANCE.md)
 and [paired review](../indexed/REPLAY.md). [Named equality](../indexed/CALLS.md)
 has a public/declarative correspondence for local arguments and
