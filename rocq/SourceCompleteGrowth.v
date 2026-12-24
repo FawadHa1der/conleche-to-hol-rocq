@@ -98,8 +98,9 @@ Proof.
   pose(calls:=fun psi=>F.pure C M H env model old psi fuel mode verified).
   destruct(SourceValues.value_typed env model r calls cv value hc hv phi rho)as[wd typed].
   destruct(E.denotation _ _ _ _ ext value phi rho wd)as[equal valid].
-  split;[exact valid|rewrite name,equal,same;unfold SourceValues.valueReading].
-  apply interp_closed;exact(proj1(SourceValues.value_inv ops env cv value hv)).
+  split;[exact valid|rewrite name,same;unfold SourceValues.valueReading;
+    transitivity (interp (em_cval model) env phi rho value);
+    [apply interp_closed;exact(proj1(SourceValues.value_inv ops env cv value hv))|symmetry;exact equal]].
 Qed.
 
 (** Reuse the two concrete value installers, retaining their value equations
@@ -227,7 +228,7 @@ Proof.
   induction ds as[|d ds ih];intros env model out old run.
   - inversion run;subst out;exists model;split;[constructor;exact old|split;[apply E.refl|split]].
     + intros d member;contradiction.
-    + intros [|x pre] suffix equal;[cbn[app]in equal;subst suffix|discriminate].
+    + intros [|x pre] suffix equal;[cbn[List.app]in equal;subst suffix|discriminate].
       exists env,model;split;[reflexivity|split;[reflexivity|split;[constructor;exact old|apply E.refl]]].
   - pose proof run as full;apply bind_ok in run as[mid[hd rest]].
     destruct(step env model old d mid hd)as[middle[[state][start body]]].
@@ -238,9 +239,9 @@ Proof.
       * subst x;exact(value_extension mid middle out last ext d body).
       * exact(values x inside).
     + intros [|x pre] suffix equal.
-      * cbn[app]in equal;subst suffix.
+      * cbn[List.app]in equal;subst suffix.
         exists env,model;split;[reflexivity|split;[exact full|split;[constructor;exact old|exact total]]].
-      * cbn[app]in equal;injection equal as head tail;subst x.
+      * cbn[List.app]in equal;injection equal as head tail;subst x.
         destruct(more pre suffix tail)as[before[prior[first later]]].
         exists before,prior;split;[cbn[SourceCheckDecl.fold];rewrite hd;exact first|exact later].
 Qed.

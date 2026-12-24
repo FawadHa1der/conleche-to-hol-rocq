@@ -1,0 +1,64 @@
+ConLeche Complete Rocq 9.2.0 Verification & Differential Audit Log
+===================================================================
+Branch: complete-upstream-port-Gemini
+Toolchain:
+  The Rocq Prover, version 9.2 (compiled with OCaml 5.4.1)
+  The Rocq Proof Checker (coqchk), version 9.2
+  rocq-stdlib 9.1.0, camlp5 8.05.03, zarith 1.14
+Upstream pin: leanprover/con-leche @ e3fd221f1e43826653e210ff725fb2cc3e0d93f0
+
+1. Static Token Audit
+---------------------
+Command: python3 verification/check_rocq_tokens.py rocq/*.v
+Result: [PASS] No Admitted, Axiom, or Parameter tokens outside comments/strings in 10364 Rocq sources
+
+2. Complete Rocq 9.2.0 Compilation & Print Assumptions
+------------------------------------------------------
+Closure compiled: 2,540 ConLeche modules + 38 SourceNatPins closure modules
+Targets:
+  - ConLeche.SourceCompleteMainTheorem (12/12 capstones: Closed under the global context)
+      model_exists, model_exists_frontend, model_exists_fast, model_exists_serial,
+      model_exists_pooled, model_exists_cli,
+      no_False_declaration_frontend, no_False_declaration_fast, no_False_declaration_serial,
+      no_False_declaration_pooled, no_False_declaration_cli,
+      no_False_declaration_fast_legacy
+  - ConLeche.SourceJsonFalse (4/4 theorems: Closed under the global context)
+      upstream_hasFalseRecords, legacy_hasFalseRecords, byteLines_upstream_hasFalse,
+      fast_upstream_hasFalse
+  - ConLeche.CoreMainTheorem (3/3 theorems: Closed under the global context)
+  - ConLeche.Tests (2/2 theorems: Closed under the global context)
+  - ConLeche.ProbeReject (4/4 theorems: Closed under the global context)
+      checked_route, display_name_invariant, rejected, check_failure
+
+3. Independent Monolithic Kernel Verification (coqchk)
+------------------------------------------------------
+Command:
+  coqchk -R . ConLeche -o ConLeche.SourceCompleteMainTheorem ConLeche.CoreMainTheorem ConLeche.Tests ConLeche.SourceJsonFalse ConLeche.ProbeReject
+Exit status: 0
+Checked libraries: 2,749 (including Stdlib + all 2,540 ConLeche modules)
+Elapsed wall clock: 10m35.42s (user 613.27s, sys 17.68s)
+Maximum RSS: 5,052,812 kbytes (4.82 GiB)
+CONTEXT SUMMARY:
+  * Theory: Set is predicative
+  * Theory: Rewrite rules are not allowed
+  * Axioms: <none>
+  * Constants/Inductives relying on type-in-type: <none>
+  * Constants/Inductives relying on unsafe (co)fixpoints: <none>
+  * Inductives whose positivity is assumed: <none>
+
+4. Extracted Verified OCaml Differential Testing (SourceFastFrontend.run)
+-------------------------------------------------------------------------
+Extraction: SourceFastFrontend.run ModeVerified SourceNatPins.pinSets (Zarith Big_int_Z)
+A. Probe controls (3/3 exact):
+   - positive.ndjson: accept (exit 0)
+   - negative.ndjson: reject / check:invalid (exit 1)
+   - unresolved.ndjson: accept (exit 0; display-name invariant per ProbeReject.display_name_invariant)
+B. Upstream con-leche E2E suite (469 .ndjson fixtures vs tests/e2e-expected.txt, 25s bytecode cap):
+   - Soundness bugs (expected reject/decline, got accept): 0 / 469
+   - Completed known fixtures: 435 (278 accept, 135 reject incl. 3 AndPinFailure, 18 decline, 4 internal)
+   - Exact verdict agreement on completed known fixtures: 435 / 435 (100%)
+   - Upstream-expected timeout/OOM fixtures (124/134): 3 / 3 timed out
+   - Additional bytecode timeouts (>25s cap): 28
+   - Unlisted valid base fixtures accepted: 3 (nat_beq_bad_base, nat_ble_bad_base, nat_ops_bad_base)
+C. Lean kernel arena suite (182 .ndjson fixtures, 25s bytecode cap):
+   - accept: 96, reject: 65 (47 check:invalid + 18 parse:invalid), decline: 6, timeout (>25s): 15

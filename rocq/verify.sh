@@ -4498,6 +4498,14 @@ coqc -R . ConLeche SourceParallelWorkerClaimObservation.v
 coqc -R . ConLeche SourceParallelWorkerCursorAlignment.v
 coqc -R . ConLeche SourceParallelWorkerRecordAvailability.v
 coqc -R . ConLeche SourceParallelWorkerCounterAvailability.v
+coqc -R . ConLeche SourceCompleteGrowth.v
+coqc -R . ConLeche SourceCompleteFastBodies.v
+coqc -R . ConLeche SourceJsonFalse.v
+coqc -R . ConLeche SourceCompleteMainTheorem.v
+coqc -R . ConLeche ProbeBytes.v
+coqc -R . ConLeche ProbeMeaning.v
+coqc -R . ConLeche ProbeParse.v
+coqc -R . ConLeche ProbeReject.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8939,6 +8947,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWorkerClaimObservation \
   ConLeche.SourceParallelWorkerCursorAlignment \
   ConLeche.SourceParallelWorkerRecordAvailability \
-  ConLeche.SourceParallelWorkerCounterAvailability
+  ConLeche.SourceParallelWorkerCounterAvailability \
+  ConLeche.SourceCompleteGrowth \
+  ConLeche.SourceCompleteFastBodies \
+  ConLeche.SourceJsonFalse \
+  ConLeche.SourceCompleteMainTheorem \
+  ConLeche.ProbeBytes \
+  ConLeche.ProbeMeaning \
+  ConLeche.ProbeParse \
+  ConLeche.ProbeReject
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
