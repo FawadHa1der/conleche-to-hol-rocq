@@ -129,10 +129,66 @@ then proves the 3+H bound for raw conversion at a common type.
   Its universe check needs at most the right depth, and its own
   reflexive comparison needs at most one plus the height.
 
-The bound may overestimate individual comparisons. For example
-reflexive alpha comparison can skip all the binder descent. The
-finite tests below suggest that the worst case is sharp at every
-height. An all-height lower bound is still open.
+The bound may overestimate individual comparisons. A reflexive
+alpha comparison can skip all the binder descent. The exact cost
+below proves the worst case is sharp at every height.
+
+### First decisive fuel for equality
+
+[AtomDecision.public](AtomDecision.v) predicts the entire answer on
+**any** pair of ordinary programs in this context. Every visited
+stage starts with the same public fuel. Take the maximum cost of
+the stages actually visited.
+
+1. Infer t. Stop on error. Otherwise call its type A.
+2. Infer u. Stop on error. Otherwise call its type B.
+3. Include C(A,B). Stop with `TypeMismatch` if the labelled trees
+   disagree.
+4. Include P(t,u,A), the following raw comparison cost, and accept.
+
+For every fuel strictly below the maximum the answer is
+`Decline OutOfFuel`. At or above it the answer is always the same
+acceptance or the specified rejection. [AtomSharp.criterion](AtomSharp.v)
+gives the exact conjunction of sufficient fuel and declarative
+equality at a common type in a certified reading of `ds`.
+
+For example let G have two slots, one at an atom and one at a
+right comb of depth 12. Comparing the first to the second rejects at
+three. In reverse it first rejects at 14. A different example separates
+the earlier acceptance equivalence from a guaranteed verdict.
+For two slots at atoms of opposite labels, the earlier bound is
+three in either order but the checker declines until seven.
+
+### How the raw cost works
+
+[AtomRaw.public](AtomRaw.v) requires a common type A. There are
+three cases in [AtomPrice.price](AtomPrice.v), in order.
+
+* A successful 256-node alpha test costs one.
+* For two lambdas with common type X → Y and bodies v and w,
+  charge 1 + max(C(X,X), P(v,w,Y)).
+* In every other case charge 1 + max(2, R(A), C(A,A)).
+
+The final case invokes proof irrelevance. The two-unit minimum
+inside the maximum matters even for an atomic proposition. At the
+last recursive layer unchecked inference either reads a type or
+exhausts fuel. Even on a successful read the sort computation for
+the painted type exhausts fuel. With two or more inner units
+[AtomProof](AtomProof.v) supplies the exact type and sort. What
+remains is the universe test against zero and reflexive comparison
+of the common type. No fallback normalization of program bodies
+is needed. This argument uses the typed fragment. The malformed
+reflexivity control below shows why public inference still matters.
+
+[AtomTight](AtomTight.v) compares distinct variables in the two
+outer slots under d lambdas. Every assumption and domain has the
+same atom. The variables remain distinct as both de Bruijn indices
+increase. Soundness of the alpha shortcut excludes success at
+every level, even beyond its budget. Each lambda costs one more
+than its body. The final distinct slots require three.
+[AtomSharp.all_fuel](AtomSharp.v) proves the public threshold
+is **d+3 for every d** and every labelling. The first inferred type
+has height d. This realizes the previous upper bound exactly.
 
 ## Independent controls
 
@@ -156,6 +212,23 @@ self-application of the identity with itself. Raw `defeq` accepts
 at one. The checked call times out at three and rejects with
 `TypeMismatch` at four.
 
+[price.mjs](price.mjs) separately compares the exact formula
+with fuel-by-fuel execution in JavaScript. Its 20,868 ordered
+cases, including repetitions, gave 2,099 acceptances, 4,862
+loose variables, 3,441 non-products and 10,466 mismatches.
+There were 141,631 checked and 12,284 raw fuel comparisons.
+Reversal changed the threshold or the first error in 4,033 cases.
+The raw upper bound was attained 254 times. These counts concern
+the sample only.
+
+Both installations also compiled 49 generated Rocq controls,
+each with three direct calls. They include 255- and 257-node
+lambda terms, unequal slot types, applications and early errors.
+The routine direct run uses right depth 15 for the long
+proof-irrelevance probe. Use `--emit --deep` to include depth
+29 as in the JavaScript run. Universes on that probe cause
+[exponential branching](ShapeLevel.v) even when fuel is linear.
+
 Run from `verification/cloud/lean4lean` using a fresh scratch
 directory and the reviewed padding tree.
 
@@ -164,4 +237,8 @@ node indexed/atom.mjs --check
 node indexed/atom.mjs --emit > "$SCRATCH/AtomControl.v"
 rocq compile -q -Q "$WORK/padding/LeanPort" LeanPort \
   -Q "$WORK/padding/Joint" Joint "$SCRATCH/AtomControl.v"
+node indexed/price.mjs --check
+node indexed/price.mjs --emit > "$SCRATCH/PriceControl.v"
+rocq compile -q -Q "$WORK/padding/LeanPort" LeanPort \
+  -Q "$WORK/padding/Joint" Joint "$SCRATCH/PriceControl.v"
 ```

@@ -12,9 +12,10 @@ and verify the cached installations and objects before reuse.
 ## Results since 7ee394439
 
 * [Public checking of arrow programs](ATOM.md) connects the full
-  ordinary term grammar to executable `infer` and `check` at every
-  fuel. Allow open terms with a typed list of assumption slots and
-  arbitrary Boolean labels on the atoms. For scoped closed terms,
+  ordinary term grammar to executable `infer`, `check` and
+  `check_defeq` at every fuel. Allow open terms with a typed list of
+  assumption slots and arbitrary Boolean labels on the atoms.
+  For scoped closed terms,
   [admission and history certification](AtomBridge.v) agree with
   sufficient fuel and source checking in the specific seven-action
   history. This addresses the ordinary fragment of the
@@ -45,36 +46,33 @@ and verify the cached installations and objects before reuse.
 
 ## Next proof to try
 
-**Sharpen checked equality and transport it to wider histories.**
-[AtomEquality](AtomEquality.v) proves soundness at every fuel and
-completeness at max(I(t), I(u), 3+H) in the ordinary fragment.
-Here I is the inference threshold and H is the height of the
-first inferred type, with the last term omitted on inference failure.
-This proves the existential checked-equality converse for
-[DLeafDecide.decision](DLeafDecide.v).
+**Transport the result to larger histories.**
+[AtomDecision](AtomDecision.v) now predicts both the exact first
+decisive fuel and the final result for public equality, including
+early failures. [AtomPrice](AtomPrice.v) handles the last recursive
+layer. [AtomRaw](AtomRaw.v) gives the exact common-type raw cost.
+[AtomSharp](AtomSharp.v) proves the old height bound sharp at every
+height and gives the precise public declarative criterion. When
+atoms disagree, an acceptance equivalence at fuel three can still
+leave the checker declining until seven.
 
-1. Test sharpness. In the two-slot context [B(false),B(false)]
-   compare the two distinct slots under d lambdas, each with
-   domain B(false). [atom.mjs](atom.mjs) and direct public calls
-   verify the adjacent fuels through d = 40. Prove `core_alpha_eq`
-   always fails by `core_alpha_sound` and unequal variable indices.
-   Each lambda must enter the bodies with one less fuel. At the
-   two distinct variables proof irrelevance needs three. Target
-   an all-d lower bound matching [AtomCongruence](AtomCongruence.v).
-2. For an exact program-specific threshold, split the quick
-   comparison on the 256-node alpha test. Use
-   [AtomProof.unguarded](AtomProof.v) for typed terms and prove a
-   one-fuel lemma for inference with checks disabled. At two units
-   of raw comparison the proposition test may run out of fuel before
-   looking at the second program. Keep the raw self-application
-   counterexample as a negative control.
-3. Extend the result beyond a fixed seven-action history. Identify
-   the lookup, supported-form and comparison invariants needed for
+1. Abstract the lookup, supported-form and comparison facts used by
    [AtomAdmit.public](AtomAdmit.v). Start with an unrelated safe
-   opaque extension at a different fresh name and use a typed
-   program with nested applications. The pure fragment's rigid
-   atoms matter here. [DLeafEscape](DLeafEscape.v) exhibits the
-   loss of a source result type with dependent cells as atoms.
+   opaque extension of the seven declarations at a different fresh
+   name. Test a typed program with nested applications, an ill-typed
+   program and distinct variables before generalizing. Check for
+   environment-sensitive shortcuts even if the extra name never
+   occurs in the input.
+2. A focused intermediate target is to prove that successful
+   checked equality is symmetric at the **same fuel** on this
+   image. Use [the exact formula](ATOM.md), including symmetry of
+   the alpha test on this restricted grammar and invariance of raw
+   cost under equivalent type annotations. Do not assert symmetry
+   of timeout or rejection. [price.mjs](price.mjs) includes the
+   atom versus depth-12 product example with costs 3 and 14.
+3. Keep [DLeafEscape](DLeafEscape.v) as a negative control on any
+   extension to dependent cells. The source result type can escape
+   that grammar.
 
 For the shorter games, [spill.mjs](spill.mjs) with `--check --tail`
 meets the protected-suffix lower bound in five additional games
