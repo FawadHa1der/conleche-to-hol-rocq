@@ -208,6 +208,10 @@ X64_MODS=(
   x64_elf_mapping
   agua_arena_slots
   x64_elf_call
+  agua_arena_table
+  agua_driver_outcome
+  agua_arena_table_map
+  agua_arena_slot_geometry
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -228,10 +232,11 @@ if grep -nE '\b(mk_thm|new_axiom|CHEAT_TAC)\b' "${ALL_CONAGUA_ML[@]}"; then
 fi
 echo "   PASS: Zero mk_thm, new_axiom, or CHEAT_TAC calls across all ${#ALL_CONAGUA_ML[@]} files."
 
-echo "2. Verifying byte-for-byte match of literal x64 assembly blocks against pinned artifact/checker.s..."
-python3 - "$SCRIPT_DIR" << 'PY'
+echo "2. Verifying byte-for-byte match of literal x64 assembly blocks against pinned artifact/checker.s and 160-entry reasonTags..."
+python3 - "$SCRIPT_DIR" "$REPO_ROOT" << 'PY'
 import hashlib, pathlib, re, sys
 root = pathlib.Path(sys.argv[1])
+repo = pathlib.Path(sys.argv[2])
 checker_path = root / "artifact" / "checker.s"
 expected_sha = "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf"
 actual_sha = hashlib.sha256(checker_path.read_bytes()).hexdigest()
@@ -249,6 +254,19 @@ for fname in ["x64_parse.ml", "agua_l_stmt_compiler.ml"]:
         print(f"   PASS: {name} ({len(strs)} lines) matches artifact/checker.s:{found} byte-for-byte")
         count += 1
 assert count == 4, f"Expected 4 literal checker.s blocks, found {count}"
+
+# Verify 160-entry pinned_reason_tags in agua_driver_outcome.ml matches rocq/AguaLCheckerVerdictData.v
+hol_txt = (root / "agua_driver_outcome.ml").read_text()
+m_hol = re.search(r"let pinned_reason_tags = new_definition\s+`pinned_reason_tags =\s*(\[[^\]]+\])`;;", hol_txt, re.S)
+assert m_hol is not None, "pinned_reason_tags not found in agua_driver_outcome.ml"
+hol_tags = [int(x) for x in re.findall(r"\d+", m_hol.group(1))]
+rocq_verdict = repo / "rocq" / "AguaLCheckerVerdictData.v"
+if rocq_verdict.exists():
+    m_rocq = re.search(r"Definition reasonTags : list Z :=\s*(\[[^\]]+\])\.", rocq_verdict.read_text(), re.S)
+    assert m_rocq is not None, "reasonTags not found in rocq/AguaLCheckerVerdictData.v"
+    rocq_tags = [int(x) for x in re.findall(r"\d+", m_rocq.group(1))]
+    assert hol_tags == rocq_tags and len(hol_tags) == 160, f"reasonTags mismatch: {len(hol_tags)} vs {len(rocq_tags)}"
+    print(f"   PASS: pinned_reason_tags ({len(hol_tags)} entries) matches rocq/AguaLCheckerVerdictData.v identically")
 PY
 
 echo "3. Compiling fresh con_leche.ml, con_agua.ml, and tests.ml against HOL Light kernel..."
@@ -275,7 +293,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 12 genuine fixed-width x64 / L compiler / Arena / Slots / ELF / Process-Status / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 16 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / ELF / Driver-Outcome / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -291,4 +309,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 12-module fixed-width x64/L/Arena/Slots/ELF/Process-Status suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 16-module fixed-width x64/L/Arena/Table/Slots/Geometry/ELF/Driver-Outcome suite verified (exact 3 HOL Light axioms)."
