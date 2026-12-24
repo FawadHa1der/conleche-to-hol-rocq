@@ -1,3 +1,94 @@
+# Continue from executable arrow programs and admission costs
+
+Use only `research/dependent-observers`. Check current GitHub history
+before building, preserve newer work and the historical audit logs.
+Keep `full_port_complete=false` and `proof_acceptance=false`. The
+[195-target run](../../CONTINUE.md) remains separate. Leave Pages
+aside. Check actual cgroup limits and disk. During this run the
+machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
+and very little spare overlay space. Use [the replay guide](REPLAY.md)
+and verify the cached installations and objects before reuse.
+
+## Results since 7ee394439
+
+* [Public checking of arrow programs](ATOM.md) connects the full
+  ordinary term grammar to executable `infer` and `check` at every
+  fuel. Allow open terms with a typed list of assumption slots and
+  arbitrary Boolean labels on the atoms. For scoped closed terms,
+  [admission and history certification](AtomBridge.v) agree with
+  sufficient fuel and source checking in the specific seven-action
+  history. This addresses the ordinary fragment of the
+  [arbitrary-tree construction](../arrows/README.md). Universal
+  untyped computation still depends on its own conversion criterion.
+* [Declarative results](DLEAF.md) include termination of typed
+  source programs, exact common-type equality, a free algebra of
+  arrows and genuine dependent cells, and equal-sized families of
+  2ⁿ certifiable histories with the same sound endpoint. One selector
+  masks every difference in public evaluation, the other reveals
+  every bit. A dependent cell cannot in general be treated as a
+  rigid atom by the source type checker.
+* [Dependent executable motives](DEXEC.md) have a first counterexample
+  to the depth forecast at 15 forks and a sharp six-value spectrum
+  at fixed shape statistics. The exact costs include the public
+  theorem check. Right-comb probes recover a hidden header statistic
+  with ⌈log₂ K⌉ adaptive or K−1 fixed calls.
+* [Trial admission of a hidden body](GROUP.md) has exact adaptive
+  cost for every n at p ≥ 23, and through n = 6 for every p. Fixed
+  batches need 2ⁿ−1 calls at p ≥ 24. The false timeout at six bits
+  forces seven calls below p = 24. At p = 23 longer words actually
+  benefit from those extra timeouts. [Protected suffixes](SpillBound.v)
+  give a stronger lower bound down to zero padding.
+* [The enlarged collapse family](MARKER.md) charges for a second
+  sort of repair when no outside coordinate is live. The exact cost
+  on that promise gives a stronger unrestricted lower bound. The
+  maximizing split changes at odd arity 5 and even arity 18.
+
+## Next proof to try
+
+**Close the executable equality gap on the ordinary arrow fragment.**
+[DLeafDecide.decision](DLeafDecide.v) computes equality at some common
+declarative type. For the context and term translation in
+[AtomInfer](AtomInfer.v), test whether `check_defeq` eventually
+accepts exactly those pairs. Use the following decomposition.
+
+1. Reuse [AtomCost.source](AtomCost.v) for both inference passes and
+   [AtomCompare.compare](AtomCompare.v) for the shared-type test.
+   First prove that any success implies the declarative relation.
+   Then assume the two principal labelled trees agree. A bound must
+   also cover the final raw term comparison.
+2. For two lambdas, `core_quick` compares the domains before recurring
+   on the bodies under the first domain. Use
+   [AtomView](AtomView.v) and a syntactic equality lemma for painted
+   types with equal labels to identify the extended contexts. Track
+   the 256-node alpha shortcut separately if seeking the first fuel.
+3. Otherwise follow `core_proof_irrel`. Prove a counterpart to
+   [AtomInfer.cost](AtomInfer.v) with checking disabled, for terms
+   where `analyze` returns a type. Use [AtomAdmit.zero](AtomAdmit.v)
+   to see that the sort of the inferred type is a proposition.
+   Test the asymmetric cases with open variables, a lambda against
+   an application, and two distinct inhabitants of one proposition.
+   Keep the `I I` and self-application controls for erroneous raw
+   comparisons. Reading successful `defeq` alone as a typing judgment
+   is unsound.
+4. A second direction is transport through certified extension of
+   `ds`. Identify the precise lookup, supported-form and comparison
+   invariants needed to preserve `AtomAdmit.public`. An arbitrary
+   table with matching local slots is insufficient as a premise.
+
+For the shorter games, [spill.mjs](spill.mjs) with `--check --tail`
+meets the protected-suffix lower bound in five additional games
+s = 1 through 5, k = s+1, p = 23−s, n = k+6+s. Prove the ascending
+prefix exclusion first. A mismatch at an earlier prefix that forces
+a timeout needs a run of ones through the sixth bit of the central
+block, irrespective of the s trailing bits. The longer suffix is
+still an obstacle when s ≥ 6. For collapse, any proposal for using
+the signal coordinate in the inner edits must retain the unbounded
+escape ray. See the failed guard in [MARKER](MARKER.md).
+
+Earlier checkpoints follow.
+
+---
+
 # Continue from the tree checking and admission results
 
 Stay on `research/dependent-observers`. Check the live remote,

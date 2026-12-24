@@ -1,5 +1,17 @@
 # Continuing the injectivity work
 
+**Latest research.** Start at [the continuation](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). See the new
+[executable arrow-program correspondence](../indexed/ATOM.md),
+[dependent cell histories](../indexed/DLEAF.md),
+[exact dependent checking costs](../indexed/DEXEC.md),
+[adaptive and fixed admission costs](../indexed/GROUP.md) and
+[stronger collapse bound](../indexed/MARKER.md). Preserve prior
+audits, `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
+
 **Latest checkpoint.** Start at [the continuation](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). The earlier tree experiment
 now has [corrected all-fuel proofs](../indexed/SHAPE.md), a

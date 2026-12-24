@@ -1,5 +1,14 @@
 # What an index can recover
 
+See the [current continuation](ADVANCE.md) and [verification steps](REPLAY.md).
+The latest results connect [ordinary arrow programs to public checking](ATOM.md),
+recover [mixed dependent patterns](DLEAF.md), determine the
+[dependent checker costs](DEXEC.md), solve [trial admission games](GROUP.md)
+and strengthen [the collapse lower bound](MARKER.md).
+
+---
+
+
 Start with [the current proof frontier](ADVANCE.md) and the
 [replay guide](REPLAY.md). For arbitrary labelled programs see
 [the public evaluator](MACHINE.md). For computed tree motives see
