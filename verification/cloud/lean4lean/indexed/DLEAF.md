@@ -1,5 +1,12 @@
 # Dependent predicates, hidden choices and typed arrow programs
 
+**Executable extension.** [The public checker correspondence](ATOM.md)
+now covers `infer`, `check` and admission for the ordinary arrow
+fragment below, with exact fuel and rejection reasons.
+
+---
+
+
 Work in the [certified seven-declaration history](BodyChecks.v) at
 zero universe parameters. One small language now gives two different
 kinds of information about LeanPort. It detects structure through
