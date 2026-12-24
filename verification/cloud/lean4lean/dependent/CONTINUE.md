@@ -1,5 +1,25 @@
 # Continuing the injectivity work
 
+**Checkpoint after `8a4ca8e11`.** Start with [current next
+steps](../indexed/ADVANCE.md) and [replay](../indexed/REPLAY.md).
+[Forwarding under binders](../indexed/COMPOSE.md) now has public
+admission, certified typing, counted declarative equations and exact
+WHNF costs for arbitrary backward words. The sharp normal and eager
+suppression sizes in that grammar are 41 and 49. The nine-definition
+maximum at 41 separates the two policies. Universal typing of
+arbitrary programs remains conditional.
+
+[Fixed lists](../indexed/DEEP-LISTS.md) attain the adaptive minima
+when h ≥ 2, k = 0 and D > U. With h,k positive and D = U+1 they need
+one more query, A+3, at the same height D+2. At D ≥ U+2 the lower
+bound persists and a checked two-probe counterexample blocks the
+same construction. Try the one-marker, one-outside split first.
+Both cumulative reviews passed over 168 archives. Only a fraction
+of a MiB remained on the persistent disk. Keep
+`full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint after `88578e613`.** See the
 [current continuation](../indexed/ADVANCE.md), [stored programs](../indexed/SEEDS.md),
 [simultaneous optimum](../indexed/SIMULTANEOUS.md) and

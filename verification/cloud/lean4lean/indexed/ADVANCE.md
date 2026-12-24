@@ -9,6 +9,85 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Checkpoint following `8a4ca8e11`
+
+Begin with [nine checked definitions](COMPOSE.md), [fixed lists above
+the width](DEEP-LISTS.md) and [the cumulative replay](REPLAY.md).
+The earlier work lists below are historical. The checkout started
+clean at `8a4ca8e11bba01c2be8a04cfa2e029678cf89b69` matching GitHub.
+The next invocation found the four new composition commits already
+pushed through `5092447f5` and preserved the local fixed-list draft.
+The original `2b232bc3b` is still an ancestor. LeanPort stayed clean at
+`5aaf5789ca978a823f2bca76d8882281b61cdf79`. Use only the research
+branch. Leave Pages and the independent 195-target audit alone.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+### New results
+
+* [ComposeLocal](ComposeLocal.v) proves the equivalence of actual
+  admission plus public checking with a computed price bound and a
+  certified typing judgment for a local argument wrapped in arbitrary
+  backward unary calls. [ComposeEquation](ComposeEquation.v) counts
+  paired declarative equations. [ComposeImage](ComposeImage.v) and
+  [ComposeScott](ComposeScott.v) give exact operational and Scott
+  tests even without assuming universal typing.
+* [ComposeThreshold](ComposeThreshold.v) closes the predicted
+  first separation at size 41 over this whole grammar. Under-binder
+  calls count. Nine declarations attain the unique maximum there.
+  [ComposeCollapse](ComposeCollapse.v) proves that suppressing every
+  eager observation first becomes possible at 49. The maxima have
+  the affine period in [ComposePeriod](ComposePeriod.v).
+* [DeepInside](DeepInside.v) solves deep fixed lists with at least
+  two markers and no outside coordinates. [DeepLower](DeepLower.v)
+  forces A+3 for both counts positive at any depth above width.
+  [DeepEdge](DeepEdge.v) matches it at D=U+1 with optimal height.
+  [DeepSide.next_depth](DeepSide.v) refutes the two-probe
+  reconstruction at the next depth, leaving the global minimum open.
+* Three paired recursive runs add 29 modules and 198 named queries.
+  Both cumulative reviews passed, including the 48 rejection controls
+  in the source-pinned run. The 132 generated LeanPort examples are
+  separate. The flags remain false.
+
+### Next work
+
+1. For positive h,k and D ≥ U+2, try first h=k=1. The new lower
+   bound forces six queries there. Decide if six suffice by testing
+   whether the high line, outside winner and low signal winner can
+   be separated in *total* rather than in the two local price tests.
+   [SideStatic](SideStatic.v) is a guide to three incompatible query
+   regions. Preserve zero origin and the other free-line conditions
+   while varying the low cut. [DeepPoint](DeepPoint.v) already
+   isolates the full-marker price from a delayed marker line.
+2. For the port, extend [ComposeCert](ComposeCert.v) to recognize
+   forwarding rows within a mixed declaration stream. Prove that the
+   reader returns a graph and the actual visible bodies, then move
+   [ComposeRun.prefix](ComposeRun.v) to that invariant. Separate
+   validity, typing and executable visibility. Check native names,
+   opaque rows and valued locals before predicting an exact cost.
+   [compose.mjs](compose.mjs) already gives a valued-slot counterexample.
+3. For alias and forwarding mixtures, charge both the stored spine
+   and occurrences inside each lambda. Recheck that queries
+   selecting stored arguments do not erase the observation before
+   applying the Scott argument. The earlier 632/633 thresholds
+   remain scoped to the alias grammar.
+
+### Replay and capacity
+
+Use `python3 -B indexed/edge_pair.py --lean-root /workspace/leanport --controls`
+from `verification/cloud/lean4lean`. See [REPLAY.md](REPLAY.md) for
+fresh builds. The machine showed 17 GiB RAM, 16 GiB cgroup memory,
+no swap, five visible CPUs and four CPU equivalents. The overlay had
+about 5.7 MiB free initially and **under 1 MiB** after these records.
+Use fresh RAM-backed paths if available and check free space before
+writing. The `/dev/shm/lean4lean-{linked,signal,compose,inside,edge}[-reproduction]-v1`
+trees and the toolchain environments `/tmp/sid/env` and
+`/tmp/toolchain-v1/env` were available here. Revalidate before reuse.
+No cache is a substitute for the committed audit. If the checkout
+runs short of space, use a separate RAM-backed local shared clone with a sparse
+working tree and the same remote,
+after checking history and preserving any local work. Keep previous
+objects and archives intact.
+
 ## Checkpoint following `88578e613`
 
 Start with [stored programs and the limits of sharing](SEEDS.md),

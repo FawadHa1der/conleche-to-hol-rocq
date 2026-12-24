@@ -5,6 +5,76 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Forwarding tables and fixed lists above the width
+
+Run from `verification/cloud/lean4lean`. These commands read all
+evidence. Neither invokes Rocq. The second also checks the pinned
+LeanPort sources and runs negative controls.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/edge_pair.py
+python3 -B indexed/edge_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[edge_pair.py](edge_pair.py) calls [compose_pair.py](compose_pair.py)
+and the complete earlier review via [capacity_pair.py](capacity_pair.py).
+Two fresh compilations per row used the separate toolchain extractions
+and corresponding parent trees. Both used Rocq 9.3.1 with OCaml 5.5.2
+on one host. Each row gives counts **per side**. All inherited objects
+were checked against the pinned parent. Every final `rocq check -o`
+included the recursive dependency closure.
+
+| Pair | Base | Recompiled prefix | Objects | Libraries | Named queries | New modules | New queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| [compose](COMPOSE.md) | linked | 21 seedrun files | 618 | 785 | 4,101 | 23 | 147 |
+| [inside](DeepInside.v) | signal | 6 both files | 430 | 594 | 2,767 | 1 | 9 |
+| [edge](DEEP-LISTS.md) | signal | 7 inside files | 435 | 599 | 2,809 | 5 | 42 |
+
+All 198 new named queries closed under the global context. Matched
+pairs agree on project objects and compiler logs. The recursive reports
+contain no axioms, type-in-type, unsafe (co)fixpoints or assumed
+positivity. Indices-not-mattering lists are unchanged from the prefixes,
+with `eq_true`, `eq_dep` and `eq`, plus `Joint.WrappedRunPattern.pat`
+for compose. Cumulative review covers **168 archives, 1,152 distinct
+project objects, 960 indexed modules and 7,932 named queries**.
+The 132 [extra examples](compose_examples.txt) are counted separately.
+
+Both commands passed. The controls rejected 48 in-memory mutations.
+The 26 older controls remain intact. The 22 additions test changed
+completion flags, replay flags, missing or permuted queries, hashes
+and transcript bytes. This validation is separate from the kernel runs.
+
+The four `lean4lean-{compose,inside}[-reproduction]-v1.zip` files
+store each original evidence directory, with ZIP and internal manifest
+digests pinned. The two edge archives share one
+`lean4lean-edge-pair-v1.json.xz` file. [pack](edge_pair.py) stores
+both sets of exact UTF-8 logs and manifests with lossless compression.
+Review restores the inner gzip containers in memory. The manifest
+hashes cover the original log bytes after decompression. The reader
+checks both manifest pins and the outer file pin. These formats reduce
+disk writes. No historical archive was repacked.
+
+To rebuild, start with a verified matching [policy pair](policy_pair.py)
+tree, activate one installation in a clean shell, and give each
+command an unused output path. Repeat with the reproduction tree
+and installation. Set `LINKED_TREE` and `SIGNAL_TREE` to paths of the
+corresponding full parent builds.
+
+```sh
+python3 -B indexed/compose_pair.py --lean-root "$LEAN_ROOT" --series compose \
+  --build "$LINKED_TREE" "$FRESH_COMPOSE"
+python3 -B indexed/compose_pair.py --lean-root "$LEAN_ROOT" --series inside \
+  --build "$SIGNAL_TREE" "$FRESH_INSIDE"
+python3 -B indexed/edge_pair.py --lean-root "$LEAN_ROOT" \
+  --build "$SIGNAL_TREE" "$FRESH_EDGE"
+```
+
+The exact compile and kernel commands and per-run timings are in
+each `result.json`. Review with `--lean-root` checks the supplied
+LeanPort source bytes. It does not certify upstream correspondence.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Linked programs, composition and simultaneous optima
 
 Run from `verification/cloud/lean4lean`. Both commands validate the
