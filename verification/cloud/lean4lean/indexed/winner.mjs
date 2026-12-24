@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const range = n => Array.from({length: n}, (_, i) => i)
 const enabled = (w, i) => Boolean(w & (1 << i))
 
-function family(d) {
+function family(d, withFloor = false) {
   const ops = [], depth = []
   function node(h, evalAt) {
     depth.push(h)
@@ -27,7 +27,8 @@ function family(d) {
     enabled(w, i) ? imax(succ(y), x) : y, succ(peak)))
   const guards = slots.map((_, i) => succ(bump(slots.filter((_, j) => j !== i).reduce(max, zero))))
   const variants = []
-  for (const w of words.slice(0, -1)) {
+  for (const w of withFloor ? words : words.slice(0, -1)) {
+    if (withFloor && !enabled(w, d-1)) continue
     if (!w) continue
     const others = marks.filter((_, r) => r !== w).reduce(max, a)
     const unguarded = imax(others, peak)
@@ -168,3 +169,32 @@ if (process.argv.includes('--check')) {
     tiesWithoutGuard: 54902, witnesses: 114, games: [0, 2, 9]})
 }
 console.log(JSON.stringify(stats))
+
+// In the identification game an extra slot is fixed at two. All
+// masks, even full ones, and the final slot as winner are now legal.
+const counts = []
+let examined = 0
+for (let d = 0; d <= 5; d++) {
+  const f = family(d + 1, true)
+  const target = 2 ** d + d * 2 ** (d-1)
+  const visible = new Set()
+  assert.equal(f.variants.length, target)
+  for (let k = 0; k < 5 ** d; k++) {
+    const xs = range(d).map(i => Math.floor(k / (5 ** i)) % 5).concat([2])
+    const mask = xs.reduce((w, a, i) => a ? w + 2 ** i : w, 0)
+    const high = Math.max(...xs), winner = xs.indexOf(high)
+    const unique = winner === xs.lastIndexOf(high)
+    f.inputs(xs)
+    const price = f.values[f.base]
+    assert.equal(price, 1 + high + xs.filter(Boolean).length)
+    for (const {w, i, input} of f.variants) {
+      const hit = unique && i === winner && w === mask
+      assert.equal(f.values[input], price - Number(hit))
+      if (hit) visible.add(input)
+    }
+    examined++
+  }
+  assert.equal(visible.size, target)
+  counts.push(target)
+}
+console.log(JSON.stringify({identification: counts, examined}))
