@@ -5,6 +5,76 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Named equality, exact escape and total-collapse bounds
+
+From `verification/cloud/lean4lean`, review the current archives with
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/lock_pair.py
+python3 -B indexed/lock_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[lock_pair.py](lock_pair.py) calls the preceding review without
+changing any historical record. The first command works offline.
+The second also compares LeanPort source bytes with the pinned
+checkout and exercises the inner verifier on 28 independent
+in-memory corruptions. These commands review records, without
+executing Rocq. The union now has **136 archives**, **987 distinct
+project objects**, **795 indexed modules** and **6,994 named queries**.
+
+| Series | Parent | Project objects | Libraries | Named queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| named | cells | 582 | 749 | 3,888 | 15 | 85 |
+| locked | marker | 347 | 511 | 2,299 | 9 | 37 |
+| prune | marker | 357 | 521 | 2,346 | 7 | 32 |
+| strict | marker | 361 | 525 | 2,375 | 1 | 4 |
+| Added since `7c4adbe4e` | | | | | 32 | 158 |
+
+The last two columns count new work once. Each row has a separate
+reproduction. The named series recompiles reference. Locked
+recompiles liftguard and eight route modules. Prune recompiles
+optimal. Strict repeats prune and the three earlier PeakStatic
+modules before proving the strict comparison. This ordering makes
+the total upper bound independently checkable without the static
+lower bounds. Overlapping modules are compared against earlier
+extensions on the same parent, including their compiler logs.
+Source, object and command inventories, distinct parent hashes,
+distinct kernel logs and the eight new result digests are checked.
+
+The eight fresh `rocq check -o` runs checked all project targets
+recursively. All 158 new assumption queries closed under the global
+context. The summaries report no axioms, type-in-type, unsafe
+(co)fixpoints or assumed positivity. Under indices not mattering,
+all list `eq_true`, `eq_dep` and `eq`. The named pair additionally
+lists `Joint.WrappedRunPattern.pat`. The installations share the
+same Rocq version and host. No claim of independent kernel
+implementations is made. Both project acceptance flags stay false.
+
+For a new build, pick the verified object tree in the parent column
+and an unused directory. For example,
+
+```sh
+python3 -B indexed/lock_pair.py --series strict --lean-root "$LEAN_ROOT" \
+  --build /workspace/scratch/marker-v1 /path/to/fresh-strict
+```
+
+Each series supports either parent extraction. Use `--series named`
+with cells. The new builds ran in RAM because the overlay had only
+about 21 MiB free at startup. Do not assume the temporary builds
+survive. The parent trees were checked before use. An inactive,
+unversioned `/workspace/scratch/twinhead-dev/.lia.cache` was
+compressed with gzip to keep room for Git. Its uncompressed
+SHA-256 was verified as
+`82186f3c307eb9d34b7add81c3497093107016ef44c76e5e60262baba24097d8`.
+It is outside the proof and audit inventories.
+
+[CALLS](CALLS.md) records the emitted LeanPort examples and the
+interrupted direct depth-32 computation. [LOCK](LOCK.md) describes
+the two selector experiments and their limits. Neither JavaScript
+results nor the separate finite examples are added to the count of
+archived assumption queries.
+
 ## Selector spectrum and named calls
 
 Run the combined review from `verification/cloud/lean4lean`.

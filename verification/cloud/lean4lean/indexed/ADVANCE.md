@@ -9,6 +9,75 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Current checkpoint after `7c4adbe4e`
+
+Read [CALLS](CALLS.md), [LOCK](LOCK.md) and the first section of
+[REPLAY](REPLAY.md). The earlier lists of next steps below are
+historical. This run started with a clean branch at `7c4adbe4e`,
+confirmed the original `2b232bc3b` ancestor and used the cached
+LeanPort checkout at `5aaf5789ca978a823f2bca76d8882281b61cdf79`.
+
+* [CallEqualPublic](CallEqualPublic.v) characterizes the public
+  equality result at every fuel for two named applications to
+  local programs and for both orders of an application against
+  a local program. [CallEqualPath](CallEqualPath.v) composes
+  successful paths in the same environment and context.
+* [CallChainPublic](CallChainPublic.v) treats arbitrary positive
+  depth for a repeated name applied to a local identity. The
+  public equality threshold is independent of the nesting depth.
+  [CallChainCap](CallChainCap.v) separates it from the WHNF
+  round cap. [CallChainNegative](CallChainNegative.v) starts with
+  a successful admission and gives a common WHNF and raw equality
+  without a typed application. Do not use raw equality as an
+  admission invariant.
+* [CallEqualWork](CallEqualWork.v) checks the strict work count
+  and a result-preserving shortcut for universe comparison. The
+  source checker has not changed.
+* [EscapeExact](EscapeExact.v) gives exact adaptive escape costs
+  for all marker and outside counts under the zero-origin promise.
+  [FilterTotal](FilterTotal.v) lowers the unrestricted upper bound
+  for a single hidden level to A+k+3, leaving a gap of k+1.
+  [FilterStrict](FilterStrict.v) proves that total collapse is
+  strictly cheaper to decide than numerical collapse for every
+  h ≥ 1. The minimum saving proved is 2^k. At h=9 and k=7 the
+  bounds imply a saving of at least 3,310.
+* The latest [reviewer](lock_pair.py) adds eight archives containing
+  32 new modules and 158 new closed queries. Keep the earlier
+  audits immutable and keep both project flags false.
+
+### Next proofs
+
+1. Generalize [CallChainInfer](CallChainInfer.v) and
+   [CallChainSemantic](CallChainSemantic.v) from one repeated name
+   to an application spine carrying a list of names and distinct
+   signatures. Start with two names and an arbitrary local
+   argument. Prove first-error order and the exact inference
+   threshold by a fold over adjacent result and domain types,
+   using [ReferenceInfer](ReferenceInfer.v) for the first edge.
+   Test a deliberately mismatched middle edge between two
+   well-typed endpoints. An outer constant function can hide
+   that error from reduction. Require the history certificate
+   for the declarative iff. Then connect the result to admission
+   and the explicit arrow-program computation trace.
+2. For total collapse start with h=2, k=0. The bounds are four
+   and five. Test whether four adaptive queries suffice with
+   unrestricted numeral prices. An attempted extra lower-bound
+   charge for the top line has to address a high full-marker
+   query that also detects deletion of the lower-cut floor.
+   Use [EscapeLock](EscapeLock.v) for prefix-consistent prices
+   and [EscapePack](EscapePack.v) for row replacement. A finite
+   height cap would change the question.
+3. For k positive the proof of [FilterTotal.outside](FilterTotal.v)
+   tries the outside routes before the marker axes. Once one is
+   free, a missing marker axis would itself witness the higher
+   cut, so it need never be tested separately in that branch.
+   The branch to improve first is [FilterHeavy](FilterHeavy.v).
+   Determine whether the last successful low winner constrains
+   which outside routes can still be free. Keep the two-hidden-level
+   question and its promise separate.
+
+---
+
 ## Current results since `b3e630e8f`
 
 * [Named applications](REFERENCE.md) use a real earlier constant.

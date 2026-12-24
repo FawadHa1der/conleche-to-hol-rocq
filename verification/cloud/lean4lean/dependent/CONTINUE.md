@@ -1,5 +1,20 @@
 # Continuing the injectivity work
 
+**Latest checked results.** Start with [the current continuation](../indexed/ADVANCE.md)
+and [paired review](../indexed/REPLAY.md). [Named equality](../indexed/CALLS.md)
+has a public/declarative correspondence for local arguments and
+repeated-name chains. An admitted constant function gives a
+counterexample to relying on raw equality or WHNF agreement for
+typing. [The new selector proofs](../indexed/LOCK.md) settle the
+zero-origin escape cost in every dimension. For a public marker
+output total collapse is strictly cheaper to decide adaptively
+than numerical collapse. The unrestricted total optimum above
+width two remains open within k+1 queries. Keep
+`full_port_complete=false` and `proof_acceptance=false`.
+The following notes record earlier checkpoints.
+
+---
+
 **Current results.** Begin with [the continuation](../indexed/ADVANCE.md)
 and [paired review](../indexed/REPLAY.md). [Named calls](../indexed/REFERENCE.md)
 now connect checker lookup, typing and admission in linked histories.
