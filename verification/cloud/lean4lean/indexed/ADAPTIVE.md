@@ -119,8 +119,8 @@ the upper strategy into the same machine model.
 * [adaptive.mjs](adaptive.mjs) independently saturated columns, searched
   decision trees and replayed 86,200 triples. With all coordinates
   capped at two, it found a minimum of **six** at arity three. With
-  unrestricted heights the search found five. The height-two minimum
-  of six remains experimental. Use `--trees` for the witnesses.
+  unrestricted heights the search found five. [HEIGHT.md](HEIGHT.md)
+  gives the checked tradeoff at all heights. Use `--trees` for the witnesses.
 
 The [shared-block cut table](RAYS.md) answers a different question.
 Its bounded selector spectrum and total-collapse criterion remain in
