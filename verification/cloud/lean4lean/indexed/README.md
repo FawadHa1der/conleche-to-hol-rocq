@@ -1,0 +1,203 @@
+# What an index can recover
+
+A proposition with a single constructor can store a proposition `P`
+as data. If the constructor has type `Π P : Prop, B P`, the index of
+the result already tells us which field was supplied. An eliminator
+can return that field without examining a proof. Hiding the index
+changes the answer, even though there is still only one constructor.
+
+These results use the executable and declarative judgments of
+[pinned LeanPort](https://github.com/FawadHa1der/lean4lean-to-rocq-hol/tree/5aaf5789ca978a823f2bca76d8882281b61cdf79/rocq).
+For the exact shared-universe spectrum and executable gate for two
+constructors, see [the indexed limit](LIMIT.md). Other results include [the admission correspondence](IotaBridge.v),
+[the two rejected proposals](Contrasts.v), [the open program theorem](LabelledProgram.v)
+and [the strict order on constant-free judgments](LimitOrder.v).
+See [replay](REPLAY.md) for kernel evidence and [continuation](CONTINUE.md)
+for the remaining work.
+
+## The gate is sufficient on these inputs and stricter than injectivity
+
+Use the three [concrete inputs](../next/Singleton.v) with the original
+names, parameter lists and generated rule bodies. A small recursor
+eliminates into Prop. A large one has a fresh motive universe.
+
+| Case | Result of `C P` | Generated | If small | If large |
+|---|---|---|---|---|
+| Direct | `B P` | large | injective | injective |
+| Wrapped | `B ((λ X : Prop, X) P)` | small | injective | injective |
+| Hidden | `B` | small | injective | fails product cancellation |
+
+Here **injective** means all four fields of LeanPort's
+`DefEqInjectivity`. Each row concerns a separate declaration update.
+The two right columns include counterfactual declarative proposals.
+**The executable rejects both enlarged Wrapped and enlarged Hidden.**
+Only Hidden with a potentially positive motive is unsafe in this table.
+[SingletonCases.v](SingletonCases.v) handles any well-scoped target,
+using evaluation at all ones to test whether it is identically zero.
+
+[Prefix.transport](Prefix.v) quantifies over all prior executable
+environments, fuels and submitted recursor lists. Success is equivalent
+to availability of the three names and success on the empty environment
+returning the generated block. The new list is exactly that block
+followed by the old environment. With either canonical proposal a
+duplicate name takes precedence over fuel exhaustion. For fresh names
+fuel below two declines, and from two on only the generated size succeeds.
+
+[SingletonBridge.bridge](SingletonBridge.v) starts from a declarative
+history with injectivity. Its cross-environment hypothesis is agreement
+on absent names. It projects the three **returned** declarations,
+extends the history with one `VDInduct`, preserves old lookups and
+identifies the exact new equation. The new signatures match the reader.
+Full signature agreement is also preserved when it holds initially.
+[IndexedProject.v](IndexedProject.v) and [HiddenProject.v](HiddenProject.v)
+check the metadata and binder shapes, read the signatures and branch,
+and reconstruct the application and result type. They cover these
+blocks and a restricted expression fragment. A projection alone is
+insufficient evidence of successful admission.
+
+### Why large elimination works here
+
+At a well-scoped universe `u`, write the indexed rule as
+
+    F M minor (index P) (C P)  ≡  minor P
+
+For Direct, `index P = P`. For Wrapped, one beta step gives that
+equality. Under `i : Prop, t : B i`, proof irrelevance compares `t`
+with `C i` after index conversion. This lets us type
+
+    F ≡ λ M minor i t, minor i
+
+[IndexedDelta.iota_iff_delta](IndexedDelta.v) proves both directions
+inside any closed environment with the three required signatures.
+It opens the lambda-bound rule at fresh variables, compares the
+constructor with an arbitrary proof and uses eta at dependent products.
+[IndexedExtension.extension](IndexedExtension.v) proves equality of
+**all** typed judgments with the ordinary extension by two constants
+and one definition. [RuleReplacement.v](RuleReplacement.v) transports
+injectivity, including the depth-sensitive field. [BlockWeakening.v](BlockWeakening.v)
+separately proves that freshness is necessary and sufficient to reuse
+a previously well-formed declarative inductive block in a larger
+ordered environment.
+
+### What the machine actually compares
+
+[IotaBridge.admitted_open](IotaBridge.v) joins admission, declaration
+history, the executable's open branch context, both terms and the
+inferred result type in one theorem. For every successful proposal,
+even above an arbitrary matching prefix, both sides infer that type
+at fuel two or higher, the call reduces to the branch at four or
+higher, and checked equality succeeds at five or higher. The result
+is a `VIsDefEq` judgment in the translated well-formed context.
+[ExecutableIota.v](ExecutableIota.v) sharpens these bounds on the
+empty prefix and proves symbolic core reduction with extra arguments.
+
+A negative control fixes Direct's motive to return Prop and its minor
+to return the field. Put `⊥ = Π X : Prop, X` and `⊤ = ⊥ → ⊥`.
+Pass `⊤` as the index and `C ⊥` as the major. The reducer reads the
+field and returns `⊥` from fuel four. Raw `defeq` says true from five.
+Inference and `check_defeq` both reject with `TypeMismatch` from six.
+Below each threshold that operation declines. [IndexMismatch.mismatch](IndexMismatch.v)
+also proves that the translated call has **no declarative type**.
+More generally, for closed constant-free propositions P and Q typed
+in the empty theory, this particular call with index Q and major
+`C P` is typable exactly when P and Q are definitionally equal there.
+The converse direction uses a separating interpretation `B P := P → P`
+and interprets C by the identity at each P.
+
+## A level below S(1)
+
+The polymorphic Church-selector test S(v) compares two projections
+that take an arbitrary `X : Sort v` and two inhabitants of X.
+The [new fixed-domain test](PropSelectors.v) compares just
+
+    (λ P Q : Prop, P) ≡ (λ P Q : Prop, Q) : Prop → Prop → Prop
+
+It is equivalent to equality of any two propositions at Prop in any
+well-formed context. S(1) implies it. **The converse fails even in a
+single well-formed declarative inductive history.** The large Hidden
+proposal is the counterexample. The [recovery argument](HiddenCollapse.v)
+applies the recursor with a minor that returns the hidden proposition,
+using an extra argument to reach the required universe. The majors
+are proofs of the same B. Their equality therefore equates arbitrary
+propositions. [HiddenGraph.v](HiddenGraph.v) interprets Prop by an
+empty graph with just one element up to graph equivalence while
+retaining distinguishable data in positive sorts. This rules out S(1).
+[HiddenTransfer.v](HiddenTransfer.v) and [HiddenSafety.v](HiddenSafety.v)
+independently retain rank uniqueness, sort injectivity and disjointness
+of sort and product heads.
+
+The two rejected histories in [Contrasts.separation](Contrasts.v)
+agree on **every** numerical and symbolic S(v) query. Only levels
+equivalent to zero pass. Yet one history is injective and the other
+types all labelled programs and loses typing in one closed beta step.
+This refutes using that entire spectrum alone as a general safety test.
+
+[MixedOrder.mixed_order](MixedOrder.v) proves the exact order of
+inclusion on constant-free judgments for the displayed representatives.
+
+    empty  <  proposition selectors  <  S(1)  <  S(2)  <  …
+           <  all numerical ranks  <  total collapse
+
+The order concerns the context, both endpoints and their common type
+all free of constants. [HiddenPure.v](HiddenPure.v) identifies precisely
+the additional equation required by the Hidden case.
+[IndexedErase.v](IndexedErase.v) eliminates the safe indexed signatures
+and equation. The positive finite ranks and total collapse use the
+[earlier two-branch histories](../next/SparseSpectrum.v). The initial
+limit representative in MixedOrder is the [promotion example](../next/PROMOTE.md),
+certified as `VEnvWF` only. [LimitOrder.history_order](LimitOrder.v)
+now realizes the same chain entirely with declarative histories by
+using a nonempty indexed family at the numerical limit. Neither order
+theorem classifies all environments or all theories sharing those spectra.
+
+## A single open typing test for universal programming
+
+For **every** `VEnvWF E`, the following conditions are equivalent.
+
+1. At universe-parameter count zero, in the context `P : Prop`,
+   the term `λ x : ⊥, x` has type P.
+2. Any two well-formed propositions in a common context are connected
+   by a finite path of conversions, possibly at different sorts.
+3. Every closed rendered untyped program inhabits every proposition.
+4. This extends to open programs whose free slots contain proofs,
+   with an arbitrary finite arrow tree on each lambda and on the
+   output. Each leaf may denote a proposition depending on the
+   ambient context. The shared leaf assignment shifts under binders.
+
+[GenericProgram.v](GenericProgram.v) peels conversions at the identity's
+body and lifts the variable's conversion path back through a product.
+[LabelledProgram.v](LabelledProgram.v) proves the open result,
+capture-avoiding beta simulation, exact weak-head reachability and
+halting correspondence after labels are erased. Compatible reduction
+has a forward simulation. Annotations can themselves reduce.
+The fixed-domain selector equation suffices for all four conditions.
+Under rank uniqueness it is also necessary.
+
+In any such universal environment, [ProgramEscape.v](ProgramEscape.v)
+and [ProgramCollapse.v](ProgramCollapse.v) prove equivalence of total
+collapse, product cancellation, ordinary parallel beta soundness and
+weak-head preservation with empty patterns. Even the stated cancellation
+test at one closed pair of double probes suffices. In the enlarged Hidden
+history, [HiddenStrategy.v](HiddenStrategy.v) relates typed loss of all
+types to source weak-head halting for each relation between weak-head
+and compatible reduction. Its classifier results concern closed source
+programs on the specified Scott encodings.
+
+## Independent experiments
+
+[experiment.mjs](experiment.mjs) enumerates all 499 maps between
+sets of sizes zero through four. Exactly the 89 injections admit every
+binary minor on the observed fibres. Among 161,267 legal dependent
+map, motive and minor combinations, 29,548 have solutions on the
+observed indices with no total extension. An unobserved index can
+demand a value in an empty set. These are finite JavaScript checks.
+
+[Fibres.v](Fibres.v) proves the underlying criteria independently
+for a function with constructive preimage search and decidable field
+equality. Binary recovery on observed indices is equivalent to
+injectivity. Total solutions for **all** legal dependent binary
+specifications require exactly bijectivity. This set-level theorem
+does not certify a LeanPort admission rule.
+
+The separate machine and full-port audits remain open.
+`full_port_complete=false` and `proof_acceptance=false`.

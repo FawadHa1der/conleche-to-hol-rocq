@@ -1,5 +1,10 @@
 # Continuing the injectivity work
 
+**Latest continuation** — [indexed research](../indexed/CONTINUE.md),
+[shared-universe decision procedure](../indexed/LIMIT.md) and
+[paired recursive checks](../indexed/REPLAY.md). The historical
+instructions and open questions below describe the earlier checkpoint.
+
 The research branch is `research/dependent-observers` in
 `FawadHa1der/conleche-to-hol-rocq`. It began at `e865133ac`. No changes
 to the LeanPort repository are needed to replay. For the independent

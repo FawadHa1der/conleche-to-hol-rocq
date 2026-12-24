@@ -1,5 +1,10 @@
 # Continuing after the selector and admission proofs
 
+**Latest continuation** — [indexed research](../indexed/CONTINUE.md),
+[shared-universe decision procedure](../indexed/LIMIT.md) and
+[paired recursive checks](../indexed/REPLAY.md). The historical
+instructions and open questions below describe the earlier checkpoint.
+
 Work on `research/dependent-observers` in
 `FawadHa1der/conleche-to-hol-rocq`. Fetch and compare with the remote
 before changing anything. Preserve later changes, earlier source pins
