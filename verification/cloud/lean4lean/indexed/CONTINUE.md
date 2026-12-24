@@ -1,5 +1,10 @@
 # Continue from the shared-universe family
 
+**Update** — [NEXT.md](NEXT.md) supersedes this checkpoint. The
+[composition problem](COMPOSITION.md), [open branches, prefix and
+program reduction](MACHINE.md) below have since been addressed within
+the scopes described there. The original plan follows.
+
 Use `research/dependent-observers` in
 `FawadHa1der/conleche-to-hol-rocq`. Check local history and working
 files, fetch, compare and preserve later commits before editing. Keep

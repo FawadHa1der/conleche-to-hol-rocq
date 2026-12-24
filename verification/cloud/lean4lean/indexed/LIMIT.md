@@ -150,3 +150,7 @@ Among 12,090 unordered pairs of the 155 distinct sampled tables,
 one rule can supply 1 and another can supply `imax (u+1) u`.
 These counts concern finite abstractions. The single-recursor
 theorem does not establish a correspondence for a combined block.
+
+[The subsequent composition proof](COMPOSITION.md) realizes this
+pair and decides every finite list within the same declaration.
+[The executable](MACHINE.md) rejects the pair.

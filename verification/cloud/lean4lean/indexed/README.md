@@ -1,5 +1,11 @@
 # What an index can recover
 
+**Latest results** — [Two recursors can jointly reach every numerical
+rank](COMPOSITION.md) while no finite list in this family reaches
+total collapse. [Public weak-head reduction](MACHINE.md) agrees with
+erased lambda programs even with open, independently annotated binders.
+The executable rejects the proposed two-recursor histories.
+
 A proposition with a single constructor can store a proposition `P`
 as data. If the constructor has type `Π P : Prop, B P`, the index of
 the result already tells us which field was supplied. An eliminator
@@ -12,7 +18,7 @@ For the exact shared-universe spectrum and executable gate for two
 constructors, see [the indexed limit](LIMIT.md). Other results include [the admission correspondence](IotaBridge.v),
 [the two rejected proposals](Contrasts.v), [the open program theorem](LabelledProgram.v)
 and [the strict order on constant-free judgments](LimitOrder.v).
-See [replay](REPLAY.md) for kernel evidence and [continuation](CONTINUE.md)
+See [replay](REPLAY.md) for kernel evidence and [continuation](NEXT.md)
 for the remaining work.
 
 ## The gate is sufficient on these inputs and stricter than injectivity

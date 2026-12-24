@@ -1,7 +1,8 @@
 # Continuing after the selector and admission proofs
 
-**Latest continuation** — [indexed research](../indexed/CONTINUE.md),
-[shared-universe decision procedure](../indexed/LIMIT.md) and
+**Latest continuation** — [next questions](../indexed/NEXT.md),
+[recursor composition](../indexed/COMPOSITION.md),
+[executable correspondence](../indexed/MACHINE.md) and
 [paired recursive checks](../indexed/REPLAY.md). The historical
 instructions and open questions below describe the earlier checkpoint.
 
