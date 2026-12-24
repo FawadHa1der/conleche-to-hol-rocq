@@ -1,5 +1,16 @@
 # What an index can recover
 
+**New checkpoint.** [Rank one](ORIGIN.md) forces a single-rule
+collapse when no row crosses at the origin. [Adaptive rank queries](ADAPTIVE.md)
+need five evaluations at three parameters and successor depth zero.
+[Active completion](COMPLETION.md) identifies the work left by a
+mixed public call. [Arrow programs inside choices](SWITCH.md)
+have an exact halting correspondence and a separate criterion for
+typing every leaf. [Admission](RESUME.md) resumes comparison under
+exposed binders. See [next proofs](ADVANCE.md) and [replay](REPLAY.md).
+
+---
+
 **Current results.** [Wrapped programs](WRAPPED.md) now have an
 exact reduction path starting from the wrapped reading. [Mixed
 histories](MIXED.md) handle reached calls to both generated recursors.

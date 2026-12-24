@@ -1,3 +1,90 @@
+# Continue from rank one and active completion
+
+Work only on `research/dependent-observers`. Fetch and compare before
+edits. Preserve old evidence, the arity trees and historical proof sources.
+Keep Pages aside, `full_port_complete=false` and `proof_acceptance=false`.
+
+## Results to build on
+
+* [Rank one and total collapse](ORIGIN.md) gives a linear number of
+  valuations per rule to decide rank one. Without an origin crossing,
+  every positive rank forces total collapse by a single original rule.
+  This is about valid declarative blocks, with no depth restriction.
+* [Active completion](COMPLETION.md) answers the previous mixed path
+  question. A readable public success in the supported certified
+  histories is a prefix of a terminating active reduction. Any residual
+  work only changes one demanded major. Independent typed examples
+  separate public fuel, prefix length and remaining steps.
+* [Compiled choices](SWITCH.md) relate the actual mixed public run and
+  active normal forms to untyped weak-head halting of arbitrary open
+  arrow-tree programs. They give the entire public fuel interval at
+  each active length, and detect the typing of unused branches.
+* [Resumed binder comparison](RESUME.md) recovers the previously
+  missed proposal and is complete for the delayed header family.
+* [Adaptive rank tests](ADAPTIVE.md) give exact fixed-list minima for
+  selector triples. At successor depth zero, adaptive query counts
+  are strictly smaller in every arity ≥ 2. The exact minima at arities
+  two and three are three and five.
+
+## Next proof for the correspondence
+
+**Prove both directions on a class with genuine dynamic dispatch.**
+The current program leaves are arbitrary but `SwitchKey` fixes each
+choice statically. Replace the constant returned by the minor with a
+Church Boolean program applied to the two constructors. Keep the
+seven-action environment. Start with an executable identity chain
+around a selector, then arbitrary closed labelled terms with a
+two-argument observation. Test these three outcomes separately.
+
+1. A left or right constructor selects a terminating program while
+   the other branch loops.
+2. A nonterminating major gives no public success even with two
+   normal branches.
+3. A neutral result or a constructor applied to the wrong number of
+   arguments misses. Compare the stored major with its active
+   completion using `JointPublic.outcome` and `JointRest.repair`.
+
+For the positive direction use [SwitchSteps](SwitchSteps.v) and
+[JointRoute.take_two](JointRoute.v). A reverse theorem from general
+active termination alone would also have to handle the
+[100,000-round cap](HEAD.md). Preserve the clean versus untypable
+controls in [SwitchControl](SwitchControl.v). Separate operational
+results from declarative typing and public checked conversion.
+
+## Other concrete tests
+
+* **Collapse with an origin crossing.** Compute the maximum output
+  reachable from a zero input in one row. Conjecture that whenever
+  u(0)=0, its zero valuations are described by a set of coordinates
+  forced to zero. Take the union of the two sets at max and the set
+  of the right argument at imax. Give every other coordinate the same
+  free parameter. Use [OriginAxis.v](OriginAxis.v) to justify the
+  domain, then monotonicity and `ceiling` to compute the supremum.
+  Check against 0 → 1, 0 → x and a union of constant steps. This
+  only handles the first stage. At a positive cut the sublevel set
+  of imax(x,y) can fail to be closed under coordinatewise maximum.
+* **Admission.** Extend [ResumeFamily.route_exact](ResumeFamily.v)
+  to two dependent arguments with different binder domains. Include
+  negative controls where a successful comparison of the domains
+  masks a failed body comparison. Retain every previous positive
+  prediction at identical budgets.
+* **Adaptive queries.** Prove or refute the experimental minimum six
+  for U=3 with coordinates bounded by two. The positive tie breaking
+  in [AdaptiveOrder](AdaptiveOrder.v) can produce a three. Use the
+  twenty weak orders allowed at height two instead. Look for a
+  scalable lower bound for U ≥ 4.
+
+## Recovery
+
+The run started from a clean matched `12ffb5d19`, 155 commits after
+`2b232bc3b`. Host RAM was about 17 GiB with a 16 GiB cgroup limit,
+no swap, five visible CPUs and four of quota. Workspace disk had
+about 4.4 GiB available at entry. Recheck before rebuilding.
+The [replay guide](REPLAY.md) identifies the parents, archived pairs
+and the order of the new modules. The historical notes follow.
+
+---
+
 # Continue from mixed evaluation and the exact sampling bound
 
 Keep the research branch `research/dependent-observers`. Fetch it and

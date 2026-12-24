@@ -1,5 +1,16 @@
 # Continuing the injectivity work
 
+**Latest checkpoint.** Start from the [next proofs](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). Read the
+[rank-one collapse criterion](../indexed/ORIGIN.md),
+[adaptive comparison bounds](../indexed/ADAPTIVE.md),
+[mixed active completion](../indexed/COMPLETION.md),
+[choice-tree correspondence and typing](../indexed/SWITCH.md) and
+[admission after exposing a binder](../indexed/RESUME.md).
+Both acceptance flags remain false. The results below are historical.
+
+---
+
 **Current checkpoint.** See the [next proof target](../indexed/ADVANCE.md),
 [wrapped arrow paths](../indexed/WRAPPED.md), [mixed recursors and
 open indices](../indexed/MIXED.md), [lazy admission](../indexed/LAZY.md)
