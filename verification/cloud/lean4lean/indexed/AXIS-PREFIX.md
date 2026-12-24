@@ -132,8 +132,7 @@ arity and depth settings. The two-board test agreed throughout.
 The experiment also checked 11,923 ordered rows and 1,676 ordered
 two-row signature pairs. The universal claims above come from Rocq.
 
-An open direction is the recognition cost when the syntax is hidden.
-Can one use fewer than U high-axis evaluations plus the origin and
-two boards to decide imax eliminability for all levels at fixed
-arity and depth? The two examples about boards separate these
-particular tests. They do not prove a general sampling lower bound.
+[Hidden recognition](HIDDEN.md) resolves the evaluation count
+and height question for every depth bound at arity at least two.
+The two boards alone only separate the particular tests above.
+The optimality proof uses disjoint families of competitors.

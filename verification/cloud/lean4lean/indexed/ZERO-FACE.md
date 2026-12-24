@@ -95,7 +95,10 @@ tests. It also checked 971 ordered pairs of clean row signatures.
 These are experiments. The universal statements above use the Rocq
 theorems.
 
-## Next question
+## Follow-up
+
+[Axis prefixes](AXIS-PREFIX.md) now answer the question below and
+characterize the full class of outputs equivalent to imax-free levels.
 
 Can the numerical prefix in `enabled` also be checked on axes when
 the output is built without imax? Try proving that every v(xs) is
