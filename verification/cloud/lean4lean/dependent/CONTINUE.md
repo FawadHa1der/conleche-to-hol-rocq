@@ -1,8 +1,8 @@
 # Continuing the injectivity work
 
-**Latest continuation** — [next questions](../indexed/NEXT.md),
-[recursor composition](../indexed/COMPOSITION.md),
-[executable correspondence](../indexed/MACHINE.md) and
+**Latest continuation** — [next questions](../indexed/RESEARCH.md),
+[independent universes](../indexed/INDEPENDENT.md),
+[executable correspondence](../indexed/EXECUTION.md) and
 [paired recursive checks](../indexed/REPLAY.md). The historical
 instructions and open questions below describe the earlier checkpoint.
 

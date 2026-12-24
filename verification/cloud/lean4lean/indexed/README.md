@@ -1,6 +1,11 @@
 # What an index can recover
 
-**Latest results** — [Two recursors can jointly reach every numerical
+**Latest results** — [Independent universe parameters](INDEPENDENT.md)
+give an exact criterion for total collapse. [Executable checks](EXECUTION.md)
+now cover open calls at all checked levels, arbitrary applications of
+identities and mixed admission histories in a restricted fragment.
+
+**Shared-universe results** — [Two recursors can jointly reach every numerical
 rank](COMPOSITION.md) while no finite list in this family reaches
 total collapse. [Public weak-head reduction](MACHINE.md) agrees with
 erased lambda programs even with open, independently annotated binders.
@@ -18,7 +23,7 @@ For the exact shared-universe spectrum and executable gate for two
 constructors, see [the indexed limit](LIMIT.md). Other results include [the admission correspondence](IotaBridge.v),
 [the two rejected proposals](Contrasts.v), [the open program theorem](LabelledProgram.v)
 and [the strict order on constant-free judgments](LimitOrder.v).
-See [replay](REPLAY.md) for kernel evidence and [continuation](NEXT.md)
+See [replay](REPLAY.md) for kernel evidence and [continuation](RESEARCH.md)
 for the remaining work.
 
 ## The gate is sufficient on these inputs and stricter than injectivity

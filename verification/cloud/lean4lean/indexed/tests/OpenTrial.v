@@ -5,15 +5,15 @@ From LeanPort Require Import Syntax Checker Universes.
 From Joint Require Import LimitGate DualOpen CrossBase.
 Import ListNotations.
 
-Fixpoint levels fuel n :=
+Fixpoint levels (ps:list name) fuel n :=
   match fuel with 0 => [] | S f =>
   match n with
   | 0 => []
-  | 1 => [LZero; u]
-  | S m => map LSucc (levels f m) ++
+  | 1 => LZero :: map LParam ps
+  | S m => map LSucc (levels ps f m) ++
       flat_map (fun p =>
         flat_map (fun a => flat_map (fun b => [LMax a b; LIMax a b])
-          (levels f (m-p))) (levels f p)) (seq 1 (m-1))
+          (levels ps f (m-p))) (levels ps f p)) (seq 1 (m-1))
   end end.
 
 Definition verdict {A} (r:result A) :=
@@ -23,15 +23,18 @@ Definition verdict {A} (r:result A) :=
   | Decline OutOfFuel => 0
   | _ => 3
   end.
-Definition agrees v b i n :=
+Definition agrees ps v b i n :=
   let expected := if Bool.eqb b i || Nat.eqb (level_eval (fun _ => 1) v) 0 then 1 else 2 in
   let time := match normalize_level (n-6) v with Accept _ => true | _ => false end in
   let pred := if Bool.eqb b i then 2 <=? n else time in
   let ready := if Bool.eqb b i then 3 <=? n else time in
-  Nat.eqb (verdict (call [] [alpha] n v b i)) (if pred then expected else 0) &&
-  Nat.eqb (verdict (compare [] [alpha] n v b i)) (if ready then expected else 0).
-Definition all_runs v :=
-  forallb (fun b => forallb (fun i => forallb (agrees v b i) (seq 0 14))
+  Nat.eqb (verdict (call [] ps n v b i)) (if pred then expected else 0) &&
+  Nat.eqb (verdict (compare [] ps n v b i)) (if ready then expected else 0).
+Definition all_runs ps v :=
+  forallb (fun b => forallb (fun i => forallb (agrees ps v b i) (seq 0 14))
     [true;false]) [true;false].
-Definition cases := flat_map (levels 6) (seq 1 6).
-Eval vm_compute in (length cases, length (filter (fun v => negb (all_runs v)) cases)).
+Definition trial ps k :=
+  let cases := flat_map (levels ps k) (seq 1 k) in
+  (length cases, length (filter (fun v => negb (all_runs ps v)) cases)).
+Eval vm_compute in trial [alpha] 6.
+Eval vm_compute in trial [beta;alpha] 5.

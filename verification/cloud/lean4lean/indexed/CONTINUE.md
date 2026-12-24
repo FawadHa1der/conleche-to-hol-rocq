@@ -1,5 +1,9 @@
 # Continue from the shared-universe family
 
+**Latest continuation** — [RESEARCH.md](RESEARCH.md) follows the
+[independent-universe decision procedure](INDEPENDENT.md) and
+[executable correspondence](EXECUTION.md). The earlier handoff follows.
+
 **Update** — [NEXT.md](NEXT.md) supersedes this checkpoint. The
 [composition problem](COMPOSITION.md), [open branches, prefix and
 program reduction](MACHINE.md) below have since been addressed within

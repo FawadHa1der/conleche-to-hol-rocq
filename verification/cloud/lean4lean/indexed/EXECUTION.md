@@ -66,10 +66,12 @@ extension F. The first equivalence uses [DualReader.type_exact](DualReader.v)
 in its original environment.
 
 An independent finite VM run of [OpenTrial](tests/OpenTrial.v)
-enumerated all 556 expressions through six nodes over zero, one
-parameter, successor, max and imax. It compared both public
-typechecking verdicts for two constructors, two indices and fuels
-0 through 13 with the predicted decisions. No expression disagreed.
+enumerated 556 expressions through six nodes with one parameter
+and 411 through five nodes with two parameters in reverse order.
+The grammar includes zero, parameters, successor, max and imax.
+It compared public inference and checked comparison for both
+constructors, both indices and fuels 0 through 13 with the predicted
+decisions. All 108,304 verdicts agreed.
 This is a computation on the empty prefix. It uses the checker and
 the level normalizer directly, independently of the proof of the
 formulas. It does not certify the inferred output type.

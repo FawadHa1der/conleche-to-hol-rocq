@@ -1,5 +1,9 @@
 # Continue from composition and the executable program theorem
 
+**Latest continuation** — [RESEARCH.md](RESEARCH.md) follows the
+[independent-universe decision procedure](INDEPENDENT.md) and
+[executable correspondence](EXECUTION.md). The earlier handoff follows.
+
 Stay on `research/dependent-observers` in
 `FawadHa1der/conleche-to-hol-rocq`. Inspect the checkout and compare
 with the fetched branch tip before editing. Preserve newer commits,
