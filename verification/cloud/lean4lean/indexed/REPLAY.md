@@ -5,6 +5,91 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Mixed completion, rank one and adaptive queries
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/joint_pair.py --lean-root "$LEAN_ROOT"
+python3 -B next/series.py --lean-root "$LEAN_ROOT"
+python3 -B dependent/review_all.py --git --lean-root "$LEAN_ROOT"
+for f in arrows/experiment.mjs next/experiment.mjs indexed/*.mjs; do
+  node --check "$f" && node "$f" --check || exit 1
+done
+```
+
+[joint_pair.py](joint_pair.py) verifies **50 indexed archives**. Omit
+`--lean-root` and `--git` for offline review. The prior reviewers and
+archived records are unchanged. The new reviewer pins twelve more
+manifests and checks the exact parent order and module suffix of each
+new pair. It compares all shared source, compiler output and object
+digests between builds using the same parent. For each pair, both
+toolchain extractions must agree on the objects, compiler logs, named
+queries, dependency inventory and kernel summary. The parent records,
+timings and raw kernel log digests are separate. Review alone does
+not recompile the sources or invoke the kernel.
+
+| Fresh builds | Project libraries | With dependencies | Closed named queries |
+|---|---:|---:|---:|
+| [target](../../evidence/lean4lean-target-v1/check.log) and [reproduction](../../evidence/lean4lean-target-reproduction-v1/check.log) | 356 | 523 | 2,481 |
+| [resume](../../evidence/lean4lean-resume-v1/check.log) and [reproduction](../../evidence/lean4lean-resume-reproduction-v1/check.log) | 331 | 498 | 2,336 |
+| [joint](../../evidence/lean4lean-joint-v1/check.log) and [reproduction](../../evidence/lean4lean-joint-reproduction-v1/check.log) | 354 | 521 | 2,427 |
+| [choice](../../evidence/lean4lean-choice-v1/check.log) and [reproduction](../../evidence/lean4lean-choice-reproduction-v1/check.log) | 411 | 578 | 2,938 |
+| [adaptive](../../evidence/lean4lean-adaptive-v1/check.log) and [reproduction](../../evidence/lean4lean-adaptive-reproduction-v1/check.log) | 258 | 425 | 1,733 |
+| [origin](../../evidence/lean4lean-origin-v1/check.log) and [reproduction](../../evidence/lean4lean-origin-reproduction-v1/check.log) | 229 | 393 | 1,497 |
+
+Every fresh build invoked `rocq check -o` recursively over its entire
+project list. Each named assumption query closed. The summaries report
+no axioms, reliance on type-in-type, unsafe fixpoints or assumed
+positivity. Set is predicative. Rewrite rules are disabled.
+
+**Index reliance remains visible.** The target, resume, joint and
+choice pairs include `Joint.WrappedRunPattern.pat` under “Inductives
+relying on indices not mattering” alongside `eq_true`, `eq_dep` and
+`eq`. Adaptive and origin contain only the three historical entries.
+The reviewer checks the distinction. The repetitions share the same
+host and kernel implementation.
+
+| Added since `12ffb5d19` | Modules | Named queries |
+|---|---:|---:|
+| [Joint active rules and checks](COMPLETION.md) | 12 | 67 |
+| [Independent prefix, residual and depth witnesses](COMPLETION.md) | 4 | 42 |
+| [Mixed arrow choices](SWITCH.md) | 8 | 64 |
+| [Resuming binder comparison](RESUME.md) | 6 | 44 |
+| [Selector triples and adaptive queries](ADAPTIVE.md) | 13 | 76 |
+| [Rank one and the origin condition](ORIGIN.md) | 2 | 19 |
+| Total | 45 | 312 |
+
+The indexed archive union now has **513 distinct project objects and
+3,911 named queries**, counting shared items once. The objects include
+192 baseline and 321 indexed modules. This union is drawn from
+overlapping runs. Neither the historical 195-target job nor the
+full-port acceptance audit is concluded here.
+`full_port_complete=false` and `proof_acceptance=false`.
+
+### Rebuilding the six new pairs
+
+Start with a checked [arity tree](../next/REPLAY.md) and choose a
+fresh directory per build. Repeat with the second toolchain extraction
+and corresponding arity tree. The paths used here were `/tmp/sid/env`
+and `/tmp/toolchain-v1/env` with `/tmp/arity-v1` and
+`/tmp/arity-reproduction-v1` respectively. Scratch outputs under
+`/workspace/scratch` used the series name plus `-v1` or
+`-reproduction-v1`. Preserve existing directories. Stagger the
+recursive checks to stay within the cgroup memory limit.
+
+```sh
+for tag in target resume joint choice adaptive origin; do
+  python3 -B indexed/joint_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag" || exit 1
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT" || exit 1
+done
+```
+
+The independent JavaScript programs including `active.mjs`,
+`twin-ray.mjs`, `adaptive.mjs` and `origin.mjs` use Node (24.22.3
+here). Experimental result counts are separate from the theorem
+queries. The earlier replay instructions follow.
+
 ## Mixed reduction, lazy hints and minimum level tests
 
 ```sh
