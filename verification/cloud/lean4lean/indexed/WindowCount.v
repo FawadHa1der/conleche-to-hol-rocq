@@ -6,31 +6,30 @@ Import ListNotations.
 Set Implicit Arguments.
 Unset Strict Implicit.
 
-Definition width h := S (h+h).
-Definition window (h:nat) (w:word) :=
-  skipn (S h) w <> repeat true h /\ firstn h (List.tl w) <> repeat false h.
+Definition width h k := S (h+k).
+Definition window (h k:nat) (w:word) :=
+  skipn (S k) w <> repeat true h /\ firstn k (List.tl w) <> repeat false k.
 
-Definition exceptions h :=
-  map (fun r => r ++ repeat true h) (words (S h)) ++
-  map (fun r => hd false r :: (repeat false h ++ List.tl r)) (words (S h)).
+Definition exceptions h k :=
+  map (fun r => r ++ repeat true h) (words (S k)) ++
+  map (fun r => hd false r :: (repeat false k ++ List.tl r)) (words (S h)).
 
-Lemma exception_count h : length (exceptions h) = 2^(h+2).
+Lemma exception_count h k : length (exceptions h k) = (2^(S k) + 2^(S h)).
 Proof.
-  unfold exceptions. rewrite length_app,!length_map,SparseQueries.count.
-  replace (h+2) with (S (S h)) by lia. cbn [Nat.pow]. lia.
+  unfold exceptions. rewrite length_app,!length_map,!SparseQueries.count. reflexivity.
 Qed.
 
-Lemma split_window h w : length w = width h -> window h w \/ In w (exceptions h).
+Lemma split_window h k w : length w = width h k -> window h k w \/ In w (exceptions h k).
 Proof.
   intro len. unfold width in len. unfold exceptions. rewrite in_app_iff.
-  destruct (list_eq_dec Bool.bool_dec (skipn (S h) w) (repeat true h)) as [eq|ne].
-  - right;left. apply in_map_iff. exists (firstn (S h) w). split.
+  destruct (list_eq_dec Bool.bool_dec (skipn (S k) w) (repeat true h)) as [eq|ne].
+  - right;left. apply in_map_iff. exists (firstn (S k) w). split.
     + rewrite <-eq. apply firstn_skipn.
     + apply lengths. rewrite length_firstn. lia.
-  - destruct (list_eq_dec Bool.bool_dec (firstn h (List.tl w)) (repeat false h))
+  - destruct (list_eq_dec Bool.bool_dec (firstn k (List.tl w)) (repeat false k))
         as [eq|bad];[|now left].
     right;right. destruct w as [|b w];[discriminate|]. cbn [List.tl] in eq.
-    apply in_map_iff. exists (b::skipn h w). split.
+    apply in_map_iff. exists (b::skipn k w). split.
     + cbn [hd List.tl]. rewrite <-eq,firstn_skipn. reflexivity.
     + apply lengths. cbn [length] in *. rewrite length_skipn. lia.
 Qed.
@@ -38,11 +37,11 @@ Qed.
 (** Enlarge the observation list with one formal label per discarded
     mask and position. Matching actual observations stays injective
     by the given exclusivity property. *)
-Definition observations h (qs:list (list nat)) : list (list nat + word * nat) :=
-  map inl qs ++ map inr (list_prod (exceptions h) (seq 0 (width h))).
+Definition observations h k (qs:list (list nat)) : list (list nat + word * nat) :=
+  map inl qs ++ map inr (list_prod (exceptions h k) (seq 0 (width h k))).
 
-Lemma observation_count h qs :
-  length (observations h qs) = length qs + width h * 2^(h+2).
+Lemma observation_count h k qs :
+  length (observations h k qs) = length qs + width h k * (2^(S k) + 2^(S h)).
 Proof.
   unfold observations. rewrite length_app,!length_map,length_prod,exception_count,length_seq.
   now rewrite Nat.mul_comm.
@@ -52,11 +51,11 @@ Definition match_observation (rel:word -> nat -> list nat -> Prop) (t:word * nat
     (z:list nat + word * nat) :=
   match z with inl xs => rel (fst t) (snd t) xs | inr p => t = p end.
 
-Lemma many h (qs:list (list nat)) (rel:word -> nat -> list nat -> Prop) :
-  (forall w i, length w = width h -> window h w -> In i (positions w) ->
+Lemma many h k (qs:list (list nat)) (rel:word -> nat -> list nat -> Prop) :
+  (forall w i, length w = width h k -> window h k w -> In i (positions w) ->
     exists xs, In xs qs /\ rel w i xs) ->
   (forall w i w' j xs, rel w i xs -> rel w' j xs -> w=w' /\ i=j) ->
-  width h * 2^(width h - 1) <= length qs + width h * 2^(h+2).
+  width h k * 2^(width h k - 1) <= length qs + width h k * (2^(S k) + 2^(S h)).
 Proof.
   intros cover exclusive. rewrite <-WinnerCount.count,<-observation_count.
   apply (@WinnerCount.pack _ _ (match_observation rel)).
@@ -65,7 +64,7 @@ Proof.
     + destruct (exclusive w i r j xs hit hit') as [-> ->]. reflexivity.
     + congruence.
   - intros [w i] m. unfold pool in m. apply found in m as [inside pos].
-    apply lengths in inside. destruct (@split_window h w inside) as [win|exc].
+    apply lengths in inside. destruct (@split_window h k w inside) as [win|exc].
     + destruct (cover w i inside win pos) as [xs [hit ok]].
       exists (inl xs). split;[|exact ok].
       apply in_app_iff. left. apply in_map. exact hit.

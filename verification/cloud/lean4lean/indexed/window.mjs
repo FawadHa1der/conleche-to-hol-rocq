@@ -16,20 +16,22 @@ function random(n) {
   return Math.floor((state >>> 0) * n / 2 ** 32)
 }
 
-function experiment(h, samples) {
-  const d = 2*h + 1, b = d + 1, depth = d + 2, high = 2*depth + 1
+function experiment(h, k, samples) {
+  const d = h+k+1, b = d + 1, depth = d + 2, high = 2*depth + 1
   const slots = range(d)
   const masks = range(2 ** d).map(w => slots.filter(i => bit(w, i)))
   const edits = []
   let supports = 0
   for (const [w, enabled] of masks.entries()) {
     if (!slots.slice(0, h).some(i => !bit(w, i))) continue
-    if (!slots.slice(h, 2*h).some(i => bit(w, i))) continue
+    if (!slots.slice(h, h+k).some(i => bit(w, i))) continue
     supports++
     for (const i of enabled) edits.push({w, i})
   }
-  assert.equal(supports, 2 * (2 ** h - 1) ** 2)
-  assert.equal(edits.length, d * (2 ** h - 1) ** 2)
+  const a = 2 ** h - 1, bMasks = 2 ** k - 1
+  assert.equal(supports, 2 * a * bMasks)
+  assert.equal(edits.length, a * bMasks + h * (a - 1) * bMasks + k * (bMasks + 1) * a)
+  assert.ok(d * 2 ** (d - 1) <= edits.length + d * (2 ** (h+1) + 2 ** (k+1)))
 
   const cuts = new Int32Array(edits.length + 1)
   const escape = new Set(), visible = new Set()
@@ -41,7 +43,7 @@ function experiment(h, samples) {
 
   function visit(xs, focus) {
     rows++
-    const markers = xs.slice(0, h), outsider = Math.max(...xs.slice(h, 2*h))
+    const markers = xs.slice(0, h), outsider = Math.max(...xs.slice(h, h+k))
     const peak = Math.max(...xs), price = bump(xs, peak)
     const penalty = gate(markers, d + 2)
     const wrap = z => Math.max(imax(z, outsider), penalty)
@@ -124,17 +126,27 @@ function experiment(h, samples) {
   const full = (1 << high) - 1
   assert.equal(cuts[0], full ^ (1 << b))
   for (let k = 1; k < cuts.length; ++k) assert.equal(cuts[k], full)
-  return {h, d, supports, edits: edits.length, rows, split, ambiguous}
+  return {h, k, d, supports, edits: edits.length, rows, split, ambiguous}
 }
 
-const results = [experiment(1), experiment(2), experiment(3, 12000), experiment(4, 2000)]
+const results = [
+  experiment(1, 1), experiment(1, 2), experiment(2, 1), experiment(2, 2),
+  experiment(2, 3, 12000), experiment(3, 2, 12000), experiment(3, 3, 12000),
+  experiment(3, 4, 4000), experiment(4, 3, 4000), experiment(4, 4, 2000)
+]
 console.log(JSON.stringify(results))
 
 if (process.argv.includes('--check')) {
   assert.deepEqual(results, [
-    {h: 1, d: 3, supports: 2, edits: 3, rows: 347, split: 39, ambiguous: 6},
-    {h: 2, d: 5, supports: 18, edits: 45, rows: 59095, split: 9665, ambiguous: 2620},
-    {h: 3, d: 7, supports: 98, edits: 343, rows: 12472, split: 9314, ambiguous: 283},
-    {h: 4, d: 9, supports: 450, edits: 2025, rows: 4538, split: 3734, ambiguous: 491}
+    {h: 1, k: 1, d: 3, supports: 2, edits: 3, rows: 347, split: 39, ambiguous: 6},
+    {h: 1, k: 2, d: 4, supports: 6, edits: 11, rows: 4108, split: 424, ambiguous: 91},
+    {h: 2, k: 1, d: 4, supports: 6, edits: 13, rows: 4110, split: 692, ambiguous: 161},
+    {h: 2, k: 2, d: 5, supports: 18, edits: 45, rows: 59095, split: 9665, ambiguous: 2620},
+    {h: 2, k: 3, d: 6, supports: 42, edits: 121, rows: 12186, split: 7813, ambiguous: 222},
+    {h: 3, k: 2, d: 6, supports: 42, edits: 131, rows: 12196, split: 7840, ambiguous: 223},
+    {h: 3, k: 3, d: 7, supports: 98, edits: 343, rows: 12472, split: 9383, ambiguous: 294},
+    {h: 3, k: 4, d: 8, supports: 210, edits: 823, rows: 5080, split: 4037, ambiguous: 271},
+    {h: 4, k: 3, d: 8, supports: 210, edits: 857, rows: 5114, split: 4053, ambiguous: 269},
+    {h: 4, k: 4, d: 9, supports: 450, edits: 2025, rows: 4538, split: 3737, ambiguous: 491}
   ])
 }

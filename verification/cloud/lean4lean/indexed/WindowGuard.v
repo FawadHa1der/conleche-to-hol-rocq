@@ -54,12 +54,12 @@ Proof.
     + lia.
 Qed.
 
-Lemma masks h xs :
-  let w := code (S (h+h)) xs in
-  skipn (S h) w = code h xs /\
-  (firstn h (List.tl w) = repeat false h <-> val xs (outside h h) = 0).
+Lemma masks h k xs :
+  let w := code (S (h+k)) xs in
+  skipn (S k) w = code h xs /\
+  (firstn k (List.tl w) = repeat false k <-> val xs (outside h k) = 0).
 Proof.
-  destruct (split_mask h h xs) as [r [len [eq off]]].
+  destruct (split_mask h k xs) as [r [len [eq off]]].
   cbn [code skipn List.tl]. rewrite eq,skipn_app,firstn_app,len,Nat.sub_diag.
   rewrite skipn_all2 by lia. rewrite firstn_all2 by lia.
   cbn. now rewrite app_nil_r.
