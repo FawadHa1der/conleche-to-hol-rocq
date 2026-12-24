@@ -113,7 +113,9 @@ def controls(records):
             with patch.object(extend.check, "load", return_value=data):
                 try:
                     extend.verify(path, base, pin, modules)
-                except RuntimeError:
+                except ValueError as error:
+                    expected = "kernel" if field == "commands" else "extension inventory"
+                    require(str(error) == expected, f"unexpected rejection for {name} {field}")
                     rejected += 1
                 else:
                     raise RuntimeError(f"undetected change to {name} {field}")
