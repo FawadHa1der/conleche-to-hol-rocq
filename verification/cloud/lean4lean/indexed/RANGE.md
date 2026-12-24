@@ -143,8 +143,9 @@ separately. The proofs and [replay records](REPLAY.md) carry the
 general claims.
 
 For h positive and D ≥ b, how many **fixed**
-queries suffice for total collapse? A fixed grid bounded using D
-gives a starting point. The adaptive lower bounds above may miss
+queries suffice for total collapse? The [height result](SIGNAL-HEIGHT.md)
+gives a fixed list with length independent of D and maximum coordinate
+D+2. The adaptive lower bounds above may miss
 mutually exclusive branches. Start by combining the mask obligations
 in [RidgeLower](RidgeLower.v) with the distinct axis and signal
 obligations in [FlatPrice](FlatPrice.v), checking overlaps before

@@ -98,6 +98,8 @@ ceilings, both strategies agree with this scan on 2,912 cases
 including 924 positives. At D=0 and D=1 it also minimizes decision
 tree height over grid partitions of the adversarial inputs and solves
 minimum set cover on opposite pairs for fixed lists. All 20 finite
-optima in each model agree with the table. These controls use a
+optima in each model agree with the table. The [height checks](SIGNAL-HEIGHT.md)
+repeat the optimization under a coordinate cap at all 40 ceilings.
+These controls use a
 finite sample of inputs and probes. The unbounded valuation and
 input quantifiers are handled by the Rocq proofs above.

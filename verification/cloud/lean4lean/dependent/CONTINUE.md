@@ -1,5 +1,24 @@
 # Continuing the injectivity work
 
+**Checkpoint after `dd6abb6b5`.** Begin with the
+[current continuation](../indexed/ADVANCE.md) and [replay guide](../indexed/REPLAY.md).
+[Linked computation](../indexed/LINKED.md) now covers both policies,
+the Scott diagonal test, a typed history theorem and exact residual
+rechecking. A named argument can trigger a native WHNF decline even
+when public typing and conversion succeed. This does not establish
+admission of the universal selector family.
+
+[Depth and rank costs](../indexed/RANGE.md) close D=U+1 and give
+every numerical rank for positive marker count, total collapse at
+all splits, and an unbounded reversal of the two query costs at
+equal width and depth. [Signal height](../indexed/SIGNAL-HEIGHT.md)
+and [shallow fixed lists](../indexed/FLAT.md) address different
+resources. Next pursue named seeds and simultaneous optimal height
+and count. Preserve earlier evidence, leave Pages aside, and keep
+`full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Latest checkpoint after `444ec812c`.** Use
 [the continuation](../indexed/ADVANCE.md) and
 [the replay guide](../indexed/REPLAY.md). [Heterogeneous spines](../indexed/SPINES.md)

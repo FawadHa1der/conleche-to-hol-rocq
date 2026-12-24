@@ -68,7 +68,7 @@ candidate decider, the classifier equations hold iff the round
 budget fails or the scan does not forward the input. In these cases
 every observation is constant, even if deciding whether a fixed
 replacement terminates would be hard. When the input survives,
-[Scott.no_decider](Scott.v) rules out every closed candidate.
+[Scott.no_decider](../safety/Scott.v) rules out every closed candidate.
 The proof addresses the specified tests. It gives no external
 decision procedure for Lean typing.
 

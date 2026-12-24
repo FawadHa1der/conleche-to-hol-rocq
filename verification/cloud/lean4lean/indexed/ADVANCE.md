@@ -9,6 +9,93 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Checkpoint following `dd6abb6b5`
+
+Use [linked computation](LINKED.md), [the complete depth and rank
+table](RANGE.md), [shallow fixed lists](FLAT.md), [signal
+height](SIGNAL-HEIGHT.md) and the [replay guide](REPLAY.md).
+The previous next steps below are historical. This run started with
+a clean checkout at `dd6abb6b5fa2c4804d58ace7a9ae16fb9af7033c`
+matching the remote, with the original `2b232bc3b` still in its
+history. LeanPort remains at `5aaf5789ca978a823f2bca76d8882281b61cdf79`.
+Preserve earlier audits, use the research branch only, leave Pages
+aside and keep both completion flags false.
+
+### New results
+
+* [PolicyRounds](PolicyRounds.v), [PolicyTrace](PolicyTrace.v)
+  and [PolicyScott](PolicyScott.v) handle heterogeneous linked
+  identities and closed erasers, including opaque heads, both WHNF
+  policies and arbitrary arrow-tree labels. Eventual success can
+  depend on the seed, a closed replacement or just the budget.
+  The operational correspondence does not establish arbitrary
+  typing. [PolicyGap](PolicyGap.v) distinguishes the policies on
+  one certifiable table.
+* [LinkedRun.admission](LinkedRun.v) proves a typed result for
+  checked histories in this fragment. From public checking, successful
+  WHNF at some depth is equivalent to room under the round limit.
+  Every returned expression is definitionally equal at the checked
+  type. Public rechecking and public conversion have exact thresholds.
+  This uses certified history equations and local normalization.
+  [PolicyNative](PolicyNative.v) and [PolicyConversion](PolicyConversion.v)
+  exhibit a certified boundary case outside the local-seed premise.
+  Replacing a lambda by its convertible name can make a native hook
+  decline at all fuel values. This is a coverage failure.
+* With positive marker count h and width U=h+k+1, the missing
+  D=U+1 case costs A+2 for total collapse. [RangeTotal](RangeTotal.v)
+  gives the exact adaptive cost at every depth, including h=0.
+  [RangeRank](RangeRank.v) gives all numerical ranks and numerical
+  collapse at every depth for h positive. [RangeFlip](RangeFlip.v)
+  proves both cost ratios unbounded along two splits of the same
+  width at D=U. [FlatFixed](FlatFixed.v) solves shallow fixed lists.
+* [SignalExact](SignalExact.v) proves the least maximum coordinate for
+  the total decision. It is D+2 at positive h and U ≥ 3, min(D+2,4)
+  at h=1,k=0, and one at h=0. At positive h and U ≥ 3 the
+  [lower bound](HeightForce.v) survives an all-ranks promise.
+  [SignalTwo](SignalTwo.v) attains both minima at width two.
+
+### Next work
+
+1. Extend [PolicyRounds](PolicyRounds.v) to a bare named seed.
+   For a first step admit one closed local body, with no universe
+   arguments. Split the innermost reached application on
+   `core_reduce_native`. Use the sharp negative controls from
+   [PolicyNativeType](PolicyNativeType.v) and [PolicyConversion](PolicyConversion.v).
+   A blocked or erasing outer head must suppress that hook. A fully
+   forwarding prefix exposes it, or consumes an extra round to open
+   the seed. Use [policytrace.mjs](policytrace.mjs) with `--emit`
+   for finite checks. Once a certified body is available, distinguish
+   public checking from the additional conditions for successful WHNF.
+   Try stored spines next, with induction on the prefix in which
+   a body was checked. Keep universe instantiation, unvalued local
+   slots and the separate universal-typing assumption explicit.
+2. Prove simultaneous query-count and height optima at larger widths.
+   For D ≤ U lower the signal threshold in [FlatUpper](FlatUpper.v)
+   and the mixed case in [DepthSmall.linear](DepthSmall.v) from U+2 to D+2.
+   Track the transcript through `FilterLight.widen`, especially empty
+   padding. The updated [finite optimizer](flat.mjs) supports this.
+   For D ≥ U+1 the height of [DepthRay](DepthRay.v) already equals
+   D+2. Check all low and high winner coordinates and fallback branches.
+   Fixed-list length above U remains open in general. Use
+   [SignalCap.table](SignalCap.v) as a depth-independent upper
+   bound on length. Seek disjoint probes forced by [HeightPair.region](HeightPair.v),
+   [FlatPrice](FlatPrice.v) and [RidgeLower](RidgeLower.v).
+3. Keep these claims separate from the paused 195-target audit, the
+   one-hidden-level versus two-oracle distinction, and the open
+   admission problem for the bad selector family.
+
+### Workspace
+
+The cgroup had 16 GiB of RAM and four CPU equivalents, with about
+17 GiB visible to the guest, five visible CPUs and no swap.
+Only about 31 MiB of overlay space was free at startup. Recheck
+before writing. This run used fresh directories on `/dev/shm`
+for compilation and recursive replay and copied the compact evidence
+only after verification. Verify availability, permission and size of
+that filesystem and the cached parent trees each time. Avoid
+overlapping memory-heavy kernel phases. Do not remove other trees
+or historical archives to recover space.
+
 ## Current checkpoint after `444ec812c`
 
 Read [the exact cost](TRIPLES.md), [the value of a depth bound](DEPTH.md),
