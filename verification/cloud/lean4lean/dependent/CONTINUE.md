@@ -1,6 +1,12 @@
 # Continuing the injectivity work
 
-**Latest continuation** — [next questions](../indexed/ADVANCE.md),
+**Current checkpoint.** Read [the next proof target](../indexed/ADVANCE.md),
+[arrow evaluation](../indexed/IOTARUN.md), [open iota](../indexed/OPENIOTA.md),
+[the sharp observation theorem](../indexed/PROBE.md),
+[automatic admission](../indexed/AUTO.md) and [replay](../indexed/REPLAY.md).
+Earlier checkpoints follow.
+
+**Earlier continuation** — [next questions](../indexed/ADVANCE.md),
 [shared levels and sharp bounds](../indexed/SHARED.md),
 [Boolean encoding](../indexed/CNF.md),
 [executable correspondence](../indexed/CORRESPONDENCE.md) and

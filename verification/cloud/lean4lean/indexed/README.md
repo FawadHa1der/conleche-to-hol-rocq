@@ -1,6 +1,16 @@
 # What an index can recover
 
-**Latest results** — With a shared selector level and motive,
+**Current results.** [One fixed typing observation](PROBE.md) detects the
+full shared profile with one binary or two unary additions. See the
+[exact sort and product tests](CUTVIEW.md) and [guard search](GUARDS.md).
+[Arrow computations](IOTARUN.md) now run under generated singleton
+recursors. [Branch soundness](TYPEDIOTA.md) reduces to family cancellation,
+with a proof for [open terms in restricted histories](OPENIOTA.md).
+[Automatic batch preparation](AUTO.md) entails public acceptance for a
+fragment with [computed types](CONVERT.md). Start with the
+[continuation](ADVANCE.md) and [replay instructions](REPLAY.md).
+
+**Earlier results** — With a shared selector level and motive,
 [H + 2 recursors suffice and can all be essential](SHARED.md),
 where H is the maximum successor depth of the output levels.
 [One recursor at rank two encodes Boolean satisfiability](CNF.md).

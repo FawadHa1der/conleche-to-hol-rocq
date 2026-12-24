@@ -1,3 +1,80 @@
+# Continue from the open iota and exact observation proofs
+
+Keep `research/dependent-observers`, preserve all historical evidence,
+and leave Pages aside. Compare both directions against the remote
+before editing. The 195-target full-port job remains separate.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+## New results to build on
+
+1. [Arrow programs and active recursors](IOTARUN.md) proves public
+   weak-head halting equivalence and output correspondence under
+   arbitrary finite stacks of generated singleton eliminators. Delays
+   in the major share fuel with the continuation. The exact threshold
+   depends on order. Arbitrary labelled **typing** still requires the
+   identity test. The actual certified stream excludes this test.
+2. [Typed iota](TYPEDIOTA.md) reduces validity of the constructor-field
+   branch for all motives and minors to cancellation of the family B.
+   [Open indices](OPENIOTA.md) proves the needed cancellation for a
+   dependent context and indices that become constant-free after
+   transparent expansion. It covers Direct from empty and subsequent
+   definition, opaque and example histories under the stated restrictions.
+   The eta witness eludes every finite beta/delta sweep.
+3. [One fresh recursor](PROBE.md) classifies all extension budgets for
+   the fixed typing observation. A spare binary name changes the answer
+   at budget one. [Sort and product criteria](CUTVIEW.md) include the
+   sharp two-unary bound. Compare [signal](SIGNAL.md), [guards](GUARDS.md)
+   and [the optimal escape bound](EscapeCap.v).
+4. [Automatic admission](AUTO.md) proves that successful preparation
+   implies public acceptance and a certified history for the supported
+   ordinary declaration fragment. See also [conversion](CONVERT.md),
+   [binder fuel](THRESHOLD.md) and [the public round cap](HEAD.md).
+   The safe stream theorem excludes collapse. We have no accepted
+   collapsing history.
+
+## Recommended next proof
+
+**Recover a typed nested reduction from a public computation.**
+Begin with `IotaRun.core_frame`, `IotaRunCost.public_stack` and
+`TypedIotaBridge.tail`. Preserve the original typing through each layer,
+including the trailing argument, and pair it with the actual next
+machine state. Make the induction measure the layer list first. In a
+first version require a typed beta/delta path from each major to a
+constructor and a separate gated run at the end. Then derive each
+major path from its public reduction by `RunHeadReflect.public_sound`.
+Replace per-layer index comparisons with `OpenIotaHistory.computes`
+when its history and purity criteria hold. Test a dependent motive
+and a non-proof target so proof irrelevance alone cannot finish.
+Retain the ill-typed crossed-index control from `IotaRunImage`.
+
+For stronger cancellation, start with a certified prefix **before**
+Direct. Preserve the preceding constants when interpreting the new
+family as the identity-arrow family. Account for the earlier equations
+and context validity. A second path is to test indices that mention B
+after unfolding. The interpretation used for pure indices changes
+those expressions. A proof for them needs a reflection argument.
+
+For admission, target the positive-budget conversion gap isolated in
+[AutoChecks.limits](AutoChecks.v). For spectra, try reconstructing the
+codomains of two arbitrary equal products when S(1) fails. Separating
+sorts from products alone does not prove that property.
+
+## Replay and recovery
+
+Use [REPLAY.md](REPLAY.md). This run saw 17 GiB host memory, a 16 GiB
+cgroup limit, no swap, five visible CPUs with four CPUs of quota and
+5.9 GiB free workspace disk at startup. Check again before building.
+The two environment scripts and arity parents below were still usable.
+The scratch stems for the latest pairs are `observe`, `probe` and
+`oracle` under `/workspace/scratch`, with suffixes `-v1` and
+`-reproduction-v1`. Check the result manifests and review the trees
+before relying on them. A successful compiler log alone is insufficient.
+
+---
+
+The following plan is historical. The conversion, guard search and
+active-head work above supersede several of its proposed tasks.
+
 # Continue from shared levels and application bodies
 
 Use `research/dependent-observers` in
