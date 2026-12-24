@@ -1,5 +1,17 @@
 # Continuing the injectivity work
 
+**Latest checkpoint.** Start at [the continuation](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). The earlier tree experiment
+now has [corrected all-fuel proofs](../indexed/SHAPE.md), a
+[31-fork counterexample](../indexed/SHAPE-ALPHA.md),
+[typed histories with the same endpoint](../indexed/SHAPE-HISTORY.md)
+and a [sharp admission query threshold](../indexed/SHAPE-AUDIT.md).
+See the [optimal split](../indexed/SPLIT.md) for the bounded selector
+and collapse question. Keep `full_port_complete=false` and
+`proof_acceptance=false`. Previous checkpoints follow.
+
+---
+
 **Current results and next proof.** See [the continuation](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). Start with the checked
 [dependent motive](../indexed/MOTIVE-CHECK.md), the

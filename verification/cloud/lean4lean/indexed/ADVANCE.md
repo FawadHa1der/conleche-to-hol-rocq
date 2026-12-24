@@ -1,3 +1,65 @@
+# Continue from the tree checking and admission results
+
+Stay on `research/dependent-observers`. Check the live remote,
+local edits, actual cgroup limits, disk and cached tools before
+starting. Keep `full_port_complete=false` and `proof_acceptance=false`.
+Preserve every earlier audit. Leave GitHub Pages aside.
+
+## Results since b8f592811
+
+* The [arbitrary arrow translation](MACHINE.md) already links
+  source termination and returned terms to public `whnf`. Its
+  universal typing criterion still requires a separate hypothesis.
+  [The tree-motive results](SHAPE.md) work inside a certified
+  seven-declaration environment with one computed fibre at all leaves.
+  They give exact operational and declarative conditions for inference,
+  equality and admission, allowing different body and header trees.
+* The [tree forecast](MOTIVE-TREES.md) fails first at 31 forks. Its
+  unbounded error comes from a fresh 256-node alpha test on each
+  subtree. [The corrected formula](SHAPE-ALPHA.md) has a sharp
+  21-value spectrum even at fixed fork count and three fixed depths.
+  Universe normalization can produce 2ᴿ atoms at positive offset.
+  Keep fuel estimates separate from memory estimates.
+* [An opaque endpoint](SHAPE-HISTORY.md) can have 2ⁿ proposed histories
+  whose bodies all have a type. Exactly one scan is valid. In a
+  separate [black-box identification game](SHAPE-AUDIT.md), discovering
+  an n-bit body using only trial admissions takes exactly 2ⁿ−1 calls
+  for all n iff the number of common zero turns is at least 28.
+  Shorter padding fails already at n = 2.
+* [Total collapse](SPLIT.md) has an exact adaptive cost on the
+  single-winner edit promise. The optimal split first moves away
+  from equal groups at arity 13. Its lower bound applies also when
+  both levels are hidden. The unrestricted finite optimum remains open.
+
+## Next proof to try
+
+**Transport the result to genuinely dependent binder leaves.**
+Start with `A(i) = Π x : B(i), C(i,x)`, using a readable type
+C with a real occurrence of x, and the identity at A(i) as each
+minor. Test beta substitution at the two different binder depths
+before adding another fork. [Neutral domains](NEUTRAL-DOMAIN.md)
+and [ShapeSub](ShapeSub.v) are the starting points. Check typing of
+both minors and the header separately. Recompute the exact number of
+syntax nodes at the closed leaves before predicting inference fuel.
+Use [ShapeDeclApart](ShapeDeclApart.v) as the pattern for a
+declarative converse. A first filter is whether agreement of two
+tree types still recovers both the shape and the outer index.
+
+For the shorter game, `audit.mjs` suggests 3 · 2^(n−2) − 1 for p = 27
+and n ≥ 2. Try grouping together just the pairs with a common prefix
+of length n−1 ending in 1. Prove a trial has at most one exceptional
+group. For the upper bound, try these pair probes before the singleton
+probes and leave a singleton as default. Treat this as a conjecture.
+
+A [replay](REPLAY.md) extending the tree sequence should use the
+padding pair and both arity parents. Preserve independent manifests
+and check every overlapping object. The [full-port audit](../../CONTINUE.md)
+and the stopped 195-target check remain separate. No theorem here
+proves injectivity for arbitrary accepted histories or an admitted
+collapse of the typed calculus. The earlier work follows.
+
+---
+
 # Continue from dependent checking and the cost of total collapse
 
 Use only `research/dependent-observers`. Check the live remote and

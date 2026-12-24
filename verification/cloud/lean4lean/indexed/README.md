@@ -1,5 +1,16 @@
 # What an index can recover
 
+Start with [the current proof frontier](ADVANCE.md) and the
+[replay guide](REPLAY.md). For arbitrary labelled programs see
+[the public evaluator](MACHINE.md). For computed tree motives see
+[exact checking and admission](SHAPE.md), the [inference spectrum](SHAPE-ALPHA.md),
+[opaque history counterexamples](SHAPE-HISTORY.md) and
+[optimal trial admission strategies](SHAPE-AUDIT.md). For the
+collapse decision see [the exact edit cost](SPLIT.md). The earlier
+research notes below describe their original checkpoints.
+
+---
+
 Start with [the current results and next proof](ADVANCE.md) and
 the [replay guide](REPLAY.md). [Dependent motives](MOTIVE-CHECK.md)
 separate raw conversion from checked equality. [Opaque declarations](MOTIVE-HISTORY.md)
