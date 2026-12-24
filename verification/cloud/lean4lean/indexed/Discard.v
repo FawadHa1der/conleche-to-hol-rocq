@@ -213,7 +213,7 @@ End Declarative.
 
 Print Assumptions pick.
 Print Assumptions proj.
-Print Assumptions term.
+Print Assumptions term_ind.
 Print Assumptions source.
 Print Assumptions out.
 Print Assumptions view.
