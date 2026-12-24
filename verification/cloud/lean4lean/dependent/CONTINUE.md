@@ -1,5 +1,18 @@
 # Continuing the injectivity work
 
+**Current results.** Begin with [the continuation](../indexed/ADVANCE.md)
+and [paired review](../indexed/REPLAY.md). [Named calls](../indexed/REFERENCE.md)
+now connect checker lookup, typing and admission in linked histories.
+An admitted, certified chain of transparent identities can exhaust the
+local WHNF rounds at every depth fuel. [The spectrum](../indexed/PEAK.md)
+has an exact numerical decision cost, a sharp boundary between fixed
+and adaptive total-collapse tests, and a larger two-oracle lower bound.
+The unrestricted adaptive optimum for total collapse remains open
+above width two. Preserve `full_port_complete=false` and
+`proof_acceptance=false`. Earlier checkpoints follow.
+
+---
+
 **Current results.** Use [the continuation](../indexed/ADVANCE.md)
 and [paired replay guide](../indexed/REPLAY.md). The
 [original bottom interpretation](../indexed/BOTTOM.md) has exact

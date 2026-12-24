@@ -99,15 +99,64 @@ deletion can be detected there too. Gating t repairs the proof.
 | Fixed v, arbitrary u | Lower | Upper |
 |---|---:|---:|
 | Hit at c | P+1 | P+1 |
-| Numerical collapse, equivalently rank c+1 | P+2 | P+3 |
-| Total collapse | [earlier rank bound](GUARD-RANK.md) | P+h+k+6 |
+| Numerical collapse, equivalently rank c+1 | P+2 | P+2 |
+| Total collapse | [earlier rank bound](GUARD-RANK.md) | P+h+k+5 |
 
 For the last lower bound see [GuardRaised.hidden](GuardRaised.v).
-The two upper bounds in [PeakMachine](PeakMachine.v) are adaptive.
-For h=9, k=7 we obtain P=1,111,296. Numerical collapse costs either
-1,111,298 or 1,111,299 queries. The total-collapse upper bound is
-1,111,318. A numerical lower bound does not automatically transfer
+[PeakExact](PeakExact.v) gives the two adaptive upper bounds.
+For h=9, k=7 we obtain P=1,111,296. Numerical collapse costs exactly
+1,111,298 queries. The total-collapse upper bound is 1,111,317. A numerical lower bound does not automatically transfer
 to the stronger decision problem.
+
+## Closing the last query gap
+
+[PeakExact.optimal](PeakExact.v) proves that the shifted alternatives
+give the **exact** cost of numerical collapse. Reading the origin,
+then the marker point, then choosing a batch as in
+[PeakMachine](PeakMachine.v) spends one too many. The improvement
+comes from changing when we read the point.
+
+1. Pair each lower-cut winner probe with its higher-cut version,
+   which has the same support and one more unit on the winner.
+   The lower list here excludes the all-marker point. Probe the high
+   versions in order. A miss rules out its paired low hit by the unit
+   step bound in [PeakInterpolate](PeakInterpolate.v).
+2. At the first high hit, only the lower cut remains. Read the
+   marker point and try the still possible low probes, including
+   the one at this hit. There is room since at least the signal
+   pulse was held in reserve.
+3. If all paired probes missed, the marker point is the only way
+   left to pass the lower cut. Scan the remaining high probes except
+   **one**. If one hits, use the last query for the marker point.
+4. If none hit, take the reserved high probe y, on just the full
+   marker block with winner zero. Ask instead for x with that winner
+   one unit lower. Accept iff u(x) ≤ b.
+
+For the last step, p, x and y have identical support. They differ
+only in the first marker, whose values are 1, k+2 and k+3.
+[PeakStep.shortcut](PeakStep.v) proves
+
+    u(x) ≤ b    iff    u(p) ≤ b and u(y) ≤ c.
+
+The forward direction is monotonicity and a unit step. For the
+reverse, if u(x)>b while u(p)≤b, then u must grow strictly again
+from x to y. This follows by structural induction on the level.
+In particular each imax guard stays enabled or stays disabled on
+the entire support. Strict growth would force u(y)>c.
+[PeakSpecial](PeakSpecial.v), [PeakSplit](PeakSplit.v) and
+[PeakDecision](PeakDecision.v) justify the reserved winner, the
+partition and the adaptive budget, even when the lower list is empty.
+
+This also explains a failed attempt at a stronger lower bound.
+Consider the full marker edit on winner zero in q and the same
+edit with an additional floor G(c). At y both return c. At x
+the first returns b and the second c. So a cheaper observation
+can detect the edit and distinguish the extra floor at once.
+[PeakDouble](PeakDouble.v) proves the simultaneous support edit
+construction and [PeakSwitch](PeakSwitch.v) proves a conditional
+transcript counting lemma from that attempt. Neither supplies the
+missing disjointness hypothesis for this application. Neither is
+needed by the optimum proof.
 
 ## Escape with and without adaptivity
 
@@ -202,6 +251,9 @@ and `node indexed/signalroute.mjs --check` from the lean4lean directory.
   witnesses. The additional syntax sample has 44,280 cases. Among
   25,416 passing the numerical test, 1,488 had no sampled escape.
   Neither intermediate finite spectrum occurred in that syntax sample.
+  The adaptive procedure agreed with the box test on all these cases
+  and twelve controls. Together with 30 full-marker examples, 34 paths
+  reached the last query and exhausted the exact budget.
 * The output controls visit 159,539 rows and solve three small paired
   games and six output-only games with 872 memoized states.
 * The route controls examine 472,536 supports and 12,600 delayed-price

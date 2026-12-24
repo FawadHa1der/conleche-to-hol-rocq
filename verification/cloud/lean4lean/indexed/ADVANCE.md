@@ -1,4 +1,4 @@
-# Continue from the sharp selector test and original bottom correspondence
+# Continue from named calls and the exact numerical spectrum
 
 Use only `research/dependent-observers`. Check current GitHub history
 before building, preserve newer work and the historical audit logs.
@@ -9,7 +9,74 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
-## Start here
+## Current results since `b3e630e8f`
+
+* [Named applications](REFERENCE.md) use a real earlier constant.
+  [ReferencePublic](ReferencePublic.v) handles any translated arrow
+  signature, a local argument, an empty universe parameter list
+  and arbitrary translated assumption slots. The inference and
+  checking equivalences use the certificate of the actual environment.
+  [ReferenceRun.replay](ReferenceRun.v) treats any finite sequence
+  of linked, non-axiom calls in execution order. Each call can name
+  an earlier result with an appropriate signature.
+* [ReferenceCap.boundary](ReferenceCap.v) gives a body which checks,
+  is admitted and has a certificate but exhausts public WHNF at every
+  depth fuel. It uses at least 100,000 calls to an earlier open
+  identity. [ReferenceWhnfChain](ReferenceWhnfChain.v) separates
+  the local round count from depth. Preserve both counters.
+* [Two cuts](PEAK.md) characterize **all** numerical ranks with
+  the marker output. At h=9 and k=7 the exact adaptive query cost
+  of numerical collapse is 1,111,298. [PeakExact](PeakExact.v)
+  reserves one full-marker winner to settle two tests with one
+  answer. The earlier rank-19 cost of 1,107,980 concerns one fewer
+  rank. Total collapse admits a finite adaptive procedure. At
+  width three and above every finite fixed list fails, even on
+  inputs attaining every numerical rank. Width two needs exactly
+  two adaptive queries or three fixed ones.
+* [OutputLower.both](OutputLower.v) gives 1,238,285 as an unrestricted
+  lower bound at width 17 when both levels are hidden. It is sharp
+  on the explicit [promise](OutputPromise.v). Do not apply this
+  two-oracle bound to the single hidden level.
+
+### Next work
+
+1. For the port, characterize `check_defeq` on a named identity
+   call and its argument. Start with the repaired pair using
+   [ReferenceInfer.header](ReferenceInfer.v) and
+   [ReferenceWhnf.applied](ReferenceWhnf.v). Compare definition,
+   theorem, opaque and assumption under the same declared signature.
+   Raw equality may consult proof irrelevance and use different
+   unfolding rules. A stuck WHNF alone does not settle that question.
+   Next try the [nested chain](ReferenceWhnfTyped.v) at the round
+   boundary. The accepted body theorem already supplies a certificate.
+2. For escape alone with u(0)=0, h≥2 and k>0, close the one-query
+   gap h+k+2 to h+k+3 in [SignalRouteLower](SignalRouteLower.v).
+   Test whether a single outside-axis observation can also classify
+   the signal when it is obligatory. Check levels using imax in
+   both argument orders. For total collapse with one hidden level,
+   try sharing high observations in [PeakExact](PeakExact.v) with
+   [SignalRouteFast](SignalRouteFast.v). A finite height chosen
+   solely from h,k fails by [PeakStatic.pair](PeakStatic.v).
+3. Preserve the distinction between a decision problem and a promise.
+   The [switching lemma](PeakSwitch.v) only applies after proving a
+   disjoint extra region. The full-marker low probes broke that
+   approach to numerical collapse. See [the failed argument and
+   exact algorithm](PEAK.md).
+
+### Replay and space for this checkpoint
+
+[The paired guide](REPLAY.md) starts with the current command.
+For the reference series recompile the bottom prerequisites over
+cells. For the other three pairs rebuild over marker. Use dedicated
+fresh directories. The full inventories differ by parent. This run
+used RAM-backed staging and left the older parents intact. Check
+available space again before writing. One inactive scratch arithmetic
+cache, `/workspace/scratch/resume-dev/.lia.cache`, was compressed
+losslessly as `.lia.cache.gz`. Its uncompressed SHA-256 is
+`a974b683c9ae2352c9fbfc75a871488ccdec43e0ddf06a64fa6b6eece2363bc1`.
+It is not needed for replay.
+
+## Earlier checkpoint
 
 Since `c34d41e6e` the branch adds the following results.
 

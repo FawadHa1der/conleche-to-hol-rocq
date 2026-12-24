@@ -92,7 +92,67 @@ function adaptive(h,k,f) {
   return false
 }
 
+// A failed high probe rules out its own low probe. The first high
+// success leaves enough room for the remaining low probes and point.
+// Save the full-marker winner at index zero until the last decision.
+const paths={origin:0,paired:0,extra:0,last:0,fullBudget:0}
+function optimized(h,{n,b,c,batch,labels,point}) {
+  const paired=[], extra=[batch.at(-1)]
+  let last
+  for (const [j,{w,i}] of labels.entries()) {
+    const high=batch[j], low=high.slice()
+    --low[i]
+    if (w===mask(point) && i===0) last={high,low}
+    else if ((w & mask(point))===mask(point)) extra.push(high)
+    else paired.push({high,low})
+  }
+  assert.ok(last && extra.length>=1)
+  assert.equal(paired.length+extra.length+1,batch.length)
+  return f=>{
+    let used=0
+    const ask=xs=>{ ++used; return f(xs) }
+    function finish(path,answer) {
+      ++paths[path]
+      if (used===batch.length+1) ++paths.fullBudget
+      assert.ok(used<=batch.length+1)
+      return {path,used,answer}
+    }
+    if (ask(range(n).fill(0))!==0) return finish('origin',false)
+    for (let i=0; i<paired.length; ++i) {
+      if (ask(paired[i].high)<=c)
+        return finish('paired',ask(point)<=b || paired.slice(i).some(({low})=>ask(low)<=b))
+    }
+    for (const high of extra)
+      if (ask(high)<=c) return finish('extra',ask(point)<=b)
+    return finish('last',ask(last.low)<=b)
+  }
+}
+
+function corner(h,k) {
+  const m=model(h,k), {b,c,n,inner,point,evaluate}=m
+  const solve=optimized(h,m)
+  const hit=xs=>{
+    const {m:markers,o,R,signal}=evaluate(xs)
+    return Math.max(imax(R,o),inner.read(markers)(mask(point),0),signal)
+  }
+  const blocked=xs=>Math.max(hit(xs),xs.slice(0,h).reduce(imax,c))
+  const high=point.slice(), low=point.slice()
+  high[0]=c-h
+  low[0]=b-h
+  assert.equal(hit(high),blocked(high))
+  assert.equal(hit(low),b)
+  assert.equal(blocked(low),c)
+  // The higher observation alone cannot distinguish the two worlds.
+  // The cheaper observation detects both the edit and the gated floor.
+  for (const [f,answer] of [[hit,true],[blocked,false],[xs=>evaluate(xs).q,false]]) {
+    assert.deepEqual(solve(f),{path:'last',used:score(h,k)+2,answer})
+    assert.equal(f(low)<=b,f(point)<=b && f(high)<=c)
+    assert.equal(f(range(n).fill(0)),0)
+  }
+}
+
 function test(h,k) {
+  if (h+k<=4) corner(h,k)
   ++stats.splits
   const {n,b,c,point,ray,batch,labels,outer,inner,evaluate}=model(h,k)
   const extra=labels.length, index=new Map(labels.map(({w,i},j) => [w*n+i,j]))
@@ -235,7 +295,8 @@ function syntax() {
   const counts={terms:levels.length,tests:0,rank0:0,rankB:0,rankC:0,top:0,
     topGap:0,gapNoTop:0,heavyWin:0}
   for (const h of [1,2]) {
-    const {n,b,c,batch,labels,point,evaluate}=model(h,2-h)
+    const game=model(h,2-h), solve=optimized(h,game)
+    const {n,b,c,batch,labels,point,evaluate}=game
     const rows=[]
     cube(n,range(c+2),xs => rows.push([xs,evaluate(xs).v]))
     const rays=[]
@@ -260,6 +321,7 @@ function syntax() {
       const witness=batch.find(xs => f(xs)<=c)
       const atC=witness!==undefined
       const top=zero && atB && atC
+      assert.equal(solve(f).answer,top)
       assert.equal(cuts[b],atB)
       assert.equal(cuts[c],atC)
       assert.equal(cuts.every(Boolean),top)
@@ -301,9 +363,10 @@ function syntax() {
   return counts
 }
 const counts=syntax()
-console.log(counts)
+console.log(counts,paths)
 
 if (process.argv.includes('--check')) {
+  assert.deepEqual(paths,{origin:18866,paired:25418,extra:4,last:34,fullBudget:34})
   assert.deepEqual(stats,{splits:28,rows:359415,outer:180641,inner:67177,extra:303,
     above:303308,ties:106277,minima:9503,repairs:9503,raised:38012,noEscape:9475,
     escape:28,hidden:27,blindRows:359369,zero:134,positive:359281})
