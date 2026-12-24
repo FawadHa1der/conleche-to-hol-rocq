@@ -192,23 +192,65 @@ fi
 # ---------------------------------------------------------------------------
 BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/verify-con-agua.XXXXXX")"
 BIN_OUT="$BUILD_DIR/verify"
+X64_BIN_OUT="$BUILD_DIR/verify_x64"
 trap 'rm -rf "$BUILD_DIR"' EXIT
+
+X64_MODS=(
+  x64_words
+  x64_semantics
+  x64_compiler_bin
+  agua_l_syntax
+  x64_parse
+  agua_l_compiler
+  agua_l_stmt_compiler
+)
+
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
+for m in "${X64_MODS[@]}"; do
+  cp "$SCRIPT_DIR/$m.ml" "$BUILD_DIR/"
+done
 source "$CON_LECHE_DIR/build_foundation.sh"
 compile_foundation "$BUILD_DIR"
 
-echo "1. Checking for forbidden axiom/cheat primitives (mk_thm / new_axiom)..."
-if grep -nE '\b(mk_thm|new_axiom)\b' "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml"; then
-  echo "ERROR: Found forbidden mk_thm or new_axiom in con-agua-hol-light!"
+echo "1. Checking for forbidden axiom/cheat primitives (mk_thm / new_axiom / CHEAT_TAC) across all con-agua-hol-light/*.ml..."
+ALL_CONAGUA_ML=("$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml")
+for m in "${X64_MODS[@]}"; do
+  ALL_CONAGUA_ML+=("$SCRIPT_DIR/$m.ml")
+done
+if grep -nE '\b(mk_thm|new_axiom|CHEAT_TAC)\b' "${ALL_CONAGUA_ML[@]}"; then
+  echo "ERROR: Found forbidden mk_thm, new_axiom, or CHEAT_TAC in con-agua-hol-light!"
   exit 1
 fi
-echo "   PASS: Zero mk_thm or new_axiom calls in con-agua-hol-light."
+echo "   PASS: Zero mk_thm, new_axiom, or CHEAT_TAC calls across all ${#ALL_CONAGUA_ML[@]} files."
 
-echo "2. Compiling fresh con_leche.ml, con_agua.ml, and tests.ml against HOL Light kernel..."
-  ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
-    -open Hol_loader -open Hol_fast \
-    -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
-    -c "$BUILD_DIR/con_leche.ml"
+echo "2. Verifying byte-for-byte match of literal x64 assembly blocks against pinned artifact/checker.s..."
+python3 - "$SCRIPT_DIR" << 'PY'
+import hashlib, pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+checker_path = root / "artifact" / "checker.s"
+expected_sha = "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf"
+actual_sha = hashlib.sha256(checker_path.read_bytes()).hexdigest()
+assert actual_sha == expected_sha, f"checker.s SHA-256 mismatch: {actual_sha} != {expected_sha}"
+checker = checker_path.read_text().splitlines()
+count = 0
+for fname in ["x64_parse.ml", "agua_l_stmt_compiler.ml"]:
+    txt = (root / fname).read_text()
+    for m in re.finditer(r"let (ca_[a-z0-9_]+_lines) = new_definition\s+`[^=]+=\s*(\[\[.*?\]\])`;;", txt, re.S):
+        name, raw = m.group(1), m.group(2)
+        rows = [[int(x) for x in r.split(";") if x.strip()] for r in re.findall(r"\[([0-9;\s]+)\]", raw)]
+        strs = ["".join(chr(c) for c in row) for row in rows]
+        found = next((i + 1 for i in range(len(checker) - len(strs) + 1) if checker[i:i+len(strs)] == strs), None)
+        assert found is not None, f"{name} not found verbatim in artifact/checker.s"
+        print(f"   PASS: {name} ({len(strs)} lines) matches artifact/checker.s:{found} byte-for-byte")
+        count += 1
+assert count == 4, f"Expected 4 literal checker.s blocks, found {count}"
+PY
+
+echo "3. Compiling fresh con_leche.ml, con_agua.ml, and tests.ml against HOL Light kernel..."
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+  -open Hol_loader -open Hol_fast \
+  -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
+  -c "$BUILD_DIR/con_leche.ml"
 
 ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche \
@@ -225,5 +267,23 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   "${FOUNDATION_OBJECTS[@]}" "$BUILD_DIR/con_leche.cmo" "$BUILD_DIR/con_agua.cmo" "$BUILD_DIR/tests.cmo" \
   -o "$BIN_OUT"
 
-echo "3. Executing ConAgua HOL Light proof verification and executable test suite..."
+echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
+
+echo "5. Compiling and kernel-verifying all 7 genuine fixed-width x64 / L compiler / checker.s modules..."
+X64_OBJS=()
+for m in "${X64_MODS[@]}"; do
+  ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+    -open Hol_loader -open Hol_fast \
+    -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
+    -c "$BUILD_DIR/$m.ml"
+  X64_OBJS+=("$BUILD_DIR/$m.cmo")
+done
+
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+  unix.cma zarith.cma "$HOLLIGHT_DIR/bignum.cmo" "$HOLLIGHT_DIR/hol_loader.cmo" "$HOLLIGHT_DIR/hol_fast.cmo" \
+  "${X64_OBJS[@]}" \
+  -o "$X64_BIN_OUT"
+
+ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
+echo "PASS: ConAgua HOL Light abstract + 7-module fixed-width x64/L suite verified (exact 3 HOL Light axioms)."

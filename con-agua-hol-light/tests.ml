@@ -83,7 +83,15 @@ let TEST_VALID_DRIVER_ACCEPTS = prove
               checkBasisKind; verifiedChecks;
               ENV_EMPTY; ENV_FIND; find_const; env_consts; env_tables; is_some;
               ci_name; toConstantVal; cv_name; falseCI; emptyCI; natCI; quotCI; eqCI;
-              falseName; emptyName; natName; quotName; eqName;
+              q_installedEnv; q_indEnv; q_liftEnv; q_mkEnv; q_formerEnv;
+              q_raw; q_mkRaw; q_liftRaw; q_indRaw; q_soundRaw;
+              e_installedEnv; e_reflEnv; e_eqEnv; e_recRaw; e_reflRaw;
+              z_falseInstalled; z_emptyInstalled; z_falseEnv; z_emptyEnv; z_falseRec; z_emptyRec; z_recRaw;
+              n_installedEnv; n_succEnv; n_zeroEnv; n_natEnv; n_add;
+              n_natRaw; n_zeroRaw; n_succRaw; n_recRaw;
+              eqReflName; eqRecName; eqName; falseName; emptyName; falseRecName; emptyRecName;
+              natName; natZeroName; natSuccName; natRecName;
+              quotMkName; quotLiftName; quotIndName; quotSoundName; quotName;
               injectivity "kname"; injectivity "list"; distinctness "list"; distinctness "kname";
               injectivity "sum"; distinctness "sum";
               injectivity "option"; distinctness "option";
