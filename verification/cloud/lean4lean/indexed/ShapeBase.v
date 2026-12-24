@@ -37,3 +37,12 @@ Definition infer_cost t k := Nat.max (Nat.max 9 (5+k)) (5+right_depth t).
 Definition cmp_cost t k c d :=
   Nat.max 9 (5+k) + (if Bool.eqb c d then depth t else left_depth t).
 Definition raw_cost t k c d := S (Nat.max (cmp_cost t k c d) (3+right_depth t)).
+
+Lemma extremes t : left_depth t <= depth t /\ right_depth t <= depth t.
+Proof.
+  induction t as [|a [l _] b [_ r]];[now split|].
+  split;apply le_n_S;[eapply Nat.le_trans;[exact l|apply Nat.le_max_l]|
+    eapply Nat.le_trans;[exact r|apply Nat.le_max_r]].
+Qed.
+
+Print Assumptions extremes.
