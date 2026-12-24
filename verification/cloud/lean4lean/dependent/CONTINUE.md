@@ -1,5 +1,14 @@
 # Continuing the injectivity work
 
+**Current checkpoint.** See the [next proof target](../indexed/ADVANCE.md),
+[wrapped arrow paths](../indexed/WRAPPED.md), [mixed recursors and
+open indices](../indexed/MIXED.md), [lazy admission](../indexed/LAZY.md)
+and [optimal level tests and collapse tables](../indexed/RAYS.md).
+Use the [replay guide](../indexed/REPLAY.md) and keep both project
+flags false. The older checkpoints below retain their original scope.
+
+---
+
 **Latest work.** [Public reduction with nested recursors](../indexed/NESTED.md),
 [cancellation without index comparisons](../indexed/FAMILY.md),
 [beta admission under binders](../indexed/POSITIVE.md) and

@@ -1,3 +1,83 @@
+# Continue from mixed evaluation and the exact sampling bound
+
+Keep the research branch `research/dependent-observers`. Fetch it and
+compare the local and remote tips before editing. Preserve older proofs,
+manifests and logs. Keep Pages aside and maintain
+`full_port_complete=false` and `proof_acceptance=false`. This research
+has its own build history, separate from the 195-target job.
+
+## Results to use
+
+* [Wrapped computations](WRAPPED.md) start the LeanPort reduction path
+  at the actual reading of an open, arbitrarily labelled arrow program
+  under Direct wrappers. Public evaluation to a readable result and
+  arrival at a normal form for the concrete rule agree on this image.
+  A typed counterexample outside the image leaves an arbitrary number
+  of active steps inside a stuck major.
+* [Mixed histories](MIXED.md) now cover both discarded and reached dual
+  calls. They include the seven-action example from the previous plan.
+  The proof keeps the exact thresholds and source-typed equality.
+  Open dual calls with different spellings of the levels have an exact
+  typing criterion. Its semantic comparison is valid in open contexts.
+* [Lazy admission](LAZY.md) follows delta choices under binders.
+  Changing only the reducibility hints can change the least public
+  admission fuel from five to an arbitrarily large number, even for a
+  batch of safe definitions without input axioms.
+* [Sampling universe levels](RAYS.md) gives a reusable interval table
+  for the entire shared-block spectrum and the total-collapse test.
+  For level equivalence, the minimum length of a fixed evaluation list
+  at U parameters is U × 2^(U−1) plus zero, one or 2^U according as
+  successor depth is zero, one or at least two. No claim of optimality
+  is made for adaptive algorithms or the interval table itself.
+
+## Recommended next proof
+
+**Obtain active reduction paths for the mixed evaluator.** Start from
+[WrappedRunPlan.rules](WrappedRunPlan.v) and add the two nullary dual
+branches. This involves two distinct obligations.
+
+1. Establish pattern evaluation for the dual spine in
+   [TwinStep](TwinStep.v). Account for the recursor and constructor
+   carrying different level expressions. Preserve the ignored selector
+   in the source shape. Reduction on crossed raw inputs should still
+   compute. Derive the semantic equation using typing only where
+   [TwinHead.across](TwinHead.v) is needed to transport the major.
+2. Carry a simulation alongside [MixedLoop.stage](MixedLoop.v).
+   At a dispatch use the path inside the major and then the concrete
+   rule. On a miss retain a reflexive path on the original application.
+   Propagate the path through [MixedActive](MixedActive.v), the outer
+   definition jumps and trailing arguments. Test all depths of
+   [MixedExample](MixedExample.v). Keep [WrappedRunChecks.delayed](WrappedRunChecks.v)
+   as a negative test for active normality. The current empty-pattern
+   normality conclusion cannot be upgraded on all readable typed inputs.
+
+For admission, re-enter comparison on products or lambdas exposed by
+head beta with the checker's predecessor budget. Use
+[LazyChecks.still_missing](LazyChecks.v) and retain
+[LazyBatch.improves](LazyBatch.v). For selector decisions replace the
+large-grid calls in [TwinDecision](TwinDecision.v) with
+[RayMinimum.decide](RayMinimum.v) at a shared depth bound for the
+three expressions. Check exactly the scoped side conditions. Neither
+the declarative collapse test nor universal raw execution establishes
+an executable admission of a collapsing block.
+
+## Recovery
+
+Read [REPLAY.md](REPLAY.md) for the ordered inputs and safety notes.
+This session started with a clean, matched `34787b97a` tree, 139 commits
+after `2b232bc3b`. The host showed 17 GiB of RAM, a 16 GiB cgroup
+limit, no swap, five visible CPUs and four of quota, with about 5.1 GiB
+free disk at entry. Recheck before rebuilding. The cached environments
+were `/tmp/sid/env` and `/tmp/toolchain-v1/env`. The new scratch trees
+under `/workspace/scratch` use the prefixes twin, hints, mixed, axis and
+shallow with suffixes `-v1` and `-reproduction-v1`. Preserve these and
+both arity parents. The earlier rays directories are incomplete trials.
+
+---
+
+The next section is historical. Its mixed-dispatch, lazy unfolding and
+wrapped-path targets have been advanced above.
+
 # Continue from nested public reduction
 
 Keep the `research/dependent-observers` branch and preserve earlier proofs
