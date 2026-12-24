@@ -5,6 +5,81 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Tree motives, optimal padding and exact edit counts
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/shape_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[shape_pair.py](shape_pair.py) extends [level_pair.py](level_pair.py).
+With the upstream tree it compares sources at the pinned revision.
+Omit `--lean-root` for offline archive review. Both modes verify
+the ordered module extensions, pinned manifests, compiler outputs,
+recursive kernel logs and agreement of overlapping objects. Neither
+mode recompiles proofs. Across **98 archives** the union comprises
+**729 project objects** (192 baseline and 537 indexed) and **5,478
+named assumption queries**.
+
+| Series | Logs | Project libraries | With dependencies | Closed queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Exact edits](SPLIT.md) | [split](../../evidence/lean4lean-split-v1/check.log) · [reproduction](../../evidence/lean4lean-split-reproduction-v1/check.log) | 310 | 474 | 2,072 | 4 | 37 |
+| [Tree motives](SHAPE.md) | [shape](../../evidence/lean4lean-shape-v1/check.log) · [reproduction](../../evidence/lean4lean-shape-reproduction-v1/check.log) | 438 | 605 | 3,019 | 34 | 225 |
+| [Admission game](SHAPE-AUDIT.md) | [word](../../evidence/lean4lean-word-v1/check.log) · [reproduction](../../evidence/lean4lean-word-reproduction-v1/check.log) | 440 | 607 | 3,035 | 2 | 16 |
+| [Sharp padding](ShapePadGame.v) | [padding](../../evidence/lean4lean-padding-v1/check.log) · [reproduction](../../evidence/lean4lean-padding-reproduction-v1/check.log) | 444 | 611 | 3,056 | 4 | 21 |
+| Total added | | | | | 44 | 299 |
+
+The last two columns count additions since `b8f592811` once. The
+split pair extends window. The shape pair extends motive and includes
+`LevelNormalize` with eight queries already counted under compare.
+Word and padding extend shape and word respectively. All 299 new
+queries closed under the global context. All eight recursive
+`rocq check -o` runs report predicative Set, disabled rewrite rules
+and no axioms, type-in-type, unsafe fixpoints or assumed positivity.
+All list `eq_true`, `eq_dep` and `eq` under “Inductives relying on
+indices not mattering”. The six tree runs also list
+`Joint.WrappedRunPattern.pat`.
+
+To recompile, run the following for each installation with its own
+[checked arity tree](../next/REPLAY.md) and fresh output paths.
+
+```sh
+for tag in split shape word padding; do
+  python3 -B indexed/shape_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag" || exit 1
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT" || exit 1
+done
+```
+
+An initial attempt on each installation stopped at the driver's
+source preflight. `ShapeBase` then had no assumption query. The
+version above proves `extremes`, queries it and uses a fresh build
+directory. Large recursive checks were staggered for memory.
+Recorded elapsed times include contention and pauses.
+
+### Independent finite tests
+
+The 36 Node programs passed from a clean export using Node 24.22.3.
+Both installations compiled and discharged the generated 46 public
+inference controls and 68 direct admission controls. These individual
+computations are outside the archive counts. Run with a fresh
+`SCRATCH` and a completed `WORK/shape`.
+
+```sh
+for f in arrows/experiment.mjs next/experiment.mjs indexed/*.mjs; do
+  node --check "$f" && node "$f" --check || exit 1
+done
+for f in shape audit; do
+  node "indexed/$f.mjs" --emit > "$SCRATCH/Test$f.v" || exit 1
+  rocq compile -q -Q "$WORK/shape/LeanPort" LeanPort \
+    -Q "$WORK/shape/Joint" Joint "$SCRATCH/Test$f.v" || exit 1
+done
+```
+
+See [the alpha traversal](SHAPE-ALPHA.md), [the sampled decision
+trees](SHAPE-AUDIT.md) and [the support enumeration](SPLIT.md) for
+scope. `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Dependent checking, selector costs and public sort comparison
 
 ```sh
