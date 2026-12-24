@@ -27,6 +27,7 @@ MODULES = {
     EscapeFork EscapeZero EscapeExact
     """.split(),
     "prune": PRUNE,
+    "last": PRUNE + ["LastPath", "LastPrice", "LastSignal", "LastReserve", "LastTotal"],
     "strict": PRUNE + ["PeakStatic", "PeakStaticTwo", "PeakStaticCost", "FilterStrict"],
 }
 PINS = {
@@ -42,11 +43,16 @@ PINS = {
         "05e6868db9518a75c1c3f1c940a9d88f8bf9162e14c720153db78b6ecaf8600b",
         "229c7bc5e38e638894cb11a2cf66851e6e82177c3900c63c4d8cee2721a53cfc",
     ),
+    "last": (
+        "85c1a0e9ca96f2e53d8a6b44c0b8942a58d363d87fe07b179572fac9770c1f42",
+        "3ecfeb5e4a2a00efbf696fc69a916bb0871e8abeba170ad134bc2d08772934e4",
+    ),
     "strict": (
         "f116262feef68cdea9a21de1cc0880a9e36cc2e45160848eff303ef11b9ec72c",
         "63723a4870b9b73e6341fe437daf1c402aeec5ca6d11f63bfc4f11b5aee2489e",
     ),
 }
+
 
 def parent_name(series):
     return "cells" if series == "named" else "marker"
@@ -85,8 +91,8 @@ def verify(lean_root):
 
     counts = tuple(len(set().union(*(a[k] for a, _ in records.values())))
                    for k in ("objects", "modules", "closed"))
-    require(counts == (987, 795, 6994), "union count")
-    print(f"136 archives verified, {counts[0]} distinct project objects, "
+    require(counts == (992, 800, 7019), "union count")
+    print(f"138 archives verified, {counts[0]} distinct project objects, "
           f"{counts[1]} indexed modules, {counts[2]} named queries. "
           "Review alone does not execute Rocq.")
     return records
