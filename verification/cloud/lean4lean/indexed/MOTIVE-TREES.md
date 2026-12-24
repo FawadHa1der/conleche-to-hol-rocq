@@ -1,5 +1,11 @@
 # Which paths matter in a dependent arrow tree?
 
+**Update.** The [all-fuel theorem](SHAPE.md) corrects the inference
+forecast below. The [first counterexample](SHAPE-ALPHA.md) has 31
+forks. The original finite observations and prediction follow.
+
+---
+
 **Experimental forecast.** The [single-leaf proof](MOTIVE-CHECK.md)
 has no shape parameter. [ShapeProbe](ShapeProbe.v.in) replaces its
 fibre B(i) by the interpretation A(i) of an arbitrary binary tree,
