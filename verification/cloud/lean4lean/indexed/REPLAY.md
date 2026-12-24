@@ -5,6 +5,61 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Checking computed gates and deciding collapse from evaluations
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/penalty_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[penalty_pair.py](penalty_pair.py) extends the 66-archive review below
+with 12 pinned manifests. It checks the ordered extensions, compares
+the two builds of each series and checks the shared objects and logs.
+Omit `--lean-root` for offline review. The union across **78 archives**
+contains **623 distinct project objects** (192 baseline and 431 indexed)
+and **4,742 distinct named assumption queries**. The review reads the
+archives without executing Rocq.
+
+Each row gives the inventory of one recursive `rocq check -o` run over
+the entire project list and its dependencies. The reproduction repeats
+it after a separate build. The last two columns count additions since
+`f8602fcc9` once, excluding shared modules across series.
+
+| Series | Check logs | Project libraries | With dependencies | Closed queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Recognition](UNARY.md) | [unary](../../evidence/lean4lean-unary-v1/check.log) · [reproduction](../../evidence/lean4lean-unary-reproduction-v1/check.log) | 259 | 423 | 1,694 | 6 | 34 |
+| [Neutral domains](NEUTRAL-DOMAIN.md) | [neutral](../../evidence/lean4lean-neutral-v1/check.log) · [reproduction](../../evidence/lean4lean-neutral-reproduction-v1/check.log) | 345 | 512 | 2,494 | 5 | 59 |
+| [Hidden levels](BOTH-TOTAL.md) | [blind](../../evidence/lean4lean-blind-v1/check.log) · [reproduction](../../evidence/lean4lean-blind-reproduction-v1/check.log) | 276 | 440 | 1,824 | 16 | 117 |
+| [Gate checking](GATE-CHECK.md) | [gates](../../evidence/lean4lean-gates-v1/check.log) · [reproduction](../../evidence/lean4lean-gates-reproduction-v1/check.log) | 389 | 556 | 2,701 | 15 | 98 |
+| [Joint decision](JOINT-TOTAL.md) | [coupled](../../evidence/lean4lean-coupled-v1/check.log) · [reproduction](../../evidence/lean4lean-coupled-reproduction-v1/check.log) | 278 | 442 | 1,810 | 5 | 26 |
+| [Penalty input](SPARSE-OPTIMUM.md) | [penalty](../../evidence/lean4lean-penalty-v1/check.log) · [reproduction](../../evidence/lean4lean-penalty-reproduction-v1/check.log) | 265 | 429 | 1,754 | 9 | 54 |
+| Total added | | | | | 56 | 388 |
+
+All 388 new queries closed. Each of the twelve checks reports
+predicative Set, disabled rewrite rules and no axioms, type-in-type,
+unsafe fixpoints or assumed positivity. All list `eq_true`, `eq_dep`
+and `eq` under “Inductives relying on indices not mattering”. Among
+these six pairs, only neutral and gates also list
+`Joint.WrappedRunPattern.pat`.
+
+For each toolchain and its checked [arity tree](../next/REPLAY.md),
+recompile the indexed modules into fresh directories with
+
+```sh
+for tag in unary neutral blind gates coupled penalty; do
+  python3 -B indexed/penalty_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag" || exit 1
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT" || exit 1
+done
+```
+
+The JavaScript loop below now covers 28 programs with Node 24.22.3.
+The [102 direct gate controls](GATE-CHECK.md#controls-and-scope)
+and [240 dependent-motive cases](MOTIVE.md) are separate finite tests
+outside the archive counts. The general dependent-motive rule is open.
+The historical audits and full-port correspondences remain separate.
+`full_port_complete=false` and `proof_acceptance=false`.
+
 ## Computed indices, domain admission and hidden levels
 
 ```sh
