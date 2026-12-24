@@ -5,6 +5,109 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Open programs, admission games and marker repairs
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/cell_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[cell_pair.py](cell_pair.py) extends the unmodified
+[shape_pair.py](shape_pair.py). The union across **112 archives**
+has **820 distinct project objects**, including **628 indexed modules**,
+and **6,061 named assumption queries**. The optional upstream path
+adds the LeanPort byte comparison. Omitting it runs offline archive
+review. Neither mode recompiles proofs.
+
+| Series | Logs | Project libraries | With dependencies | Closed queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Marker repairs](MARKER.md) | [marker](../../evidence/lean4lean-marker-v1/check.log) · [reproduction](../../evidence/lean4lean-marker-reproduction-v1/check.log) | 316 | 480 | 2,115 | 6 | 43 |
+| [Groups and fixed batches](GROUP.md) | [groups](../../evidence/lean4lean-groups-v1/check.log) · [reproduction](../../evidence/lean4lean-groups-reproduction-v1/check.log) | 456 | 623 | 3,141 | 12 | 85 |
+| [Dependent cells](DEXEC.md) | [cells](../../evidence/lean4lean-cells-v1/check.log) · [reproduction](../../evidence/lean4lean-cells-reproduction-v1/check.log) | 492 | 659 | 3,383 | 48 | 327 |
+| [Six-bit optimum](GroupSixLower.v) | [six](../../evidence/lean4lean-six-v1/check.log) · [reproduction](../../evidence/lean4lean-six-reproduction-v1/check.log) | 459 | 626 | 3,157 | 3 | 16 |
+| [Shorter padding](SpillStrategy.v) | [spill](../../evidence/lean4lean-spill-v1/check.log) · [reproduction](../../evidence/lean4lean-spill-reproduction-v1/check.log) | 465 | 632 | 3,183 | 6 | 26 |
+| [Arrow programs](ATOM.md) | [atom](../../evidence/lean4lean-atom-v1/check.log) · [reproduction](../../evidence/lean4lean-atom-reproduction-v1/check.log) | 503 | 670 | 3,447 | 11 | 64 |
+| [Exact equality](AtomSharp.v) | [price](../../evidence/lean4lean-price-v1/check.log) · [reproduction](../../evidence/lean4lean-price-reproduction-v1/check.log) | 508 | 675 | 3,469 | 5 | 22 |
+| Total added | | | | | 91 | 583 |
+
+The additions count each module once since `7ee394439`. Marker extends
+split. Groups and cells extend padding. Six extends groups and spill
+extends six. Those five pairs each compile the entire ordered list of
+indexed modules afresh from the two arity trees. Cells includes 19
+DLeaf modules with 156 queries and 29 DExec modules with 171.
+
+Atom extends cells with 11 further modules. Price starts from the
+same cells parents, recompiles the same 11 and adds five. [extend.py](extend.py)
+first reviews the complete parent tree and checks its source and
+object digests. It stages the parent objects in a fresh directory,
+using hard links if available, and compiles only new modules. The
+parent's compiler transcripts remain in its original archive.
+`base_record` pins the corresponding cells manifest. The extension
+stores the combined source and object inventories. The driver checks
+both trees again after the commands. The paired reviewer compares
+compiler logs and objects across the two installations and verifies
+the parent pins and all kernel transcripts. This saved space on a
+filesystem with less than 300 MiB free. As a negative control,
+changing any one of the parent digest, kernel transcript, object
+digest or acceptance flag in a temporary atom replay caused the
+extension review to fail.
+
+All 583 additional queries closed under the global context. All
+fourteen builds ran recursive `rocq check -o` on **every target**,
+including inherited libraries. Each reports predicative Set, disabled
+rewrite rules and no axioms, type-in-type, unsafe fixpoints or assumed
+positivity. Under “Inductives relying on indices not mattering” all
+list `eq_true`, `eq_dep` and `eq`. All except the two marker runs
+also list `Joint.WrappedRunPattern.pat`. These are independent runs
+of the same kernel implementation on a single host. Large kernel
+checks were staggered and the elapsed times include pauses.
+
+### Recompile
+
+Use a reviewed [arity tree](../next/REPLAY.md) per installation and
+fresh output directories. To reproduce the full ordinary program result,
+first build cells and then price. A pre-existing reviewed cells build
+with the same inputs also works as either extension's parent.
+
+```sh
+for tag in marker groups cells six spill atom price; do
+  parent="$WORK/arity"
+  if [ "$tag" = atom ] || [ "$tag" = price ]; then parent="$WORK/cells"; fi
+  python3 -B indexed/cell_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$parent" "$WORK/$tag" || exit 1
+done
+```
+
+### Finite controls
+
+The 41 Node programs passed with Node 24.22.3. The extra tail games
+in [spill.mjs](spill.mjs) require `--tail`. Both toolchain
+installations also compiled the generated 96 admission controls,
+the four [dependent batches](DEXEC.md), the 121
+[arrow-program controls](ATOM.md) containing 363 calls and
+49 [equality controls](price.mjs) with 147 calls. Both the routine
+and `--emit --deep` versions of the latter passed. These direct
+computations and the JavaScript experiments are separate from the
+recursive inventories. Use a fresh `SCRATCH` and a checked padding tree.
+
+```sh
+for f in arrows/experiment.mjs next/experiment.mjs indexed/*.mjs; do
+  node --check "$f" && node "$f" --check || exit 1
+done
+node indexed/spill.mjs --check --tail
+node indexed/group.mjs --emit > "$SCRATCH/GroupControl.v"
+node indexed/atom.mjs --emit > "$SCRATCH/AtomControl.v"
+node indexed/price.mjs --emit > "$SCRATCH/PriceControl.v"
+cp indexed/DExecControls.v.in "$SCRATCH/DExecControls.v"
+for test in GroupControl AtomControl DExecControls PriceControl; do
+  rocq compile -q -Q "$WORK/padding/LeanPort" LeanPort \
+    -Q "$WORK/padding/Joint" Joint "$SCRATCH/$test.v" || exit 1
+done
+```
+
+`full_port_complete=false` and `proof_acceptance=false`. The
+historical audits below are preserved.
+
 ## Tree motives, optimal padding and exact edit counts
 
 ```sh

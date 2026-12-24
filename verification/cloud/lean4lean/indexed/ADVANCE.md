@@ -9,6 +9,18 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+The last replays left about 100 MiB free. If this workspace
+persists, look under `/workspace/scratch` for `cells-v1` and
+`cells-reproduction-v1`. Each can serve as the reviewed parent
+for [extend.py](extend.py). For a follow-up to the ordinary
+program results, take the ordered list from the corresponding
+`price-v1` or `price-reproduction-v1` manifest and append the new
+module names. The price builds are incremental. The driver expects
+a parent built with `check.py`, so pass cells as the parent and
+use a fresh destination. Keep the parent objects immutable. Check
+the environment scripts `/tmp/sid/env` and `/tmp/toolchain-v1/env`
+and the LeanPort revision before use.
+
 ## Results since 7ee394439
 
 * [Public checking of arrow programs](ATOM.md) connects the full
