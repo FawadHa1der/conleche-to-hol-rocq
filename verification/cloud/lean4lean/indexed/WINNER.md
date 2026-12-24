@@ -85,6 +85,7 @@ two with the correction. All 114 designated witnesses passed. Finite
 minimax games for d = 1,2,3 cost 0,2,9 respectively. The general
 lower bound is the Rocq theorem, independent of these experiments.
 
-The constant factor for the unrestricted decision problem is open.
+The [refined construction](WINDOW.md) fixes the leading term for
+a hidden input. The exact finite decision cost remains open.
 The exact [identification cost](IDENTIFY.md) concerns a stronger
 task. No result here derives executable admission of a collapsing row.

@@ -94,7 +94,8 @@ pairs at arities zero to four and checked 112,768 valuations. It found
 and 287 different pairs. It independently expands the normalizer's
 recursive calls and emits direct tests at one below, exactly at and
 four above each predicted threshold. The first eight pairs at each
-arity produced 360 finite goals. All reduced by `vm_compute` and
+arity produced 360 finite goals under one common four-name parameter
+list. All reduced by `vm_compute` and
 reflexivity against the actual interfaces. These scratch tests are
 outside the recursive archive counts.
 

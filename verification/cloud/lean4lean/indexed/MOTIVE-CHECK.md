@@ -6,8 +6,8 @@ cover **every** choice of the three Booleans, every pair of delays
 and every fuel, including all responses after the first decisive one.
 They use the actual public functions on the seven-action
 `BodyChecks.ds` environment, no universe parameters and an empty
-term context. For this family a raw disagreement requires an
-ill-typed operand.
+term context. In this family, raw conversion can disagree with
+the identity returned by evaluation only on an ill-typed call.
 
 ## One wrong bit
 

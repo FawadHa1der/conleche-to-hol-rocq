@@ -12,8 +12,9 @@ questions, allowing arbitrary deterministic adaptation, is
 
     N(U) = 2^U + U · 2^(U−1).
 
-Here N(0) = 1. When U > 0, the least coordinate ceiling on each
-class with actual all-ones value c is **c + 1**. At U = 0 the empty
+Here N(0) = 1. For U > 0, among globally correct learners, the least
+coordinate ceiling on each class with actual all-ones value c is
+**c + 1**. The learner is not given c in advance. At U = 0 the empty
 query suffices. Both minima hold simultaneously.
 
 | Task | Minimum worst-case evaluations | Rounds sufficient | What sets c |
@@ -36,7 +37,8 @@ See [WinnerExact](WinnerExact.v), [WinnerHeight](WinnerHeight.v) and
 
 These questions are fixed as soon as c is known. Each coordinate is
 enabled in exactly half the supports. The initial question is
-reused, giving exactly N(U) questions. To answer a new valuation x,
+reused, giving exactly N(U) questions including any repetitions
+when c = 0. To answer a new valuation x,
 choose its support. Start with h and take the maximum with
 x(i) + charge(i) − 1 for every positive charge. The proof uses
 h ≤ c and the fact that only the raised coordinate can drive an
@@ -55,9 +57,10 @@ two-batch learner with positive arity must include a full-support
 valuation in the first batch. Otherwise a nested imax guard can
 hide an arbitrary constant while leaving all first replies unchanged.
 The second batch would already be fixed, with finite maximum height.
-Choose the hidden constant above that height. Adding a live coordinate
+Choose a constant C above that height. Replacing C by max(C, x₀ + 1)
 under the guard changes no observed answer but eventually changes the
-function. This also rules out any finite nonadaptive list for full
+function. The successor lets the new term exceed the guard's own
+contribution from x₀. This also rules out any finite nonadaptive list for full
 identification.
 
 At optimal height, the first batch must fit the zero function and
