@@ -224,6 +224,8 @@ X64_MODS=(
   x64_while_hoare
   x64_memory_frames
   x64_call_hoare
+  agua_checker_abi_result
+  x64_output_sink
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -305,7 +307,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 28 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 30 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -321,4 +323,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 28-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 30-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch suite verified (exact 3 HOL Light axioms)."
