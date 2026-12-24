@@ -7,7 +7,7 @@ open Source_hoist_degree;;
 open Source_hoist_walk;;
 open Source_hoist_adequacy;;
 let SOURCE_H_GROUND = new_definition
- `source_hGround ds i target g=match source_indexGet(source_indexBuild ds)g with
+ `source_hGround ds i target g=match source_indexGet(source_hoistIndexBuild ds)g with
    NONE -> target | SOME j -> if i<j then
    source_hWalk i(source_hoistDegree ds i)(source_hoistEdges ds i)target[j] else target`;;
 let SOURCE_H_GROUNDS = new_recursive_definition list_RECURSION
@@ -24,7 +24,7 @@ let SOURCE_H_TARGETS = new_definition
 let SOURCE_H_EMPTY = new_definition
  `source_hEmpty target <=> ALL(\slot:num option. slot=NONE)target`;;
 let SOURCE_H_GROUND_RUN = prove
- (`!ds i target g j. LENGTH target=LENGTH ds /\ source_indexGet(source_indexBuild ds)g=SOME j /\ i<j ==>
+ (`!ds i target g j. LENGTH target=LENGTH ds /\ source_indexGet(source_hoistIndexBuild ds)g=SOME j /\ i<j ==>
    source_hRun i(source_hoistEdges ds i)target[j](source_hGround ds i target g)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[SOURCE_H_GROUND] THEN
   MATCH_MP_TAC SOURCE_H_COMPLETE THEN EXISTS_TAC `LENGTH(ds:kdeclaration list)` THEN
@@ -34,7 +34,7 @@ let SOURCE_H_GROUND_RUN = prove
 let SOURCE_H_GROUND_LENGTH = prove
  (`!ds i target g. LENGTH target=LENGTH ds ==> LENGTH(source_hGround ds i target g)=LENGTH ds`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
-  MP_TAC(ISPEC `source_indexGet(source_indexBuild ds)g`(cases "option")) THEN
+  MP_TAC(ISPEC `source_indexGet(source_hoistIndexBuild ds)g`(cases "option")) THEN
   DISCH_THEN(DISJ_CASES_THEN2 ASSUME_TAC(X_CHOOSE_THEN `j:num` ASSUME_TAC)) THEN
   ASM_REWRITE_TAC[SOURCE_H_GROUND] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
   MP_TAC(SPECL[`ds:kdeclaration list`;`i:num`;`target:(num option)list`;`g:kname`;`j:num`]SOURCE_H_GROUND_RUN) THEN

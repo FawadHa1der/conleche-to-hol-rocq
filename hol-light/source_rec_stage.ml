@@ -23,8 +23,7 @@ let SOURCE_LEVEL_NEVER_ZERO = new_recursive_definition level_RECURSION
   (!l. source_levelNeverZero(LSucc l) <=> T) /\
   (!a b. source_levelNeverZero(LMax a b) <=> source_levelNeverZero a \/ source_levelNeverZero b) /\
   (!a b. source_levelNeverZero(LIMax a b) <=> source_levelNeverZero b)`;;
-let SOURCE_NUM_CTORS_OF = new_recursive_definition list_RECURSION
- `(source_numCtorsOf []=0) /\ (!m ms. source_numCtorsOf(CONS m ms)=LENGTH(source_ms_ctors m)+source_numCtorsOf ms)`;;
+let SOURCE_NUM_CTORS_OF = Source_block_shape.SOURCE_NUM_CTORS_OF;;
 let SOURCE_BLOCK_LARGE_ELIM_ALLOWED = new_definition
  `source_blockLargeElimAllowed p nested <=> source_levelNeverZero(source_bs_resSort p) \/
    (source_bs_large p /\ source_blockK p=1 /\ ~nested /\
