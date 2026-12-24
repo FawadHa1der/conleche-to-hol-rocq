@@ -5,6 +5,63 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Computed indices, domain admission and hidden levels
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/sync_pair.py --lean-root "$LEAN_ROOT"
+```
+
+[sync_pair.py](sync_pair.py) extends the 50-archive review below with
+16 pinned manifests. Omit `--lean-root` for offline review. It checks
+the parent and exact module order, compares the two builds in each
+pair, and checks shared digests across series. The union across **66
+archives** has **567 distinct project objects** (192 baseline, 375
+indexed) and **4,354 distinct named assumption queries**. This counts
+each shared item once. Reviewing manifests alone does not run Rocq.
+
+Each row reports the inventory of **one** recursive `rocq check -o`
+run. The reproduction repeated it from a separate build. The last two
+columns give additions since `f95876e11`, excluding reused modules
+such as `SwitchTyping` and `SwitchControl` in rigid.
+
+| Series | Check logs | Project libraries | With dependencies | Closed queries | New modules | New queries |
+|---|---|---:|---:|---:|---:|---:|
+| [Adaptive height](HEIGHT.md) | [height](../../evidence/lean4lean-height-v1/check.log) · [reproduction](../../evidence/lean4lean-height-reproduction-v1/check.log) | 261 | 428 | 1,762 | 3 | 29 |
+| [Zero faces](ZERO-FACE.md) | [face](../../evidence/lean4lean-face-v1/check.log) · [reproduction](../../evidence/lean4lean-face-reproduction-v1/check.log) | 234 | 398 | 1,533 | 5 | 36 |
+| [Axis prefixes](AXIS-PREFIX.md) | [frontier](../../evidence/lean4lean-frontier-v1/check.log) · [reproduction](../../evidence/lean4lean-frontier-reproduction-v1/check.log) | 241 | 405 | 1,578 | 7 | 45 |
+| [Domain admission](DOMAIN.md) | [domain](../../evidence/lean4lean-domain-v1/check.log) · [reproduction](../../evidence/lean4lean-domain-reproduction-v1/check.log) | 340 | 507 | 2,435 | 9 | 99 |
+| [Guarded decisions](DECISION.md) | [decision](../../evidence/lean4lean-decision-v1/check.log) · [reproduction](../../evidence/lean4lean-decision-reproduction-v1/check.log) | 360 | 527 | 2,482 | 6 | 55 |
+| [Guard typing](DECISION-TYPING.md) | [rigid](../../evidence/lean4lean-rigid-v1/check.log) · [reproduction](../../evidence/lean4lean-rigid-reproduction-v1/check.log) | 370 | 537 | 2,562 | 8 | 56 |
+| [Computed indices](SYNC.md) | [sync](../../evidence/lean4lean-sync-v1/check.log) · [reproduction](../../evidence/lean4lean-sync-reproduction-v1/check.log) | 374 | 541 | 2,603 | 4 | 41 |
+| [Hidden levels](HIDDEN.md) | [hidden](../../evidence/lean4lean-hidden-v1/check.log) · [reproduction](../../evidence/lean4lean-hidden-reproduction-v1/check.log) | 253 | 417 | 1,660 | 12 | 82 |
+| Total added | | | | | 54 | 443 |
+
+All new named queries closed. The kernel summaries report no axioms,
+type-in-type, unsafe fixpoints or assumed positivity. Set is predicative
+and rewrite rules are disabled. All list `eq_true`, `eq_dep` and `eq`
+under “Inductives relying on indices not mattering”. Domain, decision,
+rigid and sync also list `Joint.WrappedRunPattern.pat`. The reviewer
+checks that distinction.
+
+To recompile, choose a checked [arity tree](../next/REPLAY.md) and
+fresh output directories. Use each of the two toolchain and arity
+combinations described below. Check free disk and memory before
+starting another series.
+
+```sh
+for tag in height face frontier domain decision rigid sync hidden; do
+  python3 -B indexed/sync_pair.py --lean-root "$LEAN_ROOT" \
+    --series "$tag" --build "$WORK/arity" "$WORK/$tag" || exit 1
+  python3 -B indexed/check.py review "$WORK/$tag" --lean-root "$LEAN_ROOT" || exit 1
+done
+```
+
+The JavaScript loop below covers 24 independent programs at this
+checkpoint (Node 24.22.3). Their finite searches and controls are
+experimental. The historical 195-target job and full-port audits
+remain separate. `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Mixed completion, rank one and adaptive queries
 
 ```sh
