@@ -60,3 +60,62 @@ console.log(stats)
 if (process.argv.includes('--check')) {
   assert.deepEqual(stats, {rows: 458929, comparisons: 10006834, disclosures: 446, ambiguous: 406587})
 }
+
+// Search the full finite decision game on the adversaries. Valuations
+// giving the same partition have identical value for a minimax solver.
+function adaptive(partitions, live, yes) {
+  const cache = new Map()
+  function cost(group) {
+    if (!(group & yes) || !(group & ~yes)) return 0
+    if (cache.has(group)) return cache.get(group)
+    let best = Infinity
+    for (const parts of partitions) {
+      if (parts.some(p => (p & group) === group)) continue
+      let worst = 0
+      for (const p of parts) {
+        worst = Math.max(worst, cost(p & group))
+        if (worst + 1 >= best) break
+      }
+      best = Math.min(best, 1 + worst)
+    }
+    cache.set(group, best)
+    return best
+  }
+  return cost(live)
+}
+function outputs(d, xs) {
+  const u = input(xs), base = Math.max(1, u), shut = imax(1, u)
+  const vs = [base]
+  for (let w = 0; w <= 2 ** d; ++w) {
+    const g = w < 2 ** d ? gates(xs, w) : imax(1 + xs[1], xs[2])
+    vs.push(Math.max(base, g), Math.max(shut, g))
+  }
+  vs.push(u + 1, Math.max(u + 1, imax(xs[0], xs[1])))
+  return vs
+}
+function answers(vs, test) {
+  return vs.reduce((mask, v, i) => test(v) ? mask | (1 << i) : mask, 0)
+}
+for (const d of [1, 2, 3]) {
+  const parts = [null, new Map(), new Map(), new Map()]
+  let first = 0, second = 0, escape = 0
+  const all = 2 ** outputs(d, Array(1 + 2*d).fill(0)).length - 1
+  for (const xs of table(1 + 2*d, 3)) {
+    const u = input(xs), vs = outputs(d, xs)
+    if (u === 0) first |= answers(vs, v => v > 0)
+    if (u <= 1) second |= answers(vs, v => v > 1)
+    escape |= answers(vs, v => v > u + 1)
+    const groups = []
+    for (let i = 0; i < vs.length; ++i) groups[vs[i]] = (groups[vs[i]] || 0) | (1 << i)
+    const key = groups.filter(Boolean).sort((a,b) => a-b)
+    for (let h = Math.max(1, ...xs); h <= 3; h++) parts[h].set(key.join(','), key)
+  }
+  const rank = first & second, total = rank & escape
+  assert.notEqual(rank, total)
+  const results = parts.slice(1).map(set => {
+    const questions = [...set.values()]
+    return [adaptive(questions, all, rank), adaptive(questions, all, total)]
+  })
+  assert.deepEqual(results, [[Infinity, Infinity], [2 ** d + 2, Infinity], [2 ** d + 2, 2 ** d + 1]])
+  console.log({d, results})
+}

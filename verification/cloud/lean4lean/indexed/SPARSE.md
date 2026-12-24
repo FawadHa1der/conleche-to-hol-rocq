@@ -16,7 +16,9 @@ of 2^d + 1 possible outputs. On that family the minimum is exactly
 2^d calls and coordinate ceiling two, attained together.
 
 [SparseQueries.unrestricted and exact_cost](SparseQueries.v) prove
-these bounds. The upper bound is specific to the family. The lower
+these bounds. On enlarging the family to all depth-one outputs, the [sharp
+minima](SPARSE-OPTIMUM.md) become 2^d + 2 for rank two and
+2^d + 1 for total collapse when d ≥ 1. The lower
 bound concerns evaluation access. It does not bound the complexity
 of examining the syntax, and says nothing about executable admission
 of these recursors.
