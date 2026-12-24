@@ -28,7 +28,12 @@ limit, no swap, five visible CPUs with four CPUs of quota and about
 `/workspace/leanport`. Two Rocq 9.3.1 extractions were available
 through `/tmp/sid/env` and `/tmp/toolchain-v1/env`. Their respective
 parent trees were `/tmp/arity-v1` and `/tmp/arity-reproduction-v1`.
-Use fresh scratch directories when extending the replay.
+The latest pairs are
+`/workspace/scratch/rank-v1` and `/workspace/scratch/rank-reproduction-v1`,
+and separately `zero-v1` and `zero-reproduction-v1` under the same root.
+The `shared*` and `cnf*` scratch prefixes are preliminary attempts
+described in the replay notes. Use fresh scratch directories when
+extending the replay.
 
 ## Highest-value next correspondence
 
@@ -51,6 +56,10 @@ function bodies with named types.
    only consecutive bare-constant unfoldings. A beta step can expose
    another constant whose chronological rank is larger.
 3. Target the public `admit` examples in [BodyTrial](tests/BodyTrial.v).
+   For long right-nested products use [the certified direct test](ZERO.md)
+   and rewrite by `ZeroFuel.same_admit` before VM evaluation. The
+   [deep experiment](tests/DeepTrial.v) demonstrates this through 140
+   binders. The replacement is exact for every fuel and all inputs.
    Start with just one beta wrapper and the earlier alias chain.
    Require the rejection control with the opposite selector. Then
    transport the extended conversion through `BodyCalc.grade` at

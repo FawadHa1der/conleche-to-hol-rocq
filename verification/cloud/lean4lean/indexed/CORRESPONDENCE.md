@@ -210,5 +210,6 @@ k = 0…5 and j = 0…9 at fuels 0…19. A separate range of 240 cases
 with k = 6…11 and j = 10…14 matched at five boundary and control
 fuels each. That gives 10,800 public admission calls. Exploratory
 runs at much greater binder depth were interrupted due to VM cost.
-The formula has no general proof and the trial is outside the
-archived kernel counts.
+A [proved replacement for the zero test](ZERO.md) subsequently
+let the deeper runs complete through 140 binders. The fuel formula
+has no general proof and the trials are outside the archived counts.

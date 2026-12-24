@@ -7,6 +7,8 @@ where H is the maximum successor depth of the output levels.
 [Execution and admission](CORRESPONDENCE.md) now cover readable
 lambda paths beyond the compiler image, projection programs,
 composite declaration bodies and terminating bare-constant unfolding.
+[An exact zero test](ZERO.md) avoids exponential intermediate output
+on a concrete family while preserving every admission response.
 The collapse constructions are declarative. The admitted streams
 preserve injectivity.
 
