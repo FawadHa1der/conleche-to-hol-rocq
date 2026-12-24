@@ -13,9 +13,10 @@ const dup = lam(app(0, 0), [0, 1])
 const omega = app(dup, dup)
 const church = bit => app(app(lam(lam(bit ? 1 : 0, [0, 1])), 0), 1)
 const delay = (n, x) => n ? app(id, delay(n - 1, x)) : x
-const lift = (x, d = 0) => isVar(x) ? x + (x >= d) :
+const lift = (x, d = 0) => typeof x === 'string' ? x : isVar(x) ? x + (x >= d) :
   x.kind === 'lam' ? lam(lift(x.body, d + 1), x.label) : app(lift(x.fn, d), lift(x.arg, d))
 function sub(x, value, d = 0) {
+  if (typeof x === 'string') return x
   if (isVar(x)) return x === d ? value : x - (x > d)
   if (x.kind === 'lam') return lam(sub(x.body, lift(value), d + 1), x.label)
   return app(sub(x.fn, value, d), sub(x.arg, value, d))
@@ -31,7 +32,7 @@ function source(t) {
     const stack = []
     let f = t
     while (f.kind === 'app') { stack.push(f.arg); f = f.fn }
-    if (!stack.length || isVar(f)) {
+    if (!stack.length || isVar(f) || typeof f === 'string') {
       return {out: t, beta, cost: batches + (stack.length ? 2 : 1)}
     }
     if (!remaining) {
@@ -137,3 +138,66 @@ if (process.argv.includes("--check")) assert.deepEqual(stats, {
   repairs: 15757, hits: 1420, misses: 27123
 })
 console.log(stats)
+
+// Synchronized calls. P,Q stand for already-normal index selectors.
+// This simple type model only covers the two Church programs here.
+// It has no Lean conversion, proof irrelevance or context transport.
+const typeOf = {L: 'BL', R: 'BR', P: 'T', Q: 'T'}
+function infer(x, env = []) {
+  if (isVar(x)) return env[x]
+  if (x.kind === 'lam') {
+    const body = infer(x.body, [x.label, ...env])
+    return body && [x.label, body]
+  }
+  if (x.kind === 'app') {
+    const a = infer(x.fn, env)
+    return Array.isArray(a) && a[0] === infer(x.arg, env) ? a[1] : null
+  }
+  return typeOf[x]
+}
+function ballot(n, bit, asIndex) {
+  const a = asIndex ? 'T' : 'BL', b = asIndex ? 'T' : 'BR'
+  const args = asIndex ? ['P', 'Q'] : ['L', 'R']
+  let x = args.reduce(app, lam(lam(bit ? 1 : 0, b), a))
+  while (n-- > 0) x = app(lam(0, bit ? a : b), x)
+  return x
+}
+function compatible(i, t) {
+  if (infer(i) !== 'T') return false
+  const fibre = {P: 'BL', Q: 'BR'}[source(i).out]
+  return fibre === infer(t)
+}
+const armL = lam(0, 'bottom'), armR = lam(app(armL, 0), 'bottom')
+assert.notDeepEqual(armL, armR)
+assert.deepEqual(infer(armL), infer(armR))
+const sync = {pairs: 0, compatible: 0, fuelCases: 0, slowerIndices: 0}
+for (const b of [false, true]) for (let j = 0; j <= 10; j++) {
+  const t = ballot(j, b, false)
+  assert.equal(source(t).out, b ? 'L' : 'R')
+  for (const c of [false, true]) for (let k = 0; k <= 19; k++) {
+    const i = ballot(k, c, true)
+    const e = {...ask(t, armL, armR), index: i}
+    const aligned = compatible(i, t)
+    assert.equal(aligned, c === b)
+    sync.pairs++
+    sync.compatible += Number(aligned)
+    const cost = source(i).cost
+    assert.equal(cost, k + 2)
+    if (cost > j + 3) sync.slowerIndices++
+    for (let f = 0; f <= j + 4; f++) {
+      const expected = f < j + 3 ? null : b ? armL : armR
+      assert.deepEqual(machine(e, f), expected)
+      assert.deepEqual(machine({...e, index: omega}, f), expected)
+      sync.fuelCases++
+    }
+  }
+}
+// Agreement alone is insufficient. This term computes the right tag
+// through an incorrectly annotated identity.
+const incorrect = app(lam(0, 'BL'), 'R')
+assert.equal(machine(incorrect, 2), 'R')
+assert.equal(compatible(ballot(0, false, true), incorrect), false)
+if (process.argv.includes("--check")) assert.deepEqual(sync, {
+  pairs: 880, compatible: 440, fuelCases: 8800, slowerIndices: 572
+})
+console.log(sync)
