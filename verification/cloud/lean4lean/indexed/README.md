@@ -1,5 +1,24 @@
 # What an index can recover
 
+[Computed gates](GATES.md) handle runtime guards at every node.
+In the [nested Church family](GATE-CHECK.md), only one of 2^N
+programs with identical public evaluation is typable. The theorem
+checker exposes N + 1 different fuel responses. A separate
+[neutral header](NEUTRAL-DOMAIN.md) can reject before a costly
+universe test.
+
+For the [selector problem](SHARED.md), start with the new
+[exact exponential bounds](SPARSE-OPTIMUM.md). They use one fixed
+public input with unrestricted depth-one outputs. For regular
+outputs see [both levels hidden](BOTH-TOTAL.md), [regularity and
+collapse together](JOINT-TOTAL.md), [multiple rows](BLIND-ROW.md)
+and [recognition without a depth bound](UNARY.md).
+
+See the [current proof targets](ADVANCE.md) and [replay guide](REPLAY.md).
+The earlier checkpoints below preserve the questions as they arose.
+
+---
+
 **Computed choices.** [Program guards](DECISION.md) give exact
 executable and active results, including failures to dispatch.
 [Typing](DECISION-TYPING.md) rules out a miss and exposes the

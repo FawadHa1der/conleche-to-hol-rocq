@@ -1,3 +1,74 @@
+# Continue from executable gate checks and sharp selector costs
+
+Stay on `research/dependent-observers`. Check the actual remote head,
+local edits, cgroups and disk first. Preserve the old evidence and
+both false flags. Leave Pages aside. Use the [replay guide](REPLAY.md)
+for verification. The earlier notes below give the history.
+
+## What now has a proof
+
+1. [Nested gates](GATES.md) allow independent written indices
+   throughout arbitrary trees. [Public checking](GATE-CHECK.md)
+   for the concrete Church layouts is a postorder traversal through
+   the first mismatch. The maximum visited index cost controls
+   `infer`, `check`, `check_defeq` and `admit`. On success a certified
+   extension follows. Comparing the raw proof with either answer
+   can succeed on a mismatch. It is unsound to use this comparison
+   alone as a typing test.
+2. [Neutral domains](NEUTRAL-DOMAIN.md) put a real application of
+   one binder to an earlier variable into a header. A mismatch there
+   can suppress the entire rightmost universe test.
+3. [Penalty inputs](SPARSE-OPTIMUM.md) separate the adaptive costs
+   of rank two and total collapse. The matching lower bounds use
+   depth-one outputs. Rank two has a depth-independent upper bound.
+   The total upper bound uses depth at most one.
+4. [Recognition](UNARY.md) has sharp bounds at all arities and
+   without a depth promise. [Single-row total collapse](BOTH-TOTAL.md)
+   under a regularity promise, [testing both properties](JOINT-TOTAL.md)
+   without a promise and [multiple rows](BLIND-ROW.md) are different
+   games. Every bound uses a declarative world or numerical levels.
+   None supplies an executable collapsing history.
+
+## First experiment for the next run
+
+**Can an index-dependent motive expose work during type comparison?**
+Keep `BodyChecks.ds`, the two typed Church programs and their delays.
+Try a motive returning `B(i) → B(i)` for index i and major t.
+Give each minor the identity annotated at its constructor's actual
+fibre. First check the universe of B at one, the permitted motive
+universe, and the closed typing of both identities. Test all four
+choices at zero delay under `infer`, `check` with each proposed
+result type, `check_defeq` against both minors and theorem admission.
+Preserve negative outcomes and check separately whether proof
+irrelevance applies at those types. The old constant-motive result
+does not imply any answer on these terms. Then fix the major delay
+and vary the index delay. Seek an all-fuel response theorem with an
+explicit declarative typing and history bridge. If part of this
+motive is unavailable, retain the exact obstruction.
+
+## Other directions
+
+* Try depth two for total collapse at the same public penalty
+  input. Is one high-signal test per word enough to establish cut
+  two and unbounded escape together? Challenge that idea with
+  shifted or delayed guards. The depth-one proof uses persistence
+  immediately above cut one.
+* For arbitrary public inputs, try one maximal feasible point per
+  zero pattern at each numerical cut. On any fixed pattern,
+  evaluation should preserve finite nonempty componentwise maxima.
+  This could replace the whole bounded grid by support probes.
+* For multiple hidden recursors, determine whether the input-origin
+  charge in the frontier computation is necessary in addition to
+  all regularity and liveness probes.
+* Prove public admission after adding a beta wrapper to one neutral
+  `F x`. See the [separate prototype](NEUTRAL-DOMAIN.md). It is
+  outside the kernel archives.
+* The full port, general injectivity, executable acceptance of
+  collapsing recursors and the historical 195-target audit remain
+  unresolved. `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 # Continue from computed indices and optimal recognition
 
 Work on `research/dependent-observers` only. Verify local and remote heads

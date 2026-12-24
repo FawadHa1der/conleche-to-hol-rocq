@@ -109,7 +109,7 @@ c ≤ D. This proves the pointwise requirement on H.
   short strategy the invalid bound D produces a false positive.
   The strategy that measures c returns the correct verdict.
 
-A remaining optimization problem is the joint cost of deciding
-regularity **and** collapse when the output promise is removed.
-The controls show why the simultaneous marked-axis test alone
-cannot answer that question.
+[Joint recognition and collapse](JOINT-TOTAL.md) gives the exact
+cost for the conjunction when there is no output promise. The
+[penalty family](SPARSE-OPTIMUM.md) illustrates the different cost
+of deciding collapse alone with an unrestricted depth-one output.

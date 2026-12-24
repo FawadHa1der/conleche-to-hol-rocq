@@ -134,8 +134,8 @@ There were 34 instances of an overestimated axis offset. Every one
 failed the second board. These are finite experimental results.
 
 The Rocq theorems concern recognition of **one** level by numerical
-queries. They leave open the optimal number of queries for deciding
-a whole selector block, and whether an executable admits a
-collapsing history. A next test is to reuse the origin-based axis
-probes across recognition and the row cutoff calculation in
-[AxisPrefixSpectrum](AXIS-PREFIX.md).
+queries. The [hidden-row procedure](BLIND-ROW.md) reuses these
+origin-based axis probes across recognition and the row cutoff
+calculation. For a single row the [combined problem](JOINT-TOTAL.md)
+now has a matching lower bound. The optimal cost on multiple rows
+and admission of a collapsing history remain open.

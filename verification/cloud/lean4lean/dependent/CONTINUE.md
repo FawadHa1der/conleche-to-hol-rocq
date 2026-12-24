@@ -1,5 +1,18 @@
 # Continuing the injectivity work
 
+**Current checkpoint.** See [the next proof targets](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). The [recursive gate
+correspondence](../indexed/GATES.md) now includes exact
+[executable type checks and theorem admission](../indexed/GATE-CHECK.md)
+for the nested Church family. See also [neutral application
+headers](../indexed/NEUTRAL-DOMAIN.md), [exact exponential
+selector costs](../indexed/SPARSE-OPTIMUM.md) and [joint regularity
+and collapse](../indexed/JOINT-TOTAL.md). All collapse statements
+here concern declarative worlds. Both `full_port_complete=false` and
+`proof_acceptance=false` remain in force. Older instructions follow.
+
+---
+
 **Latest checkpoint.** Follow [the current continuation](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). Read [runtime guards](../indexed/DECISION.md),
 [typing](../indexed/DECISION-TYPING.md) and [computed indices](../indexed/SYNC.md).

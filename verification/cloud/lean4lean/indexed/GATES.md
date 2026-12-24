@@ -103,9 +103,8 @@ when only its index changed, even though both thresholds were five.
 These are finite model checks. The JavaScript comparison checks
 ballot agreement and omits LeanPort's dependent typing rules. The
 Rocq statements concern the concrete evaluator and the declarative
-semantics of this history. They leave open the behavior of public
-inference and admission for arbitrary nested gates. One next test
-is a single bad index at increasing depth in the skipped subtree of
-`GatesCount.hidden`. Its public cost stays at three. Measure when
-the checker can actually expose the mismatch. See the
+semantics of this history. The [public checker analysis](GATE-CHECK.md)
+resolves inference and admission for the nested Church layouts above,
+including an arbitrary number of bad indices off the selected path.
+Arbitrary program guards remain a broader class. See the
 [replay guide](REPLAY.md).

@@ -135,9 +135,8 @@ the same verdict. The [adaptive transcript lemma](HiddenLower.v)
 makes this argument independent of question order and height.
 
 These lower bounds charge only hidden input evaluations with a
-fixed output. They leave open the optimal joint cost when both
-sides of every row are hidden. One next test is whether the
-adversaries for output recognition and input crossing force
-additive costs on the same transcript. All environments here are
-declarative. Executable admission of a collapsing history remains
+fixed output. For the one-row problem see [both levels hidden](BOTH-TOTAL.md)
+and [joint recognition and collapse](JOINT-TOTAL.md). The optimal
+cost for multiple hidden rows remains open. All environments here
+are declarative. Executable admission of a collapsing history remains
 a separate question.
