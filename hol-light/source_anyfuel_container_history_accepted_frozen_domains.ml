@@ -25,6 +25,32 @@ open Source_resolution_ctor_checks;;
 open Source_resolution_fields;;
 open Source_uniform_crest_support;;
 
+let SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_CREST_PRIOR_SUPPORT = prove
+ (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode anyFuel cs c crest.
+   source_containerHistoryState S cval(source_flattenEnv base) /\
+   source_anyFuelPrefix ds pins base /\
+   source_checkBlockInds(source_pureKnot mode anyFuel)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\
+   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\
+   source_checkBlockCtors(source_pureKnot mode anyFuel)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
+   source_nestUniform ctx css=INR T /\ MEM cs css /\ MEM c cs /\
+   source_nestCrest(source_ctxNames ctx)(MAP LParam(source_ctxLps ctx))(source_ctxParams ctx)hs
+    (source_instantiateLevels(cv_lparams(FST c))(MAP LParam(source_ctxLps ctx))(cv_type(FST c)))=SOME crest ==>
+   source_constsResolve(source_flattenEnv base)crest`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `source_storedResolved(source_flattenEnv base)(source_flattenEnv base)` ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FOLD_RESOLUTION_METADATA];ALL_TAC] THEN
+  SUBGOAL_THEN `source_projectionNames(source_flattenEnv base)` ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_ANYFUEL_FULL_FOLD_PROJECTION_NAMES];ALL_TAC] THEN
+  SUBGOAL_THEN `source_checkConstantVal(source_pureKnot mode anyFuel)out(FST(c:constant_val#num))=INR T /\
+   source_nestUniformOk ctx(FST c)` STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPECL[`source_zip(source_bs_members p1)(cvs:constant_val list)`;`source_pureKnot mode anyFuel`;`out:kenv`;`out:kenv`;
+     `p1:source_block_shape`;`(css:((constant_val#num)list)list,sorts:((klevel list)list)list)`]SOURCE_BLOCK_CTORS_VALIDATED) THEN
+    ASM_REWRITE_TAC[FST] THEN UNDISCH_TAC `source_nestUniform ctx css=INR T` THEN
+    REWRITE_TAC[SOURCE_NEST_UNIFORM_RUN;GSYM ALL_MEM] THEN ASM_MESON_TAC[];ALL_TAC] THEN
+  MATCH_MP_TAC SOURCE_ANYFUEL_CHECKED_UNIFORM_CREST_PRIOR THEN
+  MAP_EVERY EXISTS_TAC[`mode:source_mode`;`anyFuel:num`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;`cvs:constant_val list`;
+   `p1:source_block_shape`;`ctx:source_nest_ctx`;`hs:kexpr list`;`FST(c:constant_val#num)`] THEN ASM_REWRITE_TAC[]);;
+
 let SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FROZEN_CTOR_DOMAINS = prove
  (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode anyFuel outs st.
    SetTheory S /\ source_containerHistoryState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
@@ -63,32 +89,6 @@ let SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FROZEN_CTOR_DOMAINS = prove
      `css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`mode:source_mode`;`anyFuel:num`;`outs:((source_nest_kind list#kexpr)list)list`;
      `st:source_nest_state`;`\(phi:kname->num)(m:num). 0`]SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_CTOR_DOMAIN_READINGS) THEN
     ASM_REWRITE_TAC[] THEN MESON_TAC[]]);;
-
-let SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_CREST_PRIOR_SUPPORT = prove
- (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode anyFuel cs c crest.
-   source_containerHistoryState S cval(source_flattenEnv base) /\
-   source_anyFuelPrefix ds pins base /\
-   source_checkBlockInds(source_pureKnot mode anyFuel)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\
-   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\
-   source_checkBlockCtors(source_pureKnot mode anyFuel)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
-   source_nestUniform ctx css=INR T /\ MEM cs css /\ MEM c cs /\
-   source_nestCrest(source_ctxNames ctx)(MAP LParam(source_ctxLps ctx))(source_ctxParams ctx)hs
-    (source_instantiateLevels(cv_lparams(FST c))(MAP LParam(source_ctxLps ctx))(cv_type(FST c)))=SOME crest ==>
-   source_constsResolve(source_flattenEnv base)crest`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `source_storedResolved(source_flattenEnv base)(source_flattenEnv base)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FOLD_RESOLUTION_METADATA];ALL_TAC] THEN
-  SUBGOAL_THEN `source_projectionNames(source_flattenEnv base)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SOURCE_ANYFUEL_FULL_FOLD_PROJECTION_NAMES];ALL_TAC] THEN
-  SUBGOAL_THEN `source_checkConstantVal(source_pureKnot mode anyFuel)out(FST(c:constant_val#num))=INR T /\
-   source_nestUniformOk ctx(FST c)` STRIP_ASSUME_TAC THENL
-   [MP_TAC(SPECL[`source_zip(source_bs_members p1)(cvs:constant_val list)`;`source_pureKnot mode anyFuel`;`out:kenv`;`out:kenv`;
-     `p1:source_block_shape`;`(css:((constant_val#num)list)list,sorts:((klevel list)list)list)`]SOURCE_BLOCK_CTORS_VALIDATED) THEN
-    ASM_REWRITE_TAC[FST] THEN UNDISCH_TAC `source_nestUniform ctx css=INR T` THEN
-    REWRITE_TAC[SOURCE_NEST_UNIFORM_RUN;GSYM ALL_MEM] THEN ASM_MESON_TAC[];ALL_TAC] THEN
-  MATCH_MP_TAC SOURCE_ANYFUEL_CHECKED_UNIFORM_CREST_PRIOR THEN
-  MAP_EVERY EXISTS_TAC[`mode:source_mode`;`anyFuel:num`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;`cvs:constant_val list`;
-   `p1:source_block_shape`;`ctx:source_nest_ctx`;`hs:kexpr list`;`FST(c:constant_val#num)`] THEN ASM_REWRITE_TAC[]);;
 let source_anyfuel_container_history_accepted_frozen_domains_theorems=[
  "SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FROZEN_CTOR_DOMAINS",SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_FROZEN_CTOR_DOMAINS;
  "SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_CREST_PRIOR_SUPPORT",SOURCE_ANYFUEL_CONTAINER_HISTORY_ACCEPTED_CREST_PRIOR_SUPPORT];;

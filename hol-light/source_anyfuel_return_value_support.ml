@@ -9,22 +9,6 @@ open Source_literal_opening;;
 open Source_resolution_pullback;;
 open Source_return_value_support;;
 
-let SOURCE_ANYFUEL_ACCEPTED_RETURN_VALUE_SUPPORT = prove
- (`!mode anyFuel r env p isRec out cvs p1 cv names us ds holes crest nf hi vars body lo d.
-   source_storedResolved env env /\ source_checkBlockInds r env p isRec=INR(out,cvs,p1) /\
-   source_checkConstantVal(source_pureKnot mode anyFuel)out cv=INR T /\ source_boundVariables(APPEND ds holes) /\
-   source_nestCrest names us ds holes(source_instantiateLevels(cv_lparams cv)us(cv_type cv))=SOME crest /\
-   source_openPisAtFvars nf crest hi=SOME(vars,body) /\ source_nestResHead body /\ source_returnNames out 0 body /\
-   ALL(\a. ~source_nestOcc(source_memberNames p1)lo hi a)(getAppArgs body) ==>
-   ALL(source_valueResolved env)(MAP(source_readAt d)(getAppArgs body))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC SOURCE_RETURN_VALUE_SUPPORT THEN
-  MAP_EVERY EXISTS_TAC[`out:kenv`;`source_memberNames p1`;`lo:num`;`hi:num`] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [MATCH_MP_TAC SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR THEN
-    MAP_EVERY EXISTS_TAC[`mode:source_mode`;`anyFuel:num`;`r:source_calls`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;
-      `cvs:constant_val list`;`p1:source_block_shape`;`cv:constant_val`;`names:kname list`;`us:klevel list`;
-      `ds:kexpr list`;`holes:kexpr list`;`crest:kexpr`;`nf:num`;`hi:num`;`vars:kexpr list`] THEN ASM_REWRITE_TAC[];
-    REWRITE_TAC[SOURCE_RESOLVED] THEN ASM_MESON_TAC[SOURCE_ACCEPTED_FORMERS_OUTSIDE]]);;
-
 let SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR = prove
  (`!mode anyFuel r env p isRec out cvs p1 cv names us ds holes crest nf hi vars body.
    source_storedResolved env env /\ source_checkBlockInds r env p isRec=INR(out,cvs,p1) /\
@@ -40,6 +24,22 @@ let SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR = prove
   MATCH_MP_TAC SOURCE_LITERALS_TERM THEN MATCH_MP_TAC SOURCE_ANYFUEL_CHECKED_FORMER_LITERAL_PRIOR THEN
   MAP_EVERY EXISTS_TAC[`mode:source_mode`;`anyFuel:num`;`r:source_calls`;`p:source_block_shape`;`isRec:bool`;
     `out:kenv`;`cvs:constant_val list`;`p1:source_block_shape`] THEN ASM_REWRITE_TAC[]);;
+
+let SOURCE_ANYFUEL_ACCEPTED_RETURN_VALUE_SUPPORT = prove
+ (`!mode anyFuel r env p isRec out cvs p1 cv names us ds holes crest nf hi vars body lo d.
+   source_storedResolved env env /\ source_checkBlockInds r env p isRec=INR(out,cvs,p1) /\
+   source_checkConstantVal(source_pureKnot mode anyFuel)out cv=INR T /\ source_boundVariables(APPEND ds holes) /\
+   source_nestCrest names us ds holes(source_instantiateLevels(cv_lparams cv)us(cv_type cv))=SOME crest /\
+   source_openPisAtFvars nf crest hi=SOME(vars,body) /\ source_nestResHead body /\ source_returnNames out 0 body /\
+   ALL(\a. ~source_nestOcc(source_memberNames p1)lo hi a)(getAppArgs body) ==>
+   ALL(source_valueResolved env)(MAP(source_readAt d)(getAppArgs body))`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC SOURCE_RETURN_VALUE_SUPPORT THEN
+  MAP_EVERY EXISTS_TAC[`out:kenv`;`source_memberNames p1`;`lo:num`;`hi:num`] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+   [MATCH_MP_TAC SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR THEN
+    MAP_EVERY EXISTS_TAC[`mode:source_mode`;`anyFuel:num`;`r:source_calls`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;
+      `cvs:constant_val list`;`p1:source_block_shape`;`cv:constant_val`;`names:kname list`;`us:klevel list`;
+      `ds:kexpr list`;`holes:kexpr list`;`crest:kexpr`;`nf:num`;`hi:num`;`vars:kexpr list`] THEN ASM_REWRITE_TAC[];
+    REWRITE_TAC[SOURCE_RESOLVED] THEN ASM_MESON_TAC[SOURCE_ACCEPTED_FORMERS_OUTSIDE]]);;
 let source_anyfuel_return_value_support_theorems=[
  "SOURCE_ANYFUEL_ACCEPTED_RETURN_VALUE_SUPPORT",SOURCE_ANYFUEL_ACCEPTED_RETURN_VALUE_SUPPORT;
  "SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR",SOURCE_ANYFUEL_CHECKED_OPENED_LITERALS_PRIOR];;

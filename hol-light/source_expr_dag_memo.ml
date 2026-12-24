@@ -42,17 +42,19 @@ let SOURCE_EXPR_MEMO_HIT_CORRECT = prove
  (`!spec memo key node depth value.source_exprMemoGood spec memo /\
    source_exprMemoHit node depth memo key=SOME value ==> value=spec node depth`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_EXPR_MEMO_HIT] THEN
-  STRUCT_CASES_TAC(ISPEC `source_exprMemoLookup memo key`(cases "option")) THEN
-  REWRITE_TAC[distinctness "option"] THEN COND_CASES_TAC THEN
+  DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `entry:kexpr#num#kexpr` ASSUME_TAC)
+    (ISPEC `source_exprMemoLookup memo key` (cases "option")) THEN
+  ASM_REWRITE_TAC[distinctness "option"] THEN COND_CASES_TAC THEN
   ASM_REWRITE_TAC[injectivity "option";distinctness "option"] THEN
-  MESON_TAC[SOURCE_EXPR_MEMO_GOOD;PAIR]);;
+  ASM_MESON_TAC[SOURCE_EXPR_MEMO_GOOD;PAIR]);;
 let SOURCE_EXPR_MEMO_SHARED_CORRECT = prove
  (`!spec key node depth rec memo.source_exprMemoGood spec memo /\
    source_exprResultOK spec(spec node depth)(rec memo) ==>
    source_exprResultOK spec(spec node depth)(source_exprMemoShared key node depth rec memo)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_EXPR_MEMO_SHARED;LET_DEF;LET_END_DEF] THEN
-  STRUCT_CASES_TAC(ISPEC `source_exprMemoHit node depth memo((key:kexpr->num->num)node depth)`(cases "option")) THEN
-  REWRITE_TAC[SOURCE_EXPR_RESULT_OK;FST;SND] THEN
+  DISJ_CASES_THEN2 ASSUME_TAC (X_CHOOSE_THEN `a:kexpr` ASSUME_TAC)
+    (ISPEC `source_exprMemoHit node depth memo((key:kexpr->num->num)node depth)` (cases "option")) THEN
+  ASM_REWRITE_TAC[SOURCE_EXPR_RESULT_OK;FST;SND] THEN
   ASM_MESON_TAC[SOURCE_EXPR_RESULT_OK;SOURCE_EXPR_MEMO_HIT_CORRECT;SOURCE_EXPR_MEMO_INSERT_GOOD]);;
 let SOURCE_EXPR_MEMO_COLLISION_MISS = prove
  (`!memo key old cursor value node depth.

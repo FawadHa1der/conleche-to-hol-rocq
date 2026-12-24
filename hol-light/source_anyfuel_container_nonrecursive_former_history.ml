@@ -17,24 +17,6 @@ open Source_former_runtime_shape;;
 open Source_nonrecursive_former_install;;
 open Source_nonrecursive_former_structure;;
 
-let SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY_CORE = prove
- (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode anyFuel outs st iws.
-   SetTheory S /\ source_containerAvailableHistoryState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
-   source_anyFuelPrefix ds pins base /\
-   source_checkBlockInds(source_pureKnot mode anyFuel)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\ source_nameNodup(source_memberNames p) /\
-   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\ ~source_blockRawRec p1 /\
-   source_checkBlockCtors(source_pureKnot mode anyFuel)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
-   source_nestRoot(source_pureKnot mode anyFuel)out ctx hs css source_emptyNestState=INR(outs,st) ==>
-   !phi. source_callsSound S(source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 outs cvs)out phi(source_pureKnot mode anyFuel)`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `!phi. source_callsSound S cval(source_flattenEnv base)phi(source_pureKnot mode anyFuel)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_AVAILABLE_HISTORY_STATE_CORE];ALL_TAC] THEN
-  SUBGOAL_THEN `source_containerAvailableHistoryState S(source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 outs cvs)out` ASSUME_TAC THENL
-   [MATCH_MP_TAC SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY THEN
-    MAP_EVERY EXISTS_TAC[`ds:kdeclaration list`;`source_pureKnot mode anyFuel`;`pins:nat_pin_set list`;`p:source_block_shape`;`isRec:bool`;
-      `hs:kexpr list`;`source_pureKnot mode anyFuel`;`css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`mode:source_mode`;`anyFuel:num`;`st:source_nest_state`] THEN ASM_REWRITE_TAC[];
-    ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_AVAILABLE_HISTORY_STATE_CORE]]);;
-
 let SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY = prove
  (`!S cval ds r pins base p isRec out cvs p1 ctx hs cr css sorts mode anyFuel outs st iws.
    SetTheory S /\ source_containerAvailableHistoryState S cval(source_flattenEnv base) /\
@@ -84,6 +66,24 @@ let SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY = prove
       `(css:((constant_val#num)list)list,sorts:((klevel list)list)list)`] THEN
     ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_CONTAINER_AVAILABLE_HISTORY_STATE];ALL_TAC] THEN
   ASM_REWRITE_TAC[SOURCE_CONTAINER_AVAILABLE_HISTORY_STATE] THEN ASM_MESON_TAC[SOURCE_CHECK_BLOCK_INDS_DECL_SCOPE]);;
+
+let SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY_CORE = prove
+ (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode anyFuel outs st iws.
+   SetTheory S /\ source_containerAvailableHistoryState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
+   source_anyFuelPrefix ds pins base /\
+   source_checkBlockInds(source_pureKnot mode anyFuel)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\ source_nameNodup(source_memberNames p) /\
+   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\ ~source_blockRawRec p1 /\
+   source_checkBlockCtors(source_pureKnot mode anyFuel)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
+   source_nestRoot(source_pureKnot mode anyFuel)out ctx hs css source_emptyNestState=INR(outs,st) ==>
+   !phi. source_callsSound S(source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 outs cvs)out phi(source_pureKnot mode anyFuel)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `!phi. source_callsSound S cval(source_flattenEnv base)phi(source_pureKnot mode anyFuel)` ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_AVAILABLE_HISTORY_STATE_CORE];ALL_TAC] THEN
+  SUBGOAL_THEN `source_containerAvailableHistoryState S(source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 outs cvs)out` ASSUME_TAC THENL
+   [MATCH_MP_TAC SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY THEN
+    MAP_EVERY EXISTS_TAC[`ds:kdeclaration list`;`source_pureKnot mode anyFuel`;`pins:nat_pin_set list`;`p:source_block_shape`;`isRec:bool`;
+      `hs:kexpr list`;`source_pureKnot mode anyFuel`;`css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`mode:source_mode`;`anyFuel:num`;`st:source_nest_state`] THEN ASM_REWRITE_TAC[];
+    ASM_MESON_TAC[SOURCE_ANYFUEL_CONTAINER_AVAILABLE_HISTORY_STATE_CORE]]);;
 let source_anyfuel_container_nonrecursive_former_history_theorems=[
  "SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY_CORE",SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY_CORE;
  "SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY",SOURCE_ANYFUEL_CONTAINER_NONRECURSIVE_FORMERS_HISTORY];;

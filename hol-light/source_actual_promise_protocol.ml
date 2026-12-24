@@ -10,7 +10,7 @@ new_type_abbrev("source_promise_payload",`:constant_info list#source_proj_table 
 let source_promise_phase_INDUCT,source_promise_phase_RECURSION = define_type
  "source_promise_phase = SourcePromiseIdle | SourcePromiseFast num (source_promise_payload option) | SourcePromiseWaiting num (source_promise_payload option) | SourcePromiseChecking num (source_promise_payload option) | SourcePromisePublishing num (source_promise_payload option) | SourcePromiseUnlocking | SourcePromiseDone";;
 let source_promise_state_INDUCT,source_promise_state_RECURSION = define_type
- "source_promise_state = SourcePromiseState (num->source_promise_payload option option) (num option) (num->source_promise_phase)";;
+ "source_promise_state = SourcePromiseState (num->(source_promise_payload option) option) (num option) (num->source_promise_phase)";;
 let SOURCE_PROMISE_CELLS = new_recursive_definition source_promise_state_RECURSION
  `!cells lock threads.source_promiseCells(SourcePromiseState cells lock threads)=cells`;;
 let SOURCE_PROMISE_MUTEX = new_recursive_definition source_promise_state_RECURSION
@@ -18,7 +18,7 @@ let SOURCE_PROMISE_MUTEX = new_recursive_definition source_promise_state_RECURSI
 let SOURCE_PROMISE_THREADS = new_recursive_definition source_promise_state_RECURSION
  `!cells lock threads.source_promiseThreads(SourcePromiseState cells lock threads)=threads`;;
 let SOURCE_PROMISE_REPLACE = new_definition
- `source_promiseReplace (xs:num->A) key value=\j.if j=key then value else xs j`;;
+ `source_promiseReplace (xs:num->A) key value= \j.if j=key then value else xs j`;;
 let SOURCE_PROMISE_CHANGE = new_definition
  `source_promiseChange s actor phase cells lock=
    SourcePromiseState cells lock(source_promiseReplace(source_promiseThreads s)actor phase)`;;
@@ -69,7 +69,7 @@ let SOURCE_PROMISE_REPLACE_AT = prove
  (`!(xs:num->A)k value.source_promiseReplace xs k value k=value`,
   REWRITE_TAC[SOURCE_PROMISE_REPLACE]);;
 let SOURCE_PROMISE_REPLACE_OTHER = prove
- (`!(xs:num->A)k value j.~(j=k) ==> source_promiseReplace xs k value j=xs j`,
+ (`!(xs:num->A)k value j. ~(j=k) ==> source_promiseReplace xs k value j=xs j`,
   SIMP_TAC[SOURCE_PROMISE_REPLACE]);;
 let SOURCE_PROMISE_INITIAL_GOOD = prove
  (`source_promiseGood source_promiseInitial`,
@@ -77,11 +77,11 @@ let SOURCE_PROMISE_INITIAL_GOOD = prove
    SOURCE_PROMISE_THREADS;SOURCE_PROMISE_OWNS;distinctness "option";distinctness "source_promise_phase"]);;
 let SOURCE_PROMISE_OTHER_NOT_OWNER = prove
  (`!s actor.source_promiseGood s /\ source_promiseMutex s=SOME actor ==>
-   !other.~(other=actor) ==> ~source_promiseOwns(source_promiseThreads s other)`,
+   !other. ~(other=actor) ==> ~source_promiseOwns(source_promiseThreads s other)`,
   REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN MESON_TAC[injectivity "option"]);;
 let SOURCE_PROMISE_QUIET = prove
  (`!s actor phase.source_promiseGood s /\ ~source_promiseOwns(source_promiseThreads s actor) /\
-   ~source_promiseOwns phase /\ (!k v.~(phase=SourcePromisePublishing k v)) ==>
+   ~source_promiseOwns phase /\ (!k v. ~(phase=SourcePromisePublishing k v)) ==>
    source_promiseGood(source_promiseUpdate s actor phase)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;
    SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN
@@ -121,12 +121,46 @@ let SOURCE_PROMISE_TICK_GOOD = prove
    source_promiseGood out`,
   REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
   REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
-  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
-  REWRITE_TAC[distinctness "option"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REWRITE_TAC[injectivity "option";PAIR_EQ] THEN STRIP_TAC THEN
-  ASM_MESON_TAC[SOURCE_PROMISE_QUIET;SOURCE_PROMISE_ACQUIRE;SOURCE_PROMISE_HELD;
-   SOURCE_PROMISE_RELEASE;SOURCE_PROMISE_GOOD;SOURCE_PROMISE_OWNS;SOURCE_PROMISE_UPDATE;
-   distinctness "source_promise_phase"]);;
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+   (ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
+  REWRITE_TAC[distinctness "option"] THENL
+   [COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN
+    MATCH_MP_TAC SOURCE_PROMISE_QUIET THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness "source_promise_phase"];
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THENL
+     [MATCH_MP_TAC SOURCE_PROMISE_ACQUIRE THEN
+      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness "source_promise_phase"];
+      ASM_REWRITE_TAC[]];
+    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL
+     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN
+      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN
+    REWRITE_TAC[SOURCE_PROMISE_UPDATE] THEN
+    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN
+    ASM_SIMP_TAC[SOURCE_PROMISE_OWNS;distinctness "source_promise_phase";
+      injectivity "source_promise_phase"] THEN
+    REPEAT GEN_TAC THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    ASM_REWRITE_TAC[];
+    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL
+     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN
+      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN
+    REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN
+    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness "source_promise_phase"];
+    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL
+     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN
+      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN
+    REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN
+    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]]);;
 let SOURCE_PROMISE_INVOKE_RETAINS = prove
  (`!s actor k value out index prior.source_promiseInvoke actor k value s=SOME out /\
    source_promiseCells s index=SOME prior ==> source_promiseCells out index=SOME prior`,
@@ -136,13 +170,37 @@ let SOURCE_PROMISE_INVOKE_RETAINS = prove
 let SOURCE_PROMISE_TICK_RETAINS = prove
  (`!s actor out event index prior.source_promiseGood s /\ source_promiseTick actor s=SOME(out,event) /\
    source_promiseCells s index=SOME prior ==> source_promiseCells out index=SOME prior`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
-  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
-  REWRITE_TAC[distinctness "option"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REWRITE_TAC[injectivity "option";PAIR_EQ;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;
-   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE] THEN STRIP_TAC THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  ASM_MESON_TAC[SOURCE_PROMISE_GOOD;distinctness "option"]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+   (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)) THEN
+  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+   (ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
+  REWRITE_TAC[distinctness "option"] THENL
+   [COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS];
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS];
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS];
+    REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    SUBGOAL_THEN `source_promiseCells s (a0:num)=NONE` ASSUME_TAC THENL
+     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+      DISCH_THEN(MP_TAC o SPECL
+       [`actor:num`;`a0:num`;`a1:source_promise_payload option`] o CONJUNCT2) THEN
+      ASM_REWRITE_TAC[];ALL_TAC] THEN
+    SUBGOAL_THEN `~((index:num)=a0)` ASSUME_TAC THENL
+     [DISCH_THEN SUBST_ALL_TAC THEN
+      UNDISCH_TAC `source_promiseCells s (a0:num)=SOME prior` THEN
+      ASM_REWRITE_TAC[distinctness "option"];ALL_TAC] THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE];
+    REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+    ASM_REWRITE_TAC[SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS]]);;
 let source_promise_command_INDUCT,source_promise_command_RECURSION = define_type
  "source_promise_command = SourcePromiseInvoke num num (source_promise_payload option) | SourcePromiseTick num source_promise_event";;
 let SOURCE_PROMISE_STEP = new_definition
@@ -175,9 +233,8 @@ let SOURCE_PROMISE_READ_RESOLVED = prove
     value=(match stored with NONE -> ([],[]) | SOME result -> result)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_READ] THEN
   STRUCT_CASES_TAC(ISPEC `source_promiseCells s k`(cases "option")) THEN
-  REWRITE_TAC[distinctness "option";injectivity "option"] THEN
-  STRUCT_CASES_TAC(ISPEC `a:source_promise_payload option`(cases "option")) THEN
-  REWRITE_TAC[distinctness "option";injectivity "option"] THEN MESON_TAC[]);;
+  REWRITE_TAC[distinctness "option";injectivity "option";UNWIND_THM1] THEN
+  MATCH_ACCEPT_TAC EQ_SYM_EQ);;
 let SOURCE_PROMISE_READ_STABLE = prove
  (`!commands before after k value.source_promiseGood before /\ source_promiseRun commands before after /\
    source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value`,
@@ -197,13 +254,31 @@ let SOURCE_PROMISE_PUBLISHED_FIRST = prove
  (`!s actor out k value.source_promiseGood s /\
    source_promiseTick actor s=SOME(out,SourcePromisePublished k value) ==>
    source_promiseCells s k=NONE /\ source_promiseCells out k=SOME value /\
-   (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
-  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
-  REWRITE_TAC[distinctness "option"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REWRITE_TAC[injectivity "option";PAIR_EQ;distinctness "source_promise_event";
-   injectivity "source_promise_event";SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_PROMISE_GOOD]);;
+   (!j. ~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
+  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+   (ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
+  REWRITE_TAC[distinctness "option"] THENL
+   [COND_CASES_TAC THEN
+    ASM_REWRITE_TAC[injectivity "option";PAIR_EQ;distinctness "source_promise_event"];
+    COND_CASES_TAC THEN
+    ASM_REWRITE_TAC[injectivity "option";PAIR_EQ;distinctness "source_promise_event"];
+    COND_CASES_TAC THEN
+    ASM_REWRITE_TAC[injectivity "option";PAIR_EQ;distinctness "source_promise_event"];
+    REWRITE_TAC[injectivity "option";PAIR_EQ;injectivity "source_promise_event"] THEN
+    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM)
+     (CONJUNCTS_THEN2 SUBST_ALL_TAC SUBST_ALL_TAC)) THEN
+    SUBGOAL_THEN `source_promiseCells s k=NONE` ASSUME_TAC THENL
+     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+      DISCH_THEN(MP_TAC o SPECL
+       [`actor:num`;`k:num`;`value:source_promise_payload option`] o CONJUNCT2) THEN
+      ASM_REWRITE_TAC[];ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_REWRITE_TAC[];CONJ_TAC THENL
+     [REWRITE_TAC[SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE_AT];
+      GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS] THEN
+      MATCH_MP_TAC SOURCE_PROMISE_REPLACE_OTHER THEN ASM_REWRITE_TAC[]]];
+    REWRITE_TAC[injectivity "option";PAIR_EQ;distinctness "source_promise_event"]]);;
 let SOURCE_PROMISE_DRIVE = new_recursive_definition num_RECURSION
  `(!actor s.source_promiseDrive 0 actor s=NONE) /\
   (!ticks actor s.source_promiseDrive(SUC ticks)actor s=
@@ -221,37 +296,66 @@ let SOURCE_PROMISE_DRIVE_HISTORY = prove
    ?commands.source_promiseRun commands before after`,
   INDUCT_TAC THENL
    [REWRITE_TAC[SOURCE_PROMISE_DRIVE;distinctness "option"];ALL_TAC] THEN
+  FIRST_X_ASSUM(LABEL_TAC "drive_history_ih") THEN
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_DRIVE] THEN
-  STRUCT_CASES_TAC(ISPEC `source_promiseTick actor before`(cases "option")) THEN
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+   (ISPEC `source_promiseTick actor before`(cases "option")) THEN
   REWRITE_TAC[distinctness "option"] THEN
   MP_TAC(ISPEC `a:source_promise_state#source_promise_event`PAIR_SURJECTIVE) THEN
   DISCH_THEN(X_CHOOSE_THEN `mid:source_promise_state`
    (X_CHOOSE_THEN `event:source_promise_event` SUBST_ALL_TAC)) THEN
-  REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[injectivity "option"] THEN
-  ASM_MESON_TAC[SOURCE_PROMISE_RUN;SOURCE_PROMISE_STEP]);;
+  REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[injectivity "option"] THENL
+   [DISCH_THEN(SUBST_ALL_TAC o SYM) THEN
+    EXISTS_TAC `[SourcePromiseTick actor event]` THEN REWRITE_TAC[SOURCE_PROMISE_RUN] THEN
+    EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL
+     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN
+      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];
+      REWRITE_TAC[SOURCE_PROMISE_RUN]];
+    USE_THEN "drive_history_ih" (fun ih ->
+     DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list` o
+      MATCH_MP (SPECL
+       [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`] ih))) THEN
+    EXISTS_TAC `CONS(SourcePromiseTick actor event)commands` THEN
+    REWRITE_TAC[SOURCE_PROMISE_RUN] THEN EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL
+     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN
+      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];
+      ASM_REWRITE_TAC[]]]);;
 let SOURCE_PROMISE_CALL_HISTORY = prove
  (`!actor k value before after.source_promiseCall actor k value before=SOME after ==>
    ?commands.source_promiseRun commands before after`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_CALL] THEN
-  STRUCT_CASES_TAC(ISPEC `source_promiseInvoke actor k value before`(cases "option")) THEN
+  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)
+   (ISPEC `source_promiseInvoke actor k value before`(cases "option")) THEN
   REWRITE_TAC[distinctness "option"] THEN
-  MESON_TAC[SOURCE_PROMISE_DRIVE_HISTORY;SOURCE_PROMISE_RUN;SOURCE_PROMISE_STEP]);;
+  DISCH_THEN(MP_TAC o MATCH_MP (SPECL
+   [`5`;`actor:num`;`a:source_promise_state`;`after:source_promise_state`]
+   SOURCE_PROMISE_DRIVE_HISTORY)) THEN
+  DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list`) THEN
+  EXISTS_TAC `CONS(SourcePromiseInvoke actor k value)commands` THEN
+  REWRITE_TAC[SOURCE_PROMISE_RUN] THEN EXISTS_TAC `a:source_promise_state` THEN CONJ_TAC THENL
+   [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ1_TAC THEN
+    MAP_EVERY EXISTS_TAC [`actor:num`;`k:num`;`value:source_promise_payload option`] THEN
+    ASM_REWRITE_TAC[];
+    ASM_REWRITE_TAC[]]);;
 let SOURCE_PROMISE_CALL_COMPLETE = prove
  (`!s actor k value.source_promiseMutex s=NONE /\
    (source_promiseThreads s actor=SourcePromiseIdle \/ source_promiseThreads s actor=SourcePromiseDone) ==>
    ?out.source_promiseCall actor k value s=SOME out /\
     source_promiseCells out k=source_promiseFirst(source_promiseCells s k)value /\
     source_promiseMutex out=NONE /\ source_promiseThreads out actor=SourcePromiseDone /\
-    (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
+    (!j. ~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   ASM_CASES_TAC `source_promiseCells s k=NONE` THEN
   ASM_REWRITE_TAC[SOURCE_PROMISE_CALL;SOURCE_PROMISE_INVOKE;
-   ARITH_RULE `5=SUC(SUC(SUC(SUC(SUC 0))))`;SOURCE_PROMISE_DRIVE;
+   EQT_ELIM(NUM_REDUCE_CONV `5=SUC(SUC(SUC(SUC(SUC 0))))`);SOURCE_PROMISE_DRIVE;
    SOURCE_PROMISE_TICK;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;
    SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE;
    SOURCE_PROMISE_FIRST;distinctness "source_promise_phase";distinctness "option";
    injectivity "option"] THEN
-  MESON_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS]);;
+  REWRITE_TAC[UNWIND_THM1;UNWIND_THM2] THEN
+  ASM_REWRITE_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;
+    SOURCE_PROMISE_REPLACE] THEN
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 let source_actual_promise_protocol_theorems=[
  "SOURCE_PROMISE_REPLACE_AT",SOURCE_PROMISE_REPLACE_AT;
  "SOURCE_PROMISE_REPLACE_OTHER",SOURCE_PROMISE_REPLACE_OTHER;

@@ -91,15 +91,56 @@ let SOURCE_FORCE_PROMISE_READ_STEP = prove
 let SOURCE_FORCE_STEP_GOOD = prove
  (`!n sync command s out.source_forceGood s /\ source_forceStep n sync command s out ==>
    source_forceGood out`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN STRIP_TAC THEN
-  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN
-  ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;
-   SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;SOURCE_PROMISE_REPLACE] THEN
-  REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness "option";
-    injectivity "option";PAIR_EQ]) THEN
-  ASM_MESON_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_VALUE_PHASE;SOURCE_PROMISE_STEP_GOOD;
-    SOURCE_FORCE_PROMISE_READ_STEP;distinctness "option"]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "force_before_good") MP_TAC) THEN
+  REWRITE_TAC[SOURCE_FORCE_STEP] THEN
+  DISCH_THEN(DISJ_CASES_THEN2
+   (X_CHOOSE_THEN `pc:source_promise_command`
+    (X_CHOOSE_THEN `promises:source_promise_state` STRIP_ASSUME_TAC))
+   (LABEL_TAC "force_local_step")) THENL
+   [USE_THEN "force_before_good"
+     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN
+    MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;
+      `promises:source_promise_state`]SOURCE_PROMISE_STEP_GOOD) THEN
+    ANTS_TAC THENL
+     [ASM_REWRITE_TAC[];DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN
+    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_PROMISES;
+      SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS] THEN
+    CONJ_TAC THENL
+     [MAP_EVERY X_GEN_TAC[`k:num`;`value:source_promise_payload`] THEN
+      DISCH_THEN(LABEL_TAC "force_cache_guard") THEN
+      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;
+        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]
+        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN
+      USE_THEN "force_before_good" (fun good ->
+       USE_THEN "force_cache_guard" (fun premise ->
+        ACCEPT_TAC (MP
+         (SPECL[`k:num`;`value:source_promise_payload`]
+          (CONJUNCT1(CONJUNCT2(REWRITE_RULE[SOURCE_FORCE_GOOD]good))))
+         premise)));
+      MAP_EVERY X_GEN_TAC[`observer:num`;`k:num`;`value:source_promise_payload`] THEN
+      DISCH_THEN(LABEL_TAC "force_phase_guard") THEN
+      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;
+        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]
+        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN
+      USE_THEN "force_before_good" (fun good ->
+       USE_THEN "force_phase_guard" (fun premise ->
+        ACCEPT_TAC (MP
+         (SPECL[`observer:num`;`k:num`;`value:source_promise_payload`]
+          (CONJUNCT2(CONJUNCT2(REWRITE_RULE[SOURCE_FORCE_GOOD]good))))
+         premise)))];
+    REMOVE_THEN "force_before_good"
+     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN
+    REMOVE_THEN "force_local_step" STRIP_ASSUME_TAC THEN
+    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;
+      SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;
+      SOURCE_PROMISE_REPLACE] THEN
+    REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;
+      distinctness "option";injectivity "option";PAIR_EQ]) THEN
+    REPEAT STRIP_TAC THEN
+    ASM_MESON_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness "option";
+      injectivity "option";PAIR_EQ]]);;
 let SOURCE_FORCE_STEP_READ_STABLE = prove
  (`!n sync command s out k value.source_forceGood s /\ source_forceStep n sync command s out /\
    source_promiseRead(source_forcePromises s)k=SOME value ==>
@@ -136,20 +177,44 @@ let SOURCE_FORCE_RETURN_TRACE = prove
    source_forceRun n sync prefix source_forceInitial mid /\ k<n /\
    source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>
    EL k(source_promiseSnapshot n(source_forcePromises out))=value`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(SPECL[`prefix:source_force_command list`;`n:num`;`sync:num->bool`;
+    `source_forceInitial`;`mid:source_force_state`]SOURCE_FORCE_RUN_GOOD) THEN
+  ANTS_TAC THENL
+   [ASM_REWRITE_TAC[SOURCE_FORCE_INITIAL_GOOD];
+    DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN
+  UNDISCH_TAC
+   `source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out` THEN
   REWRITE_TAC[SOURCE_FORCE_RUN] THEN
-  MESON_TAC[SOURCE_FORCE_INITIAL_GOOD;SOURCE_FORCE_RUN_GOOD;SOURCE_FORCE_RETURN_FINAL]);;
+  DISCH_THEN(X_CHOOSE_THEN `next:source_force_state` STRIP_ASSUME_TAC) THEN
+  MATCH_MP_TAC(SPECL[`n:num`;`sync:num->bool`;`mid:source_force_state`;
+    `next:source_force_state`;`out:source_force_state`;`actor:num`;`k:num`;
+    `value:source_promise_payload`;`rest:source_force_command list`]
+    SOURCE_FORCE_RETURN_FINAL) THEN ASM_REWRITE_TAC[]);;
 let SOURCE_FORCE_UNRESOLVED_NO_GET = prove
  (`!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>
    ~source_forceStep n sync(SourceForceGet actor k value)s out`,
-  REWRITE_TAC[SOURCE_FORCE_STEP;distinctness "source_force_command";injectivity "source_force_command";
-    SOURCE_PROMISE_READ] THEN MESON_TAC[distinctness "option"]);;
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  REWRITE_TAC[SOURCE_FORCE_STEP;distinctness "source_force_command";
+    injectivity "source_force_command"] THEN
+  DISCH_THEN(X_CHOOSE_THEN `a:num`
+   (X_CHOOSE_THEN `j:num`
+    (X_CHOOSE_THEN `v:source_promise_payload` STRIP_ASSUME_TAC))) THEN
+  UNDISCH_TAC `actor=a:num` THEN DISCH_THEN SUBST_ALL_TAC THEN
+  UNDISCH_TAC `k=j:num` THEN DISCH_THEN SUBST_ALL_TAC THEN
+  UNDISCH_TAC `value=v:source_promise_payload` THEN DISCH_THEN SUBST_ALL_TAC THEN
+  UNDISCH_TAC `source_promiseRead(source_forcePromises s)j=SOME v` THEN
+  ASM_REWRITE_TAC[SOURCE_PROMISE_READ_RESOLVED;distinctness "option"]);;
 let SOURCE_FORCE_ABANDONED_GET = prove
  (`!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\
    source_promiseCells(source_forcePromises s)k=SOME NONE ==>
    source_forceStep n sync(SourceForceGet actor k([],[]))s
     (source_forceUpdate s actor(SourceForceMark k([],[])))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN
-  ASM_MESON_TAC[SOURCE_PROMISE_READ]);;
+  DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ1_TAC THEN
+  EXISTS_TAC `actor:num` THEN EXISTS_TAC `k:num` THEN
+  EXISTS_TAC `([],[]):source_promise_payload` THEN
+  ASM_REWRITE_TAC[SOURCE_PROMISE_READ]);;
 let SOURCE_FORCE_RUN_APPEND = prove
  (`!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>
    ?mid.source_forceRun n sync xs s mid /\ source_forceRun n sync ys mid out`,
