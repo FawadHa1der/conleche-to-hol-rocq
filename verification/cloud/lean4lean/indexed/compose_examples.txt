@@ -1,0 +1,111 @@
+Forwarding composition controls
+===============================
+
+The tables in compose.mjs are in public admission order, oldest first.
+Reverse the table to get ComposeData.graph. Keep each word outermost
+first. This experiment uses an explicit stack evaluator, then checks
+representative predictions through LeanPort alone.
+
+Node v24.22.3
+Rocq 9.3.1 with OCaml 5.5.2
+LeanPort source 5aaf5789ca978a823f2bca76d8882281b61cdf79
+compose.mjs SHA256 a054c36155aa8ed4a686fb98d490ac703b25adac17c894c47131efb37c8fd3a1
+
+JS-only enumeration covers 6,032 backward graphs of zero to five rows
+and 183,754 graph/query pairs with words of length zero to two. For
+each pair, fuel 0 through 4 and three budgets around the last round
+give 2,756,310 comparisons. Extra tests reject malformed references,
+distinguish two graphs with equal edge count and longest path, and
+compare the two policy caps on the nine-entry chain. These are finite
+tests. They are separate from the generated Rocq examples.
+
+The generator emits 132 examples, each with Print Assumptions.
+There are eight pairs of admission tests. The 25 queries on mixed
+graphs and chains each have closed and one-variable versions. Their
+50 WHNF vectors contain five public fuel tests, five eager tests
+and two direct round tests each. Each of the 50 checking vectors
+straddles its predicted threshold. The last 16 examples include
+controls for missing names, forward and self references, duplicates,
+scope, mistyped expressions, and a slot with a stored value.
+
+At tree indices 31 and 32 the domain passes from 255 to 263 syntax
+nodes. The nonempty query threshold rises from 2 to 3. Index 66
+requires 6. The threshold for returning the result from WHNF can
+stay at 3 while checking costs more. In the mixed graph a single
+identity call on variable zero needs two rounds and fuel 2 when the
+slot is unvalued. Setting the slot to a checked earlier composition
+raises both requirements, to five rounds and fuel 4 in this example.
+
+Replay from verification/cloud/lean4lean/indexed using a fresh W for
+each installation. The recorded builds used the two seedrun-v1 trees,
+with -reproduction inserted before -v1 on the second installation.
+Set D to the absolute path to the corresponding parent. Source its
+Rocq installation in a fresh shell. Only its LeanPort objects are
+on the added search path.
+
+    node compose.mjs --check
+    mkdir "$W"
+    node compose.mjs --emit > "$W/ComposeCases.v"
+    cd "$W"
+    rocq compile -q -noglob -Q "$D/LeanPort" LeanPort ComposeCases.v >compile.log 2>&1
+    rocq check -o -Q "$D/LeanPort" LeanPort ComposeCases >kernel.log 2>&1
+    sha256sum "$D/evidence/result.json" ComposeCases.v ComposeCases.vo compile.log kernel.log
+
+Both runs use the same kernel implementation on one host. Matching
+source and object digests are expected. Kernel log paths can differ.
+The reports below summarize those runs. They are supplementary checks
+outside the main archive count.
+
+lean4lean-seedrun-v1
+Parent 0e7c6cb3842e37a398176e2c08896ea6fed11264177c3f0da2d25b1812c4d063
+ComposeCases.v 5c13f950ba0b14f5c1b14f7ccb97dea20c4a8fd596068e95f438f152d90e4ac5
+ComposeCases.vo 2b8c20cf9d59ea81c7cd6493d93c46244637310a7677798313f329631d4c11a6
+compile.log f47d096a97f87d868784fd2da9352342377657abfd84bd77c0da710fb0d406ee
+kernel.log 48125ce79bef2269113f5bfa1cc8dc04fa90b1cb5b750a87290faee41d6eeca1
+132 closed examples, 9 LeanPort libraries, 174 total
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+* Inductives relying on indices not mattering:
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Corelib.Init.Logic.eq
+full_port_complete=false proof_acceptance=false
+
+lean4lean-seedrun-reproduction-v1
+Parent ee363930edd41b8c46710e9ac1147c0c9c59ec09e165bc698cd2d3baff84e623
+ComposeCases.v 5c13f950ba0b14f5c1b14f7ccb97dea20c4a8fd596068e95f438f152d90e4ac5
+ComposeCases.vo 2b8c20cf9d59ea81c7cd6493d93c46244637310a7677798313f329631d4c11a6
+compile.log f47d096a97f87d868784fd2da9352342377657abfd84bd77c0da710fb0d406ee
+kernel.log 2dbb57e7301983b9a2e57a2f3d79a3dc1b4d71fff97e13e4b9099eb30e50c976
+132 closed examples, 9 LeanPort libraries, 174 total
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+* Inductives relying on indices not mattering:
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Corelib.Init.Logic.eq
+full_port_complete=false proof_acceptance=false
