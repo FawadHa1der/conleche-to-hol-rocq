@@ -1,6 +1,13 @@
 # Continuing after the selector and admission proofs
 
-**Current checkpoint.** Read [the next proof target](../indexed/ADVANCE.md),
+**Latest work.** [Public reduction with nested recursors](../indexed/NESTED.md),
+[cancellation without index comparisons](../indexed/FAMILY.md),
+[beta admission under binders](../indexed/POSITIVE.md) and
+[dependent product cancellation](../indexed/PRODUCT.md) are covered in the
+[continuation guide](../indexed/ADVANCE.md) and [verification instructions](../indexed/REPLAY.md).
+The earlier checkpoints follow.
+
+**Previous checkpoint.** Read [the next proof target](../indexed/ADVANCE.md),
 [arrow evaluation](../indexed/IOTARUN.md), [open iota](../indexed/OPENIOTA.md),
 [the sharp observation theorem](../indexed/PROBE.md),
 [automatic admission](../indexed/AUTO.md) and [replay](../indexed/REPLAY.md).

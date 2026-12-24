@@ -1,6 +1,13 @@
 # What an index can recover
 
-**Current results.** [One fixed typing observation](PROBE.md) detects the
+**Latest work.** [Public reduction with nested recursors](NESTED.md),
+[cancellation without index comparisons](FAMILY.md),
+[beta admission under binders](POSITIVE.md) and
+[dependent product cancellation](PRODUCT.md) are covered in the
+[continuation guide](ADVANCE.md) and [verification instructions](REPLAY.md).
+The earlier checkpoints follow.
+
+**Previous results.** [One fixed typing observation](PROBE.md) detects the
 full shared profile with one binary or two unary additions. See the
 [exact sort and product tests](CUTVIEW.md) and [guard search](GUARDS.md).
 [Arrow computations](IOTARUN.md) now run under generated singleton

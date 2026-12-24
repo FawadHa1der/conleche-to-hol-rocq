@@ -1,3 +1,87 @@
+# Continue from nested public reduction
+
+Keep the `research/dependent-observers` branch and preserve earlier proofs
+and evidence. Fetch and compare the remote before editing. Leave Pages
+aside. Preserve `full_port_complete=false` and `proof_acceptance=false`.
+The 195-target verification job remains separate.
+
+## What is now proved
+
+* [Family cancellation](FAMILY.md) removes the purity and comparison
+  premises for Direct on **every certified chunk stream** with the two
+  required lookups. This includes arbitrary earlier and later declarations
+  in that fragment. An index may mention the family itself. A single
+  test with indices wrapped n times in B has some type iff the original
+  two indices agree at Prop.
+* [Nested reduction](NESTED.md) recovers typed equality at the source
+  type directly from a successful public weak-head call on readable
+  input with assumption slots. Here Direct is the only active recursor.
+  Exact depth and round thresholds follow even for nested computed
+  majors, stuck majors and trailing arguments. The open dependent
+  example returns a proposition at Prop for every finite depth.
+* [Positive conversion](POSITIVE.md) certifies successful ordinary batches
+  with beta comparisons under binders. One sweep suffices for a family
+  whose least public fuel grows as j + 5. A lazy delta counterexample
+  bounds the result. `NestedStream.install` combines positive preparation
+  after Direct with public reduction soundness for the resulting stream.
+* [Dependent products](PRODUCT.md) cancel at a missed cut zero when both
+  endpoints are built from sorts, products and references to uniformly
+  positive sort binders. Arbitrary intermediate types are allowed. A
+  proved blind spot of the graph semantics blocks a direct extension
+  to Prop-bound variables.
+
+## Recommended next proof
+
+**Replace the global Direct-only lookup condition by a per-execution
+certificate.** A useful acceptance test is the actual seven-action
+`BodyChecks.ds` history. It contains the dual family and a transparent
+definition before Direct. [FamilyStream](FamilyStream.v) already covers
+it. `NestedReflect.only` excludes the unrelated dual recursor even when a
+given execution never calls it.
+
+1. Follow `NestedReflect.applied`. It uses the global condition only
+   after recovering an applied constant and its successful lookup.
+   Instrument this point in a bounded auxiliary evaluator. Accept a
+   non-active entry or the Direct head. Reject other active lookups at
+   first. Record that the observed head was reached, including its
+   actual arguments after batched substitution.
+2. Retain the major evaluation and its callback depth, including when
+   its result is neutral. A check limited to the returned value will
+   miss subcalls. Reuse `NestedActive.active`, `NestedLoop.loop` and
+   `NestedPublic.rectangle` to certify the exact public outcome for all
+   larger budgets. Test a dual recursor inside a discarded argument
+   versus at a reached head. Keep the crossed control from
+   [NestedExample](NestedExample.v).
+3. Then investigate reached dual rule dispatch. Separate the operational
+   recursor data from the existing derivability proof in
+   `FamilyBlocks.dual_schedule`. That proof of declarative equations
+   alone does not validate every successful executable call.
+
+For admission, extend `PositiveCompare.route` by the first lazy unfolding
+cases. [PositiveTrial](tests/PositiveTrial.v) supplies the specific
+success it misses. For product cancellation, seek a semantic observation
+that survives an empty decoded codomain, testing first against
+`ProductLimits.blind`. Within the arrow project, a remaining target is a
+reduction derivation from the **wrapped reading itself** for arbitrary
+programs. The current public inversion uses source typing for its semantic
+equation. Universal program typing remains excluded in the certified
+streams here.
+
+## Verification
+
+Use [REPLAY.md](REPLAY.md). This session started with a clean matched
+`e2a6db43f` checkout, the same pinned LeanPort tree, Rocq 9.3.1 and Node
+24.22.3. Resources were 17 GiB host memory, 16 GiB cgroup, no swap,
+five visible CPUs with four of quota and 5.4 GiB free disk. Recheck
+resources before starting fresh runs. The newer scratch prefixes are
+`/workspace/scratch/family` and `/workspace/scratch/nested`, each with
+`-v1` and `-reproduction-v1` suffixes. Do not overwrite a parent tree.
+
+---
+
+The plan below is historical. The certificate, purity and comparison
+requirements in its proposed tasks were superseded as described above.
+
 # Continue from the open iota and exact observation proofs
 
 Keep `research/dependent-observers`, preserve all historical evidence,
