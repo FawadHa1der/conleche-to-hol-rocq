@@ -92,7 +92,7 @@ Proof.
    rewrite(n_store_view_projection ns w Fit).
    destruct(nStoreView st(@decode NameKind w))as[v|]eqn:At;[|discriminate].
    rewrite(Extend _ _ At);exact View.
- - unfold nameView in View;rewrite(proj2(Z.ltb_ge _ _)Wide)in View;discriminate.
+ - unfold nameView in View;rewrite(proj2(Z.ltb_ge _ _)(Z.ge_le _ _ Wide))in View;discriminate.
 Qed.
 
 Theorem typed_parent_from_heap hashes st rank m q parent :

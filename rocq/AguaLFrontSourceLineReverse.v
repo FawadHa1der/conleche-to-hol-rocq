@@ -15,7 +15,7 @@ Unset Implicit Arguments.
 Module AguaLFrontSourceLineReverse.
 Local Opaque word byte U W sourceLineReaders lineRecValue skipValue ld8 len8.
 Theorem object_success m index:
- Z.of_nat(List.length(bytes m 243))<wordModulus->
+ Z.of_nat(List.length(AguaL.bytes m 243))<wordModulus->
  hd(W 0)(lineRecValue sourceLineReaders m index)<>W 0->
  exists value ending,ScanFastLineLoop.scanLineLoop(frontInput m)(Z.to_nat(U index))true 0 0 LPAbsent=Success value ending.
 Proof.
@@ -25,7 +25,7 @@ Proof.
  - cbn[readerEnd]in End;contradiction.
 Qed.
 Theorem ending_source m inner ending:
- Z.of_nat(List.length(bytes m 243))+1<wordModulus->
+ Z.of_nat(List.length(AguaL.bytes m 243))+1<wordModulus->
  (inner<=List.length(frontInput m))%nat->
  LineEndCursor m(skipValue m whitespaceClasses(W(Z.of_nat inner)))ending->
  exists next,SourceLineEnd(frontInput m)inner next/\ending=W(Z.of_nat next).
@@ -43,10 +43,9 @@ Proof.
  destruct End as[[Inside[Read Next]]|[Outside Next]].
  - assert(Bound:(stop<List.length(frontInput m))%nat)by(rewrite line_input_length;lia).
    rewrite line_source_byte in Read by lia.
-   injection Read as Bytes.
-   apply(f_equal U)in Bytes.
+   assert(Bytes:U(W(Z.of_nat(ScanCursor.byteAt(frontInput m)stop)))=U(W 10))by(apply(f_equal(fun o=>match o with Ok w=>U w|_=>0 end))in Read;exact Read).
    assert(ByteBound:0<=Z.of_nat(ScanCursor.byteAt(frontInput m)stop)<wordModulus).
-   { unfold ScanCursor.byteAt;rewrite front_input_nth;pose proof(UB_range(getD(B 0)(bytes m 243)(Z.of_nat stop)));unfold wordModulus;lia. }
+   { unfold ScanCursor.byteAt;rewrite front_input_nth;pose proof(UB_range(getD(B 0)(AguaL.bytes m 243)(Z.of_nat stop)));unfold wordModulus;lia. }
    rewrite word_constant_value in Bytes by exact ByteBound.
    change(U(W 10))with 10 in Bytes.
    exists(stop+1)%nat;split.
