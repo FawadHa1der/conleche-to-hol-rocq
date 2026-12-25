@@ -1,10 +1,64 @@
-# Continue from the metadata reader and the four shared prices
+# Continue from exact head-let depth and guarded beta reduction
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `8b99c041e`
+
+Start with [the exact depth](total/README.md), [batched beta](beta/README.md),
+[head lets and joint prices](zeta/README.md) and [REPLAY](REPLAY.md).
+Three pairs of recursive checks cover 34 new modules with 339 closed
+named assumption queries. The two builds share the Rocq implementation.
+
+* [Sites.admitted](total/Sites.v) gives a public WHNF planner after
+  successful admission from empty. The analysis has a computable
+  least table stabilization depth. [Complete](total/Complete.v)
+  captures every conclusive bounded answer and every permanent
+  unknown on ordered tables. Successful identity typing and semantic
+  traces for arbitrary trees use the [translated reader](zeta/LetTyped.v).
+  Reflection and Scott tests concern raw replacements.
+* [Alias](zeta/Alias.v) separates each consecutive depth using just
+  lets, two declarations and checking fuel seven. The bound is
+  tight. [Complete.counterexample](total/Complete.v) gives two
+  accepted definitions that pass check_defeq at twelve and agree
+  on every word at every analysis depth, yet only one site reflects
+  halting. A single beta redex hides the difference.
+* [Batch.rounds](beta/Batch.v) and Batch.uses preserve the original
+  operation and dependencies under bounded guarded head reduction.
+  Contracting a visible lambda prefix without its guard can turn
+  success into fuel exhaustion. Raw Ω rules out extending the
+  least-depth theorem unchanged to unrestricted beta steps.
+* [Gaps](zeta/Gaps.v) proves 14 needs seven references. The earlier
+  necessary test accepts it at six at every test depth. Three and
+  five together need four. [Trade.frontier](zeta/Trade.v) settles
+  the four singleton demands at 40 references. The minimum rows
+  are 20 at width three, 18 at four and 16 at five or more.
+  [Sites.frontier](total/Sites.v) also covers saturation.
+
+### Next proof after the guarded beta lemma
+
+Lift Batch.reduce to a table on monomorphic lambda definitions.
+Use Batch.uses for chronology and Batch.rounds in place of Sweep.rounds
+in [Head.enter_body](zeta/Head.v). Reuse Factor.jump with the new
+cost table and the original environment for the continuation.
+Give a public equation including native alarms, support preflight
+and arbitrary residuals. Prove the new observer separates the pair
+in Complete.counterexample. Check the monotonicity premise anew.
+A stopped application need not behave like a stopped let. Bound
+beta steps independently and use Grade.grade on the let segments.
+Do not claim unbounded termination from admission.
+
+For joint costs, determine the next optimum at width two.
+[Ternary.lower](zeta/Ternary.v) gives 41 as a lower bound. It
+does not show this bound is attainable. Search the demand
+multiplicities before invoking the complete forward enumeration.
+The [marker-family collapse result](MANY.md) remains separate.
+S(1), general hostile admission and dependent cancellation remain open.
+
+---
 
 ## Checkpoint following `f818dd045`
 

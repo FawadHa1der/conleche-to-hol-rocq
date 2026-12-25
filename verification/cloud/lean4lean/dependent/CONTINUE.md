@@ -1,5 +1,20 @@
 # Continuing the injectivity work
 
+**Checkpoint following `8b99c041e`.** Start at [ADVANCE](../indexed/ADVANCE.md),
+[exact depth](../indexed/total/README.md), [the guarded beta step](../indexed/beta/README.md),
+[let programs and joint prices](../indexed/zeta/README.md) and
+[REPLAY](../indexed/REPLAY.md). Head-let analysis has a computable
+least sufficient table depth. No depth uniform in checking fuel and
+declaration count suffices. Two accepted functions with the same
+executable equality test and bounded observations still disagree on
+halting reflection for raw inputs. A guarded operational beta lemma
+addresses the local step. Next lift it to public evaluation and
+probe the pair again. The graph typing proofs use translated
+equations. Keep S(1) conditional, the 195-target audit open,
+`full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `f818dd045`.** Start at
 [ADVANCE](../indexed/ADVANCE.md), [the metadata extension](../indexed/peel/README.md),
 [the exact maxima](../indexed/slots/README.md),

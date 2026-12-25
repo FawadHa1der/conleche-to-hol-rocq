@@ -5,6 +5,80 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Head lets, saturation and guarded beta batches
+
+Sources through `033573b71` add 34 modules with 339 named proofs.
+Two fresh builds per series ran all Print Assumptions commands in
+declaration order. All 339 answers on each side were closed under
+the global context. All six recursive executions used
+`rocq check -o -bytecode-compiler yes` on every target without
+exclusions. The kernels use the same version on the same host.
+Library counts include imports and overlap.
+
+| Series | Modules | Queries | Libraries per replay | New negative controls |
+|---|---:|---:|---:|---:|
+| [Zeta](zeta/README.md) | 30 | 278 | 773 | 21 |
+| [Total](total/README.md) | 3 | 38 | 776 | 22 |
+| [Beta](beta/README.md) | 1 | 23 | 296 | 22 |
+
+Each kernel summary reports no axioms, type-in-type dependencies,
+unsafe (co)fixpoints or assumed positivity. The separate field for
+indices not mattering lists eq_true, eq_dep and eq, plus
+Joint.WrappedRunPattern.pat for Zeta and Total. Within each pair
+the object hashes and normalized evidence agree and the raw kernel
+transcripts differ. The 65 negative controls change manifest entries
+or transcript markers in memory. These checks concern the archives.
+They do not extend the historical full-port audit.
+
+The [Zeta archive](../../evidence/lean4lean-zeta-pair-v1.json.xz)
+extends Forty. [Total](../../evidence/lean4lean-total-pair-v1.json.xz)
+and [Beta](../../evidence/lean4lean-beta-pair-v1.json.xz) both
+extend Zeta. Run **both** sibling reviewers for full coverage.
+The reviewers check the pinned archive digests and parent chain.
+The historical reviews passed offline and pinned to LeanPort.
+All new pairs were also compared with their fresh files. A packing
+process started before the Zeta pin was written failed its digest
+check. A fresh process verified the recorded digest before creating
+the Total archive. No pin or check was bypassed.
+
+From `verification/cloud/lean4lean`, these commands review evidence
+without invoking Rocq. Omit the last two options for offline review.
+
+```sh
+python3 -B indexed/total_pair.py --lean-root /workspace/leanport --controls
+python3 -B indexed/beta_pair.py --lean-root /workspace/leanport --controls
+```
+
+For fresh compilation use the variables T through F in the section
+below, including the sourced toolchain. Each output path must be
+unused. Keep the previous builds as parents.
+
+```sh
+Z=/dev/shm/fresh-zeta
+U=/dev/shm/fresh-total
+V=/dev/shm/fresh-beta
+python3 -B indexed/zeta/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z"
+python3 -B indexed/total/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U"
+python3 -B indexed/beta/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$V"
+python3 -B indexed/zeta_pair.py --fresh "$Z"
+python3 -B indexed/total_pair.py --fresh "$U"
+python3 -B indexed/beta_pair.py --fresh "$V"
+```
+
+Repeat with the second toolchain, matching right-hand parents and
+fresh output paths. The completed builds are cached under
+`/dev/shm/{zeta,total,beta}-{left,right}-v1`. Use `--fresh`
+twice to compare both sides at once. The following finite
+experiments require Node and do not run any proof checker.
+
+```sh
+node indexed/zeta/search.mjs
+node indexed/zeta/lets.mjs
+node indexed/beta/batches.mjs
+```
+
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Metadata, total references and four simultaneous queries
 
 The new sources through `dd3fbf8d3` add three series, 42 modules
