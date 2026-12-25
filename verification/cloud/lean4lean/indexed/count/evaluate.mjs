@@ -121,4 +121,23 @@ for (const [target,depth] of [[100000,20],[100001,20],[1000000,23],[1000001,24]]
     results.push(yes)
   }
 }
-console.log(JSON.stringify({small,results}))
+// Build one graph from the shared witness and run all four starts.
+const shared = [...results.find(x=>x.target===100000 && x.chain).chain,
+  100001,200000,400000,800000,1000000,1000001]
+checkChain(shared)
+const table = []
+for (let i=1; i<shared.length; ++i) {
+  const x = shared[i]
+  const a = shared.findIndex(y=>y<x && shared.includes(x-y))
+  assert(a>=0)
+  const b = shared.indexOf(x-shared[a])
+  assert(b>=0 && a<i && b<i)
+  table.push([a,b].filter(j=>j!==0).map(j=>j-1))
+}
+assert.equal(table.length,26)
+const costs = [100000,100001,1000000,1000001].map(x=>{
+  const q = run(table,shared.indexOf(x)-1)
+  assert.deepEqual(q,{d:x-1,blocked:false})
+  return q.d
+})
+console.log(JSON.stringify({small,results,sharedRows:table.length,costs}))
