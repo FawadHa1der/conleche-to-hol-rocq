@@ -85,6 +85,34 @@ crossing, since any such crossing would have to be on this very
 mask. The marker ray remains cheap and both levels have depth at
 most U+2. This makes the two answers globally different.
 
+## The matching high demands on each proper outside support
+
+[OutsideHigh.required](OutsideHigh.v) uses a support w with at
+least one active and one unused outside coordinate. For every
+active position i it forces a query r on exactly w with i the
+unique maximum and
+
+    peak(U,r) + weight(w) ≥ U+2.
+
+This includes supports with every marker present. Choose a spare
+outside coordinate j. On its singleton line the hidden price stays
+at U+3 as the signal increases. At that price the line supplies
+escape but cannot witness the high cut. Gate the reference or
+edited price on the maximum of the other nonsignal coordinates.
+Add the same floor U+2 on every live outside face. The floor hides
+all edits whose peak is too small. At the actual high winner probe,
+coordinate j is zero. The earlier [repair lemma](PeakRepair.v)
+gives a high crossing for the edited level. At the marker point
+it has a low crossing as well. The reference variant fails the
+high cut everywhere.
+
+[OutsidePack.winners](OutsidePack.v) counts at least weight(w)
+high queries on that support. Distinct winners cannot share one.
+When a marker is missing, [surcharge](OutsidePack.v) counts at
+least **weight(w)+1** queries there. The extra observation is the
+low probe proved above. These bounds are uniform in the number
+of markers, outside coordinates and the depth ceiling D≥U+2.
+
 ## Open formula and experimental checks
 
 For h≥1, k≥2, D≥U+2 write A for `MarkerSplit.charge h k`.
@@ -126,22 +154,25 @@ construction with one winner edit and the two expressions above.
 Neither the random controls nor the isolation experiment establish
 a lower bound for all possible lists.
 
-### Next proof target
+### Next proof targets
 
-Fix a support w with a nonempty proper outside set and a winner i.
-Prove an observation on exactly w with i the unique maximum and
-
-    peak(U,r) + weight(w) ≥ U+2.
-
-Try the high pair in `outside.mjs`. Select an unused outside
-coordinate j, make its singleton line free at cost U+3, and gate
-the global winner edit on some other nonsignal input being live.
-A common floor U+2 on live outside rows hides all smaller peaks.
-Use [PeakEdit](PeakEdit.v) and [PeakPack](PeakPack.v) for localization.
-Check the low hit at the marker point and exhibit the high witness
-explicitly. This would make the high demands disjoint from the
-proved low demand. A general counting proof and matching decoder
-would still be needed.
+1. Sum [OutsidePack](OutsidePack.v) over disjoint masks. For
+   support using every outside coordinate and missing a marker,
+   use [DeepLower.ordinary](DeepLower.v) and
+   [MarkerModel.exterior](MarkerModel.v). They force a unique
+   winner per ticket there. Keep every count localized to its
+   mask when summing. The remaining marker-only region should pay
+   h·2^(h−1)+3. Adapt [OnePack](OnePack.v) by replacing the single
+   outside input with its maximum over k coordinates. Check that
+   every forced marker probe still has all outside slots zero.
+2. Build the matching list using [TwinProbe.shift](TwinProbe.v)
+   on proper outside supports. For marker-only proper masks under
+   a cheap marker point use [OneUpperCore](OneUpperCore.v)'s
+   interpolation with the width generalized. For expensive points
+   reuse [PeakSpectrum.partial](PeakSpectrum.v). When an expensive
+   free outside line is the only escape, use [FilterBudget](FilterBudget.v)
+   to discard every high candidate containing its coordinate.
+   Check h=1,k=3 and h=2,k=2 against 83 and 78, respectively.
 
 These costs concern total collapse in a query model. Admission
 of the corresponding selector families is a separate question.

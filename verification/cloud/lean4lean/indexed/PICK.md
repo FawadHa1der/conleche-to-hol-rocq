@@ -18,9 +18,9 @@ evaluation in that environment.
   forward references. LeanPort acceptance eliminates them.
 * [PickAdmit.public](PickAdmit.v) identifies the four conditions
   for acceptance of a generated batch with in-range positions.
-  Names must be distinct, avoid the reserved primitive list, refer
-  strictly backwards in each body and meet the same fuel threshold
-  as the corresponding consecutive numeric graph. The proof
+  Names must be distinct and avoid the reserved primitive list.
+  Body references must point strictly backwards. Fuel must meet
+  the same threshold as for the consecutive numeric graph. The proof
   derives freshness at the time of insertion. The
   [inference calculation](PickInfer.v) uses the prefix then visible.
 * [PickCert.cert](PickCert.v) separately characterizes declarative
