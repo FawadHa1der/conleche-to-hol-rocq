@@ -1,10 +1,67 @@
-# Continue from guarded computation and original graph certificates
+# Continue from exact fuel and the classification of admitted programs
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `6d21c0cfe`
+
+Start with [the research note](least/README.md) and
+[REPLAY](REPLAY.md). The Least pair extends Relay, including
+both the Total and Beta parents.
+
+* [Resolve](least/Resolve.v) classifies **all** one-row sites in
+  [Domain](least/Domain.v) admitted from empty, for arbitrary
+  arrow trees with a common bottom leaf. Evaluate the open body
+  with its parameter x free. A bare x reflects raw weak-head
+  halting. A lambda makes every closed replacement succeed.
+  A head x with m operands defeats the static probe at every
+  budget but recovers universal computation with m unused
+  lambdas around the replacement. For this last case, direct
+  reflection fails and no internal Scott classifier satisfies
+  the branch contract. [Trap](least/Trap.v) handles occurrences
+  of x in the operands themselves. Only the original declaration
+  has to pass admission in this raw replacement theorem.
+* [Classify.spectrum](least/Classify.v) decides exactly which
+  domains guarantee probe coverage. [Inhabit](least/Inhabit.v)
+  constructs witnesses and refutations by interpreting the
+  common leaf as false. This classification of arrow terms does
+  not assume S(1) or collapse the distinct arrow constructors.
+* [Model](least/Model.v) computes ordinary contractions.
+  [Compute](least/Compute.v) uses the leading metadata from one
+  bounded pass to compute the least stationary batch depth, exact
+  result and public fuel. [Telescope](least/Telescope.v) gives the
+  exact interval of possible final charges in each assumption
+  telescope, even for open programs. Slot order matters.
+* [Predict](least/Predict.v) gives independent checking and
+  evaluation charges for real two-row installations and exact
+  fuel on the earlier wrapped graphs. [InstallResult](least/InstallResult.v)
+  preserves typed outputs in original certificates. An accepted
+  [doubling family](least/DoubleRun.v) needs checking fuel two
+  and evaluation fuel 2^(n+1)+1 on a linear-size body.
+
+### Next proof after the one-row classification
+
+Take I : b for b = B → B, B the common bottom leaf. Install
+D : b → (b → b) with D x = λy : b. x, then C : (b → b) → b
+with C f = f I. Also test D' x = λy : b. I. The
+[JavaScript experiment](least/check.mjs) distinguishes inlined
+C (D x) and C (D' x) despite identical individual observation
+classes. Establish public installation and exact WHNF through both
+delta steps, including the pending I, and transfer the two Scott
+outcomes. A plausible representation for longer acyclic chains is
+an open result term together with pending operands. Retaining just
+the number of operands loses which argument survives. Test for
+duplicated parameters and changes to the round boundary.
+
+The [four-target width spectrum](binarycost/README.md) and
+[marker family total-collapse result](MANY.md) remain separate.
+S(1), admission for general hostile environments, and the 195-target
+audit are still open.
+
+---
 
 ## Checkpoint following `6be78c561`
 

@@ -1,5 +1,21 @@
 # Continuing the injectivity work
 
+**Checkpoint following `6d21c0cfe`.** See [ADVANCE](../indexed/ADVANCE.md),
+[the three cases](../indexed/least/README.md) and
+[REPLAY](../indexed/REPLAY.md). The weak head of the open body now
+decides halting reflection and the internal Scott test for every
+admitted one-row arrow program in the common-bottom family. Applied
+variables permit universal raw computation after padding even when
+no static probe succeeds. A typed structural interpretation computes
+least fuel, including open programs. Two actual accepted declarations
+with a linear-size body can require exponential evaluation fuel while
+checking at two. Next prove the two-declaration composition test in
+ADVANCE. The result concerns raw replacements of admitted definitions.
+S(1) remains conditional, the 195-target audit remains open and both
+`full_port_complete=false` and `proof_acceptance=false` stay in force.
+
+---
+
 **Checkpoint following `6be78c561`.** See [ADVANCE](../indexed/ADVANCE.md),
 [the probe and direct graph proofs](../indexed/relay/README.md),
 [the completed width spectrum](../indexed/binarycost/README.md) and
