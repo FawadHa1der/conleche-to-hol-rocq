@@ -76,3 +76,10 @@ Definition west := (paint c b c (cut (low k l false)),paint c c c (cut (low k l 
 Definition east := (paint c 0 b (cut (low k l true)),paint c 0 c (cut (low k l true))).
 Definition pairs := origin::price::west::east::wire::map high (short 1 k j).
 End Family.
+
+Lemma size k j l : j<k -> length (pairs k j l)=amount 1 k+3.
+Proof.
+  intro jl. unfold pairs. rewrite !length_cons,length_map.
+  pose proof (@PairForceCount.narrow k j jl). lia.
+Qed.
+Print Assumptions size.

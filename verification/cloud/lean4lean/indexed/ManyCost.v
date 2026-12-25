@@ -24,11 +24,6 @@ Proof.
   specialize (all p m). unfold valid in all. unfold SidePack.witness. tauto.
 Qed.
 
-Lemma count k j l : j<k -> length (pairs k j l)=amount 1 k+3.
-Proof.
-  intro jl. unfold pairs. rewrite !length_cons,length_map.
-  pose proof (@PairForceCount.narrow k j jl). lia.
-Qed.
 
 Theorem charge k D H n (P:VLevel->Prop) xs (ys:list nat->list (list nat))
     (read:list nat->list nat->bool) (allowed:list nat->Prop)
@@ -70,13 +65,12 @@ Proof.
     (fun b=>if b then base k 0 1 else base k 1 0)
     (fun b=>if b then pairs k 0 1 else pairs k 1 0)
     deep (fun v e=>Nat.eq_le_incl _ _ e) room ok good).
-  - intros [];apply count;lia.
+  - intros [];apply ManyWorld.size;lia.
   - intros [];apply validity;lia.
   - intros [];apply one;lia.
   - exact limit.
 Qed.
 
 Print Assumptions ready.
-Print Assumptions count.
 Print Assumptions charge.
 Print Assumptions lower.
