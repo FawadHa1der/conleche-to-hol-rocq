@@ -1,6 +1,3 @@
-(** Eight fixed queries decide total collapse for a marker and an outside
-    coordinate. At the high cut only the pulse and one marker probe can
-    survive an expensive free outside line. *)
 From Stdlib Require Import List Arith Lia Bool.
 From LeanPort Require Import Syntax SemanticModel DeclarativeTyping TypingLemmas
   PatternConfluence EnvDeclTheory.
