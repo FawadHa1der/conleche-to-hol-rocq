@@ -1,5 +1,25 @@
 # Continuing the injectivity work
 
+**Checkpoint following `6be78c561`.** See [ADVANCE](../indexed/ADVANCE.md),
+[the probe and direct graph proofs](../indexed/relay/README.md),
+[the completed width spectrum](../indexed/binarycost/README.md) and
+[REPLAY](../indexed/REPLAY.md). The guarded public planner now
+handles arbitrary per-body budgets. On closed raw arrow-labelled
+programs, full residual stabilization is equivalent to weak-head
+halting. The exact public payload result is visible at a one-unit
+fuel offset. The identity-wrapped graph family has direct original
+histories, exact public checks and typed output preservation.
+At checking fuel seven each successive meter depth still separates
+two accepted sites. A different checked example defeats all depths
+despite successful evaluation. Next obtain least budgets for closed
+compatible inputs and verify the surrounding admission separately.
+The two recursive checks each cover 800 libraries with 253 new
+closed assumption queries. S(1) remains conditional and the
+195-target audit remains open. Keep `full_port_complete=false`
+and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `8b99c041e`.** Start at [ADVANCE](../indexed/ADVANCE.md),
 [exact depth](../indexed/total/README.md), [the guarded beta step](../indexed/beta/README.md),
 [let programs and joint prices](../indexed/zeta/README.md) and

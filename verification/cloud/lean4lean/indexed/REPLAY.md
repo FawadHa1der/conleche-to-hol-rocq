@@ -5,6 +5,61 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Guarded computation, graph certificates and the width spectrum
+
+Sources through `b66168514` add [Relay](relay/README.md) with 21
+modules and 223 named proofs, plus [BinaryCost](binarycost/README.md)
+with four modules and 30 named proofs. Both fresh builds returned
+253 closed `Print Assumptions` answers in declaration order. Each
+ran `rocq check -o -bytecode-compiler yes` recursively on all 25
+targets without exclusions. Each checked 800 libraries including
+20 LeanPort and 469 Joint modules. They used the two installations
+of the same Rocq version described above.
+
+Both summaries report no axioms, type-in-type dependencies, unsafe
+(co)fixpoints or assumed positivity. The separate field for indices
+not mattering lists eq_true, eq_dep, Joint.WrappedRunPattern.pat
+and eq. The 25 object hashes and normalized evidence agree across
+sides. The raw kernel transcripts differ.
+
+The [paired archive](../../evidence/lean4lean-relay-pair-v1.json.xz)
+has SHA-256 `febda310e43c647f3e34126cbca2289ea9e0be6e895e602ef35accb7bc0aa5f2`.
+The [reviewer](relay_pair.py) joins **both** Total and Beta and
+checks the earlier ancestry. Offline and source-pinned reviews
+passed. The latter also matched both fresh builds and rejected
+18 manifest changes and nine transcript changes in memory.
+The following commands review existing records without running Rocq.
+
+```sh
+python3 -B indexed/relay_pair.py
+python3 -B indexed/relay_pair.py --lean-root /workspace/leanport --controls \
+  --fresh /dev/shm/relay-left-v1 --fresh /dev/shm/relay-right-v1
+```
+
+Omit the two `--fresh` arguments if these local outputs are absent.
+For a new compilation and replay, first build both siblings as in
+the next section. Use one side's sourced toolchain and matching
+parents throughout, with an unused output directory.
+
+```sh
+R=/dev/shm/fresh-relay
+python3 -B indexed/relay/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U" "$V" "$R"
+python3 -B indexed/relay_pair.py --fresh "$R"
+```
+
+Repeat with the other toolchain and parents and a different output
+path. Separate finite experiments run with Node.
+
+```sh
+node indexed/relay/check.mjs
+node indexed/binarycost/search.mjs
+```
+
+The closure evaluator regression and the finite price searches are
+described in the two linked research notes. Neither enters the proof
+chain. The 195-target audit remains open. Keep `full_port_complete=false`
+and `proof_acceptance=false`.
+
 ## Head lets, saturation and guarded beta batches
 
 Sources through `033573b71` add 34 modules with 339 named proofs.

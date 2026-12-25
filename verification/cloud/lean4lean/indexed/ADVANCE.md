@@ -1,10 +1,66 @@
-# Continue from exact head-let depth and guarded beta reduction
+# Continue from guarded computation and original graph certificates
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `6be78c561`
+
+Read [the computation and admission proofs](relay/README.md),
+[the price spectrum](binarycost/README.md) and [REPLAY](REPLAY.md).
+The new pair joins both Total and Beta. Preserve both parents.
+
+* [Machine.exact](relay/Machine.v) recovers the exact public
+  WHNF of any closed arrow-labelled program at fuel k+1 from
+  a k-batch probe in a two-row raw environment. Full residual
+  stabilization is equivalent to weak-head halting. The
+  [diagonal](relay/Diagonal.v) precludes an internal Scott
+  classifier under every erasure-preserving labelling.
+* [Plan.admitted](relay/Plan.v) gives the all-fuel public
+  evaluator equation after admission from empty with a budget
+  chosen per body. [Meter](relay/Meter.v) preserves conclusive
+  answers and separates the previous pair with one batch.
+  [Strict](relay/Strict.v) separates every consecutive budget,
+  still with two rows and checking fuel seven.
+* [Optimal.exact](relay/Optimal.v) makes the static guard
+  necessary and sufficient for the charged local rewrite of
+  lambda spines. [Guard](relay/Guard.v) has public checks and
+  equality at twelve, WHNF thresholds three versus four and a
+  permanent unknown on the original. Termination of rewriting,
+  conclusiveness of observation and acceptance are distinct.
+* [GraphTyped](relay/GraphTyped.v) and [GraphResult](relay/GraphResult.v)
+  provide direct original certified histories, typing, traces
+  and output preservation for identity-wrapped forwarding graphs.
+  The round bound is strict. The raw computation theorem does
+  not grant admission of arbitrary arrow-labelled programs.
+* [Transfer.spectrum](binarycost/Transfer.v) completes the joint
+  width frontier for 99,999, 100,000, 999,999 and 1,000,000.
+  Width two costs 45 references in at least 26 rows, attained
+  together. The four counts include expansions past a round limit.
+  The cost counts references written in recognized rows.
+
+### Next proof after the raw computation theorem
+
+For a closed term at a compatible type, derive the least successful
+probe depth from [DLeafRealize.normal](DLeafRealize.v),
+Machine.halting and the adjacent equality test. A constructive
+search needs a termination argument. Use the typed derivation to
+prove eventual success, then search for the first successful k.
+Prove the matching minimal public fuel k+1 and readback at that
+type. Check actual installation of a constant-body row and its
+query separately, allowing the row type to depend on the input
+tree. For open bodies like Guard.risky, try retaining pending
+operands until the argument arrives. Any replacement must match
+the exact small-fuel failure as well as eventual success.
+
+The [marker family](MANY.md) still has its separate exact
+total-collapse spectrum. The new forwarding costs do not extend
+that result to arbitrary selectors. S(1), general hostile admission
+and the 195-target audit remain open.
+
+---
 
 ## Checkpoint following `8b99c041e`
 
