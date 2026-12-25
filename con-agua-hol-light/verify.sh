@@ -237,6 +237,7 @@ X64_MODS=(
   x64_elf_checker_exec
   x64_elf_relocations
   x64_elf_main_call
+  x64_numeric_print_guard
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -318,7 +319,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 41 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / Sized-Host / Decode-Checker / ELF-Checker-Exec / ELF-Relocations / ELF-Main-Call / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 42 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / Sized-Host / Decode-Checker / ELF-Checker-Exec / ELF-Relocations / ELF-Main-Call / Numeric-Print-Guard / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -334,4 +335,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 41-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution/Sized-Host/Decode-Checker/ELF-Checker-Exec/ELF-Relocations/ELF-Main-Call suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 42-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution/Sized-Host/Decode-Checker/ELF-Checker-Exec/ELF-Relocations/ELF-Main-Call/Numeric-Print-Guard suite verified (exact 3 HOL Light axioms)."
