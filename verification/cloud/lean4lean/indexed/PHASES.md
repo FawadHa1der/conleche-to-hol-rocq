@@ -219,3 +219,6 @@ variable is active. Generalize the battery size in
 [SideWeight.fourteen](SideWeight.v) and use [PhasePrice.forced](PhasePrice.v)
 to handle M positive. The checked k=2 case and the larger experiments
 have different scopes.
+
+[A symbolic proof proposal](SIDE-CONJECTURE.md) spells out the proposed
+normal form, witness offsets and separate loss cases for arbitrary k.
