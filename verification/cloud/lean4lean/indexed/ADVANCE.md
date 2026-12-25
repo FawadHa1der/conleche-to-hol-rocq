@@ -1,3 +1,95 @@
+# Continue from mixed-prefix admission and the complete marker table
+
+Use only `research/dependent-observers`. Check GitHub and preserve newer
+work, the original research checkpoint and all historical audit evidence.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+Leave Pages and scheduling alone. The [195-target audit](../../CONTINUE.md)
+is separate and remains open.
+
+## Checkpoint following `e84dc21e3`
+
+Read [the complete costs](ATLAS.md), [hardest splits](HARDEST-SPLIT.md),
+[mixed prefixes](APPEND-PICK.md) and [the current replay guide](REPLAY.md).
+Earlier open questions in this file are historical. In particular the
+counts 83 and 78 now follow from the general theorem.
+
+* [AtlasExact.spectrum](AtlasExact.v) and [AtlasRatio.maximum](AtlasRatio.v)
+  settle the fixed and adaptive marker costs for all h,k,D. The global
+  maximum of the ratio is 209/81, attained exactly at h=1,k=4,D≥8.
+  [AtlasSummit](AtlasSummit.v) proves that all ties for the hardest split
+  at fixed U≥4,D≥U+2 have adjacent marker counts and recur infinitely
+  often. This concerns deterministic observations of well-scoped levels
+  in the public marker family.
+* [AppendPickBatch.public](AppendPickBatch.v) and
+  [AppendPickEnd.raw](AppendPickEnd.v) extend named forwarding to an
+  actual mixed table. They check new requests at their true prefixes
+  and preserve all prior successful lookups. Typed execution requires
+  certification, chunks and a successful local check. The domain can
+  be any bottom-painted arrow tree. Certification of the full old
+  environment cannot be read off the selected rows.
+
+### Verification
+
+All 145 new named queries in 27 modules closed on both installations.
+The three pairs passed recursive kernel replay. One initial summit
+kernel was killed under memory pressure. The fresh retry passed.
+Both reviews of 188 archives passed, including 128 rejection controls
+on the source-pinned path. The 78 direct LeanPort examples passed
+separately. The original arrow experiment and native-hook controls
+also passed again. See [REPLAY](REPLAY.md) for source revisions,
+exact scope, commands and the memory incident.
+
+### Next LeanPort proof
+
+Remove the prior-name argument from the raw reader. Use
+`node prefix-closure.mjs` as a finite specification check. Decode
+the raw calls to names first. Traverse dependencies of new bodies
+through first-visible old declarations. Distinguish old hits from
+names added by the current batch, reject future references and
+pending cycles, and emit each required old name after its children.
+A proof by decreasing position in any accepting prior order should
+give completeness and inclusion in every accepted selection. For
+soundness carry the list of already emitted names and prove
+[PickRead.accept](PickRead.v) and the raw grammar for the result.
+Prove minimality by inclusion. Two independent old names admit
+different valid orders, so equality of the output list with every
+successful prior is false. Keep public acceptance outside the
+grammar separate, as [the assumption example](append-cases.mjs)
+shows. For nonempty batches also try inferring the common domain
+from the first request as in [PickBatch](PickBatch.v).
+
+### Next selector proof
+
+Investigate **query rounds** at optimal height. In a round, the
+entire list must be chosen before receiving any of its replies.
+Start with the [two-batch proposal](TWO-BATCHES.md) for k=1 and
+run `node two-batches.mjs`. Its 15,000 trials and two failed
+constant choices are experimental. The proposed optimum is A+2
+in two rounds when k=1. For general k, try three rounds at adaptive
+cost A+2 for positive h,k and D>U.
+[JointDeep.simultaneous](JointDeep.v) gathers k outside lines.
+[DepthFinish.branch](DepthFinish.v) then selects a marker price or
+delayed marker line. Try batching the origin with
+the remaining fixed tests from [DepthTest](DepthTest.v), ignoring
+their replies when the origin fails. For two rounds try paying
+one extra query by including both marker probes in round one.
+Test whether the extra query is necessary at h=1,k=2,D=6. These are
+research proposals. Neither round bound has been checked here.
+
+### Environment
+
+The active host RAM clone at `/dev/shm/observer-next` started clean
+at `e84dc21e37978b2800c600fb7746627b61c49986`, matching GitHub.
+The older persistent checkout stayed at `d49fb04a9`. The machine
+had about 17 GiB visible RAM, a 16 GiB memory cgroup, no swap, five
+visible CPUs and four CPU equivalents. Persistent disk space was
+under 0.5 MiB. Verify actual capacity and history on each resumption.
+RAM paths are ephemeral. Use the two pinned parent trees and cached
+tools only after checking them. See the replay guide for details.
+
+---
+
+
 # Continue from named programs and exact collapse costs
 
 Use only `research/dependent-observers`. Check current GitHub history

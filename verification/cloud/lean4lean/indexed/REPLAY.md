@@ -5,6 +5,101 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Complete marker costs, hardest splits and mixed-prefix admission
+
+From `verification/cloud/lean4lean`, use the cumulative reviewer
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/atlas_pair.py
+python3 -B indexed/atlas_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[atlas_pair.py](atlas_pair.py) checks the entire historical
+[pick series](pick_pair.py) first. The two review paths read archived
+evidence. They do not execute Rocq. To overlap this work with the
+kernel runs, each path evaluated `pick_pair.verify` on the historical
+prefix and passed its result to `atlas_pair.extend` when all the new
+pairs had been archived.
+
+Both reviews passed for **188 archives, 1,223 distinct project
+objects, 1,031 indexed modules and 8,414 named queries**. The
+source-pinned review rejected 128 deliberate in-memory edits,
+including 18 manifest edits and six transcript edits on these
+three new pairs.
+
+All 145 new named queries in 27 modules closed under the global
+context. The six completed recursive checks agree with their
+prefixes on the assumption summaries. The categories for axioms,
+type-in-type, unsafe (co)fixpoints and assumed positivity are empty.
+The indices-not-mattering lists contain eq_true, eq_dep and eq,
+with Joint.WrappedRunPattern.pat also present on the linked side.
+The compiler logs and proof object hashes match across each pair.
+The standalone example counts below are separate.
+
+The following counts are per side. Prefixes were recompiled on both
+sides. The atlas pair also recompiles TwinProbe and the eight
+one-outside modules. Their overlapping sources, compiler output and
+objects are checked against the two earlier series. Those nine modules
+and their 57 queries are counted only once in the cumulative union.
+
+| Pair | Parent | Prefix | Objects | Libraries | Queries | New modules | New queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| [atlas](ATLAS.md) | signal | outerpack and nine reused files | 464 | 628 | 2,974 | 16 | 81 |
+| [appendpick](APPEND-PICK.md) | linked | pick | 644 | 811 | 4,317 | 6 | 42 |
+| [atlassummit](HARDEST-SPLIT.md) | signal | atlas | 469 | 633 | 2,996 | 5 | 22 |
+
+The first atlassummit replay on the first installation was killed
+during the recursive kernel stage. The memory cgroup recorded one
+out-of-memory kill while the two large linked checks and both
+selector checks overlapped. All 46 extension files had compiled.
+That run contributes no archive. Its incomplete directory and log
+were retained under the RAM-only suffix `.oom1`. The first side
+was rebuilt from the original signal pin in a fresh directory
+after memory pressure dropped. Stagger these checks on 16 GiB
+machines. The other side did not need to restart.
+
+Each side used its own pinned parent with a fresh directory, its
+own toolchain extraction and recursive `rocq check -o`. Both sides
+used the same host and Rocq implementation. To build an individual
+series from its matching pinned parent, for example
+
+```sh
+source /tmp/sid/env
+python3 -B indexed/atlas_pair.py --lean-root "$LEAN_ROOT" --series atlassummit \
+  --build /dev/shm/lean4lean-signal-v1 /dev/shm/summit-fresh
+```
+
+Use a previously unused destination. For appendpick supply
+`lean4lean-linked-v1`. The second installation used
+`/tmp/toolchain-v1/env` with the matching `-reproduction-v1` parent.
+Each compressed pair is in `verification/cloud/evidence`. The
+reviewer pins the archive and both uncompressed manifest hashes,
+checks compiler and kernel transcripts against manifests, and
+requires both completion flags to remain false.
+
+### Independent direct checks
+
+The [78 mixed-prefix examples](append_examples.txt) are separate
+from the indexed counts. Run [the direct checker](append_cases.py)
+with each installation and its pinned linked parent
+
+```sh
+source /tmp/sid/env
+python3 -B indexed/append_cases.py /dev/shm/lean4lean-linked-v1 /dev/shm/cases-fresh
+```
+
+The [generator](append-cases.mjs) emitted identical source on each
+side. The objects and closed assumption transcripts matched. Both
+recursive kernels checked all examples and 174 libraries, including
+nine LeanPort libraries and no Joint imports. The four safety
+categories were empty. The recorded kernel digests differ. These
+are concrete cases. The JavaScript dependency-closure search and
+integer split scans are separate finite experiments.
+
+---
+
+
 ## Two outside coordinates and arbitrary declaration names
 
 From `verification/cloud/lean4lean` the current cumulative reviews are

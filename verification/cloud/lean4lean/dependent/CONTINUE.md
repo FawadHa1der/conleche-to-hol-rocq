@@ -1,5 +1,24 @@
 # Continuing the injectivity work
 
+**Checkpoint following `e84dc21e3`.** Read [ADVANCE](../indexed/ADVANCE.md)
+and [the replay guide](../indexed/REPLAY.md) first. Verify the RAM
+checkout and current GitHub history before working. The older
+persistent checkout and historical audits are preserved.
+
+[The complete marker table](../indexed/ATLAS.md) now gives exact
+fixed and adaptive counts and height for all splits and depths.
+The maximum ratio is 209/81. [Fixed-width ties](../indexed/HARDEST-SPLIT.md)
+recur infinitely often. Next study the number of query rounds.
+[Mixed-prefix forwarding](../indexed/APPEND-PICK.md) now connects raw
+append, public admission, preserved lookups, certification and typed
+execution with explicit premises. Next infer the dependency-closed
+old name set, distinguishing it from an ordering. This leaves
+general hostile-selector admission and the full-port audit open.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
+
 **Checkpoint after `935f31c70`.** Start with [ADVANCE](../indexed/ADVANCE.md)
 and [the new replay guide](../indexed/REPLAY.md). Verify GitHub and
 the RAM checkout at `/dev/shm/observer-next` before using the older
