@@ -22,6 +22,10 @@ to any promise containing all levels of depth D and no levels of
 greater depth. The promise may select arbitrary shallower inputs.
 [Padding](PhaseExact.v) preserves the answers on every branch.
 
+[ManySpectrum.spectrum](ManySpectrum.v) now resolves the remaining
+widths. [The general proof](MANY.md) uses symbolic guarded winner
+edits, with no upper bound on k.
+
 ## What is settled
 
 | Region | Minimum in two rounds | Minimum in three rounds |
@@ -30,13 +34,12 @@ greater depth. The promise may select arbitrary shallower inputs.
 | D = U+1 | C | C |
 | D ≥ U+2 and either h ≥ 2 or k = 1 | C | C |
 | D ≥ 6, h = 1, k = 2 | C+1 = 14 | C = 13 |
-| D ≥ U+2, h = 1, k ≥ 3 | C or C+1 | C |
+| D ≥ U+2, h = 1, k ≥ 3 | C+1 | C |
 
 All established upper bounds attain height H₀. The lower bounds
 on count hold even if the height is increased. No number of
-rounds can succeed below H₀. In the last row the feasibility of
-exactly C probes can still depend on the allowed height. The table
-makes no claim that the answer there is independent of height.
+rounds can succeed below H₀. In the last row exactly C probes
+fail at every height in two rounds.
 
 * [PhaseSerial](PhaseSerial.v) turns lists into a tree. It serializes
   each batch without changing later choices and pads unused capacity.
@@ -49,7 +52,8 @@ makes no claim that the answer there is independent of height.
 * [PhaseFrontier.spectrum](PhaseFrontier.v) gives the two-round
   equivalence off the possible exception at h=1, k≥2, D≥U+2
   and n=C. [SideCost](SideCost.v) settles k=2 within that exception.
-  The [fixed count](AtlasExact.v) completes the comparison.
+  [ManyLoss](ManyLoss.v) and [ManySpectrum](ManySpectrum.v) settle
+  every k≥2. The [fixed count](AtlasExact.v) completes the comparison.
 
 ## Constructing the batches
 
@@ -168,7 +172,7 @@ harmless. [SideCost.lower](SideCost.v) combines the result with
 the two reference branches. This is a proof for all natural
 coordinates. It does not assume the height-eight grid exhaustive.
 
-## Reproducible experiments and next conjecture
+## Earlier experiments and original conjecture
 
 From this directory run
 
@@ -198,7 +202,10 @@ box, the two packing inequalities and the finite crossing cuts.
 | 3 | 9 | 34 | 100,000 | 10,011 | 2 |
 | 4 | 10 | 82 | 1,771,561 | 161,064 | 2 |
 
-**Conjecture.** For every k≥3, h=1, D≥U+2, two rounds need
+The remaining text records the formulation before the symbolic
+solution. [MANY](MANY.md) explains the change to the construction.
+
+**Conjecture, now proved.** For every k≥3, h=1, D≥U+2, two rounds need
 A+3 = (k+1)·2^k+2 queries. The finite boxes alone cannot prove it.
 
 Keep all supports omitting Y that contain another outside coordinate

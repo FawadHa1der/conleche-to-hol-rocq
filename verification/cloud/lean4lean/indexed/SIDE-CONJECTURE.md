@@ -1,5 +1,10 @@
 # A symbolic approach for three or more outside variables
 
+**Historical proposal.** [The general solution](MANY.md) proves the
+predicted bound with a different guard. [ManySpectrum](ManySpectrum.v)
+contains the joint characterization. The following proposal records
+the earlier state of the problem.
+
 This is a proof proposal. [SideCost.hierarchy](SideCost.v) covers
 k=2. The [larger experiments](many-sides.mjs) cover finite boxes at
 k=3 and k=4. None of the symbolic claims below has a general
