@@ -188,10 +188,29 @@ separation. It does not bound wall time or the size of each reduct.
 Run `node indexed/least/check.mjs` from the lean4lean directory.
 Backward proof search on all 197 tree shapes through six internal
 nodes found 137 closed-inhabited types and 97 domains admitting
-an application of the free variable. The guarded and ordinary
-evaluators agreed on the predicted final charge and observation
-category for 1,364 examples. The script also checks thirteen
+an application of the free variable. The guarded and unguarded batch
+evaluators agreed on the predicted fuel and observation category
+for 1,364 examples. A separate leftmost-redex traversal checked
+the final syntax and ordinary contraction count. The script also checks thirteen
 doubling heights and nine widths with repeated use of the variable.
 The identity-and-loop false positive is retained. Exhaustion at
 40 batches in this experiment has no force as a divergence proof.
 The script omits the LeanPort declaration checker. See [REPLAY](../REPLAY.md) for the separate Rocq evidence.
+
+## Next test for composition
+
+The script ends with a counterexample to combining observations by
+their three classes alone. Let I be identity on B and b = B → B.
+With the usual de Bruijn shifts implicit, consider
+
+    C[f] = f I                 (f : b → b)
+    D[x] = λy : b. x           (x : b)
+
+C alone applies its argument. D alone returns a lambda. Neither
+reflects directly, yet the inlined C[D[x]] reduces to x. Replacing
+D by the constant function returning I leaves its class unchanged
+and removes the recovered x. The JavaScript tests concern local
+inlining. Next prove the corresponding public two-declaration
+equation, tracking the pending operand across delta steps. Check
+support, both round limits and exact fuel before transferring the
+Scott classification.

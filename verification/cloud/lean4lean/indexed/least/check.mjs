@@ -88,8 +88,25 @@ function run(t, guarded = false, limit = Infinity) {
     t = args.reduce(app, plug(h, used))
   }
 }
+// Contract just the leftmost redex. Do not collect a batch or
+// consult the guard. Only run this to completion on terminating cases.
+function singleStep(t) {
+  if (t.tag !== 'app') return null
+  if (t.l.tag === 'lam') return plug(t.l.v, [t.r])
+  const fn = singleStep(t.l)
+  return fn === null ? null : app(fn, t.r)
+}
+function checkTrace(t, result) {
+  for (let n = 0; n < result.ordinary; ++n) {
+    t = singleStep(t)
+    assert.notEqual(t, null)
+  }
+  assert.equal(singleStep(t), null)
+  assert.deepEqual(t, result.t)
+}
 function checkOpen(t) {
   const normal = run(t), early = run(t, true)
+  checkTrace(t, normal)
   assert.equal(early.cost, normal.cost)
   assert.equal(picture(early.t), picture(normal.t))
   totals[picture(early.t)]++
@@ -153,10 +170,29 @@ for (let n = 0; n <= 12; n++) {
   const t = app(power, id(leaf))
   assert.deepEqual(type(t, []), b)
   const result = run(t)
+  checkTrace(t, result)
   assert.deepEqual(result.t, id(leaf))
   assert.equal(result.ordinary, 3 * 2 ** n - 2)
   assert.equal(result.batches, 2 ** (n + 1) - 1)
   assert.equal(result.cost, 2 ** (n + 1))
   power = app(twice, power)
 }
+// Next conjecture to avoid. Composing two non-reflecting sites can
+// restore the input. C[f] = f I, D[x] = lambda y. x, with y : b.
+// Only the inlined local expressions are tested here.
+const c = app(0, id(leaf))
+const d = lam(b, 1)
+assert.deepEqual(type(d, [b]), tree(b, b))
+assert.deepEqual(type(c, [tree(b, b)]), b)
+assert.equal(run(plug(c, [delayed]), false, 40), null)
+assert.ok(run(plug(d, [omega])))
+const composed = plug(c, [d])
+assert.deepEqual(type(composed, [b]), b)
+assert.equal(run(composed).t, 0)
+const fixed = lam(b, id(leaf))
+assert.deepEqual(type(fixed, [b]), tree(b, b))
+assert.deepEqual(run(plug(c, [fixed])).t, id(leaf))
+assert.ok(run(plug(composed, [delayed])))
+assert.equal(run(plug(composed, [omega]), false, 40), null)
+
 console.log({...totals, doublingHeights: 13, repeatedVariableWidths: 9})
