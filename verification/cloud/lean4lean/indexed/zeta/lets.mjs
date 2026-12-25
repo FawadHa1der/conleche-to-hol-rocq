@@ -95,3 +95,46 @@ for (let k=0;k<=maxDepth;++k) {
   }
 }
 console.log({samples,seed:'0x4c455453',naiveCapture:true,aliasPairs:maxDepth+1})
+
+// Compare the depth bound with direct substitution. An environment
+// records a cost for each variable. Only metadata *before* a future
+// let counts. Neither types nor lambdas cause a head substitution.
+function grade(e,env=[]) {
+  if (typeof e==='number') return env[e] ?? 0
+  if (e[0]==='meta') {
+    const d=grade(e[1],env)
+    return d===0 ? 0 : d+1
+  }
+  if (e[0]==='let') return 1+grade(e[3],[grade(e[2],env),...env])
+  return 0
+}
+function weight(e) {
+  if (e[0]==='meta') return 1+weight(e[1])
+  if (e[0]==='let') return 1+weight(e[2])+weight(e[3])
+  return 0
+}
+const bare=e=>e[0]==='meta'?bare(e[1]):e
+const ready=(k,e)=>bare(reduce(k,e))[0]!=='let'
+function verify(e) {
+  const d=grade(e), bound=weight(e)
+  assert.ok(d<=bound)
+  assert.ok(ready(d,e))
+  if (d>0) assert.ok(!ready(d-1,e))
+  assert.deepEqual(reduce(d,e),reduce(bound+1,e))
+}
+// Reaching an alias and discarding it have different costs.
+const stack=repeat(alias,12,0)
+assert.equal(grade(lets(B,stack,0)),13)
+assert.equal(grade(lets(B,stack,1)),1)
+assert.equal(grade(lets(B,stack,meta(0))),14)
+assert.equal(grade(lets(B,meta(0),0)),1)
+// A one-step equality is *not* a sound stopping criterion.
+const delayed=meta(alias(0))
+assert.deepEqual(reduce(0,delayed),reduce(1,delayed))
+assert.notDeepEqual(reduce(1,delayed),reduce(2,delayed))
+const trials=20000
+for (let i=0;i<trials;++i) {
+  const v=term(4), b=term(5)
+  verify([b,lets(A,v,b),lets(A,v,meta(lets(B,b,1))),meta(alias(v))][i%4])
+}
+console.log({trials,earlyEqualityIsUnsafe:true})
