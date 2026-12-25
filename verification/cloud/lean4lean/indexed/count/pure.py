@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent))
 from link.build import SHA
 from pair import require
 
-MODULES = "Chain Normal Search Certificate Four Odd Envelope Optimum Verified".split()
+MODULES = "Chain Normal Search Certificate Four Odd Envelope Optimum Trio Quick Verified".split()
 TARGETS = ["Count." + mod for mod in MODULES]
 
 

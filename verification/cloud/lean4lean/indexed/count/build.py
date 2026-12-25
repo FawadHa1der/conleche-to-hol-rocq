@@ -61,6 +61,8 @@ def validate(logs, base, head, data):
     require(len(libs) == len(set(libs)), "duplicates")
     require([x for x in libs if x.startswith("Count.")] == sorted(TARGETS), "targets")
     known = set(base["libraries"]) | set(head["evidence"]["libraries"]) | set(bridge.TARGETS)
+    # StronglySorted brings two further standard libraries into the closure.
+    known.update(("Stdlib.Sorting.Sorted", "Stdlib.Sets.Relations_1"))
     require(set(libs) <= known | set(TARGETS), "imports")
     for name in ("Bridge.Chronology", "Bridge.Double", "Front.HeadDecision", "LeanPort.Checker",
                  "Joint.ComposeCert", "Joint.ComposePublic", "Joint.ComposeEquation"):
