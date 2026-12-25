@@ -1,4 +1,4 @@
-# Continue from the equal definitions and the arity spectrum
+# Continue from the metadata reader and the four shared prices
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
@@ -6,7 +6,65 @@ Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
 
-## Checkpoint following `3f421316e`
+## Checkpoint following `f818dd045`
+
+Start with [the four targets](forty/README.md),
+[the call budget](slots/README.md), [the refined reader](peel/README.md)
+and [the replay commands](REPLAY.md).
+
+* [JointPrice.exact](forty/JointPrice.v) proves the shared optimum
+  of 40 written body references after stripping for four singleton
+  queries. The lower bound allows arbitrary public tables and
+  nonempty residuals. A tagged graph of 19 rows and maximum width
+  five attains it with typed identity probes at every arrow tree.
+  These bounds concern forwarding counts, including blocked runs.
+* [Frontier](slots/Frontier.v) proves the sharp 30-call threshold
+  for policy disagreement on an exposed supported local payload
+  with one external name. Counting rows and query occurrences too,
+  41 is exact with unrestricted query length. Reaching the eager
+  round count with one name costs at least 37 references and this
+  is attainable. [Envelope](slots/Envelope.v) proves the exact
+  maximum with any budget and any query length.
+* [Jump.admitted](peel/Jump.v) covers all payloads after public
+  admission. The last beta step must still pay for metadata.
+  [Tests](peel/Tests.v) refutes a summary using only count, residual,
+  maximum and total depth. [Refine](peel/Refine.v) distinguishes
+  the earlier Twins and preserves all conclusive answers.
+  [Diagonal](peel/Diagonal.v) transfers the Scott obstruction to
+  reflecting sites. [Stable](peel/Stable.v) preserves outcomes under
+  later admitted batches for checked conclusive sites. Replacing
+  an argument with Ω is still a raw experiment in the semantics.
+* [Cert](peel/Cert.v) identifies exactly where the old declarative
+  reader fails on tagged graphs. The translated reader recovers
+  the identity typing and semantic traces through stripping.
+  [Prices](peel/Prices.v) and [Family](peel/Family.v) give sharp
+  row and arity trade-offs. They are separate from the total call
+  budget and from the [marker-family collapse theorem](MANY.md).
+
+### Next proof after the 40-call theorem
+
+Track the joint availability of two distinct scores when the
+budget counts all body references. [Hole.possible](forty/Hole.v)
+is a necessary test. It accepts a mixed step as soon as the
+numerical upper bound permits one. Try six references and a target
+of 14. The peak is 16, but the independent search finds no 14.
+For a last gate with three operands, the only mixed candidate at
+the bound needs 5, 5 and 3 with three references left. Prove or
+refute joint availability of 5 and 3 at that budget. Include the
+uniform and other arities in the proof. Then determine the minimum
+row count and width under the exact 40-reference constraint.
+Neither minimum follows from the current witness.
+
+For the port, extend the reader to let-bound forwarding bodies.
+First test a closed admitted let whose bound value is unused, and
+one whose body duplicates the bound variable. Derive the exact
+beta and zeta charges before extending the planner. Require an
+actual LeanPort method equality including native interruption and
+public preflight. Keep the original declarative equations separate
+from the ones read after translation. S(1), hostile admission,
+general dependent cancellation and the full port are still open.
+
+## Historical checkpoint following `3f421316e`
 
 Start with [the two definitions](live/README.md), [Twins.v](live/Twins.v)
 and [the replay instructions](REPLAY.md). Both definitions are admitted

@@ -1,5 +1,21 @@
 # Continuing the injectivity work
 
+**Checkpoint following `f818dd045`.** Start at
+[ADVANCE](../indexed/ADVANCE.md), [the metadata extension](../indexed/peel/README.md),
+[the exact maxima](../indexed/slots/README.md),
+[the four-target proof](../indexed/forty/README.md) and
+[REPLAY](../indexed/REPLAY.md). The metadata reader now distinguishes
+the two definitions and gives the exact evaluator equation after
+public admission. The Scott argument concerns raw replacements.
+Only the specified identity probes receive the translated typing
+certificates. A shared 40 body references suffice and are necessary
+for the four round-boundary expansion counts. That result does not
+imply any selector admission. Keep the marker-family theorem scoped,
+S(1) conditional and the 195-target audit open. Both
+`full_port_complete=false` and `proof_acceptance=false` remain in force.
+
+---
+
 **Checkpoint following `3f421316e`.** See [ADVANCE](../indexed/ADVANCE.md),
 [the counterexample](../indexed/live/Twins.v), the
 [arity spectrum](../indexed/live/README.md) and [REPLAY](../indexed/REPLAY.md).
