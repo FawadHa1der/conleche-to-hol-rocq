@@ -5,6 +5,114 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Query rounds, the width-four hierarchy and inferred old declarations
+
+Review the current archive with [phase_pair.py](phase_pair.py)
+from `verification/cloud/lean4lean`.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/phase_pair.py
+python3 -B indexed/phase_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+The reviewer checks archive and manifest hashes, source bytes, the
+query inventory and order, command records and raw transcripts.
+It checks common objects and compiler output against the appropriate
+earlier pair. Each pair requires different parent and kernel hashes,
+with agreement on proof objects, queries and assumption summaries.
+The reviewer does not execute Rocq. For this run the historical prefix
+was reviewed while the builds ran. The two paths used
+`atlas_pair.verify` followed by `phase_pair.extend`, exactly the
+composition used by `phase_pair.verify`.
+
+Both reviews passed for **200 archives, 1,280 distinct project
+objects, 1,088 indexed modules and 8,702 named queries**.
+The source-pinned review rejected 176 deliberate in-memory
+changes, including 36 manifest and 12 transcript changes in
+the six new series.
+
+All 288 new named queries in 57 modules closed under the global
+context on both installations. All twelve recursive replays passed.
+The kernel summaries agree with their respective parents. The
+categories for axioms, type-in-type, unsafe (co)fixpoints and
+assumed positivity are empty. The indices-not-mattering lists
+include eq_true, eq_dep and eq, plus Joint.WrappedRunPattern.pat
+for the linked parent. Both completion flags remain false.
+
+### Fresh builds
+
+For each side use its pinned parent and a new output directory.
+For example, in a shell with the first toolchain available
+
+```sh
+source /tmp/sid/env
+export TMPDIR=/dev/shm
+python3 -B indexed/phase_pair.py --lean-root "$LEAN_ROOT" --series sides \
+  --build /dev/shm/lean4lean-signal-v1 /dev/shm/sides-fresh
+```
+
+For the other installation source `/tmp/toolchain-v1/env` and
+supply the corresponding `-reproduction-v1` parent. For priorfast
+use the linked parent. Each series recompiles its ordered prefix
+over the pinned parent. Recursive `rocq check -o` then covers all
+targets in that tree. Counts below are per side, with the last
+two columns relative to the prefix.
+
+| Series | Parent | Recompiled prefix | Objects | Libraries | Queries | New modules | New queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| phases | signal | one | 452 | 616 | 2,909 | 9 | 46 |
+| phasewide | signal | atlas and phases additions | 480 | 644 | 3,052 | 7 | 32 |
+| priorfast | linked | appendpick | 660 | 827 | 4,396 | 16 | 79 |
+| phaseedge | signal | phasewide | 489 | 653 | 3,106 | 9 | 54 |
+| phasecut | signal | phaseedge | 495 | 659 | 3,128 | 6 | 22 |
+| sides | signal | phaseedge | 499 | 663 | 3,161 | 10 | 55 |
+
+The [round analysis](PHASES.md) uses the signal parent. The
+[automatic prior reader](SLICE.md) uses the linked parent.
+phasecut and sides both extend phaseedge. The narrow phases
+series is also rebuilt inside phasewide. Repeated sources and
+their assumption queries count once in the union.
+
+The host had five visible CPUs, a four-CPU cgroup quota, about
+17 GiB visible memory, a 16 GiB memory cgroup and no swap.
+The persistent overlay reported under 0.5 MiB free. The builds
+used the existing host RAM checkout, temporary storage and caches.
+One phaseedge kernel was paused for about 216 seconds to keep four large checks
+from peaking together. The memory cgroup recorded one historical
+OOM kill before this work and no increase during these checks.
+Two temporary development trees gave inconsistent dependencies
+for PhaseSerial. Recompiling dependents against the same tree
+resolved that mismatch. Exploratory arithmetic proofs that split
+nested subtractions were interrupted and replaced with the two
+shorter displacement lemmas in [SideShrink](SideShrink.v).
+The paired builds use only the final source files.
+
+### Separate direct replay
+
+[The direct tests](slice_examples.txt) import only standard
+libraries and LeanPort. They are separate from the indexed counts.
+
+```sh
+source /tmp/sid/env
+python3 -B indexed/slice_cases.py /dev/shm/lean4lean-linked-v1 /dev/shm/slice-fresh
+```
+
+Both sides passed all 322 examples over 23 arrow-tree domains,
+including exact old and extended tables in two orders. Each
+recursive kernel checked 174 libraries, including nine LeanPort
+libraries and no Joint modules. Source, objects and assumption
+logs matched. The kernel transcript digests differed. The
+[checker](slice_cases.py) pins the generated source and requires
+a check for each example. Four assumption categories are empty.
+
+The independent JavaScript experiments are described separately
+in [PHASES](PHASES.md) and [SLICE](SLICE.md). The original
+`node arrows/experiment.mjs` controls also passed over 626 trees
+times six terms, 36 products and reduction controls.
+
+---
+
 ## Complete marker costs, hardest splits and mixed-prefix admission
 
 From `verification/cloud/lean4lean`, use the cumulative reviewer

@@ -1,4 +1,89 @@
-# Continue from mixed-prefix admission and the complete marker table
+# Continue from the strict round hierarchy and automatic prior selection
+
+Use only `research/dependent-observers`. Verify resources, remote
+history and the active checkout before editing. Preserve the original
+research checkpoint, newer work and historical audit evidence.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+The [195-target audit](../../CONTINUE.md) remains open. Leave Pages
+and scheduling alone.
+
+## Checkpoint following `54e491da3`
+
+Read [the round analysis](PHASES.md), [inferred dependencies](SLICE.md)
+and [the replay guide](REPLAY.md). The open questions below the
+divider are historical.
+
+* [PhaseSpectrum.compression](PhaseSpectrum.v) proves that three
+  rounds always achieve the adaptive count and height for marker
+  total collapse. Two rounds cost at most one additional query.
+  [PhaseFrontier.spectrum](PhaseFrontier.v) reduces the unresolved
+  budget to one marker, at least two outside coordinates and D≥U+2.
+* [SideCost.hierarchy](SideCost.v) resolves two outside coordinates.
+  For h=1,k=2,D≥6 the fixed, two-round and three-round minima are
+  29, 14 and 13 at height D+2. The lower bound holds at arbitrary
+  height. At D=5 [PhaseBoundary](PhaseBoundary.v) achieves 13 in
+  two rounds. Only h=1,k≥3,D≥U+2 remains for two rounds.
+* [SliceFast](SliceFast.v) accepts precisely public successes in
+  the existential mixed-prefix forwarding grammar. It infers the
+  common arrow domain and a least chronological prior dictionary
+  without enumerating permutations. [SlicePath](SlicePath.v)
+  identifies required names with first-hit reachability.
+  [SliceEnd](SliceEnd.v) gives conditional typed execution and
+  preservation of local computations on earlier recognized slices.
+
+### Next selector proof
+
+Run `node hard-sides.mjs` and `node many-sides.mjs`. For one marker
+and k≥3 the experiments suggest the two-round optimum is
+(k+1)·2^k+2 at D≥U+2. They give finite evidence for 34 with k=3
+and 82 with k=4. Use the last section of [PHASES](PHASES.md)
+for the candidate levels, five extra distinctions and precise
+missing obligations. Start with the general symbolic proof for
+strict extensions containing Y. Then prove the disjointness of
+the high winners with the five special pairs. A separate branch
+argument must bound evictions across the two orientations, since
+disjointness within each orientation does not imply that bound.
+The structural lemmas in [SidePack](SidePack.v) and
+[SideWeight](SideWeight.v) avoid any assumption of distinct
+queries, different reference replies or a fixed first-list length.
+
+### Next LeanPort correspondence
+
+Extend the grammar to allow first-visible monomorphic assumptions
+at the selected function type. [AutoPriorTests.opaque_header](AutoPriorTests.v)
+proves the gap for the current grammar. First characterize a single
+assumption in the expansion of a forwarding word. Check the expected
+neutral application and unexpanded argument directly, including the
+remaining suffix, before extending [PickRun](PickRun.v) or the
+[typed theorem](PickTyped.v). The concrete assumption control in
+[append-cases.mjs](append-cases.mjs) is a useful starting example.
+Separate prior lookup preservation from changes to bare constant
+arguments, as [AutoPriorEval.changed](AutoPriorEval.v) requires.
+Keep certification of unrelated rows and the local call check
+explicit. [Universal typing](../arrows/Universal.v) remains conditional
+on the selector hypothesis. Public admission of the hostile family
+and the full con-leche and con-agua correspondences remain open.
+
+### Reproduction and workspace
+
+All twelve recursive replays passed. The 288 new named queries in
+57 modules closed on both installations. Both reviews passed for
+200 archives, with 176 negative controls on the source-pinned path.
+Two direct LeanPort checks independently covered 322 concrete
+examples on the 23 ordered arrow shapes through five leaves.
+The new archives and cumulative reviewer are pinned in `125721b26`.
+
+The host RAM clone at `/dev/shm/observer-next` started clean at
+`54e491da3ac7534eb927a7051a8f848f6c604a2d`, matching GitHub.
+The persistent clone stayed at `d49fb04a9`. The overlay had less
+than 0.5 MiB free. Recheck actual capacity before using it.
+Prefer the existing RAM checkout and two pinned toolchain caches
+if they survive. The [replay guide](REPLAY.md) explains the memory
+limits and staggered checks.
+
+---
+
+## Historical mixed-prefix and marker checkpoint
 
 Use only `research/dependent-observers`. Check GitHub and preserve newer
 work, the original research checkpoint and all historical audit evidence.

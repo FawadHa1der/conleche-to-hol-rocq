@@ -1,5 +1,23 @@
 # Continuing the injectivity work
 
+**Checkpoint following `54e491da3`.** Start with [ADVANCE](../indexed/ADVANCE.md)
+and [REPLAY](../indexed/REPLAY.md). Check current GitHub history, the
+host RAM checkout and actual disk space before working. Preserve
+the older checkout and all historical audits.
+
+[The round hierarchy](../indexed/PHASES.md) proves that three
+rounds always attain the adaptive optimum in the marker family.
+At h=1, k=2 and D≥6 the counts are 29 fixed, 14 in two rounds
+and 13 in three. Next work on [the symbolic conjecture](../indexed/SIDE-CONJECTURE.md)
+for k≥3. [Inferred prior selection](../indexed/SLICE.md) recovers
+the least set of old names and the domain for mixed-prefix
+forwarding. Next handle neutral calls to prior assumptions.
+The typed conclusion still has premises. Both reviews passed
+over 200 archives. The full port and the 195-target audit remain
+open. Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `e84dc21e3`.** Read [ADVANCE](../indexed/ADVANCE.md)
 and [the replay guide](../indexed/REPLAY.md) first. Verify the RAM
 checkout and current GitHub history before working. The older
