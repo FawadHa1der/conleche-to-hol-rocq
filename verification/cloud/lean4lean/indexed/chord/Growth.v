@@ -75,7 +75,7 @@ Proof.
 Qed.
 
 Print Assumptions numeral.
-Print Assumptions repeat.
+Print Assumptions repeat_action.
 Print Assumptions lift.
 Print Assumptions tower.
 Print Assumptions transform.
