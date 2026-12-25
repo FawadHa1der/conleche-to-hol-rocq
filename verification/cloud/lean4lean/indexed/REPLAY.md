@@ -5,6 +5,116 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Complete marker counts, neutral calls and named discovery
+
+From `verification/cloud/lean4lean` use [many_pair.py](many_pair.py).
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/many_pair.py
+python3 -B indexed/many_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+Review authenticates the archive and manifest digests and rechecks
+sources, exact query order, command records, transcripts, object
+inventories and kernel summaries. It compares shared objects and
+compiler transcripts against the previous series on each side.
+The five pairs below have distinct parent and kernel hashes with
+matching proof objects and closed queries. Review does not execute
+Rocq. The first attempt stopped at the duplicate-series guard.
+The short names neutral and mixed were already in the historical
+inventory. The new records now use neutralbatch and namedmixed.
+The archive bytes were unchanged and both review commands were
+restarted from the beginning. Historical records remain intact.
+
+Both reviews passed over **210 archives, 1,320 distinct project
+objects, 1,128 indexed modules and 8,982 named queries**.
+The source-pinned run rejected 216 intentional changes to the
+indexed records, including 30 new manifest and 10 new transcript
+edits. It also rejected three independent transcript changes in
+the separate cycle archive.
+
+All ten new indexed recursive checks passed. All 280 new queries
+in 40 indexed modules closed on each installation. For these pairs
+and the two direct suites below, the kernel summaries reported no
+axioms, type-in-type, unsafe (co)fixpoints or assumed positivity.
+The indices-not-mattering lists include eq_true, eq_dep and eq.
+The linked indexed series also list Joint.WrappedRunPattern.pat.
+The direct suites do not. Both completion flags remain false.
+
+| Series | Parent | Recompiled prefix | Objects | Libraries | Queries | New modules | New queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| many | signal | sides and phasecut | 516 | 680 | 3,275 | 11 | 92 |
+| neutralbatch | linked | priorfast | 670 | 837 | 4,458 | 10 | 62 |
+| neutralplus | linked | neutralbatch | 677 | 844 | 4,508 | 7 | 50 |
+| neutralcurve | linked | neutralplus | 680 | 847 | 4,528 | 3 | 20 |
+| namedmixed | linked | neutralplus | 686 | 853 | 4,564 | 9 | 56 |
+
+The counts for each row apply to each installation separately.
+The many series uses both extensions of phaseedge. The two final
+linked series share neutralplus. Duplicate prefixes count once
+in the cumulative union.
+
+### Fresh replay
+
+Supply a matching pinned policy tree and an unused output directory.
+For example, with the first toolchain
+
+```sh
+source /tmp/sid/env
+export TMPDIR=/dev/shm
+python3 -B indexed/many_pair.py --lean-root "$LEAN_ROOT" --series namedmixed \
+  --build /dev/shm/lean4lean-linked-v1 /dev/shm/namedmixed-fresh
+```
+
+For the second side start with `/tmp/toolchain-v1/env`, parent
+`/dev/shm/lean4lean-linked-reproduction-v1` and a different fresh
+directory. Use the corresponding signal trees for many. Each
+build recompiles the listed extension over the pinned object
+tree, runs the assumption queries and recursively checks all
+targets with `rocq check -o`.
+
+### Separate checks against LeanPort
+
+```sh
+python3 -B indexed/neutral_cases.py /dev/shm/lean4lean-linked-v1 /dev/shm/neutral-fresh
+python3 -B indexed/head/audit.py
+python3 -B indexed/head/audit.py --build /dev/shm/lean4lean-linked-v1 /dev/shm/front-fresh
+```
+
+* [Direct generated controls](neutral_examples.txt) closed 437
+  examples per installation over all 23 ordered arrow shapes through
+  five leaves. Each recursive replay checked 174 libraries, nine
+  from LeanPort. The text file contains digests and summaries.
+* [Cyclic head expansion](head/README.md) closed 74 queries in nine
+  independent source modules on each side. Each recursive replay
+  checked 179 libraries, six from LeanPort. The [paired archive](head/pair.json.xz)
+  contains the logs. The cumulative driver also verifies the six
+  imported object hashes against both linked parents.
+* Neither direct suite imports Joint. These results are outside
+  the indexed counts. Finite JavaScript experiments are listed in
+  [MANY](MANY.md), [NEUTRAL](NEUTRAL.md), [MIXED-PRIOR](MIXED-PRIOR.md)
+  and [the cycle analysis](head/README.md).
+
+The host exposed 17.6 GiB RAM and five CPUs. Its cgroup
+allowed 16 GiB and four CPUs with no swap. The persistent overlay
+had under 0.5 MiB free. Builds reused host RAM storage and caches.
+To limit memory peaks, the second many, neutralbatch and neutralplus
+kernels paused for about 306, 62 and 18 seconds respectively.
+The two neutralcurve compiler drivers briefly paused between jobs.
+The memory cgroup recorded one historical OOM kill at the start
+of this work and no increase through the last replay.
+
+In development, arithmetic search on nested maxima was replaced
+by explicit domination lemmas in [ManySep](ManySep.v). The public
+image proof uses explicit reduction facts after slow search.
+A long counterexample proof became short after directing the
+contradiction to the intended equality. [HeadCases](head/HeadCases.v)
+records the corrected loose-variable expectation. The paired
+replays use only the final sources.
+
+---
+
 ## Query rounds, the width-four hierarchy and inferred old declarations
 
 Review the current archive with [phase_pair.py](phase_pair.py)

@@ -93,9 +93,10 @@ cannot repair a bad first hit.
   exact recheck and conversion prices, and execution equations.
 
 The automatic prior selection in [SLICE](SLICE.md) handles the
-definition-only grammar. This mixed reader still takes the prior
-names and A as inputs. Native hooks on bare constant arguments
-fall outside the local program theorem.
+definition-only grammar. NeutralRaw takes the prior names and A
+as inputs. [MixedFast](MIXED-PRIOR.md) infers both from the same
+raw requests and the named query. Native hooks on bare constant
+arguments fall outside the local program theorem.
 
 ## Calculating the untouched word
 

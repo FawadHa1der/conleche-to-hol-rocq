@@ -1,4 +1,4 @@
-# Continue from the strict round hierarchy and automatic prior selection
+# Continue from the complete round spectrum and named head expansion
 
 Use only `research/dependent-observers`. Verify resources, remote
 history and the active checkout before editing. Preserve the original
@@ -6,6 +6,85 @@ research checkpoint, newer work and historical audit evidence.
 Keep `full_port_complete=false` and `proof_acceptance=false`.
 The [195-target audit](../../CONTINUE.md) remains open. Leave Pages
 and scheduling alone.
+
+## Checkpoint following `48cdff6a2`
+
+The two research questions at the previous checkpoint have answers.
+Read [the full marker spectrum](MANY.md), [neutral execution](NEUTRAL.md),
+[the named reader](MIXED-PRIOR.md), [cyclic head expansion](head/README.md)
+and [the replay guide](REPLAY.md). Earlier open problems below are
+historical.
+
+* For marker total collapse, two rounds cost one extra query exactly
+  for h=1, k≥2, D≥h+k+3. Three rounds always match full adaptation.
+  The symbolic proof covers the whole former k≥3 conjecture and
+  the earlier k=2 boundary. For k=3 at D≥7 the fixed, two-round
+  and adaptive counts are 83, 34 and 33. For k=4 at D≥8 they are
+  209, 82 and 81. No finite grid reduction is needed.
+* [MixedProbe.exact](MixedProbe.v) gives the public raw
+  halting-reflection test using only the old table, incoming requests,
+  target names and admission fuel. Its domain requires some
+  common bottom-painted finite arrow tree and a mixed forwarding
+  grammar witness. [MixedFast](MixedFast.v) finds the least old
+  names, including references needed only by the query. It reads
+  first-visible assumptions without executing a projected table.
+* At nonempty residual length L and budget B≥L+1 the sharp expansion
+  maximum is P(B−1−L). The first possible normal/eager disagreement
+  has size 42+L. See [NeutralFrontier](NeutralFrontier.v) for
+  the size convention and public witness. [NeutralBoundSharp](NeutralBoundSharp.v)
+  includes the checked call at size 43.
+* [HeadDecision.exact](head/HeadDecision.v) independently handles
+  cycles and ignored suffixes on arbitrary tables. It decides
+  infinite forwarding, even when a loop continually enlarges the
+  pending word. A finite endpoint may still require the full checker.
+  The direct proofs import no Joint modules.
+
+### Verification
+
+[The replay guide](REPLAY.md) covers the 10 new indexed kernel
+replays and four separate direct replays. Both cumulative reviews
+passed over 210 archives, 1,320 distinct project objects, 1,128
+indexed modules and 8,982 named queries. The source-pinned review
+rejected 216 indexed changes and three further direct transcript
+changes. The 74 direct cycle queries and 437 direct generated tests
+are outside the indexed counts.
+
+### Next proof
+
+Connect these last two paths. Under [NeutralRead.accept](NeutralRead.v)
+and an in-range word, prove that [decide](head/HeadDecide.v) on its
+spelled names returns a finite expansion list whose length equals d
+and whose endpoint equals the spelled residual from [plan](NeutralCost.v).
+Induct on [NeutralCost.path](NeutralCost.v) and use HeadScan.encode
+on each forwarding hit. Prove the empty and nonempty endpoint cases
+separately. Import the frozen direct sources under Front in a new,
+separate replay instead of changing the old drivers.
+
+Then use the direct continuation theorem to drop the grammar
+requirement on the hidden suffix for **raw observations**. A first
+goal is to allow an arbitrary supported payload under a reached
+assumption while preserving the public answer. Test the native hook,
+loose variables and support preflight in [HeadCases](head/HeadCases.v).
+Use [MixedCases.outside](MixedCases.v) as the typed control. Its
+publicly admitted eta expansion passes the call check while no
+dictionary in the current grammar can include it. Admission still
+requires actual chronological checks on all declarations. Keep
+certification and the local call check explicit.
+
+Universal typing remains conditional on the selector equality.
+No admission of a hostile environment or full correspondence to
+con-leche and con-agua follows here. Preserve both false flags.
+The historical 180-target audit is still the last successful one.
+
+### Workspace
+
+Prefer the clean host RAM checkout at `/dev/shm/observer-next` if
+it survives and still matches the remote. The persistent checkout
+was left at its own revision. Verify current disk space, RAM, cgroup
+limits, toolchains and Git history before writing. Stagger kernels
+and avoid rerunning historical one-time preparation scripts.
+
+---
 
 ## Checkpoint following `54e491da3`
 

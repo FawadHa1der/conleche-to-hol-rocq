@@ -1,5 +1,22 @@
 # Continuing the injectivity work
 
+**Checkpoint following `48cdff6a2`.** Start at [ADVANCE](../indexed/ADVANCE.md)
+and [REPLAY](../indexed/REPLAY.md). Check the active host checkout,
+resources and remote before making changes. Preserve historical
+evidence. [The exact spectrum](../indexed/MANY.md) resolves the
+remaining two-round question at every marker width and depth.
+[The mixed reader](../indexed/MIXED-PRIOR.md) finds the least old
+dictionary for raw requests and a named query. Its conditional
+halting test handles arbitrary per-binder arrow annotations.
+[Direct head expansion](../indexed/head/README.md) decides infinite
+forwarding even for cyclic tables. Prove agreement of that result
+with the indexed cost and whole residual on the common grammar,
+then relax the hidden suffix for raw evaluation. Typed certification,
+selector hypotheses, the 195-target audit and full correspondences
+remain open. Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `54e491da3`.** Start with [ADVANCE](../indexed/ADVANCE.md)
 and [REPLAY](../indexed/REPLAY.md). Check current GitHub history, the
 host RAM checkout and actual disk space before working. Preserve
