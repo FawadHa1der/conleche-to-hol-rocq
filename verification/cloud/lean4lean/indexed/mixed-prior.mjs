@@ -11,7 +11,7 @@ const hit = (env, x) => env.find(row => row.name === x)
 
 // Original mixed syntax, with a separate check for each ordered dictionary.
 // An assumption is a terminal. An empty forwarding body is an identity.
-function accepts(env, batch, prior, a) {
+function accepts(env, batch, prior, a, targets = []) {
   const seen = []
   function add(r) {
     if (!r || !r.plain || r.input !== a || r.output !== a || seen.includes(r.name)) return false
@@ -21,7 +21,7 @@ function accepts(env, batch, prior, a) {
   }
   for (const x of prior) if (!add(hit(env, x))) return false
   for (const r of batch) if (r.name === 'Nat' || hit(env, r.name) || !add(r)) return false
-  return true
+  return targets.every(x => seen.includes(x))
 }
 function* orders(xs, prefix = []) {
   yield prefix
@@ -33,9 +33,9 @@ function* orders(xs, prefix = []) {
 function project(r) {
   return r.body === null && r.plain && r.input === r.output ? {...r, body: []} : r
 }
-function discover(env, batch, passes) {
+function discover(env, batch, passes, targets = []) {
   const old = env.map(project), rs = batch.map(project)
-  const a = rs.at(-1)?.input ?? 0
+  const a = rs.at(-1)?.input ?? (targets.length ? hit(old, targets[0])?.input : 0)
   const keys = old.map(r => r.name).filter((x, i, xs) => xs.lastIndexOf(x) === i)
   const grown = []
   for (let n = passes ?? keys.length; n; --n) for (const x of keys) {
@@ -45,6 +45,7 @@ function discover(env, batch, passes) {
         r.body.every(child => grown.includes(child))) grown.push(x)
   }
   const need = new Set(rs.flatMap(r => Array.isArray(r.body) ? r.body : []))
+  for (const x of targets) need.add(x)
   for (const r of rs) need.delete(r.name)
   const prior = []
   for (let i = grown.length - 1; i >= 0; --i) {
@@ -54,7 +55,7 @@ function discover(env, batch, passes) {
     for (const y of hit(old, x).body) need.add(y)
   }
   // The projected sweep does not authorize a request. Check the originals.
-  if (!accepts(env, batch, prior, a)) return null
+  if (!accepts(env, batch, prior, a, targets)) return null
   return {a, prior, extra: grown.length - prior.length}
 }
 
@@ -153,4 +154,68 @@ for (const p of variants('p')) for (const q of variants('q')) for (const r of va
   compare([p, q, r, wrong('p')], batches)
 }
 for (const count of Object.values(stats)) assert.ok(count > 0)
-console.log(JSON.stringify({stats, stopped, executedProjection}))
+// Check named queries as well as incoming roots. Compile summaries in a
+// selected order. Compare each result with direct head expansion on the
+// unmodified table, including the untouched part of every enclosing word.
+function summarize(rows, targets) {
+  const table = new Map()
+  function scan(word) {
+    let d = 0
+    for (const [i, x] of word.entries()) {
+      const sub = table.get(x)
+      d += sub.d
+      if (sub.r.length) return {d, r: [...sub.r, ...word.slice(i+1)]}
+    }
+    return {d, r: []}
+  }
+  for (const row of rows) {
+    if (row.body === null) table.set(row.name, {d: 0, r: [row.name]})
+    else {
+      const {d, r} = scan(row.body)
+      table.set(row.name, {d: d+1, r})
+    }
+  }
+  return scan(targets)
+}
+const named = {cases: 0, orders: 0, accepted: 0, stopped: 0, full: 0,
+  extraRoots: 0, emptyBatchDomainOne: 0, hiddenSuffix: 0, erroneousShortcut: 0}
+function queries(env, batches, words) {
+  const candidates = [...orders([...new Set(env.map(r => r.name))])]
+  for (const rs of batches) {
+    const bare = discover(env, rs)
+    for (const word of words) {
+      named.cases++
+      const choices = []
+      for (const prior of candidates) for (const a of [0, 1]) {
+        named.orders++
+        if (accepts(env, rs, prior, a, word)) choices.push({a, prior})
+      }
+      const got = discover(env, rs, undefined, word)
+      assert.equal(got !== null, choices.length > 0)
+      if (!got) continue
+      named.accepted++
+      assert.ok(bare)
+      assert.ok(choices.some(c => c.a === got.a && c.prior.join() === got.prior.join()))
+      assert.ok(choices.every(c => c.a === got.a && got.prior.every(x => c.prior.includes(x))))
+      const rows = [...got.prior.map(x => hit(env, x)), ...rs]
+      const {d, r} = head([...rs, ...env], word)
+      assert.deepEqual(summarize(rows, word), {d, r})
+      if (got.prior.length > bare.prior.length) named.extraRoots++
+      if (!rs.length && got.a === 1) named.emptyBatchDomainOne++
+      if (r.length) {
+        named.stopped++
+        if (r.length > 1) named.hiddenSuffix++
+        if (summarize(rows.map(project), word).r.length === 0) named.erroneousShortcut++
+      } else named.full++
+    }
+  }
+}
+const words = [['p'], ['p','p'], ['p','r'], ['f'], ['f','p'], ['q','f','r'],
+  ['f','q','f'], ['g','p'], ['g','g'], ['f','missing']]
+const incoming = [[], [ax('f')], [ax('f',1)], [def('f',['q','p'])],
+  [def('f',['p'],1)], [ax('f'),def('g',['f','p'])], [def('f'),ax('g',1)]]
+for (const p of variants('p')) for (const q of variants('q')) for (const r of variants('r'))
+  queries([p,q,r], incoming, words)
+assert.equal(named.erroneousShortcut, named.stopped)
+for (const count of Object.values(named)) assert.ok(count > 0)
+console.log(JSON.stringify({stats, stopped, executedProjection, named}))
