@@ -5,6 +5,82 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Metadata, total references and four simultaneous queries
+
+The new sources through `dd3fbf8d3` add three series, 42 modules
+and 298 named proofs. Both builds of each series queried every
+named proof with Print Assumptions in declaration order. Every
+answer was closed under the global context. Each fresh replay
+used `rocq check -o -bytecode-compiler yes` recursively on all new
+modules with no exclusions. Bytecode compilation is needed for the
+earlier Count.Shared certificate. Matching object hashes, different
+raw kernel transcripts and identical normalized evidence were checked
+between each pair. Both toolchains use the same Rocq kernel version.
+
+| Sources | Modules | Queries | Libraries per replay | Extra mutation tests |
+|---|---:|---:|---:|---:|
+| [Peel](peel/README.md) | 28 | 207 | 730 | 18 |
+| [Slots](slots/README.md) | 8 | 57 | 666 | 19 |
+| [Forty](forty/README.md) | 6 | 34 | 670 | 20 |
+
+All six summaries reported no axioms, type-in-type dependencies,
+unsafe (co)fixpoints or assumed positivity. The separate field for
+inductives relying on indices not mattering lists eq_true, eq_dep,
+Joint.WrappedRunPattern.pat and eq. Library totals include imports
+and overlap. The earlier 210 indexed archives, their 1,320 objects,
+1,128 indexed modules and 8,982 queries are unchanged. Front, Bridge,
+Count, Live and Depth remain separately counted. No full-port flag
+has changed.
+
+The [Peel](peel_pair.py), [Slots](slots_pair.py) and
+[Forty](forty_pair.py) reviewers pin
+[the first pair](../../evidence/lean4lean-peel-pair-v1.json.xz),
+[the second pair](../../evidence/lean4lean-slots-pair-v1.json.xz)
+and [the third pair](../../evidence/lean4lean-forty-pair-v1.json.xz).
+The last review includes both earlier pairs and all their ancestors.
+Offline and LeanPort-pinned transcript reviews passed. The latter
+checked the fresh outputs on both sides and rejected 57 additional
+in-memory mutations across the three series. Reviews read records
+and hashes without invoking Rocq. From `verification/cloud/lean4lean`
+run the following commands for the cumulative review.
+
+```sh
+python3 -B indexed/forty_pair.py
+python3 -B indexed/forty_pair.py --lean-root /workspace/leanport --controls
+```
+
+To replay the new kernels start with the parent directories described
+below, including both Count parents. The scripts validate the incoming
+source and object inventories and require unused output directories.
+
+```sh
+source /tmp/sid/env
+export TMPDIR=/dev/shm
+T=/dev/shm/lean4lean-mixed-v1
+H=/dev/shm/front-left-v1
+B=/dev/shm/bridge-left-v1
+C=/dev/shm/repeat-calls-left-v1
+S=/dev/shm/vm-shared-left-v1
+L=/dev/shm/live-left-v1
+D=/dev/shm/depth-left-v1
+P=/dev/shm/fresh-peel
+X=/dev/shm/fresh-slots
+F=/dev/shm/fresh-forty
+python3 -B indexed/peel/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P"
+python3 -B indexed/slots/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X"
+python3 -B indexed/forty/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F"
+python3 -B indexed/peel_pair.py --fresh "$P"
+python3 -B indexed/slots_pair.py --fresh "$X"
+python3 -B indexed/forty_pair.py --fresh "$F"
+```
+
+For the second side use `/tmp/toolchain-v1/env`,
+`/dev/shm/lean4lean-mixed-reproduction-v1`, the six right-side
+parents and new output paths. The cached fresh pairs are in
+`/dev/shm/peel-{left,right}-v1`, `/dev/shm/slots-{left,right}-v1`
+and `/dev/shm/forty-{left,right}-v1`. The JavaScript experiments
+can be rerun with Node and are separate from the proof records.
+
 ## Live endpoints, arities and metadata depth
 
 The proof sources through `eea871641` and `4d7c68615` add 21 modules
