@@ -1,4 +1,4 @@
-# Continue from the complete round spectrum and named head expansion
+# Continue from the exact binary spectrum and named correspondence
 
 Use only `research/dependent-observers`. Verify resources, remote
 history and the active checkout before editing. Preserve the original
@@ -6,6 +6,101 @@ research checkpoint, newer work and historical audit evidence.
 Keep `full_port_complete=false` and `proof_acceptance=false`.
 The [195-target audit](../../CONTINUE.md) remains open. Leave Pages
 and scheduling alone.
+
+## Checkpoint following `f7b0b930a`
+
+Start with [named forwarding](link/README.md), [the binary cost
+spectrum](count/README.md) and [paired replay](REPLAY.md). The
+older [marker result](MANY.md) already settles the two-round
+total-collapse question on its promised family.
+
+### New results
+
+* [Agreement](link/Agreement.v) matches the expansion count and
+  every name in the residual on the shared indexed grammar.
+  [Interface](link/Interface.v) recovers both inferred answers
+  and exhibits a typed query whose ignored suffix defeats the
+  earlier reader. [Observe](link/Observe.v) characterizes the
+  halting probe even on cyclic raw environments when conclusive.
+* [Chronology](link/Chronology.v) derives decreasing first-hit
+  ranks for explicit references from successful public admission
+  starting at empty. Thus scanner cycles cannot occur there.
+  [Stable](link/Stable.v) proves equality of actual results at
+  every fuel under subsequent accepted extensions for conclusive,
+  initially checked calls with replacement local programs.
+* [CostTable](link/CostTable.v) computes exact binary cost and
+  residual. [Alarm](link/Alarm.v) accounts for native interruptions
+  on bare arguments. A 66-row public batch realizes a potential
+  interruption at 2^65−1. The normal evaluator runs out of rounds
+  first. [Double](link/Double.v) gives a tight geometric bound for
+  every arity, row count and query length. [Rigid](link/Rigid.v)
+  characterizes every positive-arity singleton maximizer.
+* For a singleton query and binary bodies, the attainable counts
+  are exactly one less than the outputs of addition chains with
+  at most as many additions as rows. [Spectrum](count/Spectrum.v)
+  and [Realize](count/Realize.v) cover simultaneous targets and
+  uniform typed identity instances at every arrow-tree annotation.
+  Seventeen rows are necessary and sufficient for the first
+  normal/eager disagreement after forwarding to a local program.
+  At that size it requires the maximal chain, d=131,071 and a
+  halting argument. The minimum row counts to hit d=99,999,
+  100,000, 999,999 and 1,000,000 are 20, 20, 23 and 24.
+  [Shared.boundaries](count/Shared.v) gives 26 as the exact
+  minimum to cover all four weights in one increasing chain.
+
+These are results about the specified LeanPort checker and the
+stated source machines. They do not derive the universal typing
+hypothesis S(1), an admitted hostile selector, or the remaining
+con-leche and con-agua correspondences. The successful historical
+180-target audit has not been promoted to 195 targets.
+
+### Audit
+
+[REPLAY](REPLAY.md) records ten new recursive kernel replays
+across five pairs. Bridge and Count add 38 distinct modules with
+334 named assumption queries. All were closed. Both cumulative
+reviews passed over the prior 210 indexed archives plus the new
+records and direct head pair. They retain the earlier indexed
+counts of 1,320 project objects, 1,128 indexed modules and 8,982
+queries. The pinned review rejected 45 further edits across
+the new records. Both toolchains use Rocq 9.3.1 on the same host.
+
+### Next proof
+
+Resolve an actual in-budget outside head. A concrete starting point
+is [MixedCases.eta](MixedCases.v) installed by proposal. The new
+[Interface.beyond](link/Interface.v) recognizes the hidden call
+but returns None for z alone. Test z on identity and Ω under
+both policies and immediately after a forwarding prefix. Derive
+an exact equation for the exposed lambda with the correctly lifted
+argument under the new binder. Prove the output and fuel cases
+through the checker before extending Observe or Fast. Keep
+support preflight, native callbacks and the distinction between
+raw and checked arguments explicit. Check whether a new Hold
+case needs a residual expression instead of a word. Do not assume
+that all unsupported heads act like this eta example.
+
+The next quantitative problem is the shared cost for arbitrary
+arity k≥3. Examine the scaled weight (k−1)d+1. Padding unvisited
+or unused arguments with unit weights suggests a k-input addition
+circuit. Test early stops in each argument position. Prove necessity
+from all publicly admitted tables, and sufficiency with one typed
+graph for every positive target in a family. Check the single-query
+specialization against Double and Rigid. The separate shared proof
+also suggests writing one LeanPort theorem directly tying the four
+policy counts and their typed queries to the 26-row lower bound.
+
+### Recovery
+
+Use the host RAM checkout at `/dev/shm/observer-next` if it still
+matches the remote. The persistent checkout at d49fb04a9 was left
+alone. The host exposed 17.6 GiB of RAM, 16 GiB cgroup limit, five
+visible CPUs with a four-CPU quota, no swap and only 424 KiB free
+on the overlay. The RAM mount had over 6 GiB available. Recheck
+these values and memory.events. The preexisting OOM counters were
+one event and one kill. Use the existing toolchains, pinned
+LeanPort source and matched parent trees in REPLAY.md. Never run
+the historical recovery commands over a newer checkout.
 
 ## Checkpoint following `48cdff6a2`
 

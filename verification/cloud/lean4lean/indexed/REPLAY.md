@@ -5,6 +5,114 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Named agreement and binary spectra
+
+From `verification/cloud/lean4lean` run the following to check the
+compressed records. The source-pinned form also tests intentional
+corruptions. Neither command starts a new Rocq process.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/spectrum_pair.py
+python3 -B indexed/spectrum_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[bridge_pair.py](bridge_pair.py) first checks the prior records
+using many_pair.py. Its new archive is pinned over both namedmixed
+and the separate direct head pair. [spectrum_pair.py](spectrum_pair.py)
+checks four more pairs, with all shared object hashes compared.
+Each pair contains both original compiler transcripts and recursive
+kernel logs. The digests cover the entire compressed archives.
+No historical archive, source pin or audit result was replaced.
+
+| Series | Local modules | Closed queries | Recursive libraries | Project libraries in the closure |
+|---|---:|---:|---:|---|
+| frontbridge | 16 | 186 | 677 | 16 Bridge, 8 Front, 466 Joint, 20 LeanPort |
+| count-prices | 11 | 79 | 621 | 11 Count, 5 Bridge, 8 Front, 408 Joint, 20 LeanPort |
+| count-calls | 13 | 95 | 628 | 13 Count, 6 Bridge, 8 Front, 412 Joint, 20 LeanPort |
+| count-pure | 11 | 66 | 173 | 11 Count |
+| count-shared | 5 | 31 | 167 | 5 Count |
+
+Each row gives figures per toolchain. Count shares ten modules between
+prices and calls, and four of those also occur in pure and shared. Its union
+is 22 modules and 148 named queries. With Bridge this adds **38
+modules and 334 queries**, outside the historical indexed union
+and the earlier direct checks. Each arithmetic replay imports no
+LeanPort, Front, Joint or Bridge objects. Its four shared modules
+must agree byte for byte with the versions replayed in the public
+correspondence. The two installations use the same Rocq version
+and the same host. Both offline and source-pinned reviews passed.
+All ten successful raw builds were also compared to the archived
+sources, object hashes and transcripts.
+
+### Fresh builds
+
+Use one of the two matching namedmixed trees and the corresponding
+Front tree described below. The local folders named mixed here were
+verified against the **namedmixed** result digests. Earlier archives
+named mixed have a different identity. Each destination must be new.
+
+```sh
+source /tmp/sid/env
+export TMPDIR=/dev/shm
+T=/dev/shm/lean4lean-mixed-v1
+H=/dev/shm/front-left-v1
+B=/dev/shm/fresh-bridge
+python3 -B indexed/link/build.py "$T" "$H" "$B"
+python3 -B indexed/count/replay.py prices /dev/shm/fresh-prices --trees "$T" "$H" "$B"
+python3 -B indexed/count/calls.py "$T" "$H" "$B" /dev/shm/fresh-calls
+python3 -B indexed/count/replay.py pure /dev/shm/fresh-pure
+python3 -B indexed/count/shared.py /dev/shm/fresh-shared
+python3 -B indexed/bridge_pair.py --fresh "$B"
+python3 -B indexed/spectrum_pair.py --fresh prices /dev/shm/fresh-prices \
+  --fresh calls /dev/shm/fresh-calls --fresh pure /dev/shm/fresh-pure \
+  --fresh shared /dev/shm/fresh-shared
+```
+
+For the second copy use `/tmp/toolchain-v1/env`,
+`/dev/shm/lean4lean-mixed-reproduction-v1`,
+`/dev/shm/front-right-v1` and new destination names. The object
+hashes and assumption transcripts must agree across both copies.
+The raw kernel logs differ, including the library locations.
+
+The Bridge and count-calls suites use `rocq check -o`. The three
+finite search suites use `rocq check -o -bytecode-compiler yes` for
+VM conversion. All targets and dependencies undergo recursive
+checking. There is no admit or norec switch. The four principal
+assumption categories are empty. The checker separately lists
+indices not mattering for eq_true, eq_dep and eq, plus
+Joint.WrappedRunPattern.pat on the three suites importing Joint.
+
+### Failures and controls
+
+* The first count-prices replays without VM conversion were
+  interrupted during Lower.normal_last. The two successful price
+  runs used replay.py with `--compiled` pointing to those respective
+  fresh compilation directories. The driver copied the original
+  sources, compiler transcripts and objects to new directories.
+  It verified the source hashes and compiler versions, then started
+  recursive checking from scratch. Omit that option for an entirely
+  fresh build as above.
+* The first calls replays and first VM price replays reached kernel
+  success, then failed the import inventory. StronglySorted adds
+  exactly Stdlib.Sorting.Sorted and Stdlib.Sets.Relations_1 beyond
+  the pinned parents. The corrected checker recognizes these two
+  additional libraries explicitly. The final pairs use new replays.
+* A first arithmetic compilation finished the expensive negative
+  computation but the final wrapper passed an implicit argument
+  positionally. The final proof makes the arguments explicit and
+  uses a separately proved last-two-step test. The abandoned
+  compilation is excluded from the evidence.
+* The earlier controls cover 216 indexed and three direct edits.
+  Thirteen further edits test Bridge, including parent pins, both
+  dependency families, the source and kernel constants. Thirty-two
+  more test the four Count manifests and transcripts. These are
+  tests of the reviewers. They add no proof judgments.
+
+The new [semantic results](link/README.md) and [cost spectra](count/README.md)
+describe the separate JavaScript experiments and their scope.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Complete marker counts, neutral calls and named discovery
 
 From `verification/cloud/lean4lean` use [many_pair.py](many_pair.py).

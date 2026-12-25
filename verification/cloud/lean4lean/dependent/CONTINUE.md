@@ -1,5 +1,22 @@
 # Continuing the injectivity work
 
+**Checkpoint following `f7b0b930a`.** Start with [ADVANCE](../indexed/ADVANCE.md)
+and [REPLAY](../indexed/REPLAY.md). [Named forwarding](../indexed/link/README.md)
+now agrees with the indexed costs and full residuals. Successful
+admission from empty forces chronology, and the compressed analysis
+also tracks native callbacks. [The binary spectrum](../indexed/count/README.md)
+is exactly characterized by addition chains. All attainable
+positive costs can be realized by typed identity calls over arbitrary
+arrow-tree annotations, with an exact evaluator theorem. The first
+binary singleton disagreement on exposure needs 17 declarations.
+A single chain for the four policy boundaries needs exactly 26
+additions. Next analyze the live eta endpoint and arities above two.
+Universal typing is still conditional.
+Preserve the historical evidence, leave the 195-target audit open
+and keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `48cdff6a2`.** Start at [ADVANCE](../indexed/ADVANCE.md)
 and [REPLAY](../indexed/REPLAY.md). Check the active host checkout,
 resources and remote before making changes. Preserve historical
