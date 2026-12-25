@@ -1,5 +1,22 @@
 # Continuing the injectivity work
 
+**Checkpoint following `740f7afee`.** Read [ADVANCE](../indexed/ADVANCE.md)
+and [REPLAY](../indexed/REPLAY.md). [Grove](../indexed/grove/README.md)
+proves the 34-node minimum across all numeral application trees in
+its grammar. [Canopy](../indexed/canopy/README.md) proves the exact
+selector spectrum and universal typing threshold after the specified
+extensions of the two-constructor eliminator. Positive bounded models
+have universal arrow programs but fail general preservation. The
+typed common-bottom fragment retains WHNF preservation. [Verdict](../indexed/verdict/README.md)
+isolates the remaining executable disagreement, including identical
+rejection profiles with arbitrary weak-head behavior. S(1) is conditional
+for public admission. Recheck the local obligations of readable
+accepted declarations on certified prefixes next. Preserve historical
+audits and keep `full_port_complete=false` and `proof_acceptance=false`.
+The 195-target audit remains open.
+
+---
+
 **Checkpoint following `9c41e3bab`.** See [ADVANCE](../indexed/ADVANCE.md),
 [Chord](../indexed/chord/README.md) and [REPLAY](../indexed/REPLAY.md).
 The 34-node split is now proved and minimal in the left-associated

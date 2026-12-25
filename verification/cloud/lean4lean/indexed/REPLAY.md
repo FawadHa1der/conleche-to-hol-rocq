@@ -5,6 +5,71 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## General numeral operators, selector thresholds and executable decisions
+
+Three paired runs following `740f7afee` add 49 modules with 347
+named proof queries per side. Every query returned `Closed under the
+global context`. Every build ran `rocq check -o -bytecode-compiler yes`
+recursively over its complete target list without exclusions.
+The dependency closures overlap. The library counts below are
+per recursive check on one side.
+
+| Layer | Source through | Modules | Queries | Libraries | LeanPort | Joint | Manifest and transcript mutations rejected |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Grove](grove/README.md) | `10565e499` | 30 | 212 | 835 | 20 | 477 | 22 + 46 |
+| [Canopy](canopy/README.md) | `c23a70a37` | 12 | 80 | 843 | 20 | 477 | 23 + 84 |
+| [Verdict](verdict/README.md) | `0096d7228` | 7 | 55 | 849 | 20 | 477 | 24 + 59 |
+
+Each summary has `<none>` for axioms, type-in-type, unsafe
+(co)fixpoints and assumed positivity. The separate indices-not-mattering
+field lists eq_true, eq_dep, Joint.WrappedRunPattern.pat and eq.
+The raw recursive transcripts differ between the two sides.
+The compiled project object hashes and normalized records match.
+
+The new SHA-256 pins preserve the earlier records through Chord.
+
+* [Grove archive](../../evidence/lean4lean-grove-pair-v1.json.xz) and [reviewer](grove_pair.py)
+  `958d1a2ca93783ceef862145c5330f3dca4a5a4c062935cab1760c1b1efd39d6`
+* [Canopy archive](../../evidence/lean4lean-canopy-pair-v1.json.xz) and [reviewer](canopy_pair.py)
+  `a26970fe9d093d8b2ffc337de5c59be75f2862f77bfdd7cbff3574c4e601f9ed`
+* [Verdict archive](../../evidence/lean4lean-verdict-pair-v1.json.xz) and [reviewer](verdict_pair.py)
+  `5ecdca8808d8280a3e2e186671fd1ad039a5465ab57f6a91f6e71f96772f1296`
+
+The offline and source-pinned reviews followed the full ancestry.
+The source-pinned run checked both fresh directories at each new
+layer and rejected the indicated changes in memory. This includes
+deletion of a kernel constant entry for every proof in Canopy and
+Verdict and 42 selected constants in Grove. The reviews validate
+records. They do not run the kernel.
+
+```sh
+python3 -B indexed/verdict_pair.py
+python3 -B indexed/verdict_pair.py --lean-root /workspace/leanport --controls \
+  --fresh /dev/shm/verdict-left-v1 --fresh /dev/shm/verdict-right-v1
+```
+
+To repeat the builds in Bash, start with a matching toolchain and
+the corresponding parent directories through J as described below.
+Choose three nonexistent output paths. Repeat on the other side with
+its own matching parents and fresh paths. The bounded search in
+`Grove.Bound` runs during compilation and recursive replay.
+
+```sh
+parents=("$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U" "$V" "$R" "$K" "$W" "$J")
+G=/dev/shm/fresh-grove
+A=/dev/shm/fresh-canopy
+Y=/dev/shm/fresh-verdict
+python3 -B indexed/grove/build.py "${parents[@]}" "$G"
+python3 -B indexed/canopy/build.py "${parents[@]}" "$G" "$A"
+python3 -B indexed/verdict/build.py "${parents[@]}" "$G" "$A" "$Y"
+python3 -B indexed/verdict_pair.py --fresh "$Y"
+```
+
+The separate syntax experiments use `node indexed/grove/check.mjs`
+and `node indexed/verdict/search.mjs`. They do not contribute proof
+evidence. No change to `full_port_complete=false` or
+`proof_acceptance=false` follows from these scoped results.
+
 ## Church triples and higher-order iteration
 
 [Chord](chord/README.md) through `72db3e63b` extends Weave.

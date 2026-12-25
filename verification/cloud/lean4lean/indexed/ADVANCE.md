@@ -1,10 +1,65 @@
-# Continue from the 34-node witness and double-exponential rounds
+# Continue from selector thresholds and executable checker failures
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `740f7afee`
+
+Start with [Verdict](verdict/README.md), [Canopy](canopy/README.md),
+[Grove](grove/README.md) and [REPLAY](REPLAY.md). Treat older
+open questions below as historical where the new results answer them.
+
+* [Grove](grove/Transaction.v) resolves the broader Church search.
+  All 30,995 bodies through size 34 are covered, with zero and one.
+  The unique minimum for the normal/eager split is still (2,3,4).
+  Eight exceed the eager cap. The full grammar has exact checking,
+  round and depth spectra. The bound counts outer-body term nodes.
+* [Canopy](canopy/Trichotomy.v) preserves the exact selector spectrum
+  above the two-constructor Elim family under the stated extension
+  conditions. Positive bounded ceilings admit universal labelled
+  arrow programs without total collapse. Two typing tests distinguish
+  zero, positive finite and unbounded ceilings. [PairModel](canopy/PairModel.v)
+  realizes the two ordinary Church definitions over all these bases.
+  Only the ordinary definitions have the exhibited public admission
+  from empty. No positive recursor is claimed publicly admitted.
+* [Verdict](verdict/Uniform.v) holds the complete inference and checking
+  replies fixed while shifting the entire raw WHNF result by one unit.
+  The positive finite models support all these programs at every tree.
+  The certified model from empty excludes those typings. The internal
+  halting diagonal survives the common rejection promise. The precise
+  inference, checking, conversion and declaration results cover
+  common-bottom annotations.
+
+### Next proof and tests
+
+1. Close the ordinary admission gap or find a counterexample. Start
+   with [SelectorLocal.local_iff](grove/SelectorLocal.v). For successful
+   `check_declarations` on a certified prefix and a readable new block,
+   try to derive `VConstantWF` or `VDefValWF` in each reconstructed
+   predecessor. Start with a one-row extension. The [two examples](grove/SelectorExamples.v)
+   already disprove automatic readability. Test readable constants
+   and applications with conversions before expanding the reader.
+   A public failure to accept a declaratively typable term on a
+   positive recursor base does not refute soundness on a certified one.
+2. Extend the exact upper/lower decisions to mixed leaves or genuinely
+   dependent domains. First test whether the pullback fixes their
+   annotations. [Fixed](canopy/Fixed.v) relies on the absence of
+   constants in the common-bottom image. Preserve the distinction
+   between a pullback to an injective theory and absence of S(1).
+3. The independent [smaller wrapper search](verdict/search.mjs)
+   tested 183,240 cases. Prove the seven- and nine-node upper bounds
+   in [the note](verdict/README.md), then seek a lower bound for
+   closed one-batch wrappers. Include cost of annotations separately.
+   The proved ten-node construction is in [Mask](verdict/Mask.v).
+
+The general total-collapse and public-admission questions remain
+open outside these hypotheses. No change to either project gate
+or to the paused full-port evidence follows from the research replays.
+
+---
 
 ## Checkpoint following `9c41e3bab`
 
