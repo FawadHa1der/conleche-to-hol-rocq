@@ -116,6 +116,9 @@ For fixed positive h as k grows, choose D at least U+2 each time.
 The ratio approaches the left endpoint even though the absolute
 saving more than doubles per additional outside coordinate.
 
+For the distinct question of which split maximizes the fixed count at
+a prescribed width, see [the split criterion](HARDEST-SPLIT.md).
+
 ## Experimental controls
 
 Run `node outside.mjs` and `node split-costs.mjs` from this directory.
