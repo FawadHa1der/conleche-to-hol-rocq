@@ -117,3 +117,15 @@ names without pruning, and 3,272 admitted distinct minimum orders.
 The older traversal compared 139,944 cases to 2,239,104 order tests.
 The projections model name checks over finite alphabets. The Rocq
 theorems above refer to actual LeanPort declarations and checking.
+
+A separate [direct generator](slice-cases.mjs) covers all 23 plane
+binary arrow shapes with one through five bottom leaves, including
+both associations of three leaves. For each domain it checks two
+public prior orders with an unrelated assumption, the exact appended
+table, typing and evaluation of a shared named word, reversal of
+the two new requests, a collision with the unselected assumption,
+and fuel one. Both [direct checks](slice_examples.txt) passed all
+322 closed examples and recursive replay. These import LeanPort
+without the Joint reader, so they independently test the concrete
+checker behavior underlying the correspondence. They do not check
+the reader implementation itself.
