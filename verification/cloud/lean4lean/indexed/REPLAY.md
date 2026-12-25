@@ -5,6 +5,59 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Church triples and higher-order iteration
+
+[Chord](chord/README.md) through `72db3e63b` extends Weave.
+Two fresh builds each returned all 64 `Print Assumptions` answers
+closed under the global context. Each recursive
+`rocq check -o -bytecode-compiler yes` covered all eight targets
+without exclusions and checked 798 libraries, including 20 LeanPort,
+469 Joint and 14 Weave modules. Weave and Chord together add
+40 modules and 280 proof queries on each side. Their dependency
+closures overlap. Each was checked separately on the same host
+using the same Rocq kernel version.
+
+Both Chord summaries have empty fields for axioms, type-in-type,
+unsafe (co)fixpoints and assumed positivity. The separate field for
+indices not mattering lists eq_true, eq_dep, Joint.WrappedRunPattern.pat
+and eq. Before replay, we corrected a stale query
+for `repeat`. The final records name `Chord.Growth.repeat_action`
+and require that exact constant in the kernel transcript.
+
+The [paired archive](../../evidence/lean4lean-chord-pair-v1.json.xz)
+has SHA-256
+`611bc0c77f23a7d2d13dea04cf798caef59866944613b2638753db6413315622`.
+The [reviewer](chord_pair.py) binds both builds to the Weave pair
+and earlier evidence. The raw kernel logs differ and normalized
+results match, including compiled object hashes. Offline and
+LeanPort-pinned ancestry checks passed. The latter matched both
+fresh directories and rejected 21 manifest and 24 transcript
+mutations in memory.
+
+Review records from `verification/cloud/lean4lean` without running
+Rocq. The two optional fresh paths should point to matching builds.
+
+```sh
+python3 -B indexed/chord_pair.py
+python3 -B indexed/chord_pair.py --lean-root /workspace/leanport --controls \
+  --fresh /dev/shm/chord-left-v1 --fresh /dev/shm/chord-right-v1
+```
+
+To run the kernel again select matching tools and parent directories
+through W as described below, then choose a new path for J. Repeat
+with the other side for paired evidence.
+
+```sh
+J=/dev/shm/fresh-chord
+python3 -B indexed/chord/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U" "$V" "$R" "$K" "$W" "$J"
+python3 -B indexed/chord_pair.py --fresh "$J"
+```
+
+`node indexed/chord/trees.mjs` tested 185 bodies in a wider grammar.
+The proof of minimality covers left-associated triples with all
+factors at least two. The enumeration supplies no proof evidence.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Two independent definitions and sharp policy cutoffs
 
 [Weave](weave/README.md) through `20b81fd0f` has 32 modules.
@@ -54,8 +107,8 @@ python3 -B indexed/weave_pair.py --fresh "$W"
 
 The independent `node indexed/weave/check.mjs` experiment with
 Node v24.22.3 reproduced the doubling cutoffs. It also found a
-smaller candidate in a three-numeral grammar. The latter has no
-Rocq proof here. Neither experiment enters the kernel evidence.
+smaller candidate in a three-numeral grammar. The Chord layer above now proves
+that result for left-associated triples. Neither experiment enters the kernel evidence.
 Keep `full_port_complete=false` and `proof_acceptance=false`.
 
 ## Least fuel and the one-row classification

@@ -1,10 +1,45 @@
-# Continue from public composition and the two-policy separation
+# Continue from the 34-node witness and double-exponential rounds
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `9c41e3bab`
+
+Read [Chord](chord/README.md), [Weave](weave/README.md) and
+[REPLAY](REPLAY.md). Preserve both evidence pairs and their ancestry.
+
+The former Church numeral conjecture is proved. In the left-associated
+triple grammar with i,j,k ≥ 2, [Classify](chord/Classify.v) gives
+all 16 policy splits and the unique 34-node minimum. The triple
+(2,3,4) needs 262,146 rounds and depth 17. Public checking with
+both definitions succeeds from fuel 2. [Higher](chord/Higher.v)
+establishes 2^(2^n) + 2 rounds in 8n + 12 nodes, crossing both
+round limits at n = 5.
+
+### Next proof after the three-numeral classification
+
+Start from the wider syntax Q ::= Nᵣ | Q Q and X ::= f | Q X
+in [the research note](chord/README.md). The independent
+[enumerator](chord/trees.mjs) tested 185 bodies through 34 nodes.
+Only the known triple separated. Eight exceeded the eager cap.
+This wider result is experimental. Prove the node lower bound
+and classify the finitely many shapes with at most three numerals.
+For the right-associated case use [Growth.lift](chord/Growth.v)
+twice. For multiple blocks above f combine `Growth.scales` on
+each operand. Retain the depth-to-first-call bound and the exact
+residual invariant in [Action](chord/Action.v). Extend to arbitrary
+numeral trees if possible, or exhibit the first later peak.
+
+Keep the earlier selector and admission questions separate.
+The [four-target width spectrum](binarycost/README.md) and
+[marker collapse result](MANY.md) do not settle general collapse.
+The existence of a raw halting observer does not grant typing of
+arbitrary replacements. S(1) and the full 195-target audit remain open.
+
+---
 
 ## Checkpoint following `6e7fbfbb1`
 

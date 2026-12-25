@@ -1,5 +1,16 @@
 # Continuing the injectivity work
 
+**Checkpoint following `9c41e3bab`.** See [ADVANCE](../indexed/ADVANCE.md),
+[Chord](../indexed/chord/README.md) and [REPLAY](../indexed/REPLAY.md).
+The 34-node split is now proved and minimal in the left-associated
+three-numeral grammar with factors ≥ 2. The same pending-operand
+invariant gives double-exponential rounds in a linear-size family.
+The wider search across 185 bodies is experimental. Next prove its
+lower bound. S(1) and the 195-target audit remain open.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `6e7fbfbb1`.** See [ADVANCE](../indexed/ADVANCE.md),
 [Weave](../indexed/weave/README.md) and [REPLAY](../indexed/REPLAY.md).
 Two checked independent rows now separate normal and eager reduction
