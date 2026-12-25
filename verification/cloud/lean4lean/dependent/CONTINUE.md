@@ -1,5 +1,23 @@
 # Continuing the injectivity work
 
+**Checkpoint after `935f31c70`.** Start with [ADVANCE](../indexed/ADVANCE.md)
+and [the new replay guide](../indexed/REPLAY.md). Verify GitHub and
+the RAM checkout at `/dev/shm/observer-next` before using the older
+persistent checkout. Disk space on the persistent overlay is critical.
+
+[Arbitrary selected names](../indexed/PICK.md) now have public batch
+recognition, certification and typed execution, with a precise
+native-callback boundary. Next prove append over a certified prefix.
+[Two outside coordinates](../indexed/TWO-OUTSIDE.md) give a sharp
+29 versus 13 for one marker from depth six. General per-support
+lower bounds now separate high winners from a low probe. Next sum
+the disjoint supports and build the general decoder. Larger totals
+are conjectures. The review covers 182 archives. Preserve the
+historical audits and both flags `full_port_complete=false` and
+`proof_acceptance=false`.
+
+---
+
 **Checkpoint after `d49fb04a9`.** Read [the current handoff](../indexed/ADVANCE.md)
 and [replay guide](../indexed/REPLAY.md). Check GitHub and the
 RAM-backed sparse clone `/dev/shm/observer-next` before using the

@@ -5,6 +5,70 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Two outside coordinates and arbitrary declaration names
+
+From `verification/cloud/lean4lean` the current cumulative reviews are
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/pick_pair.py
+python3 -B indexed/pick_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+Both reviews passed. They check archives without running Rocq.
+The source-pinned path also checked LeanPort source bytes and
+rejected **104** deliberate in-memory changes. Of these, 24
+manifest changes and eight transcript edits exercise the four
+new pairs. The cumulative review covers **182 archives, 1,196
+distinct project objects, 1,004 indexed modules and 8,269 named
+queries**. The runs reviewed the historical prefix while the new
+kernels were running and applied `pick_pair.extend` on completion.
+
+[The driver](pick_pair.py) checks all pre-existing
+[stream results](stream_pair.py) first. All four new layers were
+built twice from distinct pinned parent trees with fresh compilation
+of the indicated prefix. The counts here are **per side** and
+overlap across layers. Added modules and queries are relative
+to the indicated prefix.
+
+| Pair | Parent | Prefix | Objects | Libraries | Queries | New modules | New queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| [two](TwinExact.v) | signal | edge | 443 | 607 | 2,861 | 8 | 52 |
+| [latch](OutsideLow.v) | signal | edge | 437 | 601 | 2,822 | 2 | 13 |
+| [outerpack](OutsidePack.v) | signal | latch | 439 | 603 | 2,836 | 2 | 14 |
+| [pick](PickEnd.v) | linked | stream | 638 | 805 | 4,275 | 13 | 117 |
+
+Each of the eight fresh builds included recursive `rocq check -o`.
+All 196 new named queries closed under the global context. The
+corresponding compilations agree on object and compiler log hashes.
+All summaries agree with their respective prefixes. The four
+categories for axioms, type-in-type, unsafe (co)fixpoints and
+assumed positivity are empty. The indices-not-mattering lists
+are unchanged, including `Joint.WrappedRunPattern.pat` only on
+the linked side. Both installations used the same Rocq kernel
+implementation and host.
+
+To replay one series, activate the matching installation, supply
+its original pinned parent and choose an unused output directory.
+For example, with the cached first installation and parent
+
+```sh
+source /tmp/sid/env
+python3 -B indexed/pick_pair.py --lean-root "$LEAN_ROOT" --series outerpack \
+  --build /dev/shm/lean4lean-signal-v1 /dev/shm/outerpack-fresh
+```
+
+Choose `two`, `latch` or `outerpack` for a signal parent and `pick`
+for a linked parent. The reproduction installation used
+`/tmp/toolchain-v1/env` with the corresponding reproduction trees.
+Run from the correct checkout. The first attempt to start the
+second pick build had a shell working-directory error and could
+not import `stream_pair`. It stopped before staging. The fresh
+retry ran successfully. Historical evidence was left intact.
+
+The full-port acceptance criteria are separate.
+`full_port_complete=false` and `proof_acceptance=false`.
+
 ## One outside coordinate and mixed forwarding streams
 
 From `verification/cloud/lean4lean` use these cumulative reviews.

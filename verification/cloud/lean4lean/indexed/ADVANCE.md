@@ -9,6 +9,50 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Checkpoint following `935f31c70`
+
+Read [the named forwarding correspondence](PICK.md), [the
+two-outside result and general lower bounds](TWO-OUTSIDE.md) and
+[the replay instructions](REPLAY.md). The archived runs add
+25 modules and 196 closed queries in four matched pairs. Both
+reviews of all 182 archives passed. Leave Pages and scheduling alone.
+
+* [PickEnd.automatic](PickEnd.v) connects a raw batch to actual
+  lookup, public admission, certification and typed execution.
+  Names can be noncontiguous and nonnumeric. [PickEnd.rename](PickEnd.v)
+  proves equality of evaluator outcomes at every fuel for local
+  arguments. [PickHook](PickHook.v) computes the exact failing
+  round of native callbacks on bare constants. See [PickOrder](PickOrder.v)
+  for why final lookup alone cannot recover public acceptance.
+* [TwinExact.gap](TwinExact.v) gives 29 fixed versus 13 adaptive
+  probes at h=1, k=2 and D≥6 with sharp height D+2. The fixed count
+  was 14 at D=5. [OutsidePack](OutsidePack.v) now forces every high
+  winner on every mask using a nonempty proper subset of outside
+  coordinates, plus a separate low observation when a marker is
+  missing. The individual support lower bounds are general.
+* **Next selector proof.** Sum the high and low demands over those
+  masks. Treat the masks with all outside coordinates using
+  [DeepLower.ordinary](DeepLower.v). Isolate the no-outside
+  contribution and prove a matching upper decoder with the shift
+  identity. The counts 83 at h=1,k=3 and 78 at h=2,k=2 are
+  experimental predictions. Use `node outside.mjs` for controls.
+* **Next correspondence proof.** Generalize from empty-start
+  admission to appending a selected forwarding batch after a
+  certified prefix. Prove noncollision with existing bindings,
+  preserve first-visible lookup under unrelated insertions and
+  check each new body at its actual prefix. Use `node pick-hooks.mjs`
+  for the callback controls. Keep general hostile-selector admission,
+  upstream correspondence and the 195-target audit open.
+
+The active RAM-backed clone `/dev/shm/observer-next` started clean
+and matched GitHub at `935f31c70`. The original research checkpoint
+is an ancestor. The older persistent checkout at `d49fb04a9`
+remains untouched. This run confirmed 17 GiB guest RAM, 16 GiB
+cgroup memory, no swap, five visible CPUs and four CPU equivalents.
+The persistent overlay had about 400 KiB free and the RAM filesystem
+had over 7 GiB available. Recheck both trees and fetch before
+proceeding. The recovery instructions below still apply.
+
 ## Checkpoint following `d49fb04a9`
 
 Start with [one outside coordinate](ONE-OUTSIDE.md), [recognition
