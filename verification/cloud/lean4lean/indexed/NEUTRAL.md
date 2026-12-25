@@ -204,8 +204,7 @@ the general witness. These limits belong to the pinned implementation.
   hashes and distinct kernel logs. The general results use the
   separate [indexed replay](REPLAY.md).
 
-The next step is to infer the smallest mixed prior and the domain
-from syntax. A suitable approach is to recognize an old assumption
-as a childless vertex during dependency discovery only. Keep the
-original first-visible row for execution, preserve future-name
-checks and use the original declaration for its admission price.
+[The named reader](MIXED-PRIOR.md) now infers the smallest mixed
+prior and the domain. [Head expansion](head/README.md) separately
+handles raw first-hit behavior even when ignored suffixes fall
+outside that reader's grammar.
