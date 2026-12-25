@@ -9,6 +9,84 @@ machine had 16 GiB of cgroup RAM, four CPU equivalents, no swap
 and very little spare overlay space. Use [the replay guide](REPLAY.md)
 and verify the cached installations and objects before reuse.
 
+## Checkpoint following `d49fb04a9`
+
+Start with [one outside coordinate](ONE-OUTSIDE.md), [recognition
+of mixed tables](STREAM.md) and [the current replay](REPLAY.md).
+Keep the earlier records and both status flags false. The separate
+195-target full-port audit remains open. Use only the research
+branch. Leave Pages and scheduling alone.
+
+### Established here
+
+* [SoloExact](SoloExact.v) gives eight fixed probes at h=k=1
+  from depth five on. Its lower bound uses genuine total-answer
+  pairs. [OneExact](OneExact.v) extends the result to **every
+  positive h and k=1** at D≥U+2. Both depth promises require
+  A+h+4 fixed probes, attainable at the minimum height D+2.
+  Thus the adaptive saving is exactly h+2. The previous one-query
+  gap at D=U+1 is a distinct regime.
+* [StreamReadTable](StreamReadTable.v) distinguishes a recognized
+  slice from an exact table. [StreamReadRequest](StreamReadRequest.v)
+  proves public admission equivalence within the request grammar.
+  [StreamRun](StreamRun.v) proves the operational formula for a
+  visible slice even in an unrelated environment. [StreamEquation](StreamEquation.v)
+  and [StreamTyped](StreamTyped.v) require chunks and certification
+  of the full environment. They recover the counted derivation,
+  typed residuals, rechecking and conversion prices. Seeing a name
+  in the final table alone does not prove historical admission.
+* The three pairs add 19 modules and 141 closed queries. The first
+  pair is a separate specialized derivation of the width-three case.
+  All use the same kernel implementation. See [REPLAY.md](REPLAY.md)
+  for aggregate review and controls.
+
+### Concrete next steps
+
+1. Try h=1,k=2,D=6. The expensive free outside line excludes
+   only one outside coordinate. Use [OneBox](OneBox.v) to hold
+   that price fixed and vary the mixed winners involving the other
+   coordinate. Test whether a low and high winner can share a query
+   when the binary support price is c. A local discrepancy such as
+   [DeepSide.next_depth](DeepSide.v) must still be made to change
+   `total` before it contributes a lower bound.
+2. Move beyond a contiguous numeric slice. Check a list of arbitrary
+   fresh selected names, translate body references to positions
+   within that list, and prove actual lookup, prefix freshness and
+   callback exclusions before transporting [StreamRun](StreamRun.v).
+   Keep a case with the same final lookup but an invalid submission
+   order. Preserve [StreamReadTests](StreamReadTests.v) as controls,
+   especially the binder metadata case.
+3. A complete admission theorem for hostile selectors and the
+   LeanPort to upstream Lean4Lean correspondence are still open.
+   Do not treat the query-model optimum or local halting reflection
+   as settling either.
+
+### Workspace recovery
+
+GitHub and the clean persistent checkout agreed at
+`d49fb04a9a5d3a4be7db37ce0eeab106ea5ace9b` before these changes.
+The original `2b232bc3b` is an ancestor. The LeanPort checkout at
+`/workspace/leanport` stayed clean and pinned. Measured capacity
+was 17 GiB guest RAM, 16 GiB cgroup memory, no swap and five visible
+CPUs with quota four. Only about 400 KiB remained on the persistent
+filesystem. To preserve existing files the active Git checkout was
+a sparse shared clone at `/dev/shm/observer-next`. The older
+`/workspace/conleche-to-hol-rocq` may therefore lag GitHub.
+Check the RAM clone and remote first, including uncommitted changes.
+RAM paths may require host access and may disappear on a restart.
+
+If necessary create a new shared clone from the old checkout into
+an unused RAM directory with `git clone --shared --no-checkout
+--branch research/dependent-observers`. Set the HTTPS origin from
+the original checkout. Use `git sparse-checkout set --no-cone
+'/verification/cloud/lean4lean/' '/verification/cloud/evidence/lean4lean-*'
+'/verification/cloud/*.md' '/verification/CLOUD_HANDOFF.json'`,
+check out the branch, fetch, compare and fast-forward only when safe.
+Keep the shared object store and historical evidence intact. Validate
+the parent trees and both toolchains before reuse. This run used
+`/tmp/sid/env` and `/tmp/toolchain-v1/env` with the paired signal and
+linked builds on RAM storage.
+
 ## Checkpoint following `8a4ca8e11`
 
 Begin with [nine checked definitions](COMPOSE.md), [fixed lists above

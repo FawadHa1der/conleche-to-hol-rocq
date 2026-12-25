@@ -1,5 +1,24 @@
 # Continuing the injectivity work
 
+**Checkpoint after `d49fb04a9`.** Read [the current handoff](../indexed/ADVANCE.md)
+and [replay guide](../indexed/REPLAY.md). Check GitHub and the
+RAM-backed sparse clone `/dev/shm/observer-next` before using the
+older persistent checkout, which had about 400 KiB free.
+
+[One outside coordinate](../indexed/ONE-OUTSIDE.md) now has sharp
+fixed count A+h+4 and height D+2 for h>0, k=1 and D≥U+2,
+including exact-depth promises. At h=k=1 the count rises from
+six at D=4 to eight at D=5. Try h=1,k=2,D=6 next.
+[Mixed-table recognition](../indexed/STREAM.md) connects a real
+lookup scan to the exact weak-head formula. Full public forwarding
+streams admit a separate checker equivalence. Certification of
+unrelated declarations remains a premise of the typed mixed result.
+Next handle fresh noncontiguous names with checked prefix order.
+The current review covers 174 archives. Preserve the older audits
+and keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint after `8a4ca8e11`.** Start with [current next
 steps](../indexed/ADVANCE.md) and [replay](../indexed/REPLAY.md).
 [Forwarding under binders](../indexed/COMPOSE.md) now has public

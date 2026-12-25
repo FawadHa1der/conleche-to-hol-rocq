@@ -5,6 +5,67 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## One outside coordinate and mixed forwarding streams
+
+From `verification/cloud/lean4lean` use these cumulative reviews.
+The second command checks the supplied LeanPort source bytes and
+adds the negative controls. Neither command without `--build`
+executes Rocq.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/stream_pair.py
+python3 -B indexed/stream_pair.py --lean-root "$LEAN_ROOT" --controls
+```
+
+[stream_pair.py](stream_pair.py) calls [edge_pair.py](edge_pair.py)
+and extends its complete results. All three new pairs have two
+fresh compilations, independent parent trees and recursive `rocq
+check -o` runs with Rocq 9.3.1 on this host. Counts below are for
+one side of each pair. Each layer recompiles the indicated prefix
+and checks it against the prior evidence for that side.
+
+| Pair | Base | Prefix | Project objects | Libraries | Named queries | Added modules | Added queries |
+|---|---|---|---:|---:|---:|---:|---:|
+| [solo](SoloExact.v) | signal | edge | 439 | 603 | 2,839 | 4 | 30 |
+| [one](ONE-OUTSIDE.md) | signal | edge | 443 | 607 | 2,863 | 8 | 54 |
+| [stream](STREAM.md) | linked | compose | 625 | 792 | 4,158 | 7 | 57 |
+
+The offline and source-pinned cumulative review paths passed.
+**174 archives, 1,171 distinct project objects, 979 indexed modules
+and 8,073 named queries** are included. All 141 new named queries
+closed under the global context. The source-pinned run rejected
+72 changes in memory, including 18 additional manifest changes and
+six altered transcripts. Corresponding runs have matching project
+object and compiler hashes. Kernel summaries agree with each
+prefix, including no axioms, type-in-type, unsafe (co)fixpoints
+or assumed positivity. The indices-not-mattering lists include
+`eq_true`, `eq_dep` and `eq`, plus `Joint.WrappedRunPattern.pat`
+in the linked layer. This does not address the separate full-port
+acceptance criteria.
+
+The lossless `lean4lean-{solo,one,stream}-pair-v1.json.xz` records
+use the edge format with both full manifests and all raw transcripts.
+The driver checks the outer digest, both manifest pins, source and
+command inventories and per-command output hashes. Each build used a
+full parent tree verified with `layers.pinned`, without rebuilding
+the parent. To repeat, activate the relevant installation in a clean
+shell and choose unused directories for outputs. Run again with
+the corresponding reproduction trees.
+
+```sh
+python3 -B indexed/stream_pair.py --lean-root "$LEAN_ROOT" --series solo \
+  --build "$SIGNAL_TREE" "$FRESH_SOLO"
+python3 -B indexed/stream_pair.py --lean-root "$LEAN_ROOT" --series one \
+  --build "$SIGNAL_TREE" "$FRESH_ONE"
+python3 -B indexed/stream_pair.py --lean-root "$LEAN_ROOT" --series stream \
+  --build "$LINKED_TREE" "$FRESH_STREAM"
+```
+
+Use sufficient disk or RAM-backed space. See [the continuation
+note](ADVANCE.md) for the sparse checkout. The stored records are
+independent of the continued availability of build caches.
+
 ## Forwarding tables and fixed lists above the width
 
 Run from `verification/cloud/lean4lean`. These commands read all
