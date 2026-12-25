@@ -5,6 +5,59 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Two independent definitions and sharp policy cutoffs
+
+[Weave](weave/README.md) through `20b81fd0f` has 32 modules.
+Two fresh compilations each returned 216 responses of
+`Closed under the global context` in declaration order. Each
+ran `rocq check -o -bytecode-compiler yes` recursively over all 32
+targets without exclusions. Each checked 808 libraries, including
+20 LeanPort, 469 Joint and 18 Least libraries. Both runs used the
+same Rocq kernel version and host. The raw kernel transcripts differ.
+The normalized evidence and corresponding object hashes agree.
+
+Both kernel summaries report no axioms, type-in-type dependencies,
+unsafe (co)fixpoints or assumed positivity. The indices-not-mattering
+field lists eq_true, eq_dep, Joint.WrappedRunPattern.pat and eq.
+These are local results for this dependency closure. The separate
+195-target audit and the full correspondence remain open.
+
+The new [archive](../../evidence/lean4lean-weave-pair-v1.json.xz)
+has SHA-256
+`a4442759425c40027a6b58b687886b51f515454322429c69521fb77c22e28f4a`.
+The [reviewer](weave_pair.py) extends the Least pair and all its
+ancestors. Offline and LeanPort-pinned checks passed. The latter
+compared both fresh directories including sources, compiled objects
+and logs. In memory, all 20 manifest and 23 transcript changes were
+rejected. None of the earlier archives were replaced.
+
+Review the records from `verification/cloud/lean4lean`. These
+commands do not run Rocq. The optional fresh paths should point to
+corresponding local outputs.
+
+```sh
+python3 -B indexed/weave_pair.py
+python3 -B indexed/weave_pair.py --lean-root /workspace/leanport --controls \
+  --fresh /dev/shm/weave-left-v1 --fresh /dev/shm/weave-right-v1
+```
+
+To execute a fresh recursive check, first select a toolchain and
+the matching parent directories T through K described below. W
+must be a new directory. Repeat with the other toolchain and
+corresponding parents for the second check.
+
+```sh
+W=/dev/shm/fresh-weave
+python3 -B indexed/weave/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U" "$V" "$R" "$K" "$W"
+python3 -B indexed/weave_pair.py --fresh "$W"
+```
+
+The independent `node indexed/weave/check.mjs` experiment with
+Node v24.22.3 reproduced the doubling cutoffs. It also found a
+smaller candidate in a three-numeral grammar. The latter has no
+Rocq proof here. Neither experiment enters the kernel evidence.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
 ## Least fuel and the one-row classification
 
 The [Least series](least/README.md) through `46daeb44d` adds 23

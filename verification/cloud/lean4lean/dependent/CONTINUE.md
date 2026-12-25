@@ -1,5 +1,19 @@
 # Continuing the injectivity work
 
+**Checkpoint following `6e7fbfbb1`.** See [ADVANCE](../indexed/ADVANCE.md),
+[Weave](../indexed/weave/README.md) and [REPLAY](../indexed/REPLAY.md).
+Two checked independent rows now separate normal and eager reduction
+on the same typed query. The outer doubling family costs 2ⁿ + 2 rounds
+at depth n + 3 with checking fuel 2. The normal cutoff is 16 and
+the eager cutoff is 19. Original certificate equality and readback,
+frame chains and the two opposed Scott outcomes are covered in the
+specified common-bottom fragment. A smaller Church triple is still
+experimental. Next formalize its pending operand recurrence.
+Preserve the open S(1) and 195-target obligations and keep
+`full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `6d21c0cfe`.** See [ADVANCE](../indexed/ADVANCE.md),
 [the three cases](../indexed/least/README.md) and
 [REPLAY](../indexed/REPLAY.md). The weak head of the open body now

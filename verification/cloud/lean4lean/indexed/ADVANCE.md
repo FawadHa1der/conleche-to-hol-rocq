@@ -1,10 +1,59 @@
-# Continue from exact fuel and the classification of admitted programs
+# Continue from public composition and the two-policy separation
 
 Use only `research/dependent-observers`. Check actual resources,
 history and the live remote first. Preserve historical evidence.
 Leave Pages and scheduling alone. Keep `full_port_complete=false`
 and `proof_acceptance=false`. The successful historical 180-target
 audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `6e7fbfbb1`
+
+Read [Weave](weave/README.md) and [REPLAY](REPLAY.md) first.
+The two-declaration test below is solved. The new evidence pair
+extends Least, preserving both Total and Beta ancestry.
+
+* [Outcomes.opposed](weave/Outcomes.v) resolves C (D p) versus
+  C (D′ p) on the original declarations. The two inner definitions
+  have identical individual halting behavior. The composites have
+  opposite reflection and Scott results. [Price](weave/Price.v)
+  gives exact depth and savings relative to inlining for normalized
+  closed operands. [SeriesCost](weave/SeriesCost.v) and
+  [Outcomes.chain](weave/Outcomes.v) extend to finite chains of
+  literal frames, including the effect of the actual round caps.
+* [Series](weave/Series.v) separates public admission, certifiability
+  and realizability for finite independent rows from empty. The
+  public test includes freshness, nonreserved names, body typing
+  and fuel. [SeriesCert](weave/SeriesCert.v) covers original-history
+  equality even along routes that skip or reuse rows.
+* [Walk.rounds](weave/Walk.v) proves exponential round cost with
+  a fixed query and just two checked definitions. [Cutoff](weave/Cutoff.v)
+  proves the exact normal and eager thresholds. A 140-node outer body
+  passes checking with the query at fuel 2, always runs out of rounds
+  under normal reduction and returns I at eager depth 20. Local
+  inlining terminates. The body uses no recursive definitions.
+
+### Next proof after the doubling family
+
+[The independent experiment](weave/check.mjs) suggests a 34-node
+outer body made from the Church numerals 2, 3 and 4. It measures
+262,146 rounds at depth 17. Prove this first for the typed triple
+and then for arbitrary a, b, c ≥ 2 as in [the note](weave/README.md).
+Derive the declaration price via `BottomCost.analyze` and
+`PairCert.exact`. Model the effect of a transformer on any pending
+tail using [Stretch.next](weave/Stretch.v) and [Walk.tail](weave/Walk.v).
+Count the depth to the first exposed call separately from the
+rounds to the final tail. For arbitrary unary application trees,
+a useful intermediate language has a base action f and composition
+with a fixed iteration count. The first-call prefix must also bound
+the later depths. Test that invariant before extrapolating to
+arbitrary typed higher-order terms.
+
+[Dispatch](weave/Dispatch.v) leaves a real residual with substituted
+operands. A classifier that assumes those operands closed excludes
+the doubling witness. Open work also includes S(1), hostile ambient
+tables, the general selector collapse problem and the 195-target audit.
+
+---
 
 ## Checkpoint following `6d21c0cfe`
 
