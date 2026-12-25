@@ -140,7 +140,11 @@ replacement fails. Both constant outcomes make the Scott contract
 vacuous. The equivalence between reflection and the two probes
 Ω failing and λy.Ω succeeding also survives overflow.
 
-## Independent experiment and next proof
+## Independent experiment and subsequent proofs
+
+**Update.** [Chord](../chord/README.md) now proves both the
+higher-order recurrence and the three-numeral prediction below.
+These paragraphs document the experiments that preceded the proofs.
 
 Run `node indexed/weave/check.mjs` from `verification/cloud/lean4lean`.
 The [JavaScript evaluator](check.mjs) uses binder symbols, simultaneous
@@ -151,12 +155,12 @@ The first run exhausted an experimental 2.2 million step cap at n = 20.
 A 3.2 million cap completed the sweep and reproduced the two cutoffs.
 The script has no declaration checker and contributes no proof evidence.
 
-**Conjecture.** Use a second squarer H h f = h (h f) one type higher.
+**Initial conjecture.** Use a second squarer H h f = h (h f) one type higher.
 Replace Pₙ f by (Hⁿ δ) f. Finite runs at n = 0 through 4 measured
 4, 6, 18, 258 and 65,538 rounds with depths 4, 6, 10, 18 and 34.
 At n = 5 the 300,000-step exploratory cap stopped the run at round
 88,121 with peak depth 66. Neither termination nor total cost follows
-from this prefix. Test the formulas 2^(2^n) + 2 rounds and
+from this prefix. The predicted costs were 2^(2^n) + 2 rounds and
 2^(n+1) + 2 depth. A useful induction should track an operator's
 action on **arbitrary pending tails** and its maximum cost to the
 next name. Prove the higher squarer composes this action twice.
@@ -191,8 +195,8 @@ Under the rounds hypothesis, a finite BigInt search found 16 triples
 between the caps. It skips b^a over 19 since c ≥ 2. The unique smallest
 body in that search is (2, 3, 4). The evaluator independently counted
 the four rows above. This is an experimental lead restricted to this
-grammar. The 34-node candidate still needs a typing, admission,
-evaluation and minimality proof in Rocq.
+grammar. [Classify.witness and minimum](../chord/Classify.v) now establish the
+34-node result and minimality in this three-numeral grammar.
 
 This work leaves the general dependent-operand classifier, hostile
 ambient admission invariants, the broader selector collapse question,
