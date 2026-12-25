@@ -1,5 +1,23 @@
 # Continuing the injectivity work
 
+**Checkpoint following `3f421316e`.** See [ADVANCE](../indexed/ADVANCE.md),
+[the counterexample](../indexed/live/Twins.v), the
+[arity spectrum](../indexed/live/README.md) and [REPLAY](../indexed/REPLAY.md).
+Two definitions pass LeanPort's executable equality check, public
+admission and the same closed identity check. Their forwarding
+summaries agree. One reflects
+halting on all scoped raw replacements. The other succeeds on Ω.
+This does not type Ω. The continuation equation now covers arbitrary
+residuals. The exact singleton and shared spectra cover all arities.
+For a block of metadata identities before another ordinary named call,
+[Depth](../indexed/depth/README.md) proves a maximum charge.
+Next distinguish the two functions by tracking metadata inside the
+lambda and charging the beta step correctly. Preserve all historical
+evidence, S(1) as a hypothesis and the open 195-target audit.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+---
+
 **Checkpoint following `f7b0b930a`.** Start with [ADVANCE](../indexed/ADVANCE.md)
 and [REPLAY](../indexed/REPLAY.md). [Named forwarding](../indexed/link/README.md)
 now agrees with the indexed costs and full residuals. Successful

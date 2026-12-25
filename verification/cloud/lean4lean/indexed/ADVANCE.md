@@ -1,3 +1,87 @@
+# Continue from the equal definitions and the arity spectrum
+
+Use only `research/dependent-observers`. Check actual resources,
+history and the live remote first. Preserve historical evidence.
+Leave Pages and scheduling alone. Keep `full_port_complete=false`
+and `proof_acceptance=false`. The successful historical 180-target
+audit does not complete the [195-target audit](../../CONTINUE.md).
+
+## Checkpoint following `3f421316e`
+
+Start with [the two definitions](live/README.md), [Twins.v](live/Twins.v)
+and [the replay instructions](REPLAY.md). Both definitions are admitted
+from empty. Both give the same closed, checked identity query. They pass
+LeanPort's `check_defeq` and have identical binary forwarding tables.
+Both current quick classifiers agree on every word. Yet only one
+reflects halting under raw replacement by arbitrary closed lambda
+programs with any erasure-preserving assignment of arrow trees.
+The other returns a lambda even on Ω. The replacement itself has
+no typing certificate. This is a limitation of the summary and of
+using that equality test for this purpose.
+
+* [Compressed](live/Compressed.v) resumes the actual checker after
+  any forwarding prefix on ordered tables. It accounts for native
+  failures and both budgets, even at unrecognized residuals.
+  [Probe](live/Probe.v) extends the conclusive classifier and
+  proves stability. [Metadata](live/Metadata.v) separately proves
+  release through arbitrary positive metadata depth.
+* [Arity](live/Arity.v) and [Uniform](live/Uniform.v) solve the
+  shared spectrum at every arity. For k≥2 scale each count d to
+  (k−1)d+1 and use k-input addition chains. Typed identity targets
+  require positivity. [Threshold](live/Threshold.v) proves the
+  sharp criterion for a normal/eager disagreement on singleton
+  exposure. [Boundaries](live/Boundaries.v) transfers the four
+  binary policy targets to one typed graph with minimum 26 rows.
+  [Second](live/Second.v) gives the exact runner-up and joint cost
+  at every k,n≥2.
+* [ManySpectrum](MANY.md) already resolves the marker-family
+  question about total collapse and rounds. Neither that result
+  nor these execution results derive S(1), hostile selector
+  admission, or the full con-leche and con-agua correspondences.
+
+### Next proof
+
+Peel a maximal prefix of EMData nodes inside the body of a
+monomorphic lambda declaration. Distinguish projection from a
+suspended body. Start with a singleton residual, reconcile
+[Metadata.method](live/Metadata.v) with [Suspend](live/Suspend.v)
+at depth zero, and prove the exact suspended case at positive
+depth. The old two classifiers cannot distinguish the Twins
+environments. Require the new one to distinguish them. Use
+[Interrupt](live/Interrupt.v) for the first native failure and
+test unsupported literals at public preflight.
+
+The nonempty suffix now has a partial solution. [Depth](depth/README.md)
+proves that a block of metadata-wrapped identities before an ordinary
+named definition or assumption consumes the sum of its rounds but
+only the maximum depth charge. Next combine this with the previous
+binary path summary. Verify where the first name following the block
+comes from, and treat missing or unsupported lookup separately.
+Do not reuse the maximum rule for an arbitrary unknown endpoint.
+
+For a quantitative branch, minimize shared scaled targets for
+k≥3. The second-largest count controls a singleton gap. It need
+not control the minimum for a prescribed family. Use the
+independent [finite enumerator](live/circuits.mjs) as a test
+before attempting a reflected lower bound.
+
+### Audit and recovery
+
+Both [Live and Depth](REPLAY.md) passed paired recursive replay,
+with 21 new modules, 162 named queries closed per copy and 22
+further rejected changes. The JavaScript comparisons in live
+are separate finite experiments. The previous 210 indexed archives
+and their union counts are unchanged.
+
+Recheck the host checkout at `/dev/shm/observer-next` against GitHub.
+The persistent checkout at d49fb04a9 was left alone. The overlay
+had 420 KiB available. Use `TMPDIR=/dev/shm` and `python3 -B`.
+The two build caches are documented in REPLAY. Host RAM was
+17.6 GiB, the memory cgroup 16 GiB, five visible CPUs, quota four,
+no swap. The pre-existing OOM counters did not increase.
+
+---
+
 # Continue from the exact binary spectrum and named correspondence
 
 Use only `research/dependent-observers`. Verify resources, remote

@@ -149,7 +149,8 @@ Neither script imports Rocq or implements the declaration checker.
 For kernel evidence and replication see [REPLAY](../REPLAY.md).
 Next try peeling arbitrary outer metadata from the residual body
 and distinguishing projection from suspension. Preserve its depth
-charge and do not reset rounds. A projection with a nonempty suffix
-must hand control back to the named evaluator in the same beta round.
+charge and do not reset rounds. For a nonempty suffix,
+[Depth](../depth/README.md) proves the maximum charge for a block
+of projections before another ordinary named call.
 Test the two Twins tables first. The stronger classifier should give
 opposite answers there, while preserving every old conclusive answer.

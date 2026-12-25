@@ -5,6 +5,87 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Live endpoints, arities and metadata depth
+
+The proof sources through `eea871641` and `4d7c68615` add 21 modules
+and 162 closed named assumption queries in two disjoint new series.
+There were four successful recursive kernel checks. The two copies
+of each series produced identical object hashes and assumption logs,
+and distinct raw kernel logs. Both Rocq installations ran on this
+host. Neither pair represents an independent kernel implementation.
+
+| Series | Modules | Queries | Libraries per replay | Project imports and targets |
+|---|---:|---:|---:|---|
+| [Live](live/README.md) | 18 | 145 | 708 | 18 Live, 13 Count, 13 Bridge, 8 Front, 467 Joint, 20 LeanPort |
+| [Depth](depth/README.md) | 3 | 17 | 178 | 3 Depth, 2 Front, 9 LeanPort |
+
+Each kernel summary reported no axioms, type-in-type dependencies,
+unsafe (co)fixpoints or assumed positivity. The separate indices
+category lists eq_true, eq_dep and eq, plus Joint.WrappedRunPattern.pat
+for Live. Live uses `rocq check -o -bytecode-compiler yes` to reproduce
+the Count.Shared certificate. Depth uses `rocq check -o`. Neither
+excludes imports from recursive checking.
+
+From `verification/cloud/lean4lean`, review the archived transcripts
+with the following commands. Reviews do not start a new kernel run.
+
+```sh
+export LEAN_ROOT=/workspace/leanport
+python3 -B indexed/live_pair.py
+python3 -B indexed/live_pair.py --lean-root "$LEAN_ROOT" --controls
+python3 -B indexed/depth/audit.py --controls
+```
+
+[Live review](live_pair.py) checks the prior indexed records and
+the Bridge and Count pairs before checking the
+[Live archive](../../evidence/lean4lean-live-pair-v1.json.xz).
+Both the offline and source-pinned review paths passed. The latter
+rejected ten more manifest edits and six transcript edits.
+[Depth review](depth/audit.py) independently authenticates the
+namedmixed record digests and the Front pair before checking its
+[own archive](depth/pair.json.xz). Six more mutation tests passed.
+Both fresh outputs on each series were checked against the records.
+The 210 historical indexed archives retain their previous counts of
+1,320 project objects, 1,128 indexed modules and 8,982 queries.
+Bridge, Count and Live together add 56 modules and 479 queries
+outside those counts. Depth is listed separately, as is Front.
+
+To make fresh builds use the following commands. The two Count
+directories must come from the calls and shared drivers described
+below. [Live build](live/build.py) checks the pinned source and
+object inventories of both and merges them into a fresh directory
+only when every shared hash agrees. Depth uses the earlier Front
+objects and LeanPort directly.
+
+```sh
+source /tmp/sid/env
+export TMPDIR=/dev/shm
+T=/dev/shm/lean4lean-mixed-v1
+H=/dev/shm/front-left-v1
+B=/dev/shm/bridge-left-v1
+C=/dev/shm/repeat-calls-left-v1
+S=/dev/shm/vm-shared-left-v1
+L=/dev/shm/fresh-live
+D=/dev/shm/fresh-depth
+python3 -B indexed/live/build.py "$T" "$H" "$B" "$C" "$S" "$L"
+python3 -B indexed/depth/audit.py --build "$T" "$H" "$D"
+python3 -B indexed/live_pair.py --fresh "$L"
+python3 -B indexed/depth/audit.py --fresh "$D"
+```
+
+For the other side use `/tmp/toolchain-v1/env`,
+`/dev/shm/lean4lean-mixed-reproduction-v1`, the four right-side
+parent directories and new destinations. The paired runs used
+`/dev/shm/live-{left,right}-v1` and
+`/dev/shm/depth-{left,right}-v1`. No historical archive was replaced.
+A failed shortcut was to use count-calls alone for the typed 26-row
+proof. That directory lacks Count.Shared. The successful driver
+checks both parent archives. The proposed additive depth charge
+also failed on the checked examples. See [Depth](depth/README.md)
+for the proved replacement.
+
+`full_port_complete=false` and `proof_acceptance=false`.
+
 ## Named agreement and binary spectra
 
 From `verification/cloud/lean4lean` run the following to check the
