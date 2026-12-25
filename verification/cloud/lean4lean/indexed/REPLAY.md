@@ -5,6 +5,56 @@ Run from `verification/cloud/lean4lean` with the LeanPort source at
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two
 arity trees ran on the same host and used the same kernel implementation.
 
+## Least fuel and the one-row classification
+
+The [Least series](least/README.md) through `46daeb44d` adds 23
+modules with 258 named proofs. Both fresh compiles returned
+`Closed under the global context` on every query. Each recursive
+`rocq check -o -bytecode-compiler yes` checked all 23 targets
+without exclusions, covering 781 libraries including 20 LeanPort
+and 469 Joint modules. The installations use the same Rocq kernel
+version on the same host. Object hashes and normalized evidence
+agree. Raw kernel transcripts differ.
+
+Both summaries list no axioms, type-in-type dependencies, unsafe
+(co)fixpoints or assumed positivity. The separate field for
+indices not mattering lists eq_true, eq_dep, Joint.WrappedRunPattern.pat
+and eq. The source uses decidable equality on formulas in Model.unpack.
+
+The [archive](../../evidence/lean4lean-least-pair-v1.json.xz) has
+SHA-256 `190c6f0242681a884e83a9c5cc4de86aa1fb3d67ecfa2b78050b87a2860ca408`. The [reviewer](least_pair.py) checks the Relay
+parent and its full ancestry. Offline and LeanPort-pinned reviews
+passed. Both fresh directories matched the evidence, including
+sources, compiled objects and transcripts. The reviewer rejected
+19 manifest changes and 17 transcript changes in memory.
+
+From `verification/cloud/lean4lean`, review the records without
+running Rocq. The two `--fresh` paths are optional and should
+point to local outputs if present.
+
+```sh
+python3 -B indexed/least_pair.py
+python3 -B indexed/least_pair.py --lean-root /workspace/leanport --controls \
+  --fresh /dev/shm/least-left-v1 --fresh /dev/shm/least-right-v1
+```
+
+For a fresh replay, use one side's toolchain and matching parents
+through R as in the next section. Choose a new output path on each
+side. Repeat with the other toolchain and parents.
+
+```sh
+K=/dev/shm/fresh-least
+python3 -B indexed/least/build.py "$T" "$H" "$B" "$C" "$S" "$L" "$D" "$P" "$X" "$F" "$Z" "$U" "$V" "$R" "$K"
+python3 -B indexed/least_pair.py --fresh "$K"
+```
+
+The independent experiment `node indexed/least/check.mjs` exercises
+finite syntax, proof search, single contractions and batch counts.
+It also tests an inlined composition that motivates the next proof.
+The experiment contributes no proof assumptions. This evidence
+does not complete the 195-target audit. Keep `full_port_complete=false`
+and `proof_acceptance=false`.
+
 ## Guarded computation, graph certificates and the width spectrum
 
 Sources through `b66168514` add [Relay](relay/README.md) with 21
