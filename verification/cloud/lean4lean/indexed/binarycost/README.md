@@ -62,3 +62,32 @@ budget 34 without a witness. At 35 it found the prefix after 371,794
 calls. The script reconstructs all unshifted scores and checks the
 final graph. Neither visit count is a proof assumption. The Rocq
 lower bound uses the separate backwards test.
+
+## Every width and every body-dependent rewrite budget
+
+[Transfer.public](Transfer.v) lifts the finite decision procedure to
+the guarded beta and let transformation at any function from bodies
+to budgets. All positive targets are allowed. The lower bound uses
+chronology of translated declarations. For the converse the original
+tagged graph stays unchanged at every budget. These are feasibility
+results over all tables. Individual tables can expose additional
+forwarding rows after rewriting.
+
+For the four targets and unrestricted row count,
+[Transfer.spectrum](Transfer.v) gives the same minimum on these
+public sources and on the typed let family. With the listed row
+budget each minimum is attainable. At any smaller row budget the
+same minimum is impossible.
+
+| Maximum width | Minimum references | Minimum rows at that expense |
+|---|---:|---:|
+| 0 | Impossible | — |
+| 1 | 999,999 | 1,000,000 |
+| 2 | 45 | 26 |
+| 3 | 40 | 20 |
+| 4 | 40 | 18 |
+| At least 5 | 40 | 16 |
+
+The unary proof works for any finite target list. An increasing chain
+of identities and unary calls through score d needs exactly d rows
+and d−1 references, and provides every smaller positive score too.
