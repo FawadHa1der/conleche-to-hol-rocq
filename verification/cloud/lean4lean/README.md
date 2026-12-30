@@ -4,6 +4,10 @@
 > Dependent product cancellation now holds in the reachable singleton.
 > The remaining injectivity field is equivalent to removing one unused
 > assumption from a comparison at one fresh argument.
+> [A local repair](indexed/cancel/Repair.v) recovers a well-typed
+> dependent section from the submitted program’s constructor answers.
+> [The exact limit](indexed/cancel/Carrier.v) explains why this
+> construction still leaves the general question open.
 
 > **Reachable histories.** [When the checker rebuilds a variable](indexed/reach/README.md)
 > gives a two-call counterexample from empty and explains the remaining

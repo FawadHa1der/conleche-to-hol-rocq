@@ -8,6 +8,18 @@ Every closed box reduces to a constructor. Even all closed inputs together
 fail to distinguish the identity and rebuild functions, although a fresh
 variable distinguishes them in every well-formed extension.
 
+**Fresh field checkpoint.** [Field](cancel/Field.v) proves a complete
+constructor test for two waiting functions and conditional cancellation
+under a visibility or proof hypothesis. [OneSide](cancel/OneSide.v)
+shows the one-sided test fails. [Projector](cancel/Projector.v)
+classifies its fixed points. [Repair](cancel/Repair.v) builds a
+well-typed replacement from the submitted value. The original remains
+invalid. [Carrier](cancel/Carrier.v) shows unrestricted cancellation
+even for constant motives and methods would suffice for injectivity.
+Next isolate a witness for a waiting right endpoint in the smaller
+context, starting from a genuine equality in the larger one. Constructor
+agreement alone is insufficient.
+
 The open target is [Fresh.fresh_test](cancel/Fresh.v), equivalent to
 `DefEqInjectivity Reach.Positive.model`. Work on comparisons of functions
 applied to one generic argument, removing only the extra bottom binder.
