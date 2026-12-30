@@ -6,6 +6,8 @@
 > assumption from a comparison at one fresh argument.
 > [A local repair](indexed/cancel/Repair.v) recovers a well-typed
 > dependent section from the submitted program’s constructor answers.
+> [Two accepted histories](indexed/cancel/Public.v) now have the
+> same rebuilt environment but different validity.
 > [The exact limit](indexed/cancel/Carrier.v) explains why this
 > construction still leaves the general question open.
 

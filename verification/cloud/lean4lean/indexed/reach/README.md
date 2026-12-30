@@ -25,6 +25,13 @@ the concrete rows. *Realizable* means the decoded declarations have a
 `VEnvDeclsWF` derivation. *Certified* additionally requires the exact
 `DefEqInjectivity` record for the resulting environment.
 
+[A controlled replay experiment](../cancel/Public.v) changes only the
+opaque body, using a [derived replacement](../cancel/Repair.v). Both
+calls pass at the same fuel. The repaired history is realizable and the
+original one is not, yet they have the same reconstructed environment.
+The interactive [comparison](https://fawadha1der.github.io/conleche-to-hol-rocq/discoveries/#histories)
+shows which information each stage retains.
+
 ## A two-call example
 
 1. [Probe.generated](Probe.v) uses `admit_inductive` at fuel 8. The family

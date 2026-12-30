@@ -163,8 +163,39 @@ equality. These statements allow additional well-formed ambient contexts.
 value and family. The original lacks the requested dependent type, its
 local check succeeds, and its repair is definitionally equal at the
 requested type to the independently written section from Example.
-This theorem changes the submitted program. It establishes neither
-acceptance by a modified checker nor a general repair for histories.
+The construction changes the submitted program. It does not change
+the checker or repair an existing history in place.
+
+## Two public submissions, one rebuilt environment
+
+[Public.same_header](Public.v) runs the original checker on the two
+bodies, starting each time from the same generated table. The fuel is
+12 in both runs. The name, opaque kind and requested dependent type
+are identical. One body is the original proposal. The other is the
+surface expression for P x, with the original proposal still present
+in the branch. Both requests are accepted. The new row reads back as
+the exact expression from Repair. Exactly the second history is
+declaratively well formed.
+
+[Public.one_environment](Public.v) proves both outputs rebuild to
+the very same semantic environment and satisfy the project's
+correspondence relation with it. The scanner reads opaque bodies but
+[installation](../PrefixMatchReplay.v) adds no equation for them.
+Consequently [Public.no_environment_test](Public.v) rules out **any**
+predicate of the reconstructed environment alone deciding realizability
+for all readable successful single admissions from reachable realizable
+tables. The obstruction is loss of information at installation.
+It applies even to predicates that need not be computable.
+
+[Public.future_pair](Public.v) preserves this distinction under identical
+further ordinary rows whenever the extended repaired history is realizable.
+This concerns replay of the same rows. The theorem does not assert that
+future checker calls on different concrete tables return identical answers.
+
+[Public.conditional_certification](Public.v) records exactly what would
+follow if the open injectivity field holds. The repaired output would
+be certifiable and the original output would still fail even realizability.
+This would refute Gap.preserves. The hypothesis is still open.
 
 ## Why removal of the binder is still open
 
@@ -198,22 +229,26 @@ From `verification/cloud/lean4lean`, use the Lean4Lean repository at
 `5aaf5789ca978a823f2bca76d8882281b61cdf79` as LEAN_ROOT and the Linux
 Rocq 9.2 / OCaml 5.4.1 toolchain. The first command checks archived evidence
 and local proof sources. The second also compares upstream sources.
+The third command runs negative controls against in-memory copies of the
+archive, including a missing kernel check of the impossibility theorem.
 The final two commands require new output paths. A verified existing
 Reach build can be reused by running only the final build command.
 
 ```sh
 python3 -B indexed/cancel/replay.py
 python3 -B indexed/cancel/replay.py --lean-root "$LEAN_ROOT"
+python3 -B indexed/cancel/test_replay.py
 source ../activate-linux.sh
 python3 -B indexed/reach/replay.py --lean-root "$LEAN_ROOT" --build "$REACH_BUILD" --jobs 4
 python3 -B indexed/cancel/replay.py --lean-root "$LEAN_ROOT" \
   --parent-build "$REACH_BUILD" --build "$CANCEL_BUILD"
 ```
 
-The [v5 archive](../../../evidence/lean4lean-cancel-v5.json.xz) verifies
-247 parent object hashes and records 36 freshly compiled modules, 387
-closed queries and the recursive check of 450 libraries. No axioms,
+The [v6 archive](../../../evidence/lean4lean-cancel-v6.json.xz) verifies
+247 parent object hashes and records 37 freshly compiled modules, 400
+closed queries and the recursive check of 451 libraries. No axioms,
 type-in-type, unsafe recursive definitions or assumed positivity were
-reported. The first four archives remain at commits a4eb10c4b, bad5b2ed0,
-97c87e5d2 and 305e46c43 with their corresponding source snapshots. The independent 195-target
-audit is paused. Keep `full_port_complete=false` and `proof_acceptance=false`.
+reported. The first five archives remain at commits a4eb10c4b, bad5b2ed0,
+97c87e5d2, 305e46c43 and 56d28debe with their corresponding source
+snapshots. The independent 195-target audit is paused.
+Keep `full_port_complete=false` and `proof_acceptance=false`.

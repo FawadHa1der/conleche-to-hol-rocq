@@ -8,6 +8,15 @@ Every closed box reduces to a constructor. Even all closed inputs together
 fail to distinguish the identity and rebuild functions, although a fresh
 variable distinguishes them in every well-formed extension.
 
+**Opaque replay checkpoint.** [Public](cancel/Public.v) runs both
+submissions through the unchanged checker at fuel 12. Both histories
+are reachable. Only the repaired history is realizable. Both have
+the very same rebuilt environment. No predicate of that environment
+alone can decide history validity on these inputs. The separation
+persists under identical ordinary rows if the repaired extension is
+realizable. Keep evidence about the checked bodies. For certification
+read Public.conditional_certification and Gap.exact_premise.
+
 **Fresh field checkpoint.** [Field](cancel/Field.v) proves a complete
 constructor test for two waiting functions and conditional cancellation
 under a visibility or proof hypothesis. [OneSide](cancel/OneSide.v)
