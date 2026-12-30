@@ -40,3 +40,31 @@ function locationMarker(){
 }
 window.addEventListener("scroll",locationMarker,{passive:true});
 locationMarker();
+
+// Render the three stages proved for the two opaque rows in Cancel.Public.
+const auditStages = {
+  submitStage: [
+    "Accept", "Accept",
+    "Opaque declaration at fuel 12.", "Same signature and fuel, with a new body.",
+    "The public checker accepts both submissions."
+  ],
+  bodyStage: [
+    "λ b, Sort 1", "F D (λ p, candidate (C p))",
+    "The body lacks the proposed dependent type.",
+    "The branch is well typed. Elimination gives the requested result.",
+    "Only the repaired history has a well-formed declarative derivation."
+  ],
+  replayStage: [
+    "name : Π b, D b", "name : Π b, D b",
+    "No equation for the opaque body.", "No equation for the opaque body.",
+    "The two rebuilt environments are identical. Replay alone cannot distinguish the histories."
+  ]
+};
+const auditFields = ["bodyLeft", "bodyRight", "noteLeft", "noteRight", "bodyResult"];
+for (const [stage, content] of Object.entries(auditStages)) {
+  $(stage).addEventListener("click", () => {
+    for (const id of Object.keys(auditStages)) $(id).setAttribute("aria-pressed", String(stage === id));
+    auditFields.forEach((id,i) => { $(id).textContent = content[i]; });
+    $("bodyResult").classList.toggle("alert", stage === "bodyStage");
+  });
+}

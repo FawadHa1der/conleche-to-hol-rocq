@@ -4,7 +4,7 @@ title: One value, many types
 ---
 # One value, many types
 
-> **New research article** — [When a variable looks like a constructor](./discoveries/). Two functions agree on every closed input. A fresh variable separates them. Explore the interactive examples, the dependent product theorem and the remaining proof obligation.
+> **New research article** — [When a variable looks like a constructor](./discoveries/). Two functions agree on every closed input. A fresh variable separates them. Compare [two histories that rebuild to the same environment](./discoveries/#histories), inspect a [verified program repair](./discoveries/#repair), and explore the dependent product theorem and the remaining proof obligation.
 
 *Reconstructed research note · dependent observers*
 
