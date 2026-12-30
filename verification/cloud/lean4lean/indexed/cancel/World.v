@@ -7,7 +7,11 @@ From Cancel Require Export Site.
 Set Implicit Arguments.
 Unset Strict Implicit.
 
-Definition reflects (R : Rel) := forall x y, Headless x -> Headless y -> R x y.
+(** Reflection is only required for an open target. With no variables,
+    the identity substitution is valid without any neutral inhabitants.
+    This distinction forces a real constructor at every closed B. *)
+Definition OpenSite W := target W <> nil.
+Definition reflects W (R : Rel) := OpenSite W -> forall x y, Headless x -> Headless y -> R x y.
 
 Definition tested W A (R : Rel) : Rel := fun x y => R x y /\ eqw W x y A.
 
@@ -49,16 +53,16 @@ Proof. intros E H x x' y X K. apply H; [exact X|apply (sw_convert x x' E); exact
 
 Definition exposes W x p := Wh x (HTag p) /\ eqw W x (VApp C p) B.
 Definition Box W (R : Rel) : Rel := fun x y =>
-  (Headless x /\ Headless y) \/
+  (OpenSite W /\ Headless x /\ Headless y) \/
   exists p q, exposes W x p /\ exposes W y q /\ tested W prop R p q.
 
 Inductive GCode (W : Site) (tab : nat -> Rel) :
     nat -> VExpr -> Rel -> Prop :=
 | gc_stuck A k T :
-    Headless A -> Ext T full -> GCode W tab k A T
+    Headless A -> OpenSite W -> Ext T full -> GCode W tab k A T
 | gc_sort A u T :
     Wh A (HSort u) -> Ext T (tab (evaluates W u)) ->
-    PER T -> reflects T -> Stable W A T ->
+    PER T -> reflects W T -> Stable W A T ->
     GCode W tab (S (evaluates W u)) A T
 | gc_prop P A B T :
     Wh P (HPi A B) -> supp W A B 0 -> Ext T full ->
@@ -67,11 +71,11 @@ Inductive GCode (W : Site) (tab : nat -> Rel) :
     Wh P (HPi A B) -> supp W A B (S j) -> GCode W tab i A R ->
     (forall x, tested W A R x x -> GCode W tab (S j) (vinst0 B x) (F x)) ->
     Ext T (tested_arrow W A R F) ->
-    PER T -> reflects T -> Stable W P T ->
+    PER T -> reflects W T -> Stable W P T ->
     GCode W tab (Nat.max i (S j)) P T
 | gc_box A T :
     Wh A HB -> Ext T (Box W (tab 0)) ->
-    PER T -> reflects T -> Stable W A T ->
+    PER T -> reflects W T -> Stable W A T ->
     GCode W tab 1 A T.
 
 Section Basic.
@@ -82,9 +86,9 @@ Proof.
   intros E; destruct E; eauto using per_ext, per_full, ext_sym.
 Qed.
 
-Lemma gc_neutral k A R : GCode W tab k A R -> reflects R.
+Lemma gc_neutral k A R : GCode W tab k A R -> reflects W R.
 Proof.
-  intros E; destruct E; try assumption; intros x y X Y;
+  intros E; destruct E; try assumption; intros _ x y X Y;
     match goal with H : Ext _ full |- _ => apply H; exact I end.
 Qed.
 
@@ -97,7 +101,7 @@ Qed.
 Lemma gc_wh k A B R : GCode W tab k A R -> Same A B -> sw W A B -> GCode W tab k B R.
 Proof.
   intros E; destruct E; intros X K.
-  - apply gc_stuck; [apply (headless_wh X)|]; assumption.
+  - apply gc_stuck; [apply (headless_wh X)| |]; assumption.
   - eapply gc_sort; [eauto using same_fwd|assumption|assumption|assumption|eauto using stable_conv].
   - eapply gc_prop; eauto using same_fwd.
   - eapply gc_pi; [eapply same_fwd; eassumption|eassumption|eassumption
@@ -110,13 +114,13 @@ Proof.
   intros E; destruct E; intros X.
   - eapply gc_stuck; eauto using ext_sym, ext_trans.
   - eapply gc_sort; eauto using ext_sym, ext_trans, per_ext, stable_ext.
-    intros x y U V; apply X; auto.
+    intros K x y U V; apply X; auto.
   - eapply gc_prop; eauto using ext_sym, ext_trans.
   - eapply gc_pi; [eassumption|eassumption|eassumption|eassumption
     |eauto using ext_trans, ext_sym|eauto using per_ext| |eauto using stable_ext].
-    intros x y U V; apply X; auto.
+    intros K x y U V; apply X; auto.
   - eapply gc_box; eauto using ext_sym, ext_trans, per_ext, stable_ext.
-    intros x y U V; apply X; auto.
+    intros K x y U V; apply X; auto.
 Qed.
 
 Lemma gc_zero A R : GCode W tab 0 A R -> Ext R full.
@@ -127,7 +131,7 @@ Qed.
 Lemma gc_unique k A R : GCode W tab k A R ->
   forall l T, GCode W tab l A T -> Ext R T.
 Proof.
-  intros E. induction E as [A k T W0 X|A u T W0 X P D S0|
+  intros E. induction E as [A k T W0 O X|A u T W0 X P D S0|
     A A0 B T W0 C X|A A0 B i j R F T W0 Z D ID C IC X P H S0|A T W0 X P D S0].
   all: intros l T' E; inversion E; subst;
     try match goal with
@@ -233,11 +237,11 @@ Proof. eauto using sortG_trans, sortG_sym. Qed.
 Lemma sortG_right k A B : sortG W k A B -> sortG W k B B.
 Proof. eauto using sortG_trans, sortG_sym. Qed.
 
-Lemma sortG_reflects k : reflects (sortG W k).
+Lemma sortG_reflects k : reflects W (sortG W k).
 Proof.
-  intros A B H K. apply sortG_iff. exists full.
-  split; [apply gc_stuck; [exact H|apply ext_refl]|].
-  split; [apply gc_stuck; [exact K|apply ext_refl]|apply tracks_headless; assumption].
+  intros O A B H K. apply sortG_iff. exists full.
+  split; [apply gc_stuck; [exact H|exact O|apply ext_refl]|].
+  split; [apply gc_stuck; [exact K|exact O|apply ext_refl]|apply tracks_headless; assumption].
 Qed.
 
 Lemma sortG_code u :
@@ -285,8 +289,8 @@ Proof. eapply mem_ext, sortG_code. Qed.
 Lemma mem_zero A B : sortG W 0 A B -> Ext (Mem W A) full.
 Proof. intros E; apply (gc_zero (mem_code E)). Qed.
 
-Lemma mem_neutral A : reflects (Mem W A).
-Proof. intros x y H K k R D. exact (gc_neutral D H K). Qed.
+Lemma mem_neutral A : reflects W (Mem W A).
+Proof. intros O x y H K k R D. exact (gc_neutral D O H K). Qed.
 
 Lemma mem_stable A : Stable W A (Mem W A).
 Proof. intros x x' y U V H k R D. exact (gc_stable D U V (H _ _ D)). Qed.

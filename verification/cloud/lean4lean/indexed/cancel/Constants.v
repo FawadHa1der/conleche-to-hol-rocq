@@ -13,11 +13,11 @@ Context {W : Site}.
 Lemma box_per R : PER R -> PER (Box W R).
 Proof.
   intro P. constructor.
-  - intros x y [[X Y]|[p [q [X [Y Z]]]]].
+  - intros x y [[O [X Y]]|[p [q [X [Y Z]]]]].
     + left; auto.
     + right. exists q,p. exact (conj Y (conj X (test_flip P Z))).
-  - intros x y z [[X Y]|[p [q [X [[Y K] [U E]]]]]]
-      [[Y' Z]|[q' [r [[Y' K'] [Z [V D]]]]]].
+  - intros x y z [[O [X Y]]|[p [q [X [[Y K] [U E]]]]]]
+      [[_ [Y' Z]]|[q' [r [[Y' K'] [Z [V D]]]]]].
     + left; auto.
     + contradiction (Y _ Y').
     + contradiction (Y' _ Y).
@@ -28,8 +28,8 @@ Qed.
 
 Lemma box_stable R : Stable W B (Box W R).
 Proof.
-  intros x x' y S K [[X Y]|[p [q [[X H] L]]]].
-  - left; split; [apply (headless_wh S); exact X|exact Y].
+  intros x x' y S K [[O [X Y]]|[p [q [[X H] L]]]].
+  - left; split; [exact O|]. split; [apply (headless_wh S); exact X|exact Y].
   - right. exists p,q. split; [|exact L]. split; [apply S; exact X|].
     exact (VDF_trans (VDF_symm K) H).
 Qed.
@@ -37,7 +37,7 @@ Qed.
 Lemma box_code : decodeG W 1 B (Box W (sortG W 0)).
 Proof.
   apply gc_box; [constructor|apply ext_refl|apply box_per, sortG_per|
-    intros x y X Y; left; auto|apply box_stable].
+    intros O x y X Y; left; auto|apply box_stable].
 Qed.
 
 Lemma box_sorted : sortG W 1 B B.
@@ -146,8 +146,8 @@ Proof.
   apply mem_build. intros x y [T E].
   change (Mem W (result_ty m f x) (Retract.eliminate u m f x) (Retract.eliminate v n g y)).
   rewrite result_eq. change (Mem W B x y) in T. apply (mem_ext box_code) in T.
-  destruct T as [[X Y]|[p [q [X [Y P]]]]].
-  - apply mem_neutral; apply stuck_rec; assumption.
+  destruct T as [[O [X Y]]|[p [q [X [Y P]]]]].
+  - apply mem_neutral; [exact O| |]; apply stuck_rec; assumption.
   - pose proof (proj2 X) as xp.
     assert (tx : Term W B x (VApp C p)).
     { split; [apply (mem_ext box_code)|exact xp].

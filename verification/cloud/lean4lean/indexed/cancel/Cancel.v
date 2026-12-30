@@ -14,9 +14,9 @@ Unset Strict Implicit.
 Section Readback.
 Context {W : Site}.
 
-Lemma good_headless G s : Sub W G s s -> (forall i, Headless (s i)) -> Good W G s s.
+Lemma good_headless G s : OpenSite W -> Sub W G s s -> (forall i, Headless (s i)) -> Good W G s s.
 Proof.
-  intros S N. constructor; [exact S|exact S|].
+  intros O S N. constructor; [exact S|exact S|].
   revert s S N. induction G as [|A G IH]; intros s S N; [exact I|].
   inversion S as [|s1 s2 Gamma C u T D Y]; subst.
   pose proof (IH _ T (fun i => N (Datatypes.S i))) as F.
@@ -24,12 +24,17 @@ Proof.
   split; [exact F|]. split.
   - exists (evaluates W u). apply (sees_type (interpret_strong
       (VIsDefEq_strong Retract.wf (VCtxSubstEq_wf T) D)) E).
-  - apply mem_neutral; apply N.
+  - apply mem_neutral; [exact O|apply N|apply N].
 Qed.
 
 Lemma good_identity : Good W (target W) vsubst_id vsubst_id.
 Proof.
-  apply good_headless.
+  destruct (target W) as [|a rest] eqn:t.
+  { pose proof (VCtxSubstEq_id (VEnvWF_closed Retract.wf) (site_wf W)) as sub.
+    rewrite t in sub. constructor; [unfold Sub; rewrite t; exact sub|
+      unfold Sub; rewrite t; exact sub|exact I]. }
+  rewrite <- t. apply good_headless.
+  - unfold OpenSite. rewrite t. discriminate.
   - exact (VCtxSubstEq_id (VEnvWF_closed Retract.wf) (site_wf W)).
   - intros i. intros h X; inversion X.
 Qed.

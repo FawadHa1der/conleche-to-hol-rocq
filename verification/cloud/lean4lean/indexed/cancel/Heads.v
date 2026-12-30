@@ -47,7 +47,7 @@ Proof.
   pose proof (align_eq wg (VHasType_app (tc Focus.known _) tp) (ex_intro _ _ h)) as eq.
   pose proof (@observe_term W _ _ B eq) as M. apply (mem_ext box_code) in M.
   assert (seen : Wh (VApp C p) (HTag p)) by repeat constructor.
-  destruct M as [[empty _]|[a [q [[wa _] [[wq _] [_ e]]]]]].
+  destruct M as [[_ [empty _]]|[a [q [[wa _] [[wq _] [_ e]]]]]].
   - contradiction (empty _ seen).
   - pose proof (wh_unique seen wa) as same. inversion same; subst.
     exists q. exact (conj wq e).

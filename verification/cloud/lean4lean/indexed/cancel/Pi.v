@@ -64,9 +64,9 @@ Proof.
   intros H h E. inversion E; subst; eapply H; eassumption.
 Qed.
 
-Lemma arrowsG_neutral A B : reflects (arrowsG W A B).
+Lemma arrowsG_neutral A B : reflects W (arrowsG W A B).
 Proof.
-  intros f g H K x y E. apply mem_neutral; apply headless_app; assumption.
+  intros O f g H K x y E. apply mem_neutral; [exact O| |]; apply headless_app; assumption.
 Qed.
 
 Lemma arrowsG_prop A B : Fiber W A B B 0 -> Ext (arrowsG W A B) full.
