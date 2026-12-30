@@ -1,5 +1,12 @@
 # Continuing the injectivity work
 
+**Checkpoint following `57a0e2c71`.** [FibreCheck](../indexed/fibrecheck/README.md) answers the
+ordinary admission question negatively for arbitrary certified prefixes.
+The example is unreachable from empty under the two admission APIs.
+Continue with readable, reachable histories using `Counts.shape` to
+recover generated block boundaries. Preserve the earlier audits and keep
+`full_port_complete=false` and `proof_acceptance=false`.
+
 **Checkpoint following `740f7afee`.** Read [ADVANCE](../indexed/ADVANCE.md)
 and [REPLAY](../indexed/REPLAY.md). [Grove](../indexed/grove/README.md)
 proves the 34-node minimum across all numeral application trees in
