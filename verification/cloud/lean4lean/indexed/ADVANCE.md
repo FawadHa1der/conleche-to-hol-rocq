@@ -1,5 +1,26 @@
 # Continue from selector thresholds and executable checker failures
 
+**Reach checkpoint through `3e69c170a`.** Read [Reach](reach/README.md)
+and run `python3 -B indexed/reach/replay.py` from `verification/cloud/lean4lean`.
+The two public calls from empty disprove general admission for readable,
+realizable predecessors. Both a header and a body fail on the same
+generated singleton. All three concrete oracle contracts in the pinned
+LeanPort InferSoundness file fail there. [Spine](reach/Spine.v) proves
+typed delta preservation for arbitrary applications over reachable
+reconstructed histories.
+
+The remaining case requires both reachability and certification.
+Start at [Gate.criterion](reach/Gate.v) for the exact two expression
+tests. [Gap.conditional](reach/Gap.v) turns injectivity of
+`Reach.Positive.model` into a certified counterexample. Work on
+[Pull.remaining](reach/Pull.v) and use [Retract](reach/Retract.v)
+to distinguish generic variables from constructor values.
+[Collapse](reach/Collapse.v) rules out reflecting all endpoint
+equalities from the translation to empty. Keep both flags false and
+leave the paused audit, Pages and scheduling unchanged.
+
+## Earlier checkpoint
+
 **Checkpoint following `57a0e2c71`.** [FibreCheck](fibrecheck/README.md) answers the
 ordinary admission question negatively for arbitrary certified prefixes.
 The example is unreachable from empty under the two admission APIs.

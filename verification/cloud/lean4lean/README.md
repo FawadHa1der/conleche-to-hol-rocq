@@ -1,5 +1,9 @@
 # What can one Lean kernel prove about another?
 
+> **Reachable histories.** [When the checker rebuilds a variable](indexed/reach/README.md)
+> gives a two-call counterexample from empty and explains the remaining
+> injectivity condition for certified histories.
+
 > **Follow-up.** [Dependent observers and Lean4Lean injectivity](dependent/README.md)
 > proves all four structural fields for empty and pure environments,
 > recovers open dependent judgments, and gives counterexamples for

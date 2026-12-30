@@ -1,5 +1,19 @@
 # Checking the indexed results
 
+## Reachable histories
+
+[Reach](reach/README.md) includes a parallel replay and the source
+pin for LeanPort. From `verification/cloud/lean4lean`, run
+`python3 -B indexed/reach/replay.py`. Supply `--lean-root "$LEAN_ROOT"`
+to compare upstream sources as well. Add
+`--build "$NEW_DIR" --jobs 4` to compile into a new directory.
+Reach used Rocq 9.2 and OCaml 5.4.1. Its two final recursive checks
+each covered 412 libraries. The 247 compiled objects matched across
+the staged and clean builds. The new 20 modules have 173 closed
+queries. The additional pinned InferSoundness file has eight.
+
+## Earlier runs
+
 Run from `verification/cloud/lean4lean` with the LeanPort source at
 `5aaf5789ca978a823f2bca76d8882281b61cdf79`. The builds here used
 Rocq 9.3.1 and OCaml 5.5.2. The two toolchain extractions and two

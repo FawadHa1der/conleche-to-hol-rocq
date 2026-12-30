@@ -1,5 +1,10 @@
 # A certificate can miss a change in computation
 
+> **Follow-up.** [Reach](../reach/README.md) recovers the exact
+> generated boundaries and proves typed unfolding for arbitrary
+> applications. A different counterexample is reachable and has a
+> well-formed predecessor. Its full certification remains open.
+
 The first question in [ADVANCE](../ADVANCE.md) has a negative answer
 for an arbitrary certified prefix. The stronger question for prefixes
 generated from empty remains open.

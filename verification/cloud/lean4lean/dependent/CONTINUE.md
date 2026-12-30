@@ -1,5 +1,17 @@
 # Continuing the injectivity work
 
+**Reach checkpoint through `3e69c170a`.** Start at
+[Reach](../indexed/reach/README.md) and [ADVANCE](../indexed/ADVANCE.md).
+Readable admission from a reachable well-formed history fails for a
+generated one-field structure. Reachability plus full certification
+remains open. [Gate](../indexed/reach/Gate.v) gives an exact criterion.
+[Pull.remaining](../indexed/reach/Pull.v) isolates product cancellation
+and cancellation of a constant lambda over a bottom type for the
+candidate prefix. Recheck `indexed/reach/replay.py` before building.
+Keep `full_port_complete=false` and `proof_acceptance=false`.
+
+## Earlier checkpoints
+
 **Checkpoint following `57a0e2c71`.** [FibreCheck](../indexed/fibrecheck/README.md) answers the
 ordinary admission question negatively for arbitrary certified prefixes.
 The example is unreachable from empty under the two admission APIs.
