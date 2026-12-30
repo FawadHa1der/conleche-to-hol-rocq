@@ -13,10 +13,11 @@ sys.path.insert(0, str(HERE.parent))
 from reach import replay as reach
 from reach.replay import digest, module, require
 
-ARCHIVE = reach.EVIDENCE / 'lean4lean-cancel-v1.json.xz'
-PIN = '56a3ac9878e577567400b8467b788bf279961511e310c346f0afb6f7225a6370'
+ARCHIVE = reach.EVIDENCE / 'lean4lean-cancel-v2.json.xz'
+PIN = 'c6a2313088e3d1d405d0d1a2095df2fe10845e35efc38ee3610c4c8fd104497b'
 ORDER = ('Strength Rank Machine Site World Pi Env Interpret Extra Constants '
-         'Sound Cancel').split()
+         'Sound Cancel Lift Subject Recover Typed Steps Compute Trees Heads '
+         'TreeRules Visible Residual Boundary').split()
 
 
 def inventory(parent):
@@ -27,6 +28,10 @@ def inventory(parent):
         sources[dest] = digest(path)
         # Local lemmas still produce kernel constants and need their own query.
         source = re.sub(r'^Local ', '', path.read_text(), flags=re.M)
+        # Count explicitly requested induction schemes like the other results.
+        # The recursive check requires the corresponding kernel constants.
+        source = re.sub(r'^(?:Combined Scheme |Scheme |  with )(\w+)(?= (?::=|from ))',
+                        r'Lemma \1', source, flags=re.M)
         queries[dest] = sorted(reach.query_names(dest, source))
     require(len(sources) == len(ORDER), 'duplicate module')
     return dict(parent=reach.PIN, version=parent['version'], lean_revision=parent['lean_revision'],
