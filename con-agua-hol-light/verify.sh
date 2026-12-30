@@ -249,6 +249,10 @@ X64_MODS=(
   x64_numeric_main_boot
   x64_numeric_main_fstat
   x64_numeric_main_map_close
+  x64_numeric_main_region_setup
+  x64_numeric_main_region_loop
+  x64_numeric_main_read_loop
+  x64_numeric_main_buffered_abi
 )
 
 cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
@@ -330,7 +334,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 echo "4. Executing ConAgua HOL Light abstract model verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
 
-echo "5. Compiling and kernel-verifying all 53 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / Sized-Host / Decode-Checker / ELF-Checker-Exec / ELF-Relocations / ELF-Main-Call / Numeric-Print-Guard / Numeric-Main-Tail-ELF / Numeric-Output-Return / Numeric-Output-PLT / Numeric-Output-Tagged / Numeric-Main-Prologue / Numeric-Output-Format / Numeric-Main-Loops / Numeric-Main-Argv-Strtol / Numeric-Main-Boot / Numeric-Main-Fstat / Numeric-Main-Map-Close / checker.s modules..."
+echo "5. Compiling and kernel-verifying all 57 genuine fixed-width x64 / L compiler / Arena / Table / Slots / Geometry / Probe / ELF / Driver-Guard / Driver-Outcome / Process-Status / Execution-Bound / Pending-Driver / Caller-Verdict / Main-Tail / Trampoline-Exit / Protected-Array / While-Hoare / Memory-Frames / Call-Hoare / ABI-Result / Output-Sink / PLT-Dispatch / ABI-Layout / Statement-Post / Reply-Agreement / ELF-Sparse / Code-Overlay / Text-Rebase / ABI-Overlay / Loaded-Execution / Numeric-Execution / Sized-Host / Decode-Checker / ELF-Checker-Exec / ELF-Relocations / ELF-Main-Call / Numeric-Print-Guard / Numeric-Main-Tail-ELF / Numeric-Output-Return / Numeric-Output-PLT / Numeric-Output-Tagged / Numeric-Main-Prologue / Numeric-Output-Format / Numeric-Main-Loops / Numeric-Main-Argv-Strtol / Numeric-Main-Boot / Numeric-Main-Fstat / Numeric-Main-Map-Close / Numeric-Main-Region-Setup / Numeric-Main-Region-Loop / Numeric-Main-Read-Loop / Numeric-Main-Buffered-ABI / checker.s modules..."
 X64_OBJS=()
 for m in "${X64_MODS[@]}"; do
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
@@ -346,4 +350,4 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -o "$X64_BIN_OUT"
 
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$X64_BIN_OUT"
-echo "PASS: ConAgua HOL Light abstract + 53-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution/Sized-Host/Decode-Checker/ELF-Checker-Exec/ELF-Relocations/ELF-Main-Call/Numeric-Print-Guard/Numeric-Main-Tail-ELF/Numeric-Output-Return/Numeric-Output-PLT/Numeric-Output-Tagged/Numeric-Main-Prologue/Numeric-Output-Format/Numeric-Main-Loops/Numeric-Main-Argv-Strtol/Numeric-Main-Boot/Numeric-Main-Fstat/Numeric-Main-Map-Close suite verified (exact 3 HOL Light axioms)."
+echo "PASS: ConAgua HOL Light abstract + 57-module fixed-width x64/L/Arena/Table/Slots/Geometry/Probe/ELF/Driver-Guard/Driver-Outcome/Process-Status/Execution-Bound/Pending-Driver/Caller-Verdict/Main-Tail/Trampoline-Exit/Protected-Array/While-Hoare/Memory-Frames/Call-Hoare/ABI-Result/Output-Sink/PLT-Dispatch/ABI-Layout/Statement-Post/Reply-Agreement/ELF-Sparse/Code-Overlay/Text-Rebase/ABI-Overlay/Loaded-Execution/Numeric-Execution/Sized-Host/Decode-Checker/ELF-Checker-Exec/ELF-Relocations/ELF-Main-Call/Numeric-Print-Guard/Numeric-Main-Tail-ELF/Numeric-Output-Return/Numeric-Output-PLT/Numeric-Output-Tagged/Numeric-Main-Prologue/Numeric-Output-Format/Numeric-Main-Loops/Numeric-Main-Argv-Strtol/Numeric-Main-Boot/Numeric-Main-Fstat/Numeric-Main-Map-Close/Numeric-Main-Region-Setup/Numeric-Main-Region-Loop/Numeric-Main-Read-Loop/Numeric-Main-Buffered-ABI suite verified (exact 3 HOL Light axioms)."
