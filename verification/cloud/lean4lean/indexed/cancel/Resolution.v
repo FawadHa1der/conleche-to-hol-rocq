@@ -1,6 +1,6 @@
 (** A negative answer for the original universal statement. The axiom
     below is a submitted declaration, not an assumption of this proof.
-    Axiom-first order exhibits certification at EVERY proper call prefix. *)
+    Omega-first order exhibits certification at EVERY proper call prefix. *)
 From Cancel Require Export Abstract Filled Reorder.
 From Joint Require Import StratChain StratReduction PrefixMatchBridge
   MotiveDeclHistory PrefixMatchRead.
