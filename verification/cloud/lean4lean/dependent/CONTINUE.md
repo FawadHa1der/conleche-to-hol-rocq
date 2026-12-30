@@ -1,5 +1,25 @@
 # Continuing the injectivity work
 
+**Cancellation checkpoint.** Read [Closed tests and a fresh variable](../indexed/cancel/README.md)
+and the [illustrated article](https://fawadha1der.github.io/conleche-to-hol-rocq/discoveries/).
+Run `python3 -B indexed/cancel/replay.py` from `verification/cloud/lean4lean`.
+The exact dependent product field now holds for the reachable singleton.
+Every closed box reduces to a constructor. Even all closed inputs together
+fail to distinguish the identity and rebuild functions, although a fresh
+variable distinguishes them in every well-formed extension.
+
+The open target is [Fresh.fresh_test](../indexed/cancel/Fresh.v), equivalent to
+`DefEqInjectivity Reach.Positive.model`. Work on comparisons of functions
+applied to one generic argument, removing only the extra bottom binder.
+[Visible](../indexed/cancel/Visible.v) constructs comparison trees on a one-sided
+fragment. [Trees](../indexed/cancel/Trees.v) reads them back. Arbitrary blocked
+eliminations over fresh variables still need justification. Do not assume
+all equalities have trees or that closed tests imply generic equality.
+See [Gap.conditional](../indexed/reach/Gap.v) for the certified admission consequence.
+Keep both completion flags false. The separate full audit remains paused.
+
+## Earlier Reach checkpoint
+
 **Reach checkpoint through `3e69c170a`.** Start at
 [Reach](../indexed/reach/README.md) and [ADVANCE](../indexed/ADVANCE.md).
 Readable admission from a reachable well-formed history fails for a

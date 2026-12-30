@@ -1,4 +1,9 @@
 # What can one Lean kernel prove about another?
+> **Closed tests and a fresh variable.** [Illustrated article](https://fawadha1der.github.io/conleche-to-hol-rocq/discoveries/)
+> · [Cancellation proofs and replay](indexed/cancel/README.md).
+> Dependent product cancellation now holds in the reachable singleton.
+> The remaining injectivity field is equivalent to removing one unused
+> assumption from a comparison at one fresh argument.
 
 > **Reachable histories.** [When the checker rebuilds a variable](indexed/reach/README.md)
 > gives a two-call counterexample from empty and explains the remaining

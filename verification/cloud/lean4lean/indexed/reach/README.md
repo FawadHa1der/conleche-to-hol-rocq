@@ -154,6 +154,11 @@ than the exact tests below.
 
 ## What would settle the certified case?
 
+> **Later result.** [Cancel](../cancel/README.md) proves dependent product
+> cancellation, closed canonicity and the exact two-variable form of
+> the remaining test. The discussion below records the Reach checkpoint.
+
+
 [Batch.exact](Batch.v) reduces all readable ordinary batches over
 reachable certified histories to one row. [Gate.criterion](Gate.v)
 eliminates proposed names and installation too. For every such

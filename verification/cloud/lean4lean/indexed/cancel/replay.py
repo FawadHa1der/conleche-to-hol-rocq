@@ -13,11 +13,11 @@ sys.path.insert(0, str(HERE.parent))
 from reach import replay as reach
 from reach.replay import digest, module, require
 
-ARCHIVE = reach.EVIDENCE / 'lean4lean-cancel-v3.json.xz'
-PIN = '90e6db23b2b0474004e2bacaf43b3b9debdc42e3551b8a0ffe4112cb1dc8a081'
+ARCHIVE = reach.EVIDENCE / 'lean4lean-cancel-v4.json.xz'
+PIN = '7be9d6aba83d8dc6b185d7527ac413f21618d6045561d54a9fb945523c788aab'
 ORDER = ('Strength Rank Machine Site World Pi Env Interpret Extra Constants '
          'Sound Cancel Lift Subject Recover Typed Steps Compute Trees Heads '
-         'TreeRules Visible Residual Boundary Example Pointwise Canonical').split()
+         'TreeRules Visible Residual Boundary Example Pointwise Canonical Frontier Fresh').split()
 
 
 def inventory(parent):

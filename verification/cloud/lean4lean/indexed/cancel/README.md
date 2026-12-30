@@ -77,6 +77,42 @@ the bodies do not. The universal implication remains open.
   elimination and products of unbounded length. The fields supplied to
   the constructor can themselves be arbitrary closed propositions.
 
+## A two-variable formulation
+
+[Frontier.functions_iff](Frontier.v) and [Fresh.fresh_iff](Fresh.v) narrow
+the target further. It is enough to consider closed functions x and y
+already typed at a literal Π a : A, D whose sort is not identically zero.
+For every such pair, every well-formed universe u and every allowed arity,
+the entire outstanding obligation is
+
+```text
+z : bottom(u), a : A  ⊢  x a ≡ y a : D(a)
+------------------------------------------------
+               a : A  ⊢  x a ≡ y a : D(a)
+```
+
+Here A is closed and D can mention a. The applications in the actual
+code use de Bruijn lifting. It is only z that must be removed. The rule
+is an open goal. The equivalence with injectivity is a checked theorem.
+
+The case split in Frontier is useful for planning proof search. The
+common closed type computes to a sort, B or a product. At B the field
+comparison is a comparison of propositions. At a sort, canonicity of
+types and cancellation by Visible leave literal products to consider.
+At a product of identically zero sort, proof irrelevance applies. Finally
+a pair of product types X,Y at Sort v can be carried by the functions
+λ _ : Sort 1, X and λ _ : Sort 1, Y. Applying at Prop recovers the
+original equality. This last encoding is why the function test alone
+suffices. It is not an argument that every function can be tested on
+closed inputs.
+
+[Fresh.always_apart](Fresh.v) strengthens the closed test separation.
+Even if one adds arbitrary well-formed assumptions, the two functions
+remain definitionally distinct. In particular the counterexample to
+testing all closed inputs does not refute the two-variable implication.
+Proving or refuting that implication is still necessary for deciding
+certification of this particular predecessor.
+
 A promising next test is to compare two stuck recursors on a fresh
 variable of type B. Try recovering comparisons of their arguments at
 computational result types, with proof-valued results treated separately.
@@ -108,10 +144,11 @@ python3 -B indexed/cancel/replay.py --lean-root "$LEAN_ROOT" \
   --parent-build "$REACH_BUILD" --build "$CANCEL_BUILD"
 ```
 
-The [v3 archive](../../../evidence/lean4lean-cancel-v3.json.xz) verifies
-247 parent object hashes and records 27 freshly compiled modules, 314
-closed queries and the recursive check of 441 libraries. No axioms,
+The [v4 archive](../../../evidence/lean4lean-cancel-v4.json.xz) verifies
+247 parent object hashes and records 29 freshly compiled modules, 329
+closed queries and the recursive check of 443 libraries. No axioms,
 type-in-type, unsafe recursive definitions or assumed positivity were
-reported. The v1 and v2 archives remain at commits a4eb10c4b and bad5b2ed0
+reported. The v1, v2 and v3 archives remain at commits a4eb10c4b, bad5b2ed0
+and 97c87e5d2
 with their corresponding source snapshots. The independent 195-target
 audit is paused. Keep `full_port_complete=false` and `proof_acceptance=false`.
